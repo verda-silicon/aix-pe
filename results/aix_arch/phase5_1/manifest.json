@@ -1,0 +1,1025 @@
+{
+ "phase": "5.1 streaming matrix engine",
+ "reference_baseline_commit": "1ced7cf",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ },
+ "harness": "tb/p51.py (workloads, runner, raw data), tb/mx/tb_mxs.sv (bench, checkers, profiler), tb/p51_report.py (comparisons, plots, traces)",
+ "reproduce": {
+  "correctness": "python3 tb/p51.py regress && python3 tb/p51.py mutants",
+  "benchmark": "python3 tb/p51.py bench",
+  "report": "python3 tb/p51_report.py",
+  "waveform": "python3 tb/p51.py wave <run_id> <configuration>  (VCD written under tb/p51_work/, not committed)"
+ },
+ "runs": [
+  {
+   "run_id": "ksweep_8x8_k16_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k16_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k32_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k32_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k64_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k64_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k128_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k128_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k256_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k256_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k512_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k512_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k1024_resident",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_8x8_k1024_fresh",
+   "group": "k_sweep",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k16_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k16_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k32_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k32_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k64_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k64_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k128_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k128_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k256_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k256_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k512_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k512_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k1024_resident",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_16x16_k1024_fresh",
+   "group": "k_sweep",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k16_resident",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k16_fresh",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k32_resident",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k32_fresh",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k64_resident",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k64_fresh",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k128_resident",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k128_fresh",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k256_resident",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "ksweep_32x32_k256_fresh",
+   "group": "k_sweep",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n1_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n1_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n2_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n2_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n4_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n4_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n8_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": true
+  },
+  {
+   "run_id": "tiles_16x16_k64_n8_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": true
+  },
+  {
+   "run_id": "tiles_16x16_k64_n16_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n16_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n32_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n32_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n64_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n64_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n128_resident",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "tiles_16x16_k64_n128_fresh",
+   "group": "tile_count",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_full_k32_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_indep_k32_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": true
+  },
+  {
+   "run_id": "mode_split_shared_k32_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_one_k32_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_full_k32_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_indep_k32_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_shared_k32_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_one_k32_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_full_k128_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_indep_k128_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_shared_k128_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_one_k128_fresh",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_full_k128_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_indep_k128_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_shared_k128_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_one_k128_weight",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_staggered_k32_resident",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "mode_split_inphase_k32_resident",
+   "group": "modes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "shapes_full_irregular",
+   "group": "shapes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "shapes_split_irregular",
+   "group": "shapes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "shapes_mode_transitions",
+   "group": "shapes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "shapes_partial_rows",
+   "group": "shapes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "shapes_partial_cols",
+   "group": "shapes",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_full_fresh",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_split_fresh",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_full_weight",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_split_weight",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_full_act",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_split_act",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_full_resident",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "residency_split_resident",
+   "group": "residency",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap0_fresh",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap0_weight",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap1_fresh",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap1_weight",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap3_fresh",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap3_weight",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap7_fresh",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_load_gap7_weight",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_drain_1of2",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_drain_1of4",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_backpressure_p12",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_backpressure_p8",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": true
+  },
+  {
+   "run_id": "bw_backpressure_p4",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_backpressure_split_p8",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_slice_split_k32_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_p0_first_split_k32_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_tile_split_k32_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_slice_split_k128_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_p0_first_split_k128_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_tile_split_k128_fresh",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_slice_moe_16x16",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_p0_first_moe_16x16",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "sched_rr_tile_moe_16x16",
+   "group": "scheduling",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_input_stalls",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_injected_stalls",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_fifo1_backpressure_p8",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "bw_fifo16_backpressure_p8",
+   "group": "bandwidth",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_prefill_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_decode_m1_full_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_decode_m1_split_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_decode_m4_split_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_moe_split_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_moe_full_64x64",
+   "group": "llm",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_prefill_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": true
+  },
+  {
+   "run_id": "llm_decode_m1_full_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_decode_m1_split_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_decode_m4_split_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_moe_split_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "llm_moe_full_16x16",
+   "group": "llm",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_8x8_k128_resident",
+   "group": "scale",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_8x8_k128_fresh",
+   "group": "scale",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_8x8_k128_weight",
+   "group": "scale",
+   "array": "8x8",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_16x16_k128_resident",
+   "group": "scale",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_16x16_k128_fresh",
+   "group": "scale",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_16x16_k128_weight",
+   "group": "scale",
+   "array": "16x16",
+   "KMAX": 1024,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_32x32_k128_resident",
+   "group": "scale",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_32x32_k128_fresh",
+   "group": "scale",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_32x32_k128_weight",
+   "group": "scale",
+   "array": "32x32",
+   "KMAX": 256,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_64x64_k128_resident",
+   "group": "scale",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_64x64_k128_fresh",
+   "group": "scale",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_64x64_k128_weight",
+   "group": "scale",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  },
+  {
+   "run_id": "scale_64x64_split_k128_weight",
+   "group": "scale",
+   "array": "64x64",
+   "KMAX": 128,
+   "per_cycle_trace": false
+  }
+ ],
+ "configurations": {
+  "baseline": {
+   "overlap": 0,
+   "rtl": "rtl/mx/mx_engine.v",
+   "runs": 137,
+   "passed": 137,
+   "consistent": 137,
+   "files": [
+    "run_metadata.json",
+    "events.jsonl.gz",
+    "tile_metrics.csv",
+    "cycle_counters.csv",
+    "summary.json",
+    "cycles/<run_id>.csv.gz"
+   ]
+  },
+  "compute_drain_overlap": {
+   "overlap": 1,
+   "rtl": "rtl/mx/mx_stream.v",
+   "runs": 137,
+   "passed": 137,
+   "consistent": 137,
+   "files": [
+    "run_metadata.json",
+    "events.jsonl.gz",
+    "tile_metrics.csv",
+    "cycle_counters.csv",
+    "summary.json",
+    "cycles/<run_id>.csv.gz"
+   ]
+  },
+  "full_streaming": {
+   "overlap": 2,
+   "rtl": "rtl/mx/mx_stream.v",
+   "runs": 137,
+   "passed": 137,
+   "consistent": 137,
+   "files": [
+    "run_metadata.json",
+    "events.jsonl.gz",
+    "tile_metrics.csv",
+    "cycle_counters.csv",
+    "summary.json",
+    "cycles/<run_id>.csv.gz"
+   ]
+  }
+ },
+ "status": "M2: all three configurations run on the same 137 workloads"
+}

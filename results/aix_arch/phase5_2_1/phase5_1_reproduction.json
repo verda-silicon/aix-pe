@@ -1,0 +1,8 @@
+{
+ "what": "every phase-5.1 benchmark run re-simulated with the phase-5.2.1 bench (profiling observers compiled in, +prof off); the complete summary of each run (cycles, intervals, utilization, stall classes, overlap, occupancy, data movement) compared with results/phase5_1/<configuration>/summary.json",
+ "runs": 411,
+ "identical": 411,
+ "different": [],
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "command": "python3 tb/p521.py verify51"
+}

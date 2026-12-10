@@ -1,0 +1,56 @@
+{
+  "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "solver": "Z3 version 5.5.0 - 64 bit",
+  "params": {
+    "N": 2,
+    "IDW": 1,
+    "W": 8,
+    "Q": 2,
+    "U": 2,
+    "P": 2,
+    "PW": 2,
+    "PI": 1,
+    "COMBINE": 1,
+    "BANKED": 0
+  },
+  "input_restriction": "Pre and Post counts <= 2, Post count nonzero",
+  "depth": 12,
+  "budget_s": 420,
+  "results": [
+    {
+      "tag": "sem_engine (design)",
+      "status": "PASS",
+      "depth": 12,
+      "seconds": 303,
+      "detail": ""
+    },
+    {
+      "tag": "sem_engine banked",
+      "status": "PASS",
+      "depth": 12,
+      "seconds": 303,
+      "detail": ""
+    },
+    {
+      "tag": "sem_engine no combining",
+      "status": "PASS",
+      "depth": 12,
+      "seconds": 178,
+      "detail": ""
+    },
+    {
+      "tag": "seeded bug: duplicate consumption (must FAIL)",
+      "status": "FAIL",
+      "depth": 6,
+      "seconds": 2,
+      "detail": "Assert failed in sem_engine: sem_engine.v:128.25-128.65 ($ms6j2tw113s0107dzzcv02000"
+    },
+    {
+      "tag": "seeded bug: post / decrement collision (must FAIL)",
+      "status": "FAIL",
+      "depth": 6,
+      "seconds": 1,
+      "detail": "Assert failed in sem_engine: sem_engine.v:133.7-133.67 ($ms6j2tw113s0107dzzcv020000"
+    }
+  ]
+}

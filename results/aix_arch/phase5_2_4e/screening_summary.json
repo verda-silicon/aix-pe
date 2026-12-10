@@ -1,0 +1,41 @@
+{
+ "stage": "1 analytical screening",
+ "evidence": "ANALYTICAL (bounds and requirements); the reference cycles per scenario are CYCLE_SIMULATED runs of the workload with every resource at its largest and no vector traffic",
+ "configurations": 60480,
+ "classes": {
+  "structurally infeasible": 2520,
+  "feasible, cannot sustain the reference throughput": 33355,
+  "potentially dominated": 4921,
+  "promising": 11592,
+  "uncertain: cycle simulation required": 8092
+ },
+ "rejected_or_left_out": 30540,
+ "deprioritized": 4921,
+ "reference_cycles": {
+  "full_fresh": 2349,
+  "full_resident": 3101,
+  "split_fresh": 1769,
+  "split_shared": 1581,
+  "fresh_reads": 2349,
+  "resident_stores": 3101,
+  "resident_post": 3101,
+  "fresh_post2": 2349,
+  "split_post": 1769,
+  "chain_mvm": 1925,
+  "asym_irregular": 1230,
+  "mixed_bursty": 2191
+ },
+ "reference_architecture": {
+  "org": "b8x64",
+  "rate": 256,
+  "vl": 4,
+  "F": 32,
+  "buf": 16384,
+  "rarb": 1,
+  "warb": 0,
+  "place": "inter",
+  "cv": "shared",
+  "sched": "double"
+ },
+ "runtime_s": 2.8
+}

@@ -1,0 +1,6904 @@
+{
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "regress": {
+  "runs": 828,
+  "failing": 0,
+  "array": "8x8, KMAX 16",
+  "rows_checked_twice": "engine output and sink, bit-exact against the model",
+  "feeders": {
+   "default": {
+    "build": {},
+    "options": {}
+   },
+   "bus8": {
+    "build": {
+     "BW": 8
+    },
+    "options": {}
+   },
+   "bus8_ba": {
+    "build": {
+     "BW": 8
+    },
+    "options": {
+     "ldord": 1
+    }
+   },
+   "pf2_w2": {
+    "build": {
+     "BW": 16,
+     "PF": 2,
+     "BWR": 2
+    },
+    "options": {}
+   },
+   "pf2_w1": {
+    "build": {
+     "BW": 16,
+     "PF": 2,
+     "BWR": 1
+    },
+    "options": {}
+   },
+   "pf4_w1": {
+    "build": {
+     "BW": 32,
+     "PF": 4,
+     "BWR": 1
+    },
+    "options": {}
+   },
+   "pf4_w2": {
+    "build": {
+     "BW": 32,
+     "PF": 4,
+     "BWR": 2
+    },
+    "options": {}
+   },
+   "pf8_w8": {
+    "build": {
+     "BW": 64,
+     "PF": 8,
+     "BWR": 8
+    },
+    "options": {
+     "ldord": 2
+    }
+   },
+   "pf4_w1_par": {
+    "build": {
+     "BW": 32,
+     "PF": 4,
+     "BWR": 1
+    },
+    "options": {
+     "ldord": 2,
+     "ldskip": 1,
+     "ldpol": 3
+    }
+   },
+   "pf2_w1_par_rrs": {
+    "build": {
+     "BW": 16,
+     "PF": 2,
+     "BWR": 1
+    },
+    "options": {
+     "ldord": 2,
+     "ldskip": 1,
+     "ldpol": 0
+    }
+   },
+   "dense_pf8_w1": {
+    "build": {
+     "BW": 16,
+     "PF": 8,
+     "BWR": 1,
+     "DENSE": 1
+    },
+    "options": {
+     "ldord": 2,
+     "ldskip": 1
+    }
+   },
+   "dense_pf8_w2": {
+    "build": {
+     "BW": 16,
+     "PF": 8,
+     "BWR": 2,
+     "DENSE": 1
+    },
+    "options": {}
+   },
+   "par": {
+    "build": {
+     "BW": 16
+    },
+    "options": {
+     "ldord": 2,
+     "ldpol": 3
+    }
+   },
+   "ba": {
+    "build": {
+     "BW": 16
+    },
+    "options": {
+     "ldord": 1
+    }
+   },
+   "c_8": {
+    "build": {
+     "NP": 2,
+     "TOPO": 1,
+     "BW": 8
+    },
+    "options": {}
+   },
+   "c_16_pf2_par": {
+    "build": {
+     "NP": 2,
+     "TOPO": 1,
+     "BW": 16,
+     "PF": 2,
+     "BWR": 1
+    },
+    "options": {
+     "ldord": 2,
+     "ldskip": 1
+    }
+   },
+   "d_8": {
+    "build": {
+     "NP": 2,
+     "TOPO": 2,
+     "BW": 8
+    },
+    "options": {}
+   },
+   "d_16_pf2_par": {
+    "build": {
+     "NP": 2,
+     "TOPO": 2,
+     "BW": 16,
+     "PF": 2,
+     "BWR": 2
+    },
+    "options": {
+     "ldord": 2
+    }
+   },
+   "d_16_pf2_w1_par": {
+    "build": {
+     "NP": 2,
+     "TOPO": 2,
+     "BW": 16,
+     "PF": 2,
+     "BWR": 1
+    },
+    "options": {
+     "ldord": 2,
+     "ldskip": 1,
+     "ldpol": 3
+    }
+   },
+   "uncon": {
+    "build": {
+     "UNCON": 1
+    },
+    "options": {
+     "uncon": 1,
+     "ldord": 2
+    }
+   },
+   "source": {
+    "build": {
+     "BW": 16,
+     "PF": 2,
+     "BWR": 1
+    },
+    "options": {
+     "srcmb": 9000,
+     "srclat": 3,
+     "srcp": 11,
+     "ldord": 2,
+     "ldskip": 1
+    }
+   },
+   "source_c": {
+    "build": {
+     "NP": 2,
+     "TOPO": 1,
+     "BW": 16,
+     "PF": 2,
+     "BWR": 2
+    },
+    "options": {
+     "srcmb": 14000,
+     "srcp": 9,
+     "ldord": 2
+    }
+   },
+   "source_d_gap": {
+    "build": {
+     "NP": 2,
+     "TOPO": 2,
+     "BW": 8
+    },
+    "options": {
+     "srcp": 12,
+     "ldgap": 1
+    }
+   }
+  },
+  "workloads": {
+   "full_fresh": "simultaneous compute and operand refill, full tiles",
+   "k_not_divisible": "K = 13: partial final packed beat, partial last A segment",
+   "k_odd_small": "K from 1 to 7: beats with fewer rows than the packing factor",
+   "irregular_full": "random shapes, wide exponent range",
+   "special_values": "NaN, infinities, zeros, subnormals in the operands",
+   "weight_reuse": "weights resident: only A is refilled",
+   "activation_reuse": "activations resident: only B is refilled",
+   "split_independent": "SPLIT, independent weights",
+   "split_shared": "SPLIT, shared weights",
+   "split_shared_resident": "SPLIT, shared weights, resident",
+   "split_irregular": "SPLIT, random shapes, unequal tile counts",
+   "split_arrivals": "SPLIT, unequal partition arrival times",
+   "split_p1_only": "only partition 1 (context and partition boundary: rows R/2 .. R-1, buffer B1)",
+   "mode_transitions": "FULL / SPLIT transitions",
+   "tiny_then_split": "very small FULL tiles followed by SPLIT tiles (the mode-change corner found in this phase)",
+   "backpressure": "random sink, FULL then SPLIT",
+   "stalls": "injected partition stalls and a random sink",
+   "reset_mid_run": "reset while beats are in flight"
+  },
+  "tests": [
+   {
+    "test": "default.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 321,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 193,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 508,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 314,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 361,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 604,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 588,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 352,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 380,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 354,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 695,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 542,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 750,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 683,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 477,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 300,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 789,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 141,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 101,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1244,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 856,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1356,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 877,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1058,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "default.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 750,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 694,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 419,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 622,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 380,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 321,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 193,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 535,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 344,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 629,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 396,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 648,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 378,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 618,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 378,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 703,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 703,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 672,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 464,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 440,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 737,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 776,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 721,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 479,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 303,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 852,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 579,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 141,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 101,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1327,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 945,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1376,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 930,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1088,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 816,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 694,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 419,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 622,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 380,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 355,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 208,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 592,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 356,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 684,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 409,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 648,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 378,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 618,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 378,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 716,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 703,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 776,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 464,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 440,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 799,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 596,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 788,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 723,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 532,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 903,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 600,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 161,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 109,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1417,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 970,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1550,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 982,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1185,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "bus8_ba.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 827,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 267,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 295,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 175,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 444,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 275,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 505,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 316,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 498,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 484,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 367,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 490,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 332,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 372,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 346,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 587,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 375,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 643,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 569,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 410,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 259,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 671,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 428,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 138,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 98,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1021,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 666,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1168,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 731,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 885,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w2.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 592,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 321,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 193,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 508,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 314,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 361,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 603,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 564,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 588,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 352,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 380,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 367,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 691,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 527,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 744,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 678,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 477,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 300,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 789,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 509,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 141,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 99,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1233,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 833,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1339,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 859,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1057,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 737,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 321,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 193,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 508,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 314,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 361,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 601,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 510,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 588,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 365,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 393,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 678,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 493,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 743,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 681,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 477,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 300,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 787,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 141,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 99,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1236,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 808,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1342,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 838,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1056,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 725,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 267,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 295,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 175,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 444,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 275,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 505,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 316,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 498,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 483,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 353,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 490,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 345,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 372,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 359,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 573,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 366,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 643,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 567,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 410,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 259,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 670,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 426,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 138,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 98,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1015,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 662,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1175,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 728,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 885,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w2.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 602,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 430,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 298,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 394,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 262,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 274,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 161,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 395,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 255,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 442,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 508,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 358,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 418,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 358,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 394,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 342,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 406,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 326,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 366,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 340,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 482,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 568,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 497,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 359,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 244,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 581,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 398,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 135,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 98,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 857,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 607,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 990,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 674,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 758,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf8_w8.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 538,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 430,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 265,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 168,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 485,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 292,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 560,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 337,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 512,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 602,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 620,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 479,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 556,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 382,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 710,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 444,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 719,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 637,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 717,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 461,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 100,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1176,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 764,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1278,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 800,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1064,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf4_w1_par.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 680,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 267,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 303,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 176,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 487,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 295,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 564,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 338,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 603,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 596,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 486,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 563,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 361,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 415,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 675,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 442,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 730,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 639,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 727,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 464,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 100,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1190,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 767,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1286,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 837,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1074,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "pf2_w1_par_rrs.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 673,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 267,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 296,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 170,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 486,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 293,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 564,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 338,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 603,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 716,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 531,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 377,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 392,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 690,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 471,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 713,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 640,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 732,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 464,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 99,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1205,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 806,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1284,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 816,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1053,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w1.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 696,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 267,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 295,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 175,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 444,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 275,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 505,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 316,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 513,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 498,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 363,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 484,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 367,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 490,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 332,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 372,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 346,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 569,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 359,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 643,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 569,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 410,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 259,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 668,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 427,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 138,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 98,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1014,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 644,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1154,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 729,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 885,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "dense_pf8_w2.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 592,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 321,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 193,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 508,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 314,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 361,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 626,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 594,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 589,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 386,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 396,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 739,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 575,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 791,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 714,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 477,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 300,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 764,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 515,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 102,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1249,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 845,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1391,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 883,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1117,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "par.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 757,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 355,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 208,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 559,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 640,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 377,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 656,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 591,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 664,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 358,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 380,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 354,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 757,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 547,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 759,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 685,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 517,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 314,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 817,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 531,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 161,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 109,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1313,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 877,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1482,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 897,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1135,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "ba.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 772,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 682,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 407,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 368,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 309,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 186,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 521,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 331,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 612,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 385,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 647,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 377,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 617,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 377,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 746,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 544,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 602,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 439,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 396,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 675,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 483,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 737,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 697,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 478,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 301,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 849,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 547,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 97,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1262,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 877,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1415,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 881,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1062,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_8.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 717,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 430,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 265,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 287,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 162,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 479,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 290,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 553,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 335,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 512,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 602,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 698,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 486,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 556,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 378,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 662,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 451,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 702,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 631,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 729,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 461,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 136,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 97,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1188,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 752,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1273,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 831,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1044,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "c_16_pf2_par.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 665,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 328,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 526,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 178,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 317,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 592,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 371,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 520,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 370,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 644,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 397,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 614,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 435,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 396,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 629,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 381,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 746,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 678,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 479,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 303,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 773,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 494,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 137,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 94,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1183,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 748,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1272,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 784,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1007,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_8.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 649,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 454,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 300,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 406,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 263,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 271,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 161,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 425,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 263,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 484,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 307,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 449,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 359,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 494,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 359,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 476,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 385,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 462,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 336,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 368,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 342,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 535,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 330,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 634,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 558,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 410,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 259,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 622,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 413,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 131,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 93,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 965,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 643,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1103,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 713,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 847,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_par.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 561,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 502,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 304,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 430,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 265,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 283,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 165,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 478,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 288,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 551,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 334,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 452,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 602,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 584,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 556,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 389,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 620,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 699,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 604,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 297,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 696,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 447,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 133,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 94,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1120,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 699,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1266,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 794,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 992,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "d_16_pf2_w1_par.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 618,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 322,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 289,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 286,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 253,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 223,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 143,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 346,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 236,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 383,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 283,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 394,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 349,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 394,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 349,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 366,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 360,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 374,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 455,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 309,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 525,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 440,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 349,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 241,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 510,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 384,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 121,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 89,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 801,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 618,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 964,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 683,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 711,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "uncon.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 506,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 1175,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 886,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 968,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 757,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 475,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 334,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 760,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 548,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 929,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 648,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 999,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 657,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 937,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 585,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 1530,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 1530,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 1112,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 996,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 610,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 569,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 1032,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 908,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 1034,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 989,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 665,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 465,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 1184,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 878,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 190,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 147,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1906,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1509,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1988,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1470,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1693,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1377,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 940,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 691,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 771,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 540,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 407,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 261,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 626,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 416,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 760,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 486,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 724,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 414,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 786,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 472,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 1312,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 1186,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 957,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 755,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 560,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 499,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 866,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 689,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 916,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 812,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 555,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 362,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 988,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 665,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 169,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 122,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1479,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1102,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1628,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1071,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1298,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_c.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 936,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.full_fresh",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 985,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.full_fresh",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 722,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.k_not_divisible",
+    "configuration": "compute_drain_overlap",
+    "tiles": 12,
+    "cycles": 863,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.k_not_divisible",
+    "configuration": "full_streaming",
+    "tiles": 12,
+    "cycles": 628,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.k_odd_small",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 429,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.k_odd_small",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 302,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.irregular_full",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 770,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.irregular_full",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 562,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.special_values",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 920,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.special_values",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 686,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 713,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.weight_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 412,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "tiles": 16,
+    "cycles": 923,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.activation_reuse",
+    "configuration": "full_streaming",
+    "tiles": 16,
+    "cycles": 583,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_independent",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 1082,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_independent",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 813,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_shared",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 1026,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_shared",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 789,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "tiles": 28,
+    "cycles": 598,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_shared_resident",
+    "configuration": "full_streaming",
+    "tiles": 28,
+    "cycles": 431,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_irregular",
+    "configuration": "compute_drain_overlap",
+    "tiles": 47,
+    "cycles": 927,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_irregular",
+    "configuration": "full_streaming",
+    "tiles": 47,
+    "cycles": 676,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_arrivals",
+    "configuration": "compute_drain_overlap",
+    "tiles": 40,
+    "cycles": 1062,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_arrivals",
+    "configuration": "full_streaming",
+    "tiles": 40,
+    "cycles": 999,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "tiles": 20,
+    "cycles": 679,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.split_p1_only",
+    "configuration": "full_streaming",
+    "tiles": 20,
+    "cycles": 512,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "tiles": 29,
+    "cycles": 1189,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.mode_transitions",
+    "configuration": "full_streaming",
+    "tiles": 29,
+    "cycles": 883,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.tiny_then_split",
+    "configuration": "compute_drain_overlap",
+    "tiles": 14,
+    "cycles": 201,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.tiny_then_split",
+    "configuration": "full_streaming",
+    "tiles": 14,
+    "cycles": 152,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.backpressure",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1867,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.backpressure",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1372,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.stalls",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1877,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.stalls",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1287,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "tiles": 60,
+    "cycles": 1478,
+    "transactions": null,
+    "result": "PASS"
+   },
+   {
+    "test": "source_d_gap.reset_mid_run",
+    "configuration": "full_streaming",
+    "tiles": 60,
+    "cycles": 1085,
+    "transactions": null,
+    "result": "PASS"
+   }
+  ]
+ },
+ "mutants": {
+  "all_as_expected": true,
+  "runs_per_mutant": 17,
+  "results": [
+   "mutant [packed B: every row of a beat written to the first row's index]: detected  (2 of 17 runs fail, first pf4_w2.irregular_full/M2)",
+   "mutant [staged B rows written one index too high]: detected  (11 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [staging register not shifted: the same rows written again]: detected  (7 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [feeder always ready: a beat accepted while rows are staged is lost]: detected  (7 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [feeder announces ready while rows are staged (handshake check)]: detected  (11 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [staged rows written into the other operand context (a context that may be in use)]: detected  (11 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [B rows routed to the other partition's buffer]: detected  (15 of 17 runs fail, first pf4_w1.full_fresh/M2)",
+   "mutant [partition-local feeders: A beats of port h written into the other half]: detected  (2 of 17 runs fail, first d_16_pf2_w1_par.split_irregular/M2)",
+   "mutant [dense packing unpacked with the fixed slot]: detected  (2 of 17 runs fail, first dense_pf8_w1.irregular_full/M2)",
+   "mutant [every row of the first beat restarts the block exponent maximum (equivalent: the rows of one cycle are combined after the restart; must NOT fail)]: passes (as it should)",
+   "mutant [A row exponent maximum restarted by every segment of a multi-beat row]: detected  (3 of 17 runs fail, first bus8.full_fresh/M2)",
+   "mutant [every A segment written at the start of the row]: detected  (3 of 17 runs fail, first bus8.full_fresh/M2)",
+   "mutant [banked B write: every bank port writes bank 0]: detected  (2 of 17 runs fail, first pf4_w2.irregular_full/M2)",
+   "mutant [B column exponent maxima never restarted at a new block]: detected  (3 of 17 runs fail, first pf4_w2.irregular_full/M2)",
+   "mutant [the row chain is not emptied at a mode change (the phase-5.1 defect fixed in this phase)]: detected  (2 of 17 runs fail, first default.tiny_then_split/M2)",
+   "mutant [lower-half A context reported free while a FULL job's stream is still above it (the second phase-5.1 defect)]: detected  (1 of 17 runs fail, first default.tiny_then_split/M1)"
+  ]
+ }
+}

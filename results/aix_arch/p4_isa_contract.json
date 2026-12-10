@@ -1,0 +1,722 @@
+{
+  "name": "AIX v2 ISA and performance contract",
+  "version": "phase-4 draft",
+  "evidence_levels": [
+    "RTL_SIMULATED",
+    "CYCLE_SIMULATED",
+    "FUNCTIONALLY_SIMULATED",
+    "ANALYTICAL",
+    "ASSUMPTION"
+  ],
+  "architectural_state": {
+    "scalar": "x0-x31 (32-bit), f0-f31 (binary32): only the subset needed around vector code is modelled",
+    "vector": {
+      "registers": "v0-v31",
+      "VLEN_bits": 2048,
+      "ELEN": 32,
+      "vl": "0..VLMAX",
+      "vtype": "vsew 8/16/32, vlmul 1/2/4/8, tail and mask policy: undisturbed",
+      "vstart": "always 0",
+      "stability": "ratified (RVV 1.0 state); VLEN is an AIX parameter",
+      "evidence": "FUNCTIONALLY_SIMULATED"
+    },
+    "tiles": {
+      "description": "named L0 regions (rows x cols, 16- or 32-bit elements): the operands and results of macro-instructions; a forwarded result is a transient tile consumed exactly once",
+      "stability": "aix",
+      "evidence": "FUNCTIONALLY_SIMULATED; RTL_SIMULATED for the matrix path (rtl/pe)"
+    },
+    "semaphores": {
+      "count": 64,
+      "width_bits": 16,
+      "saturation": "sticky overflow flag",
+      "stability": "aix",
+      "evidence": "RTL_SIMULATED, FORMALLY_VERIFIED (bounded)"
+    },
+    "queues": [
+      "MMA0",
+      "MMA1",
+      "EPI",
+      "VEC",
+      "LD",
+      "ST"
+    ]
+  },
+  "macro_instructions": [
+    {
+      "op": "LOAD",
+      "queue": "LD",
+      "fields": [
+        "tile",
+        "external address"
+      ],
+      "effect": "tile <- external memory",
+      "evidence": "FUNCTIONALLY_SIMULATED (DMA is a stub in RTL)"
+    },
+    {
+      "op": "STORE",
+      "queue": "ST",
+      "fields": [
+        "tile",
+        "external address"
+      ],
+      "effect": "external memory <- tile; faults on a forwarded tile",
+      "evidence": "FUNCTIONALLY_SIMULATED (DMA is a stub in RTL)"
+    },
+    {
+      "op": "MMA",
+      "queue": "MMA0 | MMA1",
+      "fields": [
+        "a (BF16 m x k)",
+        "b (BF16 k x n)",
+        "c",
+        "epilogue",
+        "forward",
+        "full"
+      ],
+      "effect": "c = epilogue(a x b), fixed-window accumulation, one rounding to binary32 (docs/42)",
+      "epilogue_ops": {
+        "rtl": [
+          "bypass",
+          "relu",
+          "neg",
+          "bf16"
+        ],
+        "functional_only": [
+          "bias",
+          "add",
+          "scale"
+        ]
+      },
+      "evidence": "RTL_SIMULATED bit-exact for the rtl list"
+    },
+    {
+      "op": "VRUN",
+      "queue": "VEC",
+      "fields": [
+        "RVV code",
+        "x / f register bindings"
+      ],
+      "effect": "runs RVV subset code over tiles; writes outside the declared tiles fault",
+      "evidence": "FUNCTIONALLY_SIMULATED (no vector-unit RTL)"
+    },
+    {
+      "op": "NOP",
+      "queue": "any",
+      "fields": [],
+      "effect": "carrier for Pre / Post fields"
+    }
+  ],
+  "synchronization": {
+    "fields_per_instruction": {
+      "pre": 3,
+      "post": 3
+    },
+    "pre": "issue when S[id] >= count; the count is subtracted at issue; count 0 is a pure wait",
+    "post": "added when the instruction completes (matrix: when its last row has reached its sink)",
+    "safe_allocation": "one counting semaphore per (producer queue, consumer queue) edge; ids coloured by program-order live interval are NOT safe",
+    "faults": [
+      "race",
+      "deadlock",
+      "leak",
+      "forwarded tile stored or not consumed exactly once",
+      "vector write outside declared tiles"
+    ],
+    "evidence": "FUNCTIONALLY_SIMULATED under random interleavings; RTL_SIMULATED end to end (tb/pe)"
+  },
+  "rvv_subset": [
+    {
+      "mnemonic": "vadd",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x00",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vand",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x09",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmax",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x07",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmaxu",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x06",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmin",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x05",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vminu",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x04",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmseq",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x18",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmsle",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x1d",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmsleu",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x1c",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmslt",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x1b",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmsltu",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x1a",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmsne",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x19",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vor",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x0a",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vrgather",
+      "forms": [
+        "vv"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x0c",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vsll",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x25",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vsrl",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x28",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vsub",
+      "forms": [
+        "vv",
+        "vx"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x02",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vxor",
+      "forms": [
+        "vv",
+        "vx",
+        "vi"
+      ],
+      "category": "OPIVV",
+      "funct6": "0x0b",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfadd",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x00",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfdiv",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x20",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmacc",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x2c",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmadd",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x28",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmax",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x06",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmin",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x04",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmul",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x24",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfnmsac",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x2e",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfredmax",
+      "forms": [
+        "vv"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x07",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfredmin",
+      "forms": [
+        "vv"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x05",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfredosum",
+      "forms": [
+        "vv"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x03",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfredusum",
+      "forms": [
+        "vv"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x01",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfsgnj",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x08",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfsgnjn",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x09",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfsgnjx",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x0a",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfsub",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x02",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmfeq",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x18",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmfle",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x19",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmflt",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x1b",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmfne",
+      "forms": [
+        "vv",
+        "vf"
+      ],
+      "category": "OPFVV",
+      "funct6": "0x1c",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vsetvli",
+      "forms": [
+        ""
+      ],
+      "category": "OP-V funct3 111",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vsetivli",
+      "forms": [
+        ""
+      ],
+      "category": "OP-V funct3 111",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vle16.v / vle32.v",
+      "forms": [
+        "unit-stride"
+      ],
+      "category": "LOAD-FP",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vse16.v / vse32.v",
+      "forms": [
+        "unit-stride"
+      ],
+      "category": "STORE-FP",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmul",
+      "forms": [
+        "vv / vx"
+      ],
+      "category": "OPMVV",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vredsum",
+      "forms": [
+        "vs"
+      ],
+      "category": "OPMVV",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vrsub",
+      "forms": [
+        "vx / vi"
+      ],
+      "category": "OPIVX",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vslideup / vslidedown",
+      "forms": [
+        "vx / vi"
+      ],
+      "category": "OPIVX",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vmerge / vmv.v.v / vmv.v.x / vmv.v.i",
+      "forms": [
+        ""
+      ],
+      "category": "OPIVV 0x17",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmerge.vfm / vfmv.v.f",
+      "forms": [
+        ""
+      ],
+      "category": "OPFVF 0x17",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfmv.f.s / vfmv.s.f",
+      "forms": [
+        ""
+      ],
+      "category": "OPFVV 0x10",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfsqrt.v",
+      "forms": [
+        ""
+      ],
+      "category": "VFUNARY1",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfcvt.x.f.v / vfcvt.f.x.v",
+      "forms": [
+        ""
+      ],
+      "category": "VFUNARY0",
+      "stability": "ratified"
+    },
+    {
+      "mnemonic": "vfwcvtbf16.f.f.v",
+      "forms": [
+        ""
+      ],
+      "category": "VFUNARY0 0x0d",
+      "stability": "unratified",
+      "note": "Zvfbfmin / Zvfbfwma: ratification status not confirmed in this pass (docs/45)"
+    },
+    {
+      "mnemonic": "vfncvtbf16.f.f.w",
+      "forms": [
+        ""
+      ],
+      "category": "VFUNARY0 0x1d",
+      "stability": "unratified",
+      "note": "Zvfbfmin / Zvfbfwma: ratification status not confirmed in this pass (docs/45)"
+    },
+    {
+      "mnemonic": "vfwmaccbf16",
+      "forms": [
+        "vv / vf"
+      ],
+      "category": "OPFVV 0x3b",
+      "stability": "unratified",
+      "note": "Zvfbfmin / Zvfbfwma: ratification status not confirmed in this pass (docs/45)"
+    }
+  ],
+  "not_supported": [
+    "vsetvl",
+    "strided / indexed / fault-only-first / segment loads",
+    "SEW 64",
+    "fixed-point and saturating ops",
+    "widening integer ops",
+    "vcompress, viota, vid",
+    "FP16 arithmetic (Zvfh)",
+    "any Matrix-extension instruction (IME / AME / VME): no encoding is implemented"
+  ],
+  "performance_contract": {
+    "matrix_job_cycles": {
+      "formula": "(k + m + n - 2) + m + 1 after operands are loaded; loading is max(m, k) slice writes",
+      "evidence": "RTL_SIMULATED (16 jobs, 0 difference)",
+      "note": "no overlap between consecutive jobs of a partition in the phase-4 RTL"
+    },
+    "matrix_job_cycles_streaming": {
+      "formula": "k cycles per block once streaming",
+      "evidence": "ASSUMPTION (v1 measurement scaled; needs operand double buffering and a result buffer)"
+    },
+    "drain": {
+      "rows_per_cycle": 1,
+      "shared_between_partitions": true,
+      "evidence": "RTL_SIMULATED"
+    },
+    "drain_fifo_rows": {
+      "value": 16,
+      "evidence": "CYCLE_SIMULATED"
+    },
+    "operand_delivery": {
+      "bytes_per_cycle_per_dma_channel": 256,
+      "evidence": "ASSUMPTION; the array is delivery-bound below about 512 B/cycle with fresh operands (results/p4_matrix.md)"
+    },
+    "vector_lanes": {
+      "value": 16,
+      "evidence": "ASSUMPTION (open decision D7)"
+    },
+    "epilogue_lanes": {
+      "value": 64,
+      "evidence": "ASSUMPTION"
+    },
+    "semaphore_update_ports": {
+      "value": 8,
+      "needed_by_kernels": "<= 3 updates per cycle observed",
+      "evidence": "CYCLE_SIMULATED"
+    },
+    "post_latency_cycles": {
+      "value": 1,
+      "evidence": "RTL_SIMULATED (a Post is visible to Pres the cycle after it is applied)"
+    }
+  },
+  "baseline": {
+    "array": "partitionable 64x64 -> 2 x 32x64",
+    "array_compare": [
+      "fixed 32x64",
+      "fixed 64x64",
+      "partitionable 64x64 -> 2 x 32x64",
+      "partitionable 64x64 -> 4 x 32x32 (and 2 x 32x64)"
+    ],
+    "hbm_stacks": 2,
+    "l0_kib": 256,
+    "l1_kib": 1024,
+    "gvu_lanes": 16,
+    "sfu_lanes": 4,
+    "fmv_lanes": 64,
+    "d2d_gbps": 200.0,
+    "semaphores": 64,
+    "sem_update_ports": 8,
+    "accumulation": "fixwin48",
+    "mesh": [
+      8,
+      8
+    ],
+    "dies": [
+      2,
+      3
+    ]
+  }
+}

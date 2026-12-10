@@ -1,0 +1,122 @@
+{
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "note": "VCD files are not committed; the command regenerates them, the SHA-256 is of the file produced by the tool version named here",
+ "waveforms": [
+  {
+   "file": "tb/p521_work/p521_wave_split_indep_8x8.full_streaming.vcd",
+   "committed": false,
+   "bytes": 2667363,
+   "sha256": "5b6d652d5b731d9293da6cc8d9b563f5720f5d3ce4b0d95f8ab7c8721e6ac41c",
+   "passed": true,
+   "configuration": "full_streaming",
+   "array": "8x8, KMAX 16",
+   "workload": {
+    "seed": 3,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "count": 6,
+         "m": 4,
+         "k": 16,
+         "n": 8,
+         "res": "fresh",
+         "arr": 0
+        }
+       ],
+       "1": [
+        {
+         "count": 6,
+         "m": 4,
+         "k": 16,
+         "n": 8,
+         "res": "fresh",
+         "arr": 0,
+         "shared": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "cycles": 271,
+   "command": "python3 tb/p521.py wave",
+   "scope": "tb_mxs (bench, engine, drain_fwd), all signals"
+  },
+  {
+   "file": "tb/p521_work/p521_wave_backpressure_8x8.full_streaming.vcd",
+   "committed": false,
+   "bytes": 2497052,
+   "sha256": "c20a9181834cff83634d4bae7b34323a340545d4a41381867a698d3d175e922c",
+   "passed": true,
+   "configuration": "full_streaming",
+   "array": "8x8, KMAX 16",
+   "workload": {
+    "seed": 33,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 6,
+         "m": 8,
+         "k": 16,
+         "n": 8,
+         "res": "resident",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   },
+   "cycles": 198,
+   "command": "python3 tb/p521.py wave",
+   "scope": "tb_mxs (bench, engine, drain_fwd), all signals"
+  },
+  {
+   "file": "tb/p521_work/p521_wave_fresh_8x8.compute_drain_overlap.vcd",
+   "committed": false,
+   "bytes": 2836961,
+   "sha256": "c8fe954a0eada998d8a549e84cfdedf30207dee55ae73176b1c1f3e1860124bf",
+   "passed": true,
+   "configuration": "compute_drain_overlap",
+   "array": "8x8, KMAX 16",
+   "workload": {
+    "seed": 8,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 6,
+         "m": 8,
+         "k": 16,
+         "n": 8,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "options": {},
+   "cycles": 304,
+   "command": "python3 tb/p521.py wave",
+   "scope": "tb_mxs (bench, engine, drain_fwd), all signals"
+  }
+ ]
+}

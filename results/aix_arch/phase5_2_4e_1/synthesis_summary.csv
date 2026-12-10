@@ -1,0 +1,21 @@
+block,variant,description,nand2,flip_flops,ge_low,ge_high,storage_bits_subtracted,ge_low_without_storage,ge_high_without_storage,evidence
+arbiter,c3,"one bank's write arbiter: 3 clients, no bound, 8-bit ages",133,24,243,348,0,243,348,SYNTHESIZED
+arbiter,c3_b16,"one bank's write arbiter: 3 clients, wait bound 16, 8-bit ages",310,24,391,585,0,391,585,SYNTHESIZED
+arbiter,c3_b16_a5,"one bank's write arbiter: 3 clients, wait bound 16, 5-bit ages",239,15,283,427,0,283,427,SYNTHESIZED
+arbiter,c4,"one bank's write arbiter: 4 clients, no bound, 8-bit ages",189,32,335,481,0,335,481,SYNTHESIZED
+arbiter,c4_b16,"one bank's write arbiter: 4 clients, wait bound 16, 8-bit ages",456,32,550,825,0,550,825,SYNTHESIZED
+arbiter,c4_b16_a5,"one bank's write arbiter: 4 clients, wait bound 16, 5-bit ages",324,20,371,560,0,371,560,SYNTHESIZED
+banked,b4x64_w0,"4 x 64 1R1W, two read clients, three write clients: result writer, DMA, vector unit in client order (phase 5.2.4e)",162423,10332,164796,246109,8192,127932,201053,SYNTHESIZED
+banked,b4x64_rr,"4 x 64 1R1W, two read clients, three write clients: round robin",163194,10340,173616,260208,8192,136752,215152,SYNTHESIZED
+banked,b4x64_fa,"4 x 64 1R1W, two read clients, three write clients: FIFO-aware round robin",163161,10340,173581,260151,8192,136717,215095,SYNTHESIZED
+banked,b4x64_w2,"4 x 64 1R1W, two read clients, three write clients: priority levels (W1, W2)",163546,10428,170375,254872,8192,133511,209816,SYNTHESIZED
+banked,b4x64_w3,"4 x 64 1R1W, two read clients, three write clients: priority levels with a wait bound of 16 (W3)",164254,10428,170976,255834,8192,134112,210778,SYNTHESIZED
+banked,b8x64_w0,"8 x 64 1R1W, two read clients, three write clients: result writer, DMA, vector unit in client order (phase 5.2.4e)",329356,20614,359120,539548,16384,285392,449436,SYNTHESIZED
+banked,b8x64_rr,"8 x 64 1R1W, two read clients, three write clients: round robin",334426,20630,361886,543947,16384,288158,453835,SYNTHESIZED
+banked,b8x64_fa,"8 x 64 1R1W, two read clients, three write clients: FIFO-aware round robin",333679,20630,363071,545843,16384,289343,455731,SYNTHESIZED
+banked,b8x64_w2,"8 x 64 1R1W, two read clients, three write clients: priority levels (W1, W2)",332144,20806,358638,538451,16384,284910,448339,SYNTHESIZED
+banked,b8x64_w3,"8 x 64 1R1W, two read clients, three write clients: priority levels with a wait bound of 16 (W3)",333554,20806,360309,541124,16384,286581,451012,SYNTHESIZED
+ingress,q16_i4,"ingress buffer of 16 words of 64 bytes, input port of 4 word(s) per cycle (256 B/cycle), output of 4",137562,8205,129235,192827,8192,92371,147771,SYNTHESIZED
+ingress,q16_i1,"ingress buffer of 16 words of 64 bytes, input port of 1 word(s) per cycle (64 B/cycle), output of 4",63628,8205,79830,113779,8192,42966,68723,SYNTHESIZED
+ingress,q16_i16,"ingress buffer of 16 words of 64 bytes, input port of 16 word(s) per cycle (1024 B/cycle), output of 4",432019,8205,367369,573842,8192,330505,528786,SYNTHESIZED
+ingress,q64_i4,"ingress buffer of 64 words of 64 bytes, input port of 4 word(s) per cycle (256 B/cycle), output of 4",568125,32787,533925,798542,32768,386469,618318,SYNTHESIZED

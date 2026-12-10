@@ -1,0 +1,1 @@
+../../../rtl/memory/l0_banked.v

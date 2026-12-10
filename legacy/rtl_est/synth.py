@@ -1,0 +1,1 @@
+../../synth/aix_arch_synth.py

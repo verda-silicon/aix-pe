@@ -1,0 +1,381 @@
+// Streaming matrix engine (phase 5.1, docs/50): the phase-4 array (mx_cell, win2f32, the row cut, FULL / SPLIT) with a
+// control that lets consecutive tiles of a partition overlap. rtl/mx/mx_engine.v is the unchanged serialized baseline.
+//
+//   Compute - drain overlap (NC = 1 or 2). No second accumulator bank. A row of accumulators is one context, owned by
+//   a job from the cycle its first product enters the row until the row has been drained. Row i of a job is final
+//   k + n - 1 enabled cycles after the job's first product, plus i; the next job is launched exactly then, so its
+//   wavefront enters row i in the cycle row i of the previous job is drained (or later). If the drain is held up
+//   (backpressure, converter arbitration) the partition is stalled before the new wavefront would overwrite an owned
+//   row: `own` is the ownership bit per row, `conflict` the stall. Two jobs of a partition can be in flight (one
+//   computing, one draining or still crossing the array); each has a job slot with its shape, tag and a snapshot of
+//   the block exponent maxima, so that the operand buffers may be reloaded while the job still drains.
+//   Initiation interval with operands available and an unblocked drain: k + n - 1 cycles (baseline: load + k + 2m + n - 1).
+//
+//   Load - compute - drain overlap (NC = 2). Two contexts per operand buffer (A rows, B0, B1). A start names the A
+//   and B context it reads; `a_use` / `b_use` report the contexts still being read (or named by an accepted job), so
+//   the sequencer loads the next tile into the other context while the current one computes. Reusing a context
+//   without reloading it is operand residency (weights, activations or both).
+//
+//   Operand buffer write side (phase 5.2.2, docs/52). The buffers are written through explicit write ports: A in
+//   segments of AW elements of one row, B in whole rows, NBW rows per cycle into banks by k. With the default
+//   parameters (AW = KMAX, one A port, one B row per cycle) this is the phase-5.1 slice write. What turns bus beats
+//   into these writes (bus width, B packing, staging, port topology) is rtl/mx/mx_feed.v; nothing else in the engine
+//   depends on it.
+//
+// Job hand-off: `start` is accepted into a one-entry staging register per partition whenever it is empty (`ready`);
+// the engine launches the staged job itself. `done` pulses when the job's last row has been accepted on the output
+// stream (as in the baseline), rows carry the job's `out_tag`. The mode changes only when nothing is staged or in flight.
+// `out_ready` must come from registered state (it reaches the cell enables through `conflict`).
+module mx_stream #(parameter R = 8, parameter C = 8, parameter KMAX = 16, parameter W = 48, parameter S = 24,
+                   parameter RW = 4, parameter CW = 4, parameter KW = 5,
+                   parameter PART = 1,        // 0: fixed array (no cut, no partition 1)
+                   parameter NC = 2,          // operand contexts per buffer: 1 (compute - drain overlap only) or 2
+                   parameter TW = 8,
+                   // operand buffer write side (phase 5.2.2, docs/52; rtl/mx/mx_feed.v drives it)
+                   parameter AW = KMAX,       // elements of one A row written per cycle by a write port (KMAX must be a multiple)
+                   parameter NAW = 1,         // A write ports: 1 (reaches every row) or 2 (port h reaches the rows of half h only)
+                   parameter NBW = 1,         // B rows written per cycle into one B buffer: bank q holds the rows with k mod NBW = q
+                   parameter SW = 1,          // bits of the A segment index: max(1, log2(KMAX / AW))
+                   // result drain (phase 5.2.4c, docs/56): experimental candidates, the defaults are the phase-5.1 engine
+                   parameter NCB = 1,         // converter banks: 1 (shared by the partitions) or 2 (one per partition, both may drain a row in a cycle)
+                   parameter CARB = 0) (      // shared bank, both partitions have a final row: 0 alternate row by row, 1 stay with the partition last served
+  input  wire clk, input wire rst_n,
+  // operand buffer write ports. A: one segment (AW elements) of one row of one context. B: one row (C elements) per
+  // bank; index b * NBW + q = buffer B<b>, bank q. `first` restarts the block exponent maximum of the row (A) or of
+  // the columns (B); the following segments / rows of the block accumulate into it.
+  input  wire [NAW-1:0] wa_valid, input wire [NAW-1:0] wa_ctx, input wire [NAW-1:0] wa_first,
+  input  wire [NAW*RW-1:0] wa_row,                            // physical row
+  input  wire [NAW*SW-1:0] wa_seg, input wire [NAW*(KW+1)-1:0] wa_cnt,      // segment of the row; valid elements in it
+  input  wire [NAW*AW*16-1:0] wa_data,
+  input  wire [2*NBW-1:0] wb_valid, input wire [2*NBW-1:0] wb_ctx, input wire [2*NBW-1:0] wb_first,
+  input  wire [2*NBW*KW-1:0] wb_k,                            // k index of the row (k mod NBW = q)
+  input  wire [2*NBW*C*16-1:0] wb_data,
+  // jobs
+  input  wire mode_req, input wire [1:0] start, input wire shared_b1,
+  input  wire [RW:0] m0, input wire [KW:0] k0, input wire [CW:0] n0,
+  input  wire [RW:0] m1, input wire [KW:0] k1, input wire [CW:0] n1,
+  input  wire [1:0] a_ctx, input wire [1:0] b_ctx,            // per partition: operand contexts the job reads
+  input  wire [TW-1:0] tag0, input wire [TW-1:0] tag1,
+  output wire [1:0] ready, output wire [1:0] busy, output reg [1:0] done, output reg mode,
+  input  wire [1:0] stall,
+  // result streams (shared data bus, one-hot valid)
+  output wire [1:0] out_valid, input wire [1:0] out_ready, output wire [RW-1:0] out_row, output wire [C*32-1:0] out_data,
+  output wire out_last, output wire [TW-1:0] out_tag,
+  // the row of partition 1 when it has its own converter bank (NCB = 2; otherwise a copy of the shared bus)
+  output wire [RW-1:0] out1_row, output wire [C*32-1:0] out1_data, output wire out1_last, output wire [TW-1:0] out1_tag,
+  // operand contexts in use: a_use[2*h + c] rows of half h (0: rows < R/2), b_use[2*b + c] buffer B<b>
+  output wire [3:0] a_use, output wire [3:0] b_use
+);
+  localparam H = R / 2;
+  localparam CDW = KW + CW + 2;
+  // ---------------------------------------------------------------- operand preparation and buffers
+  function [18:0] prep;                      // BF16 -> {sgn, m[7:0], ee[7:0], nan, inf}
+    input [15:0] x;
+    reg [7:0] e; reg [6:0] fr; reg nan, inf;
+    begin
+      e = x[14:7]; fr = x[6:0];
+      nan = (e == 8'hFF) && (fr != 7'd0); inf = (e == 8'hFF) && (fr == 7'd0);
+      prep = (nan || inf) ? {x[15], 8'd0, 8'd1, nan, inf} : {x[15], (e != 8'd0), fr, (e == 8'd0) ? 8'd1 : e, 2'b00};
+    end
+  endfunction
+  reg [18:0] bufA  [0:NC*R*KMAX-1];          // [ctx][row][k]
+  reg [18:0] bufB0 [0:NC*KMAX*C-1];          // [ctx][k][col]
+  reg [18:0] bufB1 [0:NC*KMAX*C-1];
+  reg [7:0]  ea_max  [0:NC*R-1];
+  reg [7:0]  eb_max0 [0:NC*C-1];
+  reg [7:0]  eb_max1 [0:NC*C-1];
+  localparam LBW = (NBW > 1) ? $clog2(NBW) : 1;
+  integer wp, lj, lc_, lrow, lk; reg [18:0] pv_; reg [7:0] mx; reg rst_;
+  always @(posedge clk) begin
+    // A: a write port writes AW consecutive elements of one row; a row of K elements takes ceil(K / AW) cycles
+    for (wp = 0; wp < NAW; wp = wp + 1) if (wa_valid[wp]) begin
+      lc_ = ((NC > 1) && wa_ctx[wp]) ? 1 : 0;
+      lrow = (NAW == 2) ? (wp * H + (wa_row[wp*RW +: RW] % H)) : wa_row[wp*RW +: RW];
+      mx = wa_first[wp] ? 8'd1 : ea_max[lc_*R + lrow];
+      for (lj = 0; lj < AW; lj = lj + 1) begin
+        pv_ = prep(wa_data[(wp*AW + lj)*16 +: 16]);
+        if (wa_seg[wp*SW +: SW] * AW + lj < KMAX) bufA[(lc_*R + lrow)*KMAX + wa_seg[wp*SW +: SW] * AW + lj] <= pv_;
+        if (lj < wa_cnt[wp*(KW+1) +: (KW+1)] && pv_[9:2] > mx) mx = pv_[9:2];
+      end
+      ea_max[lc_*R + lrow] <= mx;
+    end
+    // B: up to NBW rows per buffer and cycle, one per bank
+    for (wp = 0; wp < 2*NBW; wp = wp + 1) if (wb_valid[wp]) begin
+      lc_ = ((NC > 1) && wb_ctx[wp]) ? 1 : 0;
+      lk = (NBW > 1) ? ((wb_k[wp*KW +: KW] / NBW) * NBW + (wp % NBW)) : wb_k[wp*KW +: KW];
+      for (lj = 0; lj < C; lj = lj + 1) begin
+        pv_ = prep(wb_data[(wp*C + lj)*16 +: 16]);
+        if (wp < NBW) bufB0[(lc_*KMAX + lk)*C + lj] <= pv_; else bufB1[(lc_*KMAX + lk)*C + lj] <= pv_;
+      end
+    end
+    // block exponent maxima of the B columns: restart at the first row of a block, then the maximum over the rows written
+    for (lc_ = 0; lc_ < NC; lc_ = lc_ + 1) for (lj = 0; lj < C; lj = lj + 1) begin
+      mx = eb_max0[lc_*C + lj]; rst_ = 1'b0;
+      for (wp = 0; wp < NBW; wp = wp + 1) if (wb_valid[wp] && (((NC > 1) && wb_ctx[wp]) == (lc_ != 0)) && wb_first[wp]) begin mx = 8'd1; rst_ = 1'b1; end
+      for (wp = 0; wp < NBW; wp = wp + 1) if (wb_valid[wp] && (((NC > 1) && wb_ctx[wp]) == (lc_ != 0))) begin
+        pv_ = prep(wb_data[(wp*C + lj)*16 +: 16]); rst_ = 1'b1;
+        if (pv_[9:2] > mx) mx = pv_[9:2];
+      end
+      if (rst_) eb_max0[lc_*C + lj] <= mx;
+      mx = eb_max1[lc_*C + lj]; rst_ = 1'b0;
+      for (wp = NBW; wp < 2*NBW; wp = wp + 1) if (wb_valid[wp] && (((NC > 1) && wb_ctx[wp]) == (lc_ != 0)) && wb_first[wp]) begin mx = 8'd1; rst_ = 1'b1; end
+      for (wp = NBW; wp < 2*NBW; wp = wp + 1) if (wb_valid[wp] && (((NC > 1) && wb_ctx[wp]) == (lc_ != 0))) begin
+        pv_ = prep(wb_data[(wp*C + lj)*16 +: 16]); rst_ = 1'b1;
+        if (pv_[9:2] > mx) mx = pv_[9:2];
+      end
+      if (rst_) eb_max1[lc_*C + lj] <= mx;
+    end
+  end
+  // ---------------------------------------------------------------- staging, head feeders, job slots
+  // staging (one accepted job per partition, not yet launched)
+  reg [1:0] pv; reg [RW:0] pm [0:1]; reg [KW:0] pk [0:1]; reg [CW:0] pn [0:1]; reg [1:0] pac, pbc; reg psh; reg [TW-1:0] ptag [0:1];
+  // head feeder (row 0 / column 0 of the partition): element index hk of a job of hkl elements
+  reg [1:0] hv; reg [KW:0] hk [0:1]; reg [KW:0] hkl [0:1]; reg [RW:0] hm [0:1]; reg [1:0] hac, hbc; reg hsh;
+  // job slots: index 2*p + s; a slot is valid from launch until the job's last row is drained
+  reg [3:0] sv; reg [RW:0] sm [0:3]; reg [CW:0] sn [0:3]; reg [TW-1:0] stag [0:3];
+  reg [CDW-1:0] scd [0:3];                   // enabled cycles until row 0 is final
+  reg [RW:0] sel [0:3];                      // rows final so far, minus one (valid when scd = 0)
+  reg [7:0] sea [0:4*R-1]; reg [7:0] seb [0:4*C-1];           // exponent maxima of the job's blocks (snapshot at launch)
+  reg [1:0] wsl, dsl;                        // per partition: slot allocated next, slot draining (the older job)
+  reg [RW:0] dr [0:1];                       // drain pointer of the draining slot
+  reg [R-1:0] own;                           // accumulator row ownership: a job's products are in the row and not yet drained
+  wire [1:0] slot_w0 = {1'b0, wsl[0]}, slot_w1 = {1'b1, wsl[1]};
+  wire [1:0] slot_d0 = {1'b0, dsl[0]}, slot_d1 = {1'b1, dsl[1]};
+  wire [1:0] slot_n0 = {1'b0, ~wsl[0]}, slot_n1 = {1'b1, ~wsl[1]};   // newest launched job
+  wire all_idle = (pv == 2'b00) && (hv == 2'b00) && (sv == 4'b0000);
+  wire mode_ok = (mode_req == mode) || all_idle;
+  // A mode change empties the row chain. The tail of a finished job's element stream is still travelling down the rows
+  // below its last one when the job is drained (m + n <= R); after a change from FULL to SPLIT those stages would be read
+  // with the row numbering of partition 1 and count as valid rows of a tile that does not exist (phase 5.2.2, docs/52).
+  wire mode_flush = ((start[0] && ready[0]) || (start[1] && ready[1])) && (mode_req != mode);
+  assign ready[0] = !pv[0] && mode_ok && ((PART != 0) || !mode_req);
+  assign ready[1] = (PART != 0) && !pv[1] && mode_ok && mode_req;
+  assign busy = {pv[1] | hv[1] | sv[2] | sv[3], pv[0] | hv[0] | sv[0] | sv[1]};
+  // stall: an enabled step would write a first product into a row another job still owns
+  wire [1:0] row_fire;
+  wire [RW:0] prow, prow0, prow1;
+  wire [R-1:0] tokfirst, rowconf;
+  wire [1:0] conflict;
+  wire [1:0] enp = {!stall[1] && !conflict[1], !stall[0] && !conflict[0]};   // per partition
+  wire [1:0] en = {mode ? enp[1] : enp[0], enp[0]};                           // per half of the array
+  // launch: the slot is free and the previous job's row 0 becomes final in the next enabled cycle (or is already)
+  wire [1:0] launch;
+  assign launch[0] = pv[0] && enp[0] && !sv[slot_w0] && (!sv[slot_n0] || scd[slot_n0] <= 1) && (!hv[0] || hk[0] + 1'b1 == hkl[0]);
+  assign launch[1] = pv[1] && enp[1] && !sv[slot_w1] && (!sv[slot_n1] || scd[slot_n1] <= 1) && (!hv[1] || hk[1] + 1'b1 == hkl[1]);
+  integer p, q, r_;
+  reg [1:0] qs;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin
+    pv <= 2'b00; hv <= 2'b00; sv <= 4'b0000; wsl <= 2'b00; dsl <= 2'b00; done <= 2'b00; mode <= 1'b0; own <= {R{1'b0}};
+    pac <= 2'b00; pbc <= 2'b00; psh <= 1'b0; hac <= 2'b00; hbc <= 2'b00; hsh <= 1'b0;
+    for (p = 0; p < 2; p = p + 1) begin
+      pm[p] <= 0; pk[p] <= 0; pn[p] <= 0; ptag[p] <= 0; hk[p] <= 0; hkl[p] <= 0; hm[p] <= 0; dr[p] <= 0;
+    end
+    for (q = 0; q < 4; q = q + 1) begin sm[q] <= 0; sn[q] <= 0; stag[q] <= 0; scd[q] <= 0; sel[q] <= 0; end
+  end else begin
+    done <= 2'b00;
+    // accept into staging
+    if (start[0] && ready[0]) begin
+      pv[0] <= 1'b1; pm[0] <= m0; pk[0] <= k0; pn[0] <= n0; pac[0] <= (NC > 1) && a_ctx[0]; pbc[0] <= (NC > 1) && b_ctx[0]; ptag[0] <= tag0; mode <= mode_req;
+    end
+    if (start[1] && ready[1]) begin
+      pv[1] <= 1'b1; pm[1] <= m1; pk[1] <= k1; pn[1] <= n1; pac[1] <= (NC > 1) && a_ctx[1]; pbc[1] <= (NC > 1) && b_ctx[1]; ptag[1] <= tag1; mode <= mode_req;
+      psh <= shared_b1;
+    end
+    for (p = 0; p < 2; p = p + 1) begin
+      // head feeder
+      if (enp[p] && hv[p]) begin
+        if (hk[p] + 1'b1 == hkl[p]) hv[p] <= 1'b0; else hk[p] <= hk[p] + 1'b1;
+      end
+      // slot timers (enabled time of the partition)
+      for (q = 0; q < 2; q = q + 1) begin
+        qs = {p[0], q[0]};
+        if (sv[qs] && enp[p]) begin
+          if (scd[qs] != 0) scd[qs] <= scd[qs] - 1'b1;
+          else if (sel[qs] + 1'b1 != sm[qs]) sel[qs] <= sel[qs] + 1'b1;
+        end
+      end
+      // drain of the older slot
+      if (row_fire[p]) begin
+        qs = {p[0], dsl[p]};
+        if (dr[p] + 1'b1 == sm[qs]) begin sv[qs] <= 1'b0; dsl[p] <= ~dsl[p]; dr[p] <= 0; done[p] <= 1'b1; end
+        else dr[p] <= dr[p] + 1'b1;
+      end
+      // launch
+      if (launch[p]) begin
+        qs = {p[0], wsl[p]};
+        pv[p] <= 1'b0; hv[p] <= 1'b1; hk[p] <= 0; hkl[p] <= pk[p]; hm[p] <= pm[p]; hac[p] <= pac[p]; hbc[p] <= pbc[p];
+        if (p == 1) hsh <= psh;
+        sv[qs] <= 1'b1; sm[qs] <= pm[p]; sn[qs] <= pn[p]; stag[qs] <= ptag[p]; scd[qs] <= pk[p] + pn[p] - 1'b1; sel[qs] <= 0;
+        wsl[p] <= ~wsl[p];
+      end
+    end
+    // ownership: taken when a first product enters the row, released when the row is drained (taking wins)
+    for (r_ = 0; r_ < R; r_ = r_ + 1) begin
+      if (tokfirst[r_] && en[(r_ >= H) ? 1 : 0]) own[r_] <= 1'b1;
+      else if ((row_fire[0] && prow0 == r_) || (row_fire[1] && prow1 == r_)) own[r_] <= 1'b0;
+    end
+  end
+  // exponent maxima of the launched job (no reset: written at launch, read only while the slot is valid)
+  integer p2, r2, c2;                        // loop variables of this block only (shared ones give Yosys conflicting drivers)
+  always @(posedge clk) begin
+    for (p2 = 0; p2 < 2; p2 = p2 + 1) if (launch[p2]) begin
+      for (r2 = 0; r2 < R; r2 = r2 + 1) sea[{p2[0], wsl[p2]}*R + r2] <= ea_max[pac[p2]*R + r2];
+      for (c2 = 0; c2 < C; c2 = c2 + 1)
+        seb[{p2[0], wsl[p2]}*C + c2] <= (p2 == 1 && !psh) ? eb_max1[pbc[p2]*C + c2] : eb_max0[pbc[p2]*C + c2];
+    end
+  end
+  // ---------------------------------------------------------------- feeders: the head's stream delayed along rows and columns
+  function [5:0] sat63; input [8:0] x; begin sat63 = (x > 9'd63) ? 6'd63 : x[5:0]; end endfunction
+  function [18:0] bundle;                    // buffer entry + block maximum -> cell operand bundle
+    input [18:0] e; input [7:0] emax;
+    reg zero;
+    begin
+      zero = (e[17:10] == 8'd0) && !e[1] && !e[0];
+      bundle = {e[18], e[17:10], sat63({1'b0, emax} - {1'b0, e[9:2]}), e[1], e[0], zero, 1'b0};
+    end
+  endfunction
+  wire [18:0] a_h [0:R-1][0:C];              // a_h[i][j]: input of cell (i, j) from the left
+  wire [18:0] b_v [0:R][0:C-1];              // b_v[i][j]: input of cell (i, j) from above
+  wire [18:0] b_o [0:R-1][0:C-1];            // b_o[i][j]: b leaving cell (i, j) downward
+  wire [18:0] cut_w [0:C-1];                 // partition 1's own B stream, injected at the cut row in SPLIT
+  wire        v_h [0:R-1][0:C];
+  wire        f_h [0:R-1][0:C];
+  wire signed [W-1:0] acc_w [0:R-1][0:C-1];
+  wire [2:0]  flg_w [0:R-1][0:C-1];
+  // row chain: {valid, element index, rows of the job, A context} as presented to row gi
+  wire        xv [0:R-1]; wire [KW:0] xk [0:R-1]; wire [RW:0] xm [0:R-1]; wire xc [0:R-1];
+  // column chains (one per partition): {valid, element index, B context}
+  wire        y0v [0:C-1]; wire [KW:0] y0k [0:C-1]; wire y0c [0:C-1];
+  wire        y1v [0:C-1]; wire [KW:0] y1k [0:C-1]; wire y1c [0:C-1]; wire y1s [0:C-1];      // partition 1 also carries `shared`
+  wire [R-1:0] rv;                           // row gi is being fed (valid and inside the job's rows)
+  wire [R-1:0] rc;                           // its A context
+  wire [R-1:0] rdeep;                        // ... by a job that also has rows in the lower half
+  wire [C-1:0] u0, u0c, u1, u1c, u1s;        // column chain stages valid, their context, shared
+  genvar gi, gj;
+  generate
+    for (gi = 0; gi < R; gi = gi + 1) begin : g_row
+      wire        pp   = mode && (gi >= H);                      // partition of the row
+      wire [RW:0] lrow = pp ? (gi - H) : gi;
+      if (gi == 0) begin : g_head
+        assign xv[gi] = hv[0]; assign xk[gi] = hk[0]; assign xm[gi] = hm[0]; assign xc[gi] = hac[0];
+      end else begin : g_stage
+        reg sv_; reg [KW:0] sk_; reg [RW:0] sm_; reg sc_;
+        always @(posedge clk or negedge rst_n) if (!rst_n) begin sv_ <= 1'b0; sk_ <= 0; sm_ <= 0; sc_ <= 1'b0; end
+          else if (mode_flush) sv_ <= 1'b0;
+          else if (en[(gi >= H) ? 1 : 0]) begin sv_ <= xv[gi-1]; sk_ <= xk[gi-1]; sm_ <= xm[gi-1]; sc_ <= xc[gi-1]; end
+        if (gi == H && PART != 0) begin : g_cut
+          assign xv[gi] = mode ? hv[1] : sv_; assign xk[gi] = mode ? hk[1] : sk_;
+          assign xm[gi] = mode ? hm[1] : sm_; assign xc[gi] = mode ? hac[1] : sc_;
+        end else begin : g_thru
+          assign xv[gi] = sv_; assign xk[gi] = sk_; assign xm[gi] = sm_; assign xc[gi] = sc_;
+        end
+      end
+      wire av = xv[gi] && (lrow < xm[gi]);
+      assign rv[gi] = av; assign rc[gi] = xc[gi]; assign rdeep[gi] = av && (xm[gi] > H);
+      assign tokfirst[gi] = av && (xk[gi] == 0);
+      assign rowconf[gi] = tokfirst[gi] && own[gi] && !((row_fire[0] && prow0 == gi) || (row_fire[1] && prow1 == gi));
+      assign a_h[gi][0] = bundle(bufA[(xc[gi]*R + gi)*KMAX + xk[gi][KW-1:0]], ea_max[xc[gi]*R + gi]);
+      assign v_h[gi][0] = av;
+      assign f_h[gi][0] = (xk[gi] == 0);
+      for (gj = 0; gj < C; gj = gj + 1) begin : g_col
+        wire [2:0] fl;
+        mx_cell #(.W(W), .S(S)) u_cell (.clk(clk), .rst_n(rst_n), .en(en[(gi >= H) ? 1 : 0]),
+          .a_in(a_h[gi][gj]), .b_in(b_v[gi][gj]), .v_in(v_h[gi][gj]), .first_in(f_h[gi][gj]),
+          .a_q(a_h[gi][gj+1]), .b_q(b_o[gi][gj]), .v_q(v_h[gi][gj+1]), .first_q(f_h[gi][gj+1]),
+          .acc(acc_w[gi][gj]), .f_nan(fl[2]), .f_pinf(fl[1]), .f_ninf(fl[0]));
+        assign flg_w[gi][gj] = fl;
+        // the partition boundary: in SPLIT the lower half takes its own B stream, in FULL the upper half's B flows through
+        assign b_v[gi+1][gj] = ((gi + 1 == H) && mode && (PART != 0)) ? cut_w[gj] : b_o[gi][gj];
+      end
+    end
+    for (gj = 0; gj < C; gj = gj + 1) begin : g_bfeed
+      if (gj == 0) begin : g_head
+        assign y0v[gj] = hv[0]; assign y0k[gj] = hk[0]; assign y0c[gj] = hbc[0];
+        assign y1v[gj] = hv[1]; assign y1k[gj] = hk[1]; assign y1c[gj] = hbc[1]; assign y1s[gj] = hsh;
+      end else begin : g_stage
+        reg s0v; reg [KW:0] s0k; reg s0c; reg s1v; reg [KW:0] s1k; reg s1c; reg s1s;
+        always @(posedge clk or negedge rst_n) if (!rst_n) begin s0v <= 1'b0; s0k <= 0; s0c <= 1'b0; end
+          else if (enp[0]) begin s0v <= y0v[gj-1]; s0k <= y0k[gj-1]; s0c <= y0c[gj-1]; end
+        always @(posedge clk or negedge rst_n) if (!rst_n) begin s1v <= 1'b0; s1k <= 0; s1c <= 1'b0; s1s <= 1'b0; end
+          else if (enp[1]) begin s1v <= y1v[gj-1]; s1k <= y1k[gj-1]; s1c <= y1c[gj-1]; s1s <= y1s[gj-1]; end
+        assign y0v[gj] = s0v; assign y0k[gj] = s0k; assign y0c[gj] = s0c;
+        assign y1v[gj] = s1v; assign y1k[gj] = s1k; assign y1c[gj] = s1c; assign y1s[gj] = s1s;
+      end
+      assign u0[gj] = y0v[gj]; assign u0c[gj] = y0c[gj]; assign u1[gj] = y1v[gj]; assign u1c[gj] = y1c[gj]; assign u1s[gj] = y1s[gj];
+      wire [18:0] top  = bundle(bufB0[(y0c[gj]*KMAX + y0k[gj][KW-1:0])*C + gj], eb_max0[y0c[gj]*C + gj]);
+      wire [18:0] cut  = y1s[gj] ? bundle(bufB0[(y1c[gj]*KMAX + y1k[gj][KW-1:0])*C + gj], eb_max0[y1c[gj]*C + gj])
+                             : bundle(bufB1[(y1c[gj]*KMAX + y1k[gj][KW-1:0])*C + gj], eb_max1[y1c[gj]*C + gj]);
+      assign b_v[0][gj] = top;
+      assign cut_w[gj] = (PART != 0) ? cut : 19'b0;
+    end
+  endgenerate
+  wire [R-1:0] lowmask = {{(R-H){1'b0}}, {H{1'b1}}};
+  assign conflict[0] = |(rowconf & (mode ? lowmask : {R{1'b1}}));
+  assign conflict[1] = mode && (|(rowconf & ~lowmask));
+  // operand contexts in use: named by a staged job, being read by a head, or still being read down the chains
+  wire [1:0] st_a0 = {pv[0] && pac[0], pv[0] && !pac[0]} | {hv[0] && hac[0], hv[0] && !hac[0]};      // partition 0's staged / head job, per context
+  wire [1:0] st_a1 = {pv[1] && pac[1], pv[1] && !pac[1]} | {hv[1] && hac[1], hv[1] && !hac[1]};
+  assign a_use[1:0] = st_a0 | {|(rv & rc & lowmask), |(rv & ~rc & lowmask)};
+  // in FULL mode the rows of the lower half belong to partition 0's job from the moment its stream enters the array, if the job
+  // has rows there: while the stream is still in the upper rows (a job with k < R / 2 has left the head by then) the lower half
+  // is not free either (phase 5.2.2, docs/52)
+  assign a_use[3:2] = (mode ? st_a1 : (st_a0 | {|(rdeep & rc & lowmask), |(rdeep & ~rc & lowmask)})) | {|(rv & rc & ~lowmask), |(rv & ~rc & ~lowmask)};
+  wire [1:0] st_b0 = {pv[0] && pbc[0], pv[0] && !pbc[0]} | {hv[0] && hbc[0], hv[0] && !hbc[0]} | {|(u0 & u0c), |(u0 & ~u0c)};
+  wire [1:0] st_b1 = {pv[1] && pbc[1], pv[1] && !pbc[1]};                                             // staged in partition 1
+  wire [1:0] rd_s1 = {|(u1 & u1s & u1c), |(u1 & u1s & ~u1c)};                                         // partition 1 reading B0 (shared)
+  wire [1:0] rd_b1 = {|(u1 & ~u1s & u1c), |(u1 & ~u1s & ~u1c)};                                       // partition 1 reading B1
+  assign b_use[1:0] = st_b0 | (psh ? st_b1 : 2'b00) | rd_s1;
+  assign b_use[3:2] = (psh ? 2'b00 : st_b1) | rd_b1;
+  // ---------------------------------------------------------------- drain: converter bank(s), two streams
+  // NCB = 1: one bank of C converters; when both partitions have a final row the bank serves one of them per cycle.
+  // NCB = 2: partition 1 has a bank of its own; both streams can be valid in one cycle and each has its own bus.
+  reg rr;
+  wire [1:0] want = {sv[slot_d1] && scd[slot_d1] == 0 && dr[1] <= sel[slot_d1], sv[slot_d0] && scd[slot_d0] == 0 && dr[0] <= sel[slot_d0]};
+  wire g = (want == 2'b11) ? rr : want[1];                     // partition granted the shared converters this cycle
+  always @(posedge clk or negedge rst_n) if (!rst_n) rr <= 1'b0; else if (|row_fire) rr <= (CARB != 0) ? g : ~g;
+  assign prow0 = dr[0];
+  assign prow1 = H + dr[1];
+  assign out_valid = (NCB == 2) ? want : {want[1] && g, want[0] && !g};
+  assign row_fire = out_valid & out_ready;
+  wire sela = (NCB == 2) ? 1'b0 : g;                           // the partition bank A serves
+  wire [1:0] slot_g = sela ? slot_d1 : slot_d0;
+  assign prow = sela ? prow1 : prow0;                          // physical row at bank A
+  assign out_row = sela ? dr[1][RW-1:0] : dr[0][RW-1:0];
+  assign out_last = (sela ? dr[1] : dr[0]) + 1'b1 == sm[slot_g];
+  assign out_tag = stag[slot_g];
+  generate
+    for (gj = 0; gj < C; gj = gj + 1) begin : g_conv
+      reg signed [W-1:0] a_sel; reg [2:0] f_sel; reg [7:0] ea_sel;
+      integer r;
+      always @* begin
+        a_sel = {W{1'b0}}; f_sel = 3'b0; ea_sel = 8'd1;
+        for (r = 0; r < R; r = r + 1) if (prow == r) begin a_sel = acc_w[r][gj]; f_sel = flg_w[r][gj]; ea_sel = sea[slot_g*R + r]; end
+      end
+      wire [7:0] eb_sel = seb[slot_g*C + gj];
+      wire signed [10:0] ebase = $signed({3'b0, ea_sel}) + $signed({3'b0, eb_sel}) - 11'sd268 - S;
+      wire [31:0] y;
+      win2f32 #(.W(W)) u_conv (.acc(a_sel), .ebase(ebase), .f_nan(f_sel[2]), .f_pinf(f_sel[1]), .f_ninf(f_sel[0]), .y(y));
+      assign out_data[gj*32 +: 32] = (gj < sn[slot_g]) ? y : 32'b0;
+    end
+    if (NCB == 2) begin : g_bank1
+      assign out1_row = dr[1][RW-1:0];
+      assign out1_last = dr[1] + 1'b1 == sm[slot_d1];
+      assign out1_tag = stag[slot_d1];
+      for (gj = 0; gj < C; gj = gj + 1) begin : g_conv1
+        reg signed [W-1:0] a_sel; reg [2:0] f_sel; reg [7:0] ea_sel;
+        integer r;
+        always @* begin
+          a_sel = {W{1'b0}}; f_sel = 3'b0; ea_sel = 8'd1;
+          for (r = H; r < R; r = r + 1) if (prow1 == r) begin a_sel = acc_w[r][gj]; f_sel = flg_w[r][gj]; ea_sel = sea[slot_d1*R + r]; end
+        end
+        wire [7:0] eb_sel = seb[slot_d1*C + gj];
+        wire signed [10:0] ebase = $signed({3'b0, ea_sel}) + $signed({3'b0, eb_sel}) - 11'sd268 - S;
+        wire [31:0] y;
+        win2f32 #(.W(W)) u_conv (.acc(a_sel), .ebase(ebase), .f_nan(f_sel[2]), .f_pinf(f_sel[1]), .f_ninf(f_sel[0]), .y(y));
+        assign out1_data[gj*32 +: 32] = (gj < sn[slot_d1]) ? y : 32'b0;
+      end
+    end else begin : g_nobank1
+      assign out1_row = out_row; assign out1_last = out_last; assign out1_tag = out_tag; assign out1_data = out_data;
+    end
+  endgenerate
+endmodule

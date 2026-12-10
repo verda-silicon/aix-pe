@@ -1,0 +1,218 @@
+{
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "solver": "Z3 version 5.5.0 - 64 bit",
+ "module": "rtl/l0/l0_warb.v",
+ "assumptions": [
+  "the bank writes in every cycle in which a client asks (a 1R1W bank that accepts every cycle)",
+  "a client that asks keeps asking until it is granted",
+  "priority levels are unconstrained and may change every cycle"
+ ],
+ "properties": [
+  "at most one client selected, and one that asks",
+  "somebody is selected whenever somebody asks",
+  "an age grows by one per waited cycle, does not wrap, and is cleared by a grant",
+  "with a wait bound WBND no age exceeds WBND + NWC - 1"
+ ],
+ "meaning": "bmc PASS: no violation within the depth from reset. induction PASS: the properties hold in every reachable state (a proof for this module under the assumptions, not for the memory system)",
+ "all_as_expected": true,
+ "results": [
+  {
+   "tag": "l0_warb NWC=3 WBND=4 AGW=4",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 4,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.8,
+   "induction": "PASS",
+   "induction_k": 9,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=4 WBND=8 AGW=5",
+   "parameters": {
+    "NWC": 4,
+    "PW": 2,
+    "WBND": 8,
+    "AGW": 5
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 1.9,
+   "induction": "PASS",
+   "induction_k": 14,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=4 WBND=16 AGW=8",
+   "parameters": {
+    "NWC": 4,
+    "PW": 2,
+    "WBND": 16,
+    "AGW": 8
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 2.7,
+   "induction": "PASS",
+   "induction_k": 22,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=3 WBND=0 AGW=4",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 0,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.5,
+   "induction": "PASS",
+   "induction_k": 5,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=2 WBND=1 AGW=3",
+   "parameters": {
+    "NWC": 2,
+    "PW": 2,
+    "WBND": 1,
+    "AGW": 3
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 5,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=4 WBND=1 AGW=4",
+   "parameters": {
+    "NWC": 4,
+    "PW": 2,
+    "WBND": 1,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 2.6,
+   "induction": "PASS",
+   "induction_k": 7,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=3 WBND=4 AGW=4, the bank may not write (no bound claimed)",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 4,
+    "AGW": 4
+   },
+   "bank_always_writes": false,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.9,
+   "induction": "PASS",
+   "induction_k": 9,
+   "induction_seconds": 0.1
+  },
+  {
+   "tag": "l0_warb NWC=2 WBND=1 AGW=3, the bank may not write (no bound claimed)",
+   "parameters": {
+    "NWC": 2,
+    "PW": 2,
+    "WBND": 1,
+    "AGW": 3
+   },
+   "bank_always_writes": false,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 5,
+   "induction_seconds": 0.0
+  },
+  {
+   "tag": "seeded bug: the age of a client is not cleared by its grant (age counter never reset) (must FAIL)",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 4,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "FAIL",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_warb: l0_warb.v:75.46-75.76 ($l0_warb.v:75$assert$107)"
+  },
+  {
+   "tag": "seeded bug: the age counter wraps instead of saturating (overflow); checked without the assumption that the bank always writes (must FAIL)",
+   "parameters": {
+    "NWC": 2,
+    "PW": 2,
+    "WBND": 1,
+    "AGW": 3
+   },
+   "bank_always_writes": false,
+   "bmc": "FAIL",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_warb: l0_warb.v:74.44-74.134 ($l0_warb.v:74$assert$94)"
+  },
+  {
+   "tag": "seeded bug: among the clients that have waited the bound the first one found wins, not the oldest (must FAIL)",
+   "parameters": {
+    "NWC": 4,
+    "PW": 2,
+    "WBND": 1,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "FAIL",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_warb: l0_warb.v:72.22-72.55 ($l0_warb.v:72$assert$158)"
+  },
+  {
+   "tag": "seeded bug: a client that has waited the bound is not promoted (starvation by a higher level) (must FAIL)",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 4,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "FAIL",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_warb: l0_warb.v:72.22-72.55 ($l0_warb.v:72$assert$100)"
+  },
+  {
+   "tag": "seeded bug: client 0 is selected whenever it asks, beside the winner (must FAIL)",
+   "parameters": {
+    "NWC": 3,
+    "PW": 2,
+    "WBND": 4,
+    "AGW": 4
+   },
+   "bank_always_writes": true,
+   "bmc": "FAIL",
+   "bmc_depth": 40,
+   "bmc_seconds": 0.0,
+   "detail": "Assert failed in l0_warb: l0_warb.v:69.5-69.49 ($l0_warb.v:69$assert$91)"
+  }
+ ]
+}

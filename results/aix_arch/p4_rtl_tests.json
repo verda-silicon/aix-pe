@@ -1,0 +1,346 @@
+{
+  "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "suites": {
+    "mx_engine": {
+      "runs": [
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "rounds": 150,
+            "seed": 1
+          },
+          "result": "PASS",
+          "summary": "tb_mx: 150 rounds, 210 jobs, 564 rows checked, 0 errors, 6482 cycles"
+        },
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "rounds": 400,
+            "seed": 99
+          },
+          "result": "PASS",
+          "summary": "tb_mx: 400 rounds, 560 jobs, 1473 rows checked, 0 errors, 16578 cycles"
+        },
+        {
+          "config": {
+            "R": 4,
+            "C": 4,
+            "KMAX": 8,
+            "rounds": 300,
+            "seed": 5
+          },
+          "result": "PASS",
+          "summary": "tb_mx: 300 rounds, 420 jobs, 700 rows checked, 0 errors, 7554 cycles"
+        },
+        {
+          "config": {
+            "R": 16,
+            "C": 16,
+            "KMAX": 32,
+            "rounds": 120,
+            "seed": 7
+          },
+          "result": "PASS",
+          "summary": "tb_mx: 120 rounds, 170 jobs, 813 rows checked, 0 errors, 9256 cycles"
+        }
+      ],
+      "mutants": [
+        "mutant [drop the truncated tail of far-below products]: detected  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 298 errors, 6482 cycles)",
+        "mutant [no partition-boundary mux (partition 1 sees partition 0's B)]: detected  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 1054 errors, 6482 cycles)",
+        "mutant [round half up instead of to even]: detected  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 28 errors, 6482 cycles)",
+        "mutant [partition 1 cells clocked by partition 0's enable (isolation)]: detected  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 929 errors, 6482 cycles)",
+        "mutant [NaN flag never set]: detected  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 122 errors, 6482 cycles)",
+        "mutant [drain arbiter starves partition 0 (still correct data: must NOT fail)]: passes (as it should)  (tb_mx: 150 rounds, 210 jobs, 564 rows checked, 0 errors, 6478 cycles)"
+      ],
+      "mutants_ok": true
+    },
+    "sem_engine": {
+      "runs": [
+        {
+          "config": {
+            "N": 16,
+            "U": 4,
+            "P": 8,
+            "PI": 2,
+            "combine": 1,
+            "banked": 0,
+            "cycles": 20000,
+            "seed": 1
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 15959 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 16,
+            "U": 4,
+            "P": 8,
+            "PI": 2,
+            "combine": 1,
+            "banked": 1,
+            "cycles": 20000,
+            "seed": 2
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 9179 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 16,
+            "U": 4,
+            "P": 8,
+            "PI": 2,
+            "combine": 0,
+            "banked": 0,
+            "cycles": 20000,
+            "seed": 3
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 15619 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 16,
+            "U": 2,
+            "P": 8,
+            "PI": 2,
+            "combine": 1,
+            "banked": 0,
+            "cycles": 20000,
+            "seed": 4
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 10344 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 64,
+            "U": 8,
+            "P": 16,
+            "PI": 2,
+            "combine": 1,
+            "banked": 0,
+            "cycles": 20000,
+            "seed": 5
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 19456 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 32,
+            "U": 8,
+            "P": 8,
+            "PI": 2,
+            "combine": 1,
+            "banked": 1,
+            "cycles": 20000,
+            "seed": 6
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 14523 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 64,
+            "U": 8,
+            "P": 8,
+            "PI": 2,
+            "combine": 1,
+            "banked": 0,
+            "cycles": 50000,
+            "seed": 7
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 50000 cycles, 49643 issues, 0 errors"
+        },
+        {
+          "config": {
+            "N": 16,
+            "U": 4,
+            "P": 8,
+            "PI": 4,
+            "combine": 1,
+            "banked": 0,
+            "cycles": 20000,
+            "seed": 9
+          },
+          "result": "PASS",
+          "summary": "tb_sem: 20000 cycles, 15464 issues, 0 errors"
+        }
+      ],
+      "mutants": [
+        "mutant [two queues may consume the same signal in one cycle (duplicate consumption)]: detected  (tb_sem: 20000 cycles, 16632 issues, 11556 errors)",
+        "mutant [issue ignores the update-port budget]: detected  (tb_sem: 20000 cycles, 16068 issues, 8912 errors)",
+        "mutant [a post and a decrement of one counter collide (lost update)]: detected  (tb_sem: 20000 cycles, 15955 issues, 7261 errors)",
+        "mutant [issue checks S != 0 instead of S >= count (premature issue)]: detected  (tb_sem: 20000 cycles, 21801 issues, 17932 errors)"
+      ],
+      "mutants_ok": true
+    },
+    "drain_fwd": {
+      "runs": [
+        {
+          "config": {
+            "C": 8,
+            "F": 4,
+            "tests": 300
+          },
+          "result": "PASS",
+          "summary": "tb_fwd: 300 tests, 3407 rows, max FIFO level 4 of 4, 11887 sink-stall cycles, 16434 cycles, 0 errors"
+        },
+        {
+          "config": {
+            "C": 8,
+            "F": 16,
+            "tests": 300
+          },
+          "result": "PASS",
+          "summary": "tb_fwd: 300 tests, 3456 rows, max FIFO level 16 of 16, 11875 sink-stall cycles, 16488 cycles, 0 errors"
+        },
+        {
+          "config": {
+            "C": 16,
+            "F": 2,
+            "tests": 300
+          },
+          "result": "PASS",
+          "summary": "tb_fwd: 300 tests, 3295 rows, max FIFO level 2 of 2, 11230 sink-stall cycles, 15646 cycles, 0 errors"
+        }
+      ],
+      "mutants": [
+        "mutant [FIFO accepts a row when full (lost row)]: detected  (tb_fwd: 200 tests, 32 rows, max FIFO level 8 of 4, 151 sink-stall cycles, 2000198 cycles, )",
+        "mutant [epilogue register overwritten while its sink is stalled]: detected  (tb_fwd: 200 tests, 20 rows, max FIFO level 1 of 4, 3 sink-stall cycles, 2000199 cycles, 40)",
+        "mutant [BF16 conversion rounds half up]: detected  (tb_fwd: 200 tests, 2264 rows, max FIFO level 4 of 4, 7682 sink-stall cycles, 10699 cycles,)",
+        "mutant [forward select ignores the partition]: detected  (tb_fwd: 200 tests, 2289 rows, max FIFO level 4 of 4, 9073 sink-stall cycles, 12109 cycles,)"
+      ],
+      "mutants_ok": true
+    },
+    "pe_top": {
+      "runs": [
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "jobs": 40,
+            "seed": 1
+          },
+          "result": "PASS",
+          "summary": "tb_pe: 141 instructions, 40 stores (170 rows) checked, 61 loads, 1911 cycles, both partitions busy 54 cycles, 979 sink-stall cycles, 0 errors"
+        },
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "jobs": 60,
+            "seed": 2
+          },
+          "result": "PASS",
+          "summary": "tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 2414 cycles, both partitions busy 6 cycles, 1205 sink-stall cycles, 0 errors"
+        },
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "jobs": 40,
+            "seed": 0
+          },
+          "result": "PASS",
+          "summary": "tb_pe: 141 instructions, 40 stores (170 rows) checked, 61 loads, 1839 cycles, both partitions busy 63 cycles, 0 sink-stall cycles, 0 errors"
+        },
+        {
+          "config": {
+            "R": 4,
+            "C": 4,
+            "KMAX": 8,
+            "jobs": 60,
+            "seed": 3
+          },
+          "result": "PASS",
+          "summary": "tb_pe: 214 instructions, 60 stores (139 rows) checked, 94 loads, 1696 cycles, both partitions busy 2 cycles, 830 sink-stall cycles, 0 errors"
+        },
+        {
+          "config": {
+            "R": 8,
+            "C": 8,
+            "KMAX": 16,
+            "jobs": 120,
+            "seed": 4
+          },
+          "result": "PASS",
+          "summary": "tb_pe: 422 instructions, 120 stores (515 rows) checked, 182 loads, 6618 cycles, both partitions busy 93 cycles, 3293 sink-stall cycles, 0 errors"
+        }
+      ],
+      "mutants": [
+        "mutant [instructions issue without waiting for their Pres]: detected  (tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 1920 cycles, both partitions busy 0)",
+        "mutant [Post when the array finishes, before the last row reaches its sink]: detected  (tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 2269 cycles, both partitions busy 1)",
+        "mutant [no FULL / SPLIT exclusion]: detected  (tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 2303 cycles, both partitions busy 1)",
+        "mutant [partition 1 rows written to partition 0's destination]: detected  (tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 2414 cycles, both partitions busy 6)",
+        "mutant [load-port arbiter prefers partition 1 (still correct: must NOT fail)]: passes (as it should)  (tb_pe: 213 instructions, 60 stores (244 rows) checked, 93 loads, 2384 cycles, both partitions busy 9)"
+      ],
+      "mutants_ok": true
+    }
+  },
+  "mx_job_cycles": {
+    "jobs": 16,
+    "formula": "(k + m + n - 2) + m + 1",
+    "max_abs_diff": 0,
+    "samples": [
+      {
+        "m": 8,
+        "k": 16,
+        "n": 8,
+        "rtl_cycles": 39
+      },
+      {
+        "m": 8,
+        "k": 3,
+        "n": 3,
+        "rtl_cycles": 21
+      },
+      {
+        "m": 8,
+        "k": 13,
+        "n": 4,
+        "rtl_cycles": 32
+      },
+      {
+        "m": 3,
+        "k": 11,
+        "n": 8,
+        "rtl_cycles": 24
+      },
+      {
+        "m": 2,
+        "k": 15,
+        "n": 3,
+        "rtl_cycles": 21
+      },
+      {
+        "m": 1,
+        "k": 11,
+        "n": 7,
+        "rtl_cycles": 19
+      },
+      {
+        "m": 4,
+        "k": 12,
+        "n": 7,
+        "rtl_cycles": 26
+      },
+      {
+        "m": 2,
+        "k": 8,
+        "n": 4,
+        "rtl_cycles": 15
+      }
+    ]
+  },
+  "all_pass": true
+}

@@ -1,0 +1,1 @@
+../../tests/regression/aix_arch/p523.py

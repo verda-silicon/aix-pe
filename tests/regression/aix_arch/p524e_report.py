@@ -1,0 +1,791 @@
+#!/usr/bin/env python3
+"""Phase 5.2.4e report generator (docs/58): everything from the saved data, no simulation.
+
+    python3 tb/p524e_report.py    reads results/phase5_2_4e/{analytical_screening.csv.gz, cycle_dse_results.csv.gz, pareto_frontier.csv, rtl_selection.json,
+                                  rtl_validation.csv, workloads/**, *_summary.json, rtl_tests.json, earlier_phases.json}
+                                  writes analysis.md, report.html, plots/*.svg, traces/*.json, profiling_manifest.json
+
+Deterministic; no third-party packages. Evidence labels as in the brief.
+"""
+from __future__ import annotations
+
+import csv, gzip, hashlib, html, json, math, os, re, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(__file__))
+import p521_report as P1  # noqa: E402
+import p521_svg as G  # noqa: E402
+import p522_report as R2  # noqa: E402
+import p524a_report as R4  # noqa: E402
+import p524b_report as R5  # noqa: E402
+import p524e as E  # noqa: E402
+from p521_svg import Svg, Plot  # noqa: E402
+
+OUT = E.OUT
+Doc = P1.Doc
+pct, sgn = P1.pct, R2.sgn
+bits = lambda v: bin(int(v)).count("1")
+S = list(E.SCEN)
+SN = {"full_fresh": "FULL fresh", "full_resident": "FULL resident weights", "split_fresh": "SPLIT fresh", "split_shared": "SPLIT shared weights", "fresh_reads": "FULL fresh + independent unary",
+      "resident_stores": "FULL resident + stores", "resident_post": "FULL resident + unary on results", "fresh_post2": "FULL fresh + binary on results", "split_post": "SPLIT fresh + unary on results",
+      "chain_mvm": "matrix-vector-matrix chain", "asym_irregular": "asymmetric SPLIT + irregular reductions", "mixed_bursty": "mixed residency + bursty binary, bursty link"}
+ORGN = {"b4x64": "4 x 64", "b8x64": "8 x 64"}
+REPN = {"baseline": "baseline (validated defaults)", "minimum_cost": "minimum cost", "economy": "economy (within 15 %)", "balanced": "balanced (within 2 %)", "maximum_performance": "maximum performance", "robust": "robust"}
+N = lambda v, nd=0: "n/a" if v is None else f"{v:,.{nd}f}"
+P = lambda v, nd=1: sgn(v, nd)
+
+
+def adesc(a):
+    return (f"{ORGN[a['org']]}, DMA {a['rate']} B/c, buffer {a['buf']:,} B, {16 * a['vl']} lanes, FIFO {a['F']}, read {E.NAMES['rarb'][a['rarb']]}, write {E.NAMES['warb'][a['warb']]}"
+            + ("" if a["place"] == "inter" else ", vector regions in the upper banks") + ("" if a["cv"] == "shared" else ", converter staying") + ("" if a["sched"] == "double" else f", {a['sched']} schedule"))
+
+
+class Run(R5.Run):
+    def __init__(self, d):
+        super().__init__(d)
+        self.gv, self.dse, self.waits, self.fifo = self.s["gvu"], self.s["dse"], self.s["waits"], self.s["fifo"]
+        self.on = self.gv["active"]
+        self.cid = self.config["configuration_id"]
+        self._gtx = None
+
+    @property
+    def gtx(self):
+        if self._gtx is None:
+            self._gtx = self._gz("gvu_transactions.csv.gz") if self.on else []
+        return self._gtx
+
+
+def load_runs():
+    D = {}
+    for dp, dn, fn in sorted(os.walk(os.path.join(OUT, "workloads"))):
+        if "config.json" in fn:
+            r = Run(dp)
+            D[r.cid] = r
+    return D
+
+
+def scatter(title, pts, xl, yl, legend, diag=False, logx=False):
+    """pts: [(x, y, colour, tip, radius)]"""
+    s = Svg(1000, 380, title)
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    x0, x1 = min(xs), max(xs); y0, y1 = min(ys), max(ys)
+    if diag:
+        x0 = y0 = 0; x1 = y1 = max(x1, y1) * 1.04
+    else:
+        x0, x1 = x0 - 0.04 * (x1 - x0), x1 + 0.04 * (x1 - x0); y0, y1 = y0 - 0.06 * (y1 - y0), y1 + 0.06 * (y1 - y0)
+    pl = Plot(s, 78, 34, 760, 280, (x0, x1), (y0, y1))
+    pl.yaxis(n=5, label=yl); pl.xaxis(label=xl, n=7)
+    if diag:
+        s.line(pl.X(0), pl.Y(0), pl.X(x1), pl.Y(x1), "ink2", 1, "4 3")
+    for x, y, col, tip, r in sorted(pts, key=lambda p: -p[4] if p[4] < 4 else p[4]):
+        s.dot(pl.X(x), pl.Y(y), col, tip, r=r)
+    s.legend(78, 14, legend, gap=14)
+    return s
+
+
+def build():
+    d = Doc()
+    rd = lambda n: json.load(open(os.path.join(OUT, n))) if os.path.exists(os.path.join(OUT, n)) else None
+    X = dict(SC=rd("screening_summary.json"), V1=rd("screening_rule_test_v1.json"), EX=rd("exploration_summary.json"), SEL=rd("rtl_selection.json"), VS=rd("validation_summary.json"), RT=rd("rtl_tests.json"), EP=rd("earlier_phases.json"))
+    X["R"] = E.load_results()
+    X["by"] = {r["config_id"]: r for r in X["R"]}
+    X["scr"] = list(csv.DictReader(gzip.open(os.path.join(OUT, "analytical_screening.csv.gz"), "rt")))
+    X["V"] = list(csv.DictReader(open(os.path.join(OUT, "rtl_validation.csv"))))
+    X["PF"] = list(csv.DictReader(open(os.path.join(OUT, "pareto_frontier.csv"))))
+    X["D"] = load_runs()
+    d.h(1, "AIX v2 Phase 5.2.4e: Hierarchical Design Space Exploration of the Concurrent L0 Memory Traffic")
+    d.p("Generated by `tb/p524e_report.py` from the saved results of the three stages under `results/phase5_2_4e/`. Method and definitions: `docs/58-phase524e-concurrent-l0-dse.md`; the review's brief: `docs/00j-phase524e-review-comments.md`. "
+        "Evidence labels: **ANALYTICAL** (stage 1, bounds and requirements), **CYCLE_SIMULATED** (stage 2, the control-only cycle model), **RTL_SIMULATED** (stage 3, Verilator), **TRACE_DERIVED**, **SYNTHESIZED** (Yosys generic gates of "
+        "earlier phases, used as cost proxies). All clients of L0 are active together: the operand feeder, the result writer, the DMA executing a compiler-generated schedule, and the synthetic vector-unit client. "
+        "The vector-unit client is synthetic and its width is a memory-traffic parameter, not evidence of vector arithmetic throughput. Cost figures are generic gate equivalents and storage bits: they are not silicon area or power. "
+        "The exploration runs at 16x16 (the target organisation scaled by four in bytes; rates and buffer sizes are given at the target); selected points are repeated at the 64x64 target. Nothing is frozen by this report.")
+    sections(d, X)
+    return d, X
+
+
+def sections(d, X):
+    R, by, EX, SC, SEL, VS, V, PF, RT, EP, D = X["R"], X["by"], X["EX"], X["SC"], X["SEL"], X["VS"], X["V"], X["PF"], X["RT"], X["EP"], X["D"]
+    g = lambda a, sn, **so: by.get(E.cid(a, E.scen(sn, **so)))
+    A = E.arch
+    reps = {n: v["arch"] for n, v in EX["representative"].items()}
+    rv = EX["representative"]
+    size = E.space_size()
+    nrtl = len(V)
+    eq = sum(int(r["all_equal"] or 0) for r in V)
+    held = [r for r in V if r["held_out"] == "1"]
+    tgt = [r for r in V if r["scale"] == "64x64"]
+    base, bal, rob, mx, eco, mc = (rv[k] for k in ("baseline", "balanced", "robust", "maximum_performance", "economy", "minimum_cost"))
+    cyc = lambda a, sn: g(a, sn)["cycles"]
+    # ------------------------------------------------------------ summary
+    d.h(2, "Engineering summary")
+    rtl16 = VS["rtl_wall_seconds_mean_16x16"]
+    exh = size["considered_configurations"] * rtl16
+    spent = SC["runtime_s"] + EX["runtime_s"] + VS["runtime_s"]
+    ncl = SC["classes"]
+    b4 = min((r for r in PF if r["org"] == "b4x64"), key=lambda r: float(r["perf_geomean"]), default=None)
+    b8 = min((r for r in PF if r["org"] == "b8x64"), key=lambda r: float(r["perf_geomean"]), default=None)
+    L = [
+        f"**Counts.** {size['considered_configurations']:,} configurations in the space (ten parameters, twelve scenarios and their arrival, link and launch-offset variants); {size['screened_configurations']:,} screened analytically "
+        f"({ncl['structurally infeasible']:,} structurally infeasible and rejected, {ncl['feasible, cannot sustain the reference throughput']:,} that a bound shows cannot sustain the reference throughput, "
+        f"{ncl['potentially dominated']:,} potentially dominated); {EX['evaluated']:,} simulated with the cycle model; {nrtl} validated in RTL. Runtimes: screening {N(SC['runtime_s'])} s, cycle-model exploration {N(EX['runtime_s'])} s "
+        f"({N(EX['model_cpu_seconds'])} CPU-seconds), RTL validation {N(VS['runtime_s'])} s. Simulating the whole space in RTL at the measured {N(rtl16, 2)} s per 16x16 run would take about {N(exh / 86400)} CPU-days before any build; "
+        f"the three stages took {N(spent / 60)} minutes (section 9).",
+        f"**RTL validation.** {nrtl} RTL runs chosen by category, {sum(int(r['rtl_passed']) for r in V)} pass with every L0 word checked at the end; {eq} equal the cycle model's committed prediction in total cycles, every tile's compute start, "
+        f"drain start, drain end and completion, every DMA transfer's and vector operation's completion, reads and writes per bank, FIFO and ingress-buffer high-water marks and the wait counters, the {sum(int(r['all_equal'] or 0) for r in held)} of "
+        f"{len(held)} held-out configurations and the {sum(int(r['all_equal'] or 0) for r in tgt)} of {len(tgt)} runs at the 64x64 target included. No starvation and no deadlock in any of the {EX['evaluated']:,} model runs or {nrtl} RTL runs "
+        "(limits: section 8).",
+        "**The analytical screening was itself tested, and one part of it was wrong.** " + (f"Its first dominance rules (a DMA rate, an ingress buffer or a FIFO depth above an analytic requirement is surplus) were refuted by cycle simulation in "
+            f"{X['V1']['outcome']['counterpart_slower_by_more_than_half_percent']} of {X['V1']['outcome']['pairs']} sampled pairs; they were withdrawn or replaced, and the corrected rule held in all {EX['dominance_sample']['pairs']} "
+            f"pairs of a new sample. Every lower bound of the screening is at or below the simulated cycles on the {EX['bound_check']['configurations_with_a_screening_bound']:,} configurations that have both "
+            f"({EX['bound_check']['bound_above_simulated_cycles']} violations). " if X["V1"] else "") + "(section 2)",
+        "**Eight banks, because of writes as much as reads.** " + (f"With fresh operands the DMA and the result writer together use the write ports of four banks almost fully; at 256 B/cycle a SPLIT workload takes {N(cyc(A(rate=256), 'split_fresh'))} "
+            f"cycles on four banks and {N(cyc(A(rate=256, org='b8x64'), 'split_fresh'))} on eight. Over the twelve scenarios the best four-bank architecture found is {P(float(b4['perf_geomean']) - 1)} from the best in geometric mean and "
+            f"{P(float(b4['perf_worst']) - 1)} in its worst scenario; the best eight-bank one {P(float(b8['perf_geomean']) - 1)} and {P(float(b8['perf_worst']) - 1)}. " if b4 and b8 else "") + "(sections 3 and 4)",
+        "**More DMA bandwidth can make a run slower.** " + (f"With a vector unit in the result path on four banks, raising the link from 128 to 256 B/cycle takes binary post-processing from {N(cyc(A(rate=128), 'fresh_post2'))} to "
+            f"{N(cyc(A(rate=256), 'fresh_post2'))} cycles: the DMA writes ahead of the vector unit, the vector unit's results wait for banks, the result regions are released late and the matrix waits. On eight banks the same step goes from "
+            f"{N(cyc(A(rate=128, org='b8x64'), 'fresh_post2'))} to {N(cyc(A(rate=256, org='b8x64'), 'fresh_post2'))}. " if g(A(rate=256), "fresh_post2") else "") + "The write priority between the DMA and the vector unit matters; it was fixed in this phase (section 3).",
+        "**Result FIFO: four rows with result-first writes; depth matters only if the result writer is not first.** " + (f"With the result writer first every depth from 2 to 32 gives the same cycles in all twelve scenarios at the baseline. "
+            f"With round-robin writes the DMA gets banks during result bursts (fresh FULL: {N(cyc(A(warb=1), 'full_fresh'))} against {N(cyc(A(), 'full_fresh'))} cycles) but stores then take them from the results "
+            f"({N(cyc(A(warb=1), 'resident_stores'))} against {N(cyc(A(), 'resident_stores'))}). FIFO-aware writes with 16 rows get both ({N(cyc(A(warb=3, F=16), 'full_fresh'))} and {N(cyc(A(warb=3, F=16), 'resident_stores'))}). "
+            if g(A(warb=3, F=16), "full_fresh") else "") + "(section 3)",
+        "**The DMA ingress buffer is for bursts, and its size follows a formula.** " + (f"With a steady link every size from 256 bytes to 16 KiB gives the same cycles. With a link that delivers in bursts (four times the rate for a quarter of the time) "
+            f"at 128 B/cycle: {N(cyc(A(buf=256), 'mixed_bursty'))} cycles with 256 bytes, {N(cyc(A(buf=4096), 'mixed_bursty'))} with 4 KiB, {N(cyc(A(buf=8192), 'mixed_bursty'))} with 8 KiB and no further gain; the analytic requirement is "
+            f"{N((4 * 128 - 128) * 16)} bytes. A buffer cannot repair a link that is too slow on average. " if g(A(buf=8192), "mixed_bursty") else "") + "(section 3)",
+        "**Representative points** (twelve scenarios; cycles against the best configuration found per scenario, geometric mean / worst; cost proxy): " + "; ".join(
+            f"{REPN[k]}: {adesc(rv[k]['arch'])}: {P(rv[k]['perf_geomean'] - 1)} / {P(rv[k]['perf_worst'] - 1)}, {N(rv[k]['total_ge'] / 1000)}k GE" for k in ("baseline", "minimum_cost", "economy", "balanced", "maximum_performance", "robust")) +
+        f". Against the baseline the balanced point needs {P(bal['perf_geomean'] / base['perf_geomean'] - 1)} cycles in geometric mean for {P(bal['total_ge'] / base['total_ge'] - 1)} of the cost proxy (section 4).",
+        "**Recommendation (section 11), none of it a freeze:** eight 64-byte 1R1W banks; a four-row result FIFO with the result writer first; a DMA link of 256 B/cycle with an ingress buffer sized for the link's burst (48 x rate bytes for "
+        "the burst pattern used here: 12 KiB at 256 B/cycle; 256 bytes for a steady link); 64 FP32 lane-equivalents of vector memory traffic where the vector unit consumes results; alternating read arbitration; double-buffered DMA prefetch chosen by the compiler; "
+        "the single converter (its arbitration is indifferent with DMA-fed operands). Open: the write priority between the DMA and the vector unit, direct matrix-vector forwarding, physical cost.",
+    ]
+    d.ul(L)
+    # ------------------------------------------------------------ 1
+    d.h(2, "1. Method: three stages")
+    d.ul([
+        f"**The space.** Primary architecture parameters: " + "; ".join(f"`{k}` {json.dumps(E.SPACE[k])}" for k in ("org", "rate", "buf", "vl", "F", "sched", "place")) + ". Arbitration and scheduling: " +
+        "; ".join(f"`{k}` {json.dumps([E.NAMES[k][v] for v in E.SPACE[k]])}" for k in ("rarb", "warb", "cv")) + "; vector arrival pattern (continuous, periodic, bursty, irregular); DMA link (steady, bursty); launch offset of the partitions. "
+        f"L0 capacity is fixed (256 KiB at the target). The baseline is the validated default of phases 5.2.3 to 5.2.4d: {adesc(E.BASE)}. `dse_config.yaml` has the definition.",
+        "**Scenarios** (each with every client that applies active): " + "; ".join(f"`{k}`: {v[4]}" for k, v in E.SCEN.items()) + ".",
+        "**Stage 1, analytical screening** of every primary architecture point on every scenario: structural feasibility from the real layout and schedule generators; lower bounds on the cycles (bytes over the effective DMA rate, words per "
+        "bank against one access per bank and cycle, serial vector operations against the result rate, chain latency); requirements (ingress buffer for the link's burst by the cumulative arrival and service model, worst-case FIFO backlog); "
+        "five classes. Nothing is rejected for its instantaneous peak demand.",
+        "**Stage 2, cycle-model exploration**: the baseline; one factor at a time; the nine prioritized interactions as full grids; a sensitivity ranking from which a reduced factorial over the sensitive parameters is built (all twelve "
+        "scenarios per architecture); three rounds of refinement on and off the grid around the frontier; robustness variants; a sample of the screened-out points; a recheck of the parameters called insensitive; the 64x64 target.",
+        "**Stage 3, RTL validation** of a selection by category, with the model's predictions committed first.",
+        "**Mechanisms added for this phase** (all non-default parameters): bounded-priority read arbitration (the feeder first, but a vector-unit word that has waited a bound of cycles for a bank goes first), FIFO-aware write arbitration "
+        "(round robin, but the result writer first once the result FIFO is half full), a bursty DMA link, placement of the vector regions in a bank group, vector arrival patterns.",
+        "**Not built**: a layout that puts operands and vector tiles in disjoint banks under the DMA's slot scheme; a write priority that puts the vector unit above the DMA; direct matrix-to-vector forwarding.",
+    ])
+    # ------------------------------------------------------------ 2 screening
+    d.h(2, "2. Stage 1: analytical screening")
+    scr = X["scr"]
+    hdr = ["Scenario", "Reference cycles"] + [E.CLASSES[c] for c in (1, 2, 3, 4, 5)] + ["Binding bounds (configurations)"]
+    rws = []
+    for sn in S:
+        rr = [r for r in scr if r["scenario"] == sn]
+        bb = {}
+        for r in rr:
+            if r["screen_class"] == "2":
+                bb[r["binding_constraint"]] = bb.get(r["binding_constraint"], 0) + 1
+        rws.append([SN[sn], N(SC["reference_cycles"][sn])] + [N(sum(1 for r in rr if r["screen_class"] == str(c))) for c in (1, 2, 3, 4, 5)] + [", ".join(f"{k.replace('_', ' ')} {v:,}" for k, v in sorted(bb.items(), key=lambda kv: -kv[1]))])
+    d.table(hdr, rws, f"Classes of the {len(scr):,} screened configurations (5,040 architecture points per scenario). The reference is the workload with every resource at its largest and no vector traffic [CYCLE_SIMULATED]; "
+            "class 2 means a lower bound is more than 5 % above it.", "ANALYTICAL")
+    inf = {}
+    for r in scr:
+        if r["screen_class"] == "1":
+            inf[(r["scenario"], r["sched"], r["place"], r["org"], r["reason"])] = inf.get((r["scenario"], r["sched"], r["place"], r["org"], r["reason"]), 0) + 1
+    d.table(["Scenario", "Schedule", "Vector placement", "Organisation", "Reason", "Configurations rejected"], [[SN[k[0]], k[1], k[2], ORGN[k[3]], k[4], N(v)] for k, v in sorted(inf.items())],
+            "The structurally infeasible configurations: the layout generator or the region allocation fails. These are the only rejections.", "ANALYTICAL")
+    if X["V1"]:
+        o = X["V1"]["outcome"]; ds = EX["dominance_sample"]
+        w = sorted([x for x in X["V1"]["pairs"] if x["counterpart_slower_by"] is not None], key=lambda x: -x["counterpart_slower_by"])[:5]
+        d.table(["Scenario", "Called surplus by the first rules", "Cheaper counterpart", "Cycles", "Cycles of the counterpart", "Counterpart slower by"],
+                [[SN[x["scenario"]], x["dominated"], x["counterpart"], N(x["cycles_dominated"]), N(x["cycles_counterpart"]), P(x["counterpart_slower_by"])] for x in w],
+                "The five worst of the pairs that refuted the first dominance rules.", "ANALYTICAL against CYCLE_SIMULATED")
+        d.p(f"Reading. (1) **Rejections are structural only**: " + ", ".join(sorted({k[4] for k in inf})) + f". (2) **Bounds are valid and loose.** No bound exceeds the simulated cycles ({EX['bound_check']['bound_above_simulated_cycles']} of "
+            f"{EX['bound_check']['configurations_with_a_screening_bound']:,}). They say which configurations cannot reach the reference (a slow link above all) but not how close a configuration gets. (3) **The first dominance rules failed.** "
+            f"Tested on {o['pairs']} sampled pairs, the cheaper counterpart was slower by more than 0.5 % in {o['counterpart_slower_by_more_than_half_percent']} and faster in {o['counterpart_faster_by_more_than_half_percent']}. "
+            "Two reasons: the bytes-over-rate bound is not tight (the DMA also waits for free regions and for banks, so a rate that the bound calls sufficient is not), and an ingress buffer carries link credit across those waits even on a "
+            f"steady link. The rate and buffer rules were withdrawn; the FIFO rule was replaced by one that holds for any policy (deeper than the rows that can drain together). The corrected rule was tested on {ds['pairs']} new pairs: "
+            f"{ds['counterpart_slower_by_more_than_half_percent']} slower, {ds['counterpart_faster_by_more_than_half_percent']} faster. (4) Consequently the screening removes little: its value is the bounds, the requirements "
+            "(section 3 uses the ingress-buffer formula) and the classes that say where cycle simulation is needed. The reduction of the search comes from stage 2's sampling.")
+    # ------------------------------------------------------------ 3 exploration
+    d.h(2, "3. Stage 2: sensitivities and interactions")
+    sens = EX["sensitivity"]
+    fac = EX["factorial"]
+    d.table(["Parameter", "Largest effect on cycles, one factor at a time", "Largest effect on vector words per cycle", "Called sensitive", "In the reduced factorial", "Values in the factorial", "Effect when rechecked at other architectures"],
+            [[k, pct(v["cycles"]), pct(v["vector_words_per_cycle"]), "yes" if v["sensitive"] else "no", "yes" if k in fac["parameters"] else ("dropped for the budget" if k in fac["dropped_for_budget"] else "no"),
+              json.dumps(fac["values"].get(k, [fac["fixed"].get(k)])), pct(EX["insensitive_parameters_rechecked_at_other_architectures"][k]) if k in EX["insensitive_parameters_rechecked_at_other_architectures"] else ""] for k, v in sens.items()],
+            f"Sensitivity of the twelve scenarios to each parameter around the baseline (largest spread over a parameter's values in any scenario), and the reduced factorial built from it: {fac['architectures']:,} architectures on twelve "
+            f"scenarios, {fac['skipped_as_infeasible']:,} runs skipped as structurally infeasible.", "CYCLE_SIMULATED")
+    hdr = ["Parameter", "Value"] + [SN[sn] for sn in S]
+    rws = []
+    for k in E.AKEYS:
+        for v in E.SPACE[k]:
+            rr = [g(A(**{k: v}), sn) for sn in S]
+            rws.append([k, E.NAMES.get(k, {}).get(v, v)] + [("" if r is None else N(r["cycles"]) if r["status"] == "ok" else r["status"]) for r in rr])
+    d.table(hdr, rws, "One factor at a time around the baseline: total cycles per scenario (16x16 scale).", "CYCLE_SIMULATED")
+
+    def grid(k1, k2, sn, key="cycles", nd=0, **fx):
+        return [[E.NAMES.get(k1, {}).get(v1, v1)] + [(N(g(A(**dict(fx, **{k1: v1, k2: v2})), sn)[key], nd) if g(A(**dict(fx, **{k1: v1, k2: v2})), sn) and g(A(**dict(fx, **{k1: v1, k2: v2})), sn)["status"] == "ok" else "") for v2 in E.SPACE[k2]]
+                for v1 in E.SPACE[k1]]
+
+    # 3.1 banks x vector width
+    d.h(3, "3.1 Bank count x vector width")
+    hdr = ["Scenario", "Banks"] + [f"{16 * v} lanes: cycles" for v in E.SPACE["vl"]] + [f"{16 * v} lanes: vector words/cycle" for v in E.SPACE["vl"]]
+    rws = []
+    for sn in ("fresh_reads", "resident_stores", "resident_post", "fresh_post2", "split_post", "chain_mvm"):
+        for o in E.SPACE["org"]:
+            rr = [g(A(org=o, vl=v), sn) for v in E.SPACE["vl"]]
+            rws.append([SN[sn], ORGN[o]] + [N(r["cycles"]) for r in rr] + [N(r["gvu_words_per_cycle"], 2) for r in rr])
+    d.table(hdr, rws, "Total cycles and useful vector words (read and written) per cycle against the synthetic vector width, on four and eight banks.", "CYCLE_SIMULATED")
+    ser = [(f"{SN[sn]}, {ORGN[o]}", col, [g(A(org=o, vl=v), sn)["gvu_words_per_cycle"] for v in E.SPACE["vl"]]) for (sn, o), col in zip((("fresh_reads", "b4x64"), ("fresh_reads", "b8x64"), ("resident_post", "b4x64"), ("resident_post", "b8x64"), ("fresh_post2", "b8x64")),
+                                                                                                                                         ("m0", "m2", "result", "acc", "m1"))]
+    d.fig("01_vector_width", R2.lines_chart("Vector width against useful vector throughput", ["16", "32", "64"], ser, "vector words per cycle", xlabel="synthetic vector width, FP32 lane-equivalents"),
+          "Useful vector words per cycle (read and written) by vector width. Width is a memory-traffic parameter of the synthetic client.", "CYCLE_SIMULATED")
+    # 3.2 banks x dma rate
+    d.h(3, "3.2 Bank count x DMA bandwidth")
+    hdr = ["Scenario", "Banks"] + [f"{r_} B/cycle" for r_ in E.SPACE["rate"]]
+    rws = []
+    for sn in S:
+        for o in E.SPACE["org"]:
+            rws.append([SN[sn], ORGN[o]] + [N(g(A(org=o, rate=r_), sn)["cycles"]) for r_ in E.SPACE["rate"]])
+    d.table(hdr, rws, "Total cycles against the DMA link rate on four and eight banks (everything else at the baseline).", "CYCLE_SIMULATED")
+    xs = [str(r_) for r_ in E.SPACE["rate"]]
+    ser = [(f"{SN[sn]}, {ORGN[o]}", col, [g(A(org=o, rate=r_), sn)["cycles"] for r_ in E.SPACE["rate"]]) for (sn, o), col in zip((("full_fresh", "b4x64"), ("full_fresh", "b8x64"), ("fresh_post2", "b4x64"), ("fresh_post2", "b8x64"), ("resident_post", "b4x64")),
+                                                                                                                             ("m0", "m2", "result", "acc", "m1"))]
+    d.fig("02_dma_rate", R2.lines_chart("DMA bandwidth against total cycles, four and eight banks", xs, ser, "cycles", xlabel="DMA link, bytes per cycle at the target"),
+          "More link bandwidth helps the DMA-limited workloads until the write ports of four banks are full; with a vector unit in the result path it can hurt.", "CYCLE_SIMULATED")
+    ser = [(ORGN[o], col, [g(A(org=o, rate=256), sn)["cycles"] / SC["reference_cycles"][sn] for sn in S]) for o, col in (("b4x64", "m0"), ("b8x64", "m2"))]
+    d.fig("03_bank_count", R2.group_bars("Bank count against concurrent throughput: cycles at 256 B/cycle relative to the scenario's reference", [SN[sn].replace("FULL ", "F ").replace("SPLIT ", "S ")[:22] for sn in S], ser, "cycles / reference", nd=2),
+          "Each scenario at a 256 B/cycle link on four and eight banks, relative to its reference (the workload with every resource at its largest and no vector traffic).", "CYCLE_SIMULATED")
+    fr4, fr8 = g(A(rate=256), "full_fresh"), g(A(rate=256, org="b8x64"), "full_fresh")
+    wsh = max(float(r["busiest_bank_write_share"]) for r in scr if r["scenario"] == "full_fresh" and r["org"] == "b4x64" and r["screen_class"] != "1")
+    wsh8 = max(float(r["busiest_bank_write_share"]) for r in scr if r["scenario"] == "full_fresh" and r["org"] == "b8x64" and r["screen_class"] != "1")
+    nm = [(sn, o) for sn in S for o in E.SPACE["org"] if any(g(A(org=o, rate=E.SPACE["rate"][i + 1]), sn)["cycles"] > 1.01 * g(A(org=o, rate=E.SPACE["rate"][i]), sn)["cycles"] for i in range(3))]
+    d.p(f"Reading. (1) **Write ports.** At its reference speed a fresh FULL workload writes {pct(wsh)} of the write slots of the busiest of four banks (results and refill together) and {pct(wsh8)} of eight [ANALYTICAL]. That is why four banks "
+        f"stop gaining from link bandwidth ({N(fr4['cycles'])} cycles at 256 B/cycle against {N(fr8['cycles'])} on eight) and why the SPLIT workloads, whose refill is twice a FULL workload's per round, gain most from eight banks. "
+        f"(2) **Non-monotonic in the link rate**: in " + ", ".join(f"{SN[sn]} on {ORGN[o]}" for sn, o in nm) + " a faster link gives more cycles. All are scenarios with a vector unit that writes: the DMA has write priority over it, a faster DMA "
+        "takes more write slots, the vector unit's words wait, its operations finish later, result regions are released later and tiles wait. On four banks the effect is large; on eight it is small or absent. The remedy is a priority "
+        "question (the vector unit's writes in the result path ahead of the refill), not a bandwidth question; that priority was not built.")
+    # 3.3 FIFO x write arbitration
+    d.h(3, "3.3 Result FIFO depth x write arbitration")
+    hdr = ["Scenario", "Write arbitration"] + [f"{f} rows" for f in E.SPACE["F"]]
+    rws = []
+    for sn in ("full_fresh", "split_fresh", "resident_stores", "fresh_post2", "mixed_bursty", "fresh_reads"):
+        for w in E.SPACE["warb"]:
+            rws.append([SN[sn], E.NAMES["warb"][w]] + [N(g(A(F=f, warb=w), sn)["cycles"]) for f in E.SPACE["F"]])
+    d.table(hdr, rws, "Total cycles against the result FIFO depth under the three write arbitrations.", "CYCLE_SIMULATED")
+    xs = [str(f) for f in E.SPACE["F"]]
+    ser = [(f"{SN[sn]}, {E.NAMES['warb'][w]}", col, [g(A(F=f, warb=w), sn)["cycles"] for f in E.SPACE["F"]]) for (sn, w), col in zip((("full_fresh", 0), ("full_fresh", 1), ("full_fresh", 3), ("resident_stores", 1), ("resident_stores", 3)), ("m0", "m2", "result", "acc", "m1"))]
+    d.fig("04_fifo_depth", R2.lines_chart("Result FIFO depth against total cycles", xs, ser, "cycles", xlabel="result FIFO depth, rows"),
+          "With the result writer first the depth does not matter. Round robin trades result bursts against the other writers; FIFO-aware arbitration needs a deep FIFO to give the others room.", "CYCLE_SIMULATED")
+    fmax = max(r["fifo_max"] or 0 for r in R if r["warb"] == 0 and r["status"] == "ok")
+    d.p(f"Reading. (1) **Result first**: the FIFO never holds more than {fmax} row(s) in any of the {sum(1 for r in R if r['warb'] == 0):,} result-first runs of this stage; any depth from 2 is equivalent, as in phase 5.2.4c without backpressure. "
+        f"(2) **Round robin** gives the DMA and the vector unit banks during result bursts: the DMA-limited workloads gain ({N(cyc(A(warb=1), 'full_fresh'))} against {N(cyc(A(), 'full_fresh'))} cycles on fresh FULL tiles), while a "
+        f"continuous store now takes banks from the results ({N(cyc(A(warb=1, F=2), 'resident_stores'))} cycles with 2 rows, {N(cyc(A(warb=1, F=32), 'resident_stores'))} with 32, against {N(cyc(A(), 'resident_stores'))}): there the FIFO "
+        f"depth buys the loss back, as phase 5.2.4c found for a half-rate writer. (3) **FIFO-aware** arbitration is round robin until the FIFO is half full: with 16 rows it reaches round robin's gain on the DMA-limited workloads and "
+        f"result-first's protection against stores; with 4 rows it is close to result-first. (4) The gain of the non-result-first policies is the DMA's on four banks, where the write ports are short; on eight banks at 256 B/cycle fresh FULL tiles "
+        f"already run at the scenario's reference with the result writer first ({N(cyc(A(org='b8x64', rate=256), 'full_fresh'))} cycles, reference {N(SC['reference_cycles']['full_fresh'])}).")
+    # 3.4 FIFO x ingress
+    d.h(3, "3.4 Result FIFO depth x DMA ingress buffer, and the buffer against the link's burst")
+    hdr = ["Scenario", "FIFO rows"] + [f"{b:,} B" for b in E.SPACE["buf"]]
+    rws = []
+    for sn in ("full_fresh", "split_fresh", "fresh_post2", "mixed_bursty"):
+        for f in (2, 4, 32):
+            rws.append([SN[sn], f] + [N(g(A(F=f, buf=b), sn)["cycles"]) for b in E.SPACE["buf"]])
+    d.table(hdr, rws, "Total cycles against the ingress buffer for three FIFO depths. Only `mixed_bursty` has a bursty link.", "CYCLE_SIMULATED")
+    VR = [("full_fresh", 1), ("split_fresh", 1), ("resident_post", 1), ("fresh_post2", 1)]
+    hdr = ["Architecture"] + [f"{SN[sn]}, bursty link" for sn, _ in VR] + ["mixed residency (bursty link)", "Ingress high-water mark there, bytes"]
+    rws = []
+    for k in ("baseline", "economy", "balanced", "maximum_performance", "robust"):
+        a = reps[k]
+        rr = [by.get(E.cid(a, E.scen(sn, burst=1))) for sn, _ in VR]
+        m_ = g(a, "mixed_bursty")
+        rws.append([REPN[k] + f" ({a['buf']:,} B at {a['rate']} B/c)"] + [N(r["cycles"]) if r else "" for r in rr] + [N(m_["cycles"]), N(m_["dma_ingress_max_bytes_te"])])
+    d.table(hdr, rws, "The representative architectures under a bursty link (four times the rate in the first 16 of every 64 cycles).", "CYCLE_SIMULATED")
+    xs = [f"{b:,}" for b in E.SPACE["buf"]]
+    ser = [("mixed residency, bursty link at 128 B/cycle", "m0", [g(A(buf=b), "mixed_bursty")["cycles"] for b in E.SPACE["buf"]]), ("fresh FULL, steady link", "m2", [g(A(buf=b), "full_fresh")["cycles"] for b in E.SPACE["buf"]])]
+    d.fig("05_ingress_buffer", R2.lines_chart("DMA ingress buffer against total cycles", xs, ser, "cycles", xlabel="ingress buffer, bytes at the target"),
+          "The buffer absorbs the link's burst; beyond the burst's size it does nothing, and with a steady link it does nothing at all at the baseline.", "CYCLE_SIMULATED")
+    need128 = (4 * 128 - 128) * 16
+    need256 = (4 * 256 - 256) * 16
+    d.p(f"Reading. The cumulative model Q(t+1) = max(0, Q(t) + A(t) - S(t)) with the burst used here (A = 4 r for 16 cycles, 0 for 48) and a DMA that writes r bytes per cycle at most gives a required capacity of (4 r - r) x 16 = 48 r bytes: "
+        f"{N(need128)} at 128 B/cycle, {N(need256)} at 256. Measured at 128 B/cycle: the cycles stop falling at 8 KiB. Below the requirement the link's bursts are partly lost and the run is slower by the lost share: a sustained "
+        f"deficit that depth elsewhere does not repair (the FIFO depth has no effect in any column). With a steady link the smallest buffer is enough at the baseline; at fast links on eight banks a buffer above the minimum still helps "
+        f"a little because it carries link credit across the cycles in which the DMA waits for a region (which is what refuted the screening's first buffer rule).")
+    # 3.5 rate x sched
+    d.h(3, "3.5 DMA bandwidth x schedule policy")
+    hdr = ["Scenario", "Schedule"] + [f"{r_} B/cycle" for r_ in E.SPACE["rate"]]
+    rws = []
+    for sn in ("full_fresh", "full_resident", "split_fresh", "split_shared", "chain_mvm", "mixed_bursty"):
+        for sc_ in E.SPACE["sched"]:
+            rr = [g(A(rate=r_, sched=sc_), sn) for r_ in E.SPACE["rate"]]
+            rws.append([SN[sn], E.NAMES["sched"][sc_].split(" (")[0]] + [(N(r["cycles"]) if r and r["status"] == "ok" else (r["status"] if r else "")) for r in rr])
+    d.table(hdr, rws, "Total cycles by schedule policy and link rate.", "CYCLE_SIMULATED")
+    d.p(f"Reading. **Reactive refill** (one round of slots, a slot kept until its block's last use) costs {P(cyc(A(sched='reactive'), 'full_fresh') / cyc(A(), 'full_fresh') - 1)} on fresh FULL tiles at the baseline and is never better. "
+        f"**Double buffering** is enough: three rounds of slots give the same cycles except at the fastest link ({N(cyc(A(sched='prefetch', rate=256), 'full_fresh'))} against {N(cyc(A(rate=256), 'full_fresh'))}), and do not fit L0 for the "
+        "asymmetric SPLIT workload. Prefetch distance is a compiler decision and two rounds is the default it should take.")
+    # 3.6 placement x rarb x banks
+    d.h(3, "3.6 Bank allocation x read arbitration x bank count")
+    hdr = ["Scenario", "Banks", "Vector regions"] + [f"{E.NAMES['rarb'][ra]}: cycles" for ra in E.SPACE["rarb"]] + [f"{E.NAMES['rarb'][ra]}: vector words/cycle" for ra in E.SPACE["rarb"]]
+    rws = []
+    for sn in ("fresh_reads", "resident_post", "fresh_post2", "split_post", "asym_irregular"):
+        for o in E.SPACE["org"]:
+            for pl in E.SPACE["place"]:
+                rr = [g(A(org=o, place=pl, rarb=ra), sn) for ra in E.SPACE["rarb"]]
+                if all(r and r["status"] == "ok" for r in rr):
+                    rws.append([SN[sn], ORGN[o], E.NAMES["place"][pl]] + [N(r["cycles"]) for r in rr] + [N(r["gvu_words_per_cycle"], 2) for r in rr])
+    d.table(hdr, rws, "Placement of the vector regions (all banks, or the upper half of the banks) against the three read arbitrations.", "CYCLE_SIMULATED")
+    hdr = ["Scenario", "Read arbitration"] + [f"{16 * v} lanes" for v in E.SPACE["vl"]]
+    rws = []
+    for sn in ("fresh_reads", "resident_post", "fresh_post2", "split_post", "chain_mvm"):
+        for ra in E.SPACE["rarb"]:
+            rws.append([SN[sn], E.NAMES["rarb"][ra]] + [N(g(A(rarb=ra, vl=v), sn)["cycles"]) for v in E.SPACE["vl"]])
+    d.table(hdr, rws, "Vector traffic with and without dependencies: read arbitration against vector width (total cycles).", "CYCLE_SIMULATED")
+    d.p(f"Reading. (1) **Independent reads** cost the matrix almost nothing here whatever the arbitration ({N(cyc(A(rarb=0), 'fresh_reads'))} against {N(cyc(A(rarb=1), 'fresh_reads'))} cycles): with the DMA in the loop the workload waits "
+        f"for refill, not for read ports, so the loss phase 5.2.4d measured with preloaded operands does not appear. (2) **With dependencies the vector unit must not yield**: binary post-processing at 32 lanes takes "
+        f"{N(cyc(A(rarb=1), 'fresh_post2'))} cycles feeder-first, {N(cyc(A(rarb=3), 'fresh_post2'))} with bounded priority (bound 8) and {N(cyc(A(rarb=0), 'fresh_post2'))} alternating. Bounded priority behaves almost like feeder-first: a "
+        "bound of eight cycles per bank is long against a step. (3) **Alternating is the best single read policy** over these scenarios; it is never more than a fraction of a percent behind feeder-first on independent traffic and "
+        "is far ahead with dependencies. (4) **Putting the vector regions in half the banks** hurts on four banks (two banks for all vector traffic) and is mixed on eight: it helps binary post-processing under alternation "
+        f"({N(cyc(A(org='b8x64', place='group'), 'fresh_post2'))} against {N(cyc(A(org='b8x64'), 'fresh_post2'))}) and costs unary post-processing ({N(cyc(A(org='b8x64', place='group'), 'resident_post'))} against "
+        f"{N(cyc(A(org='b8x64'), 'resident_post'))}). The default interleaving is kept; a bank-aware layout is a per-kernel compiler choice, not a default.")
+    # 3.7 converter x phase
+    d.h(3, "3.7 Converter arbitration x partition launch offset")
+    cvr = [r for r in R if "pair:converter_x_phase_offset" in r["tags"]]
+    rws = []
+    for sn in ("split_fresh", "split_shared", "split_post"):
+        for cv in E.SPACE["cv"]:
+            for F in (4, 16):
+                L_ = [next((r for r in cvr if r["scenario"] == sn and r["cv"] == cv and r["F"] == F and r["phase_offset"] == ph), None) for ph in (0, 8, 16, 24)]
+                rws.append([SN[sn], E.NAMES["cv"][cv], F] + [N(r["cycles"]) if r else "" for r in L_] + [N(max(r["converter_contention"] for r in L_ if r))])
+    d.table(["Scenario", "Converter", "FIFO rows", "offset 0", "8", "16", "24", "Cycles with both partitions wanting the converter, at most"], rws,
+            "SPLIT scenarios with the second tile of partition 0 delayed by 0 to 24 cycles, alternating and staying converter arbitration.", "CYCLE_SIMULATED")
+    d.p(f"Reading. With operands that come through the DMA and one feeder port the partitions never meet at the converter: the arbitration and the launch offset change nothing ({pct(EX['insensitive_parameters_rechecked_at_other_architectures'].get('cv', 0))} "
+        "at most when rechecked at the frontier architectures). Phase 5.2.4c's result stands: staying is at least as good as alternating, costs nothing, and matters only for partitions brought into phase on purpose. "
+        "Synchronous partitions cannot be produced with one shared feeder port; static staggering is what the schedule already does.")
+    # 3.8 residency x traffic
+    d.h(3, "3.8 Operand residency x concurrent vector traffic")
+    rr_ = [r for r in R if "pair:residency_x_vector_traffic" in r["tags"]]
+    hdr = ["Workload", "Vector traffic"] + [f"{16 * v} lanes: cycles" for v in E.SPACE["vl"]] + [f"{16 * v} lanes: vector words/cycle" for v in E.SPACE["vl"]]
+    rws = []
+    for sn in ("fresh_reads", "resident_stores", "mixed_bursty", "split_post"):
+        for gk in ("map", "bin", "red", "fill"):
+            L_ = [next((r for r in rr_ if r["scenario"].split("+")[0] == sn and r["gvu_kind"] == gk and r["vl"] == v), None) for v in E.SPACE["vl"]]
+            if all(L_):
+                rws.append([SN[sn].split(" + ")[0].split(",")[0], {"map": "unary", "bin": "binary", "red": "reduction", "fill": "store"}[gk]] + [N(r["cycles"]) for r in L_] + [N(r["gvu_words_per_cycle"], 2) for r in L_])
+    d.table(hdr, rws, "Four kinds of independent vector traffic beside fresh, resident, mixed-residency and SPLIT workloads (the workload's own arrival pattern).", "CYCLE_SIMULATED")
+    d.p("Reading. Independent vector traffic of any kind changes the matrix's cycles by little in every residency class once the DMA is in the loop; what changes is how much the vector unit gets, which is highest where the feeder reads "
+        "least (resident weights) and grows with the width.")
+    sections2(d, X)
+
+
+def sections2(d, X):
+    R, by, EX, SC, SEL, VS, V, PF, RT, EP, D = X["R"], X["by"], X["EX"], X["SC"], X["SEL"], X["VS"], X["V"], X["PF"], X["RT"], X["EP"], X["D"]
+    g = lambda a, sn, **so: by.get(E.cid(a, E.scen(sn, **so)))
+    A = E.arch
+    reps = {n: v["arch"] for n, v in EX["representative"].items()}
+    rv = EX["representative"]
+    RK = ("baseline", "minimum_cost", "economy", "balanced", "maximum_performance", "robust")
+    # ------------------------------------------------------------ 4 pareto
+    d.h(2, "4. Pareto frontier and representative design points")
+    fr = [r for r in PF if r["frontier"] == "1"]
+    d.p(f"Objectives, not collapsed into a score: geometric mean and worst case over the twelve scenarios of the cycles relative to the best configuration found for the scenario; the cost proxy; the vector throughput relative to the best "
+        f"(geometric mean over the scenarios with vector traffic). {EX['architectures_compared_on_all_scenarios']:,} architectures were simulated on all twelve scenarios; {len(fr)} are non-dominated in these four objectives. "
+        "Robustness (fifteen variants: arrival patterns, a bursty link, launch offsets) was evaluated for the frontier's 24 fastest points and the representative ones. `pareto_frontier.csv` has the frontier and every evaluated robustness row.")
+    hdr = ["Point", "Architecture", "Cycles, geometric mean", "Cycles, worst scenario", "Vector throughput against the best", "Cost proxy, GE", "of which logic", "Storage, bits", "Robustness variants: geometric mean / worst", "Worst variant"]
+    rws = [[REPN[k], adesc(rv[k]["arch"]), P(rv[k]["perf_geomean"] - 1), f"{P(rv[k]['perf_worst'] - 1)} ({SN[rv[k]['worst_scenario']]})", pct(rv[k]["gvu_geomean"]), N(rv[k]["total_ge"]),
+            N(next((int(r["logic_ge"]) for r in PF if r["representative"] == k), None)), N(rv[k]["storage_bits"]), f"{P(rv[k]['robust_geomean'] - 1)} / {P(rv[k]['robust_worst'] - 1)}" if rv[k].get("robust_worst") else "n/a",
+            rv[k].get("robust_worst_variant", "")] for k in RK]
+    d.table(hdr, rws, "The representative points. Selection rules: " + "; ".join(f"{REPN[k]}: {v}" for k, v in EX["selection_rules"].items()) + ". Cycles are relative to the best configuration found for each scenario.",
+            "CYCLE_SIMULATED / SYNTHESIZED proxies")
+    hdr = ["Scenario", "Best cycles found"] + [REPN[k] for k in RK]
+    best = {sn: min(int(r[f"cycles_{sn}"]) for r in PF) for sn in S}
+    allbest = {sn: min(r["cycles"] for r in R if r["scenario"] == sn and r["status"] == "ok" and not r["phase_offset"]) for sn in S}
+    rws = [[SN[sn], N(allbest[sn])] + [f"{N(g(reps[k], sn)['cycles'])} ({P(g(reps[k], sn)['cycles'] / allbest[sn] - 1)})" for k in RK] for sn in S]
+    d.table(hdr, rws, "Total cycles of the representative points per scenario (against the best configuration found for that scenario).", "CYCLE_SIMULATED")
+    ag = [r for r in PF]
+    col = {"baseline": "ink2", "minimum_cost": "idle", "economy": "acc", "balanced": "m2", "maximum_performance": "result", "robust": "m1"}
+    pts = [(int(r["total_ge"]) / 1000, 100 * (float(r["perf_geomean"]) - 1), "m0" if r["frontier"] == "1" else "idle", f"{r['org']} d{r['rate']} q{r['buf']} v{r['vl']} f{r['F']} ra{r['rarb']} wa{r['warb']}: +{100 * (float(r['perf_geomean']) - 1):.1f} %, {int(r['total_ge']):,} GE", 3)
+           for r in ag if not r["representative"]]
+    pts += [(rv[k]["total_ge"] / 1000, 100 * (rv[k]["perf_geomean"] - 1), col[k], f"{REPN[k]}: {adesc(rv[k]['arch'])}", 6) for k in RK]
+    d.fig("06_performance_cost", scatter("Performance against hardware cost: twelve scenarios", pts, "cost proxy, thousand gate equivalents", "cycles above the best, geometric mean, %", [("m0", "frontier")] + [(col[k], REPN[k].split(" (")[0]) for k in RK]),
+          "Every point is an architecture on the frontier or evaluated for robustness (geometric mean of the cycles over twelve scenarios against the cost proxy). The cost proxy counts an ingress buffer above 512 bytes as memory at one gate "
+          "equivalent per bit (an assumption).", "CYCLE_SIMULATED / SYNTHESIZED proxies")
+    ser = [(REPN[k], col[k], [g(reps[k], sn)["cycles"] / allbest[sn] for sn in S]) for k in ("baseline", "economy", "balanced", "robust")]
+    d.fig("07_pareto_by_scenario", R2.group_bars("Representative points per scenario: cycles relative to the best configuration found", [SN[sn].replace("FULL ", "F ").replace("SPLIT ", "S ")[:22] for sn in S], ser, "cycles / best", nd=2),
+          "No single cheap point is good everywhere: the baseline and the economy point lose most where the link is bursty or the vector unit is in the result path.", "CYCLE_SIMULATED")
+    WK = (("wait_dma", "waiting for the DMA", "m0"), ("wait_l0", "waiting for L0 reads", "m2"), ("wait_dependency", "waiting for a dependency or the vector unit", "result"), ("frozen", "wavefront frozen", "acc"))
+    for sn_, fn_ in (("fresh_post2", "09_stall_breakdown"),):
+        ser = [(lab, c_, [100 * g(reps[k], sn_)[key] / (2 * g(reps[k], sn_)["cycles"]) for k in RK]) for key, lab, c_ in WK]
+        d.fig(fn_, R2.group_bars(f"Per-client stall breakdown: {SN[sn_]}", [REPN[k].split(" (")[0] for k in RK], ser, "share of partition-cycles, %", nd=1),
+              "Share of the partitions' cycles spent waiting, by cause, for the representative points on binary post-processing of fresh FULL tiles. The causes are the sequencer's states.", "CYCLE_SIMULATED")
+    pts = [(r["gvu_words_per_cycle"], 100 * r["matrix_utilization"], "m0" if r["org"] == "b4x64" else "m2", f"{r['config_id'].split('__')[1]}: {r['cycles']:,} cycles", 3) for r in R
+           if r["scenario"] in ("resident_post", "fresh_post2") and r["status"] == "ok" and r["gvu_words_per_cycle"] and "factorial" in r["tags"]]
+    d.fig("10_utilization_vs_vector", scatter("Matrix utilization against useful vector throughput: post-processing scenarios, every architecture of the factorial", pts, "vector words per cycle (read and written)", "matrix utilization, %",
+                                              [("m0", "4 x 64"), ("m2", "8 x 64")]),
+          "With the vector unit in the result path the two move together: the matrix is as fast as the vector unit lets the result regions go.", "CYCLE_SIMULATED")
+    # cost sensitivity
+    allreg = sorted(PF, key=lambda r: (round(float(r["perf_geomean"]), 3), int(r["total_ge_all_registers"])))
+    near = [r for r in PF if float(r["perf_geomean"]) <= rv["maximum_performance"]["perf_geomean"] * 1.02 and float(r["perf_worst"]) <= rv["maximum_performance"]["perf_worst"] * 1.05]
+    bal2 = min(near, key=lambda r: int(r["total_ge_all_registers"])) if near else None
+    balr = next(r for r in PF if r["representative"] == "balanced")
+    d.p("**Sensitivity of the cost proxy.** The proxy is a sum of generic gate counts, which is a weighting; the weight with the least basis is the ingress buffer's. With the buffer counted as registers throughout (the result FIFO's "
+        f"synthesized cost per bit) instead of as memory above 512 bytes, the balanced point's proxy is {N(int(balr['total_ge_all_registers']))} GE instead of {N(int(balr['total_ge']))}" +
+        (f", and the cheapest point within 2 % of the best becomes {bal2['org']}, DMA {bal2['rate']} B/c, buffer {int(bal2['buf']):,} B, {16 * int(bal2['vl'])} lanes, FIFO {bal2['F']} ({N(int(bal2['total_ge_all_registers']))} GE): "
+         + ("the same resources." if all(str(bal2[k]) == str(balr[k]) for k in ("org", "rate", "buf", "vl", "F")) else "different resources.") if bal2 else ".") +
+        " The ranking of bank count, link rate and vector width does not depend on that weight; the buffer size does, and it should be set from the link's burst, not from this proxy.")
+    b4 = min((r for r in PF if r["org"] == "b4x64"), key=lambda r: float(r["perf_geomean"]))
+    b8 = min((r for r in PF if r["org"] == "b8x64"), key=lambda r: float(r["perf_geomean"]))
+    d.p(f"Reading. (1) **Four against eight banks.** The best four-bank architecture found ({b4['org']}, DMA {b4['rate']} B/c, buffer {int(b4['buf']):,} B, {16 * int(b4['vl'])} lanes, read {E.NAMES['rarb'][int(b4['rarb'])]}, write "
+        f"{E.NAMES['warb'][int(b4['warb'])]}) is {P(float(b4['perf_geomean']) - 1)} behind in geometric mean and {P(float(b4['perf_worst']) - 1)} in its worst scenario ({SN[b4['worst_scenario']]}) at {N(int(b4['total_ge']))} GE; the best "
+        f"eight-bank one is at {P(float(b8['perf_geomean']) - 1)} / {P(float(b8['perf_worst']) - 1)} and {N(int(b8['total_ge']))} GE. The eight-bank array's proxy is about twice the four-bank array's ({N(rv['balanced']['total_ge'] - rv['baseline']['total_ge'])} GE "
+        "more for the whole balanced point than for the baseline); the SRAM itself is the same capacity in twice the macros, which the proxy does not price. (2) **The trade-off is workload-dependent**: with resident weights and no "
+        f"vector traffic every architecture is within a few percent (FULL resident: baseline {P(g(reps['baseline'], 'full_resident')['cycles'] / allbest['full_resident'] - 1)}); the differences are made by fresh operands (link rate, "
+        "write ports), by a vector unit in the result path (width, banks) and by a bursty link (buffer). (3) **Minimum cost** is a valid point only for workloads that are not refill-limited: it is the slowest architecture that "
+        "finishes everything.")
+    # ------------------------------------------------------------ 5 robustness
+    d.h(2, "5. Robustness: arrival patterns, a bursty link, launch offsets")
+    VAR = EX["robustness_variants"]
+    rb = {}
+    for r in R:
+        if "robustness" in r["tags"]:
+            vk = r["scenario"] + (f"+ph{r['phase_offset']}" if r["phase_offset"] else "")
+            rb.setdefault(vk, {})[tuple(r[k] for k in E.AKEYS) + (r["rbnd"],)] = r
+    hdr = ["Variant", "Best cycles among the candidates"] + [REPN[k] for k in ("baseline", "economy", "balanced", "maximum_performance", "robust")] + ["Longest dependency latency, balanced, cycles"]
+    rws = []
+    for vk in VAR:
+        rowd = rb.get(vk, {})
+        if not rowd:
+            continue
+        bst = min(r["cycles"] for r in rowd.values() if r["status"] == "ok")
+        cells = []
+        for k in ("baseline", "economy", "balanced", "maximum_performance", "robust"):
+            r = rowd.get(E.akey(reps[k]))
+            cells.append(f"{N(r['cycles'])} ({P(r['cycles'] / bst - 1)})" if r and r["status"] == "ok" else "")
+        rbal = rowd.get(E.akey(reps["balanced"]))
+        rws.append([vk.replace("+", ", ").replace("lb1", "bursty link").replace("lb0", "steady link").replace("ph", "launch offset "), N(bst)] + cells + [N(rbal.get("dep_latency_max")) if rbal and rbal.get("dep_latency_max") is not None else ""])
+    d.table(hdr, rws, "The representative points under the fifteen robustness variants: cycles (against the best of the candidates evaluated on that variant).", "CYCLE_SIMULATED")
+    nb_ = [vk for vk in VAR if "lb1" not in vk and vk in rb]
+    spread = lambda k: max(rb[vk][E.akey(reps[k])]["cycles"] / min(r["cycles"] for r in rb[vk].values() if r["status"] == "ok") for vk in nb_ if E.akey(reps[k]) in rb[vk])
+    d.p(f"Reading. (1) **The bursty link is the variant that separates the points**: an architecture with a small ingress buffer loses a multiple there (baseline {P(rv['baseline']['robust_worst'] - 1)} in its worst variant, economy "
+        f"{P(rv['economy']['robust_worst'] - 1)}), one with 8 KiB at 256 B/cycle {P(rv['balanced']['robust_worst'] - 1)}, with 16 KiB {P(rv['robust']['robust_worst'] - 1)}. (2) **Arrival patterns of independent vector traffic** (periodic, bursty, "
+        f"irregular) and **launch offsets**: over the {len(nb_)} variants without a bursty link the balanced point is at most {P(spread('balanced') - 1)} from the best candidate and the robust point {P(spread('robust') - 1)}. "
+        "(3) No variant starved a client or failed to finish. The robust point has the 16 KiB buffer: robustness against the link's bursts is bought with ingress storage, by the formula of section 3.4.")
+    # ------------------------------------------------------------ 6 target
+    d.h(2, "6. The 64x64 target")
+    TS = list(E.TSCEN)
+    TN = {"t_full_fresh": "FULL fresh", "t_full_resident": "FULL resident", "t_split_fresh": "SPLIT fresh", "t_split_shared": "SPLIT shared", "t_fresh_reads": "fresh + unary", "t_resident_post": "resident + unary on results",
+          "t_fresh_post2": "fresh + binary on results", "t_split_post": "SPLIT + unary on results", "t_chain_mvm": "chain", "t_resident_stores": "resident + stores"}
+    hdr = ["Point"] + [TN[t] for t in TS]
+    tb = {t: min(r["cycles"] for r in R if r["scenario"] == t and r["status"] == "ok") for t in TS}
+    rws = [[REPN[k]] + [(f"{N(g(reps[k], t)['cycles'])} ({P(g(reps[k], t)['cycles'] / tb[t] - 1)})" if g(reps[k], t) else "") for t in TS] for k in RK]
+    d.table(hdr, rws, "The representative points at the 64x64 target (FULL 64 x 128 x 64, SPLIT 32 x 128 x 64, 256 KiB L0, 64-byte words): total cycles (against the best of the target-scale configurations simulated).", "CYCLE_SIMULATED")
+    hdr = ["Scenario", "Banks"] + [f"{16 * v} lanes" for v in E.SPACE["vl"]] + [f"{r_} B/cycle" for r_ in E.SPACE["rate"]]
+    rws = []
+    ba = reps["balanced"]
+    for t in ("t_full_fresh", "t_split_fresh", "t_resident_post", "t_fresh_post2", "t_split_post"):
+        for o in E.SPACE["org"]:
+            rws.append([TN[t], ORGN[o]] + [(N(g(dict(ba, org=o, vl=v), t)["cycles"]) if g(dict(ba, org=o, vl=v), t) else "") for v in E.SPACE["vl"]] + [(N(g(dict(ba, org=o, rate=r_), t)["cycles"]) if g(dict(ba, org=o, rate=r_), t) else "") for r_ in E.SPACE["rate"]])
+    d.table(hdr, rws, "Around the balanced point at the target: vector width and link rate on four and eight banks (cells that were not simulated are empty).", "CYCLE_SIMULATED")
+    tv = [r for r in V if r["scale"] == "64x64"]
+    d.p(f"Reading. The target repeats the reduced-scale ranking: the balanced point is within {P(max(g(reps['balanced'], t)['cycles'] / tb[t] for t in TS) - 1)} of the best target-scale configuration simulated in every target scenario; the "
+        f"baseline is up to {P(max(g(reps['baseline'], t)['cycles'] / tb[t] for t in TS) - 1)} behind. {len(tv)} of these target-scale configurations were run in RTL: {sum(int(r['all_equal'] or 0) for r in tv)} equal the model (section 7). "
+        "Target-scale numbers are RTL_SIMULATED or CYCLE_SIMULATED at 64x64; nothing here is an analytical extrapolation from 16x16.")
+    # ------------------------------------------------------------ 7 RTL
+    d.h(2, "7. Stage 3: RTL validation")
+    cats = {}
+    for r in V:
+        for c in r["categories"].split("|"):
+            x = cats.setdefault(c, [0, 0, 0, 0, 0])
+            x[0] += 1; x[1] += int(r["rtl_passed"]); x[2] += int(r["all_equal"] or 0); x[3] += int(r["held_out"]); x[4] = max(x[4], int(r["longest_client_wait_cycles"] or 0))
+    d.table(["Category", "RTL runs", "Pass", "Equal to the prediction in every compared respect", "Held out", "Longest run of cycles a client waited for a bank"], [[c.replace("_", " "), v[0], v[1], v[2], v[3], v[4]] for c, v in cats.items()] +
+            [["all (a run can be in several categories)", len(V), sum(int(r["rtl_passed"]) for r in V), sum(int(r["all_equal"] or 0) for r in V), sum(int(r["held_out"]) for r in V), max(int(r["longest_client_wait_cycles"] or 0) for r in V)]],
+            "The RTL validation set by category. Compared per run: total cycles; per tile compute start, drain start, drain end, completion; per DMA transfer and per vector operation the cycle it is done; reads and writes per bank "
+            "(all clients and the vector unit's own); FIFO full cycles and high-water mark; ingress-buffer high-water mark; the partitions' wait counters; the clients' lane-wait counters; the final L0 contents against the bench's image.",
+            "RTL_SIMULATED against CYCLE_SIMULATED")
+    cols = ["compute_starts_equal", "completions_equal", "drain_starts_equal", "drain_ends_equal", "dma_done_equal", "gvu_done_equal", "bank_reads_equal", "bank_writes_equal", "fifo_full_equal", "ingress_max_equal", "wait_counters_equal",
+            "client_wait_counters_equal"]
+    d.table(["Compared", "Runs with the item", "Equal"], [[c.replace("_equal", "").replace("_", " "), sum(1 for r in V if r[c] != ""), sum(1 for r in V if r[c] == "1")] for c in cols] +
+            [["total cycles", len(V), sum(1 for r in V if r["cycle_error"] in ("0", 0))], ["final L0 contents (words that differ)", len(V), sum(1 for r in V if r["final_memory_mismatches"] in ("0", 0))]],
+            "Agreement item by item. The model is intended to be cycle-exact; no approximation is claimed or needed.", "RTL_SIMULATED against CYCLE_SIMULATED")
+    pts = [(int(r["model_cycles"]), int(r["rtl_cycles"]), "result" if r["held_out"] == "1" else ("m2" if r["scale"] == "64x64" else "m0"), f"{r['config_id']}: model {int(r['model_cycles']):,}, RTL {int(r['rtl_cycles']):,}", 4 if r["held_out"] == "1" else 3)
+           for r in V if r["model_cycles"] and r["rtl_cycles"]]
+    d.fig("08_model_vs_rtl", scatter("Cycle model against RTL: total cycles of the validation set", pts, "predicted cycles (committed before the RTL runs)", "RTL cycles", [("m0", "16x16"), ("m2", "64x64 target"), ("result", "held out")], diag=True),
+          "Every validated configuration: predicted against simulated total cycles. All points are on the diagonal.", "RTL_SIMULATED against CYCLE_SIMULATED")
+    nmv = [r for r in V if "non_monotonic" in r["categories"]]
+    wcv = [r for r in V if "worst_contention" in r["categories"]]
+    d.table(["Configuration", "Scenario", "Categories", "RTL cycles", "Model cycles", "Matrix utilization", "Vector words per cycle", "Longest client wait, cycles"],
+            [[r["config_id"].split("__")[1], r["scenario"], r["categories"].replace("|", ", ").replace("_", " "), N(int(r["rtl_cycles"])), N(int(r["model_cycles"])), pct(float(r["matrix_utilization"])),
+              N(float(r["gvu_words_per_cycle"]), 2) if r["gvu_words_per_cycle"] else "", r["longest_client_wait_cycles"]] for r in nmv + wcv],
+            "The non-monotonic and worst-contention cases in RTL. The mechanisms (which client waits, for how long) are in the runs' `summary.json` and in the traces.", "RTL_SIMULATED")
+    d.p(f"Reading. The validation covers the categories the review lists; it is not a selection of the best points ({sum(1 for r in V if 'worst_contention' in r['categories'] or 'non_monotonic' in r['categories'] or 'minimum_cost' in r['categories'])} "
+        f"runs are worst-contention, non-monotonic or minimum-cost cases). The {len([r for r in V if r['held_out'] == '1'])} held-out configurations were drawn at random from the whole space (and four at the target) and had never been "
+        "simulated when their predictions were committed. The model needed no correction in this phase; the corrections of this phase were to the analytical screening (section 2).")
+    # ------------------------------------------------------------ 8 correctness
+    d.h(2, "8. Correctness, starvation and deadlock")
+    if RT:
+        u, e, mu = RT["regress"]["unit"], RT["regress"]["engine"], RT.get("mutants")
+        d.p(f"**New mechanisms at 8x8**: the unit bench of the vector-unit client on banks with bounded-priority reads ({u['runs']} runs, {u['failing']} failing); {e['runs']} engine runs on {e['kinds']} combinations with the result writer, the DMA and the "
+            f"vector-unit client together ({e['failing']} failing): {N(e['tiles'])} tiles, {N(e['dma_words'])} DMA words, {N(e['gvu_operations'])} vector operations, {N(e['wait_dma_cycles'])} cycles of a tile waiting for the DMA and "
+            f"{N(e['matrix_wait_for_gvu_cycles'])} for a vector operation, {e['same_cycle_read_write_hazards']} words read and written in the same cycle. Random shapes in one workload, special values in one, chains in two, injected stalls in "
+            f"one kind. The cycle model equals RTL on the {e['model_compared']} runs with fixed shapes ({e['model_differs']} differ). [RTL_SIMULATED]")
+        if mu:
+            d.p(f"**Seeded bugs** in the two new arbitrations: {mu['seeded']}, all found as expected ({mu['all_as_expected']}): {mu['found_by_a_bench_check']} by a functional check of the bench, {mu['found_by_the_cycle_model_comparison']} by the "
+                "comparison with the cycle model. An arbitration bug that only changes who waits passes every functional check; the cycle-exact model is the check that finds it.")
+            d.table(["Seeded bug", "Found by"], [[l.split(": ", 2)[1], l.split(": ", 2)[2][:170]] for l in mu["results"]], "Seeded bugs in `rtl/l0/l0_banked.v`.", "RTL_SIMULATED")
+    if EP:
+        d.p("**Earlier phases on the changed sources**: " + "; ".join(f"{c['what']}: {'pass' if c['exit_code'] == 0 else 'FAIL'}" for c in EP["checks"]) + f"; {len(EP['resimulated'])} runs of phases 5.2.4a to d re-simulated: "
+            f"{sum(x['equal'] for x in EP['resimulated'])} with the committed cycles. [RTL_SIMULATED]")
+    nst = EX["status"]
+    d.p(f"**Starvation and deadlock.** None observed: {nst.get('ok', 0):,} of {EX['evaluated']:,} cycle-model runs finish ({nst.get('infeasible', 0)} structurally infeasible, {nst.get('no progress', 0)} without progress), and all {len(V)} RTL runs "
+        f"finish. The longest run of consecutive cycles in which any client waited for a bank in the RTL runs is {max(int(r['longest_client_wait_cycles'] or 0) for r in V)} cycles. **Limits of this statement**: it holds for the tested "
+        "workloads and arbitrations on 1R1W banks; the write priority is fixed (result writer, DMA, vector unit) or round robin; single-port banks, on which phase 5.2.4d found that a writes-first vector unit starves the feeder, are "
+        "outside this space; liveness is not proven, only not violated in these runs; the vector-unit client is synthetic and executes its list in order.")
+    # ------------------------------------------------------------ 9 cost of exploration
+    d.h(2, "9. Cost of the exploration")
+    size = E.space_size()
+    bs = EX["by_step"]
+    d.table(["Step", "Configurations", "Elapsed, s"], [["stage 1: analytical screening", N(SC["configurations"]), N(SC["runtime_s"], 1)]] +
+            [[f"stage 2: {k.replace('pair:', 'interaction grid: ').replace('_', ' ')}", N(v), N(EX["runtime_by_step"].get(k, 0), 1)] for k, v in bs.items()] +
+            [["stage 2: all (a configuration can serve several steps)", N(EX["evaluated"]), N(EX["runtime_s"], 1)], ["stage 3: RTL validation (builds included)", N(len(V)), N(VS["runtime_s"], 1)]],
+            "Configurations and elapsed time per step (twelve cores; the cycle model ran in ten worker processes).", "measured")
+    r16, r64 = VS["rtl_wall_seconds_mean_16x16"], VS["rtl_wall_seconds_mean_64x64"]
+    mper = EX["model_cpu_seconds"] / EX["evaluated"]
+    d.p(f"**Against exhaustive RTL simulation.** The space has {size['considered_configurations']:,} configurations. An RTL run of one 16x16 configuration takes {N(r16, 2)} s once its bench is built ({N(r64, 2)} s at the target); a cycle-model "
+        f"run takes {N(mper, 2)} CPU-seconds. Exhaustive RTL simulation at 16x16 would be about {N(size['considered_configurations'] * r16 / 3600)} CPU-hours ({N(size['considered_configurations'] * r16 / 86400)} CPU-days) plus one Verilator "
+        f"build for each distinct bench parameter set; the three stages used {N((SC['runtime_s'] + EX['runtime_s'] + VS['runtime_s']) / 60, 1)} minutes of elapsed time, a reduction of about "
+        f"{N(size['considered_configurations'] * r16 / 12 / (SC['runtime_s'] + EX['runtime_s'] + VS['runtime_s']))} times on the same twelve cores. **Where the saving comes from**: not from the model being faster per run (at 16x16 the compiled RTL "
+        f"takes less time per run than the Python model) but from not simulating {size['considered_configurations'] - EX['evaluated']:,} configurations at all: {EX['evaluated']:,} model runs chosen by sensitivity, interaction grids, a reduced factorial and "
+        "refinement stand for the space, and the RTL runs check the model where it matters. The model's own advantages are that it needs no build per parameter set and that it reports quantities the RTL bench has to be instrumented "
+        "for.")
+    # ------------------------------------------------------------ 10 compiler
+    d.h(2, "10. Compiler-relevant outputs")
+    d.p("`model/aixv2/l0cost.py` puts the validated model behind a machine-readable interface: a request (JSON) states the kernel as tile groups (shapes, execution mode, operand residency, chains, launch offsets), the array, the "
+        "architecture resources, the DMA schedule policy (prefetch distance), the placement of vector regions, the vector operations and the link pattern; the response has feasibility with reasons, predicted cycles [CYCLE_SIMULATED], "
+        "per-client throughput, analytical bandwidth demand per bank, contention (cycles waited per cause), buffer requirements (FIFO and ingress high-water marks and the analytic burst requirement), dependency latency, analytical lower "
+        "bounds and the cost proxy. `python3 -m model.aixv2.l0cost request.json`. `compiler_cost_model.json` has the schema, the validated domain, two worked request / response pairs and the division of labour below.")
+    d.table(["Decision", "Who", "Why (evidence in this report)"], [
+        ["DMA prefetch distance (slots per round)", "compiler", "double buffering is enough and reactive refill always loses (3.5); the cost model returns feasibility and cycles per policy"],
+        ["Operand residency and reuse (weight- or activation-stationary order)", "compiler", "decides the refill bytes, the first-order term of every DMA-limited scenario (3.2)"],
+        ["Result-region allocation and release after a vector operation", "compiler (the release rule), hardware (the wait)", "the dependency is static; the waiting is dynamic and is what couples the vector unit to the matrix (3.2, 3.6)"],
+        ["Placement of vector regions in banks", "compiler, per kernel", "helps or hurts by kernel and bank count (3.6); not a hardware default"],
+        ["Vector width to request for post-processing", "compiler", "must cover the result rate; the model returns the dependency latency and the tiles' wait (3.1)"],
+        ["Order of result-path vector operations", "compiler", "the nominal commit order; the hardware executes the list in order"],
+        ["Which client gets a bank in a cycle", "hardware arbitration", "depends on cycle-level coincidence; the compiler should not have to predict it (alternating reads, result-first writes)"],
+        ["Result FIFO and ingress buffer occupancy", "hardware (sized once)", "four rows suffice with result-first writes; the buffer follows the link's burst (3.3, 3.4)"],
+        ["Converter arbitration, partition launch offsets", "neither needs to act", "no effect with DMA-fed operands and one feeder port (3.7)"],
+    ], "What a compiler should decide with the cost model, and what is left to dynamic hardware arbitration. The compiler is not asked to predict cycle-level events: every row it owns is a choice among a few schedules whose total it can query.",
+        "from the evidence above")
+    # ------------------------------------------------------------ 11 recommendation
+    d.h(2, "11. Architecture recommendation")
+    bal = rv["balanced"]
+    d.table(["Question", "Recommendation", "Status", "Evidence"], [
+        ["4-bank or 8-bank 1R1W L0", "8 x 64-byte 1R1W banks", "provisional default (physical cost of eight macros against four is not known)", "3.2, 4: write ports of four banks are full with fresh operands; four banks are non-monotonic in the link rate with a result-path vector unit"],
+        ["Result FIFO depth", "4 rows, with the result writer first", "validated (two rows are equivalent; four keeps the phase-4 margin)", "3.3: no depth matters under result-first; depth is needed only by policies that are not recommended as default"],
+        ["DMA ingress buffer", "sized to the link's burst: 48 x rate bytes for the burst pattern used here (6 KiB at 128 B/cycle, 12 KiB at 256); 256 bytes if the link is steady", "provisional (the link's real burst behaviour is not known)", "3.4, 5"],
+        ["Read arbitration", "alternating (the phase-5.2.3 default)", "validated for these scenarios; bounded priority with a bound of 8 is no better than feeder-first", "3.6"],
+        ["Write arbitration", "result writer first", "validated as default; FIFO-aware with a 16-row FIFO is a workload-dependent alternative for refill-limited kernels on four banks", "3.3"],
+        ["Write priority between the DMA and the vector unit", "open: the fixed order (DMA first) is wrong when the vector unit is in the result path", "open question", "3.2"],
+        ["Synthetic vector memory bandwidth", "64 FP32 lane-equivalents (four words per step) where the vector unit consumes results; 32 lanes otherwise", "provisional, a traffic requirement only", "3.1, 6"],
+        ["Bank allocation", "default interleaving; bank-aware vector placement only per kernel", "workload-dependent alternative", "3.6"],
+        ["DMA prefetch scheduling", "double-buffered (two rounds of slots), chosen by the compiler", "validated", "3.5"],
+        ["Converter", "single converter; staying arbitration costs nothing and is at least as good", "validated (5.2.4c) and indifferent here", "3.7"],
+        ["DMA link", "256 B/cycle for fresh-operand kernels; 128 B/cycle suffices with resident weights", "workload-dependent", "3.2, 4"],
+        ["Direct matrix-to-vector forwarding", "not evaluated; it would remove the result-region release coupling and the vector unit's reads of results", "open, phase 5.2.5", "3.2, 3.6: the largest remaining losses are that coupling"],
+    ], "Recommendations by status. Nothing is frozen.", "this report")
+    d.ul([
+        "**Validated architectural decisions**: result writer first with a four-row FIFO; alternating read arbitration; a single converter; double-buffered DMA prefetch by the compiler; the cycle model as a cycle-exact predictor of this "
+        "memory system (every RTL comparison of phases 5.2.2 to 5.2.4e).",
+        "**Provisional defaults**: eight banks; the ingress buffer rule; 64 lane-equivalents of vector memory traffic for result-path operations.",
+        "**Workload-dependent alternatives**: four banks with FIFO-aware writes and a 16-row FIFO for kernels without a result-path vector unit; bank-aware vector placement; 128 B/cycle links for resident-weight kernels.",
+        "**Open, for phase 5.2.5 or later**: the write priority between refill and vector unit (or forwarding, which removes the question); physical cost of eight macros, of the read and write multiplexing and of the ingress memory; "
+        "the real vector unit's timing; the real link's burst behaviour; single-port banks with a third arbitration class; liveness proofs.",
+    ])
+    d.h(2, "12. Reproduction and raw data")
+    d.p("`results/phase5_2_4e/reproduce.sh` runs the three stages and this report. Files: `dse_config.yaml` (the space), `analytical_screening.csv.gz` (every screened configuration with class, reason, bounds), "
+        "`screening_rule_test_v1.json` (the refuted rules and the pairs), `cycle_dse_results.csv.gz` (every cycle-model configuration: id, parameters, status, cycles, per-client words, waits, buffer high-water marks, per-bank reads and "
+        "writes, cost components, the steps it served), `pareto_frontier.csv`, `rtl_selection.json` (the validation set with predictions, committed before the RTL runs), `rtl_validation.csv` (RTL against prediction, item by item), "
+        "`workloads/validate/<run>/full_streaming/` (per RTL run: configuration with command, seed and commit, summary, cycle counters, operand, write, DMA and vector transactions, schedules, events), `traces/` (Perfetto), "
+        "`compiler_cost_model.json`, `profiling_manifest.json` (every file with its hash, and the traces' runs and commands).")
+
+
+TRACES = {
+    "fresh_post2__representative_points": [("baseline", "fresh_post2"), ("economy", "fresh_post2"), ("balanced", "fresh_post2"), ("robust", "fresh_post2")],
+    "mixed_bursty__ingress_buffer": [("baseline", "mixed_bursty"), ("balanced", "mixed_bursty"), ("robust", "mixed_bursty")],
+    "split_post__representative_points": [("baseline", "split_post"), ("minimum_cost", "split_post"), ("balanced", "split_post")],
+    "target__resident_post": [("baseline", "t_resident_post"), ("balanced", "t_resident_post"), ("maximum_performance", "t_resident_post")],
+}
+
+
+def write_traces(X):
+    D, EX = X["D"], X["EX"]
+    reps = {n: v["arch"] for n, v in EX["representative"].items()}
+    td = os.path.join(OUT, "traces"); os.makedirs(td, exist_ok=True)
+    for f in os.listdir(td):
+        os.remove(os.path.join(td, f))
+    groups = {k: [(f"{i + 1}. {REPN[rn]}", D.get(E.cid(reps[rn], E.scen(sn)))) for i, (rn, sn) in enumerate(v)] for k, v in TRACES.items()}
+    nm = [r for r in X["V"] if "non_monotonic" in r["categories"]]
+    seen = {}
+    for r in nm:
+        seen.setdefault(r["scenario"], []).append(r)
+    for sn, L in list(seen.items())[:2]:
+        L = sorted(L, key=lambda r: (int(r["rate"]), int(r["vl"]), int(r["F"]), int(r["buf"])))[:3]
+        groups[f"{sn}__non_monotonic"] = [(f"{i + 1}. {r['config_id'].split('__')[1]}", D.get(r["config_id"])) for i, r in enumerate(L)]
+    meta = {}
+    for name, procs in groups.items():
+        te, used = [], []
+        for pid, (lab, r) in enumerate(procs, start=1):
+            if r is None:
+                continue
+            used.append(dict(configuration_id=r.cid, run_directory=os.path.relpath(r.dir, OUT), cycles=r.cycles, command=r.config.get("simulation_command") or r.config.get("reproduce")))
+            te.append(dict(name="process_name", ph="M", pid=pid, tid=0, args=dict(name=f"{lab} | {r.cycles} cycles")))
+            te.append(dict(name="process_sort_index", ph="M", pid=pid, tid=0, args=dict(sort_index=pid)))
+            tracks = []
+            for p in r.parts:
+                tracks += [f"Operand load, partition {p}", f"Matrix compute, partition {p} (wave a)", f"Matrix compute, partition {p} (wave b)", f"Accumulator ownership / drain, partition {p}", f"Result writeback, partition {p}"]
+            tracks += ["Architectural completion (commit)", "DMA transfers", "Vector-unit operations (descriptor to done)"] + [f"Primary state, partition {p}" for p in r.parts]
+            for tid, tr in enumerate(tracks, start=1):
+                te.append(dict(name="thread_name", ph="M", pid=pid, tid=tid, args=dict(name=tr)))
+                te.append(dict(name="thread_sort_index", ph="M", pid=pid, tid=tid, args=dict(sort_index=tid)))
+            ids = dict(configuration_id=r.cid, run_id=r.id)
+            for sg in P1.segments(r):
+                if sg["lane"] == "sink":
+                    continue
+                p = sg["part"]
+                tn = {"load": f"Operand load, partition {p}", "compute": f"Matrix compute, partition {p} (wave {'ab'[sg.get('sub', 0)]})", "drain": f"Accumulator ownership / drain, partition {p}"}[sg["lane"]]
+                te.append(dict(name=f"tile {sg['tile']} {sg['kind']}", ph="X", pid=pid, tid=tracks.index(tn) + 1, ts=sg["t0"], dur=sg["t1"] - sg["t0"] + 1, args=dict(ids, partition_id=p, tile_id=sg["tile"])))
+            per = {}
+            for t in r.wtx:
+                if t["client"] == "result":
+                    per.setdefault((int(t["partition_id"]), int(t["tile_id"])), []).append(t)
+            for (p, tile), L in sorted(per.items()):
+                t0, t1 = int(L[0]["first_request_cycle"]), int(L[-1]["commit_cycle"])
+                te.append(dict(name=f"tile {tile} writeback", ph="X", pid=pid, tid=tracks.index(f"Result writeback, partition {p}") + 1, ts=t0, dur=t1 - t0 + 1, args=dict(ids, partition_id=p, tile_id=tile)))
+            for t_ in r.tiles:
+                if t_.get("completion_cycle") is not None:
+                    te.append(dict(name=f"tile {t_['tile_id']} complete", ph="i", s="t", pid=pid, tid=tracks.index("Architectural completion (commit)") + 1, ts=t_["completion_cycle"], args=dict(ids, tile_id=t_["tile_id"])))
+            for t in r.dtx:
+                if int(t["first_word_cycle"]) >= 0:
+                    te.append(dict(name=f"{t['operand']} block {t['block_id']}", ph="X", pid=pid, tid=tracks.index("DMA transfers") + 1, ts=int(t["first_word_cycle"]), dur=int(t["done_cycle"]) - int(t["first_word_cycle"]) + 1,
+                                   args=dict(ids, words=int(t["words"]), wait_lane_cycles=int(t["wait_lane_cycles"]), link_limited_cycles=int(t["link_limited_cycles"]))))
+            for t in r.gtx:
+                te.append(dict(name=f"operation {t['id']}" + (f" (tile {t['after_tile']})" if int(t["after_tile"]) >= 0 else ""), ph="X", pid=pid, tid=tracks.index("Vector-unit operations (descriptor to done)") + 1, ts=int(t["descriptor_cycle"]),
+                               dur=int(t["done_cycle"]) - int(t["descriptor_cycle"]) + 1, args=dict(ids, words=int(t["words"]), read_wait_lane_cycles=int(t["read_wait_lane_cycles"]), write_wait_lane_cycles=int(t["write_wait_lane_cycles"]))))
+            cx = r.cx
+            end = int(cx[-1]["cycle"]) + 1
+            for p in r.parts:
+                ch = P1.changes(cx, lambda c: int(c[f"pstate{p}"])) + [(end, None)]
+                for (t0, v), (t1, _) in zip(ch, ch[1:]):
+                    nmx = E.B5.CLS2[v] if v < len(E.B5.CLS2) else str(v)
+                    if nmx not in ("IDLE", "UNUSED"):
+                        te.append(dict(name=nmx, ph="X", pid=pid, tid=tracks.index(f"Primary state, partition {p}") + 1, ts=t0, dur=t1 - t0, args=dict(ids, partition_id=p)))
+            counters = [("useful MAC cells", lambda c: {f"partition {p}": int(c[f"mac{p}"]) for p in r.parts}), ("feeder: L0 words read", lambda c: {"granted": bits(c["l0_lane_grant"]), "waiting": bits(c["l0_lane_request"]) - bits(c["l0_lane_grant"])}),
+                        ("result writer: words written", lambda c: {"granted": bits(c["wb_lane_grant"]), "waiting": bits(c["wb_lane_valid"]) - bits(c["wb_lane_grant"])}),
+                        ("DMA: words written", lambda c: {"granted": bits(c["dma_lane_grant"]), "waiting": bits(c["dma_lane_valid"]) - bits(c["dma_lane_grant"])}), ("result FIFO rows", lambda c: {"rows": int(c["fifo"])}),
+                        ("operand bytes resident in L0", lambda c: {"bytes": int(c["resident_bytes"])}), ("tile waits: dependency / DMA", lambda c: {"dependency": bits(c["dependency_wait"]), "dma": bits(c["dma_wait"])})]
+            if r.on:
+                counters += [("vector unit: L0 words read", lambda c: {"granted": bits(c["gvu_read_grant"]), "waiting": bits(c["gvu_read_valid"]) - bits(c["gvu_read_grant"])}),
+                             ("vector unit: L0 words written", lambda c: {"granted": bits(c["gvu_write_grant"]), "waiting": bits(c["gvu_write_valid"]) - bits(c["gvu_write_grant"])}),
+                             ("vector unit: operations outstanding", lambda c: {"operations": int(c["gvu_outstanding"])})]
+            for cn, fn in counters:
+                for t0, v in P1.changes(cx, lambda c: tuple(sorted(fn(c).items()))):
+                    te.append(dict(name=cn, ph="C", pid=pid, ts=t0, args=dict(v)))
+        json.dump(dict(traceEvents=te, displayTimeUnit="ms", otherData=dict(note="1 microsecond = 1 clock cycle; processes = the runs of one comparison", trace=name, evidence="RTL_SIMULATED", runs=used)),
+                  open(os.path.join(td, name + ".json"), "w"), separators=(",", ":"))
+        meta[name] = used
+    return meta
+
+
+def write_cost_model(X):
+    """compiler_cost_model.json: the interface, its validated domain, worked examples"""
+    from model.aixv2 import l0cost
+    EX, V = X["EX"], X["V"]
+    ex1 = dict(tiles=dict(mode="FULL", partitions={"0": [dict(count=16, m=16, k=32, n=16, residency="weight")]}), array=dict(R=16, C=16), architecture=dict(EX["representative"]["balanced"]["arch"]), vector=dict(kind="post"))
+    ex2 = dict(tiles=dict(mode="SPLIT", partitions={"0": [dict(count=12, m=8, k=32, n=16)], "1": [dict(count=12, m=8, k=32, n=16, launch_offset={"1": 16})]}), array=dict(R=16, C=16),
+               architecture=dict(org="b4x64", rate=128, buf=1024, vl=2, F=4, rarb=0, warb=0, cv="shared"), memory=dict(dma_schedule="reactive", vector_placement="inter"), vector=dict(kind="none"), dma_link="bursty")
+    json.dump(dict(what="the L0 performance model of phases 5.2.2 to 5.2.4e as a machine-readable contract for a compiler", interface=dict(module="model/aixv2/l0cost.py", call="evaluate(request: dict) -> dict", command="python3 -m model.aixv2.l0cost request.json",
+                                                                                                                                              request_and_response_fields="the module's docstring"),
+                   fidelity=dict(predicted_cycles="CYCLE_SIMULATED; equal to RTL in every comparison made (total cycles and per-tile, per-transfer and per-operation events)", rtl_comparisons_in_phase_5_2_4e=len(V),
+                                 equal=sum(int(r["all_equal"] or 0) for r in V), bounds_and_bandwidth="ANALYTICAL; valid lower bounds, not tight", cost="generic gate equivalents and storage bits; not area"),
+                   validated_domain=dict(arrays=["16x16", "64x64 (and 8x8, 32x32 in regressions)"], l0="1R1W banks of 64-byte words at the target, 4 or 8 banks, 256 KiB at the target, interleaved map", parameters=E.SPACE,
+                                         scenarios={k: v[4] for k, v in E.SCEN.items()}, not_covered=["single-port banks with this client mix", "vector operations other than the synthetic client's", "more than two partitions", "K blocking"]),
+                   analytical_rules=dict(dma_bound="cycles >= bytes the schedule transfers / min(link rate, DMA lanes x word)", bank_bound="cycles >= words read (written) in the busiest bank", vector_rate="result-path operations are serial: "
+                                         "cycles >= sum over operations of ceil(words / vector words per step) x source streams", ingress_buffer_for_a_burst="(burst rate - DMA write rate) x burst length; 48 x rate bytes for four times the rate "
+                                         "during 16 of 64 cycles", fifo="two rows with the result writer first; rows x (1 - 1/k) with k write clients in round robin"),
+                   who_decides=dict(compiler=["DMA prefetch distance (slots per round)", "operand order for residency and reuse", "result-region allocation and its release after a vector operation", "placement of vector regions (per kernel)",
+                                              "vector width requested for result-path operations", "order of result-path vector operations"],
+                                    hardware_arbitration=["which client gets a bank in a cycle (alternating reads, result-first writes)", "result FIFO and ingress buffer occupancy", "converter arbitration"],
+                                    not_asked_of_the_compiler="cycle-level prediction: the compiler chooses among a few schedules and queries totals"),
+                   examples=[dict(request=ex1, response=l0cost.evaluate(ex1)), dict(request=ex2, response=l0cost.evaluate(ex2))]),
+              open(os.path.join(OUT, "compiler_cost_model.json"), "w"), indent=1)
+
+
+REPRO = """#!/bin/sh
+# Phase 5.2.4e: the three stages and the report (docs/58). Run from the repository root. Needs python3 (3.11), Verilator (for stage 3).
+set -e
+python3 tb/p524e.py space      # dse_config.yaml
+python3 tb/p524e.py screen     # stage 1 -> analytical_screening.csv.gz, screening_summary.json            (seconds)
+python3 tb/p524e.py explore    # stage 2 -> cycle_dse_results.csv.gz, pareto_frontier.csv, exploration_summary.json (resumes from the saved rows; about 20 minutes from nothing)
+python3 tb/p524e.py select     # the RTL validation set with predictions -> rtl_selection.json                (commit before the next step)
+python3 tb/p524e.py validate   # stage 3 -> workloads/validate/, rtl_validation.csv, validation_summary.json   (about 2 minutes)
+python3 tb/p524e.py regress    # the new mechanisms at 8x8 -> rtl_tests.json
+python3 tb/p524e.py mutants    # seeded bugs -> rtl_tests.json
+python3 tb/p524e.py earlier    # phases 5.1 to 5.2.4d on the current sources -> earlier_phases.json
+python3 tb/p524e_report.py     # analysis.md, report.html, plots, traces, compiler_cost_model.json, profiling_manifest.json
+"""
+
+
+def write_html(d, path):
+    P1.md_inline = R2._md_inline
+    try:
+        css = P1.PAGE_CSS.replace("%LIGHT%", G.css_vars(G.LIGHT)).replace("%DARK%", G.css_vars(G.DARK)) + "th[data-dir=a]::after{content:' \\\\2191'}th[data-dir=d]::after{content:' \\\\2193'}\n"
+        nav = "".join(f'<a href="#{a}">{html.escape(re.sub(r"^[0-9.]+ ", "", t))}</a>' for t, a in d.toc if not re.match(r"^3\.[0-9]", t))
+        js = R2.PAGE_JS.split("function v(id)")[0] + "})();\n"
+        page = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                "<title>AIX v2 Phase 5.2.4e: Design Space Exploration of the Concurrent L0 Memory Traffic</title><style>" + css + "</style></head><body>"
+                f'<nav>{nav}<button id="theme" type="button">Light / dark</button></nav><main>' + d.html() + '</main><div id="tip"></div><script>' + js + "</script></body></html>\n")
+        open(path, "w").write(page)
+    finally:
+        P1.md_inline = R2._MD0
+
+
+def write_manifest(meta):
+    kinds = [(r"workloads/.*/config\.json$", "RTL run: configuration id, architecture and scenario, command, seed, git commit, evidence class, cost proxy"), (r"workloads/.*/summary\.json$", "RTL run: metrics, per-client traffic and waits, FIFO and ingress occupancy, checks"),
+             (r"workloads/.*\.gz$", "RTL run: raw profiling (events, cycle counters, operand / write / DMA / vector transactions, schedules)"), (r"workloads/.*", "RTL run: per-tile metrics, stall breakdown, result map, operation list"),
+             (r"analytical_screening\.csv\.gz$", "stage 1: every screened configuration"), (r"cycle_dse_results\.csv\.gz$", "stage 2: every cycle-model configuration"), (r"pareto_frontier\.csv$", "stage 2: non-dominated and representative architectures"),
+             (r"rtl_selection\.json$", "stage 3: the validation set with the model's predictions (committed before the RTL runs)"), (r"rtl_validation\.csv$", "stage 3: RTL against prediction"), (r"traces/.*\.json$", "Chrome Trace Event file (Perfetto)"),
+             (r"plots/.*\.svg$", "figure of the report"), (r".*", "see docs/58")]
+    files = []
+    for dp, _, fs in sorted(os.walk(OUT)):
+        for f in sorted(fs):
+            p = os.path.relpath(os.path.join(dp, f), OUT)
+            if p == "profiling_manifest.json":
+                continue
+            files.append(dict(path=p, bytes=os.path.getsize(os.path.join(dp, f)), sha256=hashlib.sha256(open(os.path.join(dp, f), "rb").read()).hexdigest(), content=next(k for pat, k in kinds if re.search(pat, p))))
+    json.dump(dict(phase="5.2.4e hierarchical design space exploration of the concurrent L0 memory traffic", reproduce="results/phase5_2_4e/reproduce.sh", traces={k: dict(file=f"traces/{k}.json", runs=v) for k, v in meta.items()},
+                   evidence="ANALYTICAL (stage 1), CYCLE_SIMULATED (stage 2), RTL_SIMULATED (stage 3 and traces), SYNTHESIZED proxies of earlier phases (cost)", files=files),
+              open(os.path.join(OUT, "profiling_manifest.json"), "w"), indent=1)
+
+
+def main():
+    doc, X = build()
+    os.makedirs(os.path.join(OUT, "plots"), exist_ok=True)
+    for f in os.listdir(os.path.join(OUT, "plots")):
+        os.remove(os.path.join(OUT, "plots", f))
+    for name, svg in doc.figs.items():
+        open(os.path.join(OUT, "plots", name + ".svg"), "w").write(svg.render(standalone=True) + "\n")
+    open(os.path.join(OUT, "analysis.md"), "w").write(doc.markdown())
+    write_html(doc, os.path.join(OUT, "report.html"))
+    open(os.path.join(OUT, "reproduce.sh"), "w").write(REPRO)
+    os.chmod(os.path.join(OUT, "reproduce.sh"), 0o755)
+    write_cost_model(X)
+    meta = write_traces(X) if "--no-traces" not in sys.argv else {k: [] for k in TRACES}
+    if "--no-traces" not in sys.argv:
+        write_manifest(meta)
+    print("wrote", os.path.relpath(OUT, ROOT), f"({len(doc.figs)} figures)")
+
+
+if __name__ == "__main__":
+    main()

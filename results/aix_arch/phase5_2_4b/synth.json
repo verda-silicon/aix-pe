@@ -1,0 +1,78 @@
+{
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "evidence": "SYNTHESIZED (generic gates; no cell library, no SRAM macro, no wires)",
+ "method": "rtl_est/synth.py run(): yosys synth; abc -g NAND",
+ "capacity_bytes": 262144,
+ "dma": {
+  "wb64_l1": {
+   "nand2": 617,
+   "inv": 274,
+   "ff": 650,
+   "other": 0,
+   "depth_nand2": 42,
+   "ge_high": 4376,
+   "ge_low": 3425,
+   "description": "64-byte words, one lane (64 B/cycle)",
+   "lanes": 1,
+   "word_bytes": 64,
+   "physical_write_bytes_per_cycle": 64,
+   "lane_register_bits": 525
+  },
+  "wb64_l2": {
+   "nand2": 2464,
+   "inv": 453,
+   "ff": 1175,
+   "other": 0,
+   "depth_nand2": 83,
+   "ge_high": 9230,
+   "ge_low": 7017,
+   "description": "64-byte words, two lanes (128 B/cycle)",
+   "lanes": 2,
+   "word_bytes": 64,
+   "physical_write_bytes_per_cycle": 128,
+   "lane_register_bits": 1050
+  },
+  "wb64_l4": {
+   "nand2": 12842,
+   "inv": 1311,
+   "ff": 2225,
+   "other": 0,
+   "depth_nand2": 122,
+   "ge_high": 25958,
+   "ge_low": 18588,
+   "description": "64-byte words, four lanes (256 B/cycle)",
+   "lanes": 4,
+   "word_bytes": 64,
+   "physical_write_bytes_per_cycle": 256,
+   "lane_register_bits": 2100
+  },
+  "wb32_l8": {
+   "nand2": 33527,
+   "inv": 2065,
+   "ff": 2288,
+   "other": 0,
+   "depth_nand2": 194,
+   "ge_high": 47495,
+   "ge_low": 32115,
+   "description": "32-byte words, eight lanes (256 B/cycle)",
+   "lanes": 8,
+   "word_bytes": 32,
+   "physical_write_bytes_per_cycle": 256,
+   "lane_register_bits": 2160
+  },
+  "wb128_l2": {
+   "nand2": 3938,
+   "inv": 431,
+   "ff": 2194,
+   "other": 0,
+   "depth_nand2": 81,
+   "ge_high": 16294,
+   "ge_low": 12515,
+   "description": "128-byte words, two lanes (256 B/cycle)",
+   "lanes": 2,
+   "word_bytes": 128,
+   "physical_write_bytes_per_cycle": 256,
+   "lane_register_bits": 2072
+  }
+ }
+}

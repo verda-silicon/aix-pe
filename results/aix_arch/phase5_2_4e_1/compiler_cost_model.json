@@ -1,0 +1,821 @@
+{
+ "what": "the L0 performance model as a machine-readable contract for a compiler, extended in phase 5.2.4e.1 (a phase-5.2.4e request is still valid and means the same)",
+ "interface": {
+  "module": "model/aixv2/l0cost.py",
+  "call": "evaluate(request: dict) -> dict",
+  "command": "python3 -m model.aixv2.l0cost request.json",
+  "fields": "the module's docstring"
+ },
+ "new_request_fields": [
+  "architecture.write_policy (W0, W1, W2, W3, RR, FA) and architecture.wait_bound",
+  "vector.critical (auto, none, all)",
+  "dma_link as an object: model (steady, bursty, credit), width, available [on, period], burst, upstream_queue, credit_latency; architecture.buf is then the PE's ingress buffer"
+ ],
+ "new_response_fields": [
+  "critical_path",
+  "region_occupancy",
+  "arbitration_waits",
+  "link",
+  "warnings"
+ ],
+ "new_response_fields_returned_when": "the request uses a new field or has \"schema\": 2; otherwise the response is that of phase 5.2.4e, field for field",
+ "fidelity": {
+  "predicted_cycles": "CYCLE_SIMULATED; equal to RTL in every comparison made",
+  "rtl_comparisons_in_phase_5_2_4e_1": 86,
+  "equal": 86
+ },
+ "compiler_may_choose": [
+  "operation order",
+  "dependency (criticality) hints",
+  "memory placement",
+  "prefetch schedules"
+ ],
+ "hardware_decides": [
+  "bank grants in every cycle",
+  "forward progress (the wait bound)"
+ ],
+ "not_asked_of_the_compiler": "predicting individual bank arbitration events",
+ "examples": [
+  {
+   "what": "FULL fresh with binary post-processing",
+   "request": {
+    "tiles": {
+     "mode": "FULL",
+     "partitions": {
+      "0": [
+       {
+        "count": 16,
+        "m": 16,
+        "k": 32,
+        "n": 16
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b8x64",
+     "rate": 256,
+     "buf": 1024,
+     "vl": 4,
+     "write_policy": "W3",
+     "wait_bound": 16
+    },
+    "vector": {
+     "kind": "post2"
+    },
+    "dma_link": {
+     "model": "steady",
+     "width": 256
+    }
+   },
+   "response": {
+    "arbitration_waits": {
+     "result_writer": {
+      "longest_cycles": 0,
+      "p95_cycles": 0,
+      "p99_cycles": 0
+     },
+     "dma": {
+      "longest_cycles": 3,
+      "p95_cycles": 1,
+      "p99_cycles": 4
+     },
+     "vector_unit": {
+      "longest_cycles": 1,
+      "p95_cycles": 1,
+      "p99_cycles": 1
+     }
+    },
+    "critical_path": {
+     "dependency_latency_mean_cycles": 43.19,
+     "dependency_latency_max_cycles": 46,
+     "partition_cycles_waiting_for_a_vector_operation": 130,
+     "critical_operations": 16,
+     "operations": 16
+    },
+    "region_occupancy": {
+     "result_regions": 3,
+     "lifetime_mean_cycles": 61.2,
+     "lifetime_max_cycles": 64,
+     "share_of_the_pool_in_use": 0.363
+    },
+    "link": {
+     "average_offered_bytes_per_cycle": 256,
+     "physical_width_bytes_per_cycle": 256,
+     "dma_write_bytes_per_cycle": 256,
+     "accepted_bytes_per_cycle": 145.64,
+     "ingress_buffer_bytes": 1024,
+     "ingress_high_water_bytes": 1024,
+     "ingress_full_share": 0.2889,
+     "upstream_queue_high_water_bytes": 0,
+     "interface_backpressure_share": 0.2878,
+     "credit_starved_share": 0.0,
+     "upstream_production_stalled_share": 0.0
+    },
+    "warnings": [
+     "ingress buffer: full in 29 % of the cycles; the sender is held back (no data is lost)"
+    ],
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 900,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.56889,
+    "per_client": {
+     "feeder_read": {
+      "words": 2048,
+      "bytes_per_cycle": 36.41
+     },
+     "result_write": {
+      "words": 1024,
+      "bytes_per_cycle": 18.2
+     },
+     "dma_write": {
+      "words": 2048,
+      "bytes_per_cycle": 36.41
+     },
+     "vector_unit": {
+      "words_read": 2048,
+      "words_written": 1024,
+      "words_per_cycle": 3.2751,
+      "operations": 16
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.5689,
+     "mean_write_utilization": 0.5689,
+     "busiest_bank_read_share": 0.5689,
+     "busiest_bank_write_share": 0.5689,
+     "peak_read_words": 8,
+     "banks": 8,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 94,
+     "for_the_dma": 37,
+     "for_a_dependency": 130,
+     "for_the_vector_unit": 130,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 464,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 316,
+      "write": 124
+     },
+     "cycles_with_a_bank_request_not_granted": 1188
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 11,
+     "ingress_buffer_bytes_high_water_te": 1024,
+     "ingress_buffer_bytes_for_the_link_burst_te": 256
+    },
+    "dependency_latency": {
+     "mean_cycles": 43.19,
+     "max_cycles": 46
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 512,
+     "binding": "dma_link"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.4375,
+     "operand_slots": 4
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 8,
+     "l0_array_ge": 399403,
+     "fifo_ge": 106058,
+     "fifo_bits": 8228,
+     "dma_lanes": 4,
+     "dma_ge": 25958,
+     "ingress_bits": 8192,
+     "ingress_ge": 43071,
+     "ingress_ge_all_registers": 77949,
+     "gvu_lanes": 4,
+     "gvu_ge": 183199,
+     "arbitration_ge": 0,
+     "total_ge": 757689,
+     "total_ge_all_registers": 792567,
+     "logic_ge": 714618,
+     "storage_bits": 16420
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b8x64",
+      "rate": 256,
+      "vl": 4,
+      "F": 4,
+      "buf": 1024,
+      "rarb": 0,
+      "warb": 4,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "double",
+      "wpri": {
+       "rw": 0,
+       "dm": 2,
+       "gc": 1,
+       "gi": 3
+      },
+      "wbnd": 16,
+      "link": {
+       "mode": 1,
+       "pw": 256,
+       "on": 16,
+       "per": 64,
+       "burst": 256,
+       "uq": 4096,
+       "cl": 0
+      }
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  },
+  {
+   "what": "independent SPLIT with unary post-processing",
+   "request": {
+    "tiles": {
+     "mode": "SPLIT",
+     "partitions": {
+      "0": [
+       {
+        "count": 12,
+        "m": 8,
+        "k": 32,
+        "n": 16
+       }
+      ],
+      "1": [
+       {
+        "count": 12,
+        "m": 8,
+        "k": 32,
+        "n": 16
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b4x64",
+     "rate": 256,
+     "buf": 1024,
+     "vl": 4,
+     "write_policy": "W2"
+    },
+    "vector": {
+     "kind": "post"
+    },
+    "dma_link": {
+     "model": "steady",
+     "width": 256
+    }
+   },
+   "response": {
+    "arbitration_waits": {
+     "result_writer": {
+      "longest_cycles": 0,
+      "p95_cycles": 0,
+      "p99_cycles": 0
+     },
+     "dma": {
+      "longest_cycles": 11,
+      "p95_cycles": 2,
+      "p99_cycles": 8
+     },
+     "vector_unit": {
+      "longest_cycles": 7,
+      "p95_cycles": 0,
+      "p99_cycles": 0
+     }
+    },
+    "critical_path": {
+     "dependency_latency_mean_cycles": 19.29,
+     "dependency_latency_max_cycles": 28,
+     "partition_cycles_waiting_for_a_vector_operation": 0,
+     "critical_operations": 24,
+     "operations": 24
+    },
+    "region_occupancy": {
+     "result_regions": 3,
+     "lifetime_mean_cycles": 29.3,
+     "lifetime_max_cycles": 38,
+     "share_of_the_pool_in_use": 0.225
+    },
+    "link": {
+     "average_offered_bytes_per_cycle": 256,
+     "physical_width_bytes_per_cycle": 256,
+     "dma_write_bytes_per_cycle": 256,
+     "accepted_bytes_per_cycle": 141.78,
+     "ingress_buffer_bytes": 1024,
+     "ingress_high_water_bytes": 1024,
+     "ingress_full_share": 0.3567,
+     "upstream_queue_high_water_bytes": 0,
+     "interface_backpressure_share": 0.3567,
+     "credit_starved_share": 0.0,
+     "upstream_production_stalled_share": 0.0
+    },
+    "warnings": [
+     "forward progress: this write policy has no wait bound; no starvation was observed in the validated workloads, and none is guaranteed",
+     "write ports: the busiest bank writes in 92 % of the cycles; the run is limited by the banks' write bandwidth",
+     "ingress buffer: full in 36 % of the cycles; the sender is held back (no data is lost)"
+    ],
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 1040,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.36923,
+    "per_client": {
+     "feeder_read": {
+      "words": 2304,
+      "bytes_per_cycle": 35.45
+     },
+     "result_write": {
+      "words": 768,
+      "bytes_per_cycle": 11.82
+     },
+     "dma_write": {
+      "words": 2304,
+      "bytes_per_cycle": 35.45
+     },
+     "vector_unit": {
+      "words_read": 768,
+      "words_written": 768,
+      "words_per_cycle": 1.4573,
+      "operations": 24
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.7385,
+     "mean_write_utilization": 0.9231,
+     "busiest_bank_read_share": 0.7385,
+     "busiest_bank_write_share": 0.9231,
+     "peak_read_words": 8,
+     "banks": 4,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 145,
+     "for_the_dma": 1133,
+     "for_a_dependency": 0,
+     "for_the_vector_unit": 0,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 1300,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 484,
+      "write": 28
+     },
+     "cycles_with_a_bank_request_not_granted": 1932
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 6,
+     "ingress_buffer_bytes_high_water_te": 1024,
+     "ingress_buffer_bytes_for_the_link_burst_te": 256
+    },
+    "dependency_latency": {
+     "mean_cycles": 19.29,
+     "max_cycles": 28
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 960,
+     "binding": "bank_writes"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.6875,
+     "operand_slots": 8
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 4,
+     "l0_array_ge": 200719,
+     "fifo_ge": 106058,
+     "fifo_bits": 8228,
+     "dma_lanes": 4,
+     "dma_ge": 25958,
+     "ingress_bits": 8192,
+     "ingress_ge": 43071,
+     "ingress_ge_all_registers": 77949,
+     "gvu_lanes": 4,
+     "gvu_ge": 183199,
+     "arbitration_ge": 0,
+     "total_ge": 559005,
+     "total_ge_all_registers": 593883,
+     "logic_ge": 515934,
+     "storage_bits": 16420
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b4x64",
+      "rate": 256,
+      "vl": 4,
+      "F": 4,
+      "buf": 1024,
+      "rarb": 0,
+      "warb": 4,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "double",
+      "wpri": {
+       "rw": 0,
+       "dm": 2,
+       "gc": 1,
+       "gi": 3
+      },
+      "wbnd": 0,
+      "link": {
+       "mode": 1,
+       "pw": 256,
+       "on": 16,
+       "per": 64,
+       "burst": 256,
+       "uq": 4096,
+       "cl": 0
+      }
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  },
+  {
+   "what": "mixed residency on a physically width-limited bursty DMA interface",
+   "request": {
+    "tiles": {
+     "mode": "FULL",
+     "partitions": {
+      "0": [
+       {
+        "count": 8,
+        "m": 16,
+        "k": 32,
+        "n": 16,
+        "residency": "weight"
+       },
+       {
+        "count": 6,
+        "m": 16,
+        "k": 32,
+        "n": 16
+       },
+       {
+        "count": 8,
+        "m": 16,
+        "k": 32,
+        "n": 16,
+        "residency": "act"
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b8x64",
+     "rate": 256,
+     "buf": 4096,
+     "vl": 2,
+     "write_policy": "W3",
+     "wait_bound": 16
+    },
+    "vector": {
+     "kind": "bin",
+     "arrival": "bursty",
+     "critical": "auto"
+    },
+    "dma_link": {
+     "model": "credit",
+     "width": 256,
+     "available": [
+      16,
+      64
+     ],
+     "burst": 512,
+     "upstream_queue": 8192,
+     "credit_latency": 4
+    }
+   },
+   "response": {
+    "arbitration_waits": {
+     "result_writer": {
+      "longest_cycles": 0,
+      "p95_cycles": 0,
+      "p99_cycles": 0
+     },
+     "dma": {
+      "longest_cycles": 1,
+      "p95_cycles": 0,
+      "p99_cycles": 1
+     },
+     "vector_unit": {
+      "longest_cycles": 15,
+      "p95_cycles": 2,
+      "p99_cycles": 16
+     }
+    },
+    "critical_path": {
+     "dependency_latency_mean_cycles": 189.33,
+     "dependency_latency_max_cycles": 327,
+     "partition_cycles_waiting_for_a_vector_operation": 0,
+     "critical_operations": 0,
+     "operations": 6
+    },
+    "link": {
+     "average_offered_bytes_per_cycle": 128.0,
+     "physical_width_bytes_per_cycle": 256,
+     "dma_write_bytes_per_cycle": 256,
+     "accepted_bytes_per_cycle": 105.57,
+     "ingress_buffer_bytes": 4096,
+     "ingress_high_water_bytes": 4096,
+     "ingress_full_share": 0.0481,
+     "upstream_queue_high_water_bytes": 7680,
+     "interface_backpressure_share": 0.0,
+     "credit_starved_share": 0.0644,
+     "upstream_production_stalled_share": 0.0
+    },
+    "warnings": [],
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 1164,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.60481,
+    "per_client": {
+     "feeder_read": {
+      "words": 1920,
+      "bytes_per_cycle": 26.39
+     },
+     "result_write": {
+      "words": 1408,
+      "bytes_per_cycle": 19.35
+     },
+     "dma_write": {
+      "words": 1920,
+      "bytes_per_cycle": 26.39
+     },
+     "vector_unit": {
+      "words_read": 768,
+      "words_written": 384,
+      "words_per_cycle": 0.9897,
+      "operations": 6
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.2474,
+     "mean_write_utilization": 0.378,
+     "busiest_bank_read_share": 0.2474,
+     "busiest_bank_write_share": 0.378,
+     "peak_read_words": 6,
+     "banks": 8,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 102,
+     "for_the_dma": 82,
+     "for_a_dependency": 0,
+     "for_the_vector_unit": 0,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 40,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 154,
+      "write": 290
+     },
+     "cycles_with_a_bank_request_not_granted": 610
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 11,
+     "ingress_buffer_bytes_high_water_te": 4096,
+     "ingress_buffer_bytes_for_the_link_burst_te": 256
+    },
+    "dependency_latency": {
+     "mean_cycles": 189.33,
+     "max_cycles": 327
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 480,
+     "binding": "dma_link"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.4375,
+     "operand_slots": 4
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 8,
+     "l0_array_ge": 399403,
+     "fifo_ge": 106058,
+     "fifo_bits": 8228,
+     "dma_lanes": 4,
+     "dma_ge": 25958,
+     "ingress_bits": 32768,
+     "ingress_ge": 67647,
+     "ingress_ge_all_registers": 311798,
+     "gvu_lanes": 2,
+     "gvu_ge": 93366,
+     "arbitration_ge": 0,
+     "total_ge": 692432,
+     "total_ge_all_registers": 936583,
+     "logic_ge": 624785,
+     "storage_bits": 40996
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b8x64",
+      "rate": 256,
+      "vl": 2,
+      "F": 4,
+      "buf": 4096,
+      "rarb": 0,
+      "warb": 4,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "double",
+      "wpri": {
+       "rw": 0,
+       "dm": 2,
+       "gc": 1,
+       "gi": 3
+      },
+      "wbnd": 16,
+      "link": {
+       "mode": 3,
+       "pw": 256,
+       "on": 16,
+       "per": 64,
+       "burst": 512,
+       "uq": 8192,
+       "cl": 4
+      }
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  },
+  {
+   "what": "a phase-5.2.4e request, unchanged (backward compatibility)",
+   "request": {
+    "tiles": {
+     "mode": "FULL",
+     "partitions": {
+      "0": [
+       {
+        "count": 12,
+        "m": 16,
+        "k": 32,
+        "n": 16,
+        "residency": "weight"
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b8x64",
+     "rate": 128,
+     "vl": 4,
+     "rarb": 3
+    },
+    "vector": {
+     "kind": "post"
+    }
+   },
+   "response": {
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 689,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.55733,
+    "per_client": {
+     "feeder_read": {
+      "words": 832,
+      "bytes_per_cycle": 19.32
+     },
+     "result_write": {
+      "words": 768,
+      "bytes_per_cycle": 17.83
+     },
+     "dma_write": {
+      "words": 832,
+      "bytes_per_cycle": 19.32
+     },
+     "vector_unit": {
+      "words_read": 768,
+      "words_written": 768,
+      "words_per_cycle": 2.1603,
+      "operations": 12
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.2903,
+     "mean_write_utilization": 0.4296,
+     "busiest_bank_read_share": 0.2903,
+     "busiest_bank_write_share": 0.4296,
+     "peak_read_words": 8,
+     "banks": 8,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 36,
+     "for_the_dma": 78,
+     "for_a_dependency": 222,
+     "for_the_vector_unit": 222,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 100,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 0,
+      "write": 202
+     },
+     "cycles_with_a_bank_request_not_granted": 302
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 11,
+     "ingress_buffer_bytes_high_water_te": 1024,
+     "ingress_buffer_bytes_for_the_link_burst_te": 128
+    },
+    "dependency_latency": {
+     "mean_cycles": 29.58,
+     "max_cycles": 40
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 416,
+     "binding": "dma_link"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.4375,
+     "operand_slots": 4
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 8,
+     "l0_array_ge": 399403,
+     "fifo_ge": 106058,
+     "fifo_bits": 8228,
+     "dma_lanes": 2,
+     "dma_ge": 9230,
+     "ingress_bits": 8192,
+     "ingress_ge": 43071,
+     "ingress_ge_all_registers": 77949,
+     "gvu_lanes": 4,
+     "gvu_ge": 183199,
+     "arbitration_ge": 800,
+     "total_ge": 741761,
+     "total_ge_all_registers": 776639,
+     "logic_ge": 698690,
+     "storage_bits": 16420
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b8x64",
+      "rate": 128,
+      "vl": 4,
+      "F": 4,
+      "buf": 1024,
+      "rarb": 3,
+      "warb": 0,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "double"
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  }
+ ]
+}

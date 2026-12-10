@@ -1,0 +1,1275 @@
+{
+ "source_repository": "https://github.com/verda-silicon/aix-arch",
+ "source_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+ "source_commit_date": "2026-12-09T14:12:21-08:00",
+ "rule": "every file is the blob of the source commit, unmodified",
+ "files": [
+  {
+   "source": "formal/run.py",
+   "path": "formal/sem_bmc.py",
+   "sha256": "43a83b74d4001414d8a0018c96b9c5536210947ff780597f30367c3dea0b3544",
+   "bytes": 5622,
+   "class": "testbench infrastructure",
+   "what": "bounded model checking of the semaphore engine"
+  },
+  {
+   "source": "formal/warb.py",
+   "path": "formal/warb.py",
+   "sha256": "8e9f2eb00af30ab5e0ae0a7db3bde9793a53d49b8e90a02d6990006d4433f831",
+   "bytes": 6848,
+   "class": "testbench infrastructure",
+   "what": "BMC and k-induction of the write arbiter"
+  },
+  {
+   "source": "model/aixv2/__init__.py",
+   "path": "model/aixv2_init.py",
+   "sha256": "bc449fc78feb0d018fc0cbd9601376cf2cc61d5ffc24921bfaf229fd10241583",
+   "bytes": 835,
+   "class": "analytical or cycle-level model",
+   "what": "package marker of the aix-arch models"
+  },
+  {
+   "source": "model/aixv2/l0c.py",
+   "path": "model/cycle/l0c.py",
+   "sha256": "97e38659e645bd5f6667cd5df4a7a327f0b4bb412e13a25a6169fc32fe1d8cd0",
+   "bytes": 22818,
+   "class": "analytical or cycle-level model",
+   "what": "L0 layout and schedule generation"
+  },
+  {
+   "source": "model/aixv2/l0s.py",
+   "path": "model/cycle/l0s.py",
+   "sha256": "e5b6207321cac26da952b3df76974de4fd81670514fc644dcc074214e8fc9682",
+   "bytes": 11604,
+   "class": "analytical or cycle-level model",
+   "what": "L0 residency / DMA schedule generation"
+  },
+  {
+   "source": "model/aixv2/numerics.py",
+   "path": "model/reference/numerics.py",
+   "sha256": "a7db98ded1bb7e8d9581d5a57604afd60c0caa1d6c7aa1b2b68dce0d3ecdb7d8",
+   "bytes": 13535,
+   "class": "analytical or cycle-level model",
+   "what": "bit-accurate numerical reference of the matrix datapath"
+  },
+  {
+   "source": "model/aixv2/p521_model.py",
+   "path": "model/cycle/p521_model.py",
+   "sha256": "96f81bf9fb5d31768f708f9faa73a10c3df0cdb5af7cbdda643855bb3b1e024f",
+   "bytes": 9657,
+   "class": "analytical or cycle-level model",
+   "what": "operand delivery model"
+  },
+  {
+   "source": "model/aixv2/p522_model.py",
+   "path": "model/cycle/p522_model.py",
+   "sha256": "5b04d32be522ef67fd5b5df8df354c6339791887e58d295acfe70e9ae9e064c8",
+   "bytes": 71565,
+   "class": "analytical or cycle-level model",
+   "what": "cycle model of engine, feeder, L0 and its clients"
+  },
+  {
+   "source": "results/p4_formal.json",
+   "path": "results/aix_arch/p4_formal.json",
+   "sha256": "91dd68d4b9379251bf98aa472031eb2a51f5f6c98556160809c89326f0b6a04b",
+   "bytes": 1330,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_forwarding.md",
+   "path": "results/aix_arch/p4_forwarding.md",
+   "sha256": "e6479bcdf06c1577726a1b9dabc0468de6ac564823f8bc6df4abb5907982ff2d",
+   "bytes": 8777,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_isa_contract.json",
+   "path": "results/aix_arch/p4_isa_contract.json",
+   "sha256": "3fb7e17a1077af3c20a498ee1d76a800fa87112054df493308493dd93ce90c56",
+   "bytes": 15304,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_matrix.md",
+   "path": "results/aix_arch/p4_matrix.md",
+   "sha256": "4614b235e40cdf37f55072888dbe4bcd9e16ad2b2a7ce4df76b5097cc9351b3f",
+   "bytes": 10423,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_numerics.md",
+   "path": "results/aix_arch/p4_numerics.md",
+   "sha256": "9defc6b48f6a58e5c1b8f6366a5f983ac4f5df52d706d0bfdb7e82e00e2bed5f",
+   "bytes": 28179,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_numerics_ppa.md",
+   "path": "results/aix_arch/p4_numerics_ppa.md",
+   "sha256": "5afabceb31877e8f77ac60e9d885d39ec06639c3da8477ed56fb2e329aa90e47",
+   "bytes": 2549,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_pe.md",
+   "path": "results/aix_arch/p4_pe.md",
+   "sha256": "f86f5ad807c6880c05ec918d3e4348fcca8cb02f8b8ec574faf4758e7aee0adf",
+   "bytes": 3822,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_rtl_tests.json",
+   "path": "results/aix_arch/p4_rtl_tests.json",
+   "sha256": "ccb41bffdf6830a1a67faa5c7822fafc6d1cd6551a3566186462ae3bce2e8f89",
+   "bytes": 10928,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/p4_semaphores.md",
+   "path": "results/aix_arch/p4_semaphores.md",
+   "sha256": "47e4ef38d09e480dc369ad6d841ebcdbdc9f145f578dc9ce1ac0455e4de411fb",
+   "bytes": 8244,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_1/manifest.json",
+   "path": "results/aix_arch/phase5_1/manifest.json",
+   "sha256": "fb53ce5082761253b664b1a8363ea6933cf5a1da7fed4c11899b20b8aaf68d4f",
+   "bytes": 20550,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_1/rtl_tests.json",
+   "path": "results/aix_arch/phase5_1/rtl_tests.json",
+   "sha256": "01947f4bc71750f6f0af6afdf981443e0c5b27b7d0b0ce3064d48475bed2f0cc",
+   "bytes": 21247,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/analysis.md",
+   "path": "results/aix_arch/phase5_2_1/analysis.md",
+   "sha256": "5715760e44d4162474f0a3f9df78e55810651afeee7939bb90267d5b32a0ce92",
+   "bytes": 71591,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/manifest.json",
+   "path": "results/aix_arch/phase5_2_1/manifest.json",
+   "sha256": "005c228bdddf2b5b82db1934d1db52b69c3cc4b1570eafbfa5ed6a75114ca6e0",
+   "bytes": 296425,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/phase5_1_reproduction.json",
+   "path": "results/aix_arch/phase5_2_1/phase5_1_reproduction.json",
+   "sha256": "d7c78c290d8fadfdb905c929dcd594972ee4e2f96b77d2707939861d4ec76780",
+   "bytes": 466,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/runs.json",
+   "path": "results/aix_arch/phase5_2_1/runs.json",
+   "sha256": "cdd1b1beb509b5493bfee9a29452e7ae6688602053f021e04370e0d3b942ac22",
+   "bytes": 14230,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/summary.csv",
+   "path": "results/aix_arch/phase5_2_1/summary.csv",
+   "sha256": "7542fdb5e303a910664766897a5d70208fd252781f4f84b9e67202b600b631ba",
+   "bytes": 38679,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/summary.json",
+   "path": "results/aix_arch/phase5_2_1/summary.json",
+   "sha256": "4d875e0c6d0c5569a95d5f9e7cfebb9b92ef4f2bd2cdbed64b51684d7764a294",
+   "bytes": 203906,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_1/waveforms.json",
+   "path": "results/aix_arch/phase5_2_1/waveforms.json",
+   "sha256": "5db3256f8699583f5ddbe98158c53a016ad8d674cd07f903a473df11422240a2",
+   "bytes": 2627,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/analysis.md",
+   "path": "results/aix_arch/phase5_2_2/analysis.md",
+   "sha256": "16e3816718a3fb787a7385f0467126cdb8dab07f9b9c57a77cd7f5dfa0934891",
+   "bytes": 163074,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/baseline_reproduction.json",
+   "path": "results/aix_arch/phase5_2_2/baseline_reproduction.json",
+   "sha256": "30e1323d36b22edc6a698c801f6e7685121723db38c0571cbfc38b4927864824",
+   "bytes": 1422,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/manifest.json",
+   "path": "results/aix_arch/phase5_2_2/manifest.json",
+   "sha256": "4360a02f0450a09c9c87304b0125388a41be27280a3370483b1e80495411dc8c",
+   "bytes": 876722,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/predictions.json",
+   "path": "results/aix_arch/phase5_2_2/predictions.json",
+   "sha256": "ca33371782d9e5244cf318734e02cb77a26a3a3ed17886e711499c7710427a1c",
+   "bytes": 642072,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_2/rtl_tests.json",
+   "sha256": "79151b4f9b60e0b5e7f1397f5353d34462ff5455717967c042f74cc9139768a3",
+   "bytes": 151722,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/summary.csv",
+   "path": "results/aix_arch/phase5_2_2/summary.csv",
+   "sha256": "315bb2cc0fd4e416e51861a5920978e1e16d0221d58d6caf77f53e6ce9b81838",
+   "bytes": 117586,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/summary.json",
+   "path": "results/aix_arch/phase5_2_2/summary.json",
+   "sha256": "2755876a2003a22e9cfac95bc043a4de3b8fee999cad0b4226caa6cb23554e09",
+   "bytes": 530077,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_2/synth.json",
+   "path": "results/aix_arch/phase5_2_2/synth.json",
+   "sha256": "698323247b7d3c718d96fe68778f8e4a2f3567cf2b368488052a5ba29e473628",
+   "bytes": 15200,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/analysis.md",
+   "path": "results/aix_arch/phase5_2_3/analysis.md",
+   "sha256": "aed6118b3cc7f7625ac14c5ecda3d94d661da95fdd5a8db531d72e337fb57cce",
+   "bytes": 79560,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/baseline_reproduction.json",
+   "path": "results/aix_arch/phase5_2_3/baseline_reproduction.json",
+   "sha256": "57587daf9a9ba4407d8e0d3204f86bf4a863a2275ec328bec89249baac25fddd",
+   "bytes": 1754,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/compiler_track.json",
+   "path": "results/aix_arch/phase5_2_3/compiler_track.json",
+   "sha256": "9ac039fb8eaeed7348d630e79488a7f939d9dc7c84fcdb6ea451e7453ea66cd7",
+   "bytes": 108751,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/manifest.json",
+   "path": "results/aix_arch/phase5_2_3/manifest.json",
+   "sha256": "7ee683b3864bec7083b8ac7b62b8b99c153f36bbf0108c59b15699c454146632",
+   "bytes": 844716,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/predictions.json",
+   "path": "results/aix_arch/phase5_2_3/predictions.json",
+   "sha256": "7c2619352190cd9dd34f960fcf1c216e08447a17efeceef1d4049fea6a681d19",
+   "bytes": 285204,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_3/rtl_tests.json",
+   "sha256": "7c0b2036b1f0ef5e4937af827f109bf11dd0565b615e642d6f97409345e24993",
+   "bytes": 63505,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/summary.csv",
+   "path": "results/aix_arch/phase5_2_3/summary.csv",
+   "sha256": "7ff79a75643bcc079f0a2f27cbf33b7b67d563e43230cc84e8a7b287d67fe2bc",
+   "bytes": 88772,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/summary.json",
+   "path": "results/aix_arch/phase5_2_3/summary.json",
+   "sha256": "f2acac0a43c797a590ff928e5854830175f19473f52e0ffdf35a2b07520eb7fa",
+   "bytes": 363614,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_3/synth.json",
+   "path": "results/aix_arch/phase5_2_3/synth.json",
+   "sha256": "e60d52247ce1f156337f9504e297a4095855c331062afe9b4c2e5c2084aecff5",
+   "bytes": 9382,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/analysis.md",
+   "path": "results/aix_arch/phase5_2_4a/analysis.md",
+   "sha256": "a2868ca7696703152888c6546fc9d4b2b366cb2511240b0cb3d1f214b2c7e0e5",
+   "bytes": 86980,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/baseline_reproduction.json",
+   "path": "results/aix_arch/phase5_2_4a/baseline_reproduction.json",
+   "sha256": "783dd7b05a1df02f792458d6f28808510170ddc80af3962da2d57cbf089e7efc",
+   "bytes": 7272,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4a/earlier_phases.json",
+   "sha256": "9577589e3ebe090635fdedac1ffa6f02da5cb85a786d48728bdb834adc9089a9",
+   "bytes": 1709,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/manifest.json",
+   "path": "results/aix_arch/phase5_2_4a/manifest.json",
+   "sha256": "d9f677a43a2454e548f7cd749e39c6e7ee711536e6861b29137b7f81ff870767",
+   "bytes": 1406460,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/predictions.json",
+   "path": "results/aix_arch/phase5_2_4a/predictions.json",
+   "sha256": "a67d28cfd9ff915197ac78d6e1635dbe311d75c344f74031917a19f9e1180c27",
+   "bytes": 666415,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4a/rtl_tests.json",
+   "sha256": "c10acefa807328cbe8b16f8b4fe69915440ef1899fd37876eb34e63f027b827b",
+   "bytes": 94527,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/summary.csv",
+   "path": "results/aix_arch/phase5_2_4a/summary.csv",
+   "sha256": "578d1e92c974601a22daad0927c45f761da0d18260d54b665926bc0fe59d127a",
+   "bytes": 171161,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/summary.json",
+   "path": "results/aix_arch/phase5_2_4a/summary.json",
+   "sha256": "6b5dca7904bd06960efda2c5d15634df95757c8fe8d33dd1c1bbe3fff6081291",
+   "bytes": 775607,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4a/synth.json",
+   "path": "results/aix_arch/phase5_2_4a/synth.json",
+   "sha256": "c7d3eaa34fbab81fd148cab0255129eae5873f905751373b3264feb230caba70",
+   "bytes": 9436,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/analysis.md",
+   "path": "results/aix_arch/phase5_2_4b/analysis.md",
+   "sha256": "54f0cdc1e2ca65a1fbd0f5a1e3da1f6c187404a894f6d6dbfac05e0b8e0b9af1",
+   "bytes": 99222,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4b/earlier_phases.json",
+   "sha256": "cc724e09c310be1713106d08333d5c37e8b9022eab55af7f21b4f64b34cdca48",
+   "bytes": 2716,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/manifest.json",
+   "path": "results/aix_arch/phase5_2_4b/manifest.json",
+   "sha256": "8fd82ece34759e8eef5f5a2fb7bff7feda2b058b804b1c590d652e29b8df8775",
+   "bytes": 1198174,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/predictions.json",
+   "path": "results/aix_arch/phase5_2_4b/predictions.json",
+   "sha256": "9e5269175882572b5964136d6476e15bfc1b8db7de5381bef7442df3495a0210",
+   "bytes": 764209,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4b/rtl_tests.json",
+   "sha256": "0659063a458d4ba11a6e6df93722a1f3d28a5cdabcb37a70298c06626ca3621c",
+   "bytes": 39183,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/schedules.json",
+   "path": "results/aix_arch/phase5_2_4b/schedules.json",
+   "sha256": "f0f988de6eaef148a4ca27c516ff0e720568b819f551834fba26cc312406bd95",
+   "bytes": 4184506,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/summary.csv",
+   "path": "results/aix_arch/phase5_2_4b/summary.csv",
+   "sha256": "0e18300f859b9aa82aa25e40cb90c6775708dc51e2652cbe56e0f1da88375f45",
+   "bytes": 116687,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/summary.json",
+   "path": "results/aix_arch/phase5_2_4b/summary.json",
+   "sha256": "b96bb0111c283e998fd47a0189b6b49c002087229e1c0153410232b0e0178fab",
+   "bytes": 514565,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4b/synth.json",
+   "path": "results/aix_arch/phase5_2_4b/synth.json",
+   "sha256": "2f2df8acc891be1971c93d5ade398b786cf6a3fa42eb4532d9f50795611f0fbe",
+   "bytes": 1888,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/analysis.md",
+   "path": "results/aix_arch/phase5_2_4c/analysis.md",
+   "sha256": "01b301f807f861722db3e6b943b23b1f35f8728f176b63bf90d2517d71997fd3",
+   "bytes": 49885,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4c/earlier_phases.json",
+   "sha256": "c02a809059b8fe1965f06e69918f356ef5b18eb29c2e7f1027233edeb22202b5",
+   "bytes": 3520,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/manifest.json",
+   "path": "results/aix_arch/phase5_2_4c/manifest.json",
+   "sha256": "418ddf04d9c420613e66914073d580849bc7347458090946a7189b3112a8afbf",
+   "bytes": 1516830,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/predictions.json",
+   "path": "results/aix_arch/phase5_2_4c/predictions.json",
+   "sha256": "6ff5a090f33497c74f4804b724f4baa4dec360b74aef3c45a3f19c51c223d152",
+   "bytes": 937760,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4c/rtl_tests.json",
+   "sha256": "caa5a484f5368b64dba73f270740560c582cccf4b073b9a55618ceff15b33b27",
+   "bytes": 22456,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/summary.csv",
+   "path": "results/aix_arch/phase5_2_4c/summary.csv",
+   "sha256": "257bd5e9be42f09ffbce992876399fac4a92f1e1372aa6b281122700b35e6513",
+   "bytes": 131672,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/summary.json",
+   "path": "results/aix_arch/phase5_2_4c/summary.json",
+   "sha256": "5a5c55714a26d03b858e58df02156c90186f4bff49985b14da466dfbb503db62",
+   "bytes": 531096,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4c/synth.json",
+   "path": "results/aix_arch/phase5_2_4c/synth.json",
+   "sha256": "2903f8d7dfa4d3b384d428afa04da96f28ac7447e936e0063c3dc0b8bd09cff3",
+   "bytes": 3241,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/analysis.md",
+   "path": "results/aix_arch/phase5_2_4d/analysis.md",
+   "sha256": "0334c46fd4ea27b2f0e2db7a8f1c11b2205d063789fe50f8a1016502d5d15452",
+   "bytes": 62439,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4d/earlier_phases.json",
+   "sha256": "822ec1465fa3b865557f7341f7646d2093a97f9cc1d0745ec83919e4a5c67f86",
+   "bytes": 4389,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/manifest.json",
+   "path": "results/aix_arch/phase5_2_4d/manifest.json",
+   "sha256": "463bb742203e3577841e80e24adc087cc546e7e57d4727ac9c88df0d9cd7b5a6",
+   "bytes": 1306923,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/predictions.json",
+   "path": "results/aix_arch/phase5_2_4d/predictions.json",
+   "sha256": "9ed327e019be79b03c2db20510c435d68daff2689fef1c68a1bb548e3181d741",
+   "bytes": 749243,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4d/rtl_tests.json",
+   "sha256": "daeac9eb359db41f83d51590a8f4568eecf62b458dc0fdb940cbfa24db985f02",
+   "bytes": 41178,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/summary.csv",
+   "path": "results/aix_arch/phase5_2_4d/summary.csv",
+   "sha256": "760a23fc7aa2795ec97b4dbb2e0a8b3c50938f91b4c26129bc4b8aeba85d048f",
+   "bytes": 102842,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/summary.json",
+   "path": "results/aix_arch/phase5_2_4d/summary.json",
+   "sha256": "6235a54cff29035dd8d17d23d57021a277da8aa8593506db5cb188d31e32db32",
+   "bytes": 432468,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4d/synth.json",
+   "path": "results/aix_arch/phase5_2_4d/synth.json",
+   "sha256": "a95687dd29ab3133b3ef4c77c513771646d5c0a556cefe21be706fc490d3af5d",
+   "bytes": 2278,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/analysis.md",
+   "path": "results/aix_arch/phase5_2_4e/analysis.md",
+   "sha256": "98424ca617c4c21f79ebd1cbb2d5e179ebfa498e15735507cbc12e7b32d21b0d",
+   "bytes": 77646,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/analytical_screening.csv.gz",
+   "path": "results/aix_arch/phase5_2_4e/analytical_screening.csv.gz",
+   "sha256": "4c78d11c3818a4f41f1174c4d7ef1409e468f98bfd6a5c01a58900924ec33746",
+   "bytes": 573585,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/compiler_cost_model.json",
+   "path": "results/aix_arch/phase5_2_4e/compiler_cost_model.json",
+   "sha256": "3f89a864ff48ca74ab10ec4d36ecf8247c04b44a7b88fbb8c34e997675a6e1a9",
+   "bytes": 9970,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/cycle_dse_results.csv.gz",
+   "path": "results/aix_arch/phase5_2_4e/cycle_dse_results.csv.gz",
+   "sha256": "381bab0aeee3ef5feb37bc05d77d89051d9bb388eb73973b9b27b4531ff26a5e",
+   "bytes": 829388,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/dse_config.yaml",
+   "path": "results/aix_arch/phase5_2_4e/dse_config.yaml",
+   "sha256": "63aeeb86cff04056e0800cc15d3dc571cf6f31d99baf39c7d9916e8dd68b06b9",
+   "bytes": 5155,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4e/earlier_phases.json",
+   "sha256": "391527f5c2ea69f5c6ae61d33d6646e5cecb80cfb35174c93d7d997462388bf7",
+   "bytes": 4359,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/exploration_summary.json",
+   "path": "results/aix_arch/phase5_2_4e/exploration_summary.json",
+   "sha256": "17e8be6934f97f53fb1397a9256b9085215f2e2da7a23c49306c7bb7186f558c",
+   "bytes": 80192,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/pareto_frontier.csv",
+   "path": "results/aix_arch/phase5_2_4e/pareto_frontier.csv",
+   "sha256": "db8d6fbe7db926b828a1cde43da54d7d234bacd7003577e6fd2afd77bfe2ed54",
+   "bytes": 32767,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/profiling_manifest.json",
+   "path": "results/aix_arch/phase5_2_4e/profiling_manifest.json",
+   "sha256": "8173d25707d0f2357a6b52a30131ec14b2e1ec76ce083774b71c36217e20e0c0",
+   "bytes": 842491,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/reproduce.sh",
+   "path": "results/aix_arch/phase5_2_4e/reproduce.sh",
+   "sha256": "9787c864bf0c996729051a178450d64bff0f37f74c5f063fbd85759835809c7f",
+   "bytes": 1129,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/rtl_selection.json",
+   "path": "results/aix_arch/phase5_2_4e/rtl_selection.json",
+   "sha256": "c7343a00b7dc1ba6d176046f7a24ba300f30033d206aeb7f315cb5f703cf87b4",
+   "bytes": 1008651,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4e/rtl_tests.json",
+   "sha256": "626c22abd28b7a65226b9204f484227c4b6b2dc79c37ab530beaba0309173364",
+   "bytes": 16889,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/rtl_validation.csv",
+   "path": "results/aix_arch/phase5_2_4e/rtl_validation.csv",
+   "sha256": "d586156f04b5464ad3feec57ec0d2e3b501f7a2c0231be34c6d7802ec89f4df0",
+   "bytes": 45191,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/screening_rule_test_v1.json",
+   "path": "results/aix_arch/phase5_2_4e/screening_rule_test_v1.json",
+   "sha256": "ca688a3655c4473596d2dda5af38c32cba03d782d0bef2ebd330e46502f31dac",
+   "bytes": 61239,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/screening_summary.json",
+   "path": "results/aix_arch/phase5_2_4e/screening_summary.json",
+   "sha256": "74969b7ab2fa9abf142bbf209c448be6c941beb8215a15f5398755113f85cb15",
+   "bytes": 1041,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e/validation_summary.json",
+   "path": "results/aix_arch/phase5_2_4e/validation_summary.json",
+   "sha256": "9206426b4e94f13785a0332f608cbcde0c2a583a389405a4d1c0211d8673598b",
+   "bytes": 538,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/analysis.md",
+   "path": "results/aix_arch/phase5_2_4e_1/analysis.md",
+   "sha256": "3a33be63120af47f4bf4f199a03daf6d214c51af1b21dfa9c966743bfb1d2369",
+   "bytes": 112852,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/analytical_bounds.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/analytical_bounds.csv",
+   "sha256": "971b75fdaf5dad858491b6279d7a383acd10bd92c79e7102fb71faf09886804e",
+   "bytes": 4495,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/arbitration_results.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/arbitration_results.csv",
+   "sha256": "d0c5c12302e57c268bd40517da079551fa2cc6c93ade32214fac1ce797cc0944",
+   "bytes": 873164,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/architecture_decisions.md",
+   "path": "results/aix_arch/phase5_2_4e_1/architecture_decisions.md",
+   "sha256": "ed1cbb1bdcf5d0e4dc24b8e6efe84d221ed86c9e4cba381b4d8181effa1db1cc",
+   "bytes": 6518,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/baseline_reproduction.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/baseline_reproduction.csv",
+   "sha256": "b41601f3ee95d57c907762626a1b53eb98d0b5104ea0a04ac50fdf6948700df6",
+   "bytes": 1652,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/buffer_sizing_results.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/buffer_sizing_results.csv",
+   "sha256": "9db9c7262ffd9968a54dd75e877f972684f159d1b62bf978af9d7623915364c1",
+   "bytes": 16533,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/compiler_cost_model.json",
+   "path": "results/aix_arch/phase5_2_4e_1/compiler_cost_model.json",
+   "sha256": "6c50c55a073e9922a9cf01761efa48491e920145fcca65c02e0f0717ee9c45d0",
+   "bytes": 19170,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/dse_config.yaml",
+   "path": "results/aix_arch/phase5_2_4e_1/dse_config.yaml",
+   "sha256": "844824ddeada7243fa28026b220a4658c6da777208c4d6b2759c64f99d438b84",
+   "bytes": 2929,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/earlier_phases.json",
+   "path": "results/aix_arch/phase5_2_4e_1/earlier_phases.json",
+   "sha256": "8ad4907b13ae98fb81de3a7528f8c3a7545ff33e9744706dfca755c27b3cf18c",
+   "bytes": 8269,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/exploration_summary.json",
+   "path": "results/aix_arch/phase5_2_4e_1/exploration_summary.json",
+   "sha256": "9482f0d1a666f3200fd2323d2dc49aa81b5487f84ea26a7031dd2cb90402f7de",
+   "bytes": 644,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/forward_progress_formal.json",
+   "path": "results/aix_arch/phase5_2_4e_1/forward_progress_formal.json",
+   "sha256": "b9869afb768567aabf2caed8a1b562d7bb72e9fa05346e2f3c0609fc4ef5c371",
+   "bytes": 5346,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/forward_progress_results.json",
+   "path": "results/aix_arch/phase5_2_4e_1/forward_progress_results.json",
+   "sha256": "914c41837a8b3a60207f5c5f3fff9df2442fa749b66796ebaf316558dc6e72ad",
+   "bytes": 74254,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/pareto_frontier.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/pareto_frontier.csv",
+   "sha256": "6ebdb8ffe86f7187530ba566e96a87ad9cff5ffc510415c7f50bcd14d6c2ba09",
+   "bytes": 3337,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/physical_link_results.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/physical_link_results.csv",
+   "sha256": "f87010c2ba5e000ebe2eea51d015b8b3d55bc68b149501bb3ea6c54ce1bc2219",
+   "bytes": 324877,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/profiling_manifest.json",
+   "path": "results/aix_arch/phase5_2_4e_1/profiling_manifest.json",
+   "sha256": "80c602179b459d5c422fd750884b381ac3f3fe3a571e5507c4add3e7fd5dd281",
+   "bytes": 341196,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/reproduce.sh",
+   "path": "results/aix_arch/phase5_2_4e_1/reproduce.sh",
+   "sha256": "52f9233c3b1289ccb2e6506ddae9cc08b0bd5c1dbbe0d2fb2b4d4e7baf20b47c",
+   "bytes": 1911,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/rtl_selection.json",
+   "path": "results/aix_arch/phase5_2_4e_1/rtl_selection.json",
+   "sha256": "bbc12fea3af66f58642bffb469e3998a1f3c97e3930c11ac8e9105bde856d0b3",
+   "bytes": 582482,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/rtl_tests.json",
+   "path": "results/aix_arch/phase5_2_4e_1/rtl_tests.json",
+   "sha256": "be7bfcc40e10a0dfd2b88805d7322270a6697b4874d51e24dc845a3adf19246d",
+   "bytes": 12179,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/rtl_validation.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/rtl_validation.csv",
+   "sha256": "57df9bd7b6e93745d6fa31beec73b2823ad3521f4701bd19c0cef08f3be56773",
+   "bytes": 24202,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/rtl_validation_first_run.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/rtl_validation_first_run.csv",
+   "sha256": "e95b3263a3283b57e853e46951a3613c82ce6b8cbe9dd4cfd1d9057c2926791b",
+   "bytes": 24192,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/synth.json",
+   "path": "results/aix_arch/phase5_2_4e_1/synth.json",
+   "sha256": "eab5d41a464aea4cd532fa3f75096fadd9b1c33c6a9509724742ec6ccfa4191b",
+   "bytes": 8995,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/synthesis_summary.csv",
+   "path": "results/aix_arch/phase5_2_4e_1/synthesis_summary.csv",
+   "sha256": "7985351b7cf4d15bf93b32b963fa7e9d51d43402ff028865733fd2567a6ba706",
+   "bytes": 3148,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/phase5_2_4e_1/validation_summary.json",
+   "path": "results/aix_arch/phase5_2_4e_1/validation_summary.json",
+   "sha256": "1342a7bb1dc802355e8e53f6c963cb4a7089e406124d724b98264c3d12e49231",
+   "bytes": 452,
+   "class": "recorded result"
+  },
+  {
+   "source": "results/synth.json",
+   "path": "results/aix_arch/synth.json",
+   "sha256": "a08b652811724a8529cd3f27955b40fa8c2245e2ce42607fb3a9c7476c033e3e",
+   "bytes": 11611,
+   "class": "recorded result"
+  },
+  {
+   "source": "rtl/fwd/drain_fwd.v",
+   "path": "rtl/epilogue/drain_fwd.v",
+   "sha256": "dac6668eff339c7c1aa61c06cf5bf39d46d374f3b715e780fc4fd92763f9478f",
+   "bytes": 5271,
+   "class": "validated synthesizable RTL",
+   "what": "result FIFO, fixed epilogue register, forward select"
+  },
+  {
+   "source": "rtl/l0/l0_bank.v",
+   "path": "rtl/memory/l0_bank.v",
+   "sha256": "729f74eff8ea18e2f4cd3432447adc94079b02c559dd435804e7b50b24272a6a",
+   "bytes": 1649,
+   "class": "simulation-only behavioral model",
+   "what": "one L0 bank: behavioural 1R1W memory (stands for an SRAM macro)"
+  },
+  {
+   "source": "rtl/l0/l0_banked.v",
+   "path": "rtl/memory/l0_banked.v",
+   "sha256": "3b0a97fcff4820298d861c02c2cac4c7fc08297fa42c340658d7ae7866458b6c",
+   "bytes": 11732,
+   "class": "validated synthesizable RTL",
+   "what": "banked L0 interconnect, read / write arbitration"
+  },
+  {
+   "source": "rtl/l0/l0_dma.v",
+   "path": "rtl/dma/l0_dma.v",
+   "sha256": "3bd2f85e0c443e437742d4e879aa0e728c1779122e41aed5b4b61f1d4b249fa5",
+   "bytes": 4475,
+   "class": "experimental synthesizable RTL",
+   "what": "DMA write side: transfer descriptors to L0 words"
+  },
+  {
+   "source": "rtl/l0/l0_ingress.v",
+   "path": "rtl/dma/l0_ingress.v",
+   "sha256": "c015d2b0a5ac9588661a48626bfec4ac5e2ad44775c54f4678325100486f1ab4",
+   "bytes": 2543,
+   "class": "experimental synthesizable RTL",
+   "what": "DMA ingress buffer"
+  },
+  {
+   "source": "rtl/l0/l0_reader.v",
+   "path": "rtl/memory/l0_reader.v",
+   "sha256": "dba77f4c609dc18b76eadbe61fb577091cf73430a5a0fbdbea5419bebdd20a44",
+   "bytes": 4642,
+   "class": "validated synthesizable RTL",
+   "what": "L0 reader: beat assembly from bank words"
+  },
+  {
+   "source": "rtl/l0/l0_vsyn.v",
+   "path": "rtl/vector/l0_vsyn.v",
+   "sha256": "8860804271b0241f3c57f5cb3fddb2cfa6a5c66ae8922fb9d94e7b9f7727dd36",
+   "bytes": 10284,
+   "class": "experimental synthesizable RTL",
+   "what": "synthetic vector-unit memory client (traffic generator, not a vector unit)"
+  },
+  {
+   "source": "rtl/l0/l0_warb.v",
+   "path": "rtl/memory/l0_warb.v",
+   "sha256": "5366868fc0f38187b87fad39d0971697f866bf404c0dcd036c403adc6001910a",
+   "bytes": 4629,
+   "class": "validated synthesizable RTL",
+   "what": "per-bank write arbiter with priority levels and wait bound"
+  },
+  {
+   "source": "rtl/l0/l0_wback.v",
+   "path": "rtl/memory/l0_wback.v",
+   "sha256": "088800aaffb796ab2a3fb3f3ce23fafc61c72eaf0a5eadda7dd7be62ac52402f",
+   "bytes": 6199,
+   "class": "validated synthesizable RTL",
+   "what": "result writeback into L0"
+  },
+  {
+   "source": "rtl/mx/mx_cell.v",
+   "path": "rtl/matrix/mx_cell.v",
+   "sha256": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+   "bytes": 2294,
+   "class": "validated synthesizable RTL",
+   "what": "matrix compute cell"
+  },
+  {
+   "source": "rtl/mx/mx_engine.v",
+   "path": "rtl/matrix/mx_engine.v",
+   "sha256": "399802064b42da8887c33aae1dd4b28b38ae0ece374779018064259717a8b336",
+   "bytes": 10299,
+   "class": "validated synthesizable RTL",
+   "what": "phase-4 serialized partitionable matrix engine"
+  },
+  {
+   "source": "rtl/mx/mx_feed.v",
+   "path": "rtl/matrix/mx_feed.v",
+   "sha256": "0a7ae588ad4f796f4fe2d2105b0b0e93e333c649c40a5e3bdb20b3c1178c9762",
+   "bytes": 9104,
+   "class": "validated synthesizable RTL",
+   "what": "matrix operand feeder"
+  },
+  {
+   "source": "rtl/mx/mx_stream.v",
+   "path": "rtl/matrix/mx_stream.v",
+   "sha256": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+   "bytes": 26244,
+   "class": "validated synthesizable RTL",
+   "what": "partitionable streaming matrix engine, operand contexts"
+  },
+  {
+   "source": "rtl/mx/win2f32.v",
+   "path": "rtl/matrix/win2f32.v",
+   "sha256": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+   "bytes": 1972,
+   "class": "validated synthesizable RTL",
+   "what": "accumulator window to FP32 conversion"
+  },
+  {
+   "source": "rtl/pe/pe_top.v",
+   "path": "rtl/pe_top.v",
+   "sha256": "459737008007298db75c4bd8e2d0c07e185fa813af26371d4a1454df13e7f400",
+   "bytes": 11396,
+   "class": "validated synthesizable RTL",
+   "what": "phase-4 minimum PE: mx_engine + drain_fwd + sem_engine + four instruction queues"
+  },
+  {
+   "source": "rtl/sem/sem_engine.v",
+   "path": "rtl/control/sem_engine.v",
+   "sha256": "a5b323b623916334fc045b5c28ef889e0b58207df79735ddd281b89937eecc74",
+   "bytes": 8675,
+   "class": "validated synthesizable RTL",
+   "what": "semaphore engine"
+  },
+  {
+   "source": "rtl_est/synth.py",
+   "path": "synth/aix_arch_synth.py",
+   "sha256": "cc287d9c1a2334f9357851875958c15cb73b8c74876eaa2c6432fc85c92c578d",
+   "bytes": 13130,
+   "class": "testbench infrastructure",
+   "what": "the generic Yosys flow of aix-arch (abc -g NAND, gate-equivalent range)"
+  },
+  {
+   "source": "tb/fwd/tb_fwd.sv",
+   "path": "sim/sv/fwd/tb_fwd.sv",
+   "sha256": "1c3048c72d9e93c7d0bd29d4625195efced85a1d772b6765b1ef8995137d86b4",
+   "bytes": 5980,
+   "class": "testbench infrastructure",
+   "what": "drain_fwd bench"
+  },
+  {
+   "source": "tb/l0/tb_dma.sv",
+   "path": "sim/sv/l0/tb_dma.sv",
+   "sha256": "2a446b88080c4d735af55c62a7da1823861a5e304d1a0a4b896e6b61c9ff9007",
+   "bytes": 11880,
+   "class": "testbench infrastructure",
+   "what": "DMA bench"
+  },
+  {
+   "source": "tb/l0/tb_l0.sv",
+   "path": "sim/sv/l0/tb_l0.sv",
+   "sha256": "e53fdbcd6d5b80ddb6a6ac013892494881e44373b9ab0699a63fbc958a274352",
+   "bytes": 16802,
+   "class": "testbench infrastructure",
+   "what": "banked L0 bench"
+  },
+  {
+   "source": "tb/l0/tb_vs.sv",
+   "path": "sim/sv/l0/tb_vs.sv",
+   "sha256": "4414095755de87cc3b8f72e5a41e603dfce122e1c37218358ed6f062de10aaef",
+   "bytes": 17893,
+   "class": "testbench infrastructure",
+   "what": "synthetic vector client bench"
+  },
+  {
+   "source": "tb/l0/tb_wb.sv",
+   "path": "sim/sv/l0/tb_wb.sv",
+   "sha256": "407d0f1e91187b5af4a2e1ff80dd453156b8e4ba5d248e057f5b63c047c4091b",
+   "bytes": 17185,
+   "class": "testbench infrastructure",
+   "what": "writeback bench"
+  },
+  {
+   "source": "tb/mx/gen.py",
+   "path": "sim/sv/mx/gen.py",
+   "sha256": "2e6ba8945784036ac5b9f31af2d077561dc6527407db4bbe2dea8a8c8bafe011",
+   "bytes": 4748,
+   "class": "testbench infrastructure",
+   "what": "vectors for tb_mx"
+  },
+  {
+   "source": "tb/mx/tb_mx.sv",
+   "path": "sim/sv/mx/tb_mx.sv",
+   "sha256": "60cad9af9d100c3032ca6f8b60c9c5cead54290e6893b32134115ce20867a77b",
+   "bytes": 5642,
+   "class": "testbench infrastructure",
+   "what": "phase-4 matrix engine bench"
+  },
+  {
+   "source": "tb/mx/tb_mxs.sv",
+   "path": "sim/sv/mx/tb_mxs.sv",
+   "sha256": "22ac2766a165c4ebee59c6124747ee9fb0556c75d921a19471868cf19fe35e01",
+   "bytes": 139356,
+   "class": "testbench infrastructure",
+   "what": "phase-5 bench of the matrix / L0 subsystem: sequencer, checker, profiler"
+  },
+  {
+   "source": "tb/p51.py",
+   "path": "tests/regression/aix_arch/p51.py",
+   "sha256": "b66b140c545e94052ec1b1fa8693172e6c2d0a3489b2cd32fa1313b71f278148",
+   "bytes": 51840,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p521.py",
+   "path": "tests/regression/aix_arch/p521.py",
+   "sha256": "7be863e99e68db2d25957679f7b24ecae20e0a075a5a86d95ddd564739886246",
+   "bytes": 32443,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p521_report.py",
+   "path": "tests/regression/aix_arch/p521_report.py",
+   "sha256": "261b644b764f482f0f8f210e919a6af9c761d7e3823693c8aae77d64867df683",
+   "bytes": 119881,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p521_svg.py",
+   "path": "tests/regression/aix_arch/p521_svg.py",
+   "sha256": "241fe5a1782fbf9f450ecf98b7caa79c4e3e3c0bfddcea5f16ac0d12e9d8c386",
+   "bytes": 8385,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p522.py",
+   "path": "tests/regression/aix_arch/p522.py",
+   "sha256": "25a0d880181b9f636fa6c8ea5d7daadc22dfaa7157ee8e8c963bcc7eb56fd520",
+   "bytes": 51685,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p522_report.py",
+   "path": "tests/regression/aix_arch/p522_report.py",
+   "sha256": "a0c75c2ea48959ceb6a942f0643f97d98c9afbb662c1e7cf9d407cde479a9b08",
+   "bytes": 136668,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p522_synth.py",
+   "path": "tests/regression/aix_arch/p522_synth.py",
+   "sha256": "2a1054fc5816927add27569199263295932245e8614819a47085d5aa5000edb4",
+   "bytes": 5770,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p523.py",
+   "path": "tests/regression/aix_arch/p523.py",
+   "sha256": "73147b198cdd9ea1f0518a351831852ef007a22931b43c22bdd808fe1080b182",
+   "bytes": 50410,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p523_report.py",
+   "path": "tests/regression/aix_arch/p523_report.py",
+   "sha256": "46c20149a3ba14c27a8dd3351243c27c3c4309ebd86c885560b4f0172688f491",
+   "bytes": 90702,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p523_synth.py",
+   "path": "tests/regression/aix_arch/p523_synth.py",
+   "sha256": "689050894103c7c0691289fb41bd8f9c57e185e967649411ccd94c7f77f1a367",
+   "bytes": 4818,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524a.py",
+   "path": "tests/regression/aix_arch/p524a.py",
+   "sha256": "28ceda98796bea8352236f907ad6345f366bb346dadfd504491c085415122cf3",
+   "bytes": 66064,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524a_report.py",
+   "path": "tests/regression/aix_arch/p524a_report.py",
+   "sha256": "d980ee4ec390c6f4d64a41e633d7e664c0b5daccd568e098ef25388c7359f61b",
+   "bytes": 104606,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524a_synth.py",
+   "path": "tests/regression/aix_arch/p524a_synth.py",
+   "sha256": "89af647081c9f572af1df5b380e69780894161f4b752a39d5f3f2603c3ca0fa8",
+   "bytes": 5809,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524b.py",
+   "path": "tests/regression/aix_arch/p524b.py",
+   "sha256": "a94fce94fba73fbecc05302d66daf4323fa4952411000871297f4ae6f82f238e",
+   "bytes": 53166,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524b_report.py",
+   "path": "tests/regression/aix_arch/p524b_report.py",
+   "sha256": "3e898c75c533cba8300a27985be498653e0a6405dd6f97ae468ed67f8a36e364",
+   "bytes": 83982,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524b_synth.py",
+   "path": "tests/regression/aix_arch/p524b_synth.py",
+   "sha256": "227d41cd20930af683cf4597c8d3479811dea84015b50f6f862c606d4df1650d",
+   "bytes": 2345,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524c.py",
+   "path": "tests/regression/aix_arch/p524c.py",
+   "sha256": "684829a5ef0b3b21d2ff98bb10ff4be478d150cf0ff6a7b2e0b1a88c00042757",
+   "bytes": 37855,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524c_synth.py",
+   "path": "tests/regression/aix_arch/p524c_synth.py",
+   "sha256": "4833c2d266fac7c8817d85f8e9bb3ce54b8c481814a5deb33718cd62f070e158",
+   "bytes": 3663,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524d.py",
+   "path": "tests/regression/aix_arch/p524d.py",
+   "sha256": "39e9c5ff3709aff646e7bf2300c5fce227d46372625ef955807999da35142ca2",
+   "bytes": 57030,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524d_synth.py",
+   "path": "tests/regression/aix_arch/p524d_synth.py",
+   "sha256": "562086fd7e682c0fde5708d5e802c5daee48353d43b5a95464882c9cd276820e",
+   "bytes": 3119,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524e.py",
+   "path": "tests/regression/aix_arch/p524e.py",
+   "sha256": "ba566d21cbaecbf2dfad371bbbd416508244117083523410b0bc8370e9ba7a24",
+   "bytes": 112023,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524e1.py",
+   "path": "tests/regression/aix_arch/p524e1.py",
+   "sha256": "8e82bfd0bf1cb2377c5f37bbbadb3c9054ca20f6c77251bad61447fda33e453a",
+   "bytes": 72701,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524e1_synth.py",
+   "path": "tests/regression/aix_arch/p524e1_synth.py",
+   "sha256": "e328a01d4e57a394722cb2e22ab7ac680bbacc59d3438d3c9ad3ad2e7c3c7e38",
+   "bytes": 6694,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/p524e_report.py",
+   "path": "tests/regression/aix_arch/p524e_report.py",
+   "sha256": "4540027519015da4be29bceb55628f6326b2fb522c3f9b5f5e256f5080bcd873",
+   "bytes": 89243,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/pe/gen.py",
+   "path": "sim/sv/pe/gen.py",
+   "sha256": "91643dcc2b46a36435480233b11a803a6575cb9aab93e02177faad40301e1d84",
+   "bytes": 6166,
+   "class": "testbench infrastructure",
+   "what": "vectors for tb_pe"
+  },
+  {
+   "source": "tb/pe/tb_pe.sv",
+   "path": "sim/sv/pe/tb_pe.sv",
+   "sha256": "c6bfd97cd3301b68536ed5ba6100e57f5027d116913f7e4c62c534e10fc9f9ef",
+   "bytes": 5788,
+   "class": "testbench infrastructure",
+   "what": "phase-4 PE bench"
+  },
+  {
+   "source": "tb/regress.py",
+   "path": "tests/regression/aix_arch/regress.py",
+   "sha256": "7234ee8020f95094afddfcd54820196aaa394719ebe54df615bfc1439d992e86",
+   "bytes": 4373,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/run.py",
+   "path": "tests/regression/aix_arch/run.py",
+   "sha256": "3c8969f88a08a2747286a7834e5e02b565e098e0f06e0ad03fb1ace03bbada94",
+   "bytes": 11960,
+   "class": "testbench infrastructure",
+   "what": "aix-arch regression / experiment harness"
+  },
+  {
+   "source": "tb/sem/gen.py",
+   "path": "sim/sv/sem/gen.py",
+   "sha256": "c02fa87b666d5248659d79290dfeba0f599380d80a949eeecada42a356e58536",
+   "bytes": 3218,
+   "class": "testbench infrastructure",
+   "what": "vectors for tb_sem"
+  },
+  {
+   "source": "tb/sem/tb_sem.sv",
+   "path": "sim/sv/sem/tb_sem.sv",
+   "sha256": "16629dec26ce4a58123ecfac22029b43bff6c61879d7ca57ad9983c040151320",
+   "bytes": 3058,
+   "class": "testbench infrastructure",
+   "what": "semaphore engine bench"
+  }
+ ]
+}

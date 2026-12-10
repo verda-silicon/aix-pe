@@ -1,0 +1,217 @@
+// Matrix / L0 subsystem of the AIX v2 processing element (PE-0, docs/02_pe_architecture.md).
+//
+// NEW IN THIS REPOSITORY. In aix-arch the modules below were wired together only inside the bench tb/mx/tb_mxs.sv (here
+// sim/sv/mx/tb_mxs.sv, unchanged). This file is that wiring and nothing else, as a synthesizable module, so that the
+// same hardware can be driven by the C++ harness (sim/cpp) and synthesized as one block. It contains no logic of its own
+// beyond what the bench had in continuous assignments: the concatenation of the write clients, the two-bit priority
+// levels of the write arbiter, the urgency threshold of the result FIFO and the lane limit of the ingress buffer's output.
+//
+//   feeder's L0 readers (NP) --> mx_feed --> mx_stream --> drain_fwd (result FIFO) --> l0_wback --+
+//            ^                                                                                    |
+//            +---------------------------- l0_banked (NB banks, 1R1W) <-----------------------------+
+//                                              ^   ^        ^
+//                  l0_ingress --> l0_dma ------+   |        +---- external write client (lowest priority)
+//                                         l0_vsyn (synthetic vector-unit traffic; read client and write client)
+//
+// Configuration covered: the streaming engine (mx_stream; NC operand contexts), a banked L0 (NB >= 1) and the result
+// writer are always present; the DMA (DMA), the ingress buffer (INGQ, needs DMA) and the synthetic vector client (GVU)
+// are optional. The phase-4 engine (mx_engine), the ideal operand source and the ideal result sink of the bench are not
+// reachable from this module; the SV bench remains the reference for those.
+//
+// What is NOT in here (see docs/11_known_limitations.md): the sequencer that owns the operand contexts and issues tiles,
+// the DMA scheduler, the refill link, L1, the vector unit, a programmable epilogue, the command processor. Their place is
+// taken by the ports of this module, which the C++ harness drives.
+//
+// Parameter names follow the bench (tb_mxs) so that one configuration builds both.
+module matrix_subsystem_top #(
+  parameter R = 8, parameter C = 8, parameter KMAX = 16, parameter RW = 4, parameter CW = 4, parameter KW = 5,
+  parameter NC = 2,                        // operand contexts of the engine
+  parameter F = 4, parameter FW = 3,       // result FIFO rows
+  parameter TW = 10,
+  parameter NP = 1, parameter BW = 0, parameter PF = 1, parameter BWR = 1, parameter TOPO = 0, parameter DENSE = 0,      // operand feeder (BW = 0: max(KMAX, C))
+  parameter L0NB = 4, parameter L0WB = 8, parameter L0DEPTH = 64, parameter L0RLAT = 1, parameter L0TP = 1, parameter L0MAP = 0, parameter L0RB = 6,
+  parameter L0ARB = 0, parameter L0ACC = 1, parameter L0FIX = 0, parameter L0MASKG = 1, parameter L0RDW = 0,
+  parameter NCB = 1, parameter CARB = 0,   // converter banks and their arbitration
+  parameter DMA = 0, parameter GVU = 0,
+  parameter L0RARB = 0, parameter L0RBND = 8,
+  parameter INGQ = 0, parameter INGNI = 16,
+  parameter L0WBND = 0, parameter L0WARB = 0, parameter L0WFIX = 0,
+  // derived (do not override)
+  parameter LD = (KMAX > C) ? KMAX : C,
+  parameter BWE = (BW == 0) ? LD : BW,
+  parameter AWE = (BWE < KMAX) ? BWE : KMAX,
+  parameter SWW = (KMAX / AWE > 1) ? $clog2(KMAX / AWE) : 1,
+  parameter PWW = $clog2(PF + 1),
+  parameter NAWW = (TOPO == 2) ? 2 : 1,
+  parameter NU = (TOPO == 2) ? 2 : 1,
+  parameter BUSB = BWE * 2,
+  parameter L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1),
+  parameter L0AWD = (L0NB * L0DEPTH > 1) ? $clog2(L0NB * L0DEPTH) : 1,
+  parameter L0TGW = (L0RB > 1) ? $clog2(L0RB) : 1,
+  parameter L0NWW = $clog2(L0NL + 1), parameter L0SHW = (L0WB > 1) ? $clog2(L0WB) : 1, parameter L0NBW = $clog2(BUSB + 1),
+  parameter MW = 4 + KW + SWW + (KW + 1) + PWW + 3,
+  parameter L0NWL = (C*4 + L0WB - 1) / L0WB,
+  parameter L0NWC = 2 + ((DMA != 0) ? 1 : 0) + ((GVU != 0) ? 1 : 0),
+  parameter L0NWX = L0NWC * L0NWL, parameter L0MKW = L0WB / L0MASKG,
+  parameter DCW = $clog2(L0NWL + 1),
+  parameter L0NRC = NP + ((GVU != 0) ? 1 : 0),
+  parameter GVW = $clog2(((L0NL > L0NWL) ? L0NL : L0NWL) + 1),
+  parameter IGW = $clog2(INGNI + 1), parameter IGC = (INGQ > 0) ? $clog2(INGQ + 1) : 1,
+  parameter RSW = 8, parameter RNBW = $clog2(C*4 + 1)
+) (
+  input  wire clk, input wire rst_n,
+  // ---- operand beats: one descriptor per beat to the reader of a load port; the beat reaches the feeder some cycles later
+  input  wire [NP-1:0] d_valid, input wire [NP*L0NWW-1:0] d_nw, input wire [NP*L0NL*L0AWD-1:0] d_addr, input wire [NP*L0SHW-1:0] d_shift,
+  input  wire [NP*L0NBW-1:0] d_nbytes, input wire [NP*MW-1:0] d_meta,
+  output wire [NP-1:0] d_ready, output wire [NP-1:0] d_rdy_nxt,
+  // ---- tile issue (mx_stream)
+  input  wire mode_req, input wire [1:0] start, input wire shared_b1,
+  input  wire [RW:0] m0, input wire [RW:0] m1, input wire [KW:0] k0, input wire [KW:0] k1, input wire [CW:0] n0, input wire [CW:0] n1,
+  input  wire [1:0] a_ctx, input wire [1:0] b_ctx, input wire [TW-1:0] tag0, input wire [TW-1:0] tag1, input wire [1:0] stall,
+  output wire [1:0] ready, output wire [1:0] busy, output wire [1:0] done, output wire mode, output wire [3:0] a_use, output wire [3:0] b_use,
+  // ---- result destination per tile (l0_wback) and result format
+  input  wire [1:0] wd_valid, input wire [2*L0AWD-1:0] wd_base, input wire [2*RSW-1:0] wd_stride, input wire [2*RNBW-1:0] wd_nbytes, output wire [1:0] wd_ready,
+  input  wire [1:0] cfg_bf, input wire [3:0] cfg_resglg, input wire [7:0] cfg_resg0,
+  // ---- write arbitration: priority levels of the result writer, the DMA, a critical and an independent vector operation; FIFO urgency threshold
+  input  wire [1:0] cfg_prw, input wire [1:0] cfg_pdm, input wire [1:0] cfg_pgc, input wire [1:0] cfg_pgi, input wire [FW:0] cfg_wurg,
+  // ---- DMA: transfer descriptors; the source stream, either direct (INGQ = 0: ds_*) or through the ingress buffer (ig_*)
+  input  wire dt_valid, input wire [L0AWD-1:0] dt_base, input wire [15:0] dt_words, input wire [3:0] dt_glg, input wire [7:0] dt_g0, output wire dt_ready,
+  input  wire [DCW-1:0] ds_count, input wire [L0NWL*L0WB*8-1:0] ds_data, output wire [DCW-1:0] ds_take,
+  input  wire [IGW-1:0] ig_count, input wire [INGNI*L0WB*8-1:0] ig_data, input wire [IGW-1:0] cfg_pw, input wire [DCW-1:0] cfg_dmalanes,
+  output wire [IGW-1:0] ig_take, output wire [IGC-1:0] ig_free, output wire [IGC-1:0] ig_level,
+  output wire dm_done, output wire dm_busy, output wire [DCW-1:0] dq_count,
+  // ---- synthetic vector-unit client: operation descriptors
+  input  wire gt_valid, input wire [3:0] gt_op, input wire [3*L0AWD-1:0] gt_base, input wire [15:0] gt_words, input wire [11:0] gt_glg, input wire [23:0] gt_g0, input wire gt_crit,
+  input  wire [GVW-1:0] gcfg_vl, input wire [7:0] gcfg_gap,
+  output wire gt_ready, output wire gv_done, output wire gv_busy, output wire gv_stall, output wire gv_sdesc, output wire gv_sstep, output wire gv_crit,
+  output wire [31:0] gv_chk, output wire [L0TGW:0] gv_slots,
+  // ---- external write client of L0 (the lowest priority; the bench's background writer)
+  input  wire [L0NWL-1:0] bg_valid, input wire [L0NWL*L0AWD-1:0] bg_addr, input wire [L0NWL*L0WB*8-1:0] bg_data, input wire [L0NWL*L0MKW-1:0] bg_mask,
+  // ---- observation: handshakes and data of the internal interfaces (outputs only; nothing here feeds back)
+  output wire [NP-1:0] ld_valid, output wire [NP-1:0] ld_ready, output wire [NP-1:0] ld_kind, output wire [NP*MW-1:0] o_meta,
+  output wire [NP-1:0] rd_stall, output wire [NP*(L0TGW+1)-1:0] rd_slots,
+  output wire [NP*L0NL-1:0] rq_valid, output wire [NP*L0NL-1:0] rq_grant, output wire [NP*L0NL-1:0] rs_valid, output wire [NP*L0NL*L0AWD-1:0] mq_addr,
+  output wire [L0NB-1:0] b_rd, output wire [L0NB-1:0] b_wr, output wire [L0NB-1:0] b_conf, output wire [L0NB-1:0] b_wwc, output wire [L0NB*8-1:0] w_age,
+  output wire [L0NWX-1:0] wr_valid, output wire [L0NWX-1:0] wr_ready, output wire [L0NWX*L0AWD-1:0] wr_addr, output wire [L0NWX*L0WB*8-1:0] wr_data, output wire [L0NWX*L0MKW-1:0] wr_mask,
+  output wire [L0NL-1:0] gq_valid, output wire [L0NL-1:0] gq_grant, output wire [L0NL-1:0] gs_valid, output wire [L0NL*L0AWD-1:0] gq_addr, output wire [L0NL*L0WB*8-1:0] gs_data,
+  output wire [NAWW-1:0] wa_valid, output wire [NAWW-1:0] wa_ctx, output wire [NAWW*RW-1:0] wa_row,
+  output wire [2*BWR-1:0] wb_valid, output wire [2*BWR-1:0] wb_ctx, output wire [2*BWR*KW-1:0] wb_k, output wire [NU-1:0] b_pend, output wire [NU-1:0] b_rdy_nxt,
+  output wire [1:0] out_valid, output wire [1:0] out_ready, output wire [RW-1:0] out_row, output wire [C*32-1:0] out_data, output wire out_last, output wire [TW-1:0] out_tag,
+  output wire [RW-1:0] out1_row, output wire [C*32-1:0] out1_data, output wire out1_last, output wire [TW-1:0] out1_tag,
+  output wire l0_valid, output wire gvu_valid, output wire o_part, output wire o_last, output wire [RW-1:0] o_row, output wire [C*32-1:0] o_data, output wire [FW:0] f_level,
+  output wire wk_ready, output wire wk_cvalid, output wire wk_cpart, output wire wk_rc, output wire wk_busy
+`ifdef PE_SIM_PROBES
+  // ---- simulation-only probes of engine state (hierarchical references; not part of the hardware interface) and a backdoor to the bank contents
+  , output wire [1:0] p_en, output wire [1:0] p_want, output wire [1:0] p_pend, output wire [R-1:0] p_own, output wire [1:0] p_conf, output wire [1:0] p_launch,
+  output wire [R*C-1:0] p_v, output wire [R-1:0] p_f,
+  input  wire bd_we, input wire [L0AWD-1:0] bd_addr, input wire [L0WB*8-1:0] bd_wdata, output wire [L0WB*8-1:0] bd_rdata
+`endif
+);
+  // ---------------------------------------------------------------- operand feeder and engine
+  wire [NP-1:0] ld_buf, ld_ctx, ld_first;
+  wire [NP*KW-1:0] ld_idx; wire [NP*SWW-1:0] ld_seg; wire [NP*(KW+1)-1:0] ld_cnt; wire [NP*PWW-1:0] ld_rows; wire [NP*BWE*16-1:0] ld_data;
+  wire [NAWW-1:0] wa_first; wire [NAWW*SWW-1:0] wa_seg; wire [NAWW*(KW+1)-1:0] wa_cnt; wire [NAWW*AWE*16-1:0] wa_data;
+  wire [2*BWR-1:0] wb_first; wire [2*BWR*C*16-1:0] wb_data;
+  mx_feed #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .CW(CW), .KW(KW), .NP(NP), .BW(BWE), .PF(PF), .BWR(BWR), .TOPO(TOPO), .DENSE(DENSE), .AW(AWE), .SW(SWW),
+            .PW(PWW), .NAW(NAWW), .NU(NU)) feed (.*);
+  mx_stream #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .CW(CW), .KW(KW), .NC(NC), .TW(TW), .AW(AWE), .NAW(NAWW), .NBW(BWR), .SW(SWW), .NCB(NCB), .CARB(CARB)) dut (.*);
+  // ---------------------------------------------------------------- banked L0 and its read clients
+  localparam DMX = L0NWL, GVX = L0NWL * ((DMA != 0) ? 2 : 1);
+  wire wr_urg; reg [L0NWC*2-1:0] wr_pri;
+  always @* begin
+    wr_pri = {(L0NWC*2){1'b1}};
+    wr_pri[1:0] = cfg_prw;
+    if (DMA != 0) wr_pri[3:2] = cfg_pdm;
+    if (GVU != 0) wr_pri[(GVX / L0NWL)*2 +: 2] = gv_crit ? cfg_pgc : cfg_pgi;
+  end
+  wire [NP*L0NL*L0AWD-1:0] rq_addr; wire [NP*L0NL*L0TGW-1:0] rq_tag, rs_tag; wire [NP*L0NL*L0WB*8-1:0] rs_data;
+  wire [L0NRC*L0NL-1:0] xq_valid, xq_grant, xs_valid; wire [L0NRC*L0NL*L0AWD-1:0] xq_addr; wire [L0NRC*L0NL*L0TGW-1:0] xq_tag, xs_tag; wire [L0NRC*L0NL*L0WB*8-1:0] xs_data;
+  wire [L0NWL-1:0] gv_valid; wire [L0NWL*L0AWD-1:0] gv_addr; wire [L0NWL*L0WB*8-1:0] gv_data; wire [L0NWL*L0MKW-1:0] gv_mask;
+  wire [L0NWL-1:0] rw_valid; wire [L0NWL*L0AWD-1:0] rw_addr; wire [L0NWL*L0WB*8-1:0] rw_data; wire [L0NWL*L0MKW-1:0] rw_mask;
+  wire [L0NWL-1:0] dm_valid; wire [L0NWL*L0AWD-1:0] dm_addr; wire [L0NWL*L0WB*8-1:0] dm_data; wire [L0NWL*L0MKW-1:0] dm_mask;
+  l0_banked #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .RLAT(L0RLAT), .TP(L0TP), .MAP(L0MAP), .NRC(L0NRC), .NL(L0NL), .TGW(L0TGW), .MASKG(L0MASKG), .RDW(L0RDW),
+              .ARB(L0ARB), .ACC(L0ACC), .FIXED(L0FIX), .NWC(L0NWC), .NWL(L0NWL), .WARB(L0WARB), .WFIX(L0WFIX), .RARB(L0RARB), .RBND(L0RBND), .WBND(L0WBND)) u_l0 (.clk(clk), .rst_n(rst_n), .wr_urg(wr_urg), .wr_pri(wr_pri), .w_age(w_age),
+    .rq_valid(xq_valid), .rq_addr(xq_addr), .rq_tag(xq_tag), .rq_grant(xq_grant), .rs_valid(xs_valid), .rs_tag(xs_tag), .rs_data(xs_data),
+    .wr_valid(wr_valid), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .wr_ready(wr_ready), .b_rd(b_rd), .b_wr(b_wr), .b_conf(b_conf), .b_wwc(b_wwc));
+  assign mq_addr = rq_addr; assign rq_grant = xq_grant[NP*L0NL-1:0]; assign rs_valid = xs_valid[NP*L0NL-1:0]; assign rs_tag = xs_tag[NP*L0NL*L0TGW-1:0]; assign rs_data = xs_data[NP*L0NL*L0WB*8-1:0];
+  genvar gi, gj;
+  generate
+    if (GVU != 0) begin : g_gv                // the synthetic vector-unit client: the last read client; its write lanes are a write client of their own
+      wire [L0NL*L0TGW-1:0] gq_tag;
+      l0_vsyn #(.NB(L0NB), .WB(L0WB), .AWD(L0AWD), .NL(L0NL), .NWL(L0NWL), .RB(L0RB), .TGW(L0TGW), .DQ(2), .LW(16), .MASKG(L0MASKG)) u_gv (.clk(clk), .rst_n(rst_n), .cfg_vl(gcfg_vl), .cfg_gap(gcfg_gap),
+        .t_valid(gt_valid), .t_ready(gt_ready), .t_op(gt_op), .t_base(gt_base), .t_words(gt_words), .t_glg(gt_glg), .t_g0(gt_g0), .t_crit(gt_crit), .crit(gv_crit),
+        .rq_valid(gq_valid), .rq_addr(gq_addr), .rq_tag(gq_tag), .rq_grant(gq_grant), .rs_valid(gs_valid), .rs_tag(xs_tag[NP*L0NL*L0TGW +: L0NL*L0TGW]), .rs_data(gs_data),
+        .w_valid(gv_valid), .w_addr(gv_addr), .w_data(gv_data), .w_mask(gv_mask), .w_grant(wr_ready[GVX +: L0NWL]), .d_valid(gv_done), .busy(gv_busy), .chk(gv_chk),
+        .rd_slots(gv_slots), .rd_stall(gv_stall), .s_desc(gv_sdesc), .s_step(gv_sstep));
+      assign xq_valid = {gq_valid, rq_valid}; assign xq_addr = {gq_addr, rq_addr}; assign xq_tag = {gq_tag, rq_tag};
+      assign gq_grant = xq_grant[NP*L0NL +: L0NL]; assign gs_valid = xs_valid[NP*L0NL +: L0NL]; assign gs_data = xs_data[NP*L0NL*L0WB*8 +: L0NL*L0WB*8];
+    end else begin : g_nogv
+      assign xq_valid = rq_valid; assign xq_addr = rq_addr; assign xq_tag = rq_tag;
+      assign gq_valid = '0; assign gq_addr = '0; assign gq_grant = '0; assign gs_valid = '0; assign gs_data = '0; assign gv_valid = '0; assign gv_addr = '0; assign gv_data = '0; assign gv_mask = '0;
+      assign gt_ready = 1'b1; assign gv_done = 1'b0; assign gv_busy = 1'b0; assign gv_stall = 1'b0; assign gv_sdesc = 1'b0; assign gv_sstep = 1'b0; assign gv_chk = '0; assign gv_slots = '0; assign gv_crit = 1'b0;
+    end
+    for (gi = 0; gi < NP; gi = gi + 1) begin : g_rd
+      wire [MW-1:0] om;
+      l0_reader #(.NL(L0NL), .WB(L0WB), .AWD(L0AWD), .BUSB(BUSB), .RB(L0RB), .TGW(L0TGW), .MW(MW), .SHW(L0SHW), .NBW(L0NBW), .NWW(L0NWW)) u_rd (.clk(clk), .rst_n(rst_n),
+        .d_valid(d_valid[gi]), .d_ready(d_ready[gi]), .d_ready_nxt(d_rdy_nxt[gi]), .d_nw(d_nw[gi*L0NWW +: L0NWW]), .d_addr(d_addr[gi*L0NL*L0AWD +: L0NL*L0AWD]), .d_shift(d_shift[gi*L0SHW +: L0SHW]),
+        .d_nbytes(d_nbytes[gi*L0NBW +: L0NBW]), .d_meta(d_meta[gi*MW +: MW]),
+        .rq_valid(rq_valid[gi*L0NL +: L0NL]), .rq_addr(rq_addr[gi*L0NL*L0AWD +: L0NL*L0AWD]), .rq_tag(rq_tag[gi*L0NL*L0TGW +: L0NL*L0TGW]), .rq_grant(rq_grant[gi*L0NL +: L0NL]),
+        .rs_valid(rs_valid[gi*L0NL +: L0NL]), .rs_tag(rs_tag[gi*L0NL*L0TGW +: L0NL*L0TGW]), .rs_data(rs_data[gi*L0NL*L0WB*8 +: L0NL*L0WB*8]),
+        .o_valid(ld_valid[gi]), .o_ready(ld_ready[gi]), .o_data(ld_data[gi*BWE*16 +: BWE*16]), .o_meta(om), .slots_used(rd_slots[gi*(L0TGW+1) +: (L0TGW+1)]), .stall(rd_stall[gi]));
+      assign o_meta[gi*MW +: MW] = om;
+      assign ld_kind[gi] = om[0]; assign ld_buf[gi] = om[1]; assign ld_ctx[gi] = om[2]; assign ld_first[gi] = om[3];
+      assign ld_idx[gi*KW +: KW] = om[4 +: KW]; assign ld_seg[gi*SWW +: SWW] = om[4+KW +: SWW]; assign ld_cnt[gi*(KW+1) +: (KW+1)] = om[4+KW+SWW +: (KW+1)];
+      assign ld_rows[gi*PWW +: PWW] = om[4+KW+SWW+KW+1 +: PWW];
+    end
+  endgenerate
+  // ---------------------------------------------------------------- result path: FIFO, writeback; DMA; the write clients in priority order
+  wire [DCW-1:0] ig_ocount; wire [L0NWL*L0WB*8-1:0] ig_odata, dq_data;
+  l0_wback #(.C(C), .NB(L0NB), .WB(L0WB), .AWD(L0AWD), .MASKG(L0MASKG), .DQ(4), .SW(RSW)) u_wb (.clk(clk), .rst_n(rst_n), .cfg_bf16(cfg_bf), .cfg_glg(cfg_resglg), .cfg_g0(cfg_resg0),
+    .t_valid(wd_valid), .t_ready(wd_ready), .t_base(wd_base), .t_stride(wd_stride), .t_nbytes(wd_nbytes),
+    .r_valid(l0_valid), .r_ready(wk_ready), .r_part(o_part), .r_last(o_last), .r_data(o_data),
+    .w_valid(rw_valid), .w_addr(rw_addr), .w_data(rw_data), .w_mask(rw_mask), .w_grant(wr_ready[L0NWL-1:0]),
+    .c_valid(wk_cvalid), .c_part(wk_cpart), .rc_valid(wk_rc), .busy(wk_busy));
+  generate
+    if (DMA != 0) begin : g_dma
+      l0_dma #(.NB(L0NB), .WB(L0WB), .AWD(L0AWD), .NWL(L0NWL), .DQ(2), .LW(16), .MASKG(L0MASKG)) u_dma (.clk(clk), .rst_n(rst_n),
+        .t_valid(dt_valid), .t_ready(dt_ready), .t_base(dt_base), .t_words(dt_words), .t_glg(dt_glg), .t_g0(dt_g0), .s_count(dq_count), .s_data(dq_data), .s_take(ds_take),
+        .w_valid(dm_valid), .w_addr(dm_addr), .w_data(dm_data), .w_mask(dm_mask), .w_grant(wr_ready[DMX +: L0NWL]), .d_valid(dm_done), .busy(dm_busy));
+      if (GVU != 0) begin : g_w assign wr_valid = {bg_valid, gv_valid, dm_valid, rw_valid}; assign wr_addr = {bg_addr, gv_addr, dm_addr, rw_addr}; assign wr_data = {bg_data, gv_data, dm_data, rw_data}; assign wr_mask = {bg_mask, gv_mask, dm_mask, rw_mask}; end
+      else begin : g_w assign wr_valid = {bg_valid, dm_valid, rw_valid}; assign wr_addr = {bg_addr, dm_addr, rw_addr}; assign wr_data = {bg_data, dm_data, rw_data}; assign wr_mask = {bg_mask, dm_mask, rw_mask}; end
+    end else begin : g_nodma
+      if (GVU != 0) begin : g_w assign wr_valid = {bg_valid, gv_valid, rw_valid}; assign wr_addr = {bg_addr, gv_addr, rw_addr}; assign wr_data = {bg_data, gv_data, rw_data}; assign wr_mask = {bg_mask, gv_mask, rw_mask}; end
+      else begin : g_w assign wr_valid = {bg_valid, rw_valid}; assign wr_addr = {bg_addr, rw_addr}; assign wr_data = {bg_data, rw_data}; assign wr_mask = {bg_mask, rw_mask}; end
+      assign dm_valid = '0; assign dm_addr = '0; assign dm_data = '0; assign dm_mask = '0; assign dt_ready = 1'b1; assign ds_take = '0; assign dm_done = 1'b0; assign dm_busy = 1'b0;
+    end
+    if (INGQ != 0 && DMA != 0) begin : g_ing
+      l0_ingress #(.WB(L0WB), .QW(INGQ), .NI(INGNI), .NO(L0NWL)) u_ing (.clk(clk), .rst_n(rst_n), .cfg_pw(cfg_pw), .i_count(ig_count), .i_data(ig_data), .i_take(ig_take), .free(ig_free),
+        .o_count(ig_ocount), .o_data(ig_odata), .o_take(ds_take), .level(ig_level));
+      assign dq_count = (ig_ocount < cfg_dmalanes) ? ig_ocount : cfg_dmalanes; assign dq_data = ig_odata;
+    end else begin : g_noing
+      assign dq_count = ds_count; assign dq_data = ds_data; assign ig_take = '0; assign ig_free = '0; assign ig_level = '0; assign ig_ocount = '0; assign ig_odata = '0;
+    end
+  endgenerate
+  assign wr_urg = (f_level >= cfg_wurg);
+  drain_fwd #(.C(C), .F(F), .FW(FW), .RW(RW), .DP((NCB == 2) ? 1 : 0)) u_fwd (.clk(clk), .rst_n(rst_n), .in_valid(out_valid), .in_ready(out_ready),
+    .in0_row(out_row), .in1_row(out1_row), .in_last({out1_last, out_last}), .in0_data(out_data), .in1_data(out1_data),
+    .cfg_op(4'b0), .cfg_bf16(cfg_bf), .cfg_fwd(2'b0), .l0_valid(l0_valid), .l0_ready(wk_ready), .gvu_valid(gvu_valid), .gvu_ready(1'b1),
+    .out_part(o_part), .out_row(o_row), .out_last(o_last), .out_data(o_data), .level(f_level));
+`ifdef PE_SIM_PROBES
+  assign p_en = dut.en; assign p_want = dut.want; assign p_pend = dut.pv; assign p_own = dut.own; assign p_conf = dut.conflict; assign p_launch = dut.launch;
+  generate
+    for (gi = 0; gi < R; gi = gi + 1) begin : g_pr
+      assign p_f[gi] = dut.f_h[gi][0];
+      for (gj = 0; gj < C; gj = gj + 1) begin : g_pc assign p_v[gi*C + gj] = dut.v_h[gi][gj]; end
+    end
+    // backdoor: preload of the banks before the run and read-out after it. Word address as everywhere: MAP 0 interleaved (bank = address mod NB), MAP 1 blocked.
+    wire [L0WB*8-1:0] bd_q [0:L0NB-1];
+    for (gi = 0; gi < L0NB; gi = gi + 1) begin : g_bd
+      wire hit = (L0MAP == 0) ? ((bd_addr % L0NB) == gi) : ((bd_addr / L0DEPTH) == gi);
+      wire [31:0] ix = (L0MAP == 0) ? (bd_addr / L0NB) : (bd_addr % L0DEPTH);
+      always @(posedge clk) if (bd_we && hit) u_l0.g_bank[gi].u.mem[ix] <= bd_wdata;
+      assign bd_q[gi] = u_l0.g_bank[gi].u.mem[ix];
+    end
+    assign bd_rdata = bd_q[(L0MAP == 0) ? (bd_addr % L0NB) : (bd_addr / L0DEPTH)];
+  endgenerate
+`endif
+endmodule

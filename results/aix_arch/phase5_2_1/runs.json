@@ -1,0 +1,549 @@
+{
+ "phase": "5.2.1 operand delivery audit and baseline calibration",
+ "git_base_commit": "2f5cf1846b4b511af5c8a8aaf81d811deef0d590",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ },
+ "runs": [
+  {
+   "workload_id": "tiles_16x16_k64_n8_fresh",
+   "experiment": "fresh_k64",
+   "role": "primary",
+   "purpose": "the 16x16, K = 64, eight-tile fresh-operand benchmark",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "tiles_16x16_k64_n8_resident",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "same tiles with both operands resident: the compute-limited reference",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "tiles_16x16_k64_n32_fresh",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "32 tiles: a longer steady-state window",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "ksweep_16x16_k16_fresh",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "K = 16: is the operand / matrix balance specific to K = 64?",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "ksweep_16x16_k256_fresh",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "K = 256: same question at long K",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_fresh_m8_k64_n16",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "M < N (8 rows): operand delivery shorter than the matrix interval",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_fresh_m16_k64_n8",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "M > N (8 columns): operand delivery longer than the matrix interval",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "bw_load_gap1_fresh",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "half the load-port bandwidth (one slice every 2 cycles): sustained deficit, one against two operand contexts",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldgap": 1
+   }
+  },
+  {
+   "workload_id": "bw_load_gap3_fresh",
+   "experiment": "fresh_k64",
+   "role": "supporting",
+   "purpose": "a quarter of the load-port bandwidth",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldgap": 3
+   }
+  },
+  {
+   "workload_id": "mode_split_indep_k32_fresh",
+   "experiment": "independent_split",
+   "role": "primary",
+   "purpose": "SPLIT, independent weights, K = 32, fresh operands in both partitions",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "mode_split_one_k32_fresh",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "the same tiles in partition 0 only: no competitor on the load port",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "mode_split_indep_k32_weight",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "weights resident: only A slices on the port",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "mode_split_shared_k32_fresh",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "shared weights: one B block per pair of tiles",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "mode_split_staggered_k32_resident",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "both operands resident, partition 1 starts 24 cycles later: the compute-limited reference for two partitions",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "mode_split_inphase_k32_resident",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "both operands resident, both partitions in phase: their drains meet at the one converter bank",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldpol": 0
+   }
+  },
+  {
+   "workload_id": "sched_rr_slice_split_k32_fresh",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "arbitration: round robin per slice",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldpol": 0
+   }
+  },
+  {
+   "workload_id": "sched_p0_first_split_k32_fresh",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "arbitration: partition 0 first (what rtl/pe/pe_top.v does)",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldpol": 1
+   }
+  },
+  {
+   "workload_id": "mode_split_indep_k128_fresh",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "K = 128: how the deficit scales with K",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_split_indep_k32_gap1",
+   "experiment": "independent_split",
+   "role": "supporting",
+   "purpose": "the primary workload at half the port bandwidth",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldgap": 1
+   }
+  },
+  {
+   "workload_id": "llm_prefill_16x16",
+   "experiment": "llm_prefill",
+   "role": "primary",
+   "purpose": "prefill: four weight blocks, each reused by eight token tiles (fresh activations)",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_prefill_reuse1",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "the same 32 tiles with a weight block reused by 1 tile(s)",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_prefill_reuse2",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "the same 32 tiles with a weight block reused by 2 tile(s)",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_prefill_reuse4",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "the same 32 tiles with a weight block reused by 4 tile(s)",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_prefill_reuse16",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "the same 32 tiles with a weight block reused by 16 tile(s)",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "p521_prefill_gap1",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "the primary workload at half the port bandwidth",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "ldgap": 1
+   }
+  },
+  {
+   "workload_id": "p521_prefill_split",
+   "experiment": "llm_prefill",
+   "role": "supporting",
+   "purpose": "prefill in both partitions of SPLIT (independent weight blocks, reuse 8): weight reloads through the shared port",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "bw_backpressure_p8",
+   "experiment": "backpressure",
+   "role": "primary",
+   "purpose": "sink ready with probability 8/16, operands resident, result FIFO of 4 rows",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_ref",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "the same tiles with an always-ready sink",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {}
+  },
+  {
+   "workload_id": "bw_backpressure_p12",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "sink ready with probability 12/16",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 12
+   }
+  },
+  {
+   "workload_id": "bw_backpressure_p4",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "sink ready with probability 4/16",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  },
+  {
+   "workload_id": "bw_drain_1of2",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "a periodic sink: ready one cycle in two (no randomness)",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 2,
+    "sinkn": 2
+   }
+  },
+  {
+   "workload_id": "bw_drain_1of4",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "a periodic sink: ready one cycle in four",
+   "origin": "phase 5.1 benchmark matrix (tb/p51.py), unchanged",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 2,
+    "sinkn": 4
+   }
+  },
+  {
+   "workload_id": "p521_bp_p8_fifo1",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 1 row(s), sink ready 8/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 1,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_p8_fifo2",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 2 row(s), sink ready 8/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 2,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_p8_fifo4",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 4 row(s), sink ready 8/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_p8_fifo8",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 8 row(s), sink ready 8/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 8,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_p8_fifo16",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 16 row(s), sink ready 8/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 16,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 8
+   }
+  },
+  {
+   "workload_id": "p521_bp_p4_fifo1",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 1 row(s), sink ready 4/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 1,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  },
+  {
+   "workload_id": "p521_bp_p4_fifo2",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 2 row(s), sink ready 4/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 2,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  },
+  {
+   "workload_id": "p521_bp_p4_fifo4",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 4 row(s), sink ready 4/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 4,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  },
+  {
+   "workload_id": "p521_bp_p4_fifo8",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 8 row(s), sink ready 4/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 8,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  },
+  {
+   "workload_id": "p521_bp_p4_fifo16",
+   "experiment": "backpressure",
+   "role": "supporting",
+   "purpose": "result FIFO depth sweep: 16 row(s), sink ready 4/16",
+   "origin": "new in phase 5.2.1",
+   "array": "16x16",
+   "KMAX": 1024,
+   "fifo_rows": 16,
+   "options": {
+    "sinkmode": 1,
+    "sinkp": 4
+   }
+  }
+ ],
+ "results": {
+  "baseline": {
+   "runs": 42,
+   "passed": 42,
+   "consistent": 42
+  },
+  "compute_drain_overlap": {
+   "runs": 42,
+   "passed": 42,
+   "consistent": 42
+  },
+  "full_streaming": {
+   "runs": 42,
+   "passed": 42,
+   "consistent": 42
+  }
+ }
+}

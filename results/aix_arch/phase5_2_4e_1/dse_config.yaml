@@ -1,0 +1,27 @@
+# Phase 5.2.4e.1: experiment plan (docs/59; the brief is docs/00k). Written by `python3 tb/p524e1.py plan` before any new mechanism was implemented.
+# Budgets are engineering targets of the brief, not quotas: about 300 to 1,000 cycle-model configurations, 40 to 80 RTL runs, at least 12 at the 64x64 target, at least 10 held out.
+baseline:
+  reproduce: results/phase5_2_4e_1/baseline_reproduction.csv   # six phase-5.2.4e observations, exact configurations, cycle model and RTL
+  architecture: {org: b4x64, rate: [128, 192, 256], buf: 1024, vl: 2, F: 4, rarb: alternating, warb: result first, place: inter, cv: shared, sched: double}
+write_arbitration_candidates:
+  W0: result writer > DMA > vector unit                     # the phase-5.2.4e baseline
+  W1: result writer > vector unit > DMA                     # diagnostic
+  W2: result writer > critical vector unit > DMA > independent vector unit
+  W3: W2 with a bounded wait (a saturating age counter per bank and client; a client that has waited the bound goes first)
+  W4: [round robin, FIFO-aware]                             # the existing policies, unchanged
+criticality: a bit of the vector-unit operation descriptor, set by the operation list (the compiler); valid while the operation is in progress
+link_models:
+  L0: the abstract burst-credit model of phase 5.2.4e (credit accrues at the rate, four times the rate in a burst, up to the buffer; surplus is lost transmission opportunity, not data)
+  L1: a ready / valid interface of a physical width, steady
+  L2: the same, available only part of the time
+  L3: bursty upstream production into a finite upstream queue, a physical width, credits for the ingress buffer with a return latency
+  physical_width_bytes_per_cycle: [64, 128, 256]            # 512 and 1,024 as diagnostics only
+  ingress_buffer_bytes: [256, 1024, 4096, 8192, 12288, 16384]   # 32,768 only if the smaller ones do not suffice
+groups:
+  A_arbitration_isolation: {link: fixed, buffer: fixed, org: [b4x64, b8x64], write: [W0, W1, W2, W3, round robin, FIFO-aware], traffic: [dependency-critical, independent, both]}
+  B_bandwidth_sensitivity: {write: [W0, selected], org: [b4x64, b8x64], rate: [64, 128, 192, 256]}
+  C_forward_progress_stress: {traffic: [sustained DMA, continuous independent stores, critical operations, mixed, asymmetric SPLIT, irregular arrivals, injected stalls]}
+  D_link_and_buffer: {link: [L0, L1, L2, L3], width: [64, 128, 256], buffer: the list above, credit_return_latency: [0, 2, 8]}
+  E_final_comparison: {candidates: a few, scenarios: the twelve of phase 5.2.4e and selected robustness variants}
+order: [baseline reproduction, criticality and cycle-model candidates, RTL arbitration and verification, physical link and flow control, targeted DSE and buffer sizing, RTL validation and synthesis, compiler cost model, report]
+not_repeated: the phase-5.2.4e design space exploration (results/phase5_2_4e is not rewritten)

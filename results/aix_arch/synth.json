@@ -1,0 +1,397 @@
+{
+  "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "method": "yosys synth; abc -g NAND; GE range per rtl_est/synth.py docstring",
+  "modules": {
+    "mac_bf16_fix": {
+      "nand2": 1451,
+      "inv": 575,
+      "ff": 73,
+      "other": 0,
+      "ge_high": 2238,
+      "ge_low": 1476,
+      "what": "BF16 MAC cell, 48-bit fixed-point window accumulate, systolic operand registers"
+    },
+    "mac_fp8_fix": {
+      "nand2": 889,
+      "inv": 335,
+      "ff": 57,
+      "other": 0,
+      "ge_high": 1427,
+      "ge_low": 952,
+      "what": "FP8 E4M3 MAC cell, 40-bit window"
+    },
+    "mac48_v1": {
+      "nand2": 4110,
+      "inv": 2169,
+      "ff": 94,
+      "other": 0,
+      "ge_high": 6080,
+      "ge_low": 3900,
+      "what": "v1 RTL cell core (signed 24x18 multiply-accumulate, the DSP48 form), from aix-rtl mma_cell.sv"
+    },
+    "mac_f32": {
+      "nand2": 3699,
+      "inv": 1414,
+      "ff": 65,
+      "other": 0,
+      "ge_high": 5004,
+      "ge_low": 3196,
+      "what": "BF16 MAC cell with binary32 accumulate (v1 f32_mul MA=MB=7 + f32_add)"
+    },
+    "f32_add": {
+      "nand2": 2282,
+      "inv": 838,
+      "ff": 0,
+      "other": 0,
+      "ge_high": 2843,
+      "ge_low": 1777,
+      "what": "v1 binary32 adder (RNE, subnormals)"
+    },
+    "f32_mul_23": {
+      "nand2": 6935,
+      "inv": 2930,
+      "ff": 0,
+      "other": 0,
+      "ge_high": 8898,
+      "ge_low": 5561,
+      "what": "v1 binary32 multiplier, full significands"
+    },
+    "vec_lane": {
+      "nand2": 9750,
+      "inv": 3968,
+      "ff": 132,
+      "other": 0,
+      "ge_high": 13135,
+      "ge_low": 8349,
+      "what": "one GVU lane: FP32 mul + add + max / neg / convert, registers"
+    },
+    "sem_unit_64_u8": {
+      "nand2": 129267,
+      "inv": 42417,
+      "ff": 1025,
+      "other": 0,
+      "ge_high": 163324,
+      "ge_low": 103166,
+      "what": "semaphore unit datapath: 64 x 16-bit, 8 update ports, 15 compare ports"
+    },
+    "sem_unit_64_u32": {
+      "nand2": 433519,
+      "inv": 124498,
+      "ff": 1025,
+      "other": 0,
+      "ge_high": 522570,
+      "ge_low": 327695,
+      "what": "same, 32 update ports (fully parallel: 5 queues x 6 fields + CP + network)"
+    },
+    "sem_unit_32_u8": {
+      "nand2": 65920,
+      "inv": 20785,
+      "ff": 513,
+      "other": 0,
+      "depth_nand2": 118,
+      "ge_high": 82667,
+      "ge_low": 52212,
+      "what": "32 semaphores, 8 update ports"
+    },
+    "l0_arbiter_ctrl": {
+      "nand2": 422,
+      "inv": 189,
+      "ff": 0,
+      "other": 0,
+      "ge_high": 549,
+      "ge_low": 343,
+      "what": "L0 pad arbiter control + address muxes (7 clients, 2 ports)"
+    },
+    "l0_arbiter_2048": {
+      "nand2": 10658,
+      "inv": 2237,
+      "ff": 0,
+      "other": 0,
+      "ge_high": 12157,
+      "ge_low": 7598,
+      "what": "L0 pad arbiter with a 2048-bit write-data mux (3 writers)"
+    },
+    "router_w32": {
+      "nand2": 21530,
+      "inv": 13042,
+      "ff": 2913,
+      "other": 0,
+      "ge_high": 46290,
+      "ge_low": 32026,
+      "what": "mesh router, 5 ports x 4 VCs x depth 4, 32-bit flits (flop buffers)"
+    },
+    "router_w64": {
+      "nand2": 40186,
+      "inv": 23186,
+      "ff": 5473,
+      "other": 0,
+      "ge_high": 85822,
+      "ge_low": 59454,
+      "what": "same, 64-bit flits: the slope gives GE per flit bit"
+    },
+    "mx_cell": {
+      "nand2": 1716,
+      "inv": 640,
+      "ff": 91,
+      "other": 0,
+      "depth_nand2": 162,
+      "ge_high": 2645,
+      "ge_low": 1750,
+      "seconds": 1,
+      "what": "phase-4 matrix cell (bit-exact fixed-window BF16 MAC, flags, systolic registers); RTL-simulated"
+    },
+    "win2f32": {
+      "nand2": 2093,
+      "inv": 810,
+      "ff": 0,
+      "other": 0,
+      "depth_nand2": 272,
+      "ge_high": 2636,
+      "ge_low": 1647,
+      "what": "phase-4 window-to-binary32 converter (RNE, subnormals, overflow, flags); RTL-simulated"
+    },
+    "mx_engine_8x8_fixed": {
+      "nand2": 161502,
+      "inv": 66189,
+      "ff": 10510,
+      "other": 0,
+      "depth_nand2": 322,
+      "ge_high": 263654,
+      "ge_low": 175950,
+      "what": "matrix engine 8x8, KMAX 16, fixed (no partition): cells + buffers + control + 8 converters"
+    },
+    "mx_engine_8x8_part": {
+      "nand2": 176451,
+      "inv": 69084,
+      "ff": 12959,
+      "other": 0,
+      "depth_nand2": 315,
+      "ge_high": 294012,
+      "ge_low": 197526,
+      "seconds": 51,
+      "memories": 4,
+      "what": "same, 2-way partitionable (cut mux, second B buffer, second controller, drain arbiter)"
+    },
+    "sem_engine_n16_u2": {
+      "nand2": 22892,
+      "inv": 9539,
+      "ff": 358,
+      "other": 0,
+      "depth_nand2": 190,
+      "ge_high": 31252,
+      "ge_low": 19913,
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 16 ids, 2 update ports; RTL-simulated"
+    },
+    "sem_engine_n32_u2": {
+      "nand2": 42641,
+      "inv": 17908,
+      "ff": 622,
+      "other": 0,
+      "depth_nand2": 218,
+      "ge_high": 58060,
+      "ge_low": 36949,
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 32 ids, 2 update ports; RTL-simulated"
+    },
+    "sem_engine_n64_u2": {
+      "nand2": 83979,
+      "inv": 36502,
+      "ff": 1142,
+      "other": 0,
+      "depth_nand2": 231,
+      "ge_high": 114716,
+      "ge_low": 72911,
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 64 ids, 2 update ports; RTL-simulated"
+    },
+    "drain_fwd_c64_f16": {
+      "nand2": 83866,
+      "inv": 96256,
+      "ff": 34986,
+      "other": 0,
+      "depth_nand2": 74,
+      "ge_high": 340781,
+      "ge_low": 250160,
+      "what": "phase-4 drain / FIFO / epilogue (bypass, ReLU, negate, BF16) / forward select: 64 lanes, 16-row FIFO as flops; RTL-simulated"
+    },
+    "sem_engine_n32_u4": {
+      "error": "timeout 1500 s (light mapping flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 32 ids, 4 update ports; RTL-simulated"
+    },
+    "sem_engine_n64_u8_nocombine": {
+      "error": "timeout 900 s",
+      "what": "same as n64_u8 without same-ID combining"
+    },
+    "drain_fwd_c64_f2": {
+      "nand2": 24180,
+      "inv": 7734,
+      "ff": 6179,
+      "other": 0,
+      "depth_nand2": 60,
+      "ge_high": 63346,
+      "ge_low": 46157,
+      "what": "same with a 2-row FIFO: the difference is the elastic buffer"
+    },
+    "mx_cell_w64": {
+      "nand2": 1863,
+      "inv": 706,
+      "ff": 107,
+      "other": 0,
+      "depth_nand2": 192,
+      "ge_high": 2925,
+      "ge_low": 1942,
+      "what": "matrix cell with a 64-bit window (candidate: wide fixed window)"
+    },
+    "mx_cell_w32": {
+      "nand2": 1469,
+      "inv": 570,
+      "ff": 75,
+      "other": 0,
+      "depth_nand2": 128,
+      "ge_high": 2263,
+      "ge_low": 1494,
+      "what": "matrix cell with a 32-bit window (candidate: narrow window; NOT numerically acceptable, for the cost slope only)"
+    },
+    "pe_top_8x8": {
+      "nand2": 370972,
+      "inv": 115760,
+      "ff": 74012,
+      "other": 0,
+      "depth_nand2": 313,
+      "ge_high": 855597,
+      "ge_low": 613386,
+      "what": "integrated minimum viable PE at 8x8x16: matrix engine, drain / epilogue, semaphore engine (16 ids, 4 ports), 4 queues, sequencers; L0 pads (4 x 64 rows) are flops here and dominate the register count"
+    },
+    "mx_engine_16x16_part": {
+      "nand2": 655487,
+      "inv": 252985,
+      "ff": 51837,
+      "other": 0,
+      "depth_nand2": 481,
+      "ge_high": 1110090,
+      "ge_low": 748883,
+      "seconds": 311,
+      "memories": 4,
+      "what": "partitionable engine at 16x16, KMAX 32 (scaling point between 8x8 and the 64x64 target)"
+    },
+    "sem_engine_n16_u4": {
+      "nand2": 26185,
+      "inv": 10444,
+      "ff": 358,
+      "other": 0,
+      "depth_nand2": 246,
+      "ge_high": 35151,
+      "ge_low": 22350,
+      "flow": "abc -script strash;map (no optimization script; win2f32 comes out 2 % larger than with the default flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 16 ids, 4 update ports; RTL-simulated"
+    },
+    "sem_engine_n64_u8": {
+      "error": "timeout 1500 s (light mapping flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 64 ids, 8 update ports; RTL-simulated"
+    },
+    "sem_engine_n32_u8": {
+      "error": "timeout 1500 s (light mapping flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 32 ids, 8 update ports; RTL-simulated"
+    },
+    "sem_engine_n16_u8": {
+      "error": "timeout 1500 s (light mapping flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 16 ids, 8 update ports; RTL-simulated"
+    },
+    "sem_engine_n64_u4": {
+      "error": "timeout 1500 s (light mapping flow)",
+      "what": "phase-4 semaphore engine (issue logic + counters + post FIFO 8 + combining): 64 ids, 4 update ports; RTL-simulated"
+    },
+    "mx_cell_bank2": {
+      "nand2": 1993,
+      "inv": 686,
+      "ff": 143,
+      "other": 0,
+      "depth_nand2": 166,
+      "ge_high": 3239,
+      "ge_low": 2176,
+      "seconds": 1,
+      "what": "COST ESTIMATE, not simulated: matrix cell with a second accumulator bank (alternative to draining ahead of the wavefront)"
+    },
+    "deskew_tri_c8": {
+      "nand2": 0,
+      "inv": 0,
+      "ff": 896,
+      "other": 0,
+      "depth_nand2": 0,
+      "ge_high": 4928,
+      "ge_low": 4032,
+      "seconds": 0,
+      "what": "COST ESTIMATE, not simulated: de-skew triangle of a wavefront-timed drain, 8 lanes"
+    },
+    "deskew_tri_c16": {
+      "nand2": 0,
+      "inv": 0,
+      "ff": 3840,
+      "other": 0,
+      "depth_nand2": 0,
+      "ge_high": 21120,
+      "ge_low": 17280,
+      "seconds": 0,
+      "what": "same, 16 lanes"
+    },
+    "deskew_tri_c64": {
+      "nand2": 0,
+      "inv": 0,
+      "ff": 64512,
+      "other": 0,
+      "depth_nand2": 0,
+      "ge_high": 354816,
+      "ge_low": 290304,
+      "seconds": 4,
+      "memories": 0,
+      "memory_bits": 0,
+      "what": "same, 64 lanes (the target width)"
+    },
+    "mx_stream_8x8_nc1": {
+      "nand2": 178109,
+      "inv": 70281,
+      "ff": 13790,
+      "other": 0,
+      "depth_nand2": 362,
+      "ge_high": 301042,
+      "ge_low": 202803,
+      "seconds": 69,
+      "memories": 8,
+      "what": "streaming engine 8x8, KMAX 16, one operand context: compute - drain overlap (job slots, row / column chains, ownership); RTL-simulated; compare mx_engine_8x8_part"
+    },
+    "mx_stream_8x8_nc2": {
+      "nand2": 215521,
+      "inv": 78578,
+      "ff": 21318,
+      "other": 0,
+      "depth_nand2": 364,
+      "ge_high": 385417,
+      "ge_low": 263536,
+      "seconds": 77,
+      "memories": 8,
+      "what": "same with two operand contexts per buffer: load - compute - drain overlap; RTL-simulated"
+    },
+    "mx_stream_16x16_nc1": {
+      "nand2": 660876,
+      "inv": 260266,
+      "ff": 53424,
+      "other": 0,
+      "depth_nand2": 493,
+      "ge_high": 1129086,
+      "ge_low": 762442,
+      "seconds": 329,
+      "memories": 8,
+      "what": "streaming engine 16x16, KMAX 32, one operand context; compare mx_engine_16x16_part"
+    },
+    "mx_stream_16x16_nc2": {
+      "nand2": 805291,
+      "inv": 292062,
+      "ff": 83068,
+      "other": 0,
+      "depth_nand2": 483,
+      "ge_high": 1457847,
+      "ge_low": 999414,
+      "seconds": 398,
+      "memories": 8,
+      "what": "streaming engine 16x16, KMAX 32, two operand contexts"
+    }
+  }
+}

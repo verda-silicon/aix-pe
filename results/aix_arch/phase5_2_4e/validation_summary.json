@@ -1,0 +1,21 @@
+{
+ "stage": "3 selective RTL validation",
+ "evidence": "RTL_SIMULATED",
+ "runs": 206,
+ "passed": 206,
+ "consistent": 206,
+ "all_equal": 206,
+ "expected_not_to_finish": 0,
+ "held_out": 32,
+ "held_out_all_equal": 32,
+ "runtime_s": 104.6,
+ "rtl_wall_seconds_sum": 92.8,
+ "rtl_wall_seconds_mean_16x16": 0.161,
+ "rtl_wall_seconds_mean_64x64": 1.486,
+ "git_base_commit": "fe8c70ed152abd1faec3ab97812ffb67651c41ec",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ }
+}

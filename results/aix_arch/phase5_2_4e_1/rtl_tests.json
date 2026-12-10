@@ -1,0 +1,586 @@
+{
+ "regress": {
+  "bench": "tb/mx/tb_mxs.sv, 8x8, KMAX 16: result writer, DMA, vector-unit client, the write policies W0 to W3 and the physical links L1 to L3",
+  "runs": 90,
+  "failing": 0,
+  "model_compared": 70,
+  "model_differs": 0,
+  "kinds": 14,
+  "tiles": 1360,
+  "dma_words": 52748,
+  "gvu_operations": 1422,
+  "critical_operations": 839,
+  "link_words_accepted": 18220,
+  "ingress_full_cycles": 1970,
+  "link_credit_starved_cycles": 589,
+  "same_cycle_read_write_hazards": 0,
+  "longest_wait_of_a_write_client": 24,
+  "list": [
+   {
+    "run": "reg1_fresh__w1_post",
+    "passed": true,
+    "cycles": 517,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w1_post",
+    "passed": true,
+    "cycles": 519,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w1_post",
+    "passed": true,
+    "cycles": 427,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w1_post",
+    "passed": true,
+    "cycles": 414,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w1_post",
+    "passed": true,
+    "cycles": 472,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w1_post",
+    "passed": true,
+    "cycles": 345,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__w1_post",
+    "passed": true,
+    "cycles": 274,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__w1_post",
+    "passed": true,
+    "cycles": 291,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_fresh__w2_post2",
+    "passed": true,
+    "cycles": 1054,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w2_post2",
+    "passed": true,
+    "cycles": 1151,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w2_post2",
+    "passed": true,
+    "cycles": 975,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w2_post2",
+    "passed": true,
+    "cycles": 834,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w2_post2",
+    "passed": true,
+    "cycles": 715,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w2_post2",
+    "passed": true,
+    "cycles": 685,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_fresh__w3b4_post",
+    "passed": true,
+    "cycles": 499,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w3b4_post",
+    "passed": true,
+    "cycles": 443,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w3b4_post",
+    "passed": true,
+    "cycles": 370,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w3b4_post",
+    "passed": true,
+    "cycles": 418,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w3b4_post",
+    "passed": true,
+    "cycles": 463,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w3b4_post",
+    "passed": true,
+    "cycles": 310,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_fresh__w3b2_fill",
+    "passed": true,
+    "cycles": 498,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w3b2_fill",
+    "passed": true,
+    "cycles": 395,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w3b2_fill",
+    "passed": true,
+    "cycles": 322,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w3b2_fill",
+    "passed": true,
+    "cycles": 392,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w3b2_fill",
+    "passed": true,
+    "cycles": 490,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w3b2_fill",
+    "passed": true,
+    "cycles": 286,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__w3b2_fill",
+    "passed": true,
+    "cycles": 262,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__w3b2_fill",
+    "passed": true,
+    "cycles": 289,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_fresh__w2_all_map",
+    "passed": true,
+    "cycles": 643,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w2_all_map",
+    "passed": true,
+    "cycles": 453,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w2_all_map",
+    "passed": true,
+    "cycles": 348,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w2_all_map",
+    "passed": true,
+    "cycles": 523,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w2_all_map",
+    "passed": true,
+    "cycles": 660,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w2_all_map",
+    "passed": true,
+    "cycles": 328,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__w2_all_map",
+    "passed": true,
+    "cycles": 331,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__w2_all_map",
+    "passed": true,
+    "cycles": 343,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_fresh__w2_none_post",
+    "passed": true,
+    "cycles": 651,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w2_none_post",
+    "passed": true,
+    "cycles": 578,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w2_none_post",
+    "passed": true,
+    "cycles": 464,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w2_none_post",
+    "passed": true,
+    "cycles": 530,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w2_none_post",
+    "passed": true,
+    "cycles": 518,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w2_none_post",
+    "passed": true,
+    "cycles": 397,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_fresh__w2_b8_bin",
+    "passed": true,
+    "cycles": 384,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w2_b8_bin",
+    "passed": true,
+    "cycles": 390,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w2_b8_bin",
+    "passed": true,
+    "cycles": 318,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w2_b8_bin",
+    "passed": true,
+    "cycles": 300,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w2_b8_bin",
+    "passed": true,
+    "cycles": 347,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w2_b8_bin",
+    "passed": true,
+    "cycles": 277,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__w2_b8_bin",
+    "passed": true,
+    "cycles": 220,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__w2_b8_bin",
+    "passed": true,
+    "cycles": 241,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_chain__w3_chain",
+    "passed": true,
+    "cycles": 612,
+    "tiles": 10
+   },
+   {
+    "run": "reg1_chain_fresh__w3_chain",
+    "passed": true,
+    "cycles": 648,
+    "tiles": 10
+   },
+   {
+    "run": "reg1_fresh__w3_stall_post",
+    "passed": true,
+    "cycles": 550,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__w3_stall_post",
+    "passed": true,
+    "cycles": 554,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__w3_stall_post",
+    "passed": true,
+    "cycles": 464,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__w3_stall_post",
+    "passed": true,
+    "cycles": 440,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__w3_stall_post",
+    "passed": true,
+    "cycles": 470,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__w3_stall_post",
+    "passed": true,
+    "cycles": 374,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_fresh__l1_w2_post",
+    "passed": true,
+    "cycles": 541,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__l1_w2_post",
+    "passed": true,
+    "cycles": 532,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__l1_w2_post",
+    "passed": true,
+    "cycles": 439,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__l1_w2_post",
+    "passed": true,
+    "cycles": 442,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__l1_w2_post",
+    "passed": true,
+    "cycles": 537,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__l1_w2_post",
+    "passed": true,
+    "cycles": 353,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__l1_w2_post",
+    "passed": true,
+    "cycles": 278,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__l1_w2_post",
+    "passed": true,
+    "cycles": 311,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_fresh__l2_w3_red",
+    "passed": true,
+    "cycles": 1850,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__l2_w3_red",
+    "passed": true,
+    "cycles": 1110,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__l2_w3_red",
+    "passed": true,
+    "cycles": 782,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__l2_w3_red",
+    "passed": true,
+    "cycles": 1491,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__l2_w3_red",
+    "passed": true,
+    "cycles": 1970,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__l2_w3_red",
+    "passed": true,
+    "cycles": 809,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__l2_w3_red",
+    "passed": true,
+    "cycles": 802,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__l2_w3_red",
+    "passed": true,
+    "cycles": 935,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_fresh__l3_w2_post2",
+    "passed": true,
+    "cycles": 1089,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__l3_w2_post2",
+    "passed": true,
+    "cycles": 758,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__l3_w2_post2",
+    "passed": true,
+    "cycles": 683,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__l3_w2_post2",
+    "passed": true,
+    "cycles": 869,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__l3_w2_post2",
+    "passed": true,
+    "cycles": 1148,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__l3_w2_post2",
+    "passed": true,
+    "cycles": 504,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_fresh__l3_w0_fill",
+    "passed": true,
+    "cycles": 659,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_weight__l3_w0_fill",
+    "passed": true,
+    "cycles": 420,
+    "tiles": 16
+   },
+   {
+    "run": "reg1_act__l3_w0_fill",
+    "passed": true,
+    "cycles": 322,
+    "tiles": 14
+   },
+   {
+    "run": "reg1_n5__l3_w0_fill",
+    "passed": true,
+    "cycles": 528,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_split__l3_w0_fill",
+    "passed": true,
+    "cycles": 705,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_split_weight__l3_w0_fill",
+    "passed": true,
+    "cycles": 312,
+    "tiles": 20
+   },
+   {
+    "run": "reg1_irregular__l3_w0_fill",
+    "passed": true,
+    "cycles": 292,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_special__l3_w0_fill",
+    "passed": true,
+    "cycles": 326,
+    "tiles": 12
+   },
+   {
+    "run": "reg1_chain__l1_r2_w3_chain",
+    "passed": true,
+    "cycles": 653,
+    "tiles": 10
+   },
+   {
+    "run": "reg1_chain_fresh__l1_r2_w3_chain",
+    "passed": true,
+    "cycles": 689,
+    "tiles": 10
+   }
+  ]
+ },
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ },
+ "mutants": {
+  "results": [
+   "l0_warb.v: criticality ignored by arbitration: timing: engine reg1_fresh__w1_post passes; against the cycle model: ('cycles', 651, 517)",
+   "l0_vsyn.v: criticality not signalled by the client: function: engine reg1_fresh__w1_post: ERROR: cycle 84: a word of vector-unit operation 0 is written with criticality 0, its descriptor says 1",
+   "l0_vsyn.v: criticality retained after the operation's completion: function: engine reg1_fresh__w1_post: ERROR: cycle 540: the vector-unit client signals a critical operation and none is in progress",
+   "l0_warb.v: age counter never reset: function: engine reg1_fresh__w1_post: ERROR: cycle 6: bank 0: the write arbiter's oldest age is 1, the requests say 0",
+   "l0_warb.v: age counter overflow (wraps): formal: formal/warb.py: Assert failed in l0_warb: l0_warb.v:74.44-74.134 ($l0_warb.v:74$assert$94)",
+   "l0_warb.v: DMA starvation under continuous critical traffic: a client that has waited the bound is not promoted: timing: engine reg1_fresh__w3b4_post passes; against the cycle model: ('cycles', 505, 499)",
+   "l0_warb.v: independent vector-unit starvation: the lowest level is never promoted: timing: engine reg1_weight__w3b2_fill passes; against the cycle model: ('cycles', 393, 395)",
+   "l0_ingress.v: acceptance exceeding the physical interface width: function: engine reg1_split__l3_w2_post2: ERROR: cycle 2: the ingress buffer accepted 8 words; offered 16, physical width 2",
+   "l0_ingress.v: data loss during ingress-buffer backpressure: a full buffer accepts: function: engine reg1_fresh__l2_w3_red: ERROR: cycle 3: the ingress buffer holds 4 of 4 words and accepted 4",
+   "operation list: premature result-region release (the release dependencies are dropped): function: ERROR: cycle 152: word 128 of vector-unit operation 0 was written by another client"
+  ],
+  "all_as_expected": true,
+  "seeded": 10,
+  "found_by_a_bench_check": 6,
+  "found_by_the_cycle_model_comparison": 3,
+  "found_by_formal_only": 1,
+  "benches": "eight 8x8 engine runs with every client; a run that passes is compared with the cycle model; the arbiter's faults are also in formal/warb.py"
+ }
+}

@@ -1,0 +1,1 @@
+../../tests/regression/aix_arch/p524c_synth.py

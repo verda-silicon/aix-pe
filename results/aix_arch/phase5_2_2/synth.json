@@ -1,0 +1,749 @@
+{
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "evidence": "SYNTHESIZED (generic gates; no cell library, no SRAM macro, no wires)",
+ "method": "rtl_est/synth.py run(): yosys synth; abc -g NAND; GE = weighted gate count, range low / high",
+ "feeder": {
+  "16x16_kmax128": {
+   "A_row": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "existing shared feeder, bus = KMAX elements",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "A_2c": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "shared, bus 2C: A rows in segments",
+    "parameters": {
+     "NP": 1,
+     "BW": 32,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf2_w2": {
+    "nand2": 30,
+    "inv": 29,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 49,
+    "ge_low": 31,
+    "description": "2 B rows per beat, 2 banks (no staging)",
+    "parameters": {
+     "NP": 1,
+     "BW": 32,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf2_w1": {
+    "nand2": 848,
+    "inv": 46,
+    "ff": 268,
+    "other": 0,
+    "depth_nand2": 21,
+    "ge_high": 2353,
+    "ge_low": 1755,
+    "description": "2 B rows per beat, 1 row staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 32,
+     "PF": 2,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 256
+   },
+   "B1_pf4_w4": {
+    "nand2": 73,
+    "inv": 51,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 107,
+    "ge_low": 67,
+    "description": "4 B rows per beat, 4 banks",
+    "parameters": {
+     "NP": 1,
+     "BW": 64,
+     "PF": 4,
+     "BWR": 4,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf4_w1": {
+    "nand2": 2392,
+    "inv": 52,
+    "ff": 781,
+    "other": 0,
+    "depth_nand2": 22,
+    "ge_high": 6722,
+    "ge_low": 5031,
+    "description": "4 B rows per beat, 3 rows staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 64,
+     "PF": 4,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 768
+   },
+   "B1_pf8_w1": {
+    "nand2": 5482,
+    "inv": 58,
+    "ff": 1806,
+    "other": 0,
+    "depth_nand2": 22,
+    "ge_high": 15454,
+    "ge_low": 11578,
+    "description": "8 B rows per beat, 7 rows staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 8,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 1792
+   },
+   "B1_dense_w1": {
+    "nand2": 26605,
+    "inv": 4913,
+    "ff": 1806,
+    "other": 0,
+    "depth_nand2": 27,
+    "ge_high": 39830,
+    "ge_low": 26812,
+    "description": "dense packing into 2C, up to 8 rows per beat, 7 staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 32,
+     "PF": 8,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 1
+    },
+    "staging_bits_expected": 1792
+   },
+   "C_2c": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "A port + B port",
+    "parameters": {
+     "NP": 2,
+     "BW": 32,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 1,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "C_2c_pf2": {
+    "nand2": 30,
+    "inv": 29,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 49,
+    "ge_low": 31,
+    "description": "A port + B port, 2 B rows per beat, 2 banks",
+    "parameters": {
+     "NP": 2,
+     "BW": 32,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 1,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c": {
+    "nand2": 6,
+    "inv": 8,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 4,
+    "ge_high": 11,
+    "ge_low": 7,
+    "description": "one port per partition",
+    "parameters": {
+     "NP": 2,
+     "BW": 32,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c_pf2": {
+    "nand2": 52,
+    "inv": 48,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 84,
+    "ge_low": 53,
+    "description": "one port per partition, 2 B rows per beat, 2 banks",
+    "parameters": {
+     "NP": 2,
+     "BW": 32,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c_pf2_w1": {
+    "nand2": 1680,
+    "inv": 88,
+    "ff": 534,
+    "other": 0,
+    "depth_nand2": 21,
+    "ge_high": 4676,
+    "ge_low": 3490,
+    "description": "one port per partition, 2 B rows per beat, 1 row staged per partition",
+    "parameters": {
+     "NP": 2,
+     "BW": 32,
+     "PF": 2,
+     "BWR": 1,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 512
+   }
+  },
+  "64x64_kmax128": {
+   "A_row": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "existing shared feeder, bus = KMAX elements",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "A_2c": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "shared, bus 2C: A rows in segments",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf2_w2": {
+    "nand2": 30,
+    "inv": 29,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 49,
+    "ge_low": 31,
+    "description": "2 B rows per beat, 2 banks (no staging)",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf2_w1": {
+    "nand2": 3152,
+    "inv": 46,
+    "ff": 1036,
+    "other": 0,
+    "depth_nand2": 21,
+    "ge_high": 8881,
+    "ge_low": 6651,
+    "description": "2 B rows per beat, 1 row staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 2,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 1024
+   },
+   "B1_pf4_w4": {
+    "nand2": 73,
+    "inv": 51,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 107,
+    "ge_low": 67,
+    "description": "4 B rows per beat, 4 banks",
+    "parameters": {
+     "NP": 1,
+     "BW": 256,
+     "PF": 4,
+     "BWR": 4,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "B1_pf4_w1": {
+    "nand2": 9304,
+    "inv": 52,
+    "ff": 3085,
+    "other": 0,
+    "depth_nand2": 22,
+    "ge_high": 26306,
+    "ge_low": 19719,
+    "description": "4 B rows per beat, 3 rows staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 256,
+     "PF": 4,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 3072
+   },
+   "B1_pf8_w1": {
+    "nand2": 21610,
+    "inv": 58,
+    "ff": 7182,
+    "other": 0,
+    "depth_nand2": 22,
+    "ge_high": 61150,
+    "ge_low": 45850,
+    "description": "8 B rows per beat, 7 rows staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 512,
+     "PF": 8,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 7168
+   },
+   "B1_dense_w1": {
+    "nand2": 204705,
+    "inv": 32756,
+    "ff": 7182,
+    "other": 0,
+    "depth_nand2": 40,
+    "ge_high": 266153,
+    "ge_low": 173976,
+    "description": "dense packing into 2C, up to 8 rows per beat, 7 staged",
+    "parameters": {
+     "NP": 1,
+     "BW": 128,
+     "PF": 8,
+     "BWR": 1,
+     "TOPO": 0,
+     "DENSE": 1
+    },
+    "staging_bits_expected": 7168
+   },
+   "C_2c": {
+    "nand2": 5,
+    "inv": 7,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 6,
+    "ge_high": 10,
+    "ge_low": 6,
+    "description": "A port + B port",
+    "parameters": {
+     "NP": 2,
+     "BW": 128,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 1,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "C_2c_pf2": {
+    "nand2": 30,
+    "inv": 29,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 49,
+    "ge_low": 31,
+    "description": "A port + B port, 2 B rows per beat, 2 banks",
+    "parameters": {
+     "NP": 2,
+     "BW": 128,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 1,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c": {
+    "nand2": 6,
+    "inv": 8,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 4,
+    "ge_high": 11,
+    "ge_low": 7,
+    "description": "one port per partition",
+    "parameters": {
+     "NP": 2,
+     "BW": 128,
+     "PF": 1,
+     "BWR": 1,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c_pf2": {
+    "nand2": 52,
+    "inv": 48,
+    "ff": 0,
+    "other": 0,
+    "depth_nand2": 14,
+    "ge_high": 84,
+    "ge_low": 53,
+    "description": "one port per partition, 2 B rows per beat, 2 banks",
+    "parameters": {
+     "NP": 2,
+     "BW": 128,
+     "PF": 2,
+     "BWR": 2,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 0
+   },
+   "D_2c_pf2_w1": {
+    "nand2": 6288,
+    "inv": 88,
+    "ff": 2070,
+    "other": 0,
+    "depth_nand2": 21,
+    "ge_high": 17732,
+    "ge_low": 13282,
+    "description": "one port per partition, 2 B rows per beat, 1 row staged per partition",
+    "parameters": {
+     "NP": 2,
+     "BW": 128,
+     "PF": 2,
+     "BWR": 1,
+     "TOPO": 2,
+     "DENSE": 0
+    },
+    "staging_bits_expected": 2048
+   }
+  }
+ },
+ "engine": {
+  "default": {
+   "nand2": 217947,
+   "inv": 81852,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 374,
+   "ge_high": 390136,
+   "ge_low": 266504,
+   "description": "one A port writing a whole row, one B row per cycle (phase 5.1 write)",
+   "parameters": {}
+  },
+  "a_segments": {
+   "nand2": 216689,
+   "inv": 81101,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 352,
+   "ge_high": 388375,
+   "ge_low": 265404,
+   "description": "A rows written in 2 segments of 8 elements",
+   "parameters": {
+    "AW": 8,
+    "SW": 1
+   }
+  },
+  "b_2_banks": {
+   "nand2": 220474,
+   "inv": 83007,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 361,
+   "ge_high": 393437,
+   "ge_low": 268567,
+   "description": "2 B rows per cycle (2 banks)",
+   "parameters": {
+    "NBW": 2
+   }
+  },
+  "b_4_banks": {
+   "nand2": 233661,
+   "inv": 86364,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 373,
+   "ge_high": 408873,
+   "ge_low": 278215,
+   "description": "4 B rows per cycle (4 banks)",
+   "parameters": {
+    "NBW": 4
+   }
+  },
+  "a_2_ports": {
+   "nand2": 234256,
+   "inv": 83468,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 328,
+   "ge_high": 407528,
+   "ge_low": 277374,
+   "description": "2 A write ports, one per half",
+   "parameters": {
+    "NAW": 2
+   }
+  },
+  "a_2_ports_b_2_banks_segments": {
+   "nand2": 220124,
+   "inv": 83853,
+   "ff": 21336,
+   "other": 0,
+   "depth_nand2": 333,
+   "ge_high": 393654,
+   "ge_low": 268703,
+   "description": "partition-local feeders with packing: 2 A ports, segments, 2 banks",
+   "parameters": {
+    "NAW": 2,
+    "NBW": 2,
+    "AW": 8,
+    "SW": 1
+   }
+  }
+ },
+ "wires": {
+  "16x16_kmax128": {
+   "A_row": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 0
+   },
+   "A_2c": {
+    "interface_bits": 512,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 0
+   },
+   "B1_pf2_w2": {
+    "interface_bits": 512,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 512,
+    "staging_bits": 0
+   },
+   "B1_pf2_w1": {
+    "interface_bits": 512,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 256
+   },
+   "B1_pf4_w4": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 1024,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 0
+   },
+   "B1_pf4_w1": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 1024,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 768
+   },
+   "B1_pf8_w1": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 1792
+   },
+   "B1_dense_w1": {
+    "interface_bits": 512,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 1792
+   },
+   "C_2c": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 0
+   },
+   "C_2c_pf2": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 512,
+    "b_write_data_wires_per_buffer": 512,
+    "staging_bits": 0
+   },
+   "D_2c": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 1024,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 0
+   },
+   "D_2c_pf2": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 1024,
+    "b_write_data_wires_per_buffer": 512,
+    "staging_bits": 0
+   },
+   "D_2c_pf2_w1": {
+    "interface_bits": 1024,
+    "a_write_data_wires": 1024,
+    "b_write_data_wires_per_buffer": 256,
+    "staging_bits": 512
+   }
+  },
+  "64x64_kmax128": {
+   "A_row": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 0
+   },
+   "A_2c": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 0
+   },
+   "B1_pf2_w2": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 2048,
+    "staging_bits": 0
+   },
+   "B1_pf2_w1": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 1024
+   },
+   "B1_pf4_w4": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 4096,
+    "staging_bits": 0
+   },
+   "B1_pf4_w1": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 3072
+   },
+   "B1_pf8_w1": {
+    "interface_bits": 8192,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 7168
+   },
+   "B1_dense_w1": {
+    "interface_bits": 2048,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 7168
+   },
+   "C_2c": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 0
+   },
+   "C_2c_pf2": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 2048,
+    "b_write_data_wires_per_buffer": 2048,
+    "staging_bits": 0
+   },
+   "D_2c": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 4096,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 0
+   },
+   "D_2c_pf2": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 4096,
+    "b_write_data_wires_per_buffer": 2048,
+    "staging_bits": 0
+   },
+   "D_2c_pf2_w1": {
+    "interface_bits": 4096,
+    "a_write_data_wires": 4096,
+    "b_write_data_wires_per_buffer": 1024,
+    "staging_bits": 2048
+   }
+  }
+ }
+}

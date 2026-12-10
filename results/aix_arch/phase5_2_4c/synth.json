@@ -1,0 +1,168 @@
+{
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "evidence": "SYNTHESIZED (generic gates; no cell library, no wires)",
+ "method": "rtl_est/synth.py run(): yosys synth; abc -g NAND",
+ "C": 64,
+ "R": 64,
+ "fifo": {
+  "f1": {
+   "nand2": 19654,
+   "inv": 12101,
+   "ff": 4119,
+   "other": 0,
+   "depth_nand2": 42,
+   "ge_high": 50416,
+   "ge_low": 35887,
+   "rows": 1,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 2057
+  },
+  "f2": {
+   "nand2": 24157,
+   "inv": 7744,
+   "ff": 6179,
+   "other": 0,
+   "depth_nand2": 60,
+   "ge_high": 63330,
+   "ge_low": 46146,
+   "rows": 2,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 4114
+  },
+  "f4": {
+   "nand2": 34514,
+   "inv": 22262,
+   "ff": 10296,
+   "other": 0,
+   "depth_nand2": 68,
+   "ge_high": 106058,
+   "ge_low": 77225,
+   "rows": 4,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 8228
+  },
+  "f8": {
+   "nand2": 51039,
+   "inv": 47017,
+   "ff": 18527,
+   "other": 0,
+   "depth_nand2": 72,
+   "ge_high": 184439,
+   "ge_low": 134959,
+   "rows": 8,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 16456
+  },
+  "f16": {
+   "nand2": 83868,
+   "inv": 96257,
+   "ff": 34986,
+   "other": 0,
+   "depth_nand2": 74,
+   "ge_high": 340783,
+   "ge_low": 250162,
+   "rows": 16,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 32912
+  },
+  "f32": {
+   "nand2": 149803,
+   "inv": 195064,
+   "ff": 67901,
+   "other": 0,
+   "depth_nand2": 78,
+   "ge_high": 653951,
+   "ge_low": 480864,
+   "rows": 32,
+   "dual_push": false,
+   "row_bits": 2057,
+   "storage_bits": 65824
+  },
+  "f4_dual": {
+   "nand2": 69405,
+   "inv": 17905,
+   "ff": 10297,
+   "other": 0,
+   "depth_nand2": 67,
+   "ge_high": 138035,
+   "ge_low": 97212,
+   "rows": 4,
+   "dual_push": true,
+   "row_bits": 2057,
+   "storage_bits": 8228
+  },
+  "f16_dual": {
+   "nand2": 215716,
+   "inv": 74052,
+   "ff": 34987,
+   "other": 0,
+   "depth_nand2": 79,
+   "ge_high": 457759,
+   "ge_low": 323273,
+   "rows": 16,
+   "dual_push": true,
+   "row_bits": 2057,
+   "storage_bits": 32912
+  },
+  "f32_dual": {
+   "nand2": 416253,
+   "inv": 141764,
+   "ff": 67902,
+   "other": 0,
+   "depth_nand2": 83,
+   "ge_high": 884696,
+   "ge_low": 625081,
+   "rows": 32,
+   "dual_push": true,
+   "row_bits": 2057,
+   "storage_bits": 65824
+  }
+ },
+ "bank": {
+  "shared_64_rows": {
+   "nand2": 623872,
+   "inv": 4633,
+   "ff": 0,
+   "other": 0,
+   "depth_nand2": 280,
+   "ge_high": 822528,
+   "ge_low": 514112,
+   "one_column": {
+    "nand2": 9748,
+    "ff": 0,
+    "ge_low": 8033,
+    "ge_high": 12852
+   },
+   "description": "the shared bank: 64 columns, every one of the 64 rows",
+   "columns": 64,
+   "rows_reached": 64,
+   "converters": 64,
+   "scaled_from_one_column": true
+  },
+  "second_32_rows": {
+   "nand2": 380416,
+   "inv": 2675,
+   "ff": 0,
+   "other": 0,
+   "depth_nand2": 276,
+   "ge_high": 495104,
+   "ge_low": 309440,
+   "one_column": {
+    "nand2": 5944,
+    "ff": 0,
+    "ge_low": 4835,
+    "ge_high": 7736
+   },
+   "description": "a second bank for partition 1: 64 columns, its 32 rows",
+   "columns": 64,
+   "rows_reached": 32,
+   "converters": 64,
+   "scaled_from_one_column": true
+  }
+ }
+}

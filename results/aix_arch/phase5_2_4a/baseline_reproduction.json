@@ -1,0 +1,275 @@
+{
+ "what": "ideal-sink runs of phase 5.2.4a against the phase-5.2.3 runs of the same workload, organisation and layout (the bench, the L0 write side and the workload builder changed in between): total cycles and every tile's compute start",
+ "runs": 38,
+ "equal": 38,
+ "rows": [
+  {
+   "run": "fresh_k32__b4x64__padded__sink",
+   "phase5_2_3_run": "fresh_k32__B1__b4x64__padded",
+   "cycles": 808,
+   "phase5_2_3_cycles": 808,
+   "equal": true
+  },
+  {
+   "run": "fresh_k32__b8x32__padded__sink",
+   "phase5_2_3_run": "fresh_k32__B1__b8x32__padded",
+   "cycles": 808,
+   "phase5_2_3_cycles": 808,
+   "equal": true
+  },
+  {
+   "run": "fresh_k32__b8x64__padded__sink",
+   "phase5_2_3_run": "fresh_k32__B1__b8x64__padded",
+   "cycles": 808,
+   "phase5_2_3_cycles": 808,
+   "equal": true
+  },
+  {
+   "run": "fresh_k32__b4x128__padded__sink",
+   "phase5_2_3_run": "fresh_k32__B1__b4x128__padded",
+   "cycles": 808,
+   "phase5_2_3_cycles": 808,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x64__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b4x64__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b8x32__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b8x32__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b8x64__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b8x64__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x128__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b4x128__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32__b4x64__padded__sink",
+   "phase5_2_3_run": "split_k32__B1__b4x64__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32__b8x32__padded__sink",
+   "phase5_2_3_run": "split_k32__B1__b8x32__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32__b8x64__padded__sink",
+   "phase5_2_3_run": "split_k32__B1__b8x64__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32__b4x128__padded__sink",
+   "phase5_2_3_run": "split_k32__B1__b4x128__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__b4x64__padded__sink",
+   "phase5_2_3_run": "split_shared_k32__B1__b4x64__padded",
+   "cycles": 1552,
+   "phase5_2_3_cycles": 1552,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__b8x32__padded__sink",
+   "phase5_2_3_run": "split_shared_k32__B1__b8x32__padded",
+   "cycles": 1552,
+   "phase5_2_3_cycles": 1552,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__b8x64__padded__sink",
+   "phase5_2_3_run": "split_shared_k32__B1__b8x64__padded",
+   "cycles": 1552,
+   "phase5_2_3_cycles": 1552,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__b4x128__padded__sink",
+   "phase5_2_3_run": "split_shared_k32__B1__b4x128__padded",
+   "cycles": 1552,
+   "phase5_2_3_cycles": 1552,
+   "equal": true
+  },
+  {
+   "run": "fresh_n12__b4x64__padded__sink",
+   "phase5_2_3_run": "fresh_n12__B1__b4x64__padded",
+   "cycles": 744,
+   "phase5_2_3_cycles": 744,
+   "equal": true
+  },
+  {
+   "run": "fresh_n12__b8x64__padded__sink",
+   "phase5_2_3_run": "fresh_n12__B1__b8x64__padded",
+   "cycles": 744,
+   "phase5_2_3_cycles": 744,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__b4x64__padded__sink",
+   "phase5_2_3_run": "fresh_k64__B1__b4x64__padded",
+   "cycles": 720,
+   "phase5_2_3_cycles": 720,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__b8x32__padded__sink",
+   "phase5_2_3_run": "fresh_k64__B1__b8x32__padded",
+   "cycles": 720,
+   "phase5_2_3_cycles": 720,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__b8x64__padded__sink",
+   "phase5_2_3_run": "fresh_k64__B1__b8x64__padded",
+   "cycles": 720,
+   "phase5_2_3_cycles": 720,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__b4x128__padded__sink",
+   "phase5_2_3_run": "fresh_k64__B1__b4x128__padded",
+   "cycles": 720,
+   "phase5_2_3_cycles": 720,
+   "equal": true
+  },
+  {
+   "run": "fresh_k32__b8x64__bank_aware__sink",
+   "phase5_2_3_run": "fresh_k32__B1__b8x64__bank_aware",
+   "cycles": 808,
+   "phase5_2_3_cycles": 808,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b8x64__bank_aware__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b8x64__bank_aware",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x64_r2__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b4x64_r2__padded",
+   "cycles": 1600,
+   "phase5_2_3_cycles": 1600,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x64_acc2__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b4x64_acc2__padded",
+   "cycles": 3134,
+   "phase5_2_3_cycles": 3134,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b8x64_acc2__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b8x64_acc2__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x64_rb4__padded__sink",
+   "phase5_2_3_run": "split_k32_stag__B1__b4x64_rb4__padded",
+   "cycles": 1599,
+   "phase5_2_3_cycles": 1599,
+   "equal": true
+  },
+  {
+   "run": "s32_fresh_k64__b4x64__padded__sink",
+   "phase5_2_3_run": "s32_fresh_k64__B1__b4x64__padded",
+   "cycles": 864,
+   "phase5_2_3_cycles": 864,
+   "equal": true
+  },
+  {
+   "run": "s32_fresh_k64__b8x64_sp__padded__sink",
+   "phase5_2_3_run": "s32_fresh_k64__B1__b8x64_sp__padded",
+   "cycles": 864,
+   "phase5_2_3_cycles": 864,
+   "equal": true
+  },
+  {
+   "run": "s32_split_k64_stag__b4x64__padded__sink",
+   "phase5_2_3_run": "s32_split_k64_stag__B1__b4x64__padded",
+   "cycles": 1271,
+   "phase5_2_3_cycles": 1271,
+   "equal": true
+  },
+  {
+   "run": "s32_split_k64_stag__b8x64_sp__padded__sink",
+   "phase5_2_3_run": "s32_split_k64_stag__B1__b8x64_sp__padded",
+   "cycles": 1271,
+   "phase5_2_3_cycles": 1271,
+   "equal": true
+  },
+  {
+   "run": "t64_fresh_k128__b4x64__padded__sink",
+   "phase5_2_3_run": "t64_fresh_k128__B1__b4x64__padded",
+   "cycles": 1728,
+   "phase5_2_3_cycles": 1728,
+   "equal": true
+  },
+  {
+   "run": "t64_fresh_k128__b8x64_sp__padded__sink",
+   "phase5_2_3_run": "t64_fresh_k128__B1__b8x64_sp__padded",
+   "cycles": 1728,
+   "phase5_2_3_cycles": 1728,
+   "equal": true
+  },
+  {
+   "run": "t64_fresh_k128__b8x64__padded__sink",
+   "phase5_2_3_run": "t64_fresh_k128__B1__b8x64__padded",
+   "cycles": 1728,
+   "phase5_2_3_cycles": 1728,
+   "equal": true
+  },
+  {
+   "run": "t64_split_k128_stag__b4x64__padded__sink",
+   "phase5_2_3_run": "t64_split_k128_stag__B1__b4x64__padded",
+   "cycles": 1767,
+   "phase5_2_3_cycles": 1767,
+   "equal": true
+  },
+  {
+   "run": "t64_split_k128_stag__b8x64_sp__padded__sink",
+   "phase5_2_3_run": "t64_split_k128_stag__B1__b8x64_sp__padded",
+   "cycles": 1767,
+   "phase5_2_3_cycles": 1767,
+   "equal": true
+  },
+  {
+   "run": "t64_split_k128_stag__b8x64__padded__sink",
+   "phase5_2_3_run": "t64_split_k128_stag__B1__b8x64__padded",
+   "cycles": 1767,
+   "phase5_2_3_cycles": 1767,
+   "equal": true
+  }
+ ],
+ "command": "python3 tb/p524a.py verify",
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101"
+}

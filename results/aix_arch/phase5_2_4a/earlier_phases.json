@@ -1,0 +1,45 @@
+{
+ "what": "the regressions and reproductions of phases 5.1 to 5.2.3, re-run on the bench, RTL and model as changed by phase 5.2.4a (the L0 write side, the result writer hook, the workload builder)",
+ "all_pass": true,
+ "checks": [
+  {
+   "what": "phase 5.1: engine regression (baseline, overlap and streaming engines)",
+   "command": "python3 tb/p51.py regress",
+   "exit_code": 0,
+   "last_line": "90 runs, 0 failing"
+  },
+  {
+   "what": "phase 5.2.2: the default feeder against the phase-5.2.1 runs",
+   "command": "python3 tb/p522.py verify",
+   "exit_code": 0,
+   "last_line": "126 phase-5.2.1 runs re-simulated with the default feeder, 126 identical (summary, transactions, cycle counters), 0 differ"
+  },
+  {
+   "what": "phase 5.2.2: feeder regression",
+   "command": "python3 tb/p522.py regress",
+   "exit_code": 0,
+   "last_line": "828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 5 s, 0 failing"
+  },
+  {
+   "what": "phase 5.2.3: L0 unit bench and the engine on every kind of L0",
+   "command": "python3 tb/p523.py regress",
+   "exit_code": 0,
+   "last_line": "engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 15 s"
+  },
+  {
+   "what": "phase 5.2.3: seeded bugs in rtl/l0",
+   "command": "python3 tb/p523.py mutants",
+   "exit_code": 0,
+   "last_line": "mutant [the last word of a beat is not read]: detected  (24 unit runs and 5 engine runs fail)"
+  }
+ ],
+ "records_rewritten_by_the_commands_and_restored": [
+  "results/phase5_2_3/rtl_tests.json"
+ ],
+ "command": "python3 tb/p524a.py earlier",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ }
+}

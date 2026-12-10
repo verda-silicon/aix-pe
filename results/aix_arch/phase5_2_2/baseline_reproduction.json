@@ -1,0 +1,45 @@
+{
+ "phase5_2_1": {
+  "what": "all runs of results/phase5_2_1 re-simulated with rtl/mx/mx_feed.v at its default parameters and the phase-5.2.2 bench; summary.json, operand_transactions.csv.gz and cycle_counters.csv.gz compared with the committed files",
+  "runs": 126,
+  "identical": 126,
+  "different": [],
+  "command": "python3 tb/p522.py verify",
+  "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101"
+ },
+ "phase5_1": {
+  "what": "every phase-5.1 benchmark run re-simulated on the phase-5.2.2 RTL and bench; the complete summary of each run compared with results/phase5_1/<configuration>/summary.json (results/phase5_1 itself is left as it was generated in phase 5.1)",
+  "runs": 411,
+  "identical": 409,
+  "different": [
+   {
+    "run": "shapes_full_irregular",
+    "configuration": "compute_drain_overlap",
+    "passed": true,
+    "fields": [
+     {
+      "field": "/occupancy/operand_ctx_mean",
+      "phase5_1": 2.90750291132923,
+      "now": 2.9078356346697722
+     }
+    ]
+   },
+   {
+    "run": "shapes_full_irregular",
+    "configuration": "full_streaming",
+    "passed": true,
+    "fields": [
+     {
+      "field": "/occupancy/operand_ctx_mean",
+      "phase5_1": 5.1204216073781295,
+      "now": 5.12094861660079
+     }
+    ]
+   }
+  ],
+  "cycle_counts_changed": 0,
+  "all_pass": true,
+  "command": "python3 tb/p522.py verify51",
+  "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101"
+ }
+}

@@ -1,0 +1,1070 @@
+{
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "regress": {
+  "configurations": [
+   "baseline",
+   "compute_drain_overlap",
+   "full_streaming"
+  ],
+  "runs": 90,
+  "failing": 0,
+  "rows_checked_twice": "engine output and sink",
+  "tests": [
+   {
+    "test": "two_tiles",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 2,
+    "cycles": 128,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "two_tiles",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 2,
+    "cycles": 108,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "two_tiles",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 2,
+    "cycles": 83,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "long_sequence",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 64,
+    "cycles": 4034,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "long_sequence",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 64,
+    "cycles": 3146,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "long_sequence",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 64,
+    "cycles": 1602,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "resident_operands",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 1142,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "resident_operands",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 640,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "resident_operands",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 640,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "weight_reuse",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 1146,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "weight_reuse",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 818,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "weight_reuse",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 588,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "activation_reuse",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 1330,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "activation_reuse",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 1002,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "activation_reuse",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 588,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "short_k",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 779,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "short_k",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 292,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "short_k",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 292,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "one_by_one",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 162,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "one_by_one",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 349,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "one_by_one",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 32,
+    "cycles": 175,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "irregular_full",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 733,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "irregular_full",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 593,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "irregular_full",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 355,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "special_values",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 872,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "special_values",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 699,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "special_values",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 415,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_independent",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 1246,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_independent",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 1014,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_independent",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 991,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_weights",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 1230,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_weights",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 1046,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_weights",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 607,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_resident",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 862,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_resident",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 630,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_resident",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 48,
+    "cycles": 584,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_irregular",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 55,
+    "cycles": 864,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_irregular",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 55,
+    "cycles": 831,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_irregular",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 55,
+    "cycles": 627,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_mix",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 36,
+    "cycles": 522,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_mix",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 36,
+    "cycles": 500,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_shared_mix",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 36,
+    "cycles": 344,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_p1_only",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 630,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_p1_only",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 592,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "split_p1_only",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 24,
+    "cycles": 362,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "mode_transitions",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {},
+    "tiles": 29,
+    "cycles": 928,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "mode_transitions",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {},
+    "tiles": 29,
+    "cycles": 789,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "mode_transitions",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {},
+    "tiles": 29,
+    "cycles": 513,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_0",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 24,
+    "cycles": 849,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_0",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 24,
+    "cycles": 722,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_0",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 24,
+    "cycles": 441,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_0",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 48,
+    "cycles": 751,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_0",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 48,
+    "cycles": 661,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_0",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 8,
+     "sinkn": 8
+    },
+    "tiles": 48,
+    "cycles": 510,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_1",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 949,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_1",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 789,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_1",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 637,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_1",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 876,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_1",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 754,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_1",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 659,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_2",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 796,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_2",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 658,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_2",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 24,
+    "cycles": 406,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_2",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 754,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_2",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 697,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "backpressure_split_2",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 2,
+     "sinkp": 3,
+     "sinkn": 3
+    },
+    "tiles": 48,
+    "cycles": 544,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "random_stalls",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 72,
+    "cycles": 1780,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "random_stalls",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 72,
+    "cycles": 1632,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "random_stalls",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 72,
+    "cycles": 1008,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "stalls_resident",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 6
+    },
+    "tiles": 40,
+    "cycles": 1677,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "stalls_resident",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 6
+    },
+    "tiles": 40,
+    "cycles": 965,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "stalls_resident",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "stall": 1,
+     "sinkmode": 1,
+     "sinkp": 6
+    },
+    "tiles": 40,
+    "cycles": 965,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "input_stalls",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "ldgap": 2
+    },
+    "tiles": 24,
+    "cycles": 1437,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "input_stalls",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "ldgap": 2
+    },
+    "tiles": 24,
+    "cycles": 1341,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "input_stalls",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "ldgap": 2
+    },
+    "tiles": 24,
+    "cycles": 1282,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "fifo_1",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 9
+    },
+    "tiles": 32,
+    "cycles": 1179,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "fifo_1",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 9
+    },
+    "tiles": 32,
+    "cycles": 660,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "fifo_1",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 9
+    },
+    "tiles": 32,
+    "cycles": 660,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_mid_run",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "rst": 157
+    },
+    "tiles": 72,
+    "cycles": 1457,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_mid_run",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "rst": 157
+    },
+    "tiles": 72,
+    "cycles": 1277,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_mid_run",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "rst": 157
+    },
+    "tiles": 72,
+    "cycles": 874,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_split",
+    "configuration": "baseline",
+    "array": "8x8",
+    "options": {
+     "rst": 101,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 40,
+    "cycles": 631,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_split",
+    "configuration": "compute_drain_overlap",
+    "array": "8x8",
+    "options": {
+     "rst": 101,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 40,
+    "cycles": 441,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "reset_split",
+    "configuration": "full_streaming",
+    "array": "8x8",
+    "options": {
+     "rst": 101,
+     "sinkmode": 1,
+     "sinkp": 10
+    },
+    "tiles": 40,
+    "cycles": 398,
+    "resets": 1,
+    "result": "PASS"
+   },
+   {
+    "test": "small_array",
+    "configuration": "baseline",
+    "array": "4x4",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 11
+    },
+    "tiles": 90,
+    "cycles": 1049,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "small_array",
+    "configuration": "compute_drain_overlap",
+    "array": "4x4",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 11
+    },
+    "tiles": 90,
+    "cycles": 939,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "small_array",
+    "configuration": "full_streaming",
+    "array": "4x4",
+    "options": {
+     "sinkmode": 1,
+     "sinkp": 11
+    },
+    "tiles": 90,
+    "cycles": 637,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "rect_array",
+    "configuration": "baseline",
+    "array": "8x16",
+    "options": {},
+    "tiles": 60,
+    "cycles": 1978,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "rect_array",
+    "configuration": "compute_drain_overlap",
+    "array": "8x16",
+    "options": {},
+    "tiles": 60,
+    "cycles": 1887,
+    "resets": 0,
+    "result": "PASS"
+   },
+   {
+    "test": "rect_array",
+    "configuration": "full_streaming",
+    "array": "8x16",
+    "options": {},
+    "tiles": 60,
+    "cycles": 1258,
+    "resets": 0,
+    "result": "PASS"
+   }
+  ]
+ },
+ "mutants": {
+  "all_as_expected": true,
+  "results": [
+   "mutant [no ownership stall: a blocked drain no longer holds the next wavefront]: detected  (8 of 24 runs fail, first split_irregular/2)",
+   "mutant [partition 0 launches two cycles early]: detected  (11 of 24 runs fail, first resident_operands/1)",
+   "mutant [partition 0 drains rows before they are final]: detected  (4 of 24 runs fail, first random_stalls/1)",
+   "mutant [conversion reads the live exponent maxima instead of the job's snapshot]: detected  (17 of 24 runs fail, first two_tiles/2)",
+   "mutant [A context released while lower rows still read it]: detected  (1 of 24 runs fail, first backpressure_split_1/1)",
+   "mutant [shared B context released while partition 1 still reads it]: detected  (1 of 24 runs fail, first split_shared_weights/1)",
+   "mutant [tile tag taken from the wrong job slot]: detected  (24 of 24 runs fail, first two_tiles/1)",
+   "mutant [shared / independent B select follows the head instead of the wavefront (equivalent while launches are k + n - 1 apart: must NOT fail)]: passes (as it should)",
+   "mutant [ownership never released (the engine must stop making progress)]: detected  (24 of 24 runs fail, first two_tiles/1)",
+   "mutant [partition 1 never reports done]: detected  (12 of 24 runs fail, first split_shared_weights/1)",
+   "mutant [partition 1's B feed advances on partition 0's enable (isolation)]: detected  (5 of 24 runs fail, first split_shared_mix/2)",
+   "mutant [drain arbiter always prefers partition 1 (still correct: must NOT fail)]: passes (as it should)"
+  ]
+ }
+}

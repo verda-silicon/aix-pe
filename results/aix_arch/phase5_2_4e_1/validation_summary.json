@@ -1,0 +1,20 @@
+{
+ "stage": "RTL validation",
+ "evidence": "RTL_SIMULATED",
+ "runs": 88,
+ "passed": 88,
+ "consistent": 88,
+ "compared_with_the_model": 86,
+ "all_equal": 86,
+ "rtl_only": 2,
+ "held_out": 12,
+ "held_out_all_equal": 12,
+ "target_scale": 16,
+ "runtime_s": 487.0,
+ "git_base_commit": "da18eb32d6984d75bcc12806bc640907614a0775",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ }
+}

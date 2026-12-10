@@ -1,0 +1,843 @@
+{
+ "regress": {
+  "unit": {
+   "bench": "tb/l0/tb_vs.sv on banks with bounded-priority read arbitration",
+   "runs": 15,
+   "failing": 0,
+   "list": [
+    {
+     "parameters": {
+      "RARB": 3
+     },
+     "args": {
+      "seed": 1
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 4306,
+     "words_read": 3899,
+     "read_lane_wait_cycles": 4491
+    },
+    {
+     "parameters": {
+      "RARB": 3
+     },
+     "args": {
+      "seed": 2,
+      "vl": 1,
+      "wrp": 0,
+      "rdp": 0,
+      "gap": 0
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 5060,
+     "words_read": 4002,
+     "read_lane_wait_cycles": 0
+    },
+    {
+     "parameters": {
+      "RARB": 3
+     },
+     "args": {
+      "seed": 3,
+      "wrp": 14,
+      "rdp": 14,
+      "vl": 2
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 11176,
+     "words_read": 3509,
+     "read_lane_wait_cycles": 8288
+    },
+    {
+     "parameters": {
+      "RARB": 3
+     },
+     "args": {
+      "seed": 4,
+      "vgap": 3,
+      "gap": 9
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 4919,
+     "words_read": 3976,
+     "read_lane_wait_cycles": 4742
+    },
+    {
+     "parameters": {
+      "RARB": 3
+     },
+     "args": {
+      "seed": 5,
+      "wrp": 10,
+      "rdp": 15,
+      "vl": 3
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 10130,
+     "words_read": 4114,
+     "read_lane_wait_cycles": 14063
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "TP": 0,
+      "ARB": 2,
+      "RBND": 2
+     },
+     "args": {
+      "seed": 1
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 6664,
+     "words_read": 3899,
+     "read_lane_wait_cycles": 5927
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "TP": 0,
+      "ARB": 2,
+      "RBND": 2
+     },
+     "args": {
+      "seed": 2,
+      "vl": 1,
+      "wrp": 0,
+      "rdp": 0,
+      "gap": 0
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 5205,
+     "words_read": 4002,
+     "read_lane_wait_cycles": 143
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "TP": 0,
+      "ARB": 2,
+      "RBND": 2
+     },
+     "args": {
+      "seed": 3,
+      "wrp": 14,
+      "rdp": 14,
+      "vl": 2
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 18738,
+     "words_read": 3509,
+     "read_lane_wait_cycles": 5529
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "TP": 0,
+      "ARB": 2,
+      "RBND": 2
+     },
+     "args": {
+      "seed": 4,
+      "vgap": 3,
+      "gap": 9
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 6716,
+     "words_read": 3976,
+     "read_lane_wait_cycles": 5831
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "TP": 0,
+      "ARB": 2,
+      "RBND": 2
+     },
+     "args": {
+      "seed": 5,
+      "wrp": 10,
+      "rdp": 15,
+      "vl": 3
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 14641,
+     "words_read": 4114,
+     "read_lane_wait_cycles": 7840
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "WARB": 3,
+      "NB": 8,
+      "WB": 4
+     },
+     "args": {
+      "seed": 1
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 2621,
+     "words_read": 4129,
+     "read_lane_wait_cycles": 1563
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "WARB": 3,
+      "NB": 8,
+      "WB": 4
+     },
+     "args": {
+      "seed": 2,
+      "vl": 1,
+      "wrp": 0,
+      "rdp": 0,
+      "gap": 0
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 5169,
+     "words_read": 4117,
+     "read_lane_wait_cycles": 0
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "WARB": 3,
+      "NB": 8,
+      "WB": 4
+     },
+     "args": {
+      "seed": 3,
+      "wrp": 14,
+      "rdp": 14,
+      "vl": 2
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 4732,
+     "words_read": 3859,
+     "read_lane_wait_cycles": 2939
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "WARB": 3,
+      "NB": 8,
+      "WB": 4
+     },
+     "args": {
+      "seed": 4,
+      "vgap": 3,
+      "gap": 9
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 4113,
+     "words_read": 4200,
+     "read_lane_wait_cycles": 1593
+    },
+    {
+     "parameters": {
+      "RARB": 3,
+      "WARB": 3,
+      "NB": 8,
+      "WB": 4
+     },
+     "args": {
+      "seed": 5,
+      "wrp": 10,
+      "rdp": 15,
+      "vl": 3
+     },
+     "passed": true,
+     "errors": [],
+     "cycles": 4070,
+     "words_read": 4032,
+     "read_lane_wait_cycles": 3781
+    }
+   ]
+  },
+  "engine": {
+   "bench": "tb/mx/tb_mxs.sv, 8x8, KMAX 16: result writeback, DMA refill and the vector-unit client together",
+   "runs": 76,
+   "failing": 0,
+   "not_schedulable": [],
+   "model_compared": 56,
+   "model_differs": 0,
+   "kinds": 11,
+   "tiles": 1148,
+   "dma_words": 44772,
+   "gvu_operations": 1146,
+   "gvu_words_read": 28548,
+   "gvu_words_written": 26264,
+   "result_rows": 7024,
+   "same_cycle_read_write_hazards": 0,
+   "matrix_wait_for_gvu_cycles": 4538,
+   "wait_dma_cycles": 30563,
+   "list": [
+    {
+     "run": "reg_fresh__base_map",
+     "passed": true,
+     "cycles": 620,
+     "tiles": 14,
+     "gvu_operations": 23
+    },
+    {
+     "run": "reg_weight__base_map",
+     "passed": true,
+     "cycles": 440,
+     "tiles": 16,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_act__base_map",
+     "passed": true,
+     "cycles": 333,
+     "tiles": 14,
+     "gvu_operations": 11
+    },
+    {
+     "run": "reg_n5__base_map",
+     "passed": true,
+     "cycles": 506,
+     "tiles": 12,
+     "gvu_operations": 25
+    },
+    {
+     "run": "reg_split__base_map",
+     "passed": true,
+     "cycles": 627,
+     "tiles": 20,
+     "gvu_operations": 35
+    },
+    {
+     "run": "reg_split_weight__base_map",
+     "passed": true,
+     "cycles": 306,
+     "tiles": 20,
+     "gvu_operations": 17
+    },
+    {
+     "run": "reg_irregular__base_map",
+     "passed": true,
+     "cycles": 309,
+     "tiles": 12,
+     "gvu_operations": 13
+    },
+    {
+     "run": "reg_special__base_map",
+     "passed": true,
+     "cycles": 335,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_fresh__bounded3_bin",
+     "passed": true,
+     "cycles": 620,
+     "tiles": 14,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_weight__bounded3_bin",
+     "passed": true,
+     "cycles": 433,
+     "tiles": 16,
+     "gvu_operations": 5
+    },
+    {
+     "run": "reg_act__bounded3_bin",
+     "passed": true,
+     "cycles": 331,
+     "tiles": 14,
+     "gvu_operations": 4
+    },
+    {
+     "run": "reg_n5__bounded3_bin",
+     "passed": true,
+     "cycles": 507,
+     "tiles": 12,
+     "gvu_operations": 10
+    },
+    {
+     "run": "reg_split__bounded3_bin",
+     "passed": true,
+     "cycles": 626,
+     "tiles": 20,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_split_weight__bounded3_bin",
+     "passed": true,
+     "cycles": 309,
+     "tiles": 20,
+     "gvu_operations": 7
+    },
+    {
+     "run": "reg_irregular__bounded3_bin",
+     "passed": true,
+     "cycles": 300,
+     "tiles": 12,
+     "gvu_operations": 5
+    },
+    {
+     "run": "reg_special__bounded3_bin",
+     "passed": true,
+     "cycles": 327,
+     "tiles": 12,
+     "gvu_operations": 5
+    },
+    {
+     "run": "reg_fresh__fifoaware_post",
+     "passed": true,
+     "cycles": 596,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_weight__fifoaware_post",
+     "passed": true,
+     "cycles": 530,
+     "tiles": 16,
+     "gvu_operations": 16
+    },
+    {
+     "run": "reg_act__fifoaware_post",
+     "passed": true,
+     "cycles": 450,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_n5__fifoaware_post",
+     "passed": true,
+     "cycles": 487,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_split__fifoaware_post",
+     "passed": true,
+     "cycles": 602,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_split_weight__fifoaware_post",
+     "passed": true,
+     "cycles": 364,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_irregular__fifoaware_post",
+     "passed": true,
+     "cycles": 306,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_special__fifoaware_post",
+     "passed": true,
+     "cycles": 326,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_fresh__rr_fill",
+     "passed": true,
+     "cycles": 624,
+     "tiles": 14,
+     "gvu_operations": 33
+    },
+    {
+     "run": "reg_weight__rr_fill",
+     "passed": true,
+     "cycles": 434,
+     "tiles": 16,
+     "gvu_operations": 21
+    },
+    {
+     "run": "reg_act__rr_fill",
+     "passed": true,
+     "cycles": 363,
+     "tiles": 14,
+     "gvu_operations": 19
+    },
+    {
+     "run": "reg_n5__rr_fill",
+     "passed": true,
+     "cycles": 489,
+     "tiles": 12,
+     "gvu_operations": 38
+    },
+    {
+     "run": "reg_split__rr_fill",
+     "passed": true,
+     "cycles": 623,
+     "tiles": 20,
+     "gvu_operations": 61
+    },
+    {
+     "run": "reg_split_weight__rr_fill",
+     "passed": true,
+     "cycles": 301,
+     "tiles": 20,
+     "gvu_operations": 29
+    },
+    {
+     "run": "reg_irregular__rr_fill",
+     "passed": true,
+     "cycles": 296,
+     "tiles": 12,
+     "gvu_operations": 17
+    },
+    {
+     "run": "reg_special__rr_fill",
+     "passed": true,
+     "cycles": 327,
+     "tiles": 12,
+     "gvu_operations": 18
+    },
+    {
+     "run": "reg_fresh__burst_q256",
+     "passed": true,
+     "cycles": 1085,
+     "tiles": 14,
+     "gvu_operations": 10
+    },
+    {
+     "run": "reg_weight__burst_q256",
+     "passed": true,
+     "cycles": 757,
+     "tiles": 16,
+     "gvu_operations": 7
+    },
+    {
+     "run": "reg_act__burst_q256",
+     "passed": true,
+     "cycles": 495,
+     "tiles": 14,
+     "gvu_operations": 4
+    },
+    {
+     "run": "reg_n5__burst_q256",
+     "passed": true,
+     "cycles": 825,
+     "tiles": 12,
+     "gvu_operations": 11
+    },
+    {
+     "run": "reg_split__burst_q256",
+     "passed": true,
+     "cycles": 1140,
+     "tiles": 20,
+     "gvu_operations": 19
+    },
+    {
+     "run": "reg_split_weight__burst_q256",
+     "passed": true,
+     "cycles": 498,
+     "tiles": 20,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_irregular__burst_q256",
+     "passed": true,
+     "cycles": 494,
+     "tiles": 12,
+     "gvu_operations": 5
+    },
+    {
+     "run": "reg_special__burst_q256",
+     "passed": true,
+     "cycles": 563,
+     "tiles": 12,
+     "gvu_operations": 5
+    },
+    {
+     "run": "reg_fresh__b8_group_post2",
+     "passed": true,
+     "cycles": 598,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_weight__b8_group_post2",
+     "passed": true,
+     "cycles": 629,
+     "tiles": 16,
+     "gvu_operations": 16
+    },
+    {
+     "run": "reg_act__b8_group_post2",
+     "passed": true,
+     "cycles": 544,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_n5__b8_group_post2",
+     "passed": true,
+     "cycles": 491,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_split__b8_group_post2",
+     "passed": true,
+     "cycles": 572,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_split_weight__b8_group_post2",
+     "passed": true,
+     "cycles": 421,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_fresh__sticky_f2_post",
+     "passed": true,
+     "cycles": 618,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_weight__sticky_f2_post",
+     "passed": true,
+     "cycles": 510,
+     "tiles": 16,
+     "gvu_operations": 16
+    },
+    {
+     "run": "reg_act__sticky_f2_post",
+     "passed": true,
+     "cycles": 416,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_n5__sticky_f2_post",
+     "passed": true,
+     "cycles": 505,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_split__sticky_f2_post",
+     "passed": true,
+     "cycles": 624,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_split_weight__sticky_f2_post",
+     "passed": true,
+     "cycles": 365,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_fresh__prefetch_periodic",
+     "passed": true,
+     "cycles": 1047,
+     "tiles": 14,
+     "gvu_operations": 17
+    },
+    {
+     "run": "reg_weight__prefetch_periodic",
+     "passed": true,
+     "cycles": 688,
+     "tiles": 16,
+     "gvu_operations": 11
+    },
+    {
+     "run": "reg_act__prefetch_periodic",
+     "passed": true,
+     "cycles": 487,
+     "tiles": 14,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_n5__prefetch_periodic",
+     "passed": true,
+     "cycles": 838,
+     "tiles": 12,
+     "gvu_operations": 18
+    },
+    {
+     "run": "reg_split__prefetch_periodic",
+     "passed": true,
+     "cycles": 1072,
+     "tiles": 20,
+     "gvu_operations": 26
+    },
+    {
+     "run": "reg_split_weight__prefetch_periodic",
+     "passed": true,
+     "cycles": 471,
+     "tiles": 20,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_irregular__prefetch_periodic",
+     "passed": true,
+     "cycles": 462,
+     "tiles": 12,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_special__prefetch_periodic",
+     "passed": true,
+     "cycles": 524,
+     "tiles": 12,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_fresh__reactive_bursty",
+     "passed": true,
+     "cycles": 1786,
+     "tiles": 14,
+     "gvu_operations": 17
+    },
+    {
+     "run": "reg_weight__reactive_bursty",
+     "passed": true,
+     "cycles": 1078,
+     "tiles": 16,
+     "gvu_operations": 10
+    },
+    {
+     "run": "reg_act__reactive_bursty",
+     "passed": true,
+     "cycles": 942,
+     "tiles": 14,
+     "gvu_operations": 9
+    },
+    {
+     "run": "reg_n5__reactive_bursty",
+     "passed": true,
+     "cycles": 1160,
+     "tiles": 12,
+     "gvu_operations": 16
+    },
+    {
+     "run": "reg_split__reactive_bursty",
+     "passed": true,
+     "cycles": 1460,
+     "tiles": 20,
+     "gvu_operations": 23
+    },
+    {
+     "run": "reg_split_weight__reactive_bursty",
+     "passed": true,
+     "cycles": 622,
+     "tiles": 20,
+     "gvu_operations": 10
+    },
+    {
+     "run": "reg_irregular__reactive_bursty",
+     "passed": true,
+     "cycles": 740,
+     "tiles": 12,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_special__reactive_bursty",
+     "passed": true,
+     "cycles": 804,
+     "tiles": 12,
+     "gvu_operations": 8
+    },
+    {
+     "run": "reg_fresh__r2_bounded_stall",
+     "passed": true,
+     "cycles": 624,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_weight__r2_bounded_stall",
+     "passed": true,
+     "cycles": 598,
+     "tiles": 16,
+     "gvu_operations": 16
+    },
+    {
+     "run": "reg_act__r2_bounded_stall",
+     "passed": true,
+     "cycles": 486,
+     "tiles": 14,
+     "gvu_operations": 14
+    },
+    {
+     "run": "reg_n5__r2_bounded_stall",
+     "passed": true,
+     "cycles": 497,
+     "tiles": 12,
+     "gvu_operations": 12
+    },
+    {
+     "run": "reg_split__r2_bounded_stall",
+     "passed": true,
+     "cycles": 600,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_split_weight__r2_bounded_stall",
+     "passed": true,
+     "cycles": 402,
+     "tiles": 20,
+     "gvu_operations": 20
+    },
+    {
+     "run": "reg_chain__chain_fifoaware",
+     "passed": true,
+     "cycles": 612,
+     "tiles": 10,
+     "gvu_operations": 9
+    },
+    {
+     "run": "reg_chain_fresh__chain_fifoaware",
+     "passed": true,
+     "cycles": 649,
+     "tiles": 10,
+     "gvu_operations": 9
+    }
+   ]
+  }
+ },
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ },
+ "mutants": {
+  "results": [
+   "l0_banked.v: the bounded priority waits twice the bound: timing: engine reg_fresh__bounded3_bin passes; against the cycle model: ('cycles', 619, 620)",
+   "l0_banked.v: the wait counter of a bank is never cleared: after the first bound the client stays first: timing: engine reg_fresh__bounded3_bin passes; against the cycle model: ('cycles', 622, 620)",
+   "l0_banked.v: FIFO-aware write arbitration with the urgency inverted: timing: engine reg_fresh__bounded3_bin passes; against the cycle model: ('gvu_done', 9, 8, (0, 81, 99))",
+   "l0_banked.v: a bank writes the first lane's word whichever lane was granted: function: engine reg_fresh__bounded3_bin: ERROR: cycle 84: tile 0 row 0 col 0: got 00000000 expected 3ec8f760",
+   "l0_banked.v: the wait counter also counts the feeder's own waits: timing: engine reg_fresh__bounded3_bin passes; against the cycle model: ('completions', (10, 499, 497))"
+  ],
+  "all_as_expected": true,
+  "seeded": 5,
+  "found_by_a_bench_check": 1,
+  "found_by_the_cycle_model_comparison": 4,
+  "benches": "six 8x8 engine runs with every client; a run that passes is compared with the cycle model, which is how a bug that changes timing only is found"
+ }
+}

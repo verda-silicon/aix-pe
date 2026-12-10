@@ -1,0 +1,89 @@
+{
+ "what": "the regressions of phases 5.1 to 5.2.4a re-run on the bench, RTL and model as changed by phase 5.2.4b (the DMA client hook, residency gating, the third write client), and a sample of phase-5.2.4a runs re-simulated",
+ "all_pass": true,
+ "checks": [
+  {
+   "what": "phase 5.1: engine regression",
+   "command": "python3 tb/p51.py regress",
+   "exit_code": 0,
+   "last_line": "90 runs, 0 failing"
+  },
+  {
+   "what": "phase 5.2.2: the default feeder against the phase-5.2.1 runs",
+   "command": "python3 tb/p522.py verify",
+   "exit_code": 0,
+   "last_line": "126 phase-5.2.1 runs re-simulated with the default feeder, 126 identical (summary, transactions, cycle counters), 0 differ"
+  },
+  {
+   "what": "phase 5.2.2: feeder regression",
+   "command": "python3 tb/p522.py regress",
+   "exit_code": 0,
+   "last_line": "828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 108 s, 0 failing"
+  },
+  {
+   "what": "phase 5.2.3: L0 unit bench and the engine on every kind of L0",
+   "command": "python3 tb/p523.py regress",
+   "exit_code": 0,
+   "last_line": "engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 86 s"
+  },
+  {
+   "what": "phase 5.2.4a: unit benches and the engine with result writeback",
+   "command": "python3 tb/p524a.py regress",
+   "exit_code": 0,
+   "last_line": "unit L0 40 runs 0 failing; unit writer 60 runs 0 failing; engine 140 runs 0 failing, model differs on 0 of 104; 52 s"
+  },
+  {
+   "what": "phase 5.2.4a: seeded bugs in the write path",
+   "command": "python3 tb/p524a.py mutants",
+   "exit_code": 0,
+   "last_line": "17 seeded bugs, as expected: True; 50 s"
+  }
+ ],
+ "phase5_2_4a_sample": [
+  {
+   "run": "resident_k32__b4x64__padded__wb",
+   "cycles": 1561,
+   "phase5_2_4a_cycles": 1561,
+   "equal": true
+  },
+  {
+   "run": "split_k32_stag__b4x64_sp_wf__padded__wb",
+   "cycles": 2096,
+   "phase5_2_4a_cycles": 2096,
+   "equal": true
+  },
+  {
+   "run": "resident_k32__b4x64__padded__wb_wa1_w128l4",
+   "cycles": 1793,
+   "phase5_2_4a_cycles": 1793,
+   "equal": true
+  },
+  {
+   "run": "fresh_n13__b4x128__padded__wb",
+   "cycles": 761,
+   "phase5_2_4a_cycles": 761,
+   "equal": true
+  },
+  {
+   "run": "chain_full__b8x64_sp__padded__wbbf",
+   "cycles": 1265,
+   "phase5_2_4a_cycles": 1265,
+   "equal": true
+  },
+  {
+   "run": "t64_split_k128__b8x64_sp__padded__wb",
+   "cycles": 1768,
+   "phase5_2_4a_cycles": 1768,
+   "equal": true
+  }
+ ],
+ "records_rewritten_by_the_commands_and_restored": [
+  "results/phase5_2_3/rtl_tests.json"
+ ],
+ "command": "python3 tb/p524b.py earlier",
+ "tools": {
+  "simulator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "python": "3.11.4",
+  "numpy": "2.1.3"
+ }
+}

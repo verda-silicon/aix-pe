@@ -1,0 +1,79 @@
+{
+ "what": "ideal-source runs of phase 5.2.3 (operands from a pool of three blocks) against the phase-5.2.2 runs of the same tiles with distinct blocks, default feeder (B1_pf2_w2) and original feeder (A_2c)",
+ "runs": 10,
+ "equal": 10,
+ "rows": [
+  {
+   "run": "fresh_k32__B1",
+   "configuration": "full_streaming",
+   "cycles": 804,
+   "phase5_2_2_cycles": 804,
+   "equal": true
+  },
+  {
+   "run": "fresh_k32__A",
+   "configuration": "full_streaming",
+   "cycles": 842,
+   "phase5_2_2_cycles": 842,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__B1",
+   "configuration": "full_streaming",
+   "cycles": 716,
+   "phase5_2_2_cycles": 716,
+   "equal": true
+  },
+  {
+   "run": "fresh_k64__A",
+   "configuration": "full_streaming",
+   "cycles": 867,
+   "phase5_2_2_cycles": 867,
+   "equal": true
+  },
+  {
+   "run": "split_k32__B1",
+   "configuration": "full_streaming",
+   "cycles": 1595,
+   "phase5_2_2_cycles": 1595,
+   "equal": true
+  },
+  {
+   "run": "split_k32__A",
+   "configuration": "full_streaming",
+   "cycles": 2619,
+   "phase5_2_2_cycles": 2619,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__B1",
+   "configuration": "full_streaming",
+   "cycles": 1548,
+   "phase5_2_2_cycles": 1548,
+   "equal": true
+  },
+  {
+   "run": "split_shared_k32__A",
+   "configuration": "full_streaming",
+   "cycles": 1595,
+   "phase5_2_2_cycles": 1595,
+   "equal": true
+  },
+  {
+   "run": "prefill__B1",
+   "configuration": "full_streaming",
+   "cycles": 1556,
+   "phase5_2_2_cycles": 1556,
+   "equal": true
+  },
+  {
+   "run": "prefill__A",
+   "configuration": "full_streaming",
+   "cycles": 1581,
+   "phase5_2_2_cycles": 1581,
+   "equal": true
+  }
+ ],
+ "command": "python3 tb/p523.py verify",
+ "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101"
+}

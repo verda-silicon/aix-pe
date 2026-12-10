@@ -1,0 +1,419 @@
+{
+ "what": "the L0 performance model of phases 5.2.2 to 5.2.4e as a machine-readable contract for a compiler",
+ "interface": {
+  "module": "model/aixv2/l0cost.py",
+  "call": "evaluate(request: dict) -> dict",
+  "command": "python3 -m model.aixv2.l0cost request.json",
+  "request_and_response_fields": "the module's docstring"
+ },
+ "fidelity": {
+  "predicted_cycles": "CYCLE_SIMULATED; equal to RTL in every comparison made (total cycles and per-tile, per-transfer and per-operation events)",
+  "rtl_comparisons_in_phase_5_2_4e": 206,
+  "equal": 206,
+  "bounds_and_bandwidth": "ANALYTICAL; valid lower bounds, not tight",
+  "cost": "generic gate equivalents and storage bits; not area"
+ },
+ "validated_domain": {
+  "arrays": [
+   "16x16",
+   "64x64 (and 8x8, 32x32 in regressions)"
+  ],
+  "l0": "1R1W banks of 64-byte words at the target, 4 or 8 banks, 256 KiB at the target, interleaved map",
+  "parameters": {
+   "org": [
+    "b4x64",
+    "b8x64"
+   ],
+   "rate": [
+    64,
+    128,
+    192,
+    256
+   ],
+   "vl": [
+    1,
+    2,
+    4
+   ],
+   "F": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "buf": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+   ],
+   "rarb": [
+    1,
+    0,
+    3
+   ],
+   "warb": [
+    0,
+    1,
+    3
+   ],
+   "place": [
+    "inter",
+    "group"
+   ],
+   "cv": [
+    "shared",
+    "sticky"
+   ],
+   "sched": [
+    "double",
+    "reactive",
+    "prefetch"
+   ]
+  },
+  "scenarios": {
+   "full_fresh": "FULL fresh operands; concurrent DMA refill and result writeback",
+   "full_resident": "FULL resident weights",
+   "split_fresh": "independent SPLIT, fresh operands",
+   "split_shared": "shared-weight SPLIT",
+   "fresh_reads": "matrix feeder and independent vector reads (and writes), sustained multi-client contention",
+   "resident_stores": "continuous vector stores",
+   "resident_post": "unary post-processing of every result",
+   "fresh_post2": "binary post-processing of every result",
+   "split_post": "unary post-processing, SPLIT",
+   "chain_mvm": "matrix, vector, matrix dependency chains with weights from the DMA",
+   "asym_irregular": "irregular and asymmetric partitions, irregular vector reductions",
+   "mixed_bursty": "mixed residency, bursty binary vector operations, bursty DMA link"
+  },
+  "not_covered": [
+   "single-port banks with this client mix",
+   "vector operations other than the synthetic client's",
+   "more than two partitions",
+   "K blocking"
+  ]
+ },
+ "analytical_rules": {
+  "dma_bound": "cycles >= bytes the schedule transfers / min(link rate, DMA lanes x word)",
+  "bank_bound": "cycles >= words read (written) in the busiest bank",
+  "vector_rate": "result-path operations are serial: cycles >= sum over operations of ceil(words / vector words per step) x source streams",
+  "ingress_buffer_for_a_burst": "(burst rate - DMA write rate) x burst length; 48 x rate bytes for four times the rate during 16 of 64 cycles",
+  "fifo": "two rows with the result writer first; rows x (1 - 1/k) with k write clients in round robin"
+ },
+ "who_decides": {
+  "compiler": [
+   "DMA prefetch distance (slots per round)",
+   "operand order for residency and reuse",
+   "result-region allocation and its release after a vector operation",
+   "placement of vector regions (per kernel)",
+   "vector width requested for result-path operations",
+   "order of result-path vector operations"
+  ],
+  "hardware_arbitration": [
+   "which client gets a bank in a cycle (alternating reads, result-first writes)",
+   "result FIFO and ingress buffer occupancy",
+   "converter arbitration"
+  ],
+  "not_asked_of_the_compiler": "cycle-level prediction: the compiler chooses among a few schedules and queries totals"
+ },
+ "examples": [
+  {
+   "request": {
+    "tiles": {
+     "mode": "FULL",
+     "partitions": {
+      "0": [
+       {
+        "count": 16,
+        "m": 16,
+        "k": 32,
+        "n": 16,
+        "residency": "weight"
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b8x64",
+     "rate": 256,
+     "vl": 4,
+     "F": 2,
+     "buf": 8192,
+     "rarb": 0,
+     "warb": 0,
+     "place": "inter",
+     "cv": "shared",
+     "sched": "double"
+    },
+    "vector": {
+     "kind": "post"
+    }
+   },
+   "response": {
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 845,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.60592,
+    "per_client": {
+     "feeder_read": {
+      "words": 1088,
+      "bytes_per_cycle": 20.6
+     },
+     "result_write": {
+      "words": 1024,
+      "bytes_per_cycle": 19.39
+     },
+     "dma_write": {
+      "words": 1088,
+      "bytes_per_cycle": 20.6
+     },
+     "vector_unit": {
+      "words_read": 1024,
+      "words_written": 1024,
+      "words_per_cycle": 2.3622,
+      "operations": 16
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.3124,
+     "mean_write_utilization": 0.4639,
+     "busiest_bank_read_share": 0.3124,
+     "busiest_bank_write_share": 0.4639,
+     "peak_read_words": 8,
+     "banks": 8,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 48,
+     "for_the_dma": 36,
+     "for_a_dependency": 270,
+     "for_the_vector_unit": 270,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 0,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 0,
+      "write": 40
+     },
+     "cycles_with_a_bank_request_not_granted": 40
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 11,
+     "ingress_buffer_bytes_high_water_te": 8192,
+     "ingress_buffer_bytes_for_the_link_burst_te": 256
+    },
+    "dependency_latency": {
+     "mean_cycles": 22.62,
+     "max_cycles": 23
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 392,
+     "binding": "bank_writes"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.4375,
+     "operand_slots": 4
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 8,
+     "l0_array_ge": 399403,
+     "fifo_ge": 63330,
+     "fifo_bits": 4114,
+     "dma_lanes": 4,
+     "dma_ge": 25958,
+     "ingress_bits": 65536,
+     "ingress_ge": 100415,
+     "ingress_ge_all_registers": 623596,
+     "gvu_lanes": 4,
+     "gvu_ge": 183199,
+     "arbitration_ge": 0,
+     "total_ge": 772305,
+     "total_ge_all_registers": 1295486,
+     "logic_ge": 671890,
+     "storage_bits": 69650
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b8x64",
+      "rate": 256,
+      "vl": 4,
+      "F": 2,
+      "buf": 8192,
+      "rarb": 0,
+      "warb": 0,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "double"
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "tiles": {
+     "mode": "SPLIT",
+     "partitions": {
+      "0": [
+       {
+        "count": 12,
+        "m": 8,
+        "k": 32,
+        "n": 16
+       }
+      ],
+      "1": [
+       {
+        "count": 12,
+        "m": 8,
+        "k": 32,
+        "n": 16,
+        "launch_offset": {
+         "1": 16
+        }
+       }
+      ]
+     }
+    },
+    "array": {
+     "R": 16,
+     "C": 16
+    },
+    "architecture": {
+     "org": "b4x64",
+     "rate": 128,
+     "buf": 1024,
+     "vl": 2,
+     "F": 4,
+     "rarb": 0,
+     "warb": 0,
+     "cv": "shared"
+    },
+    "memory": {
+     "dma_schedule": "reactive",
+     "vector_placement": "inter"
+    },
+    "vector": {
+     "kind": "none"
+    },
+    "dma_link": "bursty"
+   },
+   "response": {
+    "feasible": true,
+    "finishes": true,
+    "reasons": [],
+    "predicted_cycles": 3363,
+    "evidence": "CYCLE_SIMULATED",
+    "matrix_utilization": 0.11418,
+    "per_client": {
+     "feeder_read": {
+      "words": 2304,
+      "bytes_per_cycle": 10.96
+     },
+     "result_write": {
+      "words": 768,
+      "bytes_per_cycle": 3.65
+     },
+     "dma_write": {
+      "words": 2304,
+      "bytes_per_cycle": 10.96
+     }
+    },
+    "bandwidth_demand": {
+     "evidence": "ANALYTICAL",
+     "mean_read_utilization": 0.1713,
+     "mean_write_utilization": 0.2284,
+     "busiest_bank_read_share": 0.1713,
+     "busiest_bank_write_share": 0.2284,
+     "peak_read_words": 4,
+     "banks": 4,
+     "word_bytes": 16
+    },
+    "contention": {
+     "partition_cycles_waiting_for_l0": 72,
+     "for_the_dma": 5786,
+     "for_a_dependency": 0,
+     "for_the_vector_unit": 0,
+     "result_fifo_full_cycles": 0,
+     "result_writer_lane_cycles_waiting": 0,
+     "dma_lane_cycles_waiting": 258,
+     "vector_unit_lane_cycles_waiting": {
+      "read": 0,
+      "write": 0
+     },
+     "cycles_with_a_bank_request_not_granted": 258
+    },
+    "buffer_requirements": {
+     "result_fifo_rows_high_water": 1,
+     "result_fifo_worst_case_backlog_rows": 4,
+     "ingress_buffer_bytes_high_water_te": 1024,
+     "ingress_buffer_bytes_for_the_link_burst_te": 6144
+    },
+    "dependency_latency": {
+     "mean_cycles": null,
+     "max_cycles": null
+    },
+    "bounds": {
+     "evidence": "ANALYTICAL",
+     "lower_bound_cycles": 3072,
+     "binding": "dma_link"
+    },
+    "memory": {
+     "l0_share_of_capacity": 0.4375,
+     "operand_slots": 4
+    },
+    "hardware_cost_proxy": {
+     "l0_banks": 4,
+     "l0_array_ge": 200719,
+     "fifo_ge": 106058,
+     "fifo_bits": 8228,
+     "dma_lanes": 2,
+     "dma_ge": 9230,
+     "ingress_bits": 8192,
+     "ingress_ge": 43071,
+     "ingress_ge_all_registers": 77949,
+     "gvu_lanes": 2,
+     "gvu_ge": 93366,
+     "arbitration_ge": 0,
+     "total_ge": 452444,
+     "total_ge_all_registers": 487322,
+     "logic_ge": 409373,
+     "storage_bits": 16420
+    },
+    "configuration": {
+     "architecture": {
+      "org": "b4x64",
+      "rate": 128,
+      "vl": 2,
+      "F": 4,
+      "buf": 1024,
+      "rarb": 0,
+      "warb": 0,
+      "place": "inter",
+      "cv": "shared",
+      "sched": "reactive"
+     },
+     "array": {
+      "R": 16,
+      "C": 16
+     }
+    }
+   }
+  }
+ ]
+}
