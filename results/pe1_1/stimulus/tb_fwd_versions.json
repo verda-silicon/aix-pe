@@ -1,0 +1,338 @@
+{
+ "host": {
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "original": {
+   "F4": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0
+   },
+   "F16": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3456,
+    "max_fifo_level": 16,
+    "stall_cycles": 11875,
+    "cycles": 16488,
+    "errors": 0
+   }
+  },
+  "diagnostic": {
+   "counted": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   },
+   "lrm": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   },
+   "and_eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3389,
+    "max_fifo_level": 4,
+    "stall_cycles": 10827,
+    "cycles": 15396,
+    "errors": 0,
+    "rnd_calls": 103783
+   },
+   "cond_eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3451,
+    "max_fifo_level": 4,
+    "stall_cycles": 13335,
+    "cycles": 17948,
+    "errors": 0,
+    "rnd_calls": 133374
+   },
+   "eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3300,
+    "max_fifo_level": 4,
+    "stall_cycles": 10966,
+    "cycles": 15383,
+    "errors": 0,
+    "rnd_calls": 136690
+   },
+   "case_once": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   },
+   "lrm_case_once": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   }
+  },
+  "corrected": {
+   "F4": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3451,
+    "max_fifo_level": 4,
+    "stall_cycles": 10679,
+    "cycles": 15269,
+    "errors": 0,
+    "applied_stimulus_hash": "1f8688e53f8691cd",
+    "draws_consumed": 15266
+   },
+   "F16": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3451,
+    "max_fifo_level": 16,
+    "stall_cycles": 10679,
+    "cycles": 15269,
+    "errors": 0,
+    "applied_stimulus_hash": "cb1ec4e8364ee7d2",
+    "draws_consumed": 15266
+   }
+  },
+  "seeded_bugs": {
+   "FIFO accepts a row when full (lost row)": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 469,
+    "corrected_errors": 736
+   },
+   "epilogue register overwritten while its sink is stalled": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 402,
+    "corrected_errors": 600
+   },
+   "BF16 conversion rounds half up": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 252,
+    "corrected_errors": 468
+   },
+   "forward select ignores the partition": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 679,
+    "corrected_errors": 953
+   }
+  },
+  "stimulus": {
+   "seed": 1,
+   "stream_sha256": "0a53d5b112e98f2d13d74ed83f1156fcd09244e4e9791b3af064d2f9905f0409",
+   "files": {
+    "tests.hex": "74a2ff7f7607a3fbd33391934edc9c4ea337366b99821ef949997188d3772f9a",
+    "rows.hex": "2a521f373248b1e6d14cc18f2dba5fbe635921c784027bfdffc55e130aa50f8f",
+    "draws.hex": "59cbcb42c99dafcbb94750dd38c5572a917d3c34cd89413874071673bbd3b9fc"
+   }
+  }
+ },
+ "ci_version": {
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "original": {
+   "F4": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3431,
+    "max_fifo_level": 4,
+    "stall_cycles": 12301,
+    "cycles": 16858,
+    "errors": 0
+   },
+   "F16": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3559,
+    "max_fifo_level": 16,
+    "stall_cycles": 12331,
+    "cycles": 17034,
+    "errors": 0
+   }
+  },
+  "diagnostic": {
+   "counted": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3431,
+    "max_fifo_level": 4,
+    "stall_cycles": 12301,
+    "cycles": 16858,
+    "errors": 0,
+    "rnd_calls": 317895
+   },
+   "lrm": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3431,
+    "max_fifo_level": 4,
+    "stall_cycles": 12301,
+    "cycles": 16858,
+    "errors": 0,
+    "rnd_calls": 317895
+   },
+   "and_eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3477,
+    "max_fifo_level": 4,
+    "stall_cycles": 12321,
+    "cycles": 16895,
+    "errors": 0,
+    "rnd_calls": 337914
+   },
+   "cond_eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3392,
+    "max_fifo_level": 4,
+    "stall_cycles": 10834,
+    "cycles": 15343,
+    "errors": 0,
+    "rnd_calls": 345451
+   },
+   "eager": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3489,
+    "max_fifo_level": 4,
+    "stall_cycles": 13441,
+    "cycles": 18080,
+    "errors": 0,
+    "rnd_calls": 384503
+   },
+   "case_once": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   },
+   "lrm_case_once": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3407,
+    "max_fifo_level": 4,
+    "stall_cycles": 11887,
+    "cycles": 16434,
+    "errors": 0,
+    "rnd_calls": 90729
+   }
+  },
+  "corrected": {
+   "F4": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3451,
+    "max_fifo_level": 4,
+    "stall_cycles": 10679,
+    "cycles": 15269,
+    "errors": 0,
+    "applied_stimulus_hash": "1f8688e53f8691cd",
+    "draws_consumed": 15266
+   },
+   "F16": {
+    "passed": true,
+    "tests": 300,
+    "rows": 3451,
+    "max_fifo_level": 16,
+    "stall_cycles": 10679,
+    "cycles": 15269,
+    "errors": 0,
+    "applied_stimulus_hash": "cb1ec4e8364ee7d2",
+    "draws_consumed": 15266
+   }
+  },
+  "seeded_bugs": {
+   "FIFO accepts a row when full (lost row)": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 443,
+    "corrected_errors": 736
+   },
+   "epilogue register overwritten while its sink is stalled": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 400,
+    "corrected_errors": 600
+   },
+   "BF16 conversion rounds half up": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 253,
+    "corrected_errors": 468
+   },
+   "forward select ignores the partition": {
+    "original_detected": true,
+    "corrected_detected": true,
+    "original_errors": 649,
+    "corrected_errors": 953
+   }
+  },
+  "stimulus": {
+   "seed": 1,
+   "stream_sha256": "0a53d5b112e98f2d13d74ed83f1156fcd09244e4e9791b3af064d2f9905f0409",
+   "files": {
+    "tests.hex": "74a2ff7f7607a3fbd33391934edc9c4ea337366b99821ef949997188d3772f9a",
+    "rows.hex": "2a521f373248b1e6d14cc18f2dba5fbe635921c784027bfdffc55e130aa50f8f",
+    "draws.hex": "59cbcb42c99dafcbb94750dd38c5572a917d3c34cd89413874071673bbd3b9fc"
+   }
+  }
+ },
+ "findings": {
+  "versions": [
+   "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+   "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  ],
+  "original_differs_between_versions": true,
+  "corrected_identical_between_versions": true,
+  "original_matches": {
+   "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101": [
+    "lrm",
+    "case_once",
+    "lrm_case_once"
+   ],
+   "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)": [
+    "lrm"
+   ]
+  },
+  "diagnostics_identical_between_versions": {
+   "lrm": false,
+   "and_eager": false,
+   "cond_eager": false,
+   "eager": false,
+   "case_once": true,
+   "lrm_case_once": true
+  },
+  "all_pass": true,
+  "all_seeded_bugs_detected": true
+ }
+}

@@ -31,14 +31,46 @@ def sources(job):
     return job["sources"]
 
 
+def apply_params(text, params):
+    """Replace the default of each named parameter by its value: the WHOLE default expression, up to the comma or parenthesis that ends the
+    declaration. (The rewriting of aix-arch, synth/aix_arch_synth.py run(), replaces only the first token of the default: with a default such as
+    `(BW < KMAX) ? BW : KMAX` it leaves `16 < KMAX) ? BW : KMAX`, a syntax error - the mx_feed failure of PE-0 - and with `A + 1` it would
+    silently leave `16 + 1`.) Raises if a parameter is not declared in any module header of the text it is asked to apply to."""
+    done = set()
+    for k, v in params.items():
+        out, pos = [], 0
+        for m in re.finditer(rf"\bparameter\s+(?:int\s+|integer\s+)?(?:\[[^\]]*\]\s*)?{k}\s*=\s*", text):
+            i, depth = m.end(), 0
+            while i < len(text):
+                c = text[i]
+                if c in "([{":
+                    depth += 1
+                elif c in ")]}":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                elif c in ",;" and depth == 0:
+                    break
+                elif text.startswith("//", i) and depth == 0:
+                    break
+                i += 1
+            out.append(text[pos:m.end()] + str(v)); pos = i
+            done.add(k)
+        text = "".join(out) + text[pos:]
+    return text, done
+
+
 def _prepared(job, tmp):
     """the sources with the job's parameter values as defaults (hierarchy -chparam asserts on generate hierarchies in Yosys 0.71)"""
-    paths = []
+    paths, applied = [], set()
     for s in sources(job):
         text = open(os.path.join(ROOT, s)).read()
-        for k, v in (job.get("params", {}) if not (job.get("params_in_top_only") and paths) else {}).items():
-            text = re.sub(rf"(parameter\s+(?:int\s+)?(?:\[[^\]]*\]\s*)?{k}\s*=\s*)[^,)\s]+", rf"\g<1>{v}", text)
+        if not (job.get("params_in_top_only") and paths):
+            text, done = apply_params(text, job.get("params", {}))
+            applied |= done
         p = os.path.join(tmp, os.path.basename(s)); open(p, "w").write(text); paths.append(p)
+    missing = set(job.get("params", {})) - applied
+    assert not missing, f"parameters {sorted(missing)} are declared in no source of the job"
     return paths
 
 
@@ -75,16 +107,16 @@ def liberty_run(job, lib):
     return dict(library=os.path.relpath(lib, ROOT), cells=cells, library_area=float(area.group(1)) if area else None, runtime_s=round(time.time() - t0, 1))
 
 
-def run(name, liberty=None, timeout=7200):
+def run(name, liberty=None, timeout=7200, legacy_rewrite=False):
     job = JOBS[name]
     if liberty:
         return dict(job=name, top=job["top"], what=job["what"], flow="liberty", **liberty_run(job, liberty))
     t0 = time.time()
-    if job.get("params_in_top_only"):      # the parameters are written into a copy of the top; the modules below keep their own defaults and get every value from the top
-        import tempfile
-        r = S.run(name, job["top"], _prepared(job, tempfile.mkdtemp()), {}, timeout=timeout)
-    else:
+    import tempfile
+    if legacy_rewrite:      # the parameter rewriting of aix-arch, kept to reproduce what PE-0 ran
         r = S.run(name, job["top"], [os.path.join(ROOT, s) for s in sources(job)], job.get("params", {}), timeout=timeout)
+    else:                   # parameters applied here (whole default expressions); the flow itself is still run() of aix-arch, with nothing left for it to rewrite
+        r = S.run(name, job["top"], _prepared(job, tempfile.mkdtemp()), {}, timeout=timeout)
     r = dict(job=name, top=job["top"], what=job["what"], params=job.get("params", {}), evidence="SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)", **r)
     r["runtime_s"] = round(time.time() - t0, 1)
     if "ff" in r:
@@ -121,7 +153,7 @@ def main():
                    gate_equivalents="ge_high: NAND2 1, inverter 0.67, flip-flop 5.5; ge_low: combinational / 1.6, flip-flop 4.5", jobs={})
     bad = 0
     for n in names:
-        r = run(n, lib)
+        r = run(n, lib, legacy_rewrite="--legacy-rewrite" in a)
         doc["jobs"][n] = r
         json.dump(doc, open(path, "w"), indent=1)
         same_tool = r.get("aix_arch", {}).get("record_tool") == ver      # counts of another Yosys version are not expected to be identical: reported, not failed
