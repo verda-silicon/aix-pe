@@ -1,0 +1,1661 @@
+{
+"evidence": "RTL-SIMULATED",
+"note": "counted by the simulation harness from the RTL's signals; the RTL has no performance-counter registers (sim/profiling/counters.yaml)",
+"counters": {
+"cycles": {
+"value": 4385,
+"group": "matrix",
+"source": "harness"
+},
+"tiles": {
+"value": 48,
+"group": "matrix",
+"source": "harness"
+},
+"resets": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"cls_p0_COMPUTE": {
+"value": 2976,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_IDLE": {
+"value": 134,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_DRAIN_TAIL": {
+"value": 2,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_UNUSED": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_WAIT_OPERAND": {
+"value": 1308,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_WAIT_ACC_CONTEXT": {
+"value": 96,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_WAIT_OUTPUT_BUFFER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_DOWNSTREAM_BACKPRESSURE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_PARTITION_CONFLICT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_MODE_SWITCH": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_MEMORY_PORT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_DEPENDENCY": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_INJECTED_STALL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p0_OTHER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"macs_p0": {
+"value": 393216,
+"group": "matrix",
+"source": "probe"
+},
+"compute_cycles_p0": {
+"value": 2976,
+"group": "matrix",
+"source": "probe"
+},
+"drain_cycles_p0": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"compute_drain_cycles_p0": {
+"value": 720,
+"group": "result",
+"source": "probe"
+},
+"load_cycles_p0": {
+"value": 1536,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"load_compute_cycles_p0": {
+"value": 521,
+"group": "operand",
+"source": "probe"
+},
+"load_compute_drain_cycles_p0": {
+"value": 462,
+"group": "operand",
+"source": "probe"
+},
+"next_tile_compute_drain_cycles_p0": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"next_tile_load_compute_drain_cycles_p0": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"acc_rows_sum_p0": {
+"value": 36096,
+"group": "result",
+"source": "probe"
+},
+"acc_rows_max_p0": {
+"value": 16,
+"group": "result",
+"source": "probe"
+},
+"cls_p1_COMPUTE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_IDLE": {
+"value": 1444,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_DRAIN_TAIL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_UNUSED": {
+"value": 3072,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_WAIT_OPERAND": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_WAIT_ACC_CONTEXT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_WAIT_OUTPUT_BUFFER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_DOWNSTREAM_BACKPRESSURE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_PARTITION_CONFLICT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_MODE_SWITCH": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_MEMORY_PORT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_DEPENDENCY": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_INJECTED_STALL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls_p1_OTHER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"macs_p1": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"compute_cycles_p1": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"drain_cycles_p1": {
+"value": 0,
+"group": "result",
+"source": "rtl-handshake"
+},
+"compute_drain_cycles_p1": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"load_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"load_compute_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "probe"
+},
+"load_compute_drain_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "probe"
+},
+"next_tile_compute_drain_cycles_p1": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"next_tile_load_compute_drain_cycles_p1": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"acc_rows_sum_p1": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"acc_rows_max_p1": {
+"value": 0,
+"group": "result",
+"source": "probe"
+},
+"flag_load_port_busy": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"flag_out_fifo_full": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_sink_not_ready": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_ext_stall_p0": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_ext_stall_p1": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_converter_contention": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_frozen_p0": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_frozen_p1": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_staged_p0": {
+"value": 48,
+"group": "control",
+"source": "probe"
+},
+"flag_staged_p1": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_no_operand_ctx_p0": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_no_operand_ctx_p1": {
+"value": 0,
+"group": "control",
+"source": "probe"
+},
+"flag_load_throttled": {
+"value": 1536,
+"group": "control",
+"source": "probe"
+},
+"load_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"compute_cycles": {
+"value": 2976,
+"group": "matrix",
+"source": "probe"
+},
+"drain_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"writeback_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"load_compute_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"compute_drain_cycles": {
+"value": 720,
+"group": "result",
+"source": "probe"
+},
+"load_drain_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"load_compute_drain_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"mac_cells_max": {
+"value": 256,
+"group": "matrix",
+"source": "probe"
+},
+"fifo_level_sum": {
+"value": 768,
+"group": "result",
+"source": "rtl-signal"
+},
+"fifo_level_max": {
+"value": 1,
+"group": "result",
+"source": "rtl-signal"
+},
+"operand_ctx_sum": {
+"value": 12143,
+"group": "operand",
+"source": "harness"
+},
+"operand_ctx_max": {
+"value": 5,
+"group": "operand",
+"source": "harness"
+},
+"bytes_loaded": {
+"value": 98304,
+"group": "operand",
+"source": "harness"
+},
+"bytes_reused": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"bytes_acc_drained": {
+"value": 73728,
+"group": "result",
+"source": "harness"
+},
+"bytes_result": {
+"value": 49152,
+"group": "result",
+"source": "harness"
+},
+"bytes_load_peak": {
+"value": 64,
+"group": "operand",
+"source": "harness"
+},
+"bytes_result_peak": {
+"value": 64,
+"group": "result",
+"source": "harness"
+},
+"sim_cycles": {
+"value": 4516,
+"group": "control",
+"source": "harness"
+},
+"cls2_p0_COMPUTE": {
+"value": 2976,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_IDLE": {
+"value": 134,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_DRAIN_TAIL": {
+"value": 2,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_UNUSED": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_OPERAND": {
+"value": 783,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_MEMORY_PORT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_ACC_CONTEXT": {
+"value": 96,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_ACC_ROW": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_RESULT_FIFO": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_DOWNSTREAM_BACKPRESSURE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_CONVERTER_CONFLICT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_MODE_TRANSITION": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_DEPENDENCY": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_INJECTED_STALL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_OTHER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_OPERAND_SOURCE": {
+"value": 130,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_FEEDER_WRITE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_L0_RESPONSE": {
+"value": 327,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p0_WAIT_DMA": {
+"value": 68,
+"group": "matrix",
+"source": "probe"
+},
+"req_cycles_p0_A": {
+"value": 859,
+"group": "operand",
+"source": "harness"
+},
+"req_bytes_p0_A": {
+"value": 54976,
+"group": "operand",
+"source": "harness"
+},
+"acc_bytes_p0_A": {
+"value": 49152,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"txn_p0_A": {
+"value": 768,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"req_cycles_p0_B": {
+"value": 907,
+"group": "operand",
+"source": "harness"
+},
+"req_bytes_p0_B": {
+"value": 58048,
+"group": "operand",
+"source": "harness"
+},
+"acc_bytes_p0_B": {
+"value": 49152,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"txn_p0_B": {
+"value": 768,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"wait_port_cycles_p0": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"wait_gap_cycles_p0": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"frozen_cycles_p0": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"frozen_row_conflict_cycles_p0": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"operand_starved_cycles_p0": {
+"value": 1308,
+"group": "operand",
+"source": "harness"
+},
+"cls2_p1_COMPUTE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_IDLE": {
+"value": 1444,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_DRAIN_TAIL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_UNUSED": {
+"value": 3072,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_OPERAND": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_MEMORY_PORT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_ACC_CONTEXT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_ACC_ROW": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_RESULT_FIFO": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_DOWNSTREAM_BACKPRESSURE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_CONVERTER_CONFLICT": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_MODE_TRANSITION": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_DEPENDENCY": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_INJECTED_STALL": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_OTHER": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_OPERAND_SOURCE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_FEEDER_WRITE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_L0_RESPONSE": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"cls2_p1_WAIT_DMA": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"req_cycles_p1_A": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"req_bytes_p1_A": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"acc_bytes_p1_A": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"txn_p1_A": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"req_cycles_p1_B": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"req_bytes_p1_B": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"acc_bytes_p1_B": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"txn_p1_B": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"wait_port_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"wait_gap_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"frozen_cycles_p1": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"frozen_row_conflict_cycles_p1": {
+"value": 0,
+"group": "matrix",
+"source": "probe"
+},
+"operand_starved_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"fifo_full_cycles": {
+"value": 0,
+"group": "result",
+"source": "rtl-signal"
+},
+"fifo_empty_cycles": {
+"value": 3748,
+"group": "result",
+"source": "rtl-signal"
+},
+"drain_valid_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"drain_fire_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"writeback_valid_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"sink_ready_cycles": {
+"value": 4516,
+"group": "result",
+"source": "rtl-handshake"
+},
+"operand_ctx_wait_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"operand_ctx_empty_cycles": {
+"value": 219,
+"group": "operand",
+"source": "harness"
+},
+"transactions": {
+"value": 1536,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port0_beats": {
+"value": 1536,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port0_physical_bytes": {
+"value": 98304,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port0_payload_bytes": {
+"value": 98304,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port0_hold_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"staging0_busy_cycles": {
+"value": 0,
+"group": "operand",
+"source": "rtl-signal"
+},
+"wait_source_cycles_p0": {
+"value": 230,
+"group": "operand",
+"source": "rtl-signal"
+},
+"wait_feeder_cycles_p0": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"wait_landing_cycles_p0": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"port1_beats": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port1_physical_bytes": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port1_payload_bytes": {
+"value": 0,
+"group": "operand",
+"source": "rtl-handshake"
+},
+"port1_hold_cycles": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"staging1_busy_cycles": {
+"value": 0,
+"group": "operand",
+"source": "rtl-signal"
+},
+"wait_source_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "rtl-signal"
+},
+"wait_feeder_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"wait_landing_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"l0_bank0_reads": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank0_writes": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank0_conflict_cycles": {
+"value": 1549,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank1_reads": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank1_writes": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank1_conflict_cycles": {
+"value": 1549,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank2_reads": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank2_writes": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank2_conflict_cycles": {
+"value": 1498,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank3_reads": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank3_writes": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank3_conflict_cycles": {
+"value": 1498,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader0_stall_cycles": {
+"value": 510,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader0_slots_sum": {
+"value": 9122,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader0_slots_max": {
+"value": 6,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader0_descriptors": {
+"value": 1536,
+"group": "memory",
+"source": "rtl-signal"
+},
+"wait_l0_cycles_p0": {
+"value": 328,
+"group": "operand",
+"source": "harness"
+},
+"l0_reader1_stall_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader1_slots_sum": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader1_slots_max": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_reader1_descriptors": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"wait_l0_cycles_p1": {
+"value": 0,
+"group": "operand",
+"source": "harness"
+},
+"l0_write_words": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"l0_write_wait_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"l0_write_bytes": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"l0_image_mismatches": {
+"value": 0,
+"group": "memory",
+"source": "harness"
+},
+"wwait_c0_max": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_sum": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h0": {
+"value": 3072,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h1": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h2": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h3": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h4": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h5": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h6": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h7": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c0_h8": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_max": {
+"value": 16,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_sum": {
+"value": 2852,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h0": {
+"value": 5960,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h1": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h2": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h3": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h4": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h5": {
+"value": 184,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h6": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h7": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c1_h8": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_max": {
+"value": 18,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_sum": {
+"value": 2722,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h0": {
+"value": 1756,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h1": {
+"value": 1222,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h2": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h3": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h4": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h5": {
+"value": 52,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h6": {
+"value": 42,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h7": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c2_h8": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_max": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_sum": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h0": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h1": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h2": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h3": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h4": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h5": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h6": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h7": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wwait_c3_h8": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"wbk_rows": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_words": {
+"value": 3072,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_payload_bytes": {
+"value": 49152,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_physical_bytes": {
+"value": 49152,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_lane_wait_cycles": {
+"value": 0,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_busy_cycles": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_blocked_cycles": {
+"value": 0,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_result_path_hold_cycles": {
+"value": 0,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_row_wait_max": {
+"value": 0,
+"group": "result",
+"source": "rtl-handshake"
+},
+"wbk_lanes": {
+"value": 4,
+"group": "result",
+"source": "rtl-handshake"
+},
+"bg_payload_bytes": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"write_transactions": {
+"value": 768,
+"group": "result",
+"source": "rtl-handshake"
+},
+"l0_bank0_ww_conflict_cycles": {
+"value": 1081,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank1_ww_conflict_cycles": {
+"value": 1081,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank2_ww_conflict_cycles": {
+"value": 1074,
+"group": "memory",
+"source": "rtl-signal"
+},
+"l0_bank3_ww_conflict_cycles": {
+"value": 1074,
+"group": "memory",
+"source": "rtl-signal"
+},
+"wait_dependency_cycles_p0": {
+"value": 1968,
+"group": "control",
+"source": "harness"
+},
+"wait_dependency_cycles_p1": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"wait_converter_slot_cycles_p0": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"wait_converter_slot_cycles_p1": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"dma_transfers": {
+"value": 96,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_words": {
+"value": 6144,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_physical_bytes": {
+"value": 98304,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_payload_bytes": {
+"value": 98304,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_lane_wait_cycles": {
+"value": 2852,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_link_limited_cycles": {
+"value": 0,
+"group": "memory",
+"source": "harness"
+},
+"dma_no_region_cycles": {
+"value": 250,
+"group": "memory",
+"source": "harness"
+},
+"dma_busy_cycles": {
+"value": 3895,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_words_taken": {
+"value": 6144,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_scheduled_transfers": {
+"value": 96,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"dma_initial_resident_bytes": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"resident_bytes_sum": {
+"value": 12122112,
+"group": "memory",
+"source": "harness"
+},
+"resident_bytes_max": {
+"value": 4096,
+"group": "memory",
+"source": "harness"
+},
+"wait_dma_cycles_p0": {
+"value": 207,
+"group": "control",
+"source": "harness"
+},
+"wait_dma_cycles_p1": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"dma_ingress_millibytes_max": {
+"value": 256000,
+"group": "memory",
+"source": "harness"
+},
+"dma_ingress_millibytes_sum": {
+"value": 1106624000,
+"group": "memory",
+"source": "harness"
+},
+"link_words_offered": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"link_words_accepted": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"ingress_full_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_empty_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"link_backpressure_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"link_credit_starved_cycles": {
+"value": 0,
+"group": "memory",
+"source": "harness"
+},
+"upstream_production_stalled_cycles": {
+"value": 0,
+"group": "memory",
+"source": "harness"
+},
+"ingress_level_sum": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_max": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"upstream_queue_max": {
+"value": 0,
+"group": "memory",
+"source": "harness"
+},
+"dma_busy_ingress_empty_cycles": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"link_words_sent": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"ingress_level_h0": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_h1": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_h2": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_h3": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_h4": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"ingress_level_h5": {
+"value": 0,
+"group": "memory",
+"source": "rtl-signal"
+},
+"gvu_operations": {
+"value": 48,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_words_read": {
+"value": 6144,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_words_written": {
+"value": 3072,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_read_bytes": {
+"value": 98304,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_write_bytes": {
+"value": 49152,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_read_lane_wait_cycles": {
+"value": 1532,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_write_lane_wait_cycles": {
+"value": 2722,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_busy_cycles": {
+"value": 4342,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_descriptors": {
+"value": 3072,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_steps": {
+"value": 1536,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_reader_stall_cycles": {
+"value": 540,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_reader_slots_sum": {
+"value": 20838,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_latency_sum": {
+"value": 7485,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_latency_max": {
+"value": 164,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_last_done_cycle": {
+"value": 4515,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_listed_operations": {
+"value": 48,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_backlog_sum": {
+"value": 7485,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"same_cycle_read_write_hazards": {
+"value": 0,
+"group": "memory",
+"source": "rtl-handshake"
+},
+"gvu_bank0_reads": {
+"value": 1536,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank0_writes": {
+"value": 768,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank1_reads": {
+"value": 1536,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank1_writes": {
+"value": 768,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank2_reads": {
+"value": 1536,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank2_writes": {
+"value": 768,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank3_reads": {
+"value": 1536,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"gvu_bank3_writes": {
+"value": 768,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"wait_gvu_cycles_p0": {
+"value": 1968,
+"group": "control",
+"source": "harness"
+},
+"wait_gvu_cycles_p1": {
+"value": 0,
+"group": "control",
+"source": "harness"
+},
+"gvu_critical_operations": {
+"value": 48,
+"group": "vector",
+"source": "rtl-handshake"
+},
+"a_buffer_writes": {
+"value": 768,
+"group": "operand",
+"source": "rtl-signal"
+},
+"b_buffer_rows_written": {
+"value": 1536,
+"group": "operand",
+"source": "rtl-signal"
+}
+}
+}

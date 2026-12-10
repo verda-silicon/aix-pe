@@ -48,7 +48,7 @@ Flip-flops that stand for memory are reported in bits, separately from logic:
 | job | what | NAND2 | inverters | flip-flops | other cells | NAND2 levels on the longest path | GE range | storage bits SRAM / register file | GE range without storage | interface bits in / out | runtime s | against the aix-arch record |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `l0_warb_c3` | one bank's write arbiter, three clients, no bound | 133 | 124 | 24 | 0 | 28 | 243 - 348 | 0 / 0 | 243 - 348 | 12 / 27 | 0.2 | identical |
-| `l0_warb_c3_b16` | one bank's write arbiter, three clients, wait bound 16 (W3) | 310 | 214 | 24 | 0 | 55 | 391 - 585 | 0 / 0 | 391 - 585 | 12 / 27 | 0.2 | identical |
+| `l0_warb_c3_b16` | one bank's write arbiter, three clients, wait bound 16 (W3) | 310 | 214 | 24 | 0 | 55 | 391 - 585 | 0 / 0 | 391 - 585 | 12 / 27 | 0.3 | identical |
 | `l0_warb_c3_b16_a5` | the same with 5-bit ages | 239 | 158 | 15 | 0 | 52 | 283 - 427 | 0 / 0 | 283 - 427 | 12 / 18 | 0.3 | identical |
 | `l0_warb_c4` | four clients, no bound | 189 | 173 | 32 | 0 | 36 | 335 - 481 | 0 / 0 | 335 - 481 | 15 / 36 | 0.3 | identical |
 | `l0_warb_c4_b16` | four clients, wait bound 16 | 456 | 288 | 32 | 0 | 75 | 550 - 825 | 0 / 0 | 550 - 825 | 15 / 36 | 0.5 | identical |
@@ -57,20 +57,32 @@ Flip-flops that stand for memory are reported in bits, separately from logic:
 | `l0_ingress_q16_i1` | ingress buffer, 16 words, input 1 word per cycle | 63,628 | 7,498 | 8,205 | 0 | 23 | 79,830 - 113,779 | 0 / 8,192 | 42,966 - 68,723 | 519 / 2,062 | 5.1 | identical |
 | `l0_banked_b4x64_w0` | banked L0 interconnect, 4 banks, fixed-priority write arbitration (banks reduced to 4 words; their storage is reported apart) | 162,423 | 40,090 | 10,332 | 0 | 75 | 164,796 - 246,109 | 8,192 / 0 | 127,932 - 201,053 | 7,061 / 5,230 | 103.4 | identical |
 | `l0_banked_b4x64_w3` | the same with priority levels and a wait bound of 16 (W3) | 164,254 | 51,083 | 10,428 | 0 | 118 | 170,976 - 255,834 | 8,192 / 0 | 134,112 - 210,778 | 7,061 / 5,230 | 105.9 | identical |
-| `mx_cell` | one matrix compute cell (48-bit window) | 1,716 | 640 | 91 | 0 | 162 | 1,750 - 2,645 | 0 / 0 | 1,750 - 2,645 | 43 / 91 | 0.5 |  |
+| `mx_cell` | one matrix compute cell (48-bit window) | 1,716 | 640 | 91 | 0 | 162 | 1,750 - 2,645 | 0 / 0 | 1,750 - 2,645 | 43 / 91 | 0.7 |  |
 | `win2f32` | accumulator window to binary32 converter | 2,093 | 810 | 0 | 0 | 272 | 1,647 - 2,636 | 0 / 0 | 1,647 - 2,636 | 62 / 32 | 1.0 |  |
 | `drain_fwd_c16` | result FIFO of 4 rows of 16 binary32 + epilogue register | 8,689 | 5,559 | 2,606 | 0 | 68 | 19,485 - 26,747 | 0 / 2,048 | 10,269 - 15,483 | 1,050 / 527 | 1.4 |  |
 | `l0_reader` | L0 reader of the 16x16 point: 5 lanes, 64-byte beats, 6 assembly slots | 98,785 | 26,903 | 4,480 | 0 | 81 | 93,166 - 141,450 | 0 / 0 | 93,166 - 141,450 | 761 / 618 | 13.0 |  |
 | `l0_wback_c16` | result writer of the 16x16 point | 2,383 | 1,076 | 772 | 0 | 49 | 5,414 - 7,350 | 0 / 0 | 5,414 - 7,350 | 587 / 627 | 1.4 |  |
 | `l0_dma` | DMA write engine of the 16x16 point | 4,169 | 843 | 675 | 0 | 112 | 5,996 - 8,446 | 0 / 0 | 5,996 - 8,446 | 560 / 626 | 1.7 |  |
-| `l0_vsyn` | synthetic vector-unit memory client of the 16x16 point (a traffic generator) |  |  |  |  |  |  |  |  |  | FAILED: ERROR: Module `\l0_reader' referenced in module `\l0_vsyn' in cell `\u_rd' is not part of the design. |  |
+| `l0_vsyn` | synthetic vector-unit memory client of the 16x16 point (a traffic generator) | 106,871 | 28,355 | 5,677 | 0 | 81 | 104,215 - 157,092 | 0 / 0 | 104,215 - 157,092 | 770 / 733 | 15.0 |  |
+| `sem_engine` | semaphore engine, default parameters | 23,752 | 10,145 | 358 | 0 | 240 | 20,704 - 32,518 | 0 / 0 | 20,704 - 32,518 | 253 / 28 | 756.3 |  |
+| `mx_feed_8x8` | operand feeder at 8x8, KMAX 16 |  |  |  |  |  |  |  |  |  | FAILED: /var/folders/tq/ms6j2tw113s0107dzzcv02000000gn/T/tmp05jiffvu/mx_feed.v:33: ERROR: syntax error, unexpected '?', expecting '(' or ';' |  |
+| `mx_stream_8x8` | streaming engine 8x8, KMAX 16, two operand contexts, the current RTL (operand buffers are flip-flops here: 2 x (8 x 16 + 2 x 16 x 8) x 19 bits) | 217,518 | 81,448 | 21,336 | 0 | 366 | 266,067 - 389,436 | 0 / 14,592 | 200,403 - 309,180 | 604 / 555 | 51.6 |  |
+| `matrix_subsystem_8x8` | the integrated matrix / L0 subsystem at 8x8, KMAX 16: feeder, engine, readers, banked L0 (banks reduced to 8 words), result path, DMA with ingress buffer, vector client, W3 arbitration | 386,019 | 126,979 | 32,391 | 0 | 307 | 440,194 - 649,245 | 2,048 / 15,616 | 360,706 - 552,093 | 1,143 / 2,680 | 186.1 |  |
+| `mx_stream_8x8_phase51` | the same engine in its phase-5.1 revision (aix-arch 2c20fdeb): the RTL the aix-arch record was made from. The record was not regenerated when phases 5.2.2 and 5.2.4c changed mx_stream.v; the current RTL is the job above | 215,521 | 78,578 | 21,318 | 0 | 364 | 263,536 - 385,417 | 0 / 14,592 | 197,872 - 305,161 | 334 / 286 | 49.9 | identical |
 
 Tool: Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401). Method: `read_verilog -sv; hierarchy -top; proc; flatten; synth -top; abc -g NAND; opt_clean; ltp -noff; stat  (synth/aix_arch_synth.py run())`. ge_high: NAND2 1, inverter 0.67, flip-flop 5.5; ge_low: combinational / 1.6, flip-flop 4.5.
 Evidence class: SYNTHESIZED to generic gates. Not an area, power or timing of any technology.
 <!-- /GEN -->
 
-The jobs of group `reproduce` repeat records of aix-arch phase 5.2.4e.1 with the same tool; the last column says whether every count
-is identical. With another Yosys version (CI) the counts are reported and not compared.
+The jobs of group `reproduce` repeat records of aix-arch with the same tool; the last column says whether every count is identical.
+With another Yosys version (CI) the counts are reported and not compared.
+
+**One mismatch was found and explained.** The aix-arch record of the 8x8 streaming engine (`results/synth.json`,
+`mx_stream_8x8_nc2`) does not match the current `mx_stream.v`. The record was written in phase 5.1 and was not regenerated when
+phases 5.2.2 (operand feeder interface) and 5.2.4c (converter candidates) changed the file. The phase-5.1 revision of the file was
+imported for this one purpose (`synth/historical/mx_stream_2c20fdeb.v`, with its own source commit in the manifest; it is in no top
+and is never simulated): job `mx_stream_8x8_phase51` synthesizes it and reproduces the record, job `mx_stream_8x8` is the current
+RTL. The record in aix-arch is stale, not wrong; it was not edited.
 
 ## Interface for a technology flow (prepared, not used)
 

@@ -1,0 +1,264 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "cycles": 689,
+ "simulated_cycles": 690,
+ "tiles": 10,
+ "matrix": {
+  "total_execution_cycles": 689,
+  "compute_active_cycles": 220,
+  "useful_mac_operations": 5120,
+  "matrix_utilization": 0.11611,
+  "mac_cells_peak": 48,
+  "tile_latency_cycles": {
+   "n": 10,
+   "min": 27,
+   "mean": 27,
+   "max": 27
+  },
+  "initiation_interval_cycles": {
+   "n": 9,
+   "min": 66,
+   "mean": 66,
+   "max": 66
+  },
+  "full_tiles": 10,
+  "split_tiles": 0,
+  "partition_compute_cycles": [
+   220,
+   0
+  ],
+  "partition_useful_macs": [
+   5120,
+   0
+  ],
+  "partition_utilization": [
+   0.11611,
+   null
+  ]
+ },
+ "operand_supply": {
+  "operand_load_cycles": [
+   120,
+   0
+  ],
+  "bytes_loaded": 2560,
+  "bytes_reused": 0,
+  "operand_starved_cycles": [
+   210,
+   0
+  ],
+  "wait_reader_cycles": [
+   0,
+   0
+  ],
+  "wait_l0_response_cycles": [
+   40,
+   0
+  ],
+  "reader_stall_cycles": 30,
+  "operand_context_occupancy_mean": 1.27721,
+  "operand_context_occupancy_max": 3,
+  "operand_context_wait_cycles": 0,
+  "load_compute_overlap_cycles": [
+   0,
+   0
+  ],
+  "load_compute_drain_overlap_cycles": [
+   0,
+   0
+  ]
+ },
+ "memory": {
+  "l0_read_bytes": 4720,
+  "l0_write_bytes": 4976,
+  "bank_reads": [
+   192,
+   192,
+   103,
+   103
+  ],
+  "bank_writes": [
+   200,
+   200,
+   111,
+   111
+  ],
+  "bank_read_utilization": [
+   0.27866,
+   0.27866,
+   0.14949,
+   0.14949
+  ],
+  "bank_write_utilization": [
+   0.29028,
+   0.29028,
+   0.1611,
+   0.1611
+  ],
+  "bank_read_conflict_cycles": [
+   12,
+   8,
+   0,
+   4
+  ],
+  "bank_write_conflict_cycles": [
+   12,
+   8,
+   0,
+   4
+  ],
+  "write_wait": {
+   "result_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     160,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "dma": {
+    "max": 8,
+    "sum": 22,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     183,
+     7,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "vector_client": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     270,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "external_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "same_cycle_read_write_hazards": 0,
+  "final_memory_mismatches": 0,
+  "dma": {
+   "transfers": 11,
+   "words": 192,
+   "bytes": 1536,
+   "accepted_bytes_per_cycle": 2.22932,
+   "lane_wait_cycles": 31,
+   "link_limited_cycles": 0,
+   "no_region_cycles": 213,
+   "busy_cycles": 195,
+   "wait_dma_cycles": [
+    50,
+    0
+   ],
+   "ingress": {
+    "capacity_words": 4,
+    "level_max_words": 4,
+    "level_mean_words": 1.59071,
+    "full_cycles": 221,
+    "empty_cycles": 281,
+    "link_backpressure_cycles": 221,
+    "link_words_offered": 413,
+    "link_words_accepted": 192,
+    "credit_starved_cycles": 0
+   }
+  }
+ },
+ "result_pipeline": {
+  "converter_active_cycles": 80,
+  "converter_utilization": 0.11611,
+  "converter_contention_cycles": 0,
+  "result_fifo_rows": 4,
+  "result_fifo_level_mean": 0.11611,
+  "result_fifo_level_max": 1,
+  "result_fifo_full_cycles": 0,
+  "drain_stall_cycles": 0,
+  "writeback_rows": 80,
+  "writeback_row_latency_cycles": {
+   "n": 80,
+   "min": 1,
+   "mean": 1,
+   "max": 1
+  },
+  "writeback_lane_wait_cycles": 0,
+  "result_path_hold_cycles": 0,
+  "result_visibility_cycles": {
+   "n": 10,
+   "min": 3,
+   "mean": 3,
+   "max": 3
+  },
+  "compute_drain_overlap_cycles": 70
+ },
+ "vector_traffic": {
+  "synthetic": true,
+  "operations": 9,
+  "critical_operations": 9,
+  "words_read": 270,
+  "words_written": 270,
+  "read_lane_wait_cycles": 0,
+  "write_lane_wait_cycles": 0,
+  "latency_max_cycles": 22,
+  "busy_cycles": 189
+ },
+ "control": {
+  "dependency_stall_cycles": [
+   441,
+   0
+  ],
+  "wait_vector_operation_cycles": [
+   198,
+   0
+  ],
+  "injected_stall_cycles": [
+   0,
+   0
+  ],
+  "mode_switch_cycles": [
+   0,
+   0
+  ],
+  "queue_occupancy": "not implemented: no instruction queues in this subsystem",
+  "semaphore_waits": "not implemented: no semaphore engine in this subsystem",
+  "timeout": false,
+  "forward_progress": "every tile completed"
+ },
+ "host": {
+  "wall_seconds": 0.007,
+  "simulated_cycles_per_second": 103618.0,
+  "note": "host timing varies from run to run; it is not part of any comparison"
+ }
+}

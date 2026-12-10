@@ -1,0 +1,11 @@
+tile_id,partition_id,mode,M,K,N,shared_b,useful_macs,operands_reused,load_start_cycle,load_start_A_cycle,load_end_A_cycle,load_start_B_cycle,load_end_B_cycle,load_end_cycle,accepted_cycle,first_inject_cycle,first_product_cycle,last_inject_cycle,last_product_cycle,first_drain_cycle,last_drain_cycle,first_writeback_cycle,last_writeback_cycle,done_cycle,completion_cycle,tile_latency_cycles,load_to_completion_cycles,result_visibility_cycles,initiation_interval_cycles
+0,0,FULL,8,8,8,0,512,0,30,30,40,38,44,44,45,47,47,61,68,62,69,64,71,70,72,27,42,3,
+1,0,FULL,8,8,8,0,512,0,94,94,104,,,104,105,107,107,121,128,122,129,124,131,130,132,27,38,3,60
+2,0,FULL,8,8,8,0,512,0,154,154,164,,,164,165,167,167,181,188,182,189,184,191,190,192,27,38,3,60
+3,0,FULL,8,8,8,0,512,0,214,214,224,,,224,225,227,227,241,248,242,249,244,251,250,252,27,38,3,60
+4,0,FULL,8,8,8,0,512,0,274,274,284,,,284,285,287,287,301,308,302,309,304,311,310,312,27,38,3,60
+5,0,FULL,8,8,8,0,512,0,334,334,344,,,344,345,347,347,361,368,362,369,364,371,370,372,27,38,3,60
+6,0,FULL,8,8,8,0,512,0,394,394,404,,,404,405,407,407,421,428,422,429,424,431,430,432,27,38,3,60
+7,0,FULL,8,8,8,0,512,0,454,454,464,,,464,465,467,467,481,488,482,489,484,491,490,492,27,38,3,60
+8,0,FULL,8,8,8,0,512,0,514,514,524,,,524,525,527,527,541,548,542,549,544,551,550,552,27,38,3,60
+9,0,FULL,8,8,8,0,512,0,574,574,584,,,584,585,587,587,601,608,602,609,604,611,610,612,27,38,3,60

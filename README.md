@@ -35,10 +35,10 @@ make docs            # regenerate the tables of the documents from results/
 <!-- GEN:tool_versions -->
 | tool | version |
 |---|---|
-| Verilator | >= 5.020 (CI: 5.020; results here: ?) |
-| C++ compiler | C++17 (results here: ?) |
-| CMake | >= 3.16 (results here: ?) |
-| Python | >= 3.10 with numpy, pyyaml, pytest (results here: ?) |
+| Verilator | >= 5.020 (CI: 5.020; results here: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101) |
+| C++ compiler | C++17 (results here: Apple clang version 14.0.3 (clang-1403.0.22.14.1)) |
+| CMake | >= 3.16 (results here: cmake version 4.5.1) |
+| Python | >= 3.10 with numpy, pyyaml, pytest (results here: 3.11.4) |
 | Yosys | results here: Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401) |
 | Yosys-SMTBMC | the one shipped with that Yosys |
 | Z3 | results here: Z3 version 5.5.0 - 64 bit |
@@ -47,11 +47,23 @@ make docs            # regenerate the tables of the documents from results/
 ## What PE-0 established
 
 <!-- GEN:comparisons_table -->
-_not run yet_
+| Comparison | Required result | Result |
+|---|---|---|
+| Original RTL vs migrated RTL | bit-exact | 16 RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`) |
+| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 2 of 2 commands of the unchanged harness give records identical to the imported ones apart from host fields |
+| SV testbench vs new C++ harness | bit-exact | 186 of 186 runs (184 with an aix-arch record, 2 on the candidate point of `config/pe.yaml`): event file, per-cycle files, transaction files and every counter identical |
+| Original vs migrated cycle counts | exact under equivalent stimulus | 184 of 184 recorded runs in the SV bench, and 184 of 184 in both harnesses, give the cycles aix-arch recorded |
+| Performance counters | exact under identical definitions | 291 / 307 / 331 / 355 counters per run compared between the harnesses, all equal in 186 of 186 runs |
+| Final memory contents | bit-exact | 0 mismatching L0 words over 186 runs in either harness (each compares every bank word with the expected image); the C++ dump equals the functional reference model on the committed workloads |
 <!-- /GEN -->
 
 <!-- GEN:suites_summary -->
-_not run yet_
+| suite | content | runs | hardware points | at 64x64 | held out | SV bench = recorded cycles | C++ harness = SV bench in every output | final memory mismatches | simulated cycles | reproduced |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | phase-5.2.4e.1 baseline (16x16 and 64x64) | 6 | 2 | 4 | 0 | 6 of 6 | 6 of 6 | 0 | 46,013 | **6 of 6** |
+| regress | 8x8 regression: every client, W0 to W3, link models L1 to L3, chains, stalls | 90 | 10 | 0 | 0 | 90 of 90 | 90 of 90 | 0 | 53,396 | **90 of 90** |
+| validate | phase-5.2.4e.1 RTL validation suite (target scale and held-out runs included) | 88 | 43 | 16 | 12 | 88 of 88 | 88 of 88 | 0 | 417,204 | **88 of 88** |
+| pe_point | candidate point of config/pe.yaml, 64x64 (new stimulus; no aix-arch record) | 2 | 1 | 2 | 0 | no record | 2 of 2 | 0 | 8,613 | **2 of 2** |
 <!-- /GEN -->
 
 Details: [docs/10](docs/10_baseline_reproduction.md). Evidence classes are stated with every result and are not mixed:

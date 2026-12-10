@@ -25,6 +25,8 @@ jobs:
       - run: make provenance
       - run: make lint
       - run: make unit
+      - name: the documents' tables are what the result files say
+        run: make docs && git diff --stat --exit-code -- docs README.md results/pe0/README.md
   cpp-build:
     name: C++ simulator build and run
     runs-on: ubuntu-24.04

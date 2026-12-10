@@ -112,6 +112,7 @@ Its build and work directories (`legacy/tb/obj_*`, `legacy/tb/*_work`) are ignor
 | `tb/run.py` | `tests/regression/aix_arch/run.py` | testbench infrastructure | `3c8969f88a08` |
 | `tb/sem/gen.py` | `sim/sv/sem/gen.py` | testbench infrastructure | `c02fa87b666d` |
 | `tb/sem/tb_sem.sv` | `sim/sv/sem/tb_sem.sv` | testbench infrastructure | `16629dec26ce` |
+| `rtl/mx/mx_stream.v` | `synth/historical/mx_stream_2c20fdeb.v` | historical revision (synthesis comparison only) | `f5af6235653f` |
 
 Recorded results: 109 files, `results/...` to `results/aix_arch/...`, 27.2 MB (listed in `provenance/manifest.json`).
 <!-- /GEN -->

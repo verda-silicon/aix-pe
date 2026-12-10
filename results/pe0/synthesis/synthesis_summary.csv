@@ -1,6 +1,6 @@
 job,top,nand2,inverters,flip_flops,other_cells,depth_nand2,ge_low,ge_high,sram_storage_bits,register_file_bits,flip_flops_logic,ge_low_logic,ge_high_logic,inferred_memories,inferred_memory_bits,input_bits,output_bits,runtime_s,aix_arch_record,identical_to_aix_arch,evidence
 l0_warb_c3,l0_warb,133,124,24,0,28,243,348,0,0,24,243,348,0,0,12,27,0.2,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3,True,SYNTHESIZED (generic gates)
-l0_warb_c3_b16,l0_warb,310,214,24,0,55,391,585,0,0,24,391,585,0,0,12,27,0.2,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3_b16,True,SYNTHESIZED (generic gates)
+l0_warb_c3_b16,l0_warb,310,214,24,0,55,391,585,0,0,24,391,585,0,0,12,27,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3_b16,True,SYNTHESIZED (generic gates)
 l0_warb_c3_b16_a5,l0_warb,239,158,15,0,52,283,427,0,0,15,283,427,0,0,12,18,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3_b16_a5,True,SYNTHESIZED (generic gates)
 l0_warb_c4,l0_warb,189,173,32,0,36,335,481,0,0,32,335,481,0,0,15,36,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c4,True,SYNTHESIZED (generic gates)
 l0_warb_c4_b16,l0_warb,456,288,32,0,75,550,825,0,0,32,550,825,0,0,15,36,0.5,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c4_b16,True,SYNTHESIZED (generic gates)
@@ -9,3 +9,15 @@ l0_ingress_q16_i4,l0_ingress,137562,15131,8205,0,38,129235,192827,0,8192,13,9237
 l0_ingress_q16_i1,l0_ingress,63628,7498,8205,0,23,79830,113779,0,8192,13,42966,68723,1,8192,519,2062,5.1,results/aix_arch/phase5_2_4e_1/synth.json ingress.q16_i1,True,SYNTHESIZED (generic gates)
 l0_banked_b4x64_w0,l0_banked,162423,40090,10332,0,75,164796,246109,8192,0,2140,127932,201053,4,8192,7061,5230,103.4,results/aix_arch/phase5_2_4e_1/synth.json banked.b4x64_w0,True,SYNTHESIZED (generic gates)
 l0_banked_b4x64_w3,l0_banked,164254,51083,10428,0,118,170976,255834,8192,0,2236,134112,210778,4,8192,7061,5230,105.9,results/aix_arch/phase5_2_4e_1/synth.json banked.b4x64_w3,True,SYNTHESIZED (generic gates)
+mx_cell,mx_cell,1716,640,91,0,162,1750,2645,0,0,91,1750,2645,0,0,43,91,0.7,,,SYNTHESIZED (generic gates)
+win2f32,win2f32,2093,810,0,0,272,1647,2636,0,0,0,1647,2636,0,0,62,32,1.0,,,SYNTHESIZED (generic gates)
+drain_fwd_c16,drain_fwd,8689,5559,2606,0,68,19485,26747,0,2048,558,10269,15483,0,0,1050,527,1.4,,,SYNTHESIZED (generic gates)
+l0_reader,l0_reader,98785,26903,4480,0,81,93166,141450,0,0,4480,93166,141450,5,4374,761,618,13.0,,,SYNTHESIZED (generic gates)
+l0_wback_c16,l0_wback,2383,1076,772,0,49,5414,7350,0,0,772,5414,7350,0,0,587,627,1.4,,,SYNTHESIZED (generic gates)
+l0_dma,l0_dma,4169,843,675,0,112,5996,8446,0,0,675,5996,8446,0,0,560,626,1.7,,,SYNTHESIZED (generic gates)
+l0_vsyn,l0_vsyn,106871,28355,5677,0,81,104215,157092,0,0,5677,104215,157092,5,4230,770,733,15.0,,,SYNTHESIZED (generic gates)
+sem_engine,sem_engine,23752,10145,358,0,240,20704,32518,0,0,358,20704,32518,0,0,253,28,756.3,,,SYNTHESIZED (generic gates)
+mx_feed_8x8,mx_feed,,,,,,,,,,,,,,,,,0.0,,,"FAILED: /var/folders/tq/ms6j2tw113s0107dzzcv02000000gn/T/tmp05jiffvu/mx_feed.v:33: ERROR: syntax error, unexpected '?', expecting '(' or ';'"
+mx_stream_8x8,mx_stream,217518,81448,21336,0,366,266067,389436,0,14592,6744,200403,309180,6,15232,604,555,51.6,,,SYNTHESIZED (generic gates)
+matrix_subsystem_8x8,matrix_subsystem_top,386019,126979,32391,0,307,440194,649245,2048,15616,14727,360706,552093,21,22702,1143,2680,186.1,,,SYNTHESIZED (generic gates)
+mx_stream_8x8_phase51,mx_stream,215521,78578,21318,0,364,263536,385417,0,14592,6726,197872,305161,8,15488,334,286,49.9,results/aix_arch/synth.json modules.mx_stream_8x8_nc2,True,SYNTHESIZED (generic gates)

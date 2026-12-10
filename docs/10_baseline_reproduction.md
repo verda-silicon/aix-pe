@@ -13,7 +13,14 @@ Evidence class of every cycle count on this page: **RTL-SIMULATED**, except the 
 ## The six required comparisons
 
 <!-- GEN:comparisons_table -->
-_not run yet_
+| Comparison | Required result | Result |
+|---|---|---|
+| Original RTL vs migrated RTL | bit-exact | 16 RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`) |
+| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 2 of 2 commands of the unchanged harness give records identical to the imported ones apart from host fields |
+| SV testbench vs new C++ harness | bit-exact | 186 of 186 runs (184 with an aix-arch record, 2 on the candidate point of `config/pe.yaml`): event file, per-cycle files, transaction files and every counter identical |
+| Original vs migrated cycle counts | exact under equivalent stimulus | 184 of 184 recorded runs in the SV bench, and 184 of 184 in both harnesses, give the cycles aix-arch recorded |
+| Performance counters | exact under identical definitions | 291 / 307 / 331 / 355 counters per run compared between the harnesses, all equal in 186 of 186 runs |
+| Final memory contents | bit-exact | 0 mismatching L0 words over 186 runs in either harness (each compares every bank word with the expected image); the C++ dump equals the functional reference model on the committed workloads |
 <!-- /GEN -->
 
 No mismatch is open. No reference output was changed, no test was removed, and no numerical tolerance is used anywhere: results are
@@ -22,7 +29,14 @@ compared as bits, cycles as integers.
 ## The baseline of phase 5.2.4e.1
 
 <!-- GEN:baseline_table -->
-_not run yet_
+| workload | configuration | DMA rate B/cycle | phase 5.2.4e cycles | cycle model (aix-arch) | RTL recorded by aix-arch | SV bench here | C++ harness here | harness outputs identical | reproduced |
+|---|---|---|---|---|---|---|---|---|---|
+| FULL fresh + binary post-processing, 16x16 | `fresh_post2__b4x64_d128_q1024_v2_f4_ra0_wa0_i_sh_do` | 128 | 4,385 | 4,385 | 4,385 | 4,385 | 4,385 | yes | yes |
+| FULL fresh + binary post-processing, 16x16 | `fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do` | 256 | 6,227 | 6,227 | 6,227 | 6,227 | 6,227 | yes | yes |
+| Target FULL + binary post-processing, 64x64 | `t_fresh_post2__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do` | 192 | 9,260 | 9,260 | 9,260 | 9,260 | 9,260 | yes | yes |
+| Target FULL + binary post-processing, 64x64 | `t_fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do` | 256 | 11,999 | 11,999 | 11,999 | 11,999 | 11,999 | yes | yes |
+| Target SPLIT + unary post-processing, 64x64 | `t_split_post__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do` | 192 | 5,459 | 5,459 | 5,459 | 5,459 | 5,459 | yes | yes |
+| Target SPLIT + unary post-processing, 64x64 | `t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do` | 256 | 7,134 | 7,134 | 7,134 | 7,134 | 7,134 | yes | yes |
 <!-- /GEN -->
 
 ## Suites through both harnesses
@@ -33,7 +47,12 @@ outputs are identical. (`pe_point` has no aix-arch record: it is the candidate p
 exactly; there "reproduced" means only that the two harnesses pass and agree.)
 
 <!-- GEN:suites_summary -->
-_not run yet_
+| suite | content | runs | hardware points | at 64x64 | held out | SV bench = recorded cycles | C++ harness = SV bench in every output | final memory mismatches | simulated cycles | reproduced |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | phase-5.2.4e.1 baseline (16x16 and 64x64) | 6 | 2 | 4 | 0 | 6 of 6 | 6 of 6 | 0 | 46,013 | **6 of 6** |
+| regress | 8x8 regression: every client, W0 to W3, link models L1 to L3, chains, stalls | 90 | 10 | 0 | 0 | 90 of 90 | 90 of 90 | 0 | 53,396 | **90 of 90** |
+| validate | phase-5.2.4e.1 RTL validation suite (target scale and held-out runs included) | 88 | 43 | 16 | 12 | 88 of 88 | 88 of 88 | 0 | 417,204 | **88 of 88** |
+| pe_point | candidate point of config/pe.yaml, 64x64 (new stimulus; no aix-arch record) | 2 | 1 | 2 | 0 | no record | 2 of 2 | 0 | 8,613 | **2 of 2** |
 <!-- /GEN -->
 
 Per run: `results/pe0/reproduction/baseline.csv`, `regress.csv`, `validate.csv`, `pe_point.csv`.
@@ -41,7 +60,35 @@ Per run: `results/pe0/reproduction/baseline.csv`, `regress.csv`, `validate.csv`,
 Validation suite by the categories of the phase-5.2.4e.1 selection:
 
 <!-- GEN:validation_categories -->
-_not run yet_
+| category of the phase-5.2.4e.1 selection | runs | reproduced |
+|---|---|---|
+| arbitration | 16 | 16 |
+| bandwidth | 5 | 5 |
+| candidate | 16 | 16 |
+| criticality_hint | 3 | 3 |
+| held_out | 10 | 10 |
+| held_out_target | 2 | 2 |
+| link_and_buffer | 13 | 13 |
+| stress | 7 | 7 |
+| stress_injected_stalls | 2 | 2 |
+| target | 10 | 10 |
+| target_candidate | 4 | 4 |
+<!-- /GEN -->
+
+## The candidate point of `config/pe.yaml`
+
+aix-arch never ran exactly this point (eight banks of 64-byte words, W3 with a bound of 16, sticky converter, a 1 KiB ingress buffer
+behind a 256 B/cycle port). The closest runs of its validation suite differ in the wait bound, the converter arbitration and the
+width of the buffer's input port. Two target-scale workloads were generated for it with the unchanged generator (suite `pe_point`),
+so that the configuration PE-1 would start from has been built and simulated at least once:
+
+<!-- GEN:pe_point_table -->
+| run | configuration | tiles | C++ harness | cycles C++ harness | cycles SV bench | harness outputs identical | cycle model cycles | every tile completion equal to the model | matrix utilization (RTL) | final memory mismatches | longest write wait: result / DMA / vector (cycles) | bound + clients |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `pe_point__t_fresh_post2__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256` | `config/pe.yaml` | 24 | PASS | 4,917 | 4,917 | yes | 4,917 | yes | 0.62477 | 0 | 0 / 3 / 1 | 19 |
+| `pe_point__t_split_post__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256` | `config/pe.yaml` | 32 | PASS | 3,522 | 3,522 | yes | 3,522 | yes | 0.58149 | 0 | 0 / 1 / 0 | 19 |
+
+Evidence: RTL-SIMULATED (both harnesses), CYCLE-SIMULATED (model columns). New stimulus on a candidate point, not a reproduction: there is no aix-arch record for these runs.
 <!-- /GEN -->
 
 ## Coverage of the committed workloads
@@ -51,21 +98,21 @@ The representative experiments the brief asks for, as workloads kept in the repo
 <!-- GEN:coverage_table -->
 | workload (tests/workloads) | covers | array | tiles | RTL cycles recorded by aix-arch | C++ harness | matrix utilization |
 |---|---|---|---|---|---|---|
-| `full_fresh_unary_w1` | FULL, fresh operands, DMA refill, unary vector traffic, W1 | 8x8 | 14 | 517 | _not run yet_ |  |
-| `split_independent_binary_w2` | independent SPLIT, binary vector traffic, W2 | 8x8 | 20 | 715 | _not run yet_ |  |
-| `split_shared_operand_w3` | shared-operand SPLIT, resident operands, W3 bound 4 | 8x8 | 20 | 310 | _not run yet_ |  |
-| `full_resident_fill_w3` | FULL, resident operands, vector fill traffic, W3 bound 2 | 8x8 | 16 | 395 | _not run yet_ |  |
-| `full_resident_a_eight_banks_w2` | FULL, resident operands, eight banks, binary vector traffic, W2 | 8x8 | 14 | 318 | _not run yet_ |  |
-| `dependency_chain_w3` | dependency chain, W3 bound 8 | 8x8 | 10 | 612 | _not run yet_ |  |
-| `dependency_chain_read_latency_2_link` | dependency chain, L0 read latency 2, width-limited DMA ingress | 8x8 | 10 | 689 | _not run yet_ |  |
-| `full_fresh_injected_stalls_w3` | randomized backpressure (injected stalls), W3 bound 4 | 8x8 | 14 | 550 | _not run yet_ |  |
-| `full_fresh_width_limited_link_w2` | width-limited DMA ingress (128 B/cycle), ingress buffer, W2 | 8x8 | 14 | 541 | _not run yet_ |  |
-| `split_bursty_link_credits_w2` | independent SPLIT, bursty link with credits, ingress buffer, W2 | 8x8 | 20 | 1,148 | _not run yet_ |  |
-| `irregular_tiles_gated_link_w3` | irregular tile sizes, partly available link, W3 bound 4 | 8x8 | 12 | 802 | _not run yet_ |  |
-| `special_values_w2` | special values (NaN, infinities, subnormals), every vector operation critical, W2 | 8x8 | 12 | 343 | _not run yet_ |  |
-| `full_fresh_bursty_link_w0` | FULL, fresh operands, bursty link with credits, W0 | 8x8 | 14 | 659 | _not run yet_ |  |
-| `baseline_16x16_full_fresh_binary_d128` | phase-5.2.4e.1 baseline, 16x16, FULL, four banks, W0, DMA 128 B/cycle | 16x16 | 48 | 4,385 | _not run yet_ |  |
-| `baseline_16x16_full_fresh_binary_d256` | phase-5.2.4e.1 baseline, 16x16, FULL, four banks, W0, DMA 256 B/cycle, priority inversion | 16x16 | 48 | 6,227 | _not run yet_ |  |
+| `full_fresh_unary_w1` | FULL, fresh operands, DMA refill, unary vector traffic, W1 | 8x8 | 14 | 517 | 517 | 0.43327 |
+| `split_independent_binary_w2` | independent SPLIT, binary vector traffic, W2 | 8x8 | 20 | 715 | 715 | 0.22378 |
+| `split_shared_operand_w3` | shared-operand SPLIT, resident operands, W3 bound 4 | 8x8 | 20 | 310 | 310 | 0.48387 |
+| `full_resident_fill_w3` | FULL, resident operands, vector fill traffic, W3 bound 2 | 8x8 | 16 | 395 | 395 | 0.56709 |
+| `full_resident_a_eight_banks_w2` | FULL, resident operands, eight banks, binary vector traffic, W2 | 8x8 | 14 | 318 | 318 | 0.5283 |
+| `dependency_chain_w3` | dependency chain, W3 bound 8 | 8x8 | 10 | 612 | 612 | 0.13072 |
+| `dependency_chain_read_latency_2_link` | dependency chain, L0 read latency 2, width-limited DMA ingress | 8x8 | 10 | 689 | 689 | 0.11611 |
+| `full_fresh_injected_stalls_w3` | randomized backpressure (injected stalls), W3 bound 4 | 8x8 | 14 | 550 | 550 | 0.40727 |
+| `full_fresh_width_limited_link_w2` | width-limited DMA ingress (128 B/cycle), ingress buffer, W2 | 8x8 | 14 | 541 | 541 | 0.41405 |
+| `split_bursty_link_credits_w2` | independent SPLIT, bursty link with credits, ingress buffer, W2 | 8x8 | 20 | 1,148 | 1,148 | 0.13937 |
+| `irregular_tiles_gated_link_w3` | irregular tile sizes, partly available link, W3 bound 4 | 8x8 | 12 | 802 | 802 | 0.03211 |
+| `special_values_w2` | special values (NaN, infinities, subnormals), every vector operation critical, W2 | 8x8 | 12 | 343 | 343 | 0.13293 |
+| `full_fresh_bursty_link_w0` | FULL, fresh operands, bursty link with credits, W0 | 8x8 | 14 | 659 | 659 | 0.33991 |
+| `baseline_16x16_full_fresh_binary_d128` | phase-5.2.4e.1 baseline, 16x16, FULL, four banks, W0, DMA 128 B/cycle | 16x16 | 48 | 4,385 | 4,385 | 0.35029 |
+| `baseline_16x16_full_fresh_binary_d256` | phase-5.2.4e.1 baseline, 16x16, FULL, four banks, W0, DMA 256 B/cycle, priority inversion | 16x16 | 48 | 6,227 | 6,227 | 0.24667 |
 <!-- /GEN -->
 
 Four versus eight banks, W0 versus W2 versus W3, width-limited links and the target scale are covered at full size by the validation
@@ -77,7 +124,10 @@ The harness of aix-arch (imported byte for byte) is run through `legacy/`. Each 
 with the imported records, ignoring host-dependent fields (wall times, tool versions, the commit id), and the records are restored.
 
 <!-- GEN:legacy_table -->
-_not run yet_
+| command (unchanged aix-arch harness) | what | exit | record files rewritten | identical apart from host fields | other differences | last line of its output | result |
+|---|---|---|---|---|---|---|---|
+| `python3 legacy/tb/p524e1.py baseline` | the six baseline observations: cycle model and SV bench | 0 | 0 | 0 | none | t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1 | **equivalent** |
+| `python3 legacy/tb/p524e1.py validate` | the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions | 0 | 2 | 2 | none | 88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only | **equivalent** |
 <!-- /GEN -->
 
 ## Host simulation speed, before and after

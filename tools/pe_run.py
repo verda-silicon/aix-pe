@@ -70,7 +70,7 @@ def build_cpp(cfg, trace=False, overlay=None):
 def cpp_command(cfg, trace=False):
     """the equivalent single Verilator command (documentation; the build itself goes through CMake)"""
     g = GP.generics(GP.load(cfg))
-    return "verilator --cc --exe --build" + (" --trace-fst" if trace else "") + " --top-module matrix_subsystem_top -DPE_SIM_PROBES " + " ".join(f"-G{k}={v}" for k, v in g.items()) + \
+    return "verilator --cc --exe --build" + (" --trace-fst" if trace else "") + " --top-module matrix_subsystem_top -DPE_SIM_PROBES --unroll-count 4096 --unroll-stmts 1000000 " + " ".join(f"-G{k}={v}" for k, v in g.items()) + \
            " -f rtl/files.f sim/cpp/pe_sim.cpp -CFLAGS '-std=c++17 -Isim/include -I<gen>' -o pe_sim"
 
 
@@ -84,7 +84,7 @@ def build_sv(cfg, overlay=None):
         stamp = os.path.join(d, "stamp")
         newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.abspath(cfg)])
         if not (os.path.exists(exe) and os.path.exists(stamp) and os.path.getmtime(stamp) >= newest):
-            cmd = ["verilator"] + SV_FLAGS + ["-DMXS"] + [f"-G{k}={v}" for k, v in GP.bench_generics(c).items()] + ["--Mdir", d, "--top-module", "tb_mxs"] + srcs + ["-o", "sim"]
+            cmd = ["verilator"] + SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DMXS"] + [f"-G{k}={v}" for k, v in GP.bench_generics(c).items()] + ["--Mdir", d, "--top-module", "tb_mxs"] + srcs + ["-o", "sim"]
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             if r.returncode:
                 shutil.rmtree(d, ignore_errors=True)

@@ -1,0 +1,39 @@
+{
+ "baseline": {
+  "command": "python3 legacy/tb/p524e1.py baseline",
+  "what": "the six baseline observations: cycle model and SV bench",
+  "exit_code": 0,
+  "seconds": 13,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "t_fresh_post2__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do          5.2.4e   9260 model   9260 RTL 9260 reproduced 1",
+   "t_fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do          5.2.4e  11999 model  11999 RTL 11999 reproduced 1",
+   "t_split_post__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   5459 model   5459 RTL 5459 reproduced 1",
+   "t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1"
+  ],
+  "equivalent": true
+ },
+ "validate": {
+  "command": "python3 legacy/tb/p524e1.py validate",
+  "what": "the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions",
+  "exit_code": 0,
+  "seconds": 473,
+  "records_rewritten": [
+   "phase5_2_4e_1/rtl_validation.csv",
+   "phase5_2_4e_1/validation_summary.json"
+  ],
+  "records_identical_apart_from_host_fields": [
+   "phase5_2_4e_1/rtl_validation.csv",
+   "phase5_2_4e_1/validation_summary.json"
+  ],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only"
+  ],
+  "equivalent": true
+ }
+}

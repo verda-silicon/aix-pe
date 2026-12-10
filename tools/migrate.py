@@ -53,6 +53,10 @@ OTHER = {
     "formal/run.py": ("formal/sem_bmc.py", "testbench infrastructure", "bounded model checking of the semaphore engine"),
     "formal/warb.py": ("formal/warb.py", "testbench infrastructure", "BMC and k-induction of the write arbiter"),
 }
+HISTORICAL = {  # (commit, source) -> (destination, class, what): an earlier revision of a file, kept only to repeat a record that was made with it
+    ("2c20fdeb", "rtl/mx/mx_stream.v"): ("synth/historical/mx_stream_2c20fdeb.v", "historical revision (synthesis comparison only)",
+                                         "mx_stream as of aix-arch phase 5.1: the revision the record results/synth.json mx_stream_8x8_nc2 was synthesized from; not simulated, not part of any top"),
+}
 RESULT_SKIP = ("report.html",)
 
 
@@ -115,9 +119,17 @@ def do_import(src, commit="HEAD"):
         with open(p, "wb") as fh:
             fh.write(b)
         files.append(dict(source=s, path=d, sha256=digest(b), bytes=len(b), **({"class": cls, "what": what} if cls != "recorded result" else {"class": cls})))
+    for (c, src_path), (d, cls, what) in sorted(HISTORICAL.items()):
+        c = sh("git", "rev-parse", c, cwd=src).strip()
+        blob = subprocess.run(["git", "show", f"{c}:{src_path}"], cwd=src, capture_output=True, check=True).stdout
+        p = os.path.join(ROOT, d)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as fh:
+            fh.write(blob)
+        files.append({"source": src_path, "path": d, "sha256": digest(blob), "bytes": len(blob), "class": cls, "what": what, "source_commit": c})
     os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
     json.dump(dict(source_repository=SOURCE_URL, source_commit=commit, source_commit_date=sh("git", "show", "-s", "--format=%cI", commit, cwd=src).strip(),
-                   rule="every file is the blob of the source commit, unmodified", files=files), open(MANIFEST, "w"), indent=1)
+                   rule="every file is the blob of the source commit (or of the commit named in its own source_commit), unmodified", files=files), open(MANIFEST, "w"), indent=1)
     links()
     print(f"imported {len(files)} files from {commit}")
 
@@ -130,7 +142,7 @@ def check(src=None):
         if digest(b) != f["sha256"]:
             bad += 1; print("MODIFIED", f["path"])
         if src:
-            o = subprocess.run(["git", "show", f"{m['source_commit']}:{f['source']}"], cwd=src, capture_output=True, check=True).stdout
+            o = subprocess.run(["git", "show", f"{f.get('source_commit', m['source_commit'])}:{f['source']}"], cwd=src, capture_output=True, check=True).stdout
             if o != b:
                 bad += 1; print("DIFFERS FROM SOURCE", f["path"])
     for s, d in links().items():

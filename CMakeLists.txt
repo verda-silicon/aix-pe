@@ -35,7 +35,9 @@ endforeach()
 add_executable(pe_sim sim/cpp/pe_sim.cpp)
 target_include_directories(pe_sim PRIVATE sim/include "${GEN}")
 target_compile_options(pe_sim PRIVATE -O2)
-set(VARGS -DPE_SIM_PROBES -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-MULTIDRIVEN -Wno-BLKSEQ ${PE_GENERICS})
+# --unroll-count / --unroll-stmts: Verilator 5.020 unrolls loops of at most 64 iterations by default and rejects non-blocking array writes in
+# longer ones (mx_stream at 64 rows); no effect on the generated model's behaviour
+set(VARGS -DPE_SIM_PROBES --unroll-count 4096 --unroll-stmts 1000000 -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-MULTIDRIVEN -Wno-BLKSEQ ${PE_GENERICS})
 if(PE_TRACE)
   verilate(pe_sim SOURCES ${PE_SOURCES} TOP_MODULE matrix_subsystem_top PREFIX Vmatrix_subsystem_top TRACE_FST VERILATOR_ARGS ${VARGS})
   # newer Verilator releases compile their FST writer against the system's lz4 (older ones bundle it)

@@ -132,8 +132,8 @@ def suites_summary():
     s = J("reproduction", "summary.json")
     if not s or not s["suites"]:
         return NOT_RUN
-    what = dict(baseline="phase-5.2.4e.1 baseline (16x16 and 64x64)", regress="8x8 regression: every client, W0 to W3, link models L1 to L3, chains, stalls", validate="phase-5.2.4e.1 RTL validation suite (target scale and held-out runs included)")
-    rows = [(k, what[k], v["runs"], v["hardware_points"], v["target_scale"], v["held_out"], f"{v['sv_bench_equals_record']} of {v['runs']}", f"{v['cpp_equals_sv_in_every_output']} of {v['runs']}", v["final_memory_mismatches"], n(v["simulated_cycles"]),
+    what = dict(pe_point="candidate point of config/pe.yaml, 64x64 (new stimulus; no aix-arch record)", baseline="phase-5.2.4e.1 baseline (16x16 and 64x64)", regress="8x8 regression: every client, W0 to W3, link models L1 to L3, chains, stalls", validate="phase-5.2.4e.1 RTL validation suite (target scale and held-out runs included)")
+    rows = [(k, what[k], v["runs"], v["hardware_points"], v["target_scale"], v["held_out"], f"{v['sv_bench_equals_record']} of {v['runs']}" if v["sv_bench_equals_record"] is not None else "no record", f"{v['cpp_equals_sv_in_every_output']} of {v['runs']}", v["final_memory_mismatches"], n(v["simulated_cycles"]),
              f"**{v['reproduced']} of {v['runs']}**") for k, v in s["suites"].items()]
     return table(["suite", "content", "runs", "hardware points", "at 64x64", "held out", "SV bench = recorded cycles", "C++ harness = SV bench in every output", "final memory mismatches", "simulated cycles", "reproduced"], rows)
 
@@ -187,16 +187,18 @@ def comparisons_table():
         return NOT_RUN
     tot = sum(v["runs"] for v in s["suites"].values())
     eq = sum(v["cpp_equals_sv_in_every_output"] for v in s["suites"].values())
-    rec = sum(v["sv_bench_equals_record"] for v in s["suites"].values())
-    rep = sum(v["reproduced"] for v in s["suites"].values())
+    R_ = {k: v for k, v in s["suites"].items() if v["sv_bench_equals_record"] is not None}      # the suites with an aix-arch record
+    trec = sum(v["runs"] for v in R_.values())
+    rec = sum(v["sv_bench_equals_record"] for v in R_.values())
+    rep = sum(v["reproduced"] for v in R_.values())
     mm = sum(v["final_memory_mismatches"] for v in s["suites"].values())
     cn = sorted({c for v in s["suites"].values() for c in v["counters_per_run"]})
     leg = f"{sum(1 for v in L.values() if v['equivalent'])} of {len(L)} commands of the unchanged harness give records identical to the imported ones apart from host fields" if L else NOT_RUN
     rows = [
         ("Original RTL vs migrated RTL", "bit-exact", f"{len([f for f in MAN['files'] if f['path'].startswith('rtl/')])} RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`)"),
         ("Original SV testbench vs migrated SV testbench", "equivalent results", f"benches byte-identical; {leg}"),
-        ("SV testbench vs new C++ harness", "bit-exact", f"{eq} of {tot} runs: event file, per-cycle files, transaction files and every counter identical"),
-        ("Original vs migrated cycle counts", "exact under equivalent stimulus", f"{rec} of {tot} runs of the SV bench and {rep} of {tot} runs of both harnesses give the cycles aix-arch recorded"),
+        ("SV testbench vs new C++ harness", "bit-exact", f"{eq} of {tot} runs ({trec} with an aix-arch record, {tot - trec} on the candidate point of `config/pe.yaml`): event file, per-cycle files, transaction files and every counter identical"),
+        ("Original vs migrated cycle counts", "exact under equivalent stimulus", f"{rec} of {trec} recorded runs in the SV bench, and {rep} of {trec} in both harnesses, give the cycles aix-arch recorded"),
         ("Performance counters", "exact under identical definitions", f"{' / '.join(map(str, cn))} counters per run compared between the harnesses, all equal in {eq} of {tot} runs"),
         ("Final memory contents", "bit-exact", f"{mm} mismatching L0 words over {tot} runs in either harness (each compares every bank word with the expected image); the C++ dump equals the functional reference model on the committed workloads"),
     ]
@@ -302,6 +304,19 @@ def acceptance_table():
         (12, "Known limitations and unimplemented hardware are explicitly documented", "docs/11, docs/02, docs/03", ok(True)),
     ]
     return table(["#", "Criterion", "Evidence", "Status"], rows)
+
+
+def pe_point_table():
+    d = J("reproduction", "pe_point_model.json")
+    R = C("reproduction", "pe_point.csv")
+    if not d or not R:
+        return NOT_RUN
+    eq = {r["config_id"]: r for r in R}
+    rows = [(f"`{x['config_id']}`", f"`{x['configuration']}`", x["tiles"], "PASS" if x["rtl_passed"] else "FAIL", n(x["rtl_cycles"]), n(eq[x["config_id"]]["cycles_sv_bench"]), "yes" if eq[x["config_id"]]["harnesses_identical"] == "1" else "NO", n(x["cycle_model_cycles"]),
+             "yes" if x["tile_completions_equal"] else "NO", x["matrix_utilization_rtl"], x["final_memory_mismatches"], " / ".join(str(v) for v in x["longest_write_wait"][:3]), x["wait_bound_plus_clients"]) for x in d["runs"]]
+    return table(["run", "configuration", "tiles", "C++ harness", "cycles C++ harness", "cycles SV bench", "harness outputs identical", "cycle model cycles", "every tile completion equal to the model", "matrix utilization (RTL)",
+                  "final memory mismatches", "longest write wait: result / DMA / vector (cycles)", "bound + clients"], rows) + \
+        "\n\nEvidence: RTL-SIMULATED (both harnesses), CYCLE-SIMULATED (model columns). New stimulus on a candidate point, not a reproduction: there is no aix-arch record for these runs."
 
 
 GEN = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("J", "C", "table", "n", "main")}

@@ -15,7 +15,8 @@ OFF = ["-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-UNUSED", "-Wno-CASEINCOMPLETE", "-W
 
 
 def lint(top, files, generics, defines=()):
-    cmd = ["verilator", "--lint-only", "-Wall"] + OFF + list(defines) + [f"-G{k}={v}" for k, v in generics.items()] + ["--top-module", top, "-f", files]
+    # --unroll-count: Verilator 5.020 (CI) unrolls loops of at most 64 iterations by default and rejects non-blocking array writes in longer ones (the 64-row configurations)
+    cmd = ["verilator", "--lint-only", "-Wall", "--unroll-count", "4096", "--unroll-stmts", "1000000"] + OFF + list(defines) + [f"-G{k}={v}" for k, v in generics.items()] + ["--top-module", top, "-f", files]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     msgs = [l for l in r.stderr.splitlines() if l.startswith("%")]
     return r.returncode, msgs

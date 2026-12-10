@@ -4,6 +4,7 @@
     python3 tools/reproduce.py legacy [step ...]     the unchanged aix-arch flow (SV bench, its harness) in this repository, compared with what aix-arch recorded
                                                      steps: baseline validate regress mutants progress earlier phase4   (default: all)
     python3 tools/reproduce.py suites [suite ...]    the suites through the C++ harness and the SV bench on the same workload files: baseline regress validate
+    python3 tools/reproduce.py pe_point_model        the two runs on config/pe.yaml against the cycle model
     python3 tools/reproduce.py summary               -> results/pe0/reproduction/summary.json from the two above
 
 A legacy step re-runs a command of the aix-arch harness, which rewrites its record files under results/aix_arch/. The rewritten files are
@@ -145,10 +146,38 @@ def summary():
     return 0
 
 
+def pe_point_model():
+    """the two runs on config/pe.yaml against the cycle model (there is no aix-arch record for them) -> pe_point_model.json"""
+    import tempfile
+    import pe_run as P, suites as SU, workload as WL
+    sys.path.insert(0, ROOT)
+    from model.cycle import pe_cycle as CY
+    rows = []
+    for path, ent in SU.prepare("pe_point", quiet=True):
+        w = WL.load(path)
+        d = tempfile.mkdtemp()
+        r = P.run_cpp(path, d)
+        m = CY.predict(w)
+        done = {}
+        for line in open(os.path.join(d, "cpp.ev")):
+            f = line.split(",")
+            if f[1] == "complete":
+                done[int(f[2])] = int(f[0])
+        rows.append(dict(config_id=ent[1], configuration=os.path.relpath(r["cfg"], ROOT), rtl_passed=r["ok"], rtl_cycles=r["cnt"].get("cycles"), cycle_model_cycles=m["cycles"], tiles=len(w["tiles"]),
+                         tile_completions_equal=m["tile_completion_cycles"] == [done.get(t) for t in range(len(w["tiles"]))], cycles_equal=m["cycles"] == r["cnt"].get("cycles"),
+                         matrix_utilization_rtl=round((r["cnt"]["macs_p0"] + r["cnt"]["macs_p1"]) / (w["hardware"]["R"] * w["hardware"]["C"] * r["cnt"]["cycles"]), 5), final_memory_mismatches=r["cnt"].get("l0_image_mismatches"),
+                         longest_write_wait=[r["cnt"].get(f"wwait_c{c}_max") for c in range(4)], wait_bound_plus_clients=w["hardware"]["L0WBND"] + 3))
+        print(rows[-1], flush=True)
+    json.dump(dict(evidence="RTL-SIMULATED (rtl_*), CYCLE-SIMULATED (cycle_model_*)", note="new stimulus on the candidate point of config/pe.yaml; not a reproduction of an aix-arch result", runs=rows), open(os.path.join(OUT, "pe_point_model.json"), "w"), indent=1)
+    return 0 if all(x["rtl_passed"] and x["cycles_equal"] and x["tile_completions_equal"] for x in rows) else 1
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
     rest = [x for i, x in enumerate(a[1:]) if not x.startswith("--") and a[1:][i - 1] != "--jobs"]
+    if a[0] == "pe_point_model":
+        sys.exit(pe_point_model())
     sys.exit(legacy(rest or list(STEPS)) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs) if a[0] == "suites" else summary())

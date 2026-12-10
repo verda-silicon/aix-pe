@@ -160,7 +160,7 @@ struct Bench {
   ll n_ffull = 0, n_fempty = 0, n_ov = 0, n_ovr = 0, n_wbv = 0, n_sinkr = 0, n_ctxfull = 0, n_ctxempty = 0;
   int mt_id[16], mt_ct[16], mt_pt[16], mt_n = 0, rdy_rows[2] = {};
   bool running = false, fin_req = false; bool fired[2] = {}; int ftag[2] = {}, macs_now[2] = {}; bool wave[2] = {}; int accocc[2] = {};
-  int l0_mis = 0;
+  int l0_mis = 0; bool quiet = false;
 
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
                          "PARTITION_CONFLICT", "MODE_SWITCH", "MEMORY_PORT", "DEPENDENCY", "INJECTED_STALL", "OTHER"};
@@ -1086,7 +1086,7 @@ void Bench::finish_run() {
   if (n_wk_words != n_wk_exp || wrow_tg >= 0) { errors++; std::printf("ERROR: result writer: %lld words written, %lld expected; a row left: %d\n", n_wk_words, n_wk_exp, (int)(wrow_tg >= 0)); }
   if (ndone != ncomplete && nresets == 0) { errors++; std::printf("ERROR: %d done pulses for %d tiles\n", ndone, ncomplete); }
   for (int x = 0; x < nj; x++) if (!complete[x] || rows_wb[x] != j_m[x]) { errors++; if (errors < 20) std::printf("ERROR: tile %d incomplete (%d rows)\n", x, rows_wb[x]); }
-#define CNT(name, v) std::printf("CNT %s %lld\n", name, (ll)(v))
+#define CNT(name, v) do { if (!quiet) std::printf("CNT %s %lld\n", name, (ll)(v)); } while (0)
 #define CNTF(v, ...) do { char nm_[96]; std::snprintf(nm_, sizeof nm_, __VA_ARGS__); CNT(nm_, v); } while (0)
   CNT("cycles", last_cyc); CNT("tiles", ncomplete); CNT("resets", nresets);
   for (int p = 0; p < 2; p++) {
@@ -1305,7 +1305,7 @@ int main(int argc, char** argv) {
     Bench b;
     b.ctx = new VerilatedContext; b.ctx->commandArgs(argc, argv);
     b.t = new Vmatrix_subsystem_top(b.ctx);
-    b.outpfx = out;
+    b.outpfx = out; b.quiet = quiet;
     b.load(w, o);
 #if VM_TRACE_FST
     if (!trace.empty()) { b.ctx->traceEverOn(true); b.tfp = new VerilatedFstC; b.t->trace(b.tfp, 99); b.tfp->open(trace.c_str()); }
@@ -1365,7 +1365,6 @@ int main(int argc, char** argv) {
     if (b.tfp) { b.tfp->close(); }
 #endif
     t->final();
-    (void)quiet;
     return (b.errors == 0 && b.ncomplete == b.nj && b.nj > 0) ? 0 : 1;
   } catch (const std::exception& e) { std::printf("ERROR: %s\nRESULT: FAIL\n", e.what()); return 2; }
 }

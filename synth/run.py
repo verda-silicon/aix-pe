@@ -36,7 +36,7 @@ def _prepared(job, tmp):
     paths = []
     for s in sources(job):
         text = open(os.path.join(ROOT, s)).read()
-        for k, v in job.get("params", {}).items():
+        for k, v in (job.get("params", {}) if not (job.get("params_in_top_only") and paths) else {}).items():
             text = re.sub(rf"(parameter\s+(?:int\s+)?(?:\[[^\]]*\]\s*)?{k}\s*=\s*)[^,)\s]+", rf"\g<1>{v}", text)
         p = os.path.join(tmp, os.path.basename(s)); open(p, "w").write(text); paths.append(p)
     return paths
@@ -80,7 +80,11 @@ def run(name, liberty=None, timeout=7200):
     if liberty:
         return dict(job=name, top=job["top"], what=job["what"], flow="liberty", **liberty_run(job, liberty))
     t0 = time.time()
-    r = S.run(name, job["top"], [os.path.join(ROOT, s) for s in sources(job)], job.get("params", {}), timeout=timeout)
+    if job.get("params_in_top_only"):      # the parameters are written into a copy of the top; the modules below keep their own defaults and get every value from the top
+        import tempfile
+        r = S.run(name, job["top"], _prepared(job, tempfile.mkdtemp()), {}, timeout=timeout)
+    else:
+        r = S.run(name, job["top"], [os.path.join(ROOT, s) for s in sources(job)], job.get("params", {}), timeout=timeout)
     r = dict(job=name, top=job["top"], what=job["what"], params=job.get("params", {}), evidence="SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)", **r)
     r["runtime_s"] = round(time.time() - t0, 1)
     if "ff" in r:

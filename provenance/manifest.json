@@ -2,7 +2,7 @@
  "source_repository": "https://github.com/verda-silicon/aix-arch",
  "source_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
  "source_commit_date": "2026-12-09T14:12:21-08:00",
- "rule": "every file is the blob of the source commit, unmodified",
+ "rule": "every file is the blob of the source commit (or of the commit named in its own source_commit), unmodified",
  "files": [
   {
    "source": "formal/run.py",
@@ -1270,6 +1270,15 @@
    "bytes": 3058,
    "class": "testbench infrastructure",
    "what": "semaphore engine bench"
+  },
+  {
+   "source": "rtl/mx/mx_stream.v",
+   "path": "synth/historical/mx_stream_2c20fdeb.v",
+   "sha256": "f5af6235653fc04f59ca2d510bbcf576d090fc5bf1b0ac4053a035560ecf52c2",
+   "bytes": 20085,
+   "class": "historical revision (synthesis comparison only)",
+   "what": "mx_stream as of aix-arch phase 5.1: the revision the record results/synth.json mx_stream_8x8_nc2 was synthesized from; not simulated, not part of any top",
+   "source_commit": "2c20fdeb30bae856dfc0f08a8b9e86a23edb7ea7"
   }
  ]
 }

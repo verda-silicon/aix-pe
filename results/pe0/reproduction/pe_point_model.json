@@ -1,0 +1,44 @@
+{
+ "evidence": "RTL-SIMULATED (rtl_*), CYCLE-SIMULATED (cycle_model_*)",
+ "note": "new stimulus on the candidate point of config/pe.yaml; not a reproduction of an aix-arch result",
+ "runs": [
+  {
+   "config_id": "pe_point__t_fresh_post2__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256",
+   "configuration": "config/pe.yaml",
+   "rtl_passed": true,
+   "rtl_cycles": 4917,
+   "cycle_model_cycles": 4917,
+   "tiles": 24,
+   "tile_completions_equal": true,
+   "cycles_equal": true,
+   "matrix_utilization_rtl": 0.62477,
+   "final_memory_mismatches": 0,
+   "longest_write_wait": [
+    0,
+    3,
+    1,
+    0
+   ],
+   "wait_bound_plus_clients": 19
+  },
+  {
+   "config_id": "pe_point__t_split_post__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256",
+   "configuration": "config/pe.yaml",
+   "rtl_passed": true,
+   "rtl_cycles": 3522,
+   "cycle_model_cycles": 3522,
+   "tiles": 32,
+   "tile_completions_equal": true,
+   "cycles_equal": true,
+   "matrix_utilization_rtl": 0.58149,
+   "final_memory_mismatches": 0,
+   "longest_write_wait": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "wait_bound_plus_clients": 19
+  }
+ ]
+}

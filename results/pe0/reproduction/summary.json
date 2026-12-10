@@ -1,0 +1,85 @@
+{
+ "source_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+ "suites": {
+  "baseline": {
+   "runs": 6,
+   "reproduced": 6,
+   "sv_bench_equals_record": 6,
+   "cpp_equals_sv_in_every_output": 6,
+   "final_memory_mismatches": 0,
+   "held_out": 0,
+   "target_scale": 4,
+   "hardware_points": 2,
+   "counters_per_run": [
+    331
+   ],
+   "simulated_cycles": 46013
+  },
+  "regress": {
+   "runs": 90,
+   "reproduced": 90,
+   "sv_bench_equals_record": 90,
+   "cpp_equals_sv_in_every_output": 90,
+   "final_memory_mismatches": 0,
+   "held_out": 0,
+   "target_scale": 0,
+   "hardware_points": 10,
+   "counters_per_run": [
+    331,
+    355
+   ],
+   "simulated_cycles": 53396
+  },
+  "validate": {
+   "runs": 88,
+   "reproduced": 88,
+   "sv_bench_equals_record": 88,
+   "cpp_equals_sv_in_every_output": 88,
+   "final_memory_mismatches": 0,
+   "held_out": 12,
+   "target_scale": 16,
+   "hardware_points": 43,
+   "counters_per_run": [
+    291,
+    307,
+    331,
+    355
+   ],
+   "simulated_cycles": 417204
+  },
+  "pe_point": {
+   "runs": 2,
+   "reproduced": 2,
+   "sv_bench_equals_record": null,
+   "cpp_equals_sv_in_every_output": 2,
+   "final_memory_mismatches": 0,
+   "held_out": 0,
+   "target_scale": 2,
+   "hardware_points": 1,
+   "counters_per_run": [
+    355
+   ],
+   "simulated_cycles": 8613
+  }
+ },
+ "legacy_flow": {
+  "baseline": {
+   "what": "the six baseline observations: cycle model and SV bench",
+   "command": "python3 legacy/tb/p524e1.py baseline",
+   "exit_code": 0,
+   "equivalent": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "result": "t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1"
+  },
+  "validate": {
+   "what": "the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions",
+   "command": "python3 legacy/tb/p524e1.py validate",
+   "exit_code": 0,
+   "equivalent": true,
+   "records_rewritten": 2,
+   "records_with_differences": {},
+   "result": "88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only"
+  }
+ }
+}
