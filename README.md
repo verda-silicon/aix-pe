@@ -50,7 +50,7 @@ make docs            # regenerate the tables of the documents from results/
 | Comparison | Required result | Result |
 |---|---|---|
 | Original RTL vs migrated RTL | bit-exact | 16 RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`) |
-| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 2 of 2 commands of the unchanged harness give records identical to the imported ones apart from host fields |
+| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 18 commands of the unchanged harness: 15 write records equal to the imported ones (host fields apart); 3 differ from a stale record and equal a fresh run of the original repository; 0 unexplained |
 | SV testbench vs new C++ harness | bit-exact | 186 of 186 runs (184 with an aix-arch record, 2 on the candidate point of `config/pe.yaml`): event file, per-cycle files, transaction files and every counter identical |
 | Original vs migrated cycle counts | exact under equivalent stimulus | 184 of 184 recorded runs in the SV bench, and 184 of 184 in both harnesses, give the cycles aix-arch recorded |
 | Performance counters | exact under identical definitions | 291 / 307 / 331 / 355 counters per run compared between the harnesses, all equal in 186 of 186 runs |

@@ -16,7 +16,7 @@ Evidence class of every cycle count on this page: **RTL-SIMULATED**, except the 
 | Comparison | Required result | Result |
 |---|---|---|
 | Original RTL vs migrated RTL | bit-exact | 16 RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`) |
-| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 2 of 2 commands of the unchanged harness give records identical to the imported ones apart from host fields |
+| Original SV testbench vs migrated SV testbench | equivalent results | benches byte-identical; 18 commands of the unchanged harness: 15 write records equal to the imported ones (host fields apart); 3 differ from a stale record and equal a fresh run of the original repository; 0 unexplained |
 | SV testbench vs new C++ harness | bit-exact | 186 of 186 runs (184 with an aix-arch record, 2 on the candidate point of `config/pe.yaml`): event file, per-cycle files, transaction files and every counter identical |
 | Original vs migrated cycle counts | exact under equivalent stimulus | 184 of 184 recorded runs in the SV bench, and 184 of 184 in both harnesses, give the cycles aix-arch recorded |
 | Performance counters | exact under identical definitions | 291 / 307 / 331 / 355 counters per run compared between the harnesses, all equal in 186 of 186 runs |
@@ -120,15 +120,52 @@ suite above.
 
 ## The unchanged aix-arch flow in this repository
 
-The harness of aix-arch (imported byte for byte) is run through `legacy/`. Each command rewrites its record files; they are compared
-with the imported records, ignoring host-dependent fields (wall times, tool versions, the commit id), and the records are restored.
+The harness of aix-arch (imported byte for byte) is run through `legacy/`. Each command rewrites its record files; what it writes is
+compared in two ways, and the records are restored:
+
+1. **against the imported record**, ignoring host-dependent fields (wall times, tool versions, the commit id);
+2. **against a fresh run of the original repository**: the same command in a throw-away clone of aix-arch at the source commit
+   (`python3 tools/reproduce.py reference build/aix_arch_ref`), same host, same tools. aix-arch itself is not touched.
+
+A step is equivalent if it passes and either comparison shows no difference.
 
 <!-- GEN:legacy_table -->
-| command (unchanged aix-arch harness) | what | exit | record files rewritten | identical apart from host fields | other differences | last line of its output | result |
-|---|---|---|---|---|---|---|---|
-| `python3 legacy/tb/p524e1.py baseline` | the six baseline observations: cycle model and SV bench | 0 | 0 | 0 | none | t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1 | **equivalent** |
-| `python3 legacy/tb/p524e1.py validate` | the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions | 0 | 2 | 2 | none | 88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only | **equivalent** |
+| command (unchanged aix-arch harness) | what | exit | against the imported record (host fields ignored) | against a fresh run of the original repository | last line of its output | result |
+|---|---|---|---|---|---|---|
+| `python3 legacy/tb/p524e1.py baseline` | the six baseline observations: cycle model and SV bench | 0 | equal | - | t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1 | **equivalent** |
+| `python3 legacy/tb/p524e1.py validate` | the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions | 0 | equal | - | 88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only | **equivalent** |
+| `python3 legacy/tb/p524e1.py regress` | 8x8 regression: every client, write policy and link model, against the cycle model | 0 | equal | - | engine 90 runs 0 failing, model differs on 0 of 70; 58 s | **equivalent** |
+| `python3 legacy/tb/p524e1.py mutants` | seeded RTL bugs of phase 5.2.4e.1 | 0 | equal | - | 10 seeded faults, as expected: True; 48 s | **equivalent** |
+| `python3 legacy/tb/p524e1.py progress` | forward-progress runs | 0 | equal | - | W3  bound 64:    8 configurations, longest wait result writer   0 DMA  17 vector unit  48  (bound 67: within) | **equivalent** |
+| `python3 legacy/tb/p51.py regress` | phase 5.1: engine regression | 0 | equal | identical (original exit 0, 0 files) | 90 runs, 0 failing | **equivalent** |
+| `python3 legacy/tb/p522.py regress` | phase 5.2.2: feeder regression | 0 | equal | identical (original exit 0, 0 files) | 828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 7 s, 0 failing | **equivalent** |
+| `python3 legacy/tb/p523.py regress` | phase 5.2.3: L0 unit bench and the engine on every kind of L0 | 0 | `phase5_2_3/rtl_tests.json`: 12 fields, e.g. /regress/engine/tests[133]/cycles: recorded '347', here '335' | identical (original exit 0, 1 files) | engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 16 s | **equivalent** |
+| `python3 legacy/tb/p523.py mutants` | phase 5.2.3: seeded bugs in the banked L0 | 0 | `phase5_2_3/rtl_tests.json`: 1 fields, e.g. /mutants/results[10]: recorded 'mutant [a beat leaves when its words are requested, not when', here 'mutant [a beat leaves when its words are requested, not when' | identical (original exit 0, 1 files) | mutant [the last word of a beat is not read]: detected  (24 unit runs and 5 engine runs fail) | **equivalent** |
+| `python3 legacy/tb/p524a.py regress` | phase 5.2.4a: unit benches and the engine with result writeback | 0 | equal | identical (original exit 0, 0 files) | unit L0 40 runs 0 failing; unit writer 60 runs 0 failing; engine 140 runs 0 failing, model differs on 0 of 104; 26 s | **equivalent** |
+| `python3 legacy/tb/p524a.py mutants` | phase 5.2.4a: seeded bugs in the write path | 0 | equal | identical (original exit 0, 0 files) | 17 seeded bugs, as expected: True; 57 s | **equivalent** |
+| `python3 legacy/tb/p524b.py regress` | phase 5.2.4b: DMA unit bench and the engine with DMA refill | 0 | equal | identical (original exit 0, 0 files) | unit DMA 45 runs 0 failing; engine 100 runs 0 failing (0 not schedulable: []), model differs on 0 of 72; 15 s | **equivalent** |
+| `python3 legacy/tb/p524c.py regress` | phase 5.2.4c: the engine with converter candidates and FIFO depths | 0 | equal | identical (original exit 0, 0 files) | engine 140 runs 0 failing, model differs on 0 of 104; 5 s | **equivalent** |
+| `python3 legacy/tb/p524d.py regress` | phase 5.2.4d: the vector-unit client, unit bench and engine | 0 | equal | identical (original exit 0, 0 files) | unit 45 runs 0 failing; engine 84 runs (8 with DMA) 0 failing, model differs on 0 of 56; 16 s | **equivalent** |
+| `python3 legacy/tb/p524d.py mutants` | phase 5.2.4d: seeded bugs in the client and the read arbitration | 0 | equal | identical (original exit 0, 0 files) | 11 seeded bugs and 3 seeded list errors, as expected: True; 62 s | **equivalent** |
+| `python3 legacy/tb/p524e.py regress` | phase 5.2.4e: every client with the phase's arbitrations | 0 | equal | identical (original exit 0, 0 files) | unit 15 runs 0 failing; engine 76 runs (0 not schedulable) 0 failing, model differs on 0 of 56; 13 s | **equivalent** |
+| `python3 legacy/tb/p524e.py mutants` | phase 5.2.4e: seeded bugs in the arbitrations | 0 | `phase5_2_4e/rtl_tests.json`: 3 fields, e.g. /mutants/found_by_the_cycle_model_comparison: recorded '4', here '3' | identical (original exit 0, 1 files) | 5 seeded bugs, as expected: True; 34 s | **equivalent** |
+| `python3 legacy/tb/regress.py` | phase-4 benches: mx_engine, drain_fwd, sem_engine, pe_top, with their mutation suites | 0 | equal | identical (original exit 0, 0 files) | ALL PASS | **equivalent** |
 <!-- /GEN -->
+
+Where a command's output differs from the imported record, the record in aix-arch is older than the RTL and bench it is compared
+with (earlier phases' result files are not regenerated when a later phase changes shared code; aix-arch's own phase-5.2.4e.1 erratum
+describes one such case, the seeded bugs of phase 5.2.4e). The second comparison shows whether that is the whole explanation:
+
+<!-- GEN:legacy_explained -->
+| command | record | differing fields (of those compared; at most 12 are listed) | examples | finding |
+|---|---|---|---|---|
+| `python3 legacy/tb/p523.py regress` | `results/aix_arch/phase5_2_3/rtl_tests.json` | 12 | /regress/engine/tests[133]/cycles: recorded '347', here '335'<br>/regress/engine/tests[136]/cycles: recorded '951', here '919'<br>/regress/engine/tests[137]/cycles: recorded '708', here '671'<br>/regress/engine/tests[138]/cycles: recorded '501', here '485' | the original repository, run now, writes the same file as the migrated flow |
+| `python3 legacy/tb/p523.py mutants` | `results/aix_arch/phase5_2_3/rtl_tests.json` | 1 | /mutants/results[10]: recorded 'mutant [a beat leaves when its words are requested, not when', here 'mutant [a beat leaves when its words are requeste | the original repository, run now, writes the same file as the migrated flow |
+| `python3 legacy/tb/p524e.py mutants` | `results/aix_arch/phase5_2_4e/rtl_tests.json` | 3 | /mutants/found_by_the_cycle_model_comparison: recorded '4', here '3'<br>/mutants/results[2]: recorded 'l0_banked.v: FIFO-aware write arbitration with the urgency i', here 'l0_banked.v: FIFO-aware write arbitration with the<br>/mutants/results[4]: recorded "l0_banked.v: the wait counter also counts the feeder's own w", here "l0_banked.v: the wait counter also counts the feed | the original repository, run now, writes the same file as the migrated flow |
+<!-- /GEN -->
+
+The twelve commands of the earlier phases are what `tb/p524e1.py earlier` wraps in aix-arch. The wrapper itself is not used here: after
+running them it reads records with `git show HEAD:results/phase5_2_4e/...`, a path that exists only in aix-arch.
 
 ## Host simulation speed, before and after
 
@@ -136,7 +173,22 @@ with the imported records, ignoring host-dependent fields (wall times, tool vers
 workload, one thread, one process at a time.
 
 <!-- GEN:host_speed -->
-_not run yet_
+| workload | array | profiling | simulated cycles | SV bench s | C++ harness s | SV bench cycles/s | C++ harness cycles/s | C++ / SV speed |
+|---|---|---|---|---|---|---|---|---|
+| `r_296e3305b5` | 16x16 | full (level 6, per-cycle files) | 4,516 | 0.183 | 0.102 | 24,678 | 44,275 | 1.79 |
+| `r_296e3305b5` | 16x16 | off (events and checks only) | 4,516 | 0.112 | 0.047 | 40,321 | 96,085 | 2.38 |
+| `r_c3704f5260` | 16x16 | full (level 6, per-cycle files) | 6,356 | 0.229 | 0.083 | 27,755 | 76,578 | 2.76 |
+| `r_c3704f5260` | 16x16 | off (events and checks only) | 6,356 | 0.126 | 0.058 | 50,444 | 109,586 | 2.17 |
+| `r_abc8d19121` | 64x64 | full (level 6, per-cycle files) | 9,755 | 1.575 | 1.453 | 6,194 | 6,714 | 1.08 |
+| `r_abc8d19121` | 64x64 | off (events and checks only) | 9,755 | 1.401 | 1.433 | 6,963 | 6,807 | 0.98 |
+| `r_f7033f102f` | 64x64 | full (level 6, per-cycle files) | 12,528 | 1.836 | 1.719 | 6,824 | 7,288 | 1.07 |
+| `r_f7033f102f` | 64x64 | off (events and checks only) | 12,528 | 1.608 | 1.684 | 7,791 | 7,439 | 0.95 |
+| `r_6a9095a781` | 64x64 | full (level 6, per-cycle files) | 5,530 | 1.078 | 1.066 | 5,130 | 5,188 | 1.01 |
+| `r_6a9095a781` | 64x64 | off (events and checks only) | 5,530 | 0.952 | 1.042 | 5,809 | 5,307 | 0.91 |
+| `r_efdbe4b258` | 64x64 | full (level 6, per-cycle files) | 7,328 | 1.254 | 1.216 | 5,844 | 6,026 | 1.03 |
+| `r_efdbe4b258` | 64x64 | off (events and checks only) | 7,328 | 1.112 | 1.235 | 6,590 | 5,934 | 0.9 |
+
+Host: macOS-27.0-arm64-arm-64bit, 12 CPUs; Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101; Apple clang version 14.0.3 (clang-1403.0.22.14.1). fastest of the repeats; whole process, one at a time, one thread. Measured wall time of this run on this host; not a property of the design.
 <!-- /GEN -->
 
 ## Synthesis and formal

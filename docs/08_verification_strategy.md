@@ -90,7 +90,7 @@ of a bank that is busy). Forward progress of the subsystem is evidence per run: 
 ## Seeded bugs
 
 - Through the unchanged aix-arch harness (SV bench): the mutation suites of phase 4 and of phases 5.1 to 5.2.4e.1
-  (`python3 tools/reproduce.py legacy mutants earlier phase4`).
+  (`python3 tools/reproduce.py legacy`: steps `mutants`, `p523_mutants`, `p524a_mutants`, `p524d_mutants`, `p524e_mutants`, `phase4`).
 - In both harnesses on the same faulty RTL: three of the phase-5.2.4e.1 bugs
   (`tests/integration/test_differential.py::test_seeded_rtl_bugs_fail_in_both_harnesses`), and a corrupted expectation in the workload.
 - In the formal flow: five seeded bugs of the arbiter and two of the semaphore engine must fail.

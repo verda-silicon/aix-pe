@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baseline reproduction of PE-0 (docs/10_baseline_reproduction.md): everything is run, nothing is copied from a record.
 
-    python3 tools/reproduce.py legacy [step ...]     the unchanged aix-arch flow (SV bench, its harness) in this repository, compared with what aix-arch recorded
+    python3 tools/reproduce.py legacy [--pass-only] [step ...]     the unchanged aix-arch flow (SV bench, its harness) in this repository, compared with what aix-arch recorded
                                                      steps: baseline validate regress mutants progress p51_regress ... p524e_mutants phase4   (default: all)
     python3 tools/reproduce.py reference <clone of aix-arch> [step ...]     the same commands in the original repository, and their output against the migrated flow's
     python3 tools/reproduce.py suites [suite ...]    the suites through the C++ harness and the SV bench on the same workload files: baseline regress validate
@@ -90,7 +90,7 @@ def file_diff(name, old, new):
     return ["bytes differ"]
 
 
-def legacy(steps):
+def legacy(steps, pass_only=False):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "legacy_flow.json")
     doc = json.load(open(path)) if os.path.exists(path) else {}
@@ -118,6 +118,11 @@ def legacy(steps):
                        records_with_differences=real, new_files=new, last_lines=r.stdout.strip().splitlines()[-4:], equivalent=(r.returncode == 0 and not real))
         json.dump(doc, open(path, "w"), indent=1)
         print(f"{st:9s} exit {r.returncode}, {doc[st]['seconds']} s, {len(changed)} records rewritten, {len(real)} with differences: {'EQUIVALENT' if doc[st]['equivalent'] else 'CHECK'}  | {doc[st]['last_lines'][-1][:150] if doc[st]['last_lines'] else ''}", flush=True)
+        for k, v in real.items():
+            for x in v[:6]:
+                print(f"     {k}{x[:230]}", flush=True)
+    if pass_only:      # another simulator version than the records': the commands must pass; their records are compared and printed, not required to be equal
+        return 0 if all(doc[s]["exit_code"] == 0 for s in steps) else 1
     return 0 if all(doc[s]["equivalent"] for s in steps) else 1
 
 
@@ -247,4 +252,4 @@ if __name__ == "__main__":
         sys.exit(reference(os.path.abspath(rest[0]), rest[1:] or [k for k in STEPS if k.startswith("p5") or k == "phase4"]))
     if a[0] == "pe_point_model":
         sys.exit(pe_point_model())
-    sys.exit(legacy(rest or list(STEPS)) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs) if a[0] == "suites" else summary())
+    sys.exit(legacy(rest or list(STEPS), pass_only="--pass-only" in a) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs) if a[0] == "suites" else summary())

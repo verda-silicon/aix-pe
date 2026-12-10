@@ -29,6 +29,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | tb_mx, tb_fwd, tb_sem, tb_pe, tb_l0, tb_dma, tb_vs, tb_wb | `sim/sv/*/` | testbench infrastructure (unit benches) | run by the legacy flow | the modules they test | migrated unchanged |
 | regression / experiment harness | `tests/regression/aix_arch/*.py` | testbench infrastructure | re-run here against its own records | the SV benches, the models | migrated unchanged; run through legacy/ |
 | numerics | `model/reference/numerics.py` (aix-arch `model/aixv2/numerics.py`) | analytical or cycle-level model (bit-accurate functional reference) | FUNCTIONAL-SIMULATED; the RTL equals it on every row of every run | - | migrated unchanged |
+| sem_model, fsim (machine, rvv) | `model/reference/sem_model.py, model/reference/fsim/` | analytical or cycle-level model (functional references of the phase-4 benches) | FUNCTIONAL-SIMULATED; the phase-4 RTL equals them in tb_sem and tb_pe (legacy flow) | numerics | migrated unchanged |
 | p522_model, p521_model, l0c, l0s | `model/cycle/*.py` | analytical or cycle-level model | CYCLE-SIMULATED; equal to RTL on the compared events of the suites | numerics | migrated unchanged |
 | L1 memory | - | proposed but not implemented | - | - | PE-8 |
 | DMA engine with an L1 / mesh side, read-out of results | - | proposed but not implemented (only the L0 write side exists) | - | - | PE-1 |

@@ -1,0 +1,13 @@
+workload,config_id,array,profiling,simulated_cycles,sv_bench_seconds,cpp_harness_seconds,cpp_harness_seconds_simulation_only,sv_bench_cycles_per_second,cpp_harness_cycles_per_second,speed_ratio_cpp_over_sv
+r_296e3305b5,fresh_post2__b4x64_d128_q1024_v2_f4_ra0_wa0_i_sh_do,16x16,"full (level 6, per-cycle files)",4516,0.183,0.102,0.053,24678,44275,1.79
+r_296e3305b5,fresh_post2__b4x64_d128_q1024_v2_f4_ra0_wa0_i_sh_do,16x16,off (events and checks only),4516,0.112,0.047,0.035,40321,96085,2.38
+r_c3704f5260,fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,16x16,"full (level 6, per-cycle files)",6356,0.229,0.083,0.071,27755,76578,2.76
+r_c3704f5260,fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,16x16,off (events and checks only),6356,0.126,0.058,0.046,50444,109586,2.17
+r_abc8d19121,t_fresh_post2__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,"full (level 6, per-cycle files)",9755,1.575,1.453,1.304,6194,6714,1.08
+r_abc8d19121,t_fresh_post2__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,off (events and checks only),9755,1.401,1.433,1.271,6963,6807,0.98
+r_f7033f102f,t_fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,"full (level 6, per-cycle files)",12528,1.836,1.719,1.564,6824,7288,1.07
+r_f7033f102f,t_fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,off (events and checks only),12528,1.608,1.684,1.542,7791,7439,0.95
+r_6a9095a781,t_split_post__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,"full (level 6, per-cycle files)",5530,1.078,1.066,0.926,5130,5188,1.01
+r_6a9095a781,t_split_post__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,off (events and checks only),5530,0.952,1.042,0.885,5809,5307,0.91
+r_efdbe4b258,t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,"full (level 6, per-cycle files)",7328,1.254,1.216,1.055,5844,6026,1.03
+r_efdbe4b258,t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,64x64,off (events and checks only),7328,1.112,1.235,1.038,6590,5934,0.9

@@ -67,19 +67,276 @@
    "what": "the six baseline observations: cycle model and SV bench",
    "command": "python3 legacy/tb/p524e1.py baseline",
    "exit_code": 0,
-   "equivalent": true,
+   "equals_the_imported_record": true,
    "records_rewritten": 0,
    "records_with_differences": {},
+   "original_repository_rerun": null,
+   "equivalent": true,
    "result": "t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do           5.2.4e   7134 model   7134 RTL 7134 reproduced 1"
   },
   "validate": {
    "what": "the 88 RTL runs of the phase-5.2.4e.1 validation against the committed predictions",
    "command": "python3 legacy/tb/p524e1.py validate",
    "exit_code": 0,
-   "equivalent": true,
+   "equals_the_imported_record": true,
    "records_rewritten": 2,
    "records_with_differences": {},
+   "original_repository_rerun": null,
+   "equivalent": true,
    "result": "88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only"
+  },
+  "regress": {
+   "what": "8x8 regression: every client, write policy and link model, against the cycle model",
+   "command": "python3 legacy/tb/p524e1.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": null,
+   "equivalent": true,
+   "result": "engine 90 runs 0 failing, model differs on 0 of 70; 58 s"
+  },
+  "mutants": {
+   "what": "seeded RTL bugs of phase 5.2.4e.1",
+   "command": "python3 legacy/tb/p524e1.py mutants",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": null,
+   "equivalent": true,
+   "result": "10 seeded faults, as expected: True; 48 s"
+  },
+  "progress": {
+   "what": "forward-progress runs",
+   "command": "python3 legacy/tb/p524e1.py progress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": null,
+   "equivalent": true,
+   "result": "W3  bound 64:    8 configurations, longest wait result writer   0 DMA  17 vector unit  48  (bound 67: within)"
+  },
+  "p51_regress": {
+   "what": "phase 5.1: engine regression",
+   "command": "python3 legacy/tb/p51.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "90 runs, 0 failing"
+  },
+  "p522_regress": {
+   "what": "phase 5.2.2: feeder regression",
+   "command": "python3 legacy/tb/p522.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 7 s, 0 failing"
+  },
+  "p523_regress": {
+   "what": "phase 5.2.3: L0 unit bench and the engine on every kind of L0",
+   "command": "python3 legacy/tb/p523.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": false,
+   "records_rewritten": 1,
+   "records_with_differences": {
+    "phase5_2_3/rtl_tests.json": [
+     "/regress/engine/tests[133]/cycles: recorded '347', here '335'",
+     "/regress/engine/tests[136]/cycles: recorded '951', here '919'",
+     "/regress/engine/tests[137]/cycles: recorded '708', here '671'",
+     "/regress/engine/tests[138]/cycles: recorded '501', here '485'",
+     "/regress/engine/tests[139]/cycles: recorded '329', here '315'",
+     "/regress/unit/tests[0]/cycles_with_several_banks_written: only in one",
+     "/regress/unit/tests[0]/max_losses_in_a_row_to_other_write_clients: only in one",
+     "/regress/unit/tests[0]/max_write_wait_cycles: only in one",
+     "/regress/unit/tests[0]/same_word_read_write_cycles: recorded '4', here '6'",
+     "/regress/unit/tests[0]/write_write_conflict_cycles: only in one",
+     "/regress/unit/tests[0]/writes: recorded '1201', here '1146'",
+     "/regress/unit/tests[0]/writes_issued: only in one"
+    ]
+   },
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 16 s"
+  },
+  "p523_mutants": {
+   "what": "phase 5.2.3: seeded bugs in the banked L0",
+   "command": "python3 legacy/tb/p523.py mutants",
+   "exit_code": 0,
+   "equals_the_imported_record": false,
+   "records_rewritten": 1,
+   "records_with_differences": {
+    "phase5_2_3/rtl_tests.json": [
+     "/mutants/results[10]: recorded 'mutant [a beat leaves when its words are requested, not when', here 'mutant [a beat leaves when its words are requested, not when'"
+    ]
+   },
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "mutant [the last word of a beat is not read]: detected  (24 unit runs and 5 engine runs fail)"
+  },
+  "p524a_regress": {
+   "what": "phase 5.2.4a: unit benches and the engine with result writeback",
+   "command": "python3 legacy/tb/p524a.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "unit L0 40 runs 0 failing; unit writer 60 runs 0 failing; engine 140 runs 0 failing, model differs on 0 of 104; 26 s"
+  },
+  "p524a_mutants": {
+   "what": "phase 5.2.4a: seeded bugs in the write path",
+   "command": "python3 legacy/tb/p524a.py mutants",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "17 seeded bugs, as expected: True; 57 s"
+  },
+  "p524b_regress": {
+   "what": "phase 5.2.4b: DMA unit bench and the engine with DMA refill",
+   "command": "python3 legacy/tb/p524b.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "unit DMA 45 runs 0 failing; engine 100 runs 0 failing (0 not schedulable: []), model differs on 0 of 72; 15 s"
+  },
+  "p524c_regress": {
+   "what": "phase 5.2.4c: the engine with converter candidates and FIFO depths",
+   "command": "python3 legacy/tb/p524c.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "engine 140 runs 0 failing, model differs on 0 of 104; 5 s"
+  },
+  "p524d_regress": {
+   "what": "phase 5.2.4d: the vector-unit client, unit bench and engine",
+   "command": "python3 legacy/tb/p524d.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "unit 45 runs 0 failing; engine 84 runs (8 with DMA) 0 failing, model differs on 0 of 56; 16 s"
+  },
+  "p524d_mutants": {
+   "what": "phase 5.2.4d: seeded bugs in the client and the read arbitration",
+   "command": "python3 legacy/tb/p524d.py mutants",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "11 seeded bugs and 3 seeded list errors, as expected: True; 62 s"
+  },
+  "p524e_regress": {
+   "what": "phase 5.2.4e: every client with the phase's arbitrations",
+   "command": "python3 legacy/tb/p524e.py regress",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "unit 15 runs 0 failing; engine 76 runs (0 not schedulable) 0 failing, model differs on 0 of 56; 13 s"
+  },
+  "p524e_mutants": {
+   "what": "phase 5.2.4e: seeded bugs in the arbitrations",
+   "command": "python3 legacy/tb/p524e.py mutants",
+   "exit_code": 0,
+   "equals_the_imported_record": false,
+   "records_rewritten": 1,
+   "records_with_differences": {
+    "phase5_2_4e/rtl_tests.json": [
+     "/mutants/found_by_the_cycle_model_comparison: recorded '4', here '3'",
+     "/mutants/results[2]: recorded 'l0_banked.v: FIFO-aware write arbitration with the urgency i', here 'l0_banked.v: FIFO-aware write arbitration with the urgency i'",
+     "/mutants/results[4]: recorded \"l0_banked.v: the wait counter also counts the feeder's own w\", here \"l0_banked.v: the wait counter also counts the feeder's own w\""
+    ]
+   },
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "5 seeded bugs, as expected: True; 34 s"
+  },
+  "phase4": {
+   "what": "phase-4 benches: mx_engine, drain_fwd, sem_engine, pe_top, with their mutation suites",
+   "command": "python3 legacy/tb/regress.py",
+   "exit_code": 0,
+   "equals_the_imported_record": true,
+   "records_rewritten": 0,
+   "records_with_differences": {},
+   "original_repository_rerun": {
+    "exit_code": 0,
+    "identical_to_migrated": true,
+    "differences": {}
+   },
+   "equivalent": true,
+   "result": "ALL PASS"
   }
  }
 }

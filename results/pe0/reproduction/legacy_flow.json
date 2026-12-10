@@ -35,5 +35,285 @@
    "88 RTL runs in 473 s: 88 pass; 86 of 86 equal to the prediction in every compared respect; 2 RTL only"
   ],
   "equivalent": true
+ },
+ "regress": {
+  "command": "python3 legacy/tb/p524e1.py regress",
+  "what": "8x8 regression: every client, write policy and link model, against the cycle model",
+  "exit_code": 0,
+  "seconds": 59,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "engine 90 runs 0 failing, model differs on 0 of 70; 58 s"
+  ],
+  "equivalent": true
+ },
+ "mutants": {
+  "command": "python3 legacy/tb/p524e1.py mutants",
+  "what": "seeded RTL bugs of phase 5.2.4e.1",
+  "exit_code": 0,
+  "seconds": 48,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "l0_ingress.v: acceptance exceeding the physical interface width: function: engine reg1_split__l3_w2_post2: ERROR: cycle 2: the ingress buffer accepted 8 words; offered 16, physical width 2",
+   "l0_ingress.v: data loss during ingress-buffer backpressure: a full buffer accepts: function: engine reg1_fresh__l2_w3_red: ERROR: cycle 3: the ingress buffer holds 4 of 4 words and accepted 4",
+   "operation list: premature result-region release (the release dependencies are dropped): function: ERROR: cycle 152: word 128 of vector-unit operation 0 was written by another client",
+   "10 seeded faults, as expected: True; 48 s"
+  ],
+  "equivalent": true
+ },
+ "progress": {
+  "command": "python3 legacy/tb/p524e1.py progress",
+  "what": "forward-progress runs",
+  "exit_code": 0,
+  "seconds": 0,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "W3  bound  8:   24 configurations, longest wait result writer   2 DMA   8 vector unit   9  (bound 11: within)",
+   "W3  bound 16:  192 configurations, longest wait result writer   2 DMA  16 vector unit  17  (bound 19: within)",
+   "W3  bound 32:   24 configurations, longest wait result writer   0 DMA  19 vector unit  32  (bound 35: within)",
+   "W3  bound 64:    8 configurations, longest wait result writer   0 DMA  17 vector unit  48  (bound 67: within)"
+  ],
+  "equivalent": true
+ },
+ "p51_regress": {
+  "command": "python3 legacy/tb/p51.py regress",
+  "what": "phase 5.1: engine regression",
+  "exit_code": 0,
+  "seconds": 2,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "rect_array                   baseline               PASS  cycles    1978  util 0.110  consistent True",
+   "rect_array                   compute_drain_overlap  PASS  cycles    1887  util 0.115  consistent True",
+   "rect_array                   full_streaming         PASS  cycles    1258  util 0.173  consistent True",
+   "90 runs, 0 failing"
+  ],
+  "equivalent": true
+ },
+ "p522_regress": {
+  "command": "python3 legacy/tb/p522.py regress",
+  "what": "phase 5.2.2: feeder regression",
+  "exit_code": 0,
+  "seconds": 8,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 7 s, 0 failing"
+  ],
+  "equivalent": true
+ },
+ "p523_regress": {
+  "command": "python3 legacy/tb/p523.py regress",
+  "what": "phase 5.2.3: L0 unit bench and the engine on every kind of L0",
+  "exit_code": 0,
+  "seconds": 16,
+  "records_rewritten": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {
+   "phase5_2_3/rtl_tests.json": [
+    "/regress/engine/tests[133]/cycles: recorded '347', here '335'",
+    "/regress/engine/tests[136]/cycles: recorded '951', here '919'",
+    "/regress/engine/tests[137]/cycles: recorded '708', here '671'",
+    "/regress/engine/tests[138]/cycles: recorded '501', here '485'",
+    "/regress/engine/tests[139]/cycles: recorded '329', here '315'",
+    "/regress/unit/tests[0]/cycles_with_several_banks_written: only in one",
+    "/regress/unit/tests[0]/max_losses_in_a_row_to_other_write_clients: only in one",
+    "/regress/unit/tests[0]/max_write_wait_cycles: only in one",
+    "/regress/unit/tests[0]/same_word_read_write_cycles: recorded '4', here '6'",
+    "/regress/unit/tests[0]/write_write_conflict_cycles: only in one",
+    "/regress/unit/tests[0]/writes: recorded '1201', here '1146'",
+    "/regress/unit/tests[0]/writes_issued: only in one"
+   ]
+  },
+  "new_files": [],
+  "last_lines": [
+   "L0 unit bench: 60 runs (12 parameter sets x 5 stimulus settings), 0 failing; 180,000 beats, 347,826 words, 274,083 writes, 5,653 same-word read/write cycles",
+   "engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 16 s"
+  ],
+  "equivalent": false
+ },
+ "p523_mutants": {
+  "command": "python3 legacy/tb/p523.py mutants",
+  "what": "phase 5.2.3: seeded bugs in the banked L0",
+  "exit_code": 0,
+  "seconds": 411,
+  "records_rewritten": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {
+   "phase5_2_3/rtl_tests.json": [
+    "/mutants/results[10]: recorded 'mutant [a beat leaves when its words are requested, not when', here 'mutant [a beat leaves when its words are requested, not when'"
+   ]
+  },
+  "new_files": [],
+  "last_lines": [
+   "mutant [bytes above the beat's length are not zeroed]: detected  (24 unit runs and 0 engine runs fail)",
+   "mutant [a returning word is stored in the oldest slot instead of its own]: detected  (24 unit runs and 4 engine runs fail)",
+   "mutant [the reader announces room when every slot is taken]: detected  (24 unit runs and 3 engine runs fail)",
+   "mutant [the last word of a beat is not read]: detected  (24 unit runs and 5 engine runs fail)"
+  ],
+  "equivalent": false
+ },
+ "p524a_regress": {
+  "command": "python3 legacy/tb/p524a.py regress",
+  "what": "phase 5.2.4a: unit benches and the engine with result writeback",
+  "exit_code": 0,
+  "seconds": 27,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "unit L0 40 runs 0 failing; unit writer 60 runs 0 failing; engine 140 runs 0 failing, model differs on 0 of 104; 26 s"
+  ],
+  "equivalent": true
+ },
+ "p524a_mutants": {
+  "command": "python3 legacy/tb/p524a.py mutants",
+  "what": "phase 5.2.4a: seeded bugs in the write path",
+  "exit_code": 0,
+  "seconds": 57,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "l0_wback.v: the result format of partition 0 is used for both partitions (the benches set both alike in the engine runs; the unit bench sets them independently): detected (tb_wb: ERROR: cycle 9: result write data, lane 0 byte 2)",
+   "l0_wback.v: the first bank of the result group is ignored: detected (tb_wb: ERROR: cycle 6: result word at 128, expected 134)",
+   "l0_wback.v: the destination descriptor is dropped after the first row of a tile: detected (tb_wb: ERROR: cycle 10: row committed with word 0 written 0 times)",
+   "17 seeded bugs, as expected: True; 57 s"
+  ],
+  "equivalent": true
+ },
+ "p524b_regress": {
+  "command": "python3 legacy/tb/p524b.py regress",
+  "what": "phase 5.2.4b: DMA unit bench and the engine with DMA refill",
+  "exit_code": 0,
+  "seconds": 15,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "unit DMA 45 runs 0 failing; engine 100 runs 0 failing (0 not schedulable: []), model differs on 0 of 72; 15 s"
+  ],
+  "equivalent": true
+ },
+ "p524c_regress": {
+  "command": "python3 legacy/tb/p524c.py regress",
+  "what": "phase 5.2.4c: the engine with converter candidates and FIFO depths",
+  "exit_code": 0,
+  "seconds": 5,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "engine 140 runs 0 failing, model differs on 0 of 104; 5 s"
+  ],
+  "equivalent": true
+ },
+ "p524d_regress": {
+  "command": "python3 legacy/tb/p524d.py regress",
+  "what": "phase 5.2.4d: the vector-unit client, unit bench and engine",
+  "exit_code": 0,
+  "seconds": 16,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "unit 45 runs 0 failing; engine 84 runs (8 with DMA) 0 failing, model differs on 0 of 56; 16 s"
+  ],
+  "equivalent": true
+ },
+ "p524d_mutants": {
+  "command": "python3 legacy/tb/p524d.py mutants",
+  "what": "phase 5.2.4d: seeded bugs in the client and the read arbitration",
+  "exit_code": 0,
+  "seconds": 62,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "operation list: the result regions are released without waiting for their operations (the list's D lines are dropped): bench: ERROR: cycle 142: word 224 of vector-unit operation 1 was written by another client",
+   "operation list: an operation's destination is another tile's result region: list check: operation 1 writes word 192, outside the vector regions",
+   "operation list: an operation is listed for a tile other than the one whose commit it waits for: list check: operation 2 reads tile 2 after tile 4",
+   "11 seeded bugs and 3 seeded list errors, as expected: True; 62 s"
+  ],
+  "equivalent": true
+ },
+ "p524e_regress": {
+  "command": "python3 legacy/tb/p524e.py regress",
+  "what": "phase 5.2.4e: every client with the phase's arbitrations",
+  "exit_code": 0,
+  "seconds": 13,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "unit 15 runs 0 failing; engine 76 runs (0 not schedulable) 0 failing, model differs on 0 of 56; 13 s"
+  ],
+  "equivalent": true
+ },
+ "p524e_mutants": {
+  "command": "python3 legacy/tb/p524e.py mutants",
+  "what": "phase 5.2.4e: seeded bugs in the arbitrations",
+  "exit_code": 0,
+  "seconds": 34,
+  "records_rewritten": [
+   "phase5_2_4e/rtl_tests.json"
+  ],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {
+   "phase5_2_4e/rtl_tests.json": [
+    "/mutants/found_by_the_cycle_model_comparison: recorded '4', here '3'",
+    "/mutants/results[2]: recorded 'l0_banked.v: FIFO-aware write arbitration with the urgency i', here 'l0_banked.v: FIFO-aware write arbitration with the urgency i'",
+    "/mutants/results[4]: recorded \"l0_banked.v: the wait counter also counts the feeder's own w\", here \"l0_banked.v: the wait counter also counts the feeder's own w\""
+   ]
+  },
+  "new_files": [],
+  "last_lines": [
+   "l0_banked.v: FIFO-aware write arbitration with the urgency inverted: timing: engine reg_fresh__fifoaware_post passes; against the cycle model: ('cycles', 582, 596)",
+   "l0_banked.v: a bank writes the first lane's word whichever lane was granted: function: engine reg_fresh__bounded3_bin: ERROR: cycle 84: tile 0 row 0 col 0: got 00000000 expected 3ec8f760",
+   "l0_banked.v: the wait counter also counts the feeder's own waits: not detected",
+   "5 seeded bugs, as expected: True; 34 s"
+  ],
+  "equivalent": false
+ },
+ "phase4": {
+  "command": "python3 legacy/tb/regress.py",
+  "what": "phase-4 benches: mx_engine, drain_fwd, sem_engine, pe_top, with their mutation suites",
+  "exit_code": 0,
+  "seconds": 80,
+  "records_rewritten": [],
+  "records_identical_apart_from_host_fields": [],
+  "records_with_differences": {},
+  "new_files": [],
+  "last_lines": [
+   "drain_fwd: PASS, PASS, PASS; mutants all detected",
+   "pe_top: PASS, PASS, PASS, PASS, PASS; mutants all detected",
+   "matrix job cycles vs model: 0 max |diff| over 16 jobs",
+   "ALL PASS"
+  ],
+  "equivalent": true
  }
 }

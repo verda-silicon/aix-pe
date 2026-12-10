@@ -52,11 +52,15 @@ Its build and work directories (`legacy/tb/obj_*`, `legacy/tb/*_work`) are ignor
 | `formal/run.py` | `formal/sem_bmc.py` | testbench infrastructure | `43a83b74d400` |
 | `formal/warb.py` | `formal/warb.py` | testbench infrastructure | `8e9f2eb00af3` |
 | `model/aixv2/__init__.py` | `model/aixv2_init.py` | analytical or cycle-level model | `bc449fc78feb` |
+| `model/aixv2/fsim/__init__.py` | `model/reference/fsim/__init__.py` | analytical or cycle-level model | `bd88c5ef24a3` |
+| `model/aixv2/fsim/machine.py` | `model/reference/fsim/machine.py` | analytical or cycle-level model | `a6b94e3531d2` |
+| `model/aixv2/fsim/rvv.py` | `model/reference/fsim/rvv.py` | analytical or cycle-level model | `6466f178a907` |
 | `model/aixv2/l0c.py` | `model/cycle/l0c.py` | analytical or cycle-level model | `97e38659e645` |
 | `model/aixv2/l0s.py` | `model/cycle/l0s.py` | analytical or cycle-level model | `e5b6207321ca` |
 | `model/aixv2/numerics.py` | `model/reference/numerics.py` | analytical or cycle-level model | `a7db98ded1bb` |
 | `model/aixv2/p521_model.py` | `model/cycle/p521_model.py` | analytical or cycle-level model | `96f81bf9fb5d` |
 | `model/aixv2/p522_model.py` | `model/cycle/p522_model.py` | analytical or cycle-level model | `5b04d32be522` |
+| `model/aixv2/sem_model.py` | `model/reference/sem_model.py` | analytical or cycle-level model | `b06026a9d61e` |
 | `rtl/fwd/drain_fwd.v` | `rtl/epilogue/drain_fwd.v` | validated synthesizable RTL | `dac6668eff33` |
 | `rtl/l0/l0_bank.v` | `rtl/memory/l0_bank.v` | simulation-only behavioral model | `729f74eff8ea` |
 | `rtl/l0/l0_banked.v` | `rtl/memory/l0_banked.v` | validated synthesizable RTL | `3b0a97fcff48` |

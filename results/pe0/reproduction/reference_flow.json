@@ -1,0 +1,170 @@
+{
+ "p51_regress": {
+  "command": "python3 tb/p51.py regress",
+  "what": "phase 5.1: engine regression",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 1,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "90 runs, 0 failing",
+  "identical": true
+ },
+ "p522_regress": {
+  "command": "python3 tb/p522.py regress",
+  "what": "phase 5.2.2: feeder regression",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 110,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "828 runs (23 feeder configurations x 18 workloads x 2 engine configurations) in 109 s, 0 failing",
+  "identical": true
+ },
+ "p523_regress": {
+  "command": "python3 tb/p523.py regress",
+  "what": "phase 5.2.3: L0 unit bench and the engine on every kind of L0",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 95,
+  "files_written_by_the_original": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "files_written_by_the_migrated_flow": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "engine on the banked L0: 180 runs (14 L0 configurations, 7 workloads, M1 and M2), 0 failing; 94 s",
+  "identical": true
+ },
+ "p523_mutants": {
+  "command": "python3 tb/p523.py mutants",
+  "what": "phase 5.2.3: seeded bugs in the banked L0",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 403,
+  "files_written_by_the_original": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "files_written_by_the_migrated_flow": [
+   "phase5_2_3/rtl_tests.json"
+  ],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "mutant [the last word of a beat is not read]: detected  (24 unit runs and 5 engine runs fail)",
+  "identical": true
+ },
+ "p524a_regress": {
+  "command": "python3 tb/p524a.py regress",
+  "what": "phase 5.2.4a: unit benches and the engine with result writeback",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 66,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "unit L0 40 runs 0 failing; unit writer 60 runs 0 failing; engine 140 runs 0 failing, model differs on 0 of 104; 66 s",
+  "identical": true
+ },
+ "p524a_mutants": {
+  "command": "python3 tb/p524a.py mutants",
+  "what": "phase 5.2.4a: seeded bugs in the write path",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 52,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "17 seeded bugs, as expected: True; 51 s",
+  "identical": true
+ },
+ "p524b_regress": {
+  "command": "python3 tb/p524b.py regress",
+  "what": "phase 5.2.4b: DMA unit bench and the engine with DMA refill",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 59,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "unit DMA 45 runs 0 failing; engine 100 runs 0 failing (0 not schedulable: []), model differs on 0 of 72; 59 s",
+  "identical": true
+ },
+ "p524c_regress": {
+  "command": "python3 tb/p524c.py regress",
+  "what": "phase 5.2.4c: the engine with converter candidates and FIFO depths",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 48,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "engine 140 runs 0 failing, model differs on 0 of 104; 47 s",
+  "identical": true
+ },
+ "p524d_regress": {
+  "command": "python3 tb/p524d.py regress",
+  "what": "phase 5.2.4d: the vector-unit client, unit bench and engine",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 82,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "unit 45 runs 0 failing; engine 84 runs (8 with DMA) 0 failing, model differs on 0 of 56; 81 s",
+  "identical": true
+ },
+ "p524d_mutants": {
+  "command": "python3 tb/p524d.py mutants",
+  "what": "phase 5.2.4d: seeded bugs in the client and the read arbitration",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 60,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "11 seeded bugs and 3 seeded list errors, as expected: True; 59 s",
+  "identical": true
+ },
+ "p524e_regress": {
+  "command": "python3 tb/p524e.py regress",
+  "what": "phase 5.2.4e: every client with the phase's arbitrations",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 51,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "unit 15 runs 0 failing; engine 76 runs (0 not schedulable) 0 failing, model differs on 0 of 56; 51 s",
+  "identical": true
+ },
+ "p524e_mutants": {
+  "command": "python3 tb/p524e.py mutants",
+  "what": "phase 5.2.4e: seeded bugs in the arbitrations",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 40,
+  "files_written_by_the_original": [
+   "phase5_2_4e/rtl_tests.json"
+  ],
+  "files_written_by_the_migrated_flow": [
+   "phase5_2_4e/rtl_tests.json"
+  ],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "5 seeded bugs, as expected: True; 40 s",
+  "identical": true
+ },
+ "phase4": {
+  "command": "python3 tb/regress.py",
+  "what": "phase-4 benches: mx_engine, drain_fwd, sem_engine, pe_top, with their mutation suites",
+  "original_repository_commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "exit_code_original": 0,
+  "seconds": 121,
+  "files_written_by_the_original": [],
+  "files_written_by_the_migrated_flow": [],
+  "differences_between_original_and_migrated": {},
+  "last_line_original": "ALL PASS",
+  "identical": true
+ }
+}

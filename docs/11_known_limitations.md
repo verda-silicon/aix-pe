@@ -45,6 +45,19 @@ engine. They are not integrated with each other, deliberately (PE-2, PE-7).
 - Lint is run with the warning classes that the simulation builds of aix-arch switch off (width, unused, unoptimizable-flat and
   others; `tools/lint.py`). The imported RTL was not cleaned to a stricter lint: that would be a source change.
 
+## Limits of the imported flow in this repository
+
+- `tb/p524e1.py earlier` (the wrapper that re-checks earlier phases in aix-arch) is not usable here: it reads records with
+  `git show HEAD:results/phase5_2_4e/...`, and it restores records with `git checkout` on aix-arch paths. Its twelve commands are run
+  directly instead (docs/10); its last part, re-simulating twelve sample runs of phases 5.2.4a to 5.2.4e against their committed
+  per-run summaries, is not repeated (those per-run directories were not imported).
+- The report generators of aix-arch (`*_report.py`) are imported only where the harness imports them; the aix-arch reports themselves
+  are not regenerated here.
+- Result records of aix-arch that are older than the code they describe stay as they are in `results/aix_arch/` (docs/10 lists the
+  ones a re-run differs from). They are expected values only where a re-run reproduces them.
+- Verilator 5.020 (CI) needs `--unroll-count` raised for the 64-row configurations (it rejects non-blocking array writes in loops it
+  does not unroll); the builds and the lint pass it. Routine CI builds 8x8 and 16x16 only; the 64x64 runs are a manual workflow.
+
 ## Quirks kept for identity with the reference
 
 - The cycle-wide `load_cycles`, `load_*_cycles` and `flag_load_port_busy` are 0 with the banked L0 (docs/07). Per-partition counters are exact.

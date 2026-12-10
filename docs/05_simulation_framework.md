@@ -101,7 +101,7 @@ python3 tools/experiment.py <name> <workload> [--waves]      # the artifact set 
 
 Unchanged, two ways in:
 
-- the aix-arch harness itself: `python3 legacy/tb/p524e1.py baseline|validate|regress|mutants|progress|earlier`, `python3 legacy/tb/regress.py`
+- the aix-arch harness itself: `python3 legacy/tb/p524e1.py baseline|validate|regress|mutants|progress`, `python3 legacy/tb/p5*.py regress|mutants`, `python3 legacy/tb/regress.py`
   (Verilator `--binary --timing`, as in aix-arch);
 - `tools/pe_run.py` builds the same bench from a configuration file (`build/<name>/sv/sim`) and runs it on a workload file, which is
   how the two harnesses are given identical stimulus.
