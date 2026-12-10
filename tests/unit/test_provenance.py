@@ -1,0 +1,30 @@
+"""Imported files are the blobs of the recorded aix-arch commit; the RTL of the two tops is closed under the repository."""
+import json, os, re, subprocess, sys
+
+from conftest import ROOT
+
+
+def test_imported_files_are_unmodified():
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "migrate.py"), "check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout
+
+
+def test_every_rtl_file_is_imported_or_declared_new():
+    man = json.load(open(os.path.join(ROOT, "provenance", "manifest.json")))
+    imported = {f["path"] for f in man["files"]}
+    rtl = {os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(os.path.join(ROOT, "rtl")) for f in fs if f.endswith((".v", ".sv"))}
+    assert rtl - imported == {"rtl/matrix_subsystem_top.sv"}
+
+
+def test_no_reference_outside_the_repository_in_the_file_lists():
+    for fl in ("files.f", "files_p4.f"):
+        for l in open(os.path.join(ROOT, "rtl", fl)):
+            if l.strip() and not l.startswith("//"):
+                assert l.startswith("rtl/") and os.path.exists(os.path.join(ROOT, l.strip())), l
+
+
+def test_the_new_top_instantiates_only_imported_modules():
+    top = open(os.path.join(ROOT, "rtl", "matrix_subsystem_top.sv")).read()
+    inst = set(re.findall(r"^\s*(mx_\w+|l0_\w+|drain_fwd)\s+#", top, re.M))
+    assert inst == {"mx_feed", "mx_stream", "l0_banked", "l0_vsyn", "l0_reader", "l0_wback", "l0_dma", "l0_ingress", "drain_fwd"}
+    assert not re.search(r"always\s*@\s*\(posedge clk\)(?![^\n]*bd_we)", top.split("`ifdef PE_SIM_PROBES")[0] + top.split("`ifdef PE_SIM_PROBES")[1].split("`endif")[1])      # no sequential logic of its own outside the probes

@@ -50,15 +50,16 @@ def config_for(hw):
     return p
 
 
-def bdir(cfg, trace=False):
-    return os.path.join(BUILD, GP.load(cfg)["name"] + ("_trace" if trace else ""))
+def bdir(cfg, trace=False, overlay=None):
+    return os.path.join(BUILD, GP.load(cfg)["name"] + ("_trace" if trace else "") + ("_" + os.path.basename(overlay) if overlay else ""))
 
 
-def build_cpp(cfg, trace=False):
-    d = bdir(cfg, trace)
+def build_cpp(cfg, trace=False, overlay=None):
+    """overlay: a directory whose files replace the RTL files of the same name (a seeded bug); built in a directory of its own"""
+    d = bdir(cfg, trace, overlay)
     exe = os.path.join(d, "pe_sim")
     with _lock(d):
-        r = subprocess.run(["cmake", "-S", ROOT, "-B", d, f"-DPE_CONFIG={os.path.abspath(cfg)}", f"-DPE_TRACE={'ON' if trace else 'OFF'}"], capture_output=True, text=True)
+        r = subprocess.run(["cmake", "-S", ROOT, "-B", d, f"-DPE_CONFIG={os.path.abspath(cfg)}", f"-DPE_TRACE={'ON' if trace else 'OFF'}", f"-DPE_OVERLAY={overlay or ''}"], capture_output=True, text=True)
         if r.returncode == 0:
             r = subprocess.run(["cmake", "--build", d, "-j", "8"], capture_output=True, text=True)
         if r.returncode:
@@ -73,15 +74,15 @@ def cpp_command(cfg, trace=False):
            " -f rtl/files.f sim/cpp/pe_sim.cpp -CFLAGS '-std=c++17 -Isim/include -I<gen>' -o pe_sim"
 
 
-def build_sv(cfg):
+def build_sv(cfg, overlay=None):
     """the SV bench sim/sv/mx/tb_mxs.sv on the same hardware point (the reference flow: Verilator --binary --timing)"""
     c = GP.load(cfg)
-    d = os.path.join(bdir(cfg), "sv")
+    d = os.path.join(bdir(cfg, overlay=overlay), "sv")
     exe = os.path.join(d, "sim")
-    srcs = ["sim/sv/mx/tb_mxs.sv"] + rtl_files(top=False)
+    srcs = ["sim/sv/mx/tb_mxs.sv"] + [os.path.join(overlay, os.path.basename(f)) if overlay and os.path.exists(os.path.join(overlay, os.path.basename(f))) else f for f in rtl_files(top=False)]
     with _lock(d):
         stamp = os.path.join(d, "stamp")
-        newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.relpath(cfg, ROOT)])
+        newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.abspath(cfg)])
         if not (os.path.exists(exe) and os.path.exists(stamp) and os.path.getmtime(stamp) >= newest):
             cmd = ["verilator"] + SV_FLAGS + ["-DMXS"] + [f"-G{k}={v}" for k, v in GP.bench_generics(c).items()] + ["--Mdir", d, "--top-module", "tb_mxs"] + srcs + ["-o", "sim"]
             r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -100,10 +101,10 @@ def _parse(stdout):
     return dict(ok="RESULT: PASS" in stdout, cnt=cnt, host=host, errors=[l for l in stdout.splitlines() if l.startswith("ERROR")][:8])
 
 
-def run_cpp(wpath, outdir, profile=None, trace=None, extra=(), cfg=None):
+def run_cpp(wpath, outdir, profile=None, trace=None, extra=(), cfg=None, overlay=None):
     w = WL.load(wpath)
     cfg = cfg or config_for(w["hardware"])
-    exe = build_cpp(cfg, trace=bool(trace))
+    exe = build_cpp(cfg, trace=bool(trace), overlay=overlay)
     os.makedirs(outdir, exist_ok=True)
     plain = wpath
     if wpath.endswith(".gz"):
@@ -116,10 +117,10 @@ def run_cpp(wpath, outdir, profile=None, trace=None, extra=(), cfg=None):
     return res
 
 
-def run_sv(wpath, outdir, cfg=None, overrides=None):
+def run_sv(wpath, outdir, cfg=None, overrides=None, overlay=None):
     w = WL.load(wpath)
     cfg = cfg or config_for(w["hardware"])
-    exe = build_sv(cfg)
+    exe = build_sv(cfg, overlay=overlay)
     os.makedirs(outdir, exist_ok=True)
     opts = dict(w["sim"]["options"], maxcyc=w["sim"]["max_cycles"], **(overrides or {}))
     args = WL.to_legacy(w, os.path.join(outdir, "in"), "w") + [f"+out={os.path.join(outdir, 'sv')}", f"+seed={opts.pop('seed', w['sim']['seed'])}"] + [f"+{k}={v}" for k, v in sorted(opts.items())]
@@ -130,13 +131,13 @@ def run_sv(wpath, outdir, cfg=None, overrides=None):
     return res
 
 
-def diff(wpath, outdir=None, overrides=None, keep=False):
+def diff(wpath, outdir=None, overrides=None, keep=False, overlay=None):
     """both flows on one workload -> dict(equal, differences, ...). Compared: every raw output file byte for byte, every counter, pass / fail."""
     w = WL.load(wpath)
     outdir = outdir or os.path.join(BUILD, "diff", w["id"])
     shutil.rmtree(outdir, ignore_errors=True)
     extra = [x for k, v in (overrides or {}).items() for x in ("--opt", f"{k}={v}")]
-    c, s = run_cpp(wpath, outdir, extra=extra), run_sv(wpath, outdir, overrides=overrides)
+    c, s = run_cpp(wpath, outdir, extra=extra, overlay=overlay), run_sv(wpath, outdir, overrides=overrides, overlay=overlay)
     d = []
     if c["ok"] != s["ok"]:
         d.append(f"result: C++ {'PASS' if c['ok'] else 'FAIL'}, SV {'PASS' if s['ok'] else 'FAIL'}")
@@ -153,7 +154,7 @@ def diff(wpath, outdir=None, overrides=None, keep=False):
                 d.append(f"file .{ext} differs")
     res = dict(id=w["id"], equal=not d, differences=d, cpp_passed=c["ok"], sv_passed=s["ok"], cycles_cpp=c["cnt"].get("cycles"), cycles_sv=s["cnt"].get("cycles"), counters_compared=len(keys), files_compared=files,
                final_memory_mismatches_cpp=c["cnt"].get("l0_image_mismatches"), final_memory_mismatches_sv=s["cnt"].get("l0_image_mismatches"), sim_cycles=c["cnt"].get("sim_cycles"),
-               wall_cpp=c["host"].get("wall_seconds"), wall_cpp_process=c["wall"], wall_sv_process=s["wall"], errors=(c["errors"] + s["errors"])[:4], config=os.path.relpath(c["cfg"], ROOT), outdir=outdir)
+               wall_cpp=c["host"].get("wall_seconds"), wall_cpp_process=c["wall"], wall_sv_process=s["wall"], errors_cpp=len([l for l in c["stdout"].splitlines() if l.startswith("ERROR")]), errors_sv=len([l for l in s["stdout"].splitlines() if l.startswith("ERROR")]), errors=(c["errors"] + s["errors"])[:4], config=os.path.relpath(c["cfg"], ROOT), outdir=outdir)
     if not keep and not d:
         shutil.rmtree(outdir, ignore_errors=True)
     return res
@@ -179,7 +180,8 @@ def suite(name, ids=None, jobs=6, only_cpp=False):
         else:
             r = diff(p)
         r.update(config_id=ent[1], expected_cycles=exp.get(ent[1]), categories=ent[4]["categories"], held_out=ent[4]["held_out"], scale=f"{ent[2].get('R', '')}")
-        r["reproduced"] = bool(r["cpp_passed"] and r["cycles_cpp"] == r["expected_cycles"] and (only_cpp or (r["equal"] and r["sv_passed"] and r["cycles_sv"] == r["expected_cycles"])))
+        want = r["expected_cycles"] if r["expected_cycles"] is not None else r["cycles_cpp"]      # no record (suite pe_point): the two harnesses against each other only
+        r["reproduced"] = bool(r["cpp_passed"] and r["cycles_cpp"] == want and (only_cpp or (r["equal"] and r["sv_passed"] and r["cycles_sv"] == want)))
         return r
 
     with ThreadPoolExecutor(jobs) as ex:

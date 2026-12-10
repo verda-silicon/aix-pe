@@ -1,0 +1,11 @@
+/* A six-cell Liberty file for exercising the Liberty path of synth/run.py (--liberty). NOT a technology: the areas are the
+   gate-equivalent weights of the generic flow (NAND2 and NOR2 1, inverter 0.67, buffer 1.33, flip-flop 5.5); there is no timing and no power. */
+library(generic_test) {
+  cell(INV)   { area : 0.67; pin(A) { direction : input; } pin(Y) { direction : output; function : "!A"; } }
+  cell(BUF)   { area : 1.33; pin(A) { direction : input; } pin(Y) { direction : output; function : "A"; } }
+  cell(NOR2)  { area : 1.0;  pin(A) { direction : input; } pin(B) { direction : input; } pin(Y) { direction : output; function : "!(A|B)"; } }
+  cell(NAND2) { area : 1.0;  pin(A) { direction : input; } pin(B) { direction : input; } pin(Y) { direction : output; function : "!(A&B)"; } }
+  cell(DFF)   { area : 5.5;  ff(IQ, IQN) { clocked_on : "C"; next_state : "D"; } pin(C) { direction : input; clock : true; } pin(D) { direction : input; } pin(Q) { direction : output; function : "IQ"; } }
+  cell(DFFR)  { area : 5.5;  ff(IQ, IQN) { clocked_on : "C"; next_state : "D"; clear : "!RN"; } pin(C) { direction : input; clock : true; } pin(D) { direction : input; } pin(RN) { direction : input; }
+                pin(Q) { direction : output; function : "IQ"; } }
+}

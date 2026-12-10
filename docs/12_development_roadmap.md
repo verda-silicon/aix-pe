@@ -1,0 +1,30 @@
+# 12. Development roadmap (PROPOSED; provisional, subject to architecture review)
+
+Nothing below is implemented or started. PE-0 ends with a review; PE-1 does not begin before it.
+
+| Phase | Subject | Starts from (what exists after PE-0) | First questions |
+|---|---|---|---|
+| **PE-1** | Production-oriented DMA and memory interface | `l0_dma` (L0 write side), `l0_ingress` (flip-flop buffer), a behavioural link | a real source side (L1 / mesh), the read-out direction, descriptor format, the ingress buffer as a memory rather than flip-flops, ready / valid properties |
+| **PE-2** | Integrated streaming matrix PE | `matrix_subsystem_top` driven by a behavioural sequencer | the tile sequencer and operand-context manager as RTL; one top with the streaming engine |
+| **PE-3** | Operand context optimization and persistent K-blocking | two contexts per buffer in `mx_stream`, flip-flop operand buffers | context storage cost, reuse across tiles, K longer than KMAX |
+| **PE-4** | Programmable matrix epilogue | `drain_fwd` with a fixed register | operation set, where it sits relative to the converter and the FIFO |
+| **PE-5** | RVV-compatible general vector unit | `l0_vsyn` (traffic only) | lanes (16 / 32), memory ports, the instruction subset |
+| **PE-6** | Matrix-vector direct forwarding and fusion | the tied-off forward port of `drain_fwd` | forwarding without L0, ordering with writeback |
+| **PE-7** | Command processor, queues, dependency management | `sem_engine` and queues validated with the phase-4 engine | connecting them to the streaming subsystem; forward-progress properties at the system level |
+| **PE-8** | L1 memory subsystem and complete PE workload simulation | nothing (capacity is an assumption) | capacity, ports, the DMA's L1 side; whole-PE workloads |
+| **PE-9** | Hierarchical synthesis, timing-risk analysis, FPGA validation | the generic Yosys flow, the Liberty hook, the `l0_bank` macro boundary | a technology library and SRAM macros; critical paths (converter, arbitration, feeder) |
+| **PE-10** | Multi-PE mesh integration | nothing in this repository | the NoC port, the PE boundary, shared-link bandwidth |
+
+## Recommended next phase
+
+**PE-1**, with one preparatory step taken from PE-2. Reasons, from what PE-0 found rather than from new analysis:
+
+1. The DMA path is the least hardware-like part of the subsystem: everything upstream of `l0_ingress` is a model, and the ingress
+   buffer synthesizes to flip-flops (its storage dominates its gate count, docs/09).
+2. The phase-5.2.4e.1 questions that remain open are on that path (physical link width, buffer placement), and aix-arch recommended,
+   without freezing, W3, eight banks and a 1 KiB buffer; `config/pe.yaml` and the `pe_point` runs now give that point a build and
+   two simulated workloads to start from.
+3. The preparatory step: move the behavioural sequencer's interface to the subsystem behind a documented, versioned boundary before
+   more RTL is attached to it. Today that interface is the port list of `matrix_subsystem_top`.
+
+This is a recommendation for the review, not a decision.

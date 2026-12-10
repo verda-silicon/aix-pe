@@ -1,0 +1,489 @@
+{
+ "evidence": "FORMALLY-VERIFIED where stated; see properties",
+ "tools": {
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "solver": "Z3 version 5.5.0 - 64 bit"
+ },
+ "checks": {
+  "write_arbiter": {
+   "script": "formal/warb.py (unchanged from aix-arch)",
+   "module": "rtl/memory/l0_warb.v",
+   "exit_code": 0,
+   "seconds": 13.4,
+   "assumptions": [
+    "the bank writes in every cycle in which a client asks (a 1R1W bank that accepts every cycle)",
+    "a client that asks keeps asking until it is granted",
+    "priority levels are unconstrained and may change every cycle"
+   ],
+   "properties": [
+    "at most one client selected, and one that asks",
+    "somebody is selected whenever somebody asks",
+    "an age grows by one per waited cycle, does not wrap, and is cleared by a grant",
+    "with a wait bound WBND no age exceeds WBND + NWC - 1"
+   ],
+   "meaning": "bmc PASS: no violation within the depth from reset. induction PASS: the properties hold in every reachable state (a proof for this module under the assumptions, not for the memory system)",
+   "all_as_expected": true,
+   "record": "results/aix_arch/phase5_2_4e_1/forward_progress_formal.json",
+   "same_verdicts_as_aix_arch": true,
+   "results": [
+    {
+     "tag": "l0_warb NWC=3 WBND=4 AGW=4",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 4,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 9,
+     "seconds": 1.2000000000000002,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 9
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=4 WBND=8 AGW=5",
+     "parameters": {
+      "NWC": 4,
+      "PW": 2,
+      "WBND": 8,
+      "AGW": 5
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 14,
+     "seconds": 2.1,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 14
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=4 WBND=16 AGW=8",
+     "parameters": {
+      "NWC": 4,
+      "PW": 2,
+      "WBND": 16,
+      "AGW": 8
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 22,
+     "seconds": 2.9,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 22
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=3 WBND=0 AGW=4",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 0,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 5,
+     "seconds": 0.7,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 5
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=2 WBND=1 AGW=3",
+     "parameters": {
+      "NWC": 2,
+      "PW": 2,
+      "WBND": 1,
+      "AGW": 3
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 5,
+     "seconds": 0.4,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 5
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=4 WBND=1 AGW=4",
+     "parameters": {
+      "NWC": 4,
+      "PW": 2,
+      "WBND": 1,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 7,
+     "seconds": 2.9,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 7
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=3 WBND=4 AGW=4, the bank may not write (no bound claimed)",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 4,
+      "AGW": 4
+     },
+     "bank_always_writes": false,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 9,
+     "seconds": 1.3,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 9
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "l0_warb NWC=2 WBND=1 AGW=3, the bank may not write (no bound claimed)",
+     "parameters": {
+      "NWC": 2,
+      "PW": 2,
+      "WBND": 1,
+      "AGW": 3
+     },
+     "bank_always_writes": false,
+     "bmc": "PASS",
+     "bmc_depth": 40,
+     "induction": "PASS",
+     "induction_k": 5,
+     "seconds": 0.6,
+     "aix_arch": {
+      "bmc": "PASS",
+      "bmc_depth": 40,
+      "induction": "PASS",
+      "induction_k": 5
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: the age of a client is not cleared by its grant (age counter never reset) (must FAIL)",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 4,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "FAIL",
+     "bmc_depth": 40,
+     "induction": null,
+     "induction_k": null,
+     "seconds": 0.1,
+     "aix_arch": {
+      "bmc": "FAIL",
+      "bmc_depth": 40,
+      "induction": null,
+      "induction_k": null
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: the age counter wraps instead of saturating (overflow); checked without the assumption that the bank always writes (must FAIL)",
+     "parameters": {
+      "NWC": 2,
+      "PW": 2,
+      "WBND": 1,
+      "AGW": 3
+     },
+     "bank_always_writes": false,
+     "bmc": "FAIL",
+     "bmc_depth": 40,
+     "induction": null,
+     "induction_k": null,
+     "seconds": 0.1,
+     "aix_arch": {
+      "bmc": "FAIL",
+      "bmc_depth": 40,
+      "induction": null,
+      "induction_k": null
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: among the clients that have waited the bound the first one found wins, not the oldest (must FAIL)",
+     "parameters": {
+      "NWC": 4,
+      "PW": 2,
+      "WBND": 1,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "FAIL",
+     "bmc_depth": 40,
+     "induction": null,
+     "induction_k": null,
+     "seconds": 0.2,
+     "aix_arch": {
+      "bmc": "FAIL",
+      "bmc_depth": 40,
+      "induction": null,
+      "induction_k": null
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: a client that has waited the bound is not promoted (starvation by a higher level) (must FAIL)",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 4,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "FAIL",
+     "bmc_depth": 40,
+     "induction": null,
+     "induction_k": null,
+     "seconds": 0.1,
+     "aix_arch": {
+      "bmc": "FAIL",
+      "bmc_depth": 40,
+      "induction": null,
+      "induction_k": null
+     },
+     "same_verdict_as_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: client 0 is selected whenever it asks, beside the winner (must FAIL)",
+     "parameters": {
+      "NWC": 3,
+      "PW": 2,
+      "WBND": 4,
+      "AGW": 4
+     },
+     "bank_always_writes": true,
+     "bmc": "FAIL",
+     "bmc_depth": 40,
+     "induction": null,
+     "induction_k": null,
+     "seconds": 0.1,
+     "aix_arch": {
+      "bmc": "FAIL",
+      "bmc_depth": 40,
+      "induction": null,
+      "induction_k": null
+     },
+     "same_verdict_as_aix_arch": true
+    }
+   ]
+  },
+  "semaphore_engine": {
+   "script": "formal/sem_bmc.py (unchanged from aix-arch formal/run.py)",
+   "module": "rtl/control/sem_engine.v",
+   "exit_code": 0,
+   "seconds": 411.0,
+   "parameters": {
+    "N": 2,
+    "IDW": 1,
+    "W": 8,
+    "Q": 2,
+    "U": 2,
+    "P": 2,
+    "PW": 2,
+    "PI": 1,
+    "COMBINE": 1,
+    "BANKED": 0
+   },
+   "input_restriction": "Pre and Post counts <= 2, Post count nonzero",
+   "depth_requested": 12,
+   "budget_s": 900,
+   "kind": "bounded model checking only",
+   "record": "results/aix_arch/p4_formal.json",
+   "aix_arch_depth": 12,
+   "same_verdicts_as_aix_arch": true,
+   "results": [
+    {
+     "tag": "sem_engine (design)",
+     "status": "PASS",
+     "depth": 12,
+     "seconds": 148,
+     "detail": "",
+     "aix_arch": {
+      "status": "PASS",
+      "depth": 12
+     },
+     "same_verdict_as_aix_arch": true,
+     "depth_at_least_aix_arch": true
+    },
+    {
+     "tag": "sem_engine banked",
+     "status": "PASS",
+     "depth": 12,
+     "seconds": 158,
+     "detail": "",
+     "aix_arch": {
+      "status": "PASS",
+      "depth": 12
+     },
+     "same_verdict_as_aix_arch": true,
+     "depth_at_least_aix_arch": true
+    },
+    {
+     "tag": "sem_engine no combining",
+     "status": "PASS",
+     "depth": 12,
+     "seconds": 103,
+     "detail": "",
+     "aix_arch": {
+      "status": "PASS",
+      "depth": 12
+     },
+     "same_verdict_as_aix_arch": true,
+     "depth_at_least_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: duplicate consumption (must FAIL)",
+     "status": "FAIL",
+     "depth": 6,
+     "seconds": 1,
+     "detail": "Assert failed in sem_engine: sem_engine.v:128.25-128.65 ($sem_engine.v:128$assert$680)",
+     "aix_arch": {
+      "status": "FAIL",
+      "depth": 6
+     },
+     "same_verdict_as_aix_arch": true,
+     "depth_at_least_aix_arch": true
+    },
+    {
+     "tag": "seeded bug: post / decrement collision (must FAIL)",
+     "status": "FAIL",
+     "depth": 6,
+     "seconds": 0,
+     "detail": "Assert failed in sem_engine: sem_engine.v:133.7-133.67 ($sem_engine.v:133$assert$720)",
+     "aix_arch": {
+      "status": "FAIL",
+      "depth": 6
+     },
+     "same_verdict_as_aix_arch": true,
+     "depth_at_least_aix_arch": true
+    }
+   ]
+  }
+ },
+ "properties": [
+  {
+   "property": "write arbiter: at most one client selected, and one that asks; somebody is selected whenever somebody asks",
+   "module": "l0_warb",
+   "method": "BMC depth 40 + k-induction",
+   "status": "FORMALLY-VERIFIED",
+   "topic": "arbitration safety, legal grants"
+  },
+  {
+   "property": "write arbiter: an age grows by one per waited cycle, does not wrap, is cleared by a grant",
+   "module": "l0_warb",
+   "method": "BMC depth 40 + k-induction",
+   "status": "FORMALLY-VERIFIED",
+   "topic": "arbitration safety"
+  },
+  {
+   "property": "write arbiter: with a wait bound WBND no client waits more than WBND + NWC - 1 cycles",
+   "module": "l0_warb",
+   "method": "BMC depth 40 + k-induction",
+   "status": "FORMALLY-VERIFIED",
+   "assumptions": "the bank writes in every cycle in which a client asks; a client that asks keeps asking; priority levels unconstrained",
+   "topic": "bounded waiting",
+   "limit": "a local bound of one bank's arbiter. Not a bound for a bank that is busy, not a liveness statement for the memory system or the PE"
+  },
+  {
+   "property": "semaphore engine: dependency conservation, no premature issue, no underflow, one update per counter per cycle, post FIFO bound",
+   "module": "sem_engine",
+   "method": "BMC only (bounded; no induction)",
+   "status": "FORMALLY-VERIFIED to the depth reached",
+   "assumptions": "2 semaphores, 2 queues, Pre and Post counts <= 2, Post count nonzero",
+   "topic": "FIFO overflow and underflow, legal grants",
+   "limit": "bounded: holds for every input sequence up to the depth from reset, under the restriction"
+  },
+  {
+   "property": "operand context ownership: no write into a context a tile still reads; accumulator row ownership",
+   "module": "mx_stream / mx_feed",
+   "method": "simulation assertions of both harnesses, every cycle of every run",
+   "status": "RTL-SIMULATED",
+   "topic": "operand context ownership, illegal writes to live contexts"
+  },
+  {
+   "property": "result FIFO and writeback: row order, no row lost or duplicated, every committed row in L0 (final memory comparison)",
+   "module": "drain_fwd / l0_wback",
+   "method": "simulation assertions and end-of-run checks",
+   "status": "RTL-SIMULATED",
+   "topic": "FIFO overflow and underflow, result visibility"
+  },
+  {
+   "property": "no L0 word read and written in the same cycle; no grant without a request; every DMA / vector word written once with the right data",
+   "module": "l0_banked and clients",
+   "method": "simulation assertions",
+   "status": "RTL-SIMULATED",
+   "topic": "arbitration safety, legal grants"
+  },
+  {
+   "property": "ready / valid stability of the subsystem's interfaces",
+   "module": "all",
+   "method": "none",
+   "status": "NOT VERIFIED",
+   "topic": "ready/valid stability",
+   "limit": "no property written yet; the harness holds its own valid signals by construction"
+  },
+  {
+   "property": "read arbitration of l0_banked (alternating / bounded priority): fairness and bound",
+   "module": "l0_banked",
+   "method": "none (simulation only: the bound is observed in the regression)",
+   "status": "NOT VERIFIED formally",
+   "topic": "bounded waiting"
+  },
+  {
+   "property": "deadlock freedom or liveness of the subsystem or of a PE",
+   "module": "-",
+   "method": "none",
+   "status": "NOT VERIFIED",
+   "topic": "system liveness",
+   "limit": "not claimed. Evidence of forward progress is per run: every workload of the suites completes (RTL-SIMULATED)"
+  }
+ ],
+ "all_as_expected": true
+}

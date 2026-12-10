@@ -1,0 +1,66 @@
+# 11. Known limitations and unimplemented hardware
+
+## Hardware that does not exist in this repository
+
+| Not implemented | What stands in its place |
+|---|---|
+| L1 memory | nothing; its capacity is an ASSUMPTION in `config/pe.yaml` |
+| A DMA engine with an L1 or mesh side; reading results out of L0 | `l0_dma` writes words it is handed into L0; the source stream and the schedule come from the harness |
+| The refill link, anything upstream of the ingress buffer | a behavioural link model in the harness (credits, production queue, return latency) |
+| A general vector unit (RVV or otherwise) | `l0_vsyn`, a synthetic memory client: it reads and writes L0 words in the pattern of an operation and computes XOR / NOT / a fill. It executes no vector instruction and has no lanes |
+| A programmable matrix epilogue | `drain_fwd` has a fixed epilogue register; `cfg_op` is tied to 0 in `matrix_subsystem_top` |
+| Matrix-to-vector forwarding | the forward port of `drain_fwd` is tied off (`cfg_fwd = 0`); a row on it is an error in the harness |
+| The tile sequencer and operand-context manager of the streaming engine | behavioural, in C++ (`pe_sim`) and in SV (`tb_mxs`) |
+| A command processor; instruction queues and semaphores for the streaming subsystem | none. `sem_engine` and four queues exist only in the phase-4 `pe_top`, with the phase-4 engine |
+| Persistent K-blocking | none |
+| NoC port, router | none |
+| SRAM macros | `l0_bank` is a behavioural memory; operand buffers and the ingress buffer are flip-flops |
+
+**There is no complete PE.** `matrix_subsystem_top` is the matrix / L0 subsystem; `pe_top` is the phase-4 minimum PE around the older
+engine. They are not integrated with each other, deliberately (PE-2, PE-7).
+
+## Limits of what was verified
+
+- "Validated" means self-checking RTL simulation with seeded bugs. No block has been through timing analysis, a technology
+  synthesis, DFT, or power analysis. Nothing supports 1.5 GHz.
+- Simulation assertions hold for the runs simulated. The only proofs are local: one bank's write arbiter (inductive, under the
+  assumption that the bank writes whenever asked) and the semaphore engine (bounded, restricted inputs). No deadlock freedom or
+  liveness of the subsystem is claimed.
+- Ready / valid stability and the read arbitration's bound have no formal property.
+- The C++ harness covers the configuration of `matrix_subsystem_top`: streaming engine, banked L0, result writeback. It refuses the
+  bench options of the ideal operand source and sink and mid-run reset; the phase-4 engine, runs without writeback and reset recovery
+  are covered only by the SV bench (legacy flow).
+- Equivalence of the two harnesses is shown on the runs of the suites (every output identical) and on three seeded bugs (both fail).
+  The error messages of failing runs are not compared.
+- `matrix_subsystem_top` is new wiring. Its evidence is that equivalence; it has not been reviewed by a second flow such as
+  logic-equivalence checking against the bench's elaborated netlist.
+- The final memory of the SV bench is not dumped (the bench is unchanged): each harness compares its banks with its own expected
+  image, the write streams of the two are identical, and the C++ dump equals the functional reference on the committed workloads
+  whose result the reference defines (not for looping vector lists).
+- The cycle-model adapter runs only workloads that carry the description they were generated from.
+- The functional reference recomputes rows with the accumulation window of the RTL (48 bits, sized for an inner dimension of 128),
+  which does not follow the `KMAX` parameter of reduced-scale builds.
+- `config/pe.yaml` is simulated by two workloads only (suite `pe_point`); it is a candidate point, never a validated design point of
+  aix-arch.
+- Lint is run with the warning classes that the simulation builds of aix-arch switch off (width, unused, unoptimizable-flat and
+  others; `tools/lint.py`). The imported RTL was not cleaned to a stricter lint: that would be a source change.
+
+## Quirks kept for identity with the reference
+
+- The cycle-wide `load_cycles`, `load_*_cycles` and `flag_load_port_busy` are 0 with the banked L0 (docs/07). Per-partition counters are exact.
+- Event and transaction files pad two columns with blanks exactly as the SV bench prints them; readers strip them.
+- The ideal-source counters (`wait_feeder_cycles_*`, `port*_hold_cycles`, ...) exist and are 0.
+
+## Reproducibility limits
+
+- Host timing (benchmark, `summary.json` `host`, `*_host.json`) is not reproducible and is excluded from every comparison.
+- Gate counts depend on the Yosys version; they are compared with the aix-arch records only under the same version.
+- Large artifacts are not committed: generated Verilator C++, executables, waveforms, the raw per-cycle files, the workloads of the
+  full suites (regenerated from seeds), and the Perfetto traces of target-scale runs (`python3 tools/profile_set.py --target`).
+- CI runs the reduced-scale regression and the committed workloads; target-scale runs are a manual workflow and `make reproduce`.
+
+## Carried over from aix-arch, unresolved here
+
+- One seeded bug of phase 5.2.4e is unobservable ("silent"); the pushed phase-5.2.4e files of aix-arch still count it as found
+  (erratum in its phase-5.2.4e.1 record).
+- The discrepancies between the historical analytical record and newer decisions (L1 capacity, DMA bandwidth, read bandwidth): docs/04.

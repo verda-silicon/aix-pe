@@ -1,0 +1,11 @@
+job,top,nand2,inverters,flip_flops,other_cells,depth_nand2,ge_low,ge_high,sram_storage_bits,register_file_bits,flip_flops_logic,ge_low_logic,ge_high_logic,inferred_memories,inferred_memory_bits,input_bits,output_bits,runtime_s,aix_arch_record,identical_to_aix_arch,evidence
+l0_warb_c3,l0_warb,133,124,24,0,28,243,348,0,0,24,243,348,0,0,12,27,0.2,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3,True,SYNTHESIZED (generic gates)
+l0_warb_c3_b16,l0_warb,310,214,24,0,55,391,585,0,0,24,391,585,0,0,12,27,0.2,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3_b16,True,SYNTHESIZED (generic gates)
+l0_warb_c3_b16_a5,l0_warb,239,158,15,0,52,283,427,0,0,15,283,427,0,0,12,18,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c3_b16_a5,True,SYNTHESIZED (generic gates)
+l0_warb_c4,l0_warb,189,173,32,0,36,335,481,0,0,32,335,481,0,0,15,36,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c4,True,SYNTHESIZED (generic gates)
+l0_warb_c4_b16,l0_warb,456,288,32,0,75,550,825,0,0,32,550,825,0,0,15,36,0.5,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c4_b16,True,SYNTHESIZED (generic gates)
+l0_warb_c4_b16_a5,l0_warb,324,188,20,0,65,371,560,0,0,20,371,560,0,0,15,24,0.3,results/aix_arch/phase5_2_4e_1/synth.json arbiter.c4_b16_a5,True,SYNTHESIZED (generic gates)
+l0_ingress_q16_i4,l0_ingress,137562,15131,8205,0,38,129235,192827,0,8192,13,92371,147771,1,8192,2059,2064,6.2,results/aix_arch/phase5_2_4e_1/synth.json ingress.q16_i4,True,SYNTHESIZED (generic gates)
+l0_ingress_q16_i1,l0_ingress,63628,7498,8205,0,23,79830,113779,0,8192,13,42966,68723,1,8192,519,2062,5.1,results/aix_arch/phase5_2_4e_1/synth.json ingress.q16_i1,True,SYNTHESIZED (generic gates)
+l0_banked_b4x64_w0,l0_banked,162423,40090,10332,0,75,164796,246109,8192,0,2140,127932,201053,4,8192,7061,5230,103.4,results/aix_arch/phase5_2_4e_1/synth.json banked.b4x64_w0,True,SYNTHESIZED (generic gates)
+l0_banked_b4x64_w3,l0_banked,164254,51083,10428,0,118,170976,255834,8192,0,2236,134112,210778,4,8192,7061,5230,105.9,results/aix_arch/phase5_2_4e_1/synth.json banked.b4x64_w3,True,SYNTHESIZED (generic gates)

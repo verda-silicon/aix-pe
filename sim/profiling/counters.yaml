@@ -1,0 +1,72 @@
+# Counter catalog (docs/07_performance_counters.md). Every counter pe_sim prints matches exactly one entry (tests/unit/test_counters.py).
+#
+# NONE of these is a hardware counter: the RTL has no performance-counter registers. Each is counted by the simulation harness,
+# once per clock cycle, and `source` says from what:
+#   rtl-signal     an output of an RTL module, sampled at the clock edge (the harness adds nothing but the sum)
+#   rtl-handshake  a valid / ready (request / grant) pair of an RTL interface
+#   probe          engine-internal signals reached through simulation-only probes (PE_SIM_PROBES; not part of the hardware interface)
+#   harness        the harness's own state: the sequencer, DMA scheduler, link model and checker that stand for PE parts without RTL
+# A cycle is counted at the rising edge that ends it; counting starts with the first edge after reset and, unless stated, stops when the run ends.
+# `p<0|1>` is the partition (FULL tiles are partition 0), `c<n>` a write client in priority order (result writer, DMA, vector client, external writer).
+- {pattern: "cycles", group: matrix, source: harness, unit: cycles, definition: "cycle of the last tile commit (the last result row of the last tile accepted by L0): the run length every comparison uses"}
+- {pattern: "sim_cycles", group: control, source: harness, unit: cycles, definition: "cycles simulated until the subsystem was idle (includes vector operations and drain after the last commit)"}
+- {pattern: "tiles", group: matrix, source: harness, unit: tiles, definition: "tiles whose every result row was committed to L0"}
+- {pattern: "resets", group: control, source: harness, unit: count, definition: "mid-run resets (always 0: not supported with result writeback)"}
+- {pattern: "cls_p[01]_[A-Z_]+", group: matrix, source: probe, unit: cycles, definition: "cycles of the partition in each primary state; exactly one state per cycle: COMPUTE = at least one useful product, otherwise the reason there is none"}
+- {pattern: "cls2_p[01]_[A-Z0-9_]+", group: matrix, source: probe, unit: cycles, definition: "the same classification with the waits split by cause (operand source, feeder write, L0 response, DMA)"}
+- {pattern: "macs_p[01]", group: matrix, source: probe, unit: products, definition: "useful MAC operations: cell-cycles in which a product of a tile's m x k x n volume was accumulated (enabled cell, column < n)"}
+- {pattern: "mac_cells_max", group: matrix, source: probe, unit: cells, definition: "most cells doing a useful product in one cycle"}
+- {pattern: "compute_cycles(_p[01])?", group: matrix, source: probe, unit: cycles, definition: "cycles with at least one useful product"}
+- {pattern: "drain_cycles(_p[01])?", group: result, source: rtl-handshake, unit: cycles, definition: "cycles in which the converter passed an accumulator row to the result FIFO (out_valid and out_ready)"}
+- {pattern: "compute_drain_cycles(_p[01])?", group: result, source: probe, unit: cycles, definition: "cycles with both a useful product and a drained row"}
+- {pattern: "next_tile_(load_)?compute_drain_cycles_p[01]", group: result, source: probe, unit: cycles, definition: "drain cycles in which another tile of the partition computes (and loads)"}
+- {pattern: "load_cycles_p[01]", group: operand, source: rtl-handshake, unit: cycles, definition: "cycles in which a beat of the partition's operands was handed from an L0 reader to the feeder (ld_valid and ld_ready)"}
+- {pattern: "load_compute(_drain)?_cycles_p[01]", group: operand, source: probe, unit: cycles, definition: "load cycles that are also compute (and drain) cycles of the partition"}
+- {pattern: "load_cycles|load_compute_cycles|load_drain_cycles|load_compute_drain_cycles|flag_load_port_busy", group: operand, source: harness, unit: cycles,
+   definition: "KNOWN TO BE 0 with the banked L0: the bench samples its cycle-wide load flag before it observes the beats of the cycle. Kept for identity with the SV bench; use the per-partition counters"}
+- {pattern: "writeback_cycles", group: result, source: rtl-handshake, unit: cycles, definition: "cycles in which the result FIFO handed a row to the result writer"}
+- {pattern: "acc_rows_(sum|max)_p[01]", group: result, source: probe, unit: rows, definition: "accumulator rows holding products not yet drained: sum over cycles, maximum"}
+- {pattern: "flag_(?!load_port_busy)[a-z0-9_]+", group: control, source: probe, unit: cycles, definition: "cycles with the named condition (several may hold in one cycle)"}
+- {pattern: "fifo_level_(sum|max)", group: result, source: rtl-signal, unit: rows, definition: "result FIFO occupancy (drain_fwd level): sum over cycles, maximum"}
+- {pattern: "fifo_(full|empty)_cycles", group: result, source: rtl-signal, unit: cycles, definition: "cycles with the result FIFO full / empty"}
+- {pattern: "operand_ctx_(sum|max)", group: operand, source: harness, unit: contexts, definition: "operand contexts claimed by the sequencer or in use by the engine (a_use / b_use): sum over cycles, maximum (of 4 A + 4 B)"}
+- {pattern: "operand_ctx_(wait|empty)_cycles", group: operand, source: harness, unit: cycles, definition: "cycles in which a tile waited for a free operand context / no context was occupied"}
+- {pattern: "bytes_loaded|bytes_load_peak", group: operand, source: harness, unit: bytes, definition: "operand payload requested from L0 (total, largest beat)"}
+- {pattern: "bytes_reused", group: operand, source: harness, unit: bytes, definition: "operand payload a tile found already in an operand context (not loaded again)"}
+- {pattern: "bytes_acc_drained", group: result, source: harness, unit: bytes, definition: "accumulator state drained (6 bytes per element)"}
+- {pattern: "bytes_result|bytes_result_peak", group: result, source: harness, unit: bytes, definition: "binary32 result bytes handed to the result writer (total, largest row)"}
+- {pattern: "req_(cycles|bytes)_p[01]_[AB]", group: operand, source: harness, unit: "cycles / bytes", definition: "cycles (and bytes) for which the partition had an operand beat to request"}
+- {pattern: "acc_bytes_p[01]_[AB]|txn_p[01]_[AB]|transactions", group: operand, source: rtl-handshake, unit: "bytes / beats", definition: "operand payload and beats accepted by the feeder"}
+- {pattern: "wait_port_cycles_p[01]|wait_gap_cycles_p[01]", group: operand, source: harness, unit: cycles, definition: "cycles a pending beat waited for the shared load port / the configured gap"}
+- {pattern: "wait_source_cycles_p[01]", group: operand, source: rtl-signal, unit: cycles, definition: "cycles a beat could not be requested because every assembly slot of the L0 reader was taken (d_ready_nxt low)"}
+- {pattern: "wait_feeder_cycles_p[01]|wait_landing_cycles_p[01]|port[01]_hold_cycles", group: operand, source: harness, unit: cycles, definition: "waits of the ideal-source path of the SV bench; 0 with the banked L0"}
+- {pattern: "frozen_cycles_p[01]|frozen_row_conflict_cycles_p[01]", group: matrix, source: probe, unit: cycles, definition: "cycles with products in flight and the partition's enable low (/ because of an accumulator row conflict)"}
+- {pattern: "operand_starved_cycles_p[01]", group: operand, source: harness, unit: cycles, definition: "cycles the partition had no useful product because operands were not there (any operand wait state)"}
+- {pattern: "drain_valid_cycles|drain_fire_cycles", group: result, source: rtl-handshake, unit: cycles, definition: "cycles with a final accumulator row offered / accepted; the difference is the drain stall"}
+- {pattern: "writeback_valid_cycles|sink_ready_cycles", group: result, source: rtl-handshake, unit: cycles, definition: "cycles the FIFO offered a row / the result writer could take one"}
+- {pattern: "port[01]_(beats|physical_bytes|payload_bytes)", group: operand, source: rtl-handshake, unit: "beats / bytes", definition: "beats on a load port; bytes of the bus (2 x BW per beat) and of payload"}
+- {pattern: "staging[01]_busy_cycles", group: operand, source: rtl-signal, unit: cycles, definition: "cycles the feeder held staged B rows (b_pend)"}
+- {pattern: "l0_bank[0-9]+_(reads|writes)", group: memory, source: rtl-signal, unit: words, definition: "accesses of the bank (b_rd / b_wr: one word per cycle at most)"}
+- {pattern: "l0_bank[0-9]+_conflict_cycles", group: memory, source: rtl-signal, unit: cycles, definition: "cycles in which a read request for the bank was not granted (b_conf)"}
+- {pattern: "l0_bank[0-9]+_ww_conflict_cycles", group: memory, source: rtl-signal, unit: cycles, definition: "cycles in which a write request for the bank was not granted (b_wwc)"}
+- {pattern: "l0_reader[01]_(stall_cycles|slots_sum|slots_max|descriptors)", group: memory, source: rtl-signal, unit: "cycles / slots / beats", definition: "L0 reader: stalled cycles, assembly slots in use, beat descriptors issued"}
+- {pattern: "wait_l0_cycles_p[01]", group: operand, source: harness, unit: cycles, definition: "cycles a tile with every beat requested waited for the last beats to come out of L0"}
+- {pattern: "l0_write_(words|wait_cycles|bytes)|bg_payload_bytes", group: memory, source: rtl-handshake, unit: "words / cycles / bytes", definition: "external (background) write client: words granted, lane-cycles waited"}
+- {pattern: "l0_image_mismatches", group: memory, source: harness, unit: words, definition: "L0 words that differ at the end from the expected contents (preload + every accepted write); 0 in a passing run"}
+- {pattern: "wwait_c[0-9]_(max|sum|h[0-8])", group: memory, source: rtl-handshake, unit: cycles, definition: "wait of write client c at a bank from request to grant: maximum, sum, histogram with edges 0, 1, 2, 4, 8, 16, 32, 64, more"}
+- {pattern: "wbk_[a-z_]+|write_transactions", group: result, source: rtl-handshake, unit: "rows / words / bytes / cycles", definition: "result writer l0_wback: rows committed, words and bytes written, lane-cycles waited, cycles busy / blocked / holding the FIFO"}
+- {pattern: "wait_dependency_cycles_p[01]", group: control, source: harness, unit: cycles, definition: "cycles the next tile waited because an operand is a result that is not committed yet (dependency stall)"}
+- {pattern: "wait_converter_slot_cycles_p[01]", group: control, source: harness, unit: cycles, definition: "cycles a SPLIT tile was held back by the contention-aware issue policy (+cvpol)"}
+- {pattern: "dma_(transfers|words|physical_bytes|payload_bytes|words_taken|scheduled_transfers|initial_resident_bytes)", group: memory, source: rtl-handshake, unit: "transfers / words / bytes", definition: "DMA l0_dma: transfers completed, words written to L0, words taken from its source"}
+- {pattern: "dma_(lane_wait|busy)_cycles", group: memory, source: rtl-handshake, unit: cycles, definition: "DMA: lane-cycles a word waited for its bank grant; cycles with a transfer in progress"}
+- {pattern: "dma_(link_limited|no_region)_cycles", group: memory, source: harness, unit: cycles, definition: "cycles the link model offered fewer words than the DMA could take / the next transfer's region was not free yet"}
+- {pattern: "resident_bytes_(sum|max)", group: memory, source: harness, unit: bytes, definition: "operand blocks resident in L0 (sum over cycles, maximum)"}
+- {pattern: "wait_dma_cycles_p[01]", group: control, source: harness, unit: cycles, definition: "cycles the next tile waited for an operand block to arrive in L0"}
+- {pattern: "dma_ingress_millibytes_(max|sum)", group: memory, source: harness, unit: "bytes / 1000", definition: "credit of the abstract link (INGQ = 0): what the link has ready, the occupancy of an ingress buffer that is not RTL"}
+- {pattern: "link_words_(offered|accepted|sent)|link_backpressure_cycles", group: memory, source: rtl-handshake, unit: "words / cycles", definition: "physical link into l0_ingress: words offered and accepted, cycles with words refused"}
+- {pattern: "ingress_(full|empty)_cycles|ingress_level_(sum|max|h[0-5])|dma_busy_ingress_empty_cycles", group: memory, source: rtl-signal, unit: "cycles / words", definition: "ingress buffer occupancy (l0_ingress level), up to the last commit: full, empty, sum, maximum, histogram (empty, <= 1/4, <= 1/2, <= 3/4, < full, full)"}
+- {pattern: "link_credit_starved_cycles|upstream_production_stalled_cycles|upstream_queue_max", group: memory, source: harness, unit: "cycles / words", definition: "upstream side of the link model (credits, production queue); not RTL"}
+- {pattern: "gvu_[a-z0-9_]+", group: vector, source: rtl-handshake, unit: "operations / words / cycles", definition: "synthetic vector-unit client l0_vsyn: operations done, words read and written, lane-cycles waited, latency from eligibility to done"}
+- {pattern: "wait_gvu_cycles_p[01]", group: control, source: harness, unit: cycles, definition: "cycles the next tile waited for a vector operation it depends on"}
+- {pattern: "same_cycle_read_write_hazards", group: memory, source: rtl-handshake, unit: count, definition: "a word read and written in the same cycle by any two clients; 0 in a passing run"}
+- {pattern: "a_buffer_writes|b_buffer_rows_written", group: operand, source: rtl-signal, unit: "segments / rows", definition: "operand buffer writes by the feeder (wa_valid / wb_valid)"}

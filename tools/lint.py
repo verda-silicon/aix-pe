@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Verilator lint of the RTL tops for every configuration: `make lint`.
+
+matrix_subsystem_top with each config/*.yaml (with and without the simulation probes) and the phase-4 pe_top. The warning classes that the
+simulation builds switch off (as aix-arch does) are switched off here too; anything else, and any error, fails.
+"""
+import glob, os, subprocess, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(__file__))
+import gen_params as GP  # noqa: E402
+
+OFF = ["-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-UNUSED", "-Wno-CASEINCOMPLETE", "-Wno-MULTIDRIVEN", "-Wno-BLKSEQ", "-Wno-DECLFILENAME", "-Wno-PINCONNECTEMPTY", "-Wno-GENUNNAMED", "-Wno-VARHIDDEN", "-Wno-UNDRIVEN",
+       "-Wno-PINMISSING", "-Wno-SYNCASYNCNET", "-Wno-WIDTHEXPAND", "-Wno-WIDTHTRUNC", "-Wno-ASCRANGE", "-Wno-TIMESCALEMOD", "-Wno-EOFNEWLINE", "-Wno-UNSIGNED", "-Wno-CMPCONST", "-Wno-SELRANGE", "-Wno-LATCH"]
+
+
+def lint(top, files, generics, defines=()):
+    cmd = ["verilator", "--lint-only", "-Wall"] + OFF + list(defines) + [f"-G{k}={v}" for k, v in generics.items()] + ["--top-module", top, "-f", files]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    msgs = [l for l in r.stderr.splitlines() if l.startswith("%")]
+    return r.returncode, msgs
+
+
+def main():
+    bad = 0
+    for p in sorted(glob.glob(os.path.join(ROOT, "config", "*.yaml"))):
+        if p.endswith("schema.yaml"):
+            continue
+        c = GP.load(p)
+        for d in ((), ("-DPE_SIM_PROBES",)):
+            rc, msgs = lint("matrix_subsystem_top", "rtl/files.f", GP.generics(c), d)
+            print(f"matrix_subsystem_top {c['name']:16s} {'probes' if d else 'hardware':8s}: {'clean' if not rc and not msgs else 'FAIL'}")
+            bad += bool(rc or msgs)
+            for m in msgs[:8]:
+                print("   ", m)
+    rc, msgs = lint("pe_top", "rtl/files_p4.f", {})
+    print(f"pe_top (phase 4)                          : {'clean' if not rc and not msgs else 'FAIL'}")
+    bad += bool(rc or msgs)
+    for m in msgs[:8]:
+        print("   ", m)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

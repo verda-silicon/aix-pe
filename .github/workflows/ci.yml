@@ -1,0 +1,80 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target_scale:
+        description: "also run the baseline suite with the 64x64 runs (long)"
+        type: boolean
+        default: false
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PIP_PKGS: numpy pyyaml pytest
+jobs:
+  lint-unit:
+    name: RTL lint, provenance, unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: verilator --version && cmake --version | head -1 && python3 --version
+      - run: make provenance
+      - run: make lint
+      - run: make unit
+  cpp-build:
+    name: C++ simulator build and run
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: make build CONFIG=config/baseline.yaml
+      - run: make build CONFIG=config/dev.yaml
+      - run: make build CONFIG=config/baseline.yaml TRACE=1
+      - run: build/baseline/pe_sim --version
+      - name: run the 16x16 baseline workload on the standalone executable
+        run: |
+          gunzip -c tests/workloads/baseline_16x16_full_fresh_binary_d128.json.gz > /tmp/w.json
+          build/baseline/pe_sim --config config/baseline.yaml --workload /tmp/w.json --seed 1 --max-cycles 1000000 --profile --out /tmp/out | grep -v '^CNT' | tee /tmp/log
+          grep -q 'RESULT: PASS' /tmp/log && grep -q '4385 cycles' /tmp/log
+  integration:
+    name: differential tests (C++ harness, SV bench, models), profiling, seeded bugs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: python3 -m pytest tests/integration -q -x
+      - run: df -h . | tail -1
+  regress:
+    name: reduced-scale RTL regression (8x8, both harnesses) and phase-4 benches
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: python3 tools/reproduce.py suites regress --jobs 4
+      - run: git diff --stat --exit-code -- results/pe0/reproduction/regress.csv
+      - run: rm -rf build && python3 tools/reproduce.py legacy phase4
+      - run: df -h . | tail -1
+  synth-formal:
+    name: synthesis smoke and formal checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - run: pip install --break-system-packages $PIP_PKGS || pip install $PIP_PKGS
+      - run: yosys -V && z3 --version
+      - run: python3 synth/run.py --group smoke --out build/synth_ci
+      - run: python3 synth/run.py --liberty synth/lib/generic_test.lib l0_warb_c3_b16 --out build/synth_ci
+      - run: python3 formal/run.py --quick --out build/formal_ci
+  target-scale:
+    name: baseline suite with the 64x64 runs (manual)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_scale }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: python3 tools/reproduce.py suites baseline --jobs 2
+      - run: git diff --stat --exit-code -- results/pe0/reproduction/baseline.csv

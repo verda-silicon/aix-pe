@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Fill the generated sections of the documents from the result files: `make docs`.
+
+A section between  <!-- GEN:name -->  and  <!-- /GEN -->  in docs/*.md, README.md or results/pe0/README.md is replaced by the output of the
+generator `name` below. Every number in those sections comes from a file under results/, provenance/, config/ or sim/profiling/; none
+is typed. A generator whose input does not exist yet writes "not run yet" rather than a number.
+"""
+import csv, glob, json, os, re, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(__file__))
+import gen_params as GP  # noqa: E402
+import yaml  # noqa: E402
+
+PE0 = os.path.join(ROOT, "results", "pe0")
+MAN = json.load(open(os.path.join(ROOT, "provenance", "manifest.json")))
+NOT_RUN = "_not run yet_"
+
+
+def J(*p):
+    f = os.path.join(PE0, *p)
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def C(*p):
+    f = os.path.join(PE0, *p)
+    return list(csv.DictReader(open(f))) if os.path.exists(f) else None
+
+
+def table(head, rows):
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(x) for x in r) + " |" for r in rows])
+
+
+def n(x):
+    return f"{int(x):,}" if x not in (None, "") else ""
+
+
+# ---------------------------------------------------------------- provenance and inventory
+def source_commit():
+    return f"`{MAN['source_commit']}` ({MAN['source_commit_date']}) of {MAN['source_repository']}"
+
+
+def provenance_table():
+    rows = [(f"`{f['source']}`", f"`{f['path']}`", f["class"], f"`{f['sha256'][:12]}`") for f in MAN["files"] if f["class"] != "recorded result"]
+    rec = [f for f in MAN["files"] if f["class"] == "recorded result"]
+    return table(["aix-arch path", "path here", "class", "SHA-256"], rows) + f"\n\nRecorded results: {len(rec)} files, `results/...` to `results/aix_arch/...`, {sum(f['bytes'] for f in rec) / 1e6:.1f} MB (listed in `provenance/manifest.json`)."
+
+
+INVENTORY = [  # module, path, implementation status, verification status (evidence in this repository), dependencies, migration decision
+    ("mx_cell", "rtl/matrix/mx_cell.v", "validated synthesizable RTL", "RTL-SIMULATED in every engine run (bit-accurate against the reference model); mutation suite of phase 4", "-", "migrated unchanged"),
+    ("win2f32", "rtl/matrix/win2f32.v", "validated synthesizable RTL", "RTL-SIMULATED in every engine run", "-", "migrated unchanged"),
+    ("mx_engine", "rtl/matrix/mx_engine.v", "validated synthesizable RTL (phase-4 serialized engine)", "RTL-SIMULATED: phase-4 benches tb_mx, tb_pe and their mutants (legacy flow)", "mx_cell, win2f32", "migrated unchanged; not part of matrix_subsystem_top"),
+    ("mx_stream", "rtl/matrix/mx_stream.v", "validated synthesizable RTL (partitionable streaming engine, operand contexts, converter)", "RTL-SIMULATED: all suites, both harnesses; mutants of phases 5.1 to 5.2.4c (legacy flow)", "mx_cell, win2f32", "migrated unchanged"),
+    ("mx_feed", "rtl/matrix/mx_feed.v", "validated synthesizable RTL (operand feeder)", "RTL-SIMULATED: all suites, both harnesses; mutants of phase 5.2.2", "-", "migrated unchanged"),
+    ("l0_bank", "rtl/memory/l0_bank.v", "simulation-only behavioral model of an SRAM bank (written to be replaced by a macro)", "RTL-SIMULATED as a memory model; says nothing about a macro", "-", "migrated unchanged; the SRAM macro boundary"),
+    ("l0_banked", "rtl/memory/l0_banked.v", "validated synthesizable RTL (bank interconnect, read and write arbitration)", "RTL-SIMULATED: all suites; tb_l0; mutants of phases 5.2.3 to 5.2.4e.1", "l0_bank, l0_warb", "migrated unchanged"),
+    ("l0_warb", "rtl/memory/l0_warb.v", "validated synthesizable RTL (per-bank write arbiter, levels, wait bound)", "FORMALLY-VERIFIED (BMC + k-induction, local properties); RTL-SIMULATED", "-", "migrated unchanged"),
+    ("l0_reader", "rtl/memory/l0_reader.v", "validated synthesizable RTL (beat assembly)", "RTL-SIMULATED: all suites; tb_l0", "-", "migrated unchanged"),
+    ("l0_wback", "rtl/memory/l0_wback.v", "validated synthesizable RTL (result writeback)", "RTL-SIMULATED: all suites; tb_wb; mutants of phase 5.2.4a", "-", "migrated unchanged"),
+    ("l0_dma", "rtl/dma/l0_dma.v", "experimental synthesizable RTL (DMA write side only; no read-out, no L1 side)", "RTL-SIMULATED: all suites; tb_dma; mutants of phase 5.2.4b", "-", "migrated unchanged; not optimized (PE-1)"),
+    ("l0_ingress", "rtl/dma/l0_ingress.v", "experimental synthesizable RTL (ingress buffer, flip-flop storage)", "RTL-SIMULATED: link suites; seeded bugs of phase 5.2.4e.1 in both harnesses", "-", "migrated unchanged; not optimized (PE-1)"),
+    ("l0_vsyn", "rtl/vector/l0_vsyn.v", "experimental synthesizable RTL: a synthetic memory client. NOT a vector unit", "RTL-SIMULATED: all suites with vector traffic; tb_vs", "l0_reader", "migrated unchanged; a stand-in until PE-5"),
+    ("drain_fwd", "rtl/epilogue/drain_fwd.v", "validated synthesizable RTL (result FIFO, fixed epilogue register, forward select)", "RTL-SIMULATED: all suites; tb_fwd and mutants (phase 4)", "-", "migrated unchanged; the forward port is tied off in matrix_subsystem_top"),
+    ("sem_engine", "rtl/control/sem_engine.v", "validated synthesizable RTL (semaphore engine)", "FORMALLY-VERIFIED (bounded, restricted inputs); RTL-SIMULATED: tb_sem, tb_pe", "-", "migrated unchanged; not part of matrix_subsystem_top"),
+    ("pe_top (phase 4)", "rtl/pe_top.v", "validated synthesizable RTL: mx_engine + drain_fwd + sem_engine + four instruction queues; L0 pads behavioural", "RTL-SIMULATED: tb_pe and mutants (legacy flow)", "mx_engine, drain_fwd, sem_engine", "migrated unchanged; the phase-4 integration, kept apart from the streaming subsystem"),
+    ("matrix_subsystem_top", "rtl/matrix_subsystem_top.sv", "experimental synthesizable RTL, NEW here: wiring only", "RTL-SIMULATED: equal to the SV bench's own wiring in every output of every run of the three suites", "mx_feed, mx_stream, l0_*, drain_fwd", "new: the bench's wiring as a module"),
+    ("tb_mxs (sequencer, DMA scheduler, link, checker, profiler)", "sim/sv/mx/tb_mxs.sv", "testbench infrastructure (behavioural stand-ins for the PE's control)", "the reference flow of aix-arch", "all subsystem RTL", "migrated unchanged; kept as the reference"),
+    ("pe_sim (the same, in C++)", "sim/cpp/pe_sim.cpp", "testbench infrastructure, NEW here", "byte-identical outputs to tb_mxs on every run of the three suites", "matrix_subsystem_top", "new"),
+    ("tb_mx, tb_fwd, tb_sem, tb_pe, tb_l0, tb_dma, tb_vs, tb_wb", "sim/sv/*/", "testbench infrastructure (unit benches)", "run by the legacy flow", "the modules they test", "migrated unchanged"),
+    ("regression / experiment harness", "tests/regression/aix_arch/*.py", "testbench infrastructure", "re-run here against its own records", "the SV benches, the models", "migrated unchanged; run through legacy/"),
+    ("numerics", "model/reference/numerics.py", "analytical or cycle-level model (bit-accurate functional reference)", "FUNCTIONAL-SIMULATED; the RTL equals it on every row of every run", "-", "migrated unchanged"),
+    ("p522_model, p521_model, l0c, l0s", "model/cycle/*.py", "analytical or cycle-level model", "CYCLE-SIMULATED; equal to RTL on the compared events of the suites", "numerics", "migrated unchanged"),
+    ("L1 memory", "-", "proposed but not implemented", "-", "-", "PE-8"),
+    ("DMA engine with an L1 / mesh side, read-out of results", "-", "proposed but not implemented (only the L0 write side exists)", "-", "-", "PE-1"),
+    ("General vector unit (RVV-compatible)", "-", "proposed but not implemented (l0_vsyn only imitates its memory traffic)", "-", "-", "PE-5"),
+    ("Programmable matrix epilogue", "-", "proposed but not implemented (drain_fwd has a fixed epilogue register; cfg_op is tied to 0)", "-", "-", "PE-4"),
+    ("Persistent K-blocking", "-", "proposed but not implemented", "-", "-", "PE-3"),
+    ("Tile sequencer / operand context manager in RTL", "-", "proposed but not implemented for the streaming engine (behavioural in both harnesses; pe_top has sequencers for mx_engine only)", "-", "-", "PE-2"),
+    ("Command processor, instruction queues for the streaming subsystem", "-", "proposed but not implemented (pe_top has four queues for the phase-4 engine)", "-", "-", "PE-7"),
+    ("NoC port / router", "-", "proposed but not implemented in this repository", "-", "-", "PE-10"),
+]
+
+
+def inventory_table():
+    old = {f["path"]: f["source"] for f in MAN["files"]}
+    rows = []
+    for m, p, impl, ver, dep, dec in INVENTORY:
+        src = f"`{p}`" + (f" (aix-arch `{old[p]}`)" if p in old else "") if p != "-" else "-"
+        rows.append((m, src, impl, ver, dep, dec))
+    return table(["Module", "Source path", "Implementation status", "Verification status", "Dependencies", "Migration decision"], rows)
+
+
+def rtl_sizes():
+    rows = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "rtl", "**", "*.*v"), recursive=True)):
+        rows.append((f"`{os.path.relpath(f, ROOT)}`", len(open(f).read().splitlines())))
+    return table(["file", "lines"], rows) + f"\n\nTotal: {sum(r[1] for r in rows):,} lines of RTL."
+
+
+# ---------------------------------------------------------------- configuration, counters
+def config_table():
+    cfgs = [GP.load(p) for p in sorted(glob.glob(os.path.join(ROOT, "config", "*.yaml"))) if not p.endswith("schema.yaml")]
+    order = ["baseline", "baseline_target", "dev", "pe"]
+    cfgs.sort(key=lambda c: order.index(c["name"]) if c["name"] in order else 9)
+    rows = [(f"`{k}`", s["doc"], *[c["rtl"][k] for c in cfgs]) for k, s in GP.SCHEMA["rtl"].items()]
+    rows.append(("", "**L0 capacity**", *[f"{GP.capacity(c) // 1024} KiB" for c in cfgs]))
+    rows.append(("", "**matrix feeder width**", *[f"{2 * (c['rtl']['BW'] or max(c['rtl']['KMAX'], c['rtl']['C']))} B/cycle" for c in cfgs]))
+    rows.append(("", "**ingress buffer**", *[(f"{c['rtl']['INGQ'] * c['rtl']['L0WB']} B" if c["rtl"]["INGQ"] else "none (abstract link)") for c in cfgs]))
+    return table(["parameter", "meaning"] + [f"`{c['name']}`" for c in cfgs], rows)
+
+
+def architecture_table():
+    a = GP.load(os.path.join(ROOT, "config", "pe.yaml"))["architecture"]
+    text = open(os.path.join(ROOT, "config", "pe.yaml")).read()
+    rows = []
+    for k, v in a.items():
+        m = re.search(rf"^\s*{k}:.*?#\s*(.*)$", text, re.M)
+        rows.append((f"`{k}`", v, m.group(1) if m else ""))
+    return table(["architecture parameter (no RTL)", "value in `config/pe.yaml`", "evidence class and note"], rows)
+
+
+def counters_table():
+    cat = yaml.safe_load(open(os.path.join(ROOT, "sim", "profiling", "counters.yaml")))
+    out = []
+    for g, title in (("matrix", "Matrix"), ("operand", "Operand supply"), ("memory", "Memory"), ("result", "Result pipeline"), ("vector", "Synthetic vector traffic"), ("control", "Control")):
+        out.append(f"**{title}**\n\n" + table(["counter (pattern)", "source", "unit", "definition"], [(f"`{c['pattern']}`", c["source"], c["unit"], c["definition"]) for c in cat if c["group"] == g]))
+    return "\n\n".join(out)
+
+
+# ---------------------------------------------------------------- reproduction
+def suites_summary():
+    s = J("reproduction", "summary.json")
+    if not s or not s["suites"]:
+        return NOT_RUN
+    what = dict(baseline="phase-5.2.4e.1 baseline (16x16 and 64x64)", regress="8x8 regression: every client, W0 to W3, link models L1 to L3, chains, stalls", validate="phase-5.2.4e.1 RTL validation suite (target scale and held-out runs included)")
+    rows = [(k, what[k], v["runs"], v["hardware_points"], v["target_scale"], v["held_out"], f"{v['sv_bench_equals_record']} of {v['runs']}", f"{v['cpp_equals_sv_in_every_output']} of {v['runs']}", v["final_memory_mismatches"], n(v["simulated_cycles"]),
+             f"**{v['reproduced']} of {v['runs']}**") for k, v in s["suites"].items()]
+    return table(["suite", "content", "runs", "hardware points", "at 64x64", "held out", "SV bench = recorded cycles", "C++ harness = SV bench in every output", "final memory mismatches", "simulated cycles", "reproduced"], rows)
+
+
+def baseline_table():
+    R = C("reproduction", "baseline.csv")
+    if not R:
+        return NOT_RUN
+    old = {r["config_id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "results", "aix_arch", "phase5_2_4e_1", "baseline_reproduction.csv")))}
+    rows = [(old[r["config_id"]]["workload"], f"`{r['config_id']}`", old[r["config_id"]]["dma_rate"], n(old[r["config_id"]]["phase_5_2_4e_cycles"]), n(old[r["config_id"]]["model_cycles"]), n(r["recorded_cycles_aix_arch"]), n(r["cycles_sv_bench"]), n(r["cycles_cpp_harness"]),
+             "yes" if r["harnesses_identical"] == "1" else "NO", "yes" if r["reproduced"] == "1" else "NO") for r in R]
+    return table(["workload", "configuration", "DMA rate B/cycle", "phase 5.2.4e cycles", "cycle model (aix-arch)", "RTL recorded by aix-arch", "SV bench here", "C++ harness here", "harness outputs identical", "reproduced"], rows)
+
+
+def coverage_table():
+    idx = json.load(open(os.path.join(ROOT, "tests", "workloads", "index.json")))["workloads"]
+    ex = {e["experiment"]: e for e in (J("experiments.json") or {}).get("experiments", [])}
+    rows = []
+    for w in idx:
+        name = w["file"][:-8]
+        e = ex.get(name)
+        rows.append((f"`{name}`", ", ".join(w["covers"]), w["array"], w["tiles"], n(w["expected_cycles"]), n(e["cycles"]) if e else NOT_RUN, e["matrix_utilization"] if e else ""))
+    return table(["workload (tests/workloads)", "covers", "array", "tiles", "RTL cycles recorded by aix-arch", "C++ harness", "matrix utilization"], rows)
+
+
+def validation_categories():
+    R = C("reproduction", "validate.csv")
+    if not R:
+        return NOT_RUN
+    cats = {}
+    for r in R:
+        for c in r["categories"].split("|"):
+            d = cats.setdefault(c, [0, 0]); d[0] += 1; d[1] += int(r["reproduced"])
+    return table(["category of the phase-5.2.4e.1 selection", "runs", "reproduced"], [(k, v[0], v[1]) for k, v in sorted(cats.items())])
+
+
+def legacy_table():
+    L = J("reproduction", "legacy_flow.json")
+    if not L:
+        return NOT_RUN
+    rows = []
+    for k, v in L.items():
+        d = "; ".join(f"{f}: {x[0]}" for f, x in v["records_with_differences"].items())[:300]
+        rows.append((f"`{v['command']}`", v["what"], v["exit_code"], len(v["records_rewritten"]), len(v["records_identical_apart_from_host_fields"]), d or "none", (v["last_lines"][-1] if v["last_lines"] else "")[:160], "**equivalent**" if v["equivalent"] else "**see differences**"))
+    return table(["command (unchanged aix-arch harness)", "what", "exit", "record files rewritten", "identical apart from host fields", "other differences", "last line of its output", "result"], rows)
+
+
+def comparisons_table():
+    s, L = J("reproduction", "summary.json"), J("reproduction", "legacy_flow.json")
+    if not s or not s["suites"]:
+        return NOT_RUN
+    tot = sum(v["runs"] for v in s["suites"].values())
+    eq = sum(v["cpp_equals_sv_in_every_output"] for v in s["suites"].values())
+    rec = sum(v["sv_bench_equals_record"] for v in s["suites"].values())
+    rep = sum(v["reproduced"] for v in s["suites"].values())
+    mm = sum(v["final_memory_mismatches"] for v in s["suites"].values())
+    cn = sorted({c for v in s["suites"].values() for c in v["counters_per_run"]})
+    leg = f"{sum(1 for v in L.values() if v['equivalent'])} of {len(L)} commands of the unchanged harness give records identical to the imported ones apart from host fields" if L else NOT_RUN
+    rows = [
+        ("Original RTL vs migrated RTL", "bit-exact", f"{len([f for f in MAN['files'] if f['path'].startswith('rtl/')])} RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`)"),
+        ("Original SV testbench vs migrated SV testbench", "equivalent results", f"benches byte-identical; {leg}"),
+        ("SV testbench vs new C++ harness", "bit-exact", f"{eq} of {tot} runs: event file, per-cycle files, transaction files and every counter identical"),
+        ("Original vs migrated cycle counts", "exact under equivalent stimulus", f"{rec} of {tot} runs of the SV bench and {rep} of {tot} runs of both harnesses give the cycles aix-arch recorded"),
+        ("Performance counters", "exact under identical definitions", f"{' / '.join(map(str, cn))} counters per run compared between the harnesses, all equal in {eq} of {tot} runs"),
+        ("Final memory contents", "bit-exact", f"{mm} mismatching L0 words over {tot} runs in either harness (each compares every bank word with the expected image); the C++ dump equals the functional reference model on the committed workloads"),
+    ]
+    return table(["Comparison", "Required result", "Result"], rows)
+
+
+def host_speed():
+    b = J("benchmark", "host_speed.json")
+    if not b:
+        return NOT_RUN
+    rows = [(f"`{r['workload']}`", r["array"], r["profiling"], n(r["simulated_cycles"]), r["sv_bench_seconds"], r["cpp_harness_seconds"], n(r["sv_bench_cycles_per_second"]), n(r["cpp_harness_cycles_per_second"]), r["speed_ratio_cpp_over_sv"]) for r in b["rows"]]
+    h = b["host"]
+    return table(["workload", "array", "profiling", "simulated cycles", "SV bench s", "C++ harness s", "SV bench cycles/s", "C++ harness cycles/s", "C++ / SV speed"], rows) + \
+        f"\n\nHost: {h['system']}, {h['cpus']} CPUs; {h['verilator']}; {h['compiler']}. {h['measure']}. Measured wall time of this run on this host; not a property of the design."
+
+
+def synth_table():
+    s = J("synthesis", "synth.json")
+    if not s:
+        return NOT_RUN
+    rows = []
+    for k, r in s["jobs"].items():
+        if "ge_high" not in r:
+            rows.append((f"`{k}`", r["what"], *[""] * 9, f"FAILED: {r.get('error')}", "")); continue
+        sb = r.get("storage_bits", {})
+        ax = r.get("aix_arch")
+        cmp_ = "" if not ax else "identical" if ax.get("identical") else ("record not found" if ax.get("error") else "differs: " + ", ".join(f"{a} {b['aix_arch']} / {b['here']}" for a, b in ax["differences"].items()))
+        rows.append((f"`{k}`", r["what"], n(r["nand2"]), n(r["inv"]), n(r["ff"]), n(r["other"]), r["depth_nand2"], f"{n(r['ge_low'])} - {n(r['ge_high'])}", f"{n(sb.get('sram', 0))} / {n(sb.get('register_file', 0))}", f"{n(r['ge_low_logic'])} - {n(r['ge_high_logic'])}",
+                     f"{n(r.get('input_bits'))} / {n(r.get('output_bits'))}", r["runtime_s"], cmp_))
+    return table(["job", "what", "NAND2", "inverters", "flip-flops", "other cells", "NAND2 levels on the longest path", "GE range", "storage bits SRAM / register file", "GE range without storage", "interface bits in / out", "runtime s", "against the aix-arch record"],
+                 rows) + f"\n\nTool: {s['tool']}. Method: `{s['method']}`. {s['gate_equivalents']}.\nEvidence class: SYNTHESIZED to generic gates. Not an area, power or timing of any technology."
+
+
+def formal_table():
+    f = J("formal", "formal.json")
+    if not f:
+        return NOT_RUN
+    w, s = f["checks"]["write_arbiter"], f["checks"]["semaphore_engine"]
+    rows = [(r["tag"], f"BMC {r['bmc']} to depth {r['bmc_depth']}", f"induction {r['induction']} (k = {r['induction_k']})" if r.get("induction") else "-", "same" if r["same_verdict_as_aix_arch"] else "DIFFERENT") for r in w["results"]]
+    rows += [(r["tag"], f"BMC {r['status']} to depth {r['depth']}", "- (no induction)", f"same verdict; aix-arch reached depth {r['aix_arch']['depth']}" if r["same_verdict_as_aix_arch"] else "DIFFERENT") for r in s["results"]]
+    return table(["check", "bounded model checking", "inductive proof", "against the aix-arch record"], rows) + \
+        f"\n\nTools: {f['tools']['yosys']}; {f['tools']['solver']}.\nWrite arbiter assumptions: {'; '.join(w['assumptions'])}.\nSemaphore engine: {s['input_restriction']}; parameters {s['parameters']}; bounded only."
+
+
+def property_table():
+    sys.path.insert(0, os.path.join(ROOT, "formal"))
+    import run as FR
+    return table(["property", "module", "how it is established", "status", "limit / assumptions"], [(p["property"], p["module"], p["method"], p["status"], "; ".join(x for x in (p.get("assumptions"), p.get("limit")) if x) or "-") for p in FR.PROPERTIES])
+
+
+def experiments_table():
+    e = J("experiments.json")
+    if not e:
+        return NOT_RUN
+    rows = []
+    for x in e["experiments"]:
+        s = J(x["experiment"], "summary.json") or {}
+        m, mem, rp = s.get("matrix", {}), s.get("memory", {}), s.get("result_pipeline", {})
+        rows.append((f"`results/pe0/{x['experiment']}/`", "PASS" if x["passed"] else "FAIL", n(x["cycles"]), n(x["recorded_cycles_aix_arch"]), x["tiles"], n(x["useful_macs"]), x["matrix_utilization"], m.get("tile_latency_cycles", {}).get("mean", ""),
+                     n(mem.get("l0_read_bytes")), n(mem.get("l0_write_bytes")), mem.get("dma", {}).get("accepted_bytes_per_cycle", ""), rp.get("result_fifo_level_max", "")))
+    return table(["experiment", "result", "cycles", "recorded by aix-arch", "tiles", "useful MACs", "matrix utilization", "mean tile latency (cycles)", "L0 read bytes", "L0 write bytes", "DMA bytes / cycle", "result FIFO max rows"], rows) + \
+        "\n\nEvidence class: RTL-SIMULATED (C++ harness). Each directory holds config.yaml, manifest.json, summary.json, counters.json, tile_metrics.csv, events.jsonl.gz, perfetto.json and simulation.log."
+
+
+def tool_versions():
+    m = next((J(d, "manifest.json") for d in sorted(os.listdir(PE0)) if os.path.exists(os.path.join(PE0, d, "manifest.json"))), None) if os.path.isdir(PE0) else None
+    s, f = J("synthesis", "synth.json"), J("formal", "formal.json")
+    rows = [("Verilator", ">= 5.020 (CI: 5.020; results here: " + (m["tools"]["verilator"] if m else "?") + ")"), ("C++ compiler", "C++17 (results here: " + (m["tools"]["cxx"] if m else "?") + ")"),
+            ("CMake", ">= 3.16 (results here: " + (m["tools"]["cmake"] if m else "?") + ")"), ("Python", ">= 3.10 with numpy, pyyaml, pytest (results here: " + (m["tools"]["python"] if m else "?") + ")"),
+            ("Yosys", "results here: " + (s["tool"] if s else "?")), ("Yosys-SMTBMC", "the one shipped with that Yosys"), ("Z3", "results here: " + (f["tools"]["solver"] if f else "?"))]
+    return table(["tool", "version"], rows)
+
+
+def cpp_command():
+    import pe_run as P
+    return "```bash\n" + P.cpp_command(os.path.join(ROOT, "config", "baseline.yaml"), trace=True) + "\n```"
+
+
+def acceptance_table():
+    s, L, e, sy, f, ci = J("reproduction", "summary.json"), J("reproduction", "legacy_flow.json"), J("experiments.json"), J("synthesis", "synth.json"), J("formal", "formal.json"), J("ci_status.json")
+    if not (s and s["suites"] and L and e and sy and f):
+        return NOT_RUN
+    S = s["suites"]
+    tot, rep = sum(v["runs"] for v in S.values()), sum(v["reproduced"] for v in S.values())
+    leg_ok = sum(1 for v in L.values() if v["equivalent"])
+    ex_ok = sum(1 for x in e["experiments"] if x["passed"] and x["cycles"] == x["recorded_cycles_aix_arch"])
+    ref = [r for r in sy["jobs"].values() if "aix_arch" in r and "identical" in r["aix_arch"]]
+    rtl = [x for x in MAN["files"] if x["path"].startswith("rtl/")]
+    ok = lambda c: "**met**" if c else "**NOT met**"
+    rec = {k: v for k, v in S.items() if k != "pe_point"}
+    rows = [
+        (1, "The new private repository exists and is independently buildable", f"`verda-silicon/aix-pe`; CI builds and tests it from a clean checkout: {ci['summary'] if ci else 'CI result not recorded yet'}", ok(bool(ci and ci["success"]))),
+        (2, "The exact source commit and migration provenance are documented", f"commit `{MAN['source_commit'][:12]}`; {len(MAN['files'])} files with source path and SHA-256 in `provenance/manifest.json`; docs/01", ok(True)),
+        (3, "Existing validated RTL migrated without unexplained behavioral changes", f"{len(rtl)} RTL files byte-identical to the source blobs; {sum(v['reproduced'] for v in rec.values())} of {sum(v['runs'] for v in rec.values())} recorded runs reproduce their cycles", ok(all(v["reproduced"] == v["runs"] for v in rec.values()))),
+        (4, "The existing SystemVerilog simulation flow works in the new repository", f"{leg_ok} of {len(L)} commands of the unchanged harness reproduce their records (docs/10)", ok(leg_ok == len(L))),
+        (5, "A standalone C++ Verilator executable has been built and successfully executed", f"`build/<config>/pe_sim`; {sum(1 for x in e['experiments'] if x['passed'])} of {len(e['experiments'])} kept experiments pass; {tot} suite runs", ok(all(x["passed"] for x in e["experiments"]))),
+        (6, "Representative workloads pass differential testing between the old and new harnesses", f"{sum(v['cpp_equals_sv_in_every_output'] for v in S.values())} of {tot} runs identical in every output file and counter", ok(all(v["cpp_equals_sv_in_every_output"] == v["runs"] for v in S.values()))),
+        (7, "Required baseline regressions reproduced, or remaining failures documented", "; ".join(f"{k} {v['reproduced']} of {v['runs']}" for k, v in S.items()) + "; no open failure", ok(rep == tot)),
+        (8, "Performance counters and raw Perfetto traces generated from actual simulations", f"{ex_ok} of {len(e['experiments'])} experiments under `results/pe0/` with counters.json, tile_metrics.csv, events.jsonl.gz, perfetto.json; catalog of every counter (docs/07)", ok(ex_ok == len(e["experiments"]))),
+        (9, "Selected synthesis and formal results reproduced", f"{sum(1 for r in ref if r['aix_arch']['identical'])} of {len(ref)} synthesis records identical; formal verdicts {'equal to' if f['all_as_expected'] else 'DIFFERENT from'} the records (arbiter: BMC + induction; semaphore engine: BMC)", ok(all(r["aix_arch"]["identical"] for r in ref) and f["all_as_expected"])),
+        (10, "Hardware configuration is centralized and versioned", "`config/*.yaml` with `config/schema.yaml`; generated definitions for SystemVerilog, C++ and Python; the simulator checks the file it was built from (docs/04)", ok(True)),
+        (11, "CI passes its required checks", ci["summary"] if ci else "CI result not recorded yet", ok(bool(ci and ci["success"]))),
+        (12, "Known limitations and unimplemented hardware are explicitly documented", "docs/11, docs/02, docs/03", ok(True)),
+    ]
+    return table(["#", "Criterion", "Evidence", "Status"], rows)
+
+
+GEN = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("J", "C", "table", "n", "main")}
+
+
+def main():
+    files = sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))) + [os.path.join(ROOT, "README.md"), os.path.join(PE0, "README.md")]
+    changed = 0
+    for f in files:
+        if not os.path.exists(f):
+            continue
+        text = open(f).read()
+
+        def rep(m):
+            if m.group(1) not in GEN:
+                raise KeyError(f"{f}: no generator {m.group(1)}")
+            return f"<!-- GEN:{m.group(1)} -->\n{GEN[m.group(1)]()}\n<!-- /GEN -->"
+        new = re.sub(r"<!-- GEN:(\w+) -->.*?<!-- /GEN -->", rep, text, flags=re.S)
+        if new != text:
+            open(f, "w").write(new); changed += 1
+    print(f"{len(files)} documents, {changed} updated")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,36 @@
+# Synthesis jobs (docs/09_synthesis_methodology.md):  python3 synth/run.py <job> ... | --group <group> | --all
+#   sources    repository paths; params: parameter values of the top (rewritten defaults, as aix-arch does)
+#   storage    bits of the netlist's flip-flops that stand for memory (an SRAM or a register file in a real implementation):
+#              sram = banks behind the l0_bank boundary, regfile = operand buffers / FIFO payload. They are reported apart from the logic.
+#   reference  the aix-arch record this job repeats: [file under results/aix_arch, section, key]
+#   group      smoke (CI), reproduce (the phase-5.2.4e.1 record), modules, subsystem
+jobs:
+  l0_warb_c3:        {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 3, WBND: 0, AGW: 8, PW: 2}, group: [smoke, reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c3], what: "one bank's write arbiter, three clients, no bound"}
+  l0_warb_c3_b16:    {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 3, WBND: 16, AGW: 8, PW: 2}, group: [smoke, reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c3_b16], what: "one bank's write arbiter, three clients, wait bound 16 (W3)"}
+  l0_warb_c3_b16_a5: {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 3, WBND: 16, AGW: 5, PW: 2}, group: [reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c3_b16_a5], what: "the same with 5-bit ages"}
+  l0_warb_c4:        {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 4, WBND: 0, AGW: 8, PW: 2}, group: [reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c4], what: "four clients, no bound"}
+  l0_warb_c4_b16:    {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 4, WBND: 16, AGW: 8, PW: 2}, group: [reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c4_b16], what: "four clients, wait bound 16"}
+  l0_warb_c4_b16_a5: {top: l0_warb, sources: [rtl/memory/l0_warb.v], params: {NWC: 4, WBND: 16, AGW: 5, PW: 2}, group: [reproduce], reference: [phase5_2_4e_1/synth.json, arbiter, c4_b16_a5], what: "four clients, wait bound 16, 5-bit ages"}
+  l0_ingress_q16_i4: {top: l0_ingress, sources: [rtl/dma/l0_ingress.v], params: {QW: 16, NI: 4, NO: 4, WB: 64}, group: [reproduce], storage: {regfile: 8192}, reference: [phase5_2_4e_1/synth.json, ingress, q16_i4], what: "ingress buffer, 16 words of 64 bytes (1 KiB), input 4 words per cycle"}
+  l0_ingress_q16_i1: {top: l0_ingress, sources: [rtl/dma/l0_ingress.v], params: {QW: 16, NI: 1, NO: 4, WB: 64}, group: [reproduce], storage: {regfile: 8192}, reference: [phase5_2_4e_1/synth.json, ingress, q16_i1], what: "ingress buffer, 16 words, input 1 word per cycle"}
+  l0_banked_b4x64_w0: {top: l0_banked, sources: [rtl/memory/l0_banked.v, rtl/memory/l0_bank.v, rtl/memory/l0_warb.v], group: [reproduce], storage: {sram: 8192}, reference: [phase5_2_4e_1/synth.json, banked, b4x64_w0],
+                       params: {NB: 4, WB: 64, DEPTH: 4, AWD: 4, RLAT: 1, TP: 1, MAP: 0, NRC: 2, NL: 5, TGW: 3, MASKG: 1, RDW: 0, ARB: 0, ACC: 1, FIXED: 0, NWC: 3, NWL: 4, WARB: 0, WFIX: 0, RARB: 0, WBND: 0},
+                       what: "banked L0 interconnect, 4 banks, fixed-priority write arbitration (banks reduced to 4 words; their storage is reported apart)"}
+  l0_banked_b4x64_w3: {top: l0_banked, sources: [rtl/memory/l0_banked.v, rtl/memory/l0_bank.v, rtl/memory/l0_warb.v], group: [reproduce], storage: {sram: 8192}, reference: [phase5_2_4e_1/synth.json, banked, b4x64_w3],
+                       params: {NB: 4, WB: 64, DEPTH: 4, AWD: 4, RLAT: 1, TP: 1, MAP: 0, NRC: 2, NL: 5, TGW: 3, MASKG: 1, RDW: 0, ARB: 0, ACC: 1, FIXED: 0, NWC: 3, NWL: 4, WARB: 4, WFIX: 0, RARB: 0, WBND: 16},
+                       what: "the same with priority levels and a wait bound of 16 (W3)"}
+  mx_cell:           {top: mx_cell, sources: [rtl/matrix/mx_cell.v], params: {}, group: [smoke, modules], what: "one matrix compute cell (48-bit window)"}
+  win2f32:           {top: win2f32, sources: [rtl/matrix/win2f32.v], params: {}, group: [modules], what: "accumulator window to binary32 converter"}
+  drain_fwd_c16:     {top: drain_fwd, sources: [rtl/epilogue/drain_fwd.v], params: {C: 16, F: 4, FW: 3, RW: 5}, group: [modules], storage: {regfile: 2048}, what: "result FIFO of 4 rows of 16 binary32 + epilogue register"}
+  l0_reader:         {top: l0_reader, sources: [rtl/memory/l0_reader.v], params: {NL: 5, WB: 16, AWD: 10, BUSB: 64, RB: 6, TGW: 3, MW: 28, SHW: 4, NBW: 7, NWW: 3}, group: [modules], what: "L0 reader of the 16x16 point: 5 lanes, 64-byte beats, 6 assembly slots"}
+  l0_wback_c16:      {top: l0_wback, sources: [rtl/memory/l0_wback.v], params: {C: 16, NB: 4, WB: 16, AWD: 10, MASKG: 1, DQ: 4, SW: 8}, group: [modules], what: "result writer of the 16x16 point"}
+  l0_dma:            {top: l0_dma, sources: [rtl/dma/l0_dma.v], params: {NB: 4, WB: 16, AWD: 10, NWL: 4, DQ: 2, LW: 16, MASKG: 1}, group: [modules], what: "DMA write engine of the 16x16 point"}
+  l0_vsyn:           {top: l0_vsyn, sources: [rtl/vector/l0_vsyn.v, rtl/memory/l0_reader.v], params: {NB: 4, WB: 16, AWD: 10, NL: 5, NWL: 4, RB: 6, TGW: 3, DQ: 2, LW: 16, MASKG: 1}, group: [modules], what: "synthetic vector-unit memory client of the 16x16 point (a traffic generator)"}
+  sem_engine:        {top: sem_engine, sources: [rtl/control/sem_engine.v], params: {}, group: [modules], what: "semaphore engine, default parameters"}
+  mx_feed_8x8:       {top: mx_feed, sources: [rtl/matrix/mx_feed.v], params: {R: 8, C: 8, KMAX: 16, RW: 4, CW: 4, KW: 5, NP: 1, BW: 16, PF: 2, BWR: 2, TOPO: 0, DENSE: 0, AW: 16, SW: 1, PW: 2, NAW: 1, NU: 1}, group: [modules], what: "operand feeder at 8x8, KMAX 16"}
+  mx_stream_8x8:     {top: mx_stream, sources: [rtl/matrix/mx_stream.v, rtl/matrix/mx_cell.v, rtl/matrix/win2f32.v], params: {NC: 2}, group: [subsystem], reference: [synth.json, modules, mx_stream_8x8_nc2],
+                      storage: {regfile: 14592}, what: "streaming engine 8x8, KMAX 16, two operand contexts (operand buffers are flip-flops here: 2 x (8 x 16 + 2 x 16 x 8) x 19 bits)"}
+  matrix_subsystem_8x8: {top: matrix_subsystem_top, files: rtl/files.f, group: [subsystem], storage: {sram: 2048, regfile: 15616},
+                      params: {R: 8, C: 8, KMAX: 16, RW: 4, CW: 4, KW: 5, NC: 2, F: 4, FW: 3, TW: 10, NP: 1, BW: 16, PF: 2, BWR: 2, TOPO: 0, DENSE: 0, L0NB: 4, L0WB: 8, L0DEPTH: 8, L0RLAT: 1, L0TP: 1, L0MAP: 0, L0RB: 6, L0ARB: 0,
+                               L0ACC: 1, L0FIX: 0, L0MASKG: 1, L0RDW: 0, NCB: 1, CARB: 0, DMA: 1, GVU: 1, L0RARB: 0, L0RBND: 8, INGQ: 16, INGNI: 4, L0WBND: 16, L0WARB: 4, L0WFIX: 0},
+                      what: "the integrated matrix / L0 subsystem at 8x8, KMAX 16: feeder, engine, readers, banked L0 (banks reduced to 8 words), result path, DMA with ingress buffer, vector client, W3 arbitration"}
