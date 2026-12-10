@@ -69,6 +69,7 @@ INVENTORY = [  # module, path, implementation status, verification status (evide
     ("tb_mx, tb_fwd, tb_sem, tb_pe, tb_l0, tb_dma, tb_vs, tb_wb", "sim/sv/*/", "testbench infrastructure (unit benches)", "run by the legacy flow", "the modules they test", "migrated unchanged"),
     ("regression / experiment harness", "tests/regression/aix_arch/*.py", "testbench infrastructure", "re-run here against its own records", "the SV benches, the models", "migrated unchanged; run through legacy/"),
     ("numerics", "model/reference/numerics.py", "analytical or cycle-level model (bit-accurate functional reference)", "FUNCTIONAL-SIMULATED; the RTL equals it on every row of every run", "-", "migrated unchanged"),
+    ("sem_model, fsim (machine, rvv)", "model/reference/sem_model.py, model/reference/fsim/", "analytical or cycle-level model (functional references of the phase-4 benches)", "FUNCTIONAL-SIMULATED; the phase-4 RTL equals them in tb_sem and tb_pe (legacy flow)", "numerics", "migrated unchanged"),
     ("p522_model, p521_model, l0c, l0s", "model/cycle/*.py", "analytical or cycle-level model", "CYCLE-SIMULATED; equal to RTL on the compared events of the suites", "numerics", "migrated unchanged"),
     ("L1 memory", "-", "proposed but not implemented", "-", "-", "PE-8"),
     ("DMA engine with an L1 / mesh side, read-out of results", "-", "proposed but not implemented (only the L0 write side exists)", "-", "-", "PE-1"),
@@ -171,14 +172,30 @@ def validation_categories():
 
 
 def legacy_table():
-    L = J("reproduction", "legacy_flow.json")
+    L, Rf = J("reproduction", "legacy_flow.json"), J("reproduction", "reference_flow.json") or {}
     if not L:
         return NOT_RUN
     rows = []
     for k, v in L.items():
-        d = "; ".join(f"{f}: {x[0]}" for f, x in v["records_with_differences"].items())[:300]
-        rows.append((f"`{v['command']}`", v["what"], v["exit_code"], len(v["records_rewritten"]), len(v["records_identical_apart_from_host_fields"]), d or "none", (v["last_lines"][-1] if v["last_lines"] else "")[:160], "**equivalent**" if v["equivalent"] else "**see differences**"))
-    return table(["command (unchanged aix-arch harness)", "what", "exit", "record files rewritten", "identical apart from host fields", "other differences", "last line of its output", "result"], rows)
+        d = "; ".join(f"`{f}`: {len(x)} fields, e.g. {x[0]}" for f, x in v["records_with_differences"].items())[:330]
+        o = Rf.get(k)
+        fresh = "-" if not o else ("identical" if o["identical"] else "DIFFERENT: " + str(list(o["differences_between_original_and_migrated"].items())[:1])[:200]) + f" (original exit {o['exit_code_original']}, {len(o['files_written_by_the_original'])} files)"
+        ok = v["exit_code"] == 0 and (v["equivalent"] or (o and o["identical"] and o["exit_code_original"] == 0))
+        rows.append((f"`{v['command']}`", v["what"], v["exit_code"], "equal" if not v["records_with_differences"] else d, fresh, (v["last_lines"][-1] if v["last_lines"] else "")[:150], "**equivalent**" if ok else "**NOT equivalent**"))
+    return table(["command (unchanged aix-arch harness)", "what", "exit", "against the imported record (host fields ignored)", "against a fresh run of the original repository", "last line of its output", "result"], rows)
+
+
+def legacy_explained():
+    """the steps whose output differs from the imported record: what differs, and what the original repository gives today"""
+    L, Rf = J("reproduction", "legacy_flow.json"), J("reproduction", "reference_flow.json") or {}
+    if not L:
+        return NOT_RUN
+    rows = []
+    for k, v in L.items():
+        for f, x in v["records_with_differences"].items():
+            o = Rf.get(k)
+            rows.append((f"`{v['command']}`", f"`results/aix_arch/{f}`", len(x), "<br>".join(y[:150] for y in x[:4]), ("the original repository, run now, writes the same file as the migrated flow" if o and o["identical"] else "NOT explained by a run of the original") if o else "original not run"))
+    return table(["command", "record", "differing fields (of those compared; at most 12 are listed)", "examples", "finding"], rows) if rows else "No step differs from its imported record."
 
 
 def comparisons_table():
@@ -193,7 +210,11 @@ def comparisons_table():
     rep = sum(v["reproduced"] for v in R_.values())
     mm = sum(v["final_memory_mismatches"] for v in s["suites"].values())
     cn = sorted({c for v in s["suites"].values() for c in v["counters_per_run"]})
-    leg = f"{sum(1 for v in L.values() if v['equivalent'])} of {len(L)} commands of the unchanged harness give records identical to the imported ones apart from host fields" if L else NOT_RUN
+    Rf = J("reproduction", "reference_flow.json") or {}
+    eqr = [k for k, v in L.items() if v["exit_code"] == 0 and v["equivalent"]] if L else []
+    eqo = [k for k, v in L.items() if v["exit_code"] == 0 and not v["equivalent"] and k in Rf and Rf[k]["identical"] and Rf[k]["exit_code_original"] == 0] if L else []
+    leg = (f"{len(L)} commands of the unchanged harness: {len(eqr)} write records equal to the imported ones (host fields apart); {len(eqo)} differ from a stale record and equal a fresh run of the original repository; "
+           f"{len(L) - len(eqr) - len(eqo)} unexplained") if L else NOT_RUN
     rows = [
         ("Original RTL vs migrated RTL", "bit-exact", f"{len([f for f in MAN['files'] if f['path'].startswith('rtl/')])} RTL files byte-identical to the blobs of the source commit (`tools/migrate.py check <aix-arch>`; SHA-256 in `provenance/manifest.json`)"),
         ("Original SV testbench vs migrated SV testbench", "equivalent results", f"benches byte-identical; {leg}"),
@@ -283,7 +304,8 @@ def acceptance_table():
         return NOT_RUN
     S = s["suites"]
     tot, rep = sum(v["runs"] for v in S.values()), sum(v["reproduced"] for v in S.values())
-    leg_ok = sum(1 for v in L.values() if v["equivalent"])
+    Rf = J("reproduction", "reference_flow.json") or {}
+    leg_ok = sum(1 for k, v in L.items() if v["exit_code"] == 0 and (v["equivalent"] or (k in Rf and Rf[k]["identical"] and Rf[k]["exit_code_original"] == 0)))
     ex_ok = sum(1 for x in e["experiments"] if x["passed"] and x["cycles"] == x["recorded_cycles_aix_arch"])
     ref = [r for r in sy["jobs"].values() if "aix_arch" in r and "identical" in r["aix_arch"]]
     rtl = [x for x in MAN["files"] if x["path"].startswith("rtl/")]
@@ -293,7 +315,7 @@ def acceptance_table():
         (1, "The new private repository exists and is independently buildable", f"`verda-silicon/aix-pe`; CI builds and tests it from a clean checkout: {ci['summary'] if ci else 'CI result not recorded yet'}", ok(bool(ci and ci["success"]))),
         (2, "The exact source commit and migration provenance are documented", f"commit `{MAN['source_commit'][:12]}`; {len(MAN['files'])} files with source path and SHA-256 in `provenance/manifest.json`; docs/01", ok(True)),
         (3, "Existing validated RTL migrated without unexplained behavioral changes", f"{len(rtl)} RTL files byte-identical to the source blobs; {sum(v['reproduced'] for v in rec.values())} of {sum(v['runs'] for v in rec.values())} recorded runs reproduce their cycles", ok(all(v["reproduced"] == v["runs"] for v in rec.values()))),
-        (4, "The existing SystemVerilog simulation flow works in the new repository", f"{leg_ok} of {len(L)} commands of the unchanged harness reproduce their records (docs/10)", ok(leg_ok == len(L))),
+        (4, "The existing SystemVerilog simulation flow works in the new repository", f"{leg_ok} of {len(L)} commands of the unchanged harness pass and give the recorded results, or the results of the original repository run today (docs/10)", ok(leg_ok == len(L))),
         (5, "A standalone C++ Verilator executable has been built and successfully executed", f"`build/<config>/pe_sim`; {sum(1 for x in e['experiments'] if x['passed'])} of {len(e['experiments'])} kept experiments pass; {tot} suite runs", ok(all(x["passed"] for x in e["experiments"]))),
         (6, "Representative workloads pass differential testing between the old and new harnesses", f"{sum(v['cpp_equals_sv_in_every_output'] for v in S.values())} of {tot} runs identical in every output file and counter", ok(all(v["cpp_equals_sv_in_every_output"] == v["runs"] for v in S.values()))),
         (7, "Required baseline regressions reproduced, or remaining failures documented", "; ".join(f"{k} {v['reproduced']} of {v['runs']}" for k, v in S.items()) + "; no open failure", ok(rep == tot)),

@@ -29,6 +29,30 @@
    "what": "package marker of the aix-arch models"
   },
   {
+   "source": "model/aixv2/fsim/__init__.py",
+   "path": "model/reference/fsim/__init__.py",
+   "sha256": "bd88c5ef24a354ae88b4c442a29184e61701be1038a2d9967eaaa99e09583c0c",
+   "bytes": 1010,
+   "class": "analytical or cycle-level model",
+   "what": "functional simulator package (phase 4)"
+  },
+  {
+   "source": "model/aixv2/fsim/machine.py",
+   "path": "model/reference/fsim/machine.py",
+   "sha256": "a6b94e3531d2ea1c2f7f25b1ddc731dcc887fe8d056da697ae0e5e01fad0ee55",
+   "bytes": 11225,
+   "class": "analytical or cycle-level model",
+   "what": "functional PE machine: macro-instructions, semaphores (expected results of tb_pe)"
+  },
+  {
+   "source": "model/aixv2/fsim/rvv.py",
+   "path": "model/reference/fsim/rvv.py",
+   "sha256": "6466f178a9075d5d28a4c6a2a2d88cc082a72af3c1cf61f456f3300715743fb1",
+   "bytes": 21118,
+   "class": "analytical or cycle-level model",
+   "what": "functional vector semantics used by the machine; no RTL counterpart"
+  },
+  {
    "source": "model/aixv2/l0c.py",
    "path": "model/cycle/l0c.py",
    "sha256": "97e38659e645bd5f6667cd5df4a7a327f0b4bb412e13a25a6169fc32fe1d8cd0",
@@ -67,6 +91,14 @@
    "bytes": 71565,
    "class": "analytical or cycle-level model",
    "what": "cycle model of engine, feeder, L0 and its clients"
+  },
+  {
+   "source": "model/aixv2/sem_model.py",
+   "path": "model/reference/sem_model.py",
+   "sha256": "b06026a9d61e6eb5d188d338091404f9fb352cfd234b0e32ecb899e8dc2dde1a",
+   "bytes": 3324,
+   "class": "analytical or cycle-level model",
+   "what": "reference model of the semaphore engine (closed-loop stimulus of tb_sem)"
   },
   {
    "source": "results/p4_formal.json",

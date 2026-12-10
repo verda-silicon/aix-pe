@@ -2,7 +2,8 @@
 """Baseline reproduction of PE-0 (docs/10_baseline_reproduction.md): everything is run, nothing is copied from a record.
 
     python3 tools/reproduce.py legacy [step ...]     the unchanged aix-arch flow (SV bench, its harness) in this repository, compared with what aix-arch recorded
-                                                     steps: baseline validate regress mutants progress earlier phase4   (default: all)
+                                                     steps: baseline validate regress mutants progress p51_regress ... p524e_mutants phase4   (default: all)
+    python3 tools/reproduce.py reference <clone of aix-arch> [step ...]     the same commands in the original repository, and their output against the migrated flow's
     python3 tools/reproduce.py suites [suite ...]    the suites through the C++ harness and the SV bench on the same workload files: baseline regress validate
     python3 tools/reproduce.py pe_point_model        the two runs on config/pe.yaml against the cycle model
     python3 tools/reproduce.py summary               -> results/pe0/reproduction/summary.json from the two above
@@ -10,7 +11,7 @@
 A legacy step re-runs a command of the aix-arch harness, which rewrites its record files under results/aix_arch/. The rewritten files are
 compared with the imported records (ignoring host-dependent fields: wall times, tool versions, the commit id) and the records are then restored.
 """
-import csv, hashlib, io, json, os, subprocess, sys, time
+import csv, hashlib, io, json, os, shutil, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(__file__))
@@ -22,20 +23,34 @@ STEPS = {  # name -> (command, what)
     "regress": (["legacy/tb/p524e1.py", "regress"], "8x8 regression: every client, write policy and link model, against the cycle model"),
     "mutants": (["legacy/tb/p524e1.py", "mutants"], "seeded RTL bugs of phase 5.2.4e.1"),
     "progress": (["legacy/tb/p524e1.py", "progress"], "forward-progress runs"),
-    "earlier": (["legacy/tb/p524e1.py", "earlier"], "the regressions and seeded bugs of phases 5.1 to 5.2.4e, re-run and compared with their records"),
+    # the regressions and seeded bugs of the earlier phases, on today's RTL and bench. In aix-arch `tb/p524e1.py earlier` wraps these twelve commands;
+    # the wrapper then reads records with `git show HEAD:results/phase5_2_4e/...`, a path that exists only in aix-arch, so the commands are run directly here
+    "p51_regress": (["legacy/tb/p51.py", "regress"], "phase 5.1: engine regression"),
+    "p522_regress": (["legacy/tb/p522.py", "regress"], "phase 5.2.2: feeder regression"),
+    "p523_regress": (["legacy/tb/p523.py", "regress"], "phase 5.2.3: L0 unit bench and the engine on every kind of L0"),
+    "p523_mutants": (["legacy/tb/p523.py", "mutants"], "phase 5.2.3: seeded bugs in the banked L0"),
+    "p524a_regress": (["legacy/tb/p524a.py", "regress"], "phase 5.2.4a: unit benches and the engine with result writeback"),
+    "p524a_mutants": (["legacy/tb/p524a.py", "mutants"], "phase 5.2.4a: seeded bugs in the write path"),
+    "p524b_regress": (["legacy/tb/p524b.py", "regress"], "phase 5.2.4b: DMA unit bench and the engine with DMA refill"),
+    "p524c_regress": (["legacy/tb/p524c.py", "regress"], "phase 5.2.4c: the engine with converter candidates and FIFO depths"),
+    "p524d_regress": (["legacy/tb/p524d.py", "regress"], "phase 5.2.4d: the vector-unit client, unit bench and engine"),
+    "p524d_mutants": (["legacy/tb/p524d.py", "mutants"], "phase 5.2.4d: seeded bugs in the client and the read arbitration"),
+    "p524e_regress": (["legacy/tb/p524e.py", "regress"], "phase 5.2.4e: every client with the phase's arbitrations"),
+    "p524e_mutants": (["legacy/tb/p524e.py", "mutants"], "phase 5.2.4e: seeded bugs in the arbitrations"),
     "phase4": (["legacy/tb/regress.py"], "phase-4 benches: mx_engine, drain_fwd, sem_engine, pe_top, with their mutation suites"),
 }
 HOST_KEYS = ("wall", "runtime", "seconds", "tools", "tool", "git", "solver", "elapsed", "time_s", "host", "date", "sim_cmd")
 
 
-def snapshot():
+def snapshot(rec=None):
+    rec = rec or REC
     out = {}
-    for d, _, fs in os.walk(REC):
+    for d, _, fs in os.walk(rec):
         if any(x in d for x in ("/workloads", "/traces", "/plots")):
             continue
         for f in fs:
             p = os.path.join(d, f)
-            out[os.path.relpath(p, REC)] = open(p, "rb").read()
+            out[os.path.relpath(p, rec)] = open(p, "rb").read()
     return out
 
 
@@ -93,12 +108,56 @@ def legacy(steps):
                 open(os.path.join(REC, k), "wb").write(v)
         for k in new:
             os.remove(os.path.join(REC, k))
+        ad = os.path.join(ROOT, "build", "legacy_after", st)      # what the command wrote, kept for the comparison with a run of the original repository (`reference`)
+        shutil.rmtree(ad, ignore_errors=True)
+        for k in changed:
+            os.makedirs(os.path.dirname(os.path.join(ad, k)), exist_ok=True)
+            open(os.path.join(ad, k), "wb").write(after[k])
         real = {k: v for k, v in diffs.items() if v}
         doc[st] = dict(command="python3 " + " ".join(cmd), what=what, exit_code=r.returncode, seconds=round(time.time() - t0), records_rewritten=changed, records_identical_apart_from_host_fields=sorted(k for k, v in diffs.items() if not v),
                        records_with_differences=real, new_files=new, last_lines=r.stdout.strip().splitlines()[-4:], equivalent=(r.returncode == 0 and not real))
         json.dump(doc, open(path, "w"), indent=1)
         print(f"{st:9s} exit {r.returncode}, {doc[st]['seconds']} s, {len(changed)} records rewritten, {len(real)} with differences: {'EQUIVALENT' if doc[st]['equivalent'] else 'CHECK'}  | {doc[st]['last_lines'][-1][:150] if doc[st]['last_lines'] else ''}", flush=True)
     return 0 if all(doc[s]["equivalent"] for s in steps) else 1
+
+
+def reference(clone, steps):
+    """the same commands in a checkout of the ORIGINAL repository at the source commit, and what they write compared with what the migrated flow wrote
+    (build/legacy_after/, from `legacy`). This is the direct comparison: both freshly run, same host, same tools. -> reference_flow.json
+    The checkout must be a throw-away clone (the commands rewrite its result files): git clone <aix-arch> build/aix_arch_ref"""
+    man = json.load(open(os.path.join(ROOT, "provenance", "manifest.json")))
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=clone, capture_output=True, text=True).stdout.strip()
+    assert head == man["source_commit"], f"{clone} is at {head}, the source commit is {man['source_commit']}"
+    assert os.path.realpath(clone).startswith(os.path.realpath(os.path.join(ROOT, "build"))), "the reference checkout must be a throw-away clone under build/"
+    rec = os.path.join(clone, "results")
+    path = os.path.join(OUT, "reference_flow.json")
+    doc = json.load(open(path)) if os.path.exists(path) else {}
+    for st in steps:
+        cmd, what = STEPS[st]
+        cmd = [cmd[0].replace("legacy/", "", 1)] + cmd[1:]
+        before = snapshot(rec)
+        t0 = time.time()
+        r = subprocess.run([sys.executable] + cmd, cwd=clone, capture_output=True, text=True)
+        after = snapshot(rec)
+        for k, v in before.items():
+            if after.get(k) != v:
+                open(os.path.join(rec, k), "wb").write(v)
+        for k in after:
+            if k not in before:
+                os.remove(os.path.join(rec, k))
+        ad = os.path.join(ROOT, "build", "legacy_after", st)
+        mine = {os.path.relpath(os.path.join(d, f), ad): open(os.path.join(d, f), "rb").read() for d, _, fs in os.walk(ad) for f in fs}
+        ref = {k: after[k] for k in after if after[k] != before.get(k)}
+        diffs = {}
+        for k in sorted(set(mine) | set(ref)):
+            d = file_diff(k, ref.get(k, before.get(k, b"")), mine.get(k, before.get(k, b"")))      # a file only one side rewrote is compared with the record on the other side
+            if d:
+                diffs[k] = d
+        doc[st] = dict(command="python3 " + " ".join(cmd), what=what, original_repository_commit=head, exit_code_original=r.returncode, seconds=round(time.time() - t0), files_written_by_the_original=sorted(ref), files_written_by_the_migrated_flow=sorted(mine),
+                       differences_between_original_and_migrated=diffs, last_line_original=(r.stdout.strip().splitlines() or [""])[-1], identical=(not diffs))
+        json.dump(doc, open(path, "w"), indent=1)
+        print(f"{st:14s} original exit {r.returncode}, {doc[st]['seconds']} s; files {len(ref)} / {len(mine)}; original vs migrated: {'IDENTICAL apart from host fields' if not diffs else 'DIFFERENT ' + str(list(diffs.items())[:1])[:300]}", flush=True)
+    return 0 if all(doc[s_]["identical"] for s_ in steps) else 1
 
 
 SUITE_COLS = ["suite", "config_id", "workload_id", "categories", "held_out", "configuration", "recorded_cycles_aix_arch", "cycles_sv_bench", "cycles_cpp_harness", "sv_bench_passed", "cpp_harness_passed", "harnesses_identical",
@@ -137,10 +196,16 @@ def summary():
                                        cpp_equals_sv_in_every_output=sum(int(r["harnesses_identical"]) for r in R), final_memory_mismatches=sum(int(r["final_memory_mismatches_cpp"]) + int(r["final_memory_mismatches_sv"]) for r in R),
                                        held_out=sum(int(r["held_out"]) for r in R), target_scale=sum(r["config_id"].startswith(("t_", "pe_point__t_")) for r in R), hardware_points=len({r["configuration"] for r in R}),
                                        counters_per_run=sorted({int(r["counters_compared"]) for r in R}), simulated_cycles=sum(x["sim_cycles"] for x in json.load(open(os.path.join(OUT, f"{name}_host.json")))["runs"]))
-    p = os.path.join(OUT, "legacy_flow.json")
+    p, pr = os.path.join(OUT, "legacy_flow.json"), os.path.join(OUT, "reference_flow.json")
     if os.path.exists(p):
+        ref = json.load(open(pr)) if os.path.exists(pr) else {}
         for k, v in json.load(open(p)).items():
-            out["legacy_flow"][k] = dict(what=v["what"], command=v["command"], exit_code=v["exit_code"], equivalent=v["equivalent"], records_rewritten=len(v["records_rewritten"]), records_with_differences=v["records_with_differences"], result=v["last_lines"][-1] if v["last_lines"] else "")
+            if k not in STEPS:
+                continue
+            o = ref.get(k)
+            out["legacy_flow"][k] = dict(what=v["what"], command=v["command"], exit_code=v["exit_code"], equals_the_imported_record=v["equivalent"], records_rewritten=len(v["records_rewritten"]), records_with_differences=v["records_with_differences"],
+                                         original_repository_rerun=(dict(exit_code=o["exit_code_original"], identical_to_migrated=o["identical"], differences=o["differences_between_original_and_migrated"]) if o else None),
+                                         equivalent=bool(v["exit_code"] == 0 and (v["equivalent"] or (o and o["identical"] and o["exit_code_original"] == 0))), result=v["last_lines"][-1] if v["last_lines"] else "")
     json.dump(out, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
     print(json.dumps({k: {n: (s.get("reproduced"), s.get("runs")) if k == "suites" else s["equivalent"] for n, s in v.items()} for k, v in out.items() if isinstance(v, dict)}))
     return 0
@@ -178,6 +243,8 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
     rest = [x for i, x in enumerate(a[1:]) if not x.startswith("--") and a[1:][i - 1] != "--jobs"]
+    if a[0] == "reference":
+        sys.exit(reference(os.path.abspath(rest[0]), rest[1:] or [k for k in STEPS if k.startswith("p5") or k == "phase4"]))
     if a[0] == "pe_point_model":
         sys.exit(pe_point_model())
     sys.exit(legacy(rest or list(STEPS)) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs) if a[0] == "suites" else summary())

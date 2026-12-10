@@ -1,0 +1,1 @@
+../../../sim/sv/fwd/tb_fwd.sv

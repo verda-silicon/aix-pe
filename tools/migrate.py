@@ -47,6 +47,11 @@ MODEL = {
     "model/aixv2/p522_model.py": ("model/cycle/p522_model.py", "analytical or cycle-level model", "cycle model of engine, feeder, L0 and its clients"),
     "model/aixv2/l0c.py": ("model/cycle/l0c.py", "analytical or cycle-level model", "L0 layout and schedule generation"),
     "model/aixv2/l0s.py": ("model/cycle/l0s.py", "analytical or cycle-level model", "L0 residency / DMA schedule generation"),
+    # the reference models of the phase-4 benches (stimulus and expected values of tb_sem and tb_pe)
+    "model/aixv2/sem_model.py": ("model/reference/sem_model.py", "analytical or cycle-level model", "reference model of the semaphore engine (closed-loop stimulus of tb_sem)"),
+    "model/aixv2/fsim/__init__.py": ("model/reference/fsim/__init__.py", "analytical or cycle-level model", "functional simulator package (phase 4)"),
+    "model/aixv2/fsim/machine.py": ("model/reference/fsim/machine.py", "analytical or cycle-level model", "functional PE machine: macro-instructions, semaphores (expected results of tb_pe)"),
+    "model/aixv2/fsim/rvv.py": ("model/reference/fsim/rvv.py", "analytical or cycle-level model", "functional vector semantics used by the machine; no RTL counterpart"),
 }
 OTHER = {
     "rtl_est/synth.py": ("synth/aix_arch_synth.py", "testbench infrastructure", "the generic Yosys flow of aix-arch (abc -g NAND, gate-equivalent range)"),
@@ -85,7 +90,6 @@ def table(src=None, commit=None):
 
 LINKS = {  # legacy path -> repository path (directories are linked whole where the old directory maps to one new directory)
     "rtl/mx": "rtl/matrix", "rtl/fwd": "rtl/epilogue", "rtl/sem": "rtl/control", "rtl/pe/pe_top.v": "rtl/pe_top.v",
-    "tb/mx": "sim/sv/mx", "tb/fwd": "sim/sv/fwd", "tb/l0": "sim/sv/l0", "tb/pe": "sim/sv/pe", "tb/sem": "sim/sv/sem",
     "results": "results/aix_arch", "rtl_est/synth.py": "synth/aix_arch_synth.py", "formal/run.py": "formal/sem_bmc.py", "formal/warb.py": "formal/warb.py",
     "model/aixv2/__init__.py": "model/aixv2_init.py",
 }
@@ -93,11 +97,15 @@ LINKS = {  # legacy path -> repository path (directories are linked whole where 
 
 def links():
     L = dict(LINKS)
-    for s, (d, _, _) in {**RTL, **HARNESS, **MODEL}.items():
+    # the bench directories are real directories of per-file links: their generators find the root as <their directory>/../.., which
+    # through a linked directory would resolve to the directory the link points into
+    for s, (d, _, _) in {**RTL, **BENCH, **HARNESS, **MODEL}.items():
         if not any(s == k or s.startswith(k + "/") for k in LINKS):
             L[s] = d
     for s, d in sorted(L.items()):
         p = os.path.join(ROOT, "legacy", s)
+        if os.path.islink(os.path.dirname(p)):      # a directory link of an earlier layout of this view
+            os.unlink(os.path.dirname(p))
         os.makedirs(os.path.dirname(p), exist_ok=True)
         if os.path.islink(p):
             os.unlink(p)

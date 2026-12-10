@@ -1,0 +1,1 @@
+../../../sim/sv/mx/tb_mx.sv
