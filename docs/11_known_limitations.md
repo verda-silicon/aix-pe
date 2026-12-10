@@ -55,6 +55,13 @@ engine. They are not integrated with each other, deliberately (PE-2, PE-7).
   are not regenerated here.
 - Result records of aix-arch that are older than the code they describe stay as they are in `results/aix_arch/` (docs/10 lists the
   ones a re-run differs from). They are expected values only where a re-run reproduces them.
+- The phase-4 bench `tb_fwd` gives other test statistics under Verilator 5.020 (CI) than under 5.054 (the records): the same 300 tests
+  pass with 0 errors and every seeded bug is detected, but the numbers of rows and of stall cycles differ. The bench draws its
+  stimulus from a pseudo-random function with a side effect (`rnd()` advances a shared state) that it calls inside short-circuit
+  and conditional expressions; how often such a call is evaluated is the likely simulator-dependent part. This was not confirmed by
+  experiment (5.020 is not installed where the records were made). The bench is imported unchanged, so CI requires the phase-4
+  suites to pass and prints the comparison with the records without requiring equality; under 5.054 the records are reproduced
+  exactly (docs/10). The other benches, and both harnesses of the streaming subsystem, give identical results under both versions.
 - Verilator 5.020 (CI) needs `--unroll-count` raised for the 64-row configurations (it rejects non-blocking array writes in loops it
   does not unroll); the builds and the lint pass it. Routine CI builds 8x8 and 16x16 only; the 64x64 runs are a manual workflow.
 

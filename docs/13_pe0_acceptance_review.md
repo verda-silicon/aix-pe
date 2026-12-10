@@ -6,7 +6,7 @@ result files (`make docs`); a criterion whose evidence file is missing or negati
 <!-- GEN:acceptance_table -->
 | # | Criterion | Evidence | Status |
 |---|---|---|---|
-| 1 | The new private repository exists and is independently buildable | `verda-silicon/aix-pe`; CI builds and tests it from a clean checkout: CI run 48644738593 on commit `99d8104191a5`: failure; 3 of 5 jobs passed (1 manual job skipped) | **NOT met** |
+| 1 | The new private repository exists and is independently buildable | `verda-silicon/aix-pe`; CI builds and tests it from a clean checkout: CI run 48653791398 on commit `208df9d75cc4`: success; 5 of 5 jobs passed (1 manual job skipped) | **met** |
 | 2 | The exact source commit and migration provenance are documented | commit `7d3cf502a591`; 177 files with source path and SHA-256 in `provenance/manifest.json`; docs/01 | **met** |
 | 3 | Existing validated RTL migrated without unexplained behavioral changes | 16 RTL files byte-identical to the source blobs; 184 of 184 recorded runs reproduce their cycles | **met** |
 | 4 | The existing SystemVerilog simulation flow works in the new repository | 18 of 18 commands of the unchanged harness pass and give the recorded results, or the results of the original repository run today (docs/10) | **met** |
@@ -16,7 +16,7 @@ result files (`make docs`); a criterion whose evidence file is missing or negati
 | 8 | Performance counters and raw Perfetto traces generated from actual simulations | 15 of 15 experiments under `results/pe0/` with counters.json, tile_metrics.csv, events.jsonl.gz, perfetto.json; catalog of every counter (docs/07) | **met** |
 | 9 | Selected synthesis and formal results reproduced | 11 of 11 synthesis records identical; formal verdicts equal to the records (arbiter: BMC + induction; semaphore engine: BMC) | **met** |
 | 10 | Hardware configuration is centralized and versioned | `config/*.yaml` with `config/schema.yaml`; generated definitions for SystemVerilog, C++ and Python; the simulator checks the file it was built from (docs/04) | **met** |
-| 11 | CI passes its required checks | CI run 48644738593 on commit `99d8104191a5`: failure; 3 of 5 jobs passed (1 manual job skipped) | **NOT met** |
+| 11 | CI passes its required checks | CI run 48653791398 on commit `208df9d75cc4`: success; 5 of 5 jobs passed (1 manual job skipped) | **met** |
 | 12 | Known limitations and unimplemented hardware are explicitly documented | docs/11, docs/02, docs/03 | **met** |
 <!-- /GEN -->
 

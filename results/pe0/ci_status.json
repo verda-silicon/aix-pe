@@ -1,18 +1,18 @@
 {
- "run_id": 48644738593,
- "url": "https://github.com/verda-silicon/aix-pe/actions/runs/48644738593",
- "commit": "99d8104191a588fab841423ef47ac0de1e2dbe7b",
- "created": "2026-12-10T20:51:33Z",
- "conclusion": "failure",
- "success": false,
+ "run_id": 48653791398,
+ "url": "https://github.com/verda-silicon/aix-pe/actions/runs/48653791398",
+ "commit": "208df9d75cc479e1cc2ed92e3185b536f6f52b74",
+ "created": "2026-12-10T21:39:25Z",
+ "conclusion": "success",
+ "success": true,
  "jobs": [
   {
-   "name": "RTL lint, provenance, unit tests",
-   "conclusion": "failure"
+   "name": "reduced-scale RTL regression (8x8, both harnesses) and phase-4 benches",
+   "conclusion": "success"
   },
   {
-   "name": "reduced-scale RTL regression (8x8, both harnesses) and phase-4 benches",
-   "conclusion": "failure"
+   "name": "C++ simulator build and run",
+   "conclusion": "success"
   },
   {
    "name": "differential tests (C++ harness, SV bench, models), profiling, seeded bugs",
@@ -23,7 +23,7 @@
    "conclusion": "success"
   },
   {
-   "name": "C++ simulator build and run",
+   "name": "RTL lint, provenance, unit tests",
    "conclusion": "success"
   },
   {
@@ -31,5 +31,5 @@
    "conclusion": "skipped"
   }
  ],
- "summary": "CI run 48644738593 on commit `99d8104191a5`: failure; 3 of 5 jobs passed (1 manual job skipped)"
+ "summary": "CI run 48653791398 on commit `208df9d75cc4`: success; 5 of 5 jobs passed (1 manual job skipped)"
 }
