@@ -1,0 +1,50 @@
+# Schema of a PE configuration file (docs/04_configuration.md). One file is one hardware point.
+#   rtl:           parameters of rtl/matrix_subsystem_top.sv (and of the SV bench sim/sv/mx/tb_mxs.sv, which uses the same names).
+#                  tools/gen_params.py turns them into Verilator -G arguments, a C++ header, a SystemVerilog header and a Python module;
+#                  nothing else in the repository holds a copy.
+#   architecture:  parameters of the PE that no RTL in this repository implements yet. They are recorded, checked for type, and
+#                  reach no simulation. Each carries the evidence class of its value.
+schema: aix-pe-config/1
+rtl:
+  R:        {type: int, min: 2, max: 64, even: true, doc: "matrix array rows (accumulator rows); FULL uses all, SPLIT cuts at R / 2"}
+  C:        {type: int, min: 2, max: 64, doc: "matrix array columns"}
+  KMAX:     {type: int, min: 2, max: 128, doc: "longest inner dimension of a tile (operand buffer depth)"}
+  NC:       {type: int, choices: [1, 2], doc: "operand contexts per operand buffer (2 = double buffered: load - compute - drain overlap)"}
+  F:        {type: int, min: 1, max: 16, doc: "result FIFO rows (drain_fwd)"}
+  NP:       {type: int, choices: [1, 2], doc: "physical operand load ports of the feeder"}
+  BW:       {type: int, min: 0, doc: "feeder beat width in 16-bit elements (bytes per cycle = 2 * BW; 0 = max(KMAX, C))"}
+  PF:       {type: int, min: 1, doc: "B rows per feeder beat, at most"}
+  BWR:      {type: int, min: 1, doc: "B rows written per cycle into an operand buffer"}
+  TOPO:     {type: int, choices: [0, 1, 2], doc: "feeder topology: 0 one shared port, 1 an A and a B port, 2 one port per partition"}
+  DENSE:    {type: int, choices: [0, 1], doc: "B rows packed without padding"}
+  L0NB:     {type: int, min: 1, max: 64, doc: "L0 banks"}
+  L0WB:     {type: int, choices: [8, 16, 32, 64], doc: "bytes per L0 bank word"}
+  L0DEPTH:  {type: int, min: 1, doc: "words per L0 bank (capacity = L0NB * L0WB * L0DEPTH bytes)"}
+  L0RLAT:   {type: int, choices: [1, 2], doc: "L0 read latency in cycles"}
+  L0TP:     {type: int, choices: [0, 1], doc: "bank ports: 1 = 1R1W, 0 = single port"}
+  L0MAP:    {type: int, choices: [0, 1], doc: "word address to bank: 0 interleaved, 1 blocked"}
+  L0RB:     {type: int, min: 1, doc: "beat assembly slots of an L0 reader"}
+  L0ARB:    {type: int, min: 0, doc: "read lane arbitration variant of l0_banked"}
+  L0ACC:    {type: int, min: 1, doc: "accesses per bank and cycle (1 for an SRAM)"}
+  L0FIX:    {type: int, choices: [0, 1], doc: "fixed read-lane to bank wiring"}
+  L0MASKG:  {type: int, min: 1, doc: "bytes per write-mask bit"}
+  L0RDW:    {type: int, choices: [0, 1], doc: "read during write of the same word returns 0 old, 1 new data"}
+  L0RARB:   {type: int, choices: [0, 1, 2, 3], doc: "read / read arbitration: 0 alternate, 1 feeder first, 2 vector client first, 3 feeder first with a bound"}
+  L0RBND:   {type: int, min: 1, doc: "bound of L0RARB = 3 in cycles"}
+  L0WARB:   {type: int, choices: [0, 1, 2, 3, 4], doc: "write / write arbitration; 4 = priority levels per client (W0 ... W3 by the level inputs)"}
+  L0WBND:   {type: int, min: 0, doc: "bounded-wait threshold of L0WARB = 4 in cycles (0 = none)"}
+  L0WFIX:   {type: int, choices: [0, 1], doc: "fixed write-lane to bank wiring"}
+  NCB:      {type: int, choices: [1, 2], doc: "converter banks (1 = one converter shared by the partitions)"}
+  CARB:     {type: int, choices: [0, 1], doc: "shared converter: 0 alternate row by row, 1 sticky (stay with the partition last served)"}
+  DMA:      {type: int, choices: [0, 1], doc: "DMA write engine l0_dma present"}
+  GVU:      {type: int, choices: [0, 1], doc: "synthetic vector-unit memory client l0_vsyn present"}
+  INGQ:     {type: int, min: 0, doc: "DMA ingress buffer in L0 words (0 = no buffer RTL, the abstract credit link of phase 5.2.4e)"}
+  INGNI:    {type: int, min: 1, doc: "widest input of the ingress buffer in words per cycle (the physical DMA interface width, at most)"}
+architecture:
+  target_clock_ghz:        {type: number}
+  l1_capacity_bytes:       {type: int}
+  gvu_lanes:               {type: int}
+  programmable_epilogue:   {type: str}
+  persistent_k_blocking:   {type: str}
+  write_policy:            {type: str}
+  dma_link_bytes_per_cycle: {type: int}

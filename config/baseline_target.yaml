@@ -1,0 +1,43 @@
+# Historical baseline: the target-scale hardware point of the phase 5.2.4e / 5.2.4e.1 baseline of aix-arch (commit 7d3cf502),
+# architecture point "b4x64" with scenarios "t_fresh_post2" and "t_split_post" (9,260 / 11,999 and 5,459 / 7,134 cycles).
+# Every value is the value the source experiment was built with; none is a recommendation.
+schema: aix-pe-config/1
+name: baseline_target
+purpose: historical baseline reproduction
+source: {repository: verda-silicon/aix-arch, commit: 7d3cf502a5919f8ba50bd1537a9d93cef6b45113, architecture_point: b4x64, array: 64x64}
+rtl:
+  R: 64
+  C: 64
+  KMAX: 128
+  NC: 2
+  F: 4
+  NP: 1
+  BW: 128         # 256 B / cycle
+  PF: 2
+  BWR: 2
+  TOPO: 0
+  DENSE: 0
+  L0NB: 4
+  L0WB: 64
+  L0DEPTH: 1024   # 256 KiB
+  L0RLAT: 1
+  L0TP: 1
+  L0MAP: 0
+  L0RB: 6
+  L0ARB: 0
+  L0ACC: 1
+  L0FIX: 0
+  L0MASKG: 1
+  L0RDW: 0
+  L0RARB: 0
+  L0RBND: 8
+  L0WARB: 0       # result writer > DMA > vector client (W0), fixed priority
+  L0WBND: 0
+  L0WFIX: 0
+  NCB: 1
+  CARB: 0
+  DMA: 1
+  GVU: 1
+  INGQ: 0         # the abstract credit link of phase 5.2.4e (no ingress buffer RTL)
+  INGNI: 16
+architecture: {}

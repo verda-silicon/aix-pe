@@ -1,0 +1,42 @@
+# Reduced-scale development and regression point: the 16 x 16 array with the candidate memory organisation of phase 5.2.4e.1
+# (eight banks, priority-level write arbitration with a 16-cycle wait bound, a 64-word ingress buffer = 1 KiB at 16-byte words).
+# It is one of the hardware points of the phase-5.2.4e.1 RTL validation suite; routine CI runs on it.
+schema: aix-pe-config/1
+name: dev
+purpose: reduced-scale development and regression
+rtl:
+  R: 16
+  C: 16
+  KMAX: 128
+  NC: 2
+  F: 4
+  NP: 1
+  BW: 32
+  PF: 2
+  BWR: 2
+  TOPO: 0
+  DENSE: 0
+  L0NB: 8
+  L0WB: 16
+  L0DEPTH: 128
+  L0RLAT: 1
+  L0TP: 1
+  L0MAP: 0
+  L0RB: 6
+  L0ARB: 0
+  L0ACC: 1
+  L0FIX: 0
+  L0MASKG: 1
+  L0RDW: 0
+  L0RARB: 0
+  L0RBND: 8
+  L0WARB: 4
+  L0WBND: 16
+  L0WFIX: 0
+  NCB: 1
+  CARB: 0
+  DMA: 1
+  GVU: 1
+  INGQ: 64
+  INGNI: 16
+architecture: {}
