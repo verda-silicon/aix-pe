@@ -47,11 +47,11 @@ def bars(items, unit, width=860):
 
 def wave(rows, n, title, note):
     """schematic waveform: rows = [(name, [0/1 or label per cycle])]"""
-    cw, rh, lw = 46, 30, 150
-    W, H = lw + cw * n + 20, rh * len(rows) + 46
+    cw, rh, lw = 110, 26, 170
+    W, H = lw + cw * n + 20, rh * len(rows) + 30
     s = [f"<svg viewBox='0 0 {W} {H}' width='100%' role='img' aria-label='{html.escape(title)}'>"]
     for c in range(n + 1):
-        s.append(f"<line x1='{lw + c * cw}' y1='16' x2='{lw + c * cw}' y2='{H - 26}' stroke='{GRID}' stroke-width='1'/>")
+        s.append(f"<line x1='{lw + c * cw}' y1='16' x2='{lw + c * cw}' y2='{H - 8}' stroke='{GRID}' stroke-width='1'/>")
     for c in range(n):
         s.append(f"<text x='{lw + c * cw + cw / 2}' y='12' text-anchor='middle' font-size='10' fill='{MUTED}'>{c + 1}</text>")
     for i, (name, vals) in enumerate(rows):
@@ -69,8 +69,8 @@ def wave(rows, n, title, note):
                 s.append(f"<line x1='{x}' y1='{yy}' x2='{x + cw}' y2='{yy}' stroke='{HUE}' stroke-width='2'/>")
                 if c + 1 < len(vals) and not isinstance(vals[c + 1], str) and vals[c + 1] != v:
                     s.append(f"<line x1='{x + cw}' y1='{y0 + 2}' x2='{x + cw}' y2='{y0 + rh - 10}' stroke='{HUE}' stroke-width='2'/>")
-    s.append(f"<text x='{lw}' y='{H - 8}' font-size='11' fill='{MUTED}'>{html.escape(note)}</text></svg>")
-    return "".join(s)
+    s.append("</svg>")
+    return "".join(s) + f"<p class='note'>{html.escape(note)}</p>"
 
 
 def timeline(exp, title):
@@ -79,7 +79,7 @@ def timeline(exp, title):
     if not os.path.exists(p):
         return "<p><i>not run</i></p>"
     ev = [json.loads(l) for l in gzip.open(p, "rt")]
-    kinds = [("dma_descriptor_accepted", "descriptor acceptance"), ("link_beat_accepted", "beat acceptance (link words)"), ("dma_words_taken_from_ingress", "data delivery (words to lanes)"), ("l0_write_committed", "destination write commit"),
+    kinds = [("dma_descriptor_accepted", "descriptor acceptance"), ("link_beat_accepted", "beat acceptance (link words)"), ("dma_words_taken_from_ingress", "data delivery (words to lanes)"), ("l0_write_committed", "L0 write commits (all clients)"),
              ("dma_descriptor_completed", "descriptor completion"), ("vector_descriptor_accepted", "dependent consumer released"), ("l0_read_granted", "consumer reads"), ("reset", "reset")]
     kinds = [(k, n) for k, n in kinds if any(e["event"] == k for e in ev)]
     last = max(e["cycle"] for e in ev)

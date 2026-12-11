@@ -3,7 +3,9 @@
 Implementation, simulation, verification, profiling and synthesis of the AIX v2 Processing Element (PE).
 Architecture research stays in `verda-silicon/aix-arch`; this repository starts from its validated RTL.
 
-**Status: phase PE-0** - repository bootstrap and baseline reproduction. No microarchitecture was changed. There is no complete PE
+**Status: phase PE-1.1** - memory interface contract and engineering closure, on top of PE-0 (repository bootstrap and baseline
+reproduction; tag `pe0-baseline`). No RTL module has been changed since the import. PE-1.1: [docs/20](docs/20_pe1_1_engineering_closure.md),
+`results/pe1_1/report.html`. There is no complete PE
 here: there is the matrix / L0 subsystem of aix-arch phase 5.2.4e.1 (`rtl/matrix_subsystem_top.sv`) and the phase-4 minimum PE
 (`rtl/pe_top.v`), each validated in simulation, not integrated with each other. L1, a vector unit, a programmable epilogue, a command
 processor and a NoC port do not exist ([docs/11](docs/11_known_limitations.md)).
@@ -27,6 +29,7 @@ make formal          # arbiter proofs + bounded semaphore check (quick)        m
 make profile         # experiments with the full artifact set -> results/pe0/<experiment>/
 make benchmark       # host simulation speed of the two harnesses
 make reproduce       # the whole baseline reproduction, target scale included (long)
+make protocol        # PE-1.1 contract tests;   make pe1_1: every PE-1.1 step (long);   make pe1_1-quick
 make docs            # regenerate the tables of the documents from results/
 ```
 
@@ -87,5 +90,14 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [10 Baseline reproduction](docs/10_baseline_reproduction.md) | the reproduction tables |
 | [11 Known limitations](docs/11_known_limitations.md) | unimplemented hardware, limits of the evidence |
 | [12 Development roadmap](docs/12_development_roadmap.md) | PE-1 to PE-10, proposed |
+| [13 PE-0 acceptance review](docs/13_pe0_acceptance_review.md) | the PE-0 criteria and their evidence |
+| [14 Memory architecture](docs/14_pe1_1_memory_architecture.md) | PE-1.1: the memory subsystem boundary and the status of each element |
+| [15 Memory interface contract](docs/15_memory_interface_contract.md) | addressing, rules, channels, physical link, reset, arbitration and forward progress |
+| [16 DMA descriptor and completion](docs/16_dma_descriptor_and_completion.md) | descriptor version 1; acceptance, commit, completion, release |
+| [17 Memory ordering and visibility](docs/17_memory_ordering_and_visibility.md) | read / write ordering, collisions, lifetimes, examples |
+| [18 Protocol verification](docs/18_protocol_verification.md) | monitors, protocol scenarios in two benches, formal coverage |
+| [19 Critical-path analysis](docs/19_critical_path_analysis.md) | attribution of the longest paths, timing-risk register |
+| [20 PE-1.1 engineering closure](docs/20_pe1_1_engineering_closure.md) | acceptance, baseline, the three closures, regression |
+| [21 PE-1.2 experiment plan](docs/21_pe1_2_experiment_plan.md) | DMA ingress candidates and how they will be compared (not started) |
 
 This repository is private.
