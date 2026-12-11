@@ -1,0 +1,8 @@
+# Hardware point of the protocol-level tests (docs/18): a small subsystem with every memory client and the candidate arbitration.
+# Four banks; proto_b8.yaml is the same with eight. Not a development configuration.
+schema: aix-pe-config/1
+name: proto
+purpose: protocol-level tests of the memory interface contract
+rtl: {R: 8, C: 8, KMAX: 16, NC: 2, F: 4, NP: 1, BW: 16, PF: 2, BWR: 2, TOPO: 0, DENSE: 0, L0NB: 4, L0WB: 8, L0DEPTH: 64, L0RLAT: 1, L0TP: 1, L0MAP: 0, L0RB: 6, L0ARB: 0, L0ACC: 1, L0FIX: 0, L0MASKG: 1, L0RDW: 0,
+      L0RARB: 0, L0RBND: 8, L0WARB: 4, L0WBND: 4, L0WFIX: 0, NCB: 1, CARB: 0, DMA: 1, GVU: 1, INGQ: 16, INGNI: 4}
+architecture: {}

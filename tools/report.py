@@ -488,7 +488,7 @@ def pe11_experiments():
     if not e:
         return NOT_RUN
     return table(["experiment", "what", "kind", "result", "cycles", "cycles in PE-0", "DMA descriptors", "monitor violations"],
-                 [(f"`results/pe1_1/{x['experiment']}/`", x["what"], x["kind"], "PASS" if x["passed"] else "FAIL", n(x["cycles"]), n(x.get("recorded_cycles_pe0")) if x.get("recorded_cycles_pe0") else "-", x.get("dma_descriptors", ""), x["monitor_violations"]) for x in e["experiments"]]) + \
+                 [(f"`results/pe1_1/{x['experiment']}/`", x["what"], x["kind"], "PASS" if x["passed"] else "FAIL", n(x["cycles"]), n(x.get("recorded_cycles_pe0")) if x.get("recorded_cycles_pe0") else "-", x.get("dma_descriptors", ""), str(x["monitor_violations"]) + (f" ({', '.join(x['violating_channels'])}: the historical gated sender, docs/15)" if x.get("violating_channels") else "")) for x in e["experiments"]]) + \
         "\n\nEach directory: manifest.json, config.yaml, summary.json, counters.json, transactions.jsonl.gz, events.jsonl.gz, tile_metrics.csv, perfetto.json, simulation.log; waveform.fst for the reset and dependency scenarios when generated locally (not committed)."
 
 

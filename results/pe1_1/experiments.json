@@ -1,0 +1,128 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "experiments": [
+  {
+   "experiment": "trace1_continuous_dma_transfer",
+   "what": "1. Continuous DMA transfer",
+   "kind": "protocol scenario",
+   "source": "continuous_transfer",
+   "passed": true,
+   "cycles": 23,
+   "dma_descriptors": "1 of 1",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "trace2_width_limited_burst_with_backpressure",
+   "what": "2. Width-limited burst with backpressure (a gated link into a small ingress buffer)",
+   "kind": "workload",
+   "source": "irregular_tiles_gated_link_w3.json.gz",
+   "passed": true,
+   "cycles": 802,
+   "recorded_cycles_pe0": 802,
+   "dma_descriptors": 24,
+   "monitor_violations": 24,
+   "matrix_utilization": 0.03211,
+   "violating_channels": [
+    "link_to_ingress_producer"
+   ]
+  },
+  {
+   "experiment": "trace3_concurrent_refill_and_matrix_execution",
+   "what": "3. Concurrent DMA refill and matrix execution",
+   "kind": "workload",
+   "source": "full_fresh_width_limited_link_w2.json.gz",
+   "passed": true,
+   "cycles": 541,
+   "recorded_cycles_pe0": 541,
+   "dma_descriptors": 28,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.41405,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace4_concurrent_refill_and_result_writeback",
+   "what": "4. Concurrent refill and result writeback (and vector fill traffic)",
+   "kind": "workload",
+   "source": "full_fresh_bursty_link_w0.json.gz",
+   "passed": true,
+   "cycles": 659,
+   "recorded_cycles_pe0": 659,
+   "dma_descriptors": 28,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.33991,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace5_dependent_operation_waiting_for_dma",
+   "what": "5. Dependent matrix operations waiting for DMA completion",
+   "kind": "workload",
+   "source": "split_bursty_link_credits_w2.json.gz",
+   "passed": true,
+   "cycles": 1148,
+   "recorded_cycles_pe0": 1148,
+   "dma_descriptors": 40,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.13937,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace5b_dependent_consumer_release_protocol",
+   "what": "5b. The same dependency at the protocol level (a consumer released by the completion)",
+   "kind": "protocol scenario",
+   "source": "dependent_consumer_release",
+   "passed": true,
+   "cycles": 72,
+   "dma_descriptors": "2 of 2",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "trace6_w3_arbitration_sustained_contention",
+   "what": "6. W3 arbitration under sustained contention",
+   "kind": "workload",
+   "source": "full_resident_fill_w3.json.gz",
+   "passed": true,
+   "cycles": 395,
+   "recorded_cycles_pe0": 395,
+   "dma_descriptors": 17,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.56709,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace7_reset_recovery",
+   "what": "7. Reset during an active transfer, and recovery",
+   "kind": "protocol scenario",
+   "source": "reset_during_active_transfer",
+   "passed": true,
+   "cycles": 45,
+   "dma_descriptors": "2 of 4",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "baseline_16x16_d256",
+   "what": "The 16x16 baseline workload of phase 5.2.4e.1 (abstract link; historical reproduction)",
+   "kind": "workload",
+   "source": "baseline_16x16_full_fresh_binary_d256.json.gz",
+   "passed": true,
+   "cycles": 6227,
+   "recorded_cycles_pe0": 6227,
+   "dma_descriptors": 96,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.24667,
+   "violating_channels": []
+  },
+  {
+   "experiment": "target_64x64_pe_point_split",
+   "what": "Target scale: 64x64 SPLIT with unary post-processing on config/pe.yaml (eight banks, W3)",
+   "kind": "workload",
+   "source": "r_d444ef63fe.json",
+   "passed": true,
+   "cycles": 3522,
+   "recorded_cycles_pe0": null,
+   "dma_descriptors": 64,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.58149,
+   "violating_channels": []
+  }
+ ]
+}

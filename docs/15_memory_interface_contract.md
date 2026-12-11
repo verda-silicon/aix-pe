@@ -41,6 +41,25 @@ reduced and at the target geometry, in Python, C++ and SystemVerilog on the same
 ## Rules
 
 <!-- GEN:pe11_rules -->
+| rule | statement |
+|---|---|
+| RV1 | a transfer happens in a cycle in which valid and ready are both high at the clock edge, and only then |
+| RV2 | valid, once high, stays high until the transfer |
+| RV3 | the payload is stable from the cycle valid rises until the transfer |
+| RV4 | ready may depend on registered state only; where it depends combinationally on the same channel's valid, the channel is listed with comb_ready: true |
+| CT1 | take <= count |
+| CT2 | take <= the physical width of the link in words per cycle |
+| CT3 | take <= the room of the consumer |
+| CT4 | a word offered and not taken is offered again in the next cycle, first and unchanged |
+| CP1 | a descriptor completes in the cycle in which its last word is committed to the destination memory: never earlier, never later |
+| CP2 | no word is committed without an outstanding descriptor |
+| CP3 | descriptors complete in the order they were accepted |
+| CP4 | outstanding descriptors are bounded by the queue depth plus one |
+| MO1 | a word is not read in the cycle in which it is written (same address, any two clients); what a bank returns in that case is not part of the contract |
+| MO2 | a read granted in the cycle after a write was committed, or later, returns the written data |
+| MO3 | two writes to one address are applied in the order of their grants; one bank grants at most one write per cycle |
+| MO4 | a partial write (byte mask) changes the masked bytes only |
+| MO5 | a consumer of a region may be released only by the completion of the producer of that region (DMA completion, tile commit) |
 <!-- /GEN -->
 
 A transaction is accepted only when `valid` and `ready` are both high at the sampling edge (RV1). While `valid` is high and `ready`
@@ -49,6 +68,23 @@ is low the producer keeps `valid` and the payload unchanged (RV2, RV3); the only
 ## Channels
 
 <!-- GEN:pe11_channels -->
+| channel | class | status | producer | consumer | signals / payload | rules | outstanding | reset / note |
+|---|---|---|---|---|---|---|---|---|
+| `dma_descriptor` | ready_valid | rtl | DMA scheduler (behavioral) | l0_dma | `dt_valid`, `dt_ready`, `dt_base`, `dt_words`, `dt_glg`, `dt_g0` | RV2, RV3 | 2 queued + 1 in progress | queue emptied; accepted descriptors are lost without completion |
+| `dma_link` | count_take | rtl | refill link (behavioral) | l0_ingress | `ig_count`, `ig_take`, `ig_data`, `cfg_pw`, `ig_free` | CT1, CT2, CT3, CT4 | INGQ words | buffer emptied; buffered words are lost |
+| `dma_source_stream` | count_take | rtl | l0_ingress | l0_dma | `dq_count`, `ds_take`, `dq_data` | CT1, CT2 | - | see dma_link |
+| `l0_write_lane` | request_grant | rtl | l0_wback | l0_dma | l0_vsyn | external writer | l0_banked | `wr_valid[lane]`, `wr_ready[lane]`, `wr_addr`, `wr_data`, `wr_mask` | RV2, RV3 | one word per lane | lane registers cleared; an ungranted word is not written |
+| `l0_read_lane` | request_grant | rtl | l0_reader | l0_vsyn | l0_banked | `rq_valid[lane]`, `rq_grant[lane]`, `rq_addr`, `rq_tag` | RV2, RV3 | L0RB assembly slots per reader | requests and responses in flight are dropped |
+| `operand_beat` | ready_valid | rtl | l0_reader | mx_feed | `ld_valid`, `ld_ready`, `ld_kind`, `ld_buf`, `ld_ctx`, `ld_first`, `ld_idx`, `ld_seg`, `ld_cnt`, `ld_rows`, `ld_data` | RV2, RV3 | - | dropped |
+| `result_row` | ready_valid | rtl | mx_stream | drain_fwd | `out_valid[p]`, `out_ready[p]`, `out_row`, `out_last`, `out_tag`, `out_data` | RV2, RV3 | - | dropped |
+| `result_to_writer` | ready_valid | rtl | drain_fwd | l0_wback | `l0_valid`, `wk_ready`, `o_part`, `o_last`, `o_row`, `o_data` | RV2, RV3 | - | dropped |
+| `result_destination` | ready_valid | rtl | tile sequencer (behavioral) | l0_wback | `wd_valid[p]`, `wd_ready[p]`, `wd_base`, `wd_stride`, `wd_nbytes` | RV2, RV3 | 4 per partition | queues emptied |
+| `vector_descriptor` | ready_valid | rtl | vector operation list (behavioral) | l0_vsyn (synthetic client) | `gt_valid`, `gt_ready`, `gt_op`, `gt_base`, `gt_words`, `gt_glg`, `gt_g0`, `gt_crit` | RV2, RV3 | 2 queued | queue emptied |
+| `dma_completion` | pulse | rtl | l0_dma | DMA scheduler (behavioral) | `dm_done` | CP1, CP2, CP3, CP4 | - | one cycle; no backpressure, no identifier: completions are in descriptor order (CP3) |
+| `tile_commit` | pulse | rtl | l0_wback | tile sequencer (behavioral) | `wk_cvalid`, `wk_cpart` |  | - | the last word of a tile's last result row was granted: the tile's architectural completion |
+| `l1_request` | ready_valid | spec | DMA read side (future) | L1 (future) | address, length_words, direction, id |  | - | specified only: no RTL. Must obey RV1 to RV3; responses in request order unless an id is carried |
+| `l1_response` | ready_valid | spec | L1 (future) | DMA (future) | id, data, last |  | - | specified only |
+| `dma_egress` | count_take | spec | DMA read-out of L0 (future) | L1 / link (future) |  |  | - | L0-to-L1 writeback: the mirror of dma_link; no RTL |
 <!-- /GEN -->
 
 Three interface classes occur: **ready / valid** (one item per cycle), **request / grant** lanes into the banks (ready / valid with a

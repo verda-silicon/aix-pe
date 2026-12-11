@@ -1,0 +1,95 @@
+{
+"evidence": "RTL-SIMULATED",
+"counters": {
+"reader_to_feeder_beat": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"engine_to_result_fifo_p0": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"engine_to_result_fifo_p1": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"result_fifo_to_writer": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"write_lanes_client0_result_writer": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"write_lanes_client1": {
+"value": 48,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"write_lanes_client2": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"write_lanes_client3": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"read_lanes_feeder": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"read_lanes_vector_client": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"dma_source_stream_consumer": {
+"value": 48,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"dma_source_stream_producer": {
+"value": 48,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"link_to_ingress_consumer": {
+"value": 48,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"link_to_ingress_producer": {
+"value": 48,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"dma_descriptor_completion": {
+"value": 1,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"beat_descriptors": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"dma_descriptors": {
+"value": 1,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+},
+"vector_descriptors": {
+"value": 0,
+"violations": 0,
+"source": "rtl contract monitor (rtl/interfaces)"
+}
+}
+}

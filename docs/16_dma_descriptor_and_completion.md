@@ -10,6 +10,35 @@ semaphore concepts of aix-arch are untouched: in their terms a descriptor is wha
 ## Fields
 
 <!-- GEN:pe11_descriptor -->
+| field | bits | status | RTL port | meaning |
+|---|---|---|---|---|
+| `version` | 3:0 | harness | - | 1 |
+| `transfer_direction` | 5:4 | reserved | - | 0 into L0 (the only direction with RTL); 1 out of L0; 2 L0 to L0 |
+| `source_memory_space` | 7:6 | reserved | - | 0 link stream (words arrive in order on the physical link); 1 L1; 2 external |
+| `destination_memory_space` | 9:8 | reserved | - | 0 L0; 1 L1; 2 external |
+| `priority_or_criticality` | 11:10 | harness | - | write-arbitration level of the transfer's words (cfg_pdm today: one level for the whole DMA, not per descriptor) |
+| `region_glg` | 15:12 | rtl | `t_glg` | log2 of the banks of the destination region |
+| `region_g0` | 23:16 | rtl | `t_g0` | first bank of the destination region |
+| `transfer_length` | 39:24 | rtl | `t_words` | words (of L0WB bytes); at least 1 |
+| `destination_address` | 63:40 | rtl | `t_base` | first logical word of the destination region (the RTL port has ceil(log2(L0 words)) bits) |
+| `source_address` | 95:64 | reserved | - | byte address in the source space; unused with source_memory_space = 0 |
+| `descriptor_id` | 103:96 | harness | - | position in the schedule; the RTL has no id: completions are in order |
+| `dependency_id` | 111:104 | harness | - | the tile whose acceptance frees the destination region (after_tile); 255 = none |
+| `completion_id` | 119:112 | harness | - | what the completion releases: the operand block the descriptor brings |
+| `reserved` | 127:120 | reserved | - | 0 |
+
+Events of one descriptor, in order:
+
+| event | observable as | status |
+|---|---|---|
+| `descriptor_acceptance` | dt_valid && dt_ready | rtl |
+| `transaction_issuance` | the DMA makes the descriptor the one in progress (l0_dma `start`, internal) | rtl |
+| `beat_acceptance` | ig_take words accepted by the ingress buffer (dma_link) | rtl |
+| `data_delivery` | ds_take words taken from the buffer into write-lane registers | rtl |
+| `destination_write_commit` | wr_valid && wr_ready on a DMA write lane: the word is in its bank from the next cycle on | rtl |
+| `descriptor_completion` | dm_done, in the cycle of the last commit (CP1) | rtl |
+| `architectural_visibility` | the cycle after descriptor_completion: every word of the region returns the new data to a read granted from then on (MO2) | rtl |
+| `dependency_release` | the scheduler marks the block resident and lets the dependent tile request beats; the next transfer into a region is handed over only when the tile named by dependency_id was accepted | behavioral |
 <!-- /GEN -->
 
 Evaluation of the fields the brief lists:

@@ -1,0 +1,25 @@
+{
+ "experiment": "continuous_transfer",
+ "kind": "protocol scenario (matrix engine idle)",
+ "evidence": "RTL-SIMULATED",
+ "passed": true,
+ "configuration": {
+  "file": "config/proto.yaml",
+  "sha256": "1ad06da6387532ababb47ce27759b55e27100119217cd6f27c95f5c276b446a9"
+ },
+ "stimulus_sha256": "e0cf9048a32fc40c5bad9c66c7891d573475bb68b639bfe3e7e0b78cb5a38892",
+ "command": "build/proto_proto/proto_sim --stim results/pe1_1/trace1_continuous_dma_transfer/stimulus.stim --out results/pe1_1/trace1_continuous_dma_transfer/simulation.log",
+ "repository_commit": "28980dbc1824cd2d29881ee01e6cd89cd7d59496",
+ "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "files": {
+  "config.yaml": "1ad06da6387532ababb47ce27759b55e27100119217cd6f27c95f5c276b446a9",
+  "counters.json": "9f0d215ec3cf6c2b851957eb29c95376ebba699e274f21da015ee28230eb2744",
+  "events.jsonl.gz": "333e5e4c70d8db9b3870b0600e0a27ea1d4c42c47524c2f066b7f6f494e341a6",
+  "perfetto.json": "950c99d50208283605b5f3e272c41e8659d788aeab0b6329e21bb5afc4a91f0c",
+  "simulation.log": "8f06943841252b16bbb5bd69230e38cc25a51184a92dc1d256d275c2b55c3904",
+  "stimulus.stim": "e0cf9048a32fc40c5bad9c66c7891d573475bb68b639bfe3e7e0b78cb5a38892",
+  "summary.json": "80fef52b7686c7a9e769e306aef46b31b3037a4db597e2c797f78367a5cac7ba",
+  "tile_metrics.csv": "38f443a975aa445f64eb2a09c76fd10c1c684623d76ccbe764afe981192f091e",
+  "transactions.jsonl.gz": "28eb650523068e021186f062394ecd56e75d6562da87f512b2c296eb79de5544"
+ }
+}

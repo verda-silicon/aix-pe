@@ -3,10 +3,10 @@
   "dma_write_side": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 47.1,
-   "induction": "FAIL",
+   "bmc_seconds": 59.6,
+   "induction": "NOT ESTABLISHED",
    "induction_k": 8,
-   "induction_seconds": 0.1,
+   "induction_seconds": 0.3,
    "what": "l0_dma: write lanes hold word, address and data until granted (RV2, RV3); the source stream is never over-taken (CT1, CT2); completion exactly with the last commit, in order (CP1 to CP4)",
    "module": "rtl/dma/l0_dma.v",
    "harness": "formal/contracts/dma_contract.sv"
@@ -14,8 +14,8 @@
   "ingress_buffer": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 246.3,
-   "induction": "FAIL",
+   "bmc_seconds": 273.4,
+   "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.2,
    "what": "l0_ingress: never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; order, no loss, no duplication of a watched word",

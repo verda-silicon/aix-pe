@@ -1,0 +1,30 @@
+{
+ "evidence": "RTL-SIMULATED; checked by the functional reference",
+ "scenario": "continuous_transfer",
+ "what": "one descriptor, the link offers its full width every cycle",
+ "passed": true,
+ "violations": [],
+ "descriptors_accepted": 1,
+ "descriptors_completed": 1,
+ "dma_words_committed": 48,
+ "link_words_accepted": 48,
+ "external_writes": 0,
+ "vector_reads": 0,
+ "vector_writes": 0,
+ "hazards": 0,
+ "resets": 0,
+ "max_link_words_per_cycle": 4,
+ "cycles": 23,
+ "monitor_transfers": {
+  "5": 48,
+  "10": 48,
+  "11": 48,
+  "12": 48,
+  "13": 48,
+  "14": 1,
+  "16": 1
+ },
+ "monitor_violations": {},
+ "sender_over_width": false,
+ "hazard_list": []
+}

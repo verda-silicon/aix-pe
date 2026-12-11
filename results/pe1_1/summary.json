@@ -1,0 +1,555 @@
+{
+ "phase": "PE-1.1",
+ "baseline": {
+  "tag": "pe0-baseline",
+  "commit": "0ef323f9bb40dfaa3c26fea5b1be406af7a636c7"
+ },
+ "regression": {
+  "suites": {
+   "baseline": {
+    "runs": 6,
+    "cycles_unchanged": 6,
+    "harnesses_identical": 6,
+    "monitor_transfers": 389136,
+    "monitor_violations": 0,
+    "runs_with_sender_violations": 0,
+    "unexplained": 0,
+    "final_memory_mismatches": 0
+   },
+   "regress": {
+    "runs": 90,
+    "cycles_unchanged": 90,
+    "harnesses_identical": 90,
+    "monitor_transfers": 390163,
+    "monitor_violations": 293,
+    "runs_with_sender_violations": 8,
+    "unexplained": 0,
+    "final_memory_mismatches": 0
+   },
+   "validate": {
+    "runs": 88,
+    "cycles_unchanged": 88,
+    "harnesses_identical": 88,
+    "monitor_transfers": 4124647,
+    "monitor_violations": 820,
+    "runs_with_sender_violations": 7,
+    "unexplained": 0,
+    "final_memory_mismatches": 0
+   },
+   "pe_point": {
+    "runs": 2,
+    "cycles_unchanged": 2,
+    "harnesses_identical": 2,
+    "monitor_transfers": 202008,
+    "monitor_violations": 0,
+    "runs_with_sender_violations": 0,
+    "unexplained": 0,
+    "final_memory_mismatches": 0
+   }
+  },
+  "runs": 186,
+  "unexplained_differences": 0
+ },
+ "protocol": {
+  "proto": {
+   "scenarios": 16,
+   "passed": 16,
+   "identical_logs": 16
+  },
+  "proto_b8": {
+   "scenarios": 16,
+   "passed": 16,
+   "identical_logs": 16
+  }
+ },
+ "feeder_synthesis": [
+  {
+   "job": "mx_feed_8x8",
+   "top": "mx_feed",
+   "pe0_status": "failed: x_feed.v:33: ERROR: syntax error, unexpected '?', expecting '(' or ';'",
+   "status": "ok",
+   "nand2": 21,
+   "inverters": 20,
+   "flip_flops": 0,
+   "depth_nand2": 8,
+   "ge_low": 21,
+   "ge_high": 34,
+   "sram_storage_bits": 0,
+   "register_file_bits": 0,
+   "control_flip_flops": 0,
+   "ge_low_without_storage": 21,
+   "ge_high_without_storage": 34,
+   "inferred_memory_bits": 0,
+   "interface_bits_in": 277,
+   "interface_bits_out": 817,
+   "runtime_s": 0.1,
+   "same_counts_as_pe0": "",
+   "evidence": "SYNTHESIZED (generic gates; not a technology)"
+  },
+  {
+   "job": "mx_feed_8x8_staged",
+   "top": "mx_feed",
+   "pe0_status": "not in PE-0",
+   "status": "ok",
+   "nand2": 863,
+   "inverters": 67,
+   "flip_flops": 266,
+   "depth_nand2": 19,
+   "ge_low": 1764,
+   "ge_high": 2371,
+   "sram_storage_bits": 0,
+   "register_file_bits": 256,
+   "control_flip_flops": 10,
+   "ge_low_without_storage": 612,
+   "ge_high_without_storage": 963,
+   "inferred_memory_bits": 0,
+   "interface_bits_in": 534,
+   "interface_bits_out": 817,
+   "runtime_s": 0.3,
+   "same_counts_as_pe0": "",
+   "evidence": "SYNTHESIZED (generic gates; not a technology)"
+  },
+  {
+   "job": "mx_feed_16x16",
+   "top": "mx_feed",
+   "pe0_status": "not in PE-0",
+   "status": "ok",
+   "nand2": 30,
+   "inverters": 29,
+   "flip_flops": 0,
+   "depth_nand2": 14,
+   "ge_low": 31,
+   "ge_high": 49,
+   "sram_storage_bits": 0,
+   "register_file_bits": 0,
+   "control_flip_flops": 0,
+   "ge_low_without_storage": 31,
+   "ge_high_without_storage": 49,
+   "inferred_memory_bits": 0,
+   "interface_bits_in": 540,
+   "interface_bits_out": 1602,
+   "runtime_s": 0.1,
+   "same_counts_as_pe0": "",
+   "evidence": "SYNTHESIZED (generic gates; not a technology)"
+  },
+  {
+   "job": "mx_feed_64x64",
+   "top": "mx_feed",
+   "pe0_status": "not in PE-0",
+   "status": "ok",
+   "nand2": 30,
+   "inverters": 29,
+   "flip_flops": 0,
+   "depth_nand2": 14,
+   "ge_low": 31,
+   "ge_high": 49,
+   "sram_storage_bits": 0,
+   "register_file_bits": 0,
+   "control_flip_flops": 0,
+   "ge_low_without_storage": 31,
+   "ge_high_without_storage": 49,
+   "inferred_memory_bits": 0,
+   "interface_bits_in": 2075,
+   "interface_bits_out": 6211,
+   "runtime_s": 0.2,
+   "same_counts_as_pe0": "",
+   "evidence": "SYNTHESIZED (generic gates; not a technology)"
+  }
+ ],
+ "stimulus": {
+  "versions": [
+   "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+   "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  ],
+  "original_differs_between_versions": true,
+  "corrected_identical_between_versions": true,
+  "original_matches": {
+   "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101": [
+    "lrm",
+    "case_once",
+    "lrm_case_once"
+   ],
+   "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)": [
+    "lrm"
+   ]
+  },
+  "diagnostics_identical_between_versions": {
+   "lrm": false,
+   "and_eager": false,
+   "cond_eager": false,
+   "eager": false,
+   "case_once": true,
+   "lrm_case_once": true
+  },
+  "all_pass": true,
+  "all_seeded_bugs_detected": true
+ },
+ "formal": {
+  "bounded_pass": true,
+  "seeded_bugs_detected": true,
+  "checks": 13
+ },
+ "critical_paths": {
+  "mx_cell": {
+   "measured_depth_nand2": 162,
+   "startpoint": "a_in [17]",
+   "endpoint": "acc [47]",
+   "path_class": "input-to-register",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "mx_cell"
+   ]
+  },
+  "win2f32": {
+   "measured_depth_nand2": 272,
+   "startpoint": "acc [1]",
+   "endpoint": "y [23]",
+   "path_class": "input-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "win2f32"
+   ]
+  },
+  "l0_warb_c3_b16": {
+   "measured_depth_nand2": 55,
+   "startpoint": "age[0] [5]",
+   "endpoint": "age[1] [7]",
+   "path_class": "register-to-register",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_warb"
+   ]
+  },
+  "l0_ingress_q16_i4": {
+   "measured_depth_nand2": 38,
+   "startpoint": "cfg_pw [2]",
+   "endpoint": "cnt [4]",
+   "path_class": "input-to-register",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_ingress"
+   ]
+  },
+  "drain_fwd_c16": {
+   "measured_depth_nand2": 68,
+   "startpoint": "rp [1]",
+   "endpoint": "o_data [238]",
+   "path_class": "register-to-register",
+   "structure": "control",
+   "modules": [
+    "drain_fwd"
+   ]
+  },
+  "l0_dma": {
+   "measured_depth_nand2": 112,
+   "startpoint": "w_grant [1]",
+   "endpoint": "la[3] [9]",
+   "path_class": "input-to-register",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_dma"
+   ]
+  },
+  "l0_wback_c16": {
+   "measured_depth_nand2": 49,
+   "startpoint": "base [2]",
+   "endpoint": "w_addr [19]",
+   "path_class": "register-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_wback"
+   ]
+  },
+  "mx_feed_8x8_staged": {
+   "measured_depth_nand2": 19,
+   "startpoint": "g_unit[0].g_stage.st_rem [1]",
+   "endpoint": "wb_valid [2]",
+   "path_class": "register-to-output",
+   "structure": "control",
+   "modules": [
+    "mx_feed"
+   ]
+  },
+  "mx_feed_16x16": {
+   "measured_depth_nand2": 14,
+   "startpoint": "ld_idx [1]",
+   "endpoint": "wb_k [15]",
+   "path_class": "input-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "mx_feed"
+   ]
+  },
+  "l0_reader": {
+   "measured_depth_nand2": 81,
+   "startpoint": "head [2]",
+   "endpoint": "rq_addr [18]",
+   "path_class": "register-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_reader"
+   ]
+  },
+  "l0_banked_b4x64_w3": {
+   "measured_depth_nand2": 118,
+   "startpoint": "wr_addr [5]",
+   "endpoint": "b_conf [3]",
+   "path_class": "input-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "l0_banked"
+   ]
+  },
+  "sem_engine": {
+   "measured_depth_nand2": 240,
+   "startpoint": "pre_id [11]",
+   "endpoint": "f_cnt[7] [1]",
+   "path_class": "input-to-register",
+   "structure": "control",
+   "modules": [
+    "sem_engine",
+    "?"
+   ]
+  },
+  "mx_stream_8x8": {
+   "measured_depth_nand2": 366,
+   "startpoint": "dsl [1]",
+   "endpoint": "out1_data [220]",
+   "path_class": "register-to-output",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "mx_stream",
+    "win2f32"
+   ]
+  },
+  "matrix_subsystem_8x8": {
+   "measured_depth_nand2": 307,
+   "startpoint": "dut.dsl [1]",
+   "endpoint": "u_fwd.mem[1] [53]",
+   "path_class": "register-to-register",
+   "structure": "arithmetic datapath",
+   "modules": [
+    "mx_stream",
+    "win2f32"
+   ]
+  }
+ },
+ "experiments": [
+  {
+   "experiment": "trace1_continuous_dma_transfer",
+   "what": "1. Continuous DMA transfer",
+   "kind": "protocol scenario",
+   "source": "continuous_transfer",
+   "passed": true,
+   "cycles": 23,
+   "dma_descriptors": "1 of 1",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "trace2_width_limited_burst_with_backpressure",
+   "what": "2. Width-limited burst with backpressure (a gated link into a small ingress buffer)",
+   "kind": "workload",
+   "source": "irregular_tiles_gated_link_w3.json.gz",
+   "passed": true,
+   "cycles": 802,
+   "recorded_cycles_pe0": 802,
+   "dma_descriptors": 24,
+   "monitor_violations": 24,
+   "matrix_utilization": 0.03211,
+   "violating_channels": [
+    "link_to_ingress_producer"
+   ]
+  },
+  {
+   "experiment": "trace3_concurrent_refill_and_matrix_execution",
+   "what": "3. Concurrent DMA refill and matrix execution",
+   "kind": "workload",
+   "source": "full_fresh_width_limited_link_w2.json.gz",
+   "passed": true,
+   "cycles": 541,
+   "recorded_cycles_pe0": 541,
+   "dma_descriptors": 28,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.41405,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace4_concurrent_refill_and_result_writeback",
+   "what": "4. Concurrent refill and result writeback (and vector fill traffic)",
+   "kind": "workload",
+   "source": "full_fresh_bursty_link_w0.json.gz",
+   "passed": true,
+   "cycles": 659,
+   "recorded_cycles_pe0": 659,
+   "dma_descriptors": 28,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.33991,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace5_dependent_operation_waiting_for_dma",
+   "what": "5. Dependent matrix operations waiting for DMA completion",
+   "kind": "workload",
+   "source": "split_bursty_link_credits_w2.json.gz",
+   "passed": true,
+   "cycles": 1148,
+   "recorded_cycles_pe0": 1148,
+   "dma_descriptors": 40,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.13937,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace5b_dependent_consumer_release_protocol",
+   "what": "5b. The same dependency at the protocol level (a consumer released by the completion)",
+   "kind": "protocol scenario",
+   "source": "dependent_consumer_release",
+   "passed": true,
+   "cycles": 72,
+   "dma_descriptors": "2 of 2",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "trace6_w3_arbitration_sustained_contention",
+   "what": "6. W3 arbitration under sustained contention",
+   "kind": "workload",
+   "source": "full_resident_fill_w3.json.gz",
+   "passed": true,
+   "cycles": 395,
+   "recorded_cycles_pe0": 395,
+   "dma_descriptors": 17,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.56709,
+   "violating_channels": []
+  },
+  {
+   "experiment": "trace7_reset_recovery",
+   "what": "7. Reset during an active transfer, and recovery",
+   "kind": "protocol scenario",
+   "source": "reset_during_active_transfer",
+   "passed": true,
+   "cycles": 45,
+   "dma_descriptors": "2 of 4",
+   "monitor_violations": 0
+  },
+  {
+   "experiment": "baseline_16x16_d256",
+   "what": "The 16x16 baseline workload of phase 5.2.4e.1 (abstract link; historical reproduction)",
+   "kind": "workload",
+   "source": "baseline_16x16_full_fresh_binary_d256.json.gz",
+   "passed": true,
+   "cycles": 6227,
+   "recorded_cycles_pe0": 6227,
+   "dma_descriptors": 96,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.24667,
+   "violating_channels": []
+  },
+  {
+   "experiment": "target_64x64_pe_point_split",
+   "what": "Target scale: 64x64 SPLIT with unary post-processing on config/pe.yaml (eight banks, W3)",
+   "kind": "workload",
+   "source": "r_d444ef63fe.json",
+   "passed": true,
+   "cycles": 3522,
+   "recorded_cycles_pe0": null,
+   "dma_descriptors": 64,
+   "monitor_violations": 0,
+   "matrix_utilization": 0.58149,
+   "violating_channels": []
+  }
+ ],
+ "acceptance": [
+  {
+   "n": 1,
+   "criterion": "The PE-0 baseline is preserved and identifiable",
+   "met": true,
+   "evidence": "annotated tag pe0-baseline -> 0ef323f9bb40; PE-0 results, imported RTL and historical configurations unchanged since the tag"
+  },
+  {
+   "n": 2,
+   "criterion": "The operand feeder synthesis failure is resolved and independently regression-tested",
+   "met": true,
+   "evidence": "4 of 4 feeder jobs synthesize; cause: synthesis parameter rewriting, no RTL change; 21 other jobs give the counts of PE-0"
+  },
+  {
+   "n": 3,
+   "criterion": "The Verilator stimulus discrepancy is investigated and a deterministic stimulus mechanism is established",
+   "met": true,
+   "evidence": "cause confirmed by experiment under both versions; tb_fwd_det.sv identical under both, same applied-stimulus hash"
+  },
+  {
+   "n": 4,
+   "criterion": "Remaining cross-version verification limitations are explicitly documented",
+   "met": true,
+   "evidence": "docs/20, docs/18"
+  },
+  {
+   "n": 5,
+   "criterion": "Memory addressing and bank mapping are precisely specified and executable",
+   "met": true,
+   "evidence": "spec/memory_contract.yaml; Python, C++ and SystemVerilog agree on common vectors (tests/protocol/test_address_mapping.py)"
+  },
+  {
+   "n": 6,
+   "criterion": "DMA descriptor, transaction, and completion semantics are documented",
+   "met": true,
+   "evidence": "spec/dma_descriptor.yaml, docs/16"
+  },
+  {
+   "n": 7,
+   "criterion": "Ready/valid and memory visibility contracts are executable",
+   "met": true,
+   "evidence": "monitors in rtl/interfaces bound in the simulation top; reference checker model/reference/memory_contract.py"
+  },
+  {
+   "n": 8,
+   "criterion": "Representative protocol tests pass",
+   "met": true,
+   "evidence": "proto: 16 of 16 scenarios, 16 with identical C++ and SV logs; proto_b8: 16 of 16 scenarios, 16 with identical C++ and SV logs"
+  },
+  {
+   "n": 9,
+   "criterion": "Required formal properties pass under documented assumptions",
+   "met": true,
+   "evidence": "13 of 13 checks pass bounded model checking; induction: 8 established, 2 not established (the two new harnesses); 15 of 15 seeded bugs detected"
+  },
+  {
+   "n": 10,
+   "criterion": "Existing mandatory functional regressions pass",
+   "met": true,
+   "evidence": "baseline 6 of 6; regress 90 of 90; validate 88 of 88; pe_point 2 of 2"
+  },
+  {
+   "n": 11,
+   "criterion": "Historical cycle behavior is preserved under equivalent stimulus, or differences are fully explained",
+   "met": true,
+   "evidence": "186 of 186 runs have the cycles of PE-0; 0 unexplained differences"
+  },
+  {
+   "n": 12,
+   "criterion": "Critical-path attribution results are generated from actual synthesis",
+   "met": true,
+   "evidence": "14 modules and subsystems analysed"
+  },
+  {
+   "n": 13,
+   "criterion": "Raw profiling artifacts are generated from actual simulation",
+   "met": true,
+   "evidence": "10 experiments under results/pe1_1/"
+  },
+  {
+   "n": 14,
+   "criterion": "Required CI jobs pass",
+   "met": false,
+   "evidence": "CI result not recorded yet"
+  },
+  {
+   "n": 15,
+   "criterion": "PE-1.2 has a concrete, bounded experimental plan",
+   "met": true,
+   "evidence": "docs/21"
+  }
+ ],
+ "all_criteria_met": false
+}

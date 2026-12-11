@@ -117,7 +117,8 @@ def profile(small=False):
             r = EX.run(name, wl, out=OUT, waves=name in WAVES and not small, pe1_1=True)
             s = r["summary"]
             row = dict(experiment=name, what=what, kind="workload", source=os.path.basename(wl), passed=r["passed"], cycles=r["cycles"], recorded_cycles_pe0=r["expected"], dma_descriptors=s["memory"].get("dma", {}).get("transfers"),
-                       monitor_violations=s["protocol_monitors"]["total_violations"], matrix_utilization=s["matrix"]["matrix_utilization"])
+                       monitor_violations=s["protocol_monitors"]["total_violations"], violating_channels=sorted(k for k, v in s["protocol_monitors"]["channels"].items() if v["violations"]),
+                       matrix_utilization=s["matrix"]["matrix_utilization"])
             bad += r["expected"] is not None and r["cycles"] != r["expected"]
         bad += not row["passed"]
         out.append(row)

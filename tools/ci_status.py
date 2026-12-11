@@ -14,6 +14,8 @@ def gh(*a):
 
 
 def main():
+    out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("results", "pe0")      # PE-1.1: --out results/pe1_1 (the PE-0 record is not overwritten)
+    sys.argv = [x for i, x in enumerate(sys.argv) if x != "--out" and (i == 0 or sys.argv[i - 1] != "--out")]
     rid = sys.argv[1] if len(sys.argv) > 1 else str(next(r for r in gh("run", "list", "--workflow", "ci", "--branch", "main", "--limit", "10", "--json", "databaseId,status") if r["status"] == "completed")["databaseId"])
     r = gh("run", "view", rid, "--json", "databaseId,headSha,conclusion,status,url,createdAt,jobs")
     jobs = [dict(name=j["name"], conclusion=j["conclusion"]) for j in r["jobs"]]
@@ -21,7 +23,7 @@ def main():
     ok = r["conclusion"] == "success" and all(j["conclusion"] == "success" for j in ran)
     out = dict(run_id=r["databaseId"], url=r["url"], commit=r["headSha"], created=r["createdAt"], conclusion=r["conclusion"], success=ok, jobs=jobs,
                summary=f"CI run {r['databaseId']} on commit `{r['headSha'][:12]}`: {r['conclusion']}; {sum(j['conclusion'] == 'success' for j in ran)} of {len(ran)} jobs passed" + (f" ({len(jobs) - len(ran)} manual job skipped)" if len(jobs) != len(ran) else ""))
-    json.dump(out, open(os.path.join(ROOT, "results", "pe0", "ci_status.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, out, "ci_status.json"), "w"), indent=1)
     print(out["summary"])
     return 0 if ok else 1
 

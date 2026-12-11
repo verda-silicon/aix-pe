@@ -1,0 +1,25 @@
+{
+ "experiment": "reset_during_active_transfer",
+ "kind": "protocol scenario (matrix engine idle)",
+ "evidence": "RTL-SIMULATED",
+ "passed": true,
+ "configuration": {
+  "file": "config/proto.yaml",
+  "sha256": "1ad06da6387532ababb47ce27759b55e27100119217cd6f27c95f5c276b446a9"
+ },
+ "stimulus_sha256": "771f05dc464da93da49eef56f93fddad79006086b60008d6cd3dc385653f9730",
+ "command": "build/proto_proto/proto_sim --stim results/pe1_1/trace7_reset_recovery/stimulus.stim --out results/pe1_1/trace7_reset_recovery/simulation.log",
+ "repository_commit": "28980dbc1824cd2d29881ee01e6cd89cd7d59496",
+ "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+ "files": {
+  "config.yaml": "1ad06da6387532ababb47ce27759b55e27100119217cd6f27c95f5c276b446a9",
+  "counters.json": "a6018a4d11c4617494a4df5390af3e8ef1c389580be86367cac82776f94d8b96",
+  "events.jsonl.gz": "3d067695ec4c75719ae1cc14a689434fbe1591984487194f598a50b5b871b829",
+  "perfetto.json": "3b1e3322a4dc015111f4e0334c37cedf85ae510eaf1a37a5811bb59ce0a6d0d7",
+  "simulation.log": "0e1834d2f4d0704ea629110281e7f50ecb7fac8533aef0b12908cd01ba6e56d0",
+  "stimulus.stim": "771f05dc464da93da49eef56f93fddad79006086b60008d6cd3dc385653f9730",
+  "summary.json": "535ce2373e0df9a428037c557e2952624b8dc569b87f7df2c0adc77f3a7429b5",
+  "tile_metrics.csv": "38f443a975aa445f64eb2a09c76fd10c1c684623d76ccbe764afe981192f091e",
+  "transactions.jsonl.gz": "0e584e0746415c9e0379e55c19efe181dd7a22230917e654c7a18ae6084f4c0a"
+ }
+}

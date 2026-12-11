@@ -1,0 +1,341 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "cycles": 802,
+ "simulated_cycles": 803,
+ "tiles": 12,
+ "matrix": {
+  "total_execution_cycles": 802,
+  "compute_active_cycles": 162,
+  "useful_mac_operations": 1648,
+  "matrix_utilization": 0.03211,
+  "mac_cells_peak": 50,
+  "tile_latency_cycles": {
+   "n": 12,
+   "min": 13,
+   "mean": 18.667,
+   "max": 30
+  },
+  "initiation_interval_cycles": {
+   "n": 11,
+   "min": 28,
+   "mean": 64.091,
+   "max": 136
+  },
+  "full_tiles": 12,
+  "split_tiles": 0,
+  "partition_compute_cycles": [
+   162,
+   0
+  ],
+  "partition_useful_macs": [
+   1648,
+   0
+  ],
+  "partition_utilization": [
+   0.03211,
+   null
+  ]
+ },
+ "operand_supply": {
+  "operand_load_cycles": [
+   96,
+   0
+  ],
+  "bytes_loaded": 1360,
+  "bytes_reused": 0,
+  "operand_starved_cycles": [
+   611,
+   0
+  ],
+  "wait_reader_cycles": [
+   1,
+   0
+  ],
+  "wait_l0_response_cycles": [
+   42,
+   0
+  ],
+  "reader_stall_cycles": 31,
+  "operand_context_occupancy_mean": 1.02868,
+  "operand_context_occupancy_max": 3,
+  "operand_context_wait_cycles": 0,
+  "load_compute_overlap_cycles": [
+   1,
+   0
+  ],
+  "load_compute_drain_overlap_cycles": [
+   1,
+   0
+  ]
+ },
+ "memory": {
+  "l0_read_bytes": 5296,
+  "l0_write_bytes": 4184,
+  "bank_reads": [
+   194,
+   173,
+   155,
+   140
+  ],
+  "bank_writes": [
+   150,
+   140,
+   125,
+   108
+  ],
+  "bank_read_utilization": [
+   0.2419,
+   0.21571,
+   0.19327,
+   0.17456
+  ],
+  "bank_write_utilization": [
+   0.18703,
+   0.17456,
+   0.15586,
+   0.13466
+  ],
+  "bank_read_conflict_cycles": [
+   32,
+   32,
+   17,
+   17
+  ],
+  "bank_write_conflict_cycles": [
+   19,
+   19,
+   5,
+   5
+  ],
+  "write_wait": {
+   "result_writer": {
+    "max": 1,
+    "sum": 6,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     133,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "dma": {
+    "max": 4,
+    "sum": 38,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     374,
+     0,
+     0,
+     10,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "vector_client": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "external_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "same_cycle_read_write_hazards": 0,
+  "final_memory_mismatches": 0,
+  "dma": {
+   "transfers": 24,
+   "words": 384,
+   "bytes": 3072,
+   "accepted_bytes_per_cycle": 3.83042,
+   "lane_wait_cycles": 56,
+   "link_limited_cycles": 0,
+   "no_region_cycles": 0,
+   "busy_cycles": 771,
+   "wait_dma_cycles": [
+    632,
+    0
+   ],
+   "ingress": {
+    "capacity_words": 4,
+    "level_max_words": 4,
+    "level_mean_words": 0.50873,
+    "full_cycles": 98,
+    "empty_cycles": 696,
+    "link_backpressure_cycles": 99,
+    "link_words_offered": 776,
+    "link_words_accepted": 384,
+    "credit_starved_cycles": 0
+   }
+  }
+ },
+ "result_pipeline": {
+  "converter_active_cycles": 54,
+  "converter_utilization": 0.06733,
+  "converter_contention_cycles": 0,
+  "result_fifo_rows": 4,
+  "result_fifo_level_mean": 0.06983,
+  "result_fifo_level_max": 1,
+  "result_fifo_full_cycles": 0,
+  "drain_stall_cycles": 0,
+  "writeback_rows": 54,
+  "writeback_row_latency_cycles": {
+   "n": 54,
+   "min": 1,
+   "mean": 1.037,
+   "max": 2
+  },
+  "writeback_lane_wait_cycles": 6,
+  "result_path_hold_cycles": 2,
+  "result_visibility_cycles": {
+   "n": 12,
+   "min": 3,
+   "mean": 3.167,
+   "max": 4
+  },
+  "compute_drain_overlap_cycles": 42
+ },
+ "vector_traffic": {
+  "synthetic": true,
+  "operations": 14,
+  "critical_operations": 0,
+  "words_read": 392,
+  "words_written": 0,
+  "read_lane_wait_cycles": 26,
+  "write_lane_wait_cycles": 0,
+  "latency_max_cycles": 51,
+  "busy_cycles": 274
+ },
+ "control": {
+  "dependency_stall_cycles": [
+   0,
+   0
+  ],
+  "wait_vector_operation_cycles": [
+   0,
+   0
+  ],
+  "injected_stall_cycles": [
+   0,
+   0
+  ],
+  "mode_switch_cycles": [
+   0,
+   0
+  ],
+  "queue_occupancy": "not implemented: no instruction queues in this subsystem",
+  "semaphore_waits": "not implemented: no semaphore engine in this subsystem",
+  "timeout": false,
+  "forward_progress": "every tile completed"
+ },
+ "host": {
+  "wall_seconds": 0.007,
+  "simulated_cycles_per_second": 111398.0,
+  "note": "host timing varies from run to run; it is not part of any comparison"
+ },
+ "protocol_monitors": {
+  "total_violations": 24,
+  "channels": {
+   "reader_to_feeder_beat": {
+    "count": 96,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p0": {
+    "count": 54,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p1": {
+    "count": 0,
+    "violations": 0
+   },
+   "result_fifo_to_writer": {
+    "count": 54,
+    "violations": 0
+   },
+   "write_lanes_client0_result_writer": {
+    "count": 139,
+    "violations": 0
+   },
+   "write_lanes_client1": {
+    "count": 384,
+    "violations": 0
+   },
+   "write_lanes_client2": {
+    "count": 0,
+    "violations": 0
+   },
+   "write_lanes_client3": {
+    "count": 0,
+    "violations": 0
+   },
+   "read_lanes_feeder": {
+    "count": 270,
+    "violations": 0
+   },
+   "read_lanes_vector_client": {
+    "count": 392,
+    "violations": 0
+   },
+   "dma_source_stream_consumer": {
+    "count": 384,
+    "violations": 0
+   },
+   "dma_source_stream_producer": {
+    "count": 384,
+    "violations": 0
+   },
+   "link_to_ingress_consumer": {
+    "count": 384,
+    "violations": 0
+   },
+   "link_to_ingress_producer": {
+    "count": 384,
+    "violations": 24
+   },
+   "dma_descriptor_completion": {
+    "count": 24,
+    "violations": 0
+   },
+   "beat_descriptors": {
+    "count": 96,
+    "violations": 0
+   },
+   "dma_descriptors": {
+    "count": 24,
+    "violations": 0
+   },
+   "vector_descriptors": {
+    "count": 14,
+    "violations": 0
+   }
+  }
+ }
+}

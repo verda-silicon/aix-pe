@@ -1,0 +1,39 @@
+schema: aix-pe-config/1
+name: auto_ca50010485
+purpose: hardware point of a workload (generated)
+rtl:
+  R: 8
+  C: 8
+  KMAX: 16
+  NC: 2
+  F: 4
+  NP: 1
+  BW: 16
+  PF: 2
+  BWR: 2
+  TOPO: 0
+  DENSE: 0
+  L0NB: 4
+  L0WB: 8
+  L0DEPTH: 256
+  L0RLAT: 1
+  L0TP: 1
+  L0MAP: 0
+  L0RB: 6
+  L0ARB: 0
+  L0ACC: 1
+  L0FIX: 0
+  L0MASKG: 1
+  L0RDW: 0
+  L0RARB: 0
+  L0RBND: 8
+  L0WARB: 4
+  L0WBND: 2
+  L0WFIX: 0
+  NCB: 1
+  CARB: 0
+  DMA: 1
+  GVU: 1
+  INGQ: 0
+  INGNI: 16
+architecture: {}

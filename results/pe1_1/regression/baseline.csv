@@ -1,0 +1,7 @@
+suite,config_id,workload_id,categories,held_out,configuration,recorded_cycles_aix_arch,cycles_sv_bench,cycles_cpp_harness,sv_bench_passed,cpp_harness_passed,harnesses_identical,counters_compared,files_compared,final_memory_mismatches_sv,final_memory_mismatches_cpp,reproduced,differences
+baseline,fresh_post2__b4x64_d128_q1024_v2_f4_ra0_wa0_i_sh_do,r_296e3305b5,baseline_reproduction,0,config/baseline.yaml,4385,4385,4385,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
+baseline,fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,r_c3704f5260,baseline_reproduction,0,config/baseline.yaml,6227,6227,6227,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
+baseline,t_fresh_post2__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,r_abc8d19121,baseline_reproduction,0,config/baseline_target.yaml,9260,9260,9260,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
+baseline,t_fresh_post2__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,r_f7033f102f,baseline_reproduction,0,config/baseline_target.yaml,11999,11999,11999,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
+baseline,t_split_post__b4x64_d192_q1024_v2_f4_ra0_wa0_i_sh_do,r_6a9095a781,baseline_reproduction,0,config/baseline_target.yaml,5459,5459,5459,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
+baseline,t_split_post__b4x64_d256_q1024_v2_f4_ra0_wa0_i_sh_do,r_efdbe4b258,baseline_reproduction,0,config/baseline_target.yaml,7134,7134,7134,1,1,1,331,ev cx cyc txn wtx dtx gtx,0,0,1,
