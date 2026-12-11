@@ -83,6 +83,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}      # the download looks up the release through the GitHub API; without a token the runner's address can be rate limited (run 48818171327)
       - run: pip install --break-system-packages $PIP_PKGS || pip install $PIP_PKGS
       - run: yosys -V && z3 --version
       - run: python3 synth/run.py --group smoke --out build/synth_ci

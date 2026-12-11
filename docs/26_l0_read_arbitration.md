@@ -57,7 +57,7 @@ that accepts every cycle), and **a request persists until it is granted**. Then:
 | R3 | `L0RBND` + clients - 1 cycles, whatever the levels are in any cycle | proved by induction |
 | R2 | matrix readers: 0. Vector client and read-out: **none** | the first proved; for the others a counterexample is shown |
 | R0, two clients (the subsystem before PE-1.3) | 1 cycle | proved by induction |
-| R0, three clients | first and last client bounded in practice; **the middle client (the vector client) has none**: the first and the last can alternate for ever | a counterexample is shown |
+| R0, three clients | **the middle client (the vector client) has none**: the first and the last can alternate for ever. For the first and the last client no bound was proved or refuted here | a counterexample is shown for the middle client |
 
 <!-- GEN:pe13_formal_rarb -->
 | check | what is checked (reduced size) | bounded | depth | induction | seconds (bounded / induction) |  |

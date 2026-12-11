@@ -464,8 +464,8 @@ Working candidate, as `config/pe13_candidate.yaml`; each item can be changed at 
 |---|---|---|---|
 | Read arbitration | R3: matrix readers at the first level, critical vector operations second, the read-out third, independent vector operations last; bound 16 | the matrix keeps the performance of static priority, and every client has a proved bound on its wait at a bank | R2 if no bound is wanted (cheapest arbiter; the read-out and the vector client can then wait without limit); R1 where fairness matters more than matrix cycles |
 | Read-out issue | ordered, four lanes | the cycle counts of tagged issue at lower logic cost; no tags | tagged issue if banks with different read latencies ever appear |
-| Response store | 16 words (four per lane), no separate egress FIFO | 8 words cost cycles under destination backpressure; 32 words and an added FIFO bought nothing measurable in these workloads | 32 words if the destination proves burstier than the model |
-| Release of a result buffer | by source release | never slower than release by completion, and legal: the region is free once its last read was granted | by completion (simpler for a scheduler that tracks one event per descriptor) |
+| Response store | 16 words (four per lane), no separate egress FIFO | 8 words cost cycles under destination backpressure; 32 words and an added FIFO changed the cycle counts very little in these workloads (the findings give the ratios) | 32 words if the destination proves burstier than the model |
+| Release of a result buffer | by source release | not slower than release by completion in any run here, faster where tiles wait for a result buffer; legal: the region is free once its last read was granted | by completion (simpler for a scheduler that tracks one event per descriptor) |
 | Ingress | candidate C, 16 words (docs/24) | PE-1.2, and the equivalence proof of this phase | A (reference), D |
 
 The recommendation rests on reduced- and target-scale RTL simulation with a behavioural L1 and on generic synthesis. It is not a timing or

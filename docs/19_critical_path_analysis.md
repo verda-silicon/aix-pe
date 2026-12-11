@@ -118,8 +118,8 @@ Generic gates, measured on the mapped netlist between named groups of ports and 
 <!-- /GEN -->
 
 **What the measurement found, and what was done.** Written the way `l0_dma` (imported) writes its issue logic - one lane after the other,
-each deciding whether it takes a word and then computing that word's L0 address - the read-out engine had the same longest path as
-`l0_dma`: from the remaining-length register through the chain of lane decisions and the address translation into a lane's address
+each deciding whether it takes a word and then computing that word's L0 address - the read-out engine had a longest path of the same
+kind and of similar depth as `l0_dma` (the findings of docs/27 give both): from the remaining-length register through the chain of lane decisions and the address translation into a lane's address
 register, with this cycle's bank grants entering at the start of the chain. That path crosses the module boundary: bank arbiter -> grant ->
 issue chain -> address translation -> lane register. The engine's issue logic was therefore restructured (parameter `ASEL`, default 1; the
 `l0_dma` form is kept as `ASEL = 0` for this comparison): everything that does not depend on the grants of the cycle is prepared from
