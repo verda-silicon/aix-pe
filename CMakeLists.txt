@@ -36,7 +36,10 @@ file(STRINGS "${CMAKE_SOURCE_DIR}/rtl/interfaces/files_sim.f" PE_MON REGEX "^rtl
 foreach(f ${PE_MON})
   list(APPEND PE_SOURCES "${CMAKE_SOURCE_DIR}/${f}")
 endforeach()
-add_executable(pe_sim sim/cpp/pe_sim.cpp)
+# PE_TOOL: which harness this build directory holds. pe_sim: the workload harness (default). proto_sim: the protocol-level driver (docs/18).
+set(PE_TOOL "pe_sim" CACHE STRING "pe_sim or proto_sim")
+add_executable(pe_sim sim/cpp/${PE_TOOL}.cpp)
+set_target_properties(pe_sim PROPERTIES OUTPUT_NAME ${PE_TOOL})
 target_compile_definitions(pe_sim PRIVATE PE_PROTOCOL_MONITORS=1)
 target_include_directories(pe_sim PRIVATE sim/include "${GEN}")
 target_compile_options(pe_sim PRIVATE -O2)

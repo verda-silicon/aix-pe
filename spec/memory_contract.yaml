@@ -1,0 +1,95 @@
+# Memory subsystem interface contract of the AIX v2 PE, machine-readable (docs/15, 16, 17). Version 1 (PE-1.1).
+# status of an item:  rtl = implemented by RTL in this repository and checked against it;  behavioral = implemented only by the simulation
+# harness;  spec = defined here, implemented nowhere.
+contract: aix-pe-memory-contract
+version: 1
+rules:
+  RV1: "a transfer happens in a cycle in which valid and ready are both high at the clock edge, and only then"
+  RV2: "valid, once high, stays high until the transfer"
+  RV3: "the payload is stable from the cycle valid rises until the transfer"
+  RV4: "ready may depend on registered state only; where it depends combinationally on the same channel's valid, the channel is listed with comb_ready: true"
+  CT1: "take <= count"
+  CT2: "take <= the physical width of the link in words per cycle"
+  CT3: "take <= the room of the consumer"
+  CT4: "a word offered and not taken is offered again in the next cycle, first and unchanged"
+  CP1: "a descriptor completes in the cycle in which its last word is committed to the destination memory: never earlier, never later"
+  CP2: "no word is committed without an outstanding descriptor"
+  CP3: "descriptors complete in the order they were accepted"
+  CP4: "outstanding descriptors are bounded by the queue depth plus one"
+  MO1: "a word is not read in the cycle in which it is written (same address, any two clients); what a bank returns in that case is not part of the contract"
+  MO2: "a read granted in the cycle after a write was committed, or later, returns the written data"
+  MO3: "two writes to one address are applied in the order of their grants; one bank grants at most one write per cycle"
+  MO4: "a partial write (byte mask) changes the masked bytes only"
+  MO5: "a consumer of a region may be released only by the completion of the producer of that region (DMA completion, tile commit)"
+address_spaces:
+  L0:
+    status: rtl
+    unit: word
+    word_bytes: L0WB
+    words: "L0NB * L0DEPTH"
+    address_bits: "ceil(log2(L0NB * L0DEPTH))"
+    bank_map:
+      interleaved: {select: "L0MAP = 0", bank: "w mod L0NB", index: "w div L0NB"}
+      blocked: {select: "L0MAP = 1", bank: "w div L0DEPTH", index: "w mod L0DEPTH"}
+    region_map: {doc: "logical word u of a region of 2^glg consecutive banks starting at bank g0", word: "(u >> glg) * L0NB + g0 + (u mod 2^glg)", legal: "glg <= log2(L0NB); g0 + 2^glg <= L0NB; L0NB a power of two"}
+    byte_address: {word: "a div L0WB", offset: "a mod L0WB", doc: "a byte address exists in the compiler and in this contract's reference model; no RTL interface carries one"}
+    write_mask: {bits: "L0WB / L0MASKG", doc: "one bit per L0MASKG bytes, bit i covers bytes i*L0MASKG .. (i+1)*L0MASKG - 1"}
+    alignment: "every transfer starts on a word boundary; operand beats and result rows start on a word boundary (beat-aligned layout written by the compiler)"
+    unaligned_access: "rejected by the contract: there is no shifter on any write path; the reader shifts within a beat by whole bytes only as the schedule tells it. The compiler emits aligned transfers"
+    overflow: "an address is taken modulo 2^address_bits by the RTL (no check, no error signal); an address at or beyond L0NB * L0DEPTH is illegal and must not be issued"
+    illegal: "illegal addresses, misaligned regions and overlapping live regions are the issuer's fault: the hardware raises no error. The reference model and the simulation monitors reject them"
+  L1:
+    status: spec
+    unit: byte
+    doc: "PE-local staging memory. No RTL, no model. Capacity is an assumption (config architecture.l1_capacity_bytes); nothing in this contract depends on it"
+    address_bits: "ceil(log2(capacity_bytes))"
+    alignment: "transfers between L1 and L0 start at a multiple of L0WB bytes in both spaces"
+  external:
+    status: spec
+    unit: byte
+    doc: "NoC / NUMA address space: {node, local address}. Width and routing are outside this contract; a descriptor names it only through source_memory_space / destination_memory_space"
+channels:
+  - {name: dma_descriptor, class: ready_valid, status: rtl, producer: "DMA scheduler (behavioral)", consumer: l0_dma, signals: {valid: dt_valid, ready: dt_ready, payload: [dt_base, dt_words, dt_glg, dt_g0]},
+     transfer: RV1, stability: [RV2, RV3], comb_ready: false, ordering: "executed in acceptance order, one at a time", outstanding: "2 queued + 1 in progress", reset: "queue emptied; accepted descriptors are lost without completion",
+     errors: "none signalled; words = 0 and illegal regions are the issuer's fault", completion: dma_completion}
+  - {name: dma_link, class: count_take, status: rtl, producer: "refill link (behavioral)", consumer: l0_ingress, signals: {count: ig_count, take: ig_take, data: ig_data, width: cfg_pw, room: ig_free},
+     transfer: "the first `take` of the `count` offered words are accepted", rules: [CT1, CT2, CT3, CT4], ordering: "word order of the stream = order of the descriptors' words", outstanding: "INGQ words",
+     reset: "buffer emptied; buffered words are lost", partial_beat: "a cycle may carry any number of words from 0 to the width; a transfer of fewer words than the width ends with a partial beat", errors: "none"}
+  - {name: dma_source_stream, class: count_take, status: rtl, producer: l0_ingress, consumer: l0_dma, signals: {count: dq_count, take: ds_take, data: dq_data},
+     transfer: "the first `take` of the `count` presented words are taken", rules: [CT1, CT2], ordering: FIFO, reset: "see dma_link", errors: "none"}
+  - {name: l0_write_lane, class: request_grant, status: rtl, producer: "l0_wback | l0_dma | l0_vsyn | external writer", consumer: l0_banked, signals: {valid: "wr_valid[lane]", ready: "wr_ready[lane]", payload: [wr_addr, wr_data, wr_mask]},
+     transfer: RV1, stability: [RV2, RV3], comb_ready: true, ordering: "per bank: one write per cycle, order of grants (MO3)", outstanding: "one word per lane", reset: "lane registers cleared; an ungranted word is not written",
+     errors: "none; a lane whose address names a bank it is not wired to (WFIX) is never granted", note: "the grant is combinational from the requests of the same cycle (arbitration); a registered slice here is a candidate pipeline boundary"}
+  - {name: l0_read_lane, class: request_grant, status: rtl, producer: "l0_reader | l0_vsyn", consumer: l0_banked, signals: {valid: "rq_valid[lane]", ready: "rq_grant[lane]", payload: [rq_addr, rq_tag]},
+     transfer: RV1, stability: [RV2, RV3], comb_ready: true, response: "data on the same lane L0RLAT cycles after the grant, with the tag; responses of a lane in grant order", outstanding: "L0RB assembly slots per reader", reset: "requests and responses in flight are dropped"}
+  - {name: operand_beat, class: ready_valid, status: rtl, producer: l0_reader, consumer: mx_feed, signals: {valid: ld_valid, ready: ld_ready, payload: [ld_kind, ld_buf, ld_ctx, ld_first, ld_idx, ld_seg, ld_cnt, ld_rows, ld_data]},
+     transfer: RV1, stability: [RV2, RV3], ordering: "beats of a port in descriptor order", reset: "dropped"}
+  - {name: result_row, class: ready_valid, status: rtl, producer: mx_stream, consumer: drain_fwd, signals: {valid: "out_valid[p]", ready: "out_ready[p]", payload: [out_row, out_last, out_tag, out_data]}, transfer: RV1, stability: [RV2, RV3], reset: "dropped"}
+  - {name: result_to_writer, class: ready_valid, status: rtl, producer: drain_fwd, consumer: l0_wback, signals: {valid: l0_valid, ready: wk_ready, payload: [o_part, o_last, o_row, o_data]}, transfer: RV1, stability: [RV2, RV3], reset: "dropped"}
+  - {name: result_destination, class: ready_valid, status: rtl, producer: "tile sequencer (behavioral)", consumer: l0_wback, signals: {valid: "wd_valid[p]", ready: "wd_ready[p]", payload: [wd_base, wd_stride, wd_nbytes]}, transfer: RV1, stability: [RV2, RV3],
+     outstanding: "4 per partition", reset: "queues emptied"}
+  - {name: vector_descriptor, class: ready_valid, status: rtl, producer: "vector operation list (behavioral)", consumer: "l0_vsyn (synthetic client)", signals: {valid: gt_valid, ready: gt_ready, payload: [gt_op, gt_base, gt_words, gt_glg, gt_g0, gt_crit]},
+     transfer: RV1, stability: [RV2, RV3], outstanding: "2 queued", reset: "queue emptied"}
+  - {name: dma_completion, class: pulse, status: rtl, producer: l0_dma, consumer: "DMA scheduler (behavioral)", signals: {pulse: dm_done}, rules: [CP1, CP2, CP3, CP4], doc: "one cycle; no backpressure, no identifier: completions are in descriptor order (CP3)",
+     note: "a completion channel with an identifier and ready / valid is specified for PE-1.2 / PE-7 (completion_id); today the pulse is the whole interface"}
+  - {name: tile_commit, class: pulse, status: rtl, producer: l0_wback, consumer: "tile sequencer (behavioral)", signals: {pulse: wk_cvalid, payload: [wk_cpart]}, doc: "the last word of a tile's last result row was granted: the tile's architectural completion"}
+  - {name: l1_request, class: ready_valid, status: spec, producer: "DMA read side (future)", consumer: "L1 (future)", payload: [address, length_words, direction, id], doc: "specified only: no RTL. Must obey RV1 to RV3; responses in request order unless an id is carried"}
+  - {name: l1_response, class: ready_valid, status: spec, producer: "L1 (future)", consumer: "DMA (future)", payload: [id, data, last], doc: "specified only"}
+  - {name: dma_egress, class: count_take, status: spec, producer: "DMA read-out of L0 (future)", consumer: "L1 / link (future)", doc: "L0-to-L1 writeback: the mirror of dma_link; no RTL"}
+reset:
+  kind: "asynchronous assertion (rst_n low), synchronous release"
+  semantics:
+    - "every queue, lane register and buffer is emptied; nothing in flight survives a reset"
+    - "the contents of the L0 banks are NOT reset: words committed before the reset keep their value; a word of an in-flight write that was not yet granted is not written"
+    - "a descriptor that was accepted and not complete is lost and produces no completion; the region it names holds a mixture of old and new words"
+    - "after reset the issuer starts again from descriptor boundaries; the link sender restarts its stream with the first word of the first re-issued descriptor"
+    - "valid inputs must be low while rst_n is low"
+physical_link:
+  status: behavioral
+  widths_bytes_per_cycle: [64, 128, 256]
+  doc: "width = the most bytes the ingress accepts in one cycle (cfg_pw words); sustained rate = what the sender produces on average. A model that gives a 256 B/cycle link 1024 bytes in one cycle is not a link of that width"
+  models:
+    - {name: L1_steady, legal: true, doc: "ready / valid at the full width whenever words are left"}
+    - {name: L2_gated, legal: true, doc: "available `on` of every `period` cycles"}
+    - {name: L3_credit, legal: true, doc: "bursty production into an upstream queue; sends on credits returned `cl` cycles after the DMA takes a word"}
+    - {name: L0_abstract, legal: false, doc: "phase-5.2.4e credit model without an ingress buffer (INGQ = 0): bursts up to the credit cap in one cycle. HISTORICAL REPRODUCTION ONLY"}

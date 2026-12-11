@@ -19,6 +19,8 @@ import yaml  # noqa: E402
 BUILD = os.path.join(ROOT, "build")
 SV_FLAGS = "--binary --timing -j 0 -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-MULTIDRIVEN -Wno-BLKSEQ -CFLAGS -std=gnu++20".split()      # as aix-arch tb/p51.py VFLAGS
 RAW = ("ev", "cx", "cyc", "txn", "wtx", "dtx", "gtx")      # raw output files both flows write
+# counters compared with the PE-0 baseline in the PE-1.1 regression (cycles, matrix use, DMA, L0 traffic, arbitration waits)
+METRICS = ("cycles", "sim_cycles", "macs_p0", "macs_p1", "compute_cycles", "dma_words", "dma_lane_wait_cycles", "wbk_words", "wbk_lane_wait_cycles", "wwait_c0_max", "wwait_c1_max", "wwait_c2_max", "fifo_level_max", "gvu_words_written")
 _locks, _guard = {}, threading.Lock()
 
 
@@ -98,7 +100,8 @@ def build_sv(cfg, overlay=None):
 def _parse(stdout):
     cnt = {l.split()[1]: int(l.split()[2]) for l in stdout.splitlines() if l.startswith("CNT ")}
     host = {l.split()[1]: float(l.split()[2]) for l in stdout.splitlines() if l.startswith("HOST ")}
-    return dict(ok="RESULT: PASS" in stdout, cnt=cnt, host=host, errors=[l for l in stdout.splitlines() if l.startswith("ERROR")][:8])
+    proto = {l.split()[1]: dict(count=int(l.split()[-3]), violations=int(l.split()[-1])) for l in stdout.splitlines() if l.startswith("PROTO ") and " rule " in l}      # contract monitors (docs/18)
+    return dict(ok="RESULT: PASS" in stdout, cnt=cnt, host=host, proto=proto, errors=[l for l in stdout.splitlines() if l.startswith("ERROR")][:8])
 
 
 def run_cpp(wpath, outdir, profile=None, trace=None, extra=(), cfg=None, overlay=None):
@@ -154,7 +157,8 @@ def diff(wpath, outdir=None, overrides=None, keep=False, overlay=None):
                 d.append(f"file .{ext} differs")
     res = dict(id=w["id"], equal=not d, differences=d, cpp_passed=c["ok"], sv_passed=s["ok"], cycles_cpp=c["cnt"].get("cycles"), cycles_sv=s["cnt"].get("cycles"), counters_compared=len(keys), files_compared=files,
                final_memory_mismatches_cpp=c["cnt"].get("l0_image_mismatches"), final_memory_mismatches_sv=s["cnt"].get("l0_image_mismatches"), sim_cycles=c["cnt"].get("sim_cycles"),
-               wall_cpp=c["host"].get("wall_seconds"), wall_cpp_process=c["wall"], wall_sv_process=s["wall"], errors_cpp=len([l for l in c["stdout"].splitlines() if l.startswith("ERROR")]), errors_sv=len([l for l in s["stdout"].splitlines() if l.startswith("ERROR")]), errors=(c["errors"] + s["errors"])[:4], config=os.path.relpath(c["cfg"], ROOT), outdir=outdir)
+               wall_cpp=c["host"].get("wall_seconds"), wall_cpp_process=c["wall"], wall_sv_process=s["wall"], proto_violations=sum(v["violations"] for v in c["proto"].values()), proto_channels_with_violations=sorted(k for k, v in c["proto"].items() if v["violations"]),
+               proto_transfers=sum(v["count"] for v in c["proto"].values()), metrics={k: c["cnt"].get(k) for k in METRICS}, errors_cpp=len([l for l in c["stdout"].splitlines() if l.startswith("ERROR")]), errors_sv=len([l for l in s["stdout"].splitlines() if l.startswith("ERROR")]), errors=(c["errors"] + s["errors"])[:4], config=os.path.relpath(c["cfg"], ROOT), outdir=outdir)
     if not keep and not d:
         shutil.rmtree(outdir, ignore_errors=True)
     return res

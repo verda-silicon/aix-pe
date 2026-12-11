@@ -169,8 +169,9 @@ SUITE_COLS = ["suite", "config_id", "workload_id", "categories", "held_out", "co
               "counters_compared", "files_compared", "final_memory_mismatches_sv", "final_memory_mismatches_cpp", "reproduced", "differences"]
 
 
-def suites(names, jobs=6):
+def suites(names, jobs=6, out=None):
     import pe_run as P
+    OUT = out or globals()["OUT"]
     os.makedirs(OUT, exist_ok=True)
     bad = 0
     for name in names:
@@ -181,6 +182,9 @@ def suites(names, jobs=6):
             for r in res:
                 w.writerow([name, r["config_id"], r["id"], "|".join(r["categories"]), int(r["held_out"]), r["config"], r["expected_cycles"], r["cycles_sv"], r["cycles_cpp"], int(r["sv_passed"]), int(r["cpp_passed"]), int(r["equal"]),
                             r["counters_compared"], " ".join(r["files_compared"]), r["final_memory_mismatches_sv"], r["final_memory_mismatches_cpp"], int(r["reproduced"]), "; ".join(r["differences"] + r["errors"])[:300]])
+        if out:      # PE-1.1: the contract monitors and the counters compared with the baseline, per run
+            json.dump([dict(config_id=r["config_id"], id=r["id"], proto_violations=r["proto_violations"], proto_channels_with_violations=r["proto_channels_with_violations"], proto_transfers=r["proto_transfers"], metrics=r["metrics"]) for r in res],
+                      open(os.path.join(OUT, f"{name}_monitors.json"), "w"), indent=0)
         with open(os.path.join(OUT, f"{name}_host.json"), "w") as f:      # host timing apart: it is not reproducible
             json.dump(dict(suite=name, seconds=round(time.time() - t0), jobs=jobs, runs=[dict(id=r["id"], sim_cycles=r["sim_cycles"], cpp_seconds=r["wall_cpp"], cpp_process_seconds=r["wall_cpp_process"], sv_process_seconds=r["wall_sv_process"]) for r in res]), f, indent=0)
         n = sum(r["reproduced"] for r in res); bad += n != len(res)
@@ -252,4 +256,6 @@ if __name__ == "__main__":
         sys.exit(reference(os.path.abspath(rest[0]), rest[1:] or [k for k in STEPS if k.startswith("p5") or k == "phase4"]))
     if a[0] == "pe_point_model":
         sys.exit(pe_point_model())
-    sys.exit(legacy(rest or list(STEPS), pass_only="--pass-only" in a) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs) if a[0] == "suites" else summary())
+    out = a[a.index("--out") + 1] if "--out" in a else None
+    rest = [x for x in rest if x != out]
+    sys.exit(legacy(rest or list(STEPS), pass_only="--pass-only" in a) if a[0] == "legacy" else suites(rest or ["baseline", "regress", "validate"], jobs, out) if a[0] == "suites" else summary())

@@ -1,0 +1,32 @@
+# DMA descriptor, version 1 (docs/16_dma_descriptor_and_completion.md). Not an ISA encoding: a transaction record between the DMA scheduler and
+# the DMA engine. `rtl` fields are ports of rtl/dma/l0_dma.v today; `harness` fields exist only in the simulation harness's bookkeeping;
+# `reserved` fields are defined so that later phases need not change the meaning of the others.
+descriptor: aix-pe-dma-descriptor
+version: 1
+bits: 128
+fields:   # name, lsb, width, status, meaning
+  - {name: version,                  lsb: 0,   width: 4,  status: harness,  doc: "1"}
+  - {name: transfer_direction,       lsb: 4,   width: 2,  status: reserved, doc: "0 into L0 (the only direction with RTL); 1 out of L0; 2 L0 to L0", legal: [0]}
+  - {name: source_memory_space,      lsb: 6,   width: 2,  status: reserved, doc: "0 link stream (words arrive in order on the physical link); 1 L1; 2 external", legal: [0]}
+  - {name: destination_memory_space, lsb: 8,   width: 2,  status: reserved, doc: "0 L0; 1 L1; 2 external", legal: [0]}
+  - {name: priority_or_criticality,  lsb: 10,  width: 2,  status: harness,  doc: "write-arbitration level of the transfer's words (cfg_pdm today: one level for the whole DMA, not per descriptor)"}
+  - {name: region_glg,               lsb: 12,  width: 4,  status: rtl,      port: t_glg,   doc: "log2 of the banks of the destination region"}
+  - {name: region_g0,                lsb: 16,  width: 8,  status: rtl,      port: t_g0,    doc: "first bank of the destination region"}
+  - {name: transfer_length,          lsb: 24,  width: 16, status: rtl,      port: t_words, doc: "words (of L0WB bytes); at least 1"}
+  - {name: destination_address,      lsb: 40,  width: 24, status: rtl,      port: t_base,  doc: "first logical word of the destination region (the RTL port has ceil(log2(L0 words)) bits)"}
+  - {name: source_address,           lsb: 64,  width: 32, status: reserved, doc: "byte address in the source space; unused with source_memory_space = 0"}
+  - {name: descriptor_id,            lsb: 96,  width: 8,  status: harness,  doc: "position in the schedule; the RTL has no id: completions are in order"}
+  - {name: dependency_id,            lsb: 104, width: 8,  status: harness,  doc: "the tile whose acceptance frees the destination region (after_tile); 255 = none"}
+  - {name: completion_id,            lsb: 112, width: 8,  status: harness,  doc: "what the completion releases: the operand block the descriptor brings"}
+  - {name: reserved,                 lsb: 120, width: 8,  status: reserved, doc: "0"}
+not_in_version_1: [two-dimensional transfers, source and destination strides, multicast, scatter / gather, format conversion]
+events:   # in order; a later event never precedes an earlier one for the same descriptor
+  - {name: descriptor_acceptance,   observable: "dt_valid && dt_ready", status: rtl}
+  - {name: transaction_issuance,    observable: "the DMA makes the descriptor the one in progress (l0_dma `start`, internal)", status: rtl}
+  - {name: beat_acceptance,         observable: "ig_take words accepted by the ingress buffer (dma_link)", status: rtl}
+  - {name: data_delivery,           observable: "ds_take words taken from the buffer into write-lane registers", status: rtl}
+  - {name: destination_write_commit, observable: "wr_valid && wr_ready on a DMA write lane: the word is in its bank from the next cycle on", status: rtl}
+  - {name: descriptor_completion,   observable: "dm_done, in the cycle of the last commit (CP1)", status: rtl}
+  - {name: architectural_visibility, observable: "the cycle after descriptor_completion: every word of the region returns the new data to a read granted from then on (MO2)", status: rtl}
+  - {name: dependency_release,      observable: "the scheduler marks the block resident and lets the dependent tile request beats; the next transfer into a region is handed over only when the tile named by dependency_id was accepted", status: behavioral}
+release_rule: "a dependent operation is released by descriptor_completion, never by beat_acceptance or data_delivery"

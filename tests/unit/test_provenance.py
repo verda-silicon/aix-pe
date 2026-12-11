@@ -13,7 +13,10 @@ def test_every_rtl_file_is_imported_or_declared_new():
     man = json.load(open(os.path.join(ROOT, "provenance", "manifest.json")))
     imported = {f["path"] for f in man["files"]}
     rtl = {os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(os.path.join(ROOT, "rtl")) for f in fs if f.endswith((".v", ".sv"))}
-    assert rtl - imported == {"rtl/matrix_subsystem_top.sv"}
+    # new in this repository: the integration top (PE-0) and the simulation-and-formal contract monitors (PE-1.1; in no synthesis file list)
+    assert rtl - imported == {"rtl/matrix_subsystem_top.sv", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv"}
+    hw = {l.strip() for fl in ("files.f", "files_p4.f") for l in open(os.path.join(ROOT, "rtl", fl)) if l.startswith("rtl/")}
+    assert not any("interfaces" in f for f in hw)
 
 
 def test_no_reference_outside_the_repository_in_the_file_lists():
