@@ -19,7 +19,7 @@ Interpretation, the recommendation for review and the open items are in docs/27_
 | 7 | Response reservation prevents overflow | stored + reserved <= capacity: inductive for dmao_invariants_ordered, dmao_invariants_ordered_4x4, dmao_invariants_tagged, dmao_invariants_tagged_8, dmao_invariants_ordered_fifo; largest stored + reserved in any workload run: 32 | met |
 | 8 | All required legal workloads pass functional memory checking | 245 of 245 reduced- and target-scale runs pass; 13232968 L1 bytes compared with the functional reference, 0 wrong; 0 L0 words wrong; legal protocol scenarios 90 of 90; classes without matrix and reset: protocol pair only (docs/27) | met |
 | 9 | C++ and SV differential tests pass | 100 of 100 protocol runs give identical logs in the two benches; the workload harness exists in C++ only for the new parts (the SV subsystem bench is imported) | met |
-| 10 | All historical regression suites remain reproducible | 186 of 186 historical runs identical to PE-1.2 (cycles as PE-0: 186); PE-1.2 experiments again: unit True, reduced subset True, protocol 160 of 160; interconnect equivalence 12 of 12 | met |
+| 10 | All historical regression suites remain reproducible | 186 of 186 historical runs identical to PE-1.2 (cycles as PE-0: 186); PE-1.2 experiments again: unit True, reduced subset True, protocol 160 of 160; formal sets at CI depth: PE-1.1 2 of 2 checks pass, 8 of 8 seeded bugs detected, PE-1.2 8 of 8 checks pass, 16 of 16 seeded bugs detected; interconnect equivalence 12 of 12 | met |
 | 11 | No unexplained protocol violations remain | contract monitors in 265 workload runs: 0 violations; legal protocol runs with violations: 0; the two scenarios with expected findings are declared illegal | met |
 | 12 | Read arbitration policies are quantitatively compared | screening 1670 model points; 12 hardware points at reduced scale, 4 at target scale; pareto.csv 12 rows | met |
 | 13 | Formal results and remaining limitations are documented | 33 of 33 checks as expected; inductive 24, bounded only 7, counterexamples shown 2; seeded bugs refuted 10 of 10; docs/18, docs/28 | met |
@@ -661,6 +661,8 @@ One factor at a time on the candidate point:
 | unit bench (tools/ingress_unit.py) | 340 unit runs (5 organisations, 6 geometries): 340 identical to the reference model with correct data, 0 not |
 | CI subset of the reduced-scale points against the committed table (tools/ingress_dse.py ci) | 120 points, 0 differ from results/pe1_2/reduced.csv or fail [] |
 | protocol scenarios on every organisation, rows identical to results/pe1_2/protocol.csv | 160 of 160 |
+| formal set of PE-1.1 at the depth CI runs (formal/contracts.py --quick) | 2 of 2 checks pass, 8 of 8 seeded bugs detected |
+| formal set of PE-1.2 at the depth CI runs (formal/contracts.py --set pe1_2 --quick) | 8 of 8 checks pass, 16 of 16 seeded bugs detected |
 
 ## Trace experiments
 

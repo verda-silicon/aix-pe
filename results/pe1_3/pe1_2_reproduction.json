@@ -8,5 +8,9 @@
  "protocol_rows_identical_to_record": 160,
  "protocol_ok": true,
  "historical_runs": 186,
- "historical_runs_not_as_recorded": 0
+ "historical_runs_not_as_recorded": 0,
+ "formal_pe1_1_quick_ok": true,
+ "formal_pe1_1_quick": "2 of 2 checks pass, 8 of 8 seeded bugs detected",
+ "formal_pe1_2_quick_ok": true,
+ "formal_pe1_2_quick": "8 of 8 checks pass, 16 of 16 seeded bugs detected"
 }

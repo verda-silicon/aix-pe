@@ -55,7 +55,8 @@ BUGS = [  # (check, old, new, what, in the harness instead of the RTL)
     #  entry as the original - an equivalent mutant, which the bounded check rightly did not flag. Replaced by the mutation above; docs/22.)
     ("ingress_org_E", "    if (nfw == 2'd2) fc[wf1] <= i_take[GW-1:0] - G[GW-1:0];", "", "E: the count of the second frame of a beat is not recorded (loss / stuck words)", False),
     ("ingress_lanes_inv_C", "          if (pop) ri[gl] <= (ri[gl] == DP - 1) ? {DW{1'b0}} : ri[gl] + 1'b1;", "          if (pop && gl != 1) ri[gl] <= (ri[gl] == DP - 1) ? {DW{1'b0}} : ri[gl] + 1'b1;", "C invariants: one lane's read index does not advance", False),
-    ("ingress_lanes_inv_C", "    wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0];             // modulo NL (a power of two)", "    wl <= wl + i_take[LW-1:0]; rl <= rl + o_count[LW-1:0];", "C invariants: the read lane advances by the presented count instead of the take", False),
+    ("ingress_lanes_inv_C", "    if (NL > 1) begin wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0]; end", "    if (NL > 1) begin wl <= wl + i_take[LW-1:0]; rl <= rl + o_count[LW-1:0]; end",      # (the line gained the one-lane guard in PE-1.3; the mutation is the same)
+      "C invariants: the read lane advances by the presented count instead of the take", False),
     ("ingress_lanes_inv_D", "        else lc[gl] <= lc[gl] + (push ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);", "        else lc[gl] <= lc[gl] + (push ? 1'b1 : 1'b0) - ((pop && gl != 2) ? 1'b1 : 1'b0);", "D invariants: one lane's count is not decremented when its head is taken", False),
     ("ingress_lanes_inv_D_native", "  assign i_take = ({{(CW){1'b0}}, lim} < {{(IW){1'b0}}, free}) ? lim : free[IW-1:0];", "  assign i_take = lim;", "D invariants, native buffer: accepts without room", False),
 ]

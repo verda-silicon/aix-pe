@@ -72,7 +72,22 @@ def regression(jobs=6):
                protocol_ok=p.returncode == 0 and len(prows) == len(prec) and all(x == y for x, y in zip(prows, prec)), historical_runs=len(res), historical_runs_not_as_recorded=bad)
     json.dump(doc, open(os.path.join(RES, "pe1_2_reproduction.json"), "w"), indent=1)
     print(json.dumps(doc))
-    return rc == 0 and not bad and len(res) == 186 and doc["unit_ok"] and doc["reduced_ci_ok"] and doc["protocol_ok"]
+    return rc == 0 and not bad and len(res) == 186 and doc["unit_ok"] and doc["reduced_ci_ok"] and doc["protocol_ok"] and historical_formal()
+
+
+def historical_formal(jobs=None):
+    """the formal sets of PE-1.1 and PE-1.2 again at the depth CI runs them (their seeded bugs are mutations of files this phase touched: rtl/dma/l0_ingress_lanes.v)"""
+    p = os.path.join(RES, "pe1_2_reproduction.json")
+    doc = json.load(open(p)) if os.path.exists(p) else {}
+    for name, args in (("formal_pe1_1_quick", ["--quick"]), ("formal_pe1_2_quick", ["--set", "pe1_2", "--quick"])):
+        out = os.path.join(ROOT, "build", "pe1_3_" + name)
+        r = sh(PY, "formal/contracts.py", *args, "--out", out, capture_output=True, text=True)
+        d = json.load(open(os.path.join(out, "contracts.json"))) if os.path.exists(os.path.join(out, "contracts.json")) else {}
+        doc[name + "_ok"] = r.returncode == 0
+        doc[name] = f"{sum(1 for c in d.get('checks', {}).values() if c.get('bmc') == 'PASS')} of {len(d.get('checks', {}))} checks pass, {sum(1 for b in d.get('seeded_bugs', []) if b.get('detected'))} of {len(d.get('seeded_bugs', []))} seeded bugs detected"
+        print(name, doc[name])
+    json.dump(doc, open(p, "w"), indent=1)
+    return doc["formal_pe1_1_quick_ok"] and doc["formal_pe1_2_quick_ok"]
 
 
 TRACES = [  # (name, base, hardware point, derive arguments, waveform, what it shows)

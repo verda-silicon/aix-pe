@@ -151,7 +151,7 @@ def collect():
              regression=dict(runs=len(reg), identical_to_pe1_2=sum(r.get("identical_to_pe1_2") == "1" for r in reg), cycles_as_pe0=sum(r.get("cycles_unchanged") == "1" for r in reg), pe1_2_experiments=rep),
              traces=dict(experiments=len(tr), passed=sum(1 for t in tr if t["passed"]), with_waveform=sum(1 for t in tr if t["waveform"])), verilator_5_020=ver, ci=ci, pareto=par,
              candidate=D.CANDIDATE, reference=D.REFERENCE)
-    ci_ok = bool(ci.get("required_jobs_passed")) and ci.get("required_jobs_passed") == ci.get("required_jobs")
+    ci_ok = bool(ci.get("success"))      # results/pe1_3/ci_status.json, written by tools/ci_status.py --out results/pe1_3 after the run
     rg = S["regression"]
     A = [
         (1, "The PE-1.2 baseline is preserved", f"tag {base.get('tag')} -> {str(base.get('baseline_commit'))[:12]}; historical result files changed: {len(base.get('historical_result_files_changed', []))}; imported files unchanged: {base.get('imported_files_unchanged')}; "
@@ -172,8 +172,9 @@ def collect():
         (9, "C++ and SV differential tests pass", f"{S['protocol']['cpp_equals_sv']} of {S['protocol']['runs']} protocol runs give identical logs in the two benches; the workload harness exists in C++ only for the new parts (the SV subsystem bench is imported)",
             S["protocol"]["cpp_equals_sv"] == S["protocol"]["runs"] > 0),
         (10, "All historical regression suites remain reproducible", f"{rg['identical_to_pe1_2']} of {rg['runs']} historical runs identical to PE-1.2 (cycles as PE-0: {rg['cycles_as_pe0']}); PE-1.2 experiments again: unit {rep.get('unit_ok')}, reduced subset {rep.get('reduced_ci_ok')}, "
-             f"protocol {rep.get('protocol_rows_identical_to_record')} of {rep.get('protocol_runs')}; interconnect equivalence {S['rx_equivalence']['identical']} of {S['rx_equivalence']['runs']}",
-             rg["runs"] == 186 and rg["identical_to_pe1_2"] == 186 and bool(rep.get("unit_ok")) and bool(rep.get("reduced_ci_ok")) and bool(rep.get("protocol_ok")) and S["rx_equivalence"]["identical"] == S["rx_equivalence"]["runs"] > 0),
+             f"protocol {rep.get('protocol_rows_identical_to_record')} of {rep.get('protocol_runs')}; formal sets at CI depth: PE-1.1 {rep.get('formal_pe1_1_quick')}, PE-1.2 {rep.get('formal_pe1_2_quick')}; interconnect equivalence {S['rx_equivalence']['identical']} of {S['rx_equivalence']['runs']}",
+             rg["runs"] == 186 and rg["identical_to_pe1_2"] == 186 and bool(rep.get("unit_ok")) and bool(rep.get("reduced_ci_ok")) and bool(rep.get("protocol_ok")) and bool(rep.get("formal_pe1_1_quick_ok")) and bool(rep.get("formal_pe1_2_quick_ok"))
+             and S["rx_equivalence"]["identical"] == S["rx_equivalence"]["runs"] > 0),
         (11, "No unexplained protocol violations remain", f"contract monitors in {len(allruns)} workload runs: {viol} violations; legal protocol runs with violations: {S['protocol']['legal_runs_with_monitor_violations']}; the two scenarios with expected findings are declared illegal",
              viol == 0 and S["protocol"]["legal_runs_with_monitor_violations"] == 0 and len(allruns) > 0),
         (12, "Read arbitration policies are quantitatively compared", f"screening {len(scr)} model points; {len({r['hardware'] for r in red})} hardware points at reduced scale, {len({r['hardware'] for r in tgt})} at target scale; pareto.csv {len(par)} rows",
@@ -183,7 +184,7 @@ def collect():
         (14, "Target-scale 64x64 validation is completed", f"{ok(tgt)} of {len(tgt)} runs at 64x64 with 64-byte words, four and eight banks, {len({r['hardware'] for r in tgt})} hardware points", ok(tgt) == len(tgt) > 0),
         (15, "Integrated synthesis and critical-path reports are available", f"{len(syn)} synthesis jobs, {len(S['synthesis']['failed'])} failed; results/pe1_3/synthesis.csv, docs/19", len(syn) > 0 and not S["synthesis"]["failed"] and any(r["job"].startswith("matrix_subsystem") for r in syn)),
         (16, "Raw performance data and reproducible experiment manifests are committed", "screening.csv, reduced.csv, target.csv, heldout.csv, *_counters.json.gz, traces/, manifest.json, reproduce.sh", all(os.path.exists(os.path.join(OUT, f)) for f in ("screening.csv", "reduced.csv", "target.csv", "reduced_counters.json.gz", "traces"))),
-        (17, "Required CI jobs pass", f"CI run {ci.get('run_id', '-')} on {str(ci.get('commit', '-'))[:12]}: {ci.get('required_jobs_passed', '-')} of {ci.get('required_jobs', '-')} required jobs" if ci else "not recorded yet", ci_ok),
+        (17, "Required CI jobs pass", ci.get("summary", "not recorded yet") if ci else "not recorded yet", ci_ok),
     ]
     S["acceptance"] = [dict(n=n, criterion=c, evidence=e, met=bool(m)) for n, c, e, m in A]
     return S
@@ -286,7 +287,9 @@ def sections():
                                 sum(int(r["contract_monitor_violations"]) for r in v), sum(int(r["unexplained_difference"]) for r in v)] for s, v in d.items()])
     rep = S["regression"]["pe1_2_experiments"] or {}
     sec["pe1_2_again"] = table(["PE-1.2 experiment, run again with its own tool", "result"], [["unit bench (tools/ingress_unit.py)", rep.get("unit")], ["CI subset of the reduced-scale points against the committed table (tools/ingress_dse.py ci)", rep.get("reduced_ci_subset")],
-                                                                                               ["protocol scenarios on every organisation, rows identical to results/pe1_2/protocol.csv", f"{rep.get('protocol_rows_identical_to_record')} of {rep.get('protocol_runs')}"]]) if rep else table([], [])
+                                                                                               ["protocol scenarios on every organisation, rows identical to results/pe1_2/protocol.csv", f"{rep.get('protocol_rows_identical_to_record')} of {rep.get('protocol_runs')}"],
+                                                                                               ["formal set of PE-1.1 at the depth CI runs (formal/contracts.py --quick)", rep.get("formal_pe1_1_quick")],
+                                                                                               ["formal set of PE-1.2 at the depth CI runs (formal/contracts.py --set pe1_2 --quick)", rep.get("formal_pe1_2_quick")]]) if rep else table([], [])
     sec["traces"] = table(["experiment (results/pe1_3/traces/)", "shows", "base", "hardware", "matrix cycles", "total cycles", "matrix cycles waiting for L0", "longest read wait matrix / read-out", "issue waits for a slot", "egress backpressure", "tiles waiting for a read-out",
                            "load + compute + store cycles", "FST"],
                           [[t["experiment"], t["what"], t["base"], t["hardware"], t["cycles"], t["total_cycles"], t["matrix_wait_l0_cycles"], f"{t['read_matrix_wait_max']} / {t['read_dma_out_wait_max']}", t["credit_wait_cycles"], t["egress_backpressure_cycles"],

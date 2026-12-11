@@ -204,7 +204,11 @@
    "protocol_rows_identical_to_record": 160,
    "protocol_ok": true,
    "historical_runs": 186,
-   "historical_runs_not_as_recorded": 0
+   "historical_runs_not_as_recorded": 0,
+   "formal_pe1_1_quick_ok": true,
+   "formal_pe1_1_quick": "2 of 2 checks pass, 8 of 8 seeded bugs detected",
+   "formal_pe1_2_quick_ok": true,
+   "formal_pe1_2_quick": "8 of 8 checks pass, 16 of 16 seeded bugs detected"
   }
  },
  "traces": {
@@ -624,7 +628,7 @@
   {
    "n": 10,
    "criterion": "All historical regression suites remain reproducible",
-   "evidence": "186 of 186 historical runs identical to PE-1.2 (cycles as PE-0: 186); PE-1.2 experiments again: unit True, reduced subset True, protocol 160 of 160; interconnect equivalence 12 of 12",
+   "evidence": "186 of 186 historical runs identical to PE-1.2 (cycles as PE-0: 186); PE-1.2 experiments again: unit True, reduced subset True, protocol 160 of 160; formal sets at CI depth: PE-1.1 2 of 2 checks pass, 8 of 8 seeded bugs detected, PE-1.2 8 of 8 checks pass, 16 of 16 seeded bugs detected; interconnect equivalence 12 of 12",
    "met": true
   },
   {
