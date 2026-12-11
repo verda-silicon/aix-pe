@@ -27,7 +27,7 @@ the phase is then not reported as passed.
 | 14 | Target-scale 64x64 validation is completed | 26 of 26 runs at 64x64 with 64-byte words, four and eight banks, 4 hardware points | met |
 | 15 | Integrated synthesis and critical-path reports are available | 44 synthesis jobs, 0 failed; results/pe1_3/synthesis.csv, docs/19 | met |
 | 16 | Raw performance data and reproducible experiment manifests are committed | screening.csv, reduced.csv, target.csv, heldout.csv, *_counters.json.gz, traces/, manifest.json, reproduce.sh | met |
-| 17 | Required CI jobs pass | not recorded yet | **NOT met** |
+| 17 | Required CI jobs pass | CI run 48820235769 on commit `d84ce9f18cfa`: success; 8 of 8 jobs passed (1 manual job skipped) | met |
 <!-- /GEN -->
 
 ## What was built
