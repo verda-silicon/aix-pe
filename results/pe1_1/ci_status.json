@@ -1,0 +1,39 @@
+{
+ "run_id": 48686455292,
+ "url": "https://github.com/verda-silicon/aix-pe/actions/runs/48686455292",
+ "commit": "93aeec10a944ea26720cf251f98bc9142f3f4b76",
+ "created": "2026-12-11T01:00:08Z",
+ "conclusion": "success",
+ "success": true,
+ "jobs": [
+  {
+   "name": "synthesis smoke and formal checks",
+   "conclusion": "success"
+  },
+  {
+   "name": "RTL lint, provenance, unit tests",
+   "conclusion": "success"
+  },
+  {
+   "name": "differential tests (C++ harness, SV bench, models), profiling, seeded bugs",
+   "conclusion": "success"
+  },
+  {
+   "name": "C++ simulator build and run",
+   "conclusion": "success"
+  },
+  {
+   "name": "PE-1.1 contract tests (addressing, descriptor, monitors, protocol scenarios in both benches, dete...",
+   "conclusion": "success"
+  },
+  {
+   "name": "reduced-scale RTL regression (8x8, both harnesses) and phase-4 benches",
+   "conclusion": "success"
+  },
+  {
+   "name": "baseline suite with the 64x64 runs (manual)",
+   "conclusion": "skipped"
+  }
+ ],
+ "summary": "CI run 48686455292 on commit `93aeec10a944`: success; 6 of 6 jobs passed (1 manual job skipped)"
+}

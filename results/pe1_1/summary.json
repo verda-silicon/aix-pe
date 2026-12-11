@@ -541,8 +541,8 @@
   {
    "n": 14,
    "criterion": "Required CI jobs pass",
-   "met": false,
-   "evidence": "CI result not recorded yet"
+   "met": true,
+   "evidence": "CI run 48686455292 on commit `93aeec10a944`: success; 6 of 6 jobs passed (1 manual job skipped)"
   },
   {
    "n": 15,
@@ -551,5 +551,5 @@
    "evidence": "docs/21"
   }
  ],
- "all_criteria_met": false
+ "all_criteria_met": true
 }
