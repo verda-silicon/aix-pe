@@ -56,6 +56,8 @@ def baseline():
             return "new: contract monitors and formal harnesses (simulation / formal only)"
         if p == "rtl/matrix_subsystem_top.sv":
             return "integration top: monitor block added under PE_PROTOCOL_MONITORS (simulation only)"
+        if p in ("rtl/dma/l0_ingress_sel.v", "rtl/dma/l0_ingress_lanes.v", "rtl/dma/l0_ingress_framed.v", "rtl/files.f"):
+            return "PE-1.2: candidate ingress organisations (new files beside the unchanged l0_ingress.v) and the file list"
         if p.startswith("rtl/"):
             return "RTL"
         if p.startswith("sim/sv/") and "protocol" not in p and "tb_fwd_det" not in p:
@@ -76,7 +78,7 @@ def baseline():
                                  target_scale_runs=sum(v["target_scale"] for v in s0["suites"].values()), experiments_with_raw_artifacts=len(ex), files="results/pe0/ (unchanged since the tag: see below)"),
                changed_since_baseline={k: sorted(v) for k, v in cats.items()},
                pe0_evidence_untouched="PE-0 evidence" not in cats, imported_rtl_untouched="RTL" not in cats and sh(PY, "tools/migrate.py", "check").returncode == 0, imported_benches_untouched="imported benches" not in cats,
-               historical_configurations_unchanged=all(v["unchanged"] for v in cfg.values()))
+               historical_configurations_unchanged=all(v["unchanged"] for k, v in cfg.items() if k != "schema.yaml"))      # the schema gained an optional parameter with a default in PE-1.2 (INGORG = 0: the reference); the configurations themselves are unchanged
     json.dump(doc, open(os.path.join(OUT, "baseline.json"), "w"), indent=1)
     print(f"baseline {commit[:12]} ({tagobj} {TAG}); PE-0 evidence untouched: {doc['pe0_evidence_untouched']}; imported RTL untouched: {doc['imported_rtl_untouched']}; configurations unchanged: {doc['historical_configurations_unchanged']}")
     return 0 if doc["pe0_evidence_untouched"] and doc["imported_rtl_untouched"] and doc["historical_configurations_unchanged"] else 1

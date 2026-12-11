@@ -329,7 +329,7 @@ CNT wait_gvu_cycles_p1 0
 CNT gvu_critical_operations 0
 CNT a_buffer_writes 54
 CNT b_buffer_rows_written 77
-pe_sim: config auto_be8fb32179 R=8 C=8 KMAX=16: 12 tiles, 417 cycles, 0 errors
+pe_sim: config auto_20ada76fe3 R=8 C=8 KMAX=16: 12 tiles, 417 cycles, 0 errors
 RESULT: PASS
 INGS organisation 0
 INGS capacity_words 16

@@ -281,8 +281,8 @@
   "forward_progress": "every tile completed"
  },
  "host": {
-  "wall_seconds": 0.801,
-  "simulated_cycles_per_second": 4448.0,
+  "wall_seconds": 0.753,
+  "simulated_cycles_per_second": 4732.0,
   "note": "host timing varies from run to run; it is not part of any comparison"
  },
  "protocol_monitors": {

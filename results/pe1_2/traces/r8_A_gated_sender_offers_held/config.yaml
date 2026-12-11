@@ -1,5 +1,5 @@
 schema: aix-pe-config/1
-name: auto_be8fb32179
+name: auto_20ada76fe3
 purpose: hardware point of a workload (generated)
 rtl:
   R: 8

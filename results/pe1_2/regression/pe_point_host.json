@@ -1,21 +1,21 @@
 {
 "suite": "pe_point",
-"seconds": 12,
+"seconds": 8,
 "jobs": 6,
 "runs": [
 {
 "id": "r_d51bed9c8e",
 "sim_cycles": 5052,
-"cpp_seconds": 0.955,
-"cpp_process_seconds": 1.899,
-"sv_process_seconds": 1.201
+"cpp_seconds": 0.951,
+"cpp_process_seconds": 1.22,
+"sv_process_seconds": 1.17
 },
 {
 "id": "r_d444ef63fe",
 "sim_cycles": 3561,
-"cpp_seconds": 0.816,
-"cpp_process_seconds": 1.051,
-"sv_process_seconds": 0.971
+"cpp_seconds": 0.751,
+"cpp_process_seconds": 0.888,
+"sv_process_seconds": 0.865
 }
 ]
 }

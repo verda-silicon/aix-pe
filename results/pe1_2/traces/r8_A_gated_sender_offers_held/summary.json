@@ -258,7 +258,7 @@
  },
  "host": {
   "wall_seconds": 0.006,
-  "simulated_cycles_per_second": 93819.0,
+  "simulated_cycles_per_second": 88523.0,
   "note": "host timing varies from run to run; it is not part of any comparison"
  },
  "protocol_monitors": {

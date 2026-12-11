@@ -82,7 +82,7 @@
   "command": "build/auto_5213ba0dd8/pe_sim --workload build/pe1_2/workloads/r8_split_post2_b4__C_q16_w2_credit_burst.json --config build/auto/5213ba0dd8/config.yaml --out build/experiment/r8_C_credit_sender/cpp --profile 6 --opt cyc=1",
   "verilator_command": "verilator --cc --exe --build --top-module matrix_subsystem_top -DPE_SIM_PROBES --unroll-count 4096 --unroll-stmts 1000000 -GR=8 -GC=8 -GKMAX=16 -GNC=2 -GF=4 -GNP=1 -GBW=16 -GPF=2 -GBWR=2 -GTOPO=0 -GDENSE=0 -GL0NB=4 -GL0WB=8 -GL0DEPTH=256 -GL0RLAT=1 -GL0TP=1 -GL0MAP=0 -GL0RB=6 -GL0ARB=0 -GL0ACC=1 -GL0FIX=0 -GL0MASKG=1 -GL0RDW=0 -GL0RARB=0 -GL0RBND=8 -GL0WARB=4 -GL0WBND=16 -GL0WFIX=0 -GNCB=1 -GCARB=0 -GDMA=1 -GGVU=1 -GINGQ=16 -GINGNI=4 -GINGORG=2 -GRW=4 -GCW=4 -GKW=5 -GFW=3 -GTW=10 -f rtl/files.f sim/cpp/pe_sim.cpp -CFLAGS '-std=c++17 -Isim/include -I<gen>' -o pe_sim"
  },
- "repository_commit": "338c871b2c305f8ab9a8fe60882c625d1c1a6516",
+ "repository_commit": "aa21d0a28dadbf5d1295b896afdbd80b1d5bf4f8",
  "tools": {
   "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
   "cxx": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",

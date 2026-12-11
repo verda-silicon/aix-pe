@@ -42,7 +42,9 @@ def config_for(hw):
             p = os.path.join(ROOT, "config", f)
             if GP.load(p)["rtl"] == rtl:
                 return p
-    h = hashlib.sha256(json.dumps(rtl, sort_keys=True).encode()).hexdigest()[:10]
+    # optional parameters at their default are left out of the name: a historical hardware point keeps the directory (and the name in the records) it had before the parameter existed
+    hist = {k: v for k, v in rtl.items() if not ("default" in GP.SCHEMA["rtl"][k] and v == GP.SCHEMA["rtl"][k]["default"])}
+    h = hashlib.sha256(json.dumps(hist, sort_keys=True).encode()).hexdigest()[:10]
     d = os.path.join(BUILD, "auto", h)
     p = os.path.join(d, "config.yaml")
     with _lock("auto" + h):
