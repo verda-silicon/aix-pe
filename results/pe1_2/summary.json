@@ -416,11 +416,11 @@
   {
    "n": 14,
    "criterion": "Required CI jobs pass",
-   "met": false,
-   "evidence": "CI result not recorded yet"
+   "met": true,
+   "evidence": "CI run 48732175934 on commit `ea8f89a47ebb`: success; 7 of 7 jobs passed (1 manual job skipped)"
   }
  ],
- "all_criteria_met": false,
+ "all_criteria_met": true,
  "architecture_frozen": false,
  "recommendation_status": "for architecture review; nothing is selected or frozen"
 }
