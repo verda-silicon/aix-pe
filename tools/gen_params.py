@@ -46,6 +46,22 @@ def validate(cfg, name="configuration"):
         g_ = rtl["INGNI"] if rtl["INGORG"] == 1 else max(1, rtl["INGNI"] // 2) if rtl["INGORG"] == 4 else max(rtl["INGNI"], nwl)
         assert rtl["INGQ"] and rtl["INGQ"] % g_ == 0, f"{name}: INGQ must be a multiple of {g_} for this ingress organisation"
         assert rtl["INGORG"] in (2, 3) or nwl <= 2 * g_, f"{name}: a framed ingress presents at most two frames per cycle"
+    # PE-1.3: lane counts, port widths, capacities and pointer widths of the lane buffers and of the read-out engine (the modules refuse the same at elaboration)
+    pow2 = lambda v: v >= 1 and v & (v - 1) == 0
+    nwl = (rtl["C"] * 4 + rtl["L0WB"] - 1) // rtl["L0WB"]
+    if rtl["INGORG"] in (2, 3):
+        nl = max(rtl["INGNI"], nwl)
+        assert pow2(nl), f"{name}: a lane ingress needs a power-of-two lane count, max(INGNI, write lanes) = {nl}"
+    assert pow2(rtl["L0NB"]) or not rtl["L0RX"], f"{name}: the extended interconnect needs a power-of-two bank count"
+    assert rtl["L0RLAT"] != 4 or rtl["L0RX"], f"{name}: read latency 4 needs L0RX = 1"
+    assert not rtl["L0RPOL"] or rtl["L0RX"], f"{name}: L0RPOL needs L0RX = 1"
+    assert rtl["L0RPOL"] != 3 or 1 <= rtl["L0RBND"] <= 250, f"{name}: R3 needs a bound of 1 to 250 cycles"
+    if rtl["DMAO"]:
+        assert rtl["L0RX"], f"{name}: the read-out engine needs L0RX = 1"
+        assert rtl["L0NB"] * rtl["L0DEPTH"] <= 65536, f"{name}: the read-out engine's length field covers 65,535 words"
+        assert rtl["DONO"] <= (rtl["DONL"] if rtl["DOISS"] == 0 else rtl["DORW"]), f"{name}: the egress port is wider than the response store can present"
+        assert rtl["DOISS"] == 1 or rtl["DORW"] % rtl["DONL"] == 0, f"{name}: with ordered issue DORW must be a multiple of the lanes"
+        assert not rtl["DOEGQ"] or rtl["DOEGQ"] % rtl["DONO"] == 0, f"{name}: DOEGQ must be a multiple of the egress port"
     return cfg
 
 
@@ -64,6 +80,8 @@ def bench_generics(cfg):
     """the same hardware point as parameters of the SV bench tb_mxs (OVL = operand contexts, result writeback on)"""
     g = generics(cfg)
     nc = g.pop("NC"); g.pop("TW")
+    for k in ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ"):      # PE-1.3: not parameters of the imported bench
+        g.pop(k, None)
     g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)
     return g

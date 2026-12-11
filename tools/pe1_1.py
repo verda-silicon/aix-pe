@@ -58,6 +58,8 @@ def baseline():
             return "integration top: monitor block added under PE_PROTOCOL_MONITORS (simulation only)"
         if p in ("rtl/dma/l0_ingress_sel.v", "rtl/dma/l0_ingress_lanes.v", "rtl/dma/l0_ingress_framed.v", "rtl/files.f"):
             return "PE-1.2: candidate ingress organisations (new files beside the unchanged l0_ingress.v) and the file list"
+        if p in ("rtl/dma/l0_dma_out.v", "rtl/memory/l0_banked_rx.v", "rtl/memory/l0_rarb.v"):
+            return "PE-1.3: read-out engine, read arbiter and extended read interconnect (new files beside the unchanged imported ones)"
         if p.startswith("rtl/"):
             return "RTL"
         if p.startswith("sim/sv/") and "protocol" not in p and "tb_fwd_det" not in p:

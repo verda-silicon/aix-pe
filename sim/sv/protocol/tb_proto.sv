@@ -7,6 +7,7 @@ module tb_proto;
   parameter R = 8, C = 8, KMAX = 16, RW = 4, CW = 4, KW = 5, NC = 2, F = 4, FW = 3, TW = 10, NP = 1, BW = 0, PF = 1, BWR = 1, TOPO = 0, DENSE = 0;
   parameter L0NB = 4, L0WB = 8, L0DEPTH = 64, L0RLAT = 1, L0TP = 1, L0MAP = 0, L0RB = 6, L0ARB = 0, L0ACC = 1, L0FIX = 0, L0MASKG = 1, L0RDW = 0, NCB = 1, CARB = 0, DMA = 0, GVU = 0;
   parameter L0RARB = 0, L0RBND = 8, INGQ = 0, INGNI = 16, INGORG = 0, L0WBND = 0, L0WARB = 0, L0WFIX = 0;
+  parameter L0RX = 0, L0RPOL = 0, DMAO = 0, DOISS = 0, DONL = 4, DORW = 16, DOEGQ = 0, DONO = 4, DMADQ = 2, DODQ = 2, DOCQ = 4;      // PE-1.3: passed to the top; this bench does not drive the read-out engine (sim/sv/protocol/tb_bidir.sv does)
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
   localparam L0NWC = 2 + ((DMA != 0) ? 1 : 0) + ((GVU != 0) ? 1 : 0), L0NWX = L0NWC * L0NWL, L0MKW = L0WB / L0MASKG, BGX = (L0NWC - 1) * L0NWL, NWORDS = L0NB * L0DEPTH;
@@ -26,7 +27,8 @@ module tb_proto;
   logic bd_we = 0; logic [L0AWD-1:0] bd_addr = 0; wire [L0WB*8-1:0] bd_rdata;
   matrix_subsystem_top #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .CW(CW), .KW(KW), .NC(NC), .F(F), .FW(FW), .TW(TW), .NP(NP), .BW(BW), .PF(PF), .BWR(BWR), .TOPO(TOPO), .DENSE(DENSE), .L0NB(L0NB), .L0WB(L0WB), .L0DEPTH(L0DEPTH),
     .L0RLAT(L0RLAT), .L0TP(L0TP), .L0MAP(L0MAP), .L0RB(L0RB), .L0ARB(L0ARB), .L0ACC(L0ACC), .L0FIX(L0FIX), .L0MASKG(L0MASKG), .L0RDW(L0RDW), .NCB(NCB), .CARB(CARB), .DMA(DMA), .GVU(GVU), .L0RARB(L0RARB), .L0RBND(L0RBND),
-    .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX)) dut (.clk(clk), .rst_n(rst_n),
+    .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX),
+    .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ)) dut (.clk(clk), .rst_n(rst_n),
     .d_valid('0), .d_nw('0), .d_addr('0), .d_shift('0), .d_nbytes('0), .d_meta('0), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(dt_valid), .dt_base(dt_base), .dt_words(dt_words), .dt_glg(dt_glg), .dt_g0(dt_g0), .dt_ready(dt_ready), .ds_count('0), .ds_data('0), .ds_take(ds_take),
@@ -34,6 +36,7 @@ module tb_proto;
     .gt_valid(gt_valid), .gt_op(gt_op), .gt_base(gt_base), .gt_words(gt_words), .gt_glg(gt_glg), .gt_g0(gt_g0), .gt_crit(gt_crit), .gcfg_vl(gcfg_vl), .gcfg_gap(8'd0), .gt_ready(gt_ready), .gv_done(gv_done), .gv_busy(gv_busy),
     .bg_valid(bg_valid), .bg_addr(bg_addr), .bg_data(bg_data), .bg_mask(bg_mask),
     .wr_valid(wr_valid), .wr_ready(wr_ready), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .gq_valid(gq_valid), .gq_grant(gq_grant), .gs_valid(gs_valid), .gq_addr(gq_addr), .gs_data(gs_data),
+    .cfg_rpm(2'b0), .cfg_rpgc(2'b0), .cfg_rpgi(2'b0), .cfg_rpd(2'b0), .cfg_epoch(2'b0), .ot_valid(1'b0), .ot_base('0), .ot_words('0), .ot_last('0), .ot_glg('0), .ot_g0('0), .ot_l1('0), .ot_id('0), .oh_ready(1'b0), .eg_take('0), .ok_valid(1'b0), .ok_id('0), .ok_epoch('0),
     .pm_viol(pm_viol), .pm_cnt(pm_cnt), .bd_we(bd_we), .bd_addr(bd_addr), .bd_wdata('0), .bd_rdata(bd_rdata));
   // ---------------------------------------------------------------- stimulus
   int nE = 0, e_np [NE], e_nd [NE], e_nw [NE], e_nx [NE], e_ng [NE], e_rc [NE], e_rl [NE];

@@ -28,7 +28,7 @@ def main():
         if p.endswith("schema.yaml"):
             continue
         c = GP.load(p)
-        for d, lab in (((), "hardware"), (("-DPE_SIM_PROBES",), "probes"), (("-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv"), "monitors")):
+        for d, lab in (((), "hardware"), (("-DPE_SIM_PROBES",), "probes"), (("-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv", "rtl/interfaces/out_completion_monitor.sv"), "monitors")):
             rc, msgs = lint("matrix_subsystem_top", "rtl/files.f", GP.generics(c), d)
             print(f"matrix_subsystem_top {c['name']:16s} {lab:8s}: {'clean' if not rc and not msgs else 'FAIL'}")
             bad += bool(rc or msgs)

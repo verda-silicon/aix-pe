@@ -2,3 +2,4 @@
 rtl/interfaces/rv_monitor.sv
 rtl/interfaces/ct_monitor.sv
 rtl/interfaces/completion_monitor.sv
+rtl/interfaces/out_completion_monitor.sv

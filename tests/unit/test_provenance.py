@@ -16,7 +16,9 @@ def test_every_rtl_file_is_imported_or_declared_new():
     # new in this repository: the integration top (PE-0) and the simulation-and-formal contract monitors (PE-1.1; in no synthesis file list)
     assert rtl - imported == {"rtl/matrix_subsystem_top.sv", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv",
                               "rtl/interfaces/mem_contract_pkg.sv",
-                              "rtl/dma/l0_ingress_sel.v", "rtl/dma/l0_ingress_lanes.v", "rtl/dma/l0_ingress_framed.v"}      # PE-1.2: the selector and the candidate ingress organisations
+                              "rtl/dma/l0_ingress_sel.v", "rtl/dma/l0_ingress_lanes.v", "rtl/dma/l0_ingress_framed.v",
+                              "rtl/dma/l0_dma_out.v", "rtl/memory/l0_banked_rx.v", "rtl/memory/l0_rarb.v", "rtl/interfaces/out_completion_monitor.sv"}      # PE-1.3: read-out engine, extended read interconnect, read arbiter, read-out completion monitor
+    #      # PE-1.2: the selector and the candidate ingress organisations
     hw = {l.strip() for fl in ("files.f", "files_p4.f") for l in open(os.path.join(ROOT, "rtl", fl)) if l.startswith("rtl/")}
     assert not any("interfaces" in f for f in hw)
 
@@ -31,5 +33,5 @@ def test_no_reference_outside_the_repository_in_the_file_lists():
 def test_the_new_top_instantiates_only_imported_modules():
     top = open(os.path.join(ROOT, "rtl", "matrix_subsystem_top.sv")).read()
     inst = set(re.findall(r"^\s*(mx_\w+|l0_\w+|drain_fwd)\s+#", top, re.M))
-    assert inst == {"mx_feed", "mx_stream", "l0_banked", "l0_vsyn", "l0_reader", "l0_wback", "l0_dma", "l0_ingress_sel", "drain_fwd"}
+    assert inst == {"mx_feed", "mx_stream", "l0_banked", "l0_vsyn", "l0_reader", "l0_wback", "l0_dma", "l0_ingress_sel", "drain_fwd", "l0_banked_rx", "l0_dma_out"}
     assert not re.search(r"always\s*@\s*\(posedge clk\)(?![^\n]*bd_we)", top.split("`ifdef PE_SIM_PROBES")[0] + top.split("`ifdef PE_SIM_PROBES")[1].split("`endif")[1])      # no sequential logic of its own outside the probes

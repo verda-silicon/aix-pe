@@ -7,10 +7,13 @@ rtl/matrix/mx_stream.v
 rtl/matrix/mx_feed.v
 rtl/memory/l0_bank.v
 rtl/memory/l0_banked.v
+rtl/memory/l0_banked_rx.v
+rtl/memory/l0_rarb.v
 rtl/memory/l0_warb.v
 rtl/memory/l0_reader.v
 rtl/memory/l0_wback.v
 rtl/dma/l0_dma.v
+rtl/dma/l0_dma_out.v
 rtl/dma/l0_ingress.v
 rtl/dma/l0_ingress_sel.v
 rtl/dma/l0_ingress_lanes.v

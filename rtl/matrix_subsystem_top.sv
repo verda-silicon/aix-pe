@@ -38,6 +38,12 @@ module matrix_subsystem_top #(
   parameter INGQ = 0, parameter INGNI = 16,
   parameter INGORG = 0,                    // organisation of the DMA ingress buffer (PE-1.2 candidates, rtl/dma/l0_ingress_sel.v): 0 A generalized FIFO (the reference), 1 B, 2 C, 3 D, 4 E
   parameter L0WBND = 0, parameter L0WARB = 0, parameter L0WFIX = 0,
+  // PE-1.3 (docs/25, docs/26); every default is the subsystem as it was: no read-out engine, the imported interconnect l0_banked
+  parameter L0RX = 0,                      // 1: the extended read interconnect rtl/memory/l0_banked_rx.v with the read policy L0RPOL (0 R0, 1 R1, 2 R2, 3 R3; bound L0RBND)
+  parameter L0RPOL = 0,
+  parameter DMAO = 0,                      // 1: the DMA read-out engine rtl/dma/l0_dma_out.v (needs L0RX = 1): one more read client, after the vector client
+  parameter DOISS = 0, parameter DONL = 4, parameter DORW = 16, parameter DOEGQ = 0, parameter DONO = 4,      // issue organisation (0 ordered, 1 tagged), read lanes, response store words, egress FIFO words, egress port words
+  parameter DMADQ = 2, parameter DODQ = 2, parameter DOCQ = 4,                                                 // descriptor queues of the two engines; read-out descriptors started and not complete
   // derived (do not override)
   parameter LD = (KMAX > C) ? KMAX : C,
   parameter BWE = (BW == 0) ? LD : BW,
@@ -59,7 +65,10 @@ module matrix_subsystem_top #(
   parameter L0NRC = NP + ((GVU != 0) ? 1 : 0),
   parameter GVW = $clog2(((L0NL > L0NWL) ? L0NL : L0NWL) + 1),
   parameter IGW = $clog2(INGNI + 1), parameter IGC = (INGQ > 0) ? $clog2(INGQ + 1) : 1,
-  parameter RSW = 8, parameter RNBW = $clog2(C*4 + 1)
+  parameter RSW = 8, parameter RNBW = $clog2(C*4 + 1),
+  parameter DOTG = (DORW > 1) ? $clog2(DORW) : 1, parameter L0TGX = (DMAO != 0 && DOTG > L0TGW) ? DOTG : L0TGW,
+  parameter L0NX = (DMAO != 0) ? DONL : 0, parameter L0NCL = L0NRC + ((DMAO != 0) ? 1 : 0), parameter L0TL = L0NRC * L0NL + L0NX,
+  parameter DOLB = $clog2(L0WB + 1), parameter DOOW = $clog2(DONO + 1), parameter DOSC = $clog2(DORW + 1)
 ) (
   input  wire clk, input wire rst_n,
   // ---- operand beats: one descriptor per beat to the reader of a load port; the beat reaches the feeder some cycles later
@@ -82,6 +91,18 @@ module matrix_subsystem_top #(
   input  wire [IGW-1:0] ig_count, input wire [INGNI*L0WB*8-1:0] ig_data, input wire [IGW-1:0] cfg_pw, input wire [DCW-1:0] cfg_dmalanes,
   output wire [IGW-1:0] ig_take, output wire [IGC-1:0] ig_free, output wire [IGC-1:0] ig_level,
   output wire dm_done, output wire dm_busy, output wire [DCW-1:0] dq_count,
+  // ---- PE-1.3: read arbitration levels (R3) of the matrix readers, a critical and an independent vector operation, the DMA read-out; the epoch of the L1 link
+  input  wire [1:0] cfg_rpm, input wire [1:0] cfg_rpgc, input wire [1:0] cfg_rpgi, input wire [1:0] cfg_rpd, input wire [1:0] cfg_epoch,
+  // ---- PE-1.3: DMA read-out (DMAO): descriptors, the L1 write request, the egress stream, the commit acknowledgment, completion
+  input  wire ot_valid, input wire [L0AWD-1:0] ot_base, input wire [15:0] ot_words, input wire [DOLB-1:0] ot_last, input wire [3:0] ot_glg, input wire [7:0] ot_g0,
+  input  wire [31:0] ot_l1, input wire [7:0] ot_id, output wire ot_ready, output wire ot_err,
+  output wire oh_valid, input wire oh_ready, output wire [31:0] oh_addr, output wire [15:0] oh_words, output wire [DOLB-1:0] oh_last, output wire [7:0] oh_id, output wire [1:0] oh_epoch,
+  output wire [DOOW-1:0] eg_count, output wire [DONO*L0WB*8-1:0] eg_data, input wire [DOOW-1:0] eg_take,
+  input  wire ok_valid, input wire [7:0] ok_id, input wire [1:0] ok_epoch,
+  output wire od_done, output wire [7:0] od_id, output wire osr_valid, output wire [7:0] osr_id, output wire do_busy,
+  output wire [DOSC-1:0] do_occ, output wire [DOSC-1:0] do_resv, output wire do_cwait, output wire do_drop, output wire do_kerr, output wire [DOSC+7:0] do_eglevel,
+  output wire [DONL-1:0] oq_valid, output wire [DONL-1:0] oq_grant, output wire [DONL-1:0] os_valid, output wire [DONL*L0AWD-1:0] oq_addr,
+  output wire [L0NB*L0NCL-1:0] b_rreq, output wire [L0NB*L0NCL-1:0] b_rgnt,
   // ---- synthetic vector-unit client: operation descriptors
   input  wire gt_valid, input wire [3:0] gt_op, input wire [3*L0AWD-1:0] gt_base, input wire [15:0] gt_words, input wire [11:0] gt_glg, input wire [23:0] gt_g0, input wire gt_crit,
   input  wire [GVW-1:0] gcfg_vl, input wire [7:0] gcfg_gap,
@@ -105,6 +126,7 @@ module matrix_subsystem_top #(
 `ifdef PE_PROTOCOL_MONITORS
   // ---- simulation-only contract monitors (rtl/interfaces/, docs/15): violations and transfers per channel; index list in sim/include/protocol_monitor.hpp
   , output wire [16*18-1:0] pm_viol, output wire [32*18-1:0] pm_cnt
+  , output wire [16*6-1:0] pm2_viol, output wire [32*6-1:0] pm2_cnt      // PE-1.3 channels (index list at the monitors below)
 `endif
 `ifdef PE_SIM_PROBES
   // ---- simulation-only probes of engine state (hierarchical references; not part of the hardware interface) and a backdoor to the bank contents
@@ -135,10 +157,53 @@ module matrix_subsystem_top #(
   wire [L0NWL-1:0] gv_valid; wire [L0NWL*L0AWD-1:0] gv_addr; wire [L0NWL*L0WB*8-1:0] gv_data; wire [L0NWL*L0MKW-1:0] gv_mask;
   wire [L0NWL-1:0] rw_valid; wire [L0NWL*L0AWD-1:0] rw_addr; wire [L0NWL*L0WB*8-1:0] rw_data; wire [L0NWL*L0MKW-1:0] rw_mask;
   wire [L0NWL-1:0] dm_valid; wire [L0NWL*L0AWD-1:0] dm_addr; wire [L0NWL*L0WB*8-1:0] dm_data; wire [L0NWL*L0MKW-1:0] dm_mask;
-  l0_banked #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .RLAT(L0RLAT), .TP(L0TP), .MAP(L0MAP), .NRC(L0NRC), .NL(L0NL), .TGW(L0TGW), .MASKG(L0MASKG), .RDW(L0RDW),
-              .ARB(L0ARB), .ACC(L0ACC), .FIXED(L0FIX), .NWC(L0NWC), .NWL(L0NWL), .WARB(L0WARB), .WFIX(L0WFIX), .RARB(L0RARB), .RBND(L0RBND), .WBND(L0WBND)) u_l0 (.clk(clk), .rst_n(rst_n), .wr_urg(wr_urg), .wr_pri(wr_pri), .w_age(w_age),
-    .rq_valid(xq_valid), .rq_addr(xq_addr), .rq_tag(xq_tag), .rq_grant(xq_grant), .rs_valid(xs_valid), .rs_tag(xs_tag), .rs_data(xs_data),
-    .wr_valid(wr_valid), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .wr_ready(wr_ready), .b_rd(b_rd), .b_wr(b_wr), .b_conf(b_conf), .b_wwc(b_wwc));
+  wire [DONL*L0TGX-1:0] oq_tag, os_tag; wire [DONL*L0WB*8-1:0] os_data;
+  generate
+    if (DMAO != 0 && L0RX == 0) begin : g_illegal PE_ILLEGAL_PARAMETERS_DMAO_needs_L0RX u(); end
+    if (L0RX == 0) begin : g_l0
+    l0_banked #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .RLAT(L0RLAT), .TP(L0TP), .MAP(L0MAP), .NRC(L0NRC), .NL(L0NL), .TGW(L0TGW), .MASKG(L0MASKG), .RDW(L0RDW),
+                  .ARB(L0ARB), .ACC(L0ACC), .FIXED(L0FIX), .NWC(L0NWC), .NWL(L0NWL), .WARB(L0WARB), .WFIX(L0WFIX), .RARB(L0RARB), .RBND(L0RBND), .WBND(L0WBND)) u_l0 (.clk(clk), .rst_n(rst_n), .wr_urg(wr_urg), .wr_pri(wr_pri), .w_age(w_age),
+        .rq_valid(xq_valid), .rq_addr(xq_addr), .rq_tag(xq_tag), .rq_grant(xq_grant), .rs_valid(xs_valid), .rs_tag(xs_tag), .rs_data(xs_data),
+        .wr_valid(wr_valid), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .wr_ready(wr_ready), .b_rd(b_rd), .b_wr(b_wr), .b_conf(b_conf), .b_wwc(b_wwc));
+      assign b_rreq = '0; assign b_rgnt = '0;
+    end else begin : g_l0
+      // the extended read interconnect: the regular clients' lanes with their tags widened to the interconnect's tag width, then the read-out engine's lanes
+      wire [L0TL-1:0] yq_valid, yq_grant, ys_valid; wire [L0TL*L0AWD-1:0] yq_addr; wire [L0TL*L0TGX-1:0] yq_tag, ys_tag; wire [L0TL*L0WB*8-1:0] ys_data;
+      reg [L0NCL*2-1:0] rd_pri; integer rp;
+      always @* begin
+        rd_pri = {(L0NCL*2){1'b1}};
+        for (rp = 0; rp < NP; rp = rp + 1) rd_pri[rp*2 +: 2] = cfg_rpm;
+        if (GVU != 0) rd_pri[NP*2 +: 2] = gv_crit ? cfg_rpgc : cfg_rpgi;
+        if (DMAO != 0) rd_pri[L0NRC*2 +: 2] = cfg_rpd;
+      end
+      genvar gy;
+      for (gy = 0; gy < L0NRC*L0NL; gy = gy + 1) begin : g_y
+        assign yq_valid[gy] = xq_valid[gy]; assign yq_addr[gy*L0AWD +: L0AWD] = xq_addr[gy*L0AWD +: L0AWD]; assign yq_tag[gy*L0TGX +: L0TGX] = {{(L0TGX){1'b0}}, xq_tag[gy*L0TGW +: L0TGW]};
+        assign xq_grant[gy] = yq_grant[gy]; assign xs_valid[gy] = ys_valid[gy]; assign xs_tag[gy*L0TGW +: L0TGW] = ys_tag[gy*L0TGX +: L0TGW]; assign xs_data[gy*L0WB*8 +: L0WB*8] = ys_data[gy*L0WB*8 +: L0WB*8];
+      end
+      if (DMAO != 0) begin : g_yo
+        assign yq_valid[L0TL-1 -: DONL] = oq_valid; assign yq_addr[L0TL*L0AWD-1 -: DONL*L0AWD] = oq_addr; assign yq_tag[L0TL*L0TGX-1 -: DONL*L0TGX] = oq_tag;
+        assign oq_grant = yq_grant[L0TL-1 -: DONL]; assign os_valid = ys_valid[L0TL-1 -: DONL]; assign os_tag = ys_tag[L0TL*L0TGX-1 -: DONL*L0TGX]; assign os_data = ys_data[L0TL*L0WB*8-1 -: DONL*L0WB*8];
+      end
+      l0_banked_rx #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .RLAT(L0RLAT), .TP(L0TP), .MAP(L0MAP), .NRC(L0NRC), .NL(L0NL), .NX(L0NX), .TGW(L0TGX), .MASKG(L0MASKG), .RDW(L0RDW),
+                .ARB(L0ARB), .ACC(L0ACC), .FIXED(L0FIX), .NWC(L0NWC), .NWL(L0NWL), .WARB(L0WARB), .WFIX(L0WFIX), .RPOL(L0RPOL), .RBND(L0RBND), .WBND(L0WBND)) u_l0 (.clk(clk), .rst_n(rst_n), .wr_urg(wr_urg), .wr_pri(wr_pri), .w_age(w_age),
+        .rq_valid(yq_valid), .rq_addr(yq_addr), .rq_tag(yq_tag), .rq_grant(yq_grant), .rs_valid(ys_valid), .rs_tag(ys_tag), .rs_data(ys_data), .rd_pri(rd_pri),
+        .wr_valid(wr_valid), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .wr_ready(wr_ready), .b_rd(b_rd), .b_wr(b_wr), .b_conf(b_conf), .b_wwc(b_wwc), .b_rreq(b_rreq), .b_rgnt(b_rgnt));
+    end
+    if (DMAO != 0) begin : g_dmao
+      l0_dma_out #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .NLO(DONL), .ISS(DOISS), .ORW(DORW), .EGQ(DOEGQ), .NO(DONO), .TGW(L0TGX), .DQ(DODQ), .CQ(DOCQ), .LW(16), .L1AW(32), .IDW(8), .EPW(2)) u_dmao (.clk(clk), .rst_n(rst_n),
+        .cfg_epoch(cfg_epoch), .t_valid(ot_valid), .t_ready(ot_ready), .t_err(ot_err), .t_base(ot_base), .t_words(ot_words), .t_last(ot_last), .t_glg(ot_glg), .t_g0(ot_g0), .t_l1(ot_l1), .t_id(ot_id),
+        .rq_valid(oq_valid), .rq_addr(oq_addr), .rq_tag(oq_tag), .rq_grant(oq_grant), .rs_valid(os_valid), .rs_tag(os_tag), .rs_data(os_data),
+        .h_valid(oh_valid), .h_ready(oh_ready), .h_addr(oh_addr), .h_words(oh_words), .h_last(oh_last), .h_id(oh_id), .h_epoch(oh_epoch),
+        .e_count(eg_count), .e_data(eg_data), .e_take(eg_take), .k_valid(ok_valid), .k_id(ok_id), .k_epoch(ok_epoch),
+        .d_valid(od_done), .d_id(od_id), .sr_valid(osr_valid), .sr_id(osr_id), .busy(do_busy),
+        .o_occ(do_occ), .o_resv(do_resv), .o_cwait(do_cwait), .o_drop(do_drop), .o_kerr(do_kerr), .o_eglevel(do_eglevel));
+    end else begin : g_nodmao
+      assign ot_ready = 1'b1; assign ot_err = 1'b0; assign oh_valid = 1'b0; assign oh_addr = '0; assign oh_words = '0; assign oh_last = '0; assign oh_id = '0; assign oh_epoch = '0; assign eg_count = '0; assign eg_data = '0;
+      assign od_done = 1'b0; assign od_id = '0; assign osr_valid = 1'b0; assign osr_id = '0; assign do_busy = 1'b0; assign do_occ = '0; assign do_resv = '0; assign do_cwait = 1'b0; assign do_drop = 1'b0; assign do_kerr = 1'b0; assign do_eglevel = '0;
+      assign oq_valid = '0; assign oq_addr = '0; assign oq_tag = '0; assign oq_grant = '0; assign os_valid = '0; assign os_tag = '0; assign os_data = '0;
+    end
+  endgenerate
   assign mq_addr = rq_addr; assign rq_grant = xq_grant[NP*L0NL-1:0]; assign rs_valid = xs_valid[NP*L0NL-1:0]; assign rs_tag = xs_tag[NP*L0NL*L0TGW-1:0]; assign rs_data = xs_data[NP*L0NL*L0WB*8-1:0];
   genvar gi, gj;
   generate
@@ -179,7 +244,7 @@ module matrix_subsystem_top #(
     .c_valid(wk_cvalid), .c_part(wk_cpart), .rc_valid(wk_rc), .busy(wk_busy));
   generate
     if (DMA != 0) begin : g_dma
-      l0_dma #(.NB(L0NB), .WB(L0WB), .AWD(L0AWD), .NWL(L0NWL), .DQ(2), .LW(16), .MASKG(L0MASKG)) u_dma (.clk(clk), .rst_n(rst_n),
+      l0_dma #(.NB(L0NB), .WB(L0WB), .AWD(L0AWD), .NWL(L0NWL), .DQ(DMADQ), .LW(16), .MASKG(L0MASKG)) u_dma (.clk(clk), .rst_n(rst_n),
         .t_valid(dt_valid), .t_ready(dt_ready), .t_base(dt_base), .t_words(dt_words), .t_glg(dt_glg), .t_g0(dt_g0), .s_count(dq_count), .s_data(dq_data), .s_take(ds_take),
         .w_valid(dm_valid), .w_addr(dm_addr), .w_data(dm_data), .w_mask(dm_mask), .w_grant(wr_ready[DMX +: L0NWL]), .d_valid(dm_done), .busy(dm_busy));
       if (GVU != 0) begin : g_w assign wr_valid = {bg_valid, gv_valid, dm_valid, rw_valid}; assign wr_addr = {bg_addr, gv_addr, dm_addr, rw_addr}; assign wr_data = {bg_data, gv_data, dm_data, rw_data}; assign wr_mask = {bg_mask, gv_mask, dm_mask, rw_mask}; end
@@ -250,12 +315,31 @@ module matrix_subsystem_top #(
     ct_monitor #(.NW(INGNI), .WB(L0WB), .CW(IGW), .RW(IGC), .CHECK_ROOM((INGQ != 0) ? 1 : 0)) m_ig (.clk(clk), .rst_n(rst_n), .count(ig_count), .take(ig_take), .data(ig_data), .width(cfg_pw), .room(ig_free),
       .viol_consumer(pv[12]), .viol_producer(pv[13]), .words(pc[12]));
     assign pc[13] = pc[12];
-    completion_monitor #(.NWL(L0NWL), .LW(16), .DQ(2), .QD(4)) m_cp (.clk(clk), .rst_n(rst_n), .t_valid(dt_valid), .t_ready(dt_ready), .t_words(dt_words), .w_valid(dm_valid), .w_grant(wr_ready[DMX +: L0NWL] & {L0NWL{(DMA != 0)}}),
+    completion_monitor #(.NWL(L0NWL), .LW(16), .DQ(DMADQ), .QD(DMADQ + 2)) m_cp (.clk(clk), .rst_n(rst_n), .t_valid(dt_valid), .t_ready(dt_ready), .t_words(dt_words), .w_valid(dm_valid), .w_grant(wr_ready[DMX +: L0NWL] & {L0NWL{(DMA != 0)}}),
       .done(dm_done), .viol(pv[14]), .accepted(), .completed(pc[14]), .committed_words());
     rv_monitor #(.W(MW + L0NWW + L0SHW + L0NBW + L0NL*L0AWD)) m_d (.clk(clk), .rst_n(rst_n), .valid(d_valid[0]), .ready(d_ready[0]), .payload({d_meta[MW-1:0], d_nw[L0NWW-1:0], d_shift[L0SHW-1:0], d_nbytes[L0NBW-1:0], d_addr[L0NL*L0AWD-1:0]}),
       .viol(pv[15]), .transfers(pc[15]));
     rv_monitor #(.W(L0AWD + 16 + 4 + 8)) m_dt (.clk(clk), .rst_n(rst_n), .valid(dt_valid), .ready(dt_ready), .payload({dt_base, dt_words, dt_glg, dt_g0}), .viol(pv[16]), .transfers(pc[16]));
     rv_monitor #(.W(4 + 3*L0AWD + 16 + 12 + 24 + 1)) m_gt (.clk(clk), .rst_n(rst_n), .valid(gt_valid), .ready(gt_ready), .payload({gt_op, gt_base, gt_words, gt_glg, gt_g0, gt_crit}), .viol(pv[17]), .transfers(pc[17]));
+    // PE-1.3 channels: 0 read-out descriptors (RV)   1 L1 write request (RV)   2 egress stream, consumer rules (CT1, CT2)   3 the same, producer rule (CT4)
+    //   4 read lanes of the read-out engine (request / grant, RV)   5 read-out completion (CP, direction 1)
+    wire [15:0] qv [0:5]; wire [31:0] qc_ [0:5];
+    for (gm = 0; gm < 6; gm = gm + 1) begin : g_pm2 assign pm2_viol[gm*16 +: 16] = qv[gm]; assign pm2_cnt[gm*32 +: 32] = qc_[gm]; end
+    rv_monitor #(.W(L0AWD + 16 + DOLB + 4 + 8 + 32 + 8)) m_ot (.clk(clk), .rst_n(rst_n), .valid(ot_valid), .ready(ot_ready), .payload({ot_base, ot_words, ot_last, ot_glg, ot_g0, ot_l1, ot_id}), .viol(qv[0]), .transfers(qc_[0]));
+    rv_monitor #(.W(32 + 16 + DOLB + 8 + 2)) m_oh (.clk(clk), .rst_n(rst_n), .valid(oh_valid), .ready(oh_ready), .payload({oh_addr, oh_words, oh_last, oh_id, oh_epoch}), .viol(qv[1]), .transfers(qc_[1]));
+    ct_monitor #(.NW(DONO), .WB(L0WB), .CW(DOOW), .RW(DOOW), .CHECK_ROOM(0)) m_eg (.clk(clk), .rst_n(rst_n), .count(eg_count), .take(eg_take), .data(eg_data), .width(DOOW'(DONO)), .room({DOOW{1'b0}}),
+      .viol_consumer(qv[2]), .viol_producer(qv[3]), .words(qc_[2]));
+    assign qc_[3] = qc_[2];
+    begin : g_oq
+      wire [15:0] lv_ [0:DONL-1]; wire [31:0] lc_ [0:DONL-1]; wire [16*DONL-1:0] fv; wire [32*DONL-1:0] fc;
+      for (gk = 0; gk < DONL; gk = gk + 1) begin : g_l
+        rv_monitor #(.W(L0AWD)) m (.clk(clk), .rst_n(rst_n), .valid(oq_valid[gk]), .ready(oq_grant[gk]), .payload(oq_addr[gk*L0AWD +: L0AWD]), .viol(lv_[gk]), .transfers(lc_[gk]));
+        assign fv[gk*16 +: 16] = lv_[gk] + ((gk == 0) ? 16'd0 : fv[(gk == 0 ? 0 : gk-1)*16 +: 16]); assign fc[gk*32 +: 32] = lc_[gk] + ((gk == 0) ? 32'd0 : fc[(gk == 0 ? 0 : gk-1)*32 +: 32]);
+      end
+      assign qv[4] = fv[(DONL-1)*16 +: 16]; assign qc_[4] = fc[(DONL-1)*32 +: 32];
+    end
+    out_completion_monitor #(.LW(16), .IDW(8), .EPW(2), .CW(DOOW), .QD(DODQ + DOCQ + 1)) m_ocp (.clk(clk), .rst_n(rst_n), .t_valid(ot_valid), .t_ready(ot_ready), .t_err(ot_err), .t_words(ot_words), .t_id(ot_id), .e_take(eg_take),
+      .k_valid(ok_valid), .k_id(ok_id), .k_epoch(ok_epoch), .cfg_epoch(cfg_epoch), .d_valid(od_done), .d_id(od_id), .viol(qv[5]), .accepted(), .completed(qc_[5]), .words());
   endgenerate
 `endif
 `ifdef PE_SIM_PROBES
@@ -270,8 +354,8 @@ module matrix_subsystem_top #(
     for (gi = 0; gi < L0NB; gi = gi + 1) begin : g_bd
       wire hit = (L0MAP == 0) ? ((bd_addr % L0NB) == gi) : ((bd_addr / L0DEPTH) == gi);
       wire [31:0] ix = (L0MAP == 0) ? (bd_addr / L0NB) : (bd_addr % L0DEPTH);
-      always @(posedge clk) if (bd_we && hit) u_l0.g_bank[gi].u.mem[ix] <= bd_wdata;
-      assign bd_q[gi] = u_l0.g_bank[gi].u.mem[ix];
+      always @(posedge clk) if (bd_we && hit) g_l0.u_l0.g_bank[gi].u.mem[ix] <= bd_wdata;
+      assign bd_q[gi] = g_l0.u_l0.g_bank[gi].u.mem[ix];
     end
     assign bd_rdata = bd_q[(L0MAP == 0) ? (bd_addr % L0NB) : (bd_addr / L0DEPTH)];
   endgenerate

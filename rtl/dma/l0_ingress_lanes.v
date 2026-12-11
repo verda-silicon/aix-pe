@@ -20,6 +20,9 @@ module l0_ingress_lanes #(parameter WB = 8, parameter QW = 16, parameter NI = 4,
   input  wire [IW-1:0] i_count, input wire [NI*WB*8-1:0] i_data, output wire [IW-1:0] i_take, output wire [CW-1:0] free,
   output wire [OW-1:0] o_count, output wire [NO*WB*8-1:0] o_data, input wire [OW-1:0] o_take, output wire [CW-1:0] level
 );
+  // PE-1.3: an instance with illegal lane count, port widths, capacity or pointer widths does not elaborate (the same checks: tools/gen_params.py)
+  generate if (NL < 1 || (NL & (NL - 1)) != 0 || NI < 1 || NO < 1 || NI > NL || NO > NL || QW < NL || QW % NL != 0 || DP != QW / NL || (1 << LW) < NL || (1 << DW) < DP || (1 << CW) <= QW || (STYLE != 0 && STYLE != 1)) begin : g_illegal
+    PE_ILLEGAL_PARAMETERS_l0_ingress_lanes u(); end endgenerate
   reg [CW-1:0] cnt; reg [LW-1:0] wl, rl;             // words stored; the lane of the next word in, of the next word out
   assign level = cnt;
   assign free = QW - cnt;
@@ -63,7 +66,7 @@ module l0_ingress_lanes #(parameter WB = 8, parameter QW = 16, parameter NI = 4,
   endgenerate
   always @(posedge clk or negedge rst_n) if (!rst_n) begin wl <= {LW{1'b0}}; rl <= {LW{1'b0}}; cnt <= {CW{1'b0}}; end
   else begin
-    wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0];             // modulo NL (a power of two)
+    if (NL > 1) begin wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0]; end      // modulo NL (a power of two); one lane: the pointers stay 0 (PE-1.3: with NL = 1 the one-bit pointers wrapped wrongly; NL = 1 was never built in PE-1.2)
     cnt <= cnt + i_take - o_take;
   end
 `ifdef FORMAL_LANES
