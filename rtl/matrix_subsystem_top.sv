@@ -100,6 +100,10 @@ module matrix_subsystem_top #(
   output wire [RW-1:0] out1_row, output wire [C*32-1:0] out1_data, output wire out1_last, output wire [TW-1:0] out1_tag,
   output wire l0_valid, output wire gvu_valid, output wire o_part, output wire o_last, output wire [RW-1:0] o_row, output wire [C*32-1:0] o_data, output wire [FW:0] f_level,
   output wire wk_ready, output wire wk_cvalid, output wire wk_cpart, output wire wk_rc, output wire wk_busy
+`ifdef PE_PROTOCOL_MONITORS
+  // ---- simulation-only contract monitors (rtl/interfaces/, docs/15): violations and transfers per channel; index list in sim/include/protocol_monitor.hpp
+  , output wire [16*18-1:0] pm_viol, output wire [32*18-1:0] pm_cnt
+`endif
 `ifdef PE_SIM_PROBES
   // ---- simulation-only probes of engine state (hierarchical references; not part of the hardware interface) and a backdoor to the bank contents
   , output wire [1:0] p_en, output wire [1:0] p_want, output wire [1:0] p_pend, output wire [R-1:0] p_own, output wire [1:0] p_conf, output wire [1:0] p_launch,
@@ -196,6 +200,62 @@ module matrix_subsystem_top #(
     .in0_row(out_row), .in1_row(out1_row), .in_last({out1_last, out_last}), .in0_data(out_data), .in1_data(out1_data),
     .cfg_op(4'b0), .cfg_bf16(cfg_bf), .cfg_fwd(2'b0), .l0_valid(l0_valid), .l0_ready(wk_ready), .gvu_valid(gvu_valid), .gvu_ready(1'b1),
     .out_part(o_part), .out_row(o_row), .out_last(o_last), .out_data(o_data), .level(f_level));
+`ifdef PE_PROTOCOL_MONITORS
+  // Contract monitors on the internal interfaces. They observe; nothing here drives a signal of the design. Not part of any synthesis.
+  //   0 reader -> feeder beat (RV)        1 / 2 engine -> result FIFO, partition 0 / 1 (RV)      3 result FIFO -> result writer (RV)
+  //   4 .. 7 write lanes of write client 0 .. 3 (request / grant, RV)      8 read lanes of the feeder's readers      9 read lanes of the vector client
+  //   10 DMA source stream, consumer rules (CT1, CT2)     11 the same, producer rule (CT4)      12 link -> ingress, consumer rules (CT1 to CT3)      13 the same, producer rule (CT4)
+  //   14 DMA descriptor completion (CP)      15 beat descriptors      16 DMA descriptors      17 vector descriptors (harness -> RTL, RV)
+  wire [15:0] pv [0:17]; wire [31:0] pc [0:17];
+  genvar gm, gk;
+  generate
+    for (gm = 0; gm < 18; gm = gm + 1) begin : g_pm assign pm_viol[gm*16 +: 16] = pv[gm]; assign pm_cnt[gm*32 +: 32] = pc[gm]; end
+    rv_monitor #(.W(4 + KW + SWW + KW + 1 + PWW + BWE*16)) m_ld (.clk(clk), .rst_n(rst_n), .valid(ld_valid[0]), .ready(ld_ready[0]),
+      .payload({ld_kind[0], ld_buf[0], ld_ctx[0], ld_first[0], ld_idx[KW-1:0], ld_seg[SWW-1:0], ld_cnt[KW:0], ld_rows[PWW-1:0], ld_data[BWE*16-1:0]}), .viol(pv[0]), .transfers(pc[0]));
+    rv_monitor #(.W(RW + 1 + TW + C*32)) m_o0 (.clk(clk), .rst_n(rst_n), .valid(out_valid[0]), .ready(out_ready[0]), .payload({out_row, out_last, out_tag, out_data}), .viol(pv[1]), .transfers(pc[1]));
+    rv_monitor #(.W(RW + 1 + TW + C*32)) m_o1 (.clk(clk), .rst_n(rst_n), .valid(out_valid[1]), .ready(out_ready[1]), .payload({out1_row, out1_last, out1_tag, out1_data}), .viol(pv[2]), .transfers(pc[2]));
+    rv_monitor #(.W(2 + RW + C*32)) m_wk (.clk(clk), .rst_n(rst_n), .valid(l0_valid), .ready(wk_ready), .payload({o_part, o_last, o_row, o_data}), .viol(pv[3]), .transfers(pc[3]));
+    for (gm = 0; gm < 4; gm = gm + 1) begin : g_wc
+      if (gm < L0NWC) begin : g_on
+        wire [15:0] lv_ [0:L0NWL-1]; wire [31:0] lc_ [0:L0NWL-1]; wire [16*L0NWL-1:0] fv; wire [32*L0NWL-1:0] fc;
+        for (gk = 0; gk < L0NWL; gk = gk + 1) begin : g_l
+          rv_monitor #(.W(L0AWD + L0WB*8 + L0MKW)) m (.clk(clk), .rst_n(rst_n), .valid(wr_valid[gm*L0NWL + gk]), .ready(wr_ready[gm*L0NWL + gk]),
+            .payload({wr_addr[(gm*L0NWL + gk)*L0AWD +: L0AWD], wr_data[(gm*L0NWL + gk)*L0WB*8 +: L0WB*8], wr_mask[(gm*L0NWL + gk)*L0MKW +: L0MKW]}), .viol(lv_[gk]), .transfers(lc_[gk]));
+          assign fv[gk*16 +: 16] = lv_[gk] + ((gk == 0) ? 16'd0 : fv[(gk == 0 ? 0 : gk-1)*16 +: 16]); assign fc[gk*32 +: 32] = lc_[gk] + ((gk == 0) ? 32'd0 : fc[(gk == 0 ? 0 : gk-1)*32 +: 32]);
+        end
+        assign pv[4 + gm] = fv[(L0NWL-1)*16 +: 16]; assign pc[4 + gm] = fc[(L0NWL-1)*32 +: 32];
+      end else begin : g_off assign pv[4 + gm] = 16'd0; assign pc[4 + gm] = 32'd0; end
+    end
+    begin : g_rq
+      wire [15:0] lv_ [0:NP*L0NL-1]; wire [31:0] lc_ [0:NP*L0NL-1]; wire [16*NP*L0NL-1:0] fv; wire [32*NP*L0NL-1:0] fc;
+      for (gk = 0; gk < NP*L0NL; gk = gk + 1) begin : g_l
+        rv_monitor #(.W(L0AWD)) m (.clk(clk), .rst_n(rst_n), .valid(rq_valid[gk]), .ready(rq_grant[gk]), .payload(mq_addr[gk*L0AWD +: L0AWD]), .viol(lv_[gk]), .transfers(lc_[gk]));
+        assign fv[gk*16 +: 16] = lv_[gk] + ((gk == 0) ? 16'd0 : fv[(gk == 0 ? 0 : gk-1)*16 +: 16]); assign fc[gk*32 +: 32] = lc_[gk] + ((gk == 0) ? 32'd0 : fc[(gk == 0 ? 0 : gk-1)*32 +: 32]);
+      end
+      assign pv[8] = fv[(NP*L0NL-1)*16 +: 16]; assign pc[8] = fc[(NP*L0NL-1)*32 +: 32];
+    end
+    begin : g_gq
+      wire [15:0] lv_ [0:L0NL-1]; wire [31:0] lc_ [0:L0NL-1]; wire [16*L0NL-1:0] fv; wire [32*L0NL-1:0] fc;
+      for (gk = 0; gk < L0NL; gk = gk + 1) begin : g_l
+        rv_monitor #(.W(L0AWD)) m (.clk(clk), .rst_n(rst_n), .valid(gq_valid[gk]), .ready(gq_grant[gk]), .payload(gq_addr[gk*L0AWD +: L0AWD]), .viol(lv_[gk]), .transfers(lc_[gk]));
+        assign fv[gk*16 +: 16] = lv_[gk] + ((gk == 0) ? 16'd0 : fv[(gk == 0 ? 0 : gk-1)*16 +: 16]); assign fc[gk*32 +: 32] = lc_[gk] + ((gk == 0) ? 32'd0 : fc[(gk == 0 ? 0 : gk-1)*32 +: 32]);
+      end
+      assign pv[9] = fv[(L0NL-1)*16 +: 16]; assign pc[9] = fc[(L0NL-1)*32 +: 32];
+    end
+    ct_monitor #(.NW(L0NWL), .WB(L0WB), .CW(DCW), .RW(DCW), .CHECK_ROOM(0)) m_ds (.clk(clk), .rst_n(rst_n), .count(dq_count), .take(ds_take), .data(dq_data), .width(DCW'(L0NWL)), .room({DCW{1'b0}}),
+      .viol_consumer(pv[10]), .viol_producer(pv[11]), .words(pc[10]));
+    assign pc[11] = pc[10];
+    ct_monitor #(.NW(INGNI), .WB(L0WB), .CW(IGW), .RW(IGC), .CHECK_ROOM((INGQ != 0) ? 1 : 0)) m_ig (.clk(clk), .rst_n(rst_n), .count(ig_count), .take(ig_take), .data(ig_data), .width(cfg_pw), .room(ig_free),
+      .viol_consumer(pv[12]), .viol_producer(pv[13]), .words(pc[12]));
+    assign pc[13] = pc[12];
+    completion_monitor #(.NWL(L0NWL), .LW(16), .DQ(2), .QD(4)) m_cp (.clk(clk), .rst_n(rst_n), .t_valid(dt_valid), .t_ready(dt_ready), .t_words(dt_words), .w_valid(dm_valid), .w_grant(wr_ready[DMX +: L0NWL] & {L0NWL{(DMA != 0)}}),
+      .done(dm_done), .viol(pv[14]), .accepted(), .completed(pc[14]), .committed_words());
+    rv_monitor #(.W(MW + L0NWW + L0SHW + L0NBW + L0NL*L0AWD)) m_d (.clk(clk), .rst_n(rst_n), .valid(d_valid[0]), .ready(d_ready[0]), .payload({d_meta[MW-1:0], d_nw[L0NWW-1:0], d_shift[L0SHW-1:0], d_nbytes[L0NBW-1:0], d_addr[L0NL*L0AWD-1:0]}),
+      .viol(pv[15]), .transfers(pc[15]));
+    rv_monitor #(.W(L0AWD + 16 + 4 + 8)) m_dt (.clk(clk), .rst_n(rst_n), .valid(dt_valid), .ready(dt_ready), .payload({dt_base, dt_words, dt_glg, dt_g0}), .viol(pv[16]), .transfers(pc[16]));
+    rv_monitor #(.W(4 + 3*L0AWD + 16 + 12 + 24 + 1)) m_gt (.clk(clk), .rst_n(rst_n), .valid(gt_valid), .ready(gt_ready), .payload({gt_op, gt_base, gt_words, gt_glg, gt_g0, gt_crit}), .viol(pv[17]), .transfers(pc[17]));
+  endgenerate
+`endif
 `ifdef PE_SIM_PROBES
   assign p_en = dut.en; assign p_want = dut.want; assign p_pend = dut.pv; assign p_own = dut.own; assign p_conf = dut.conflict; assign p_launch = dut.launch;
   generate

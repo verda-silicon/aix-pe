@@ -32,6 +32,7 @@
 #endif
 #include "bits.h"
 #include "json.h"
+#include "protocol_monitor.hpp"
 #include "pe_params.h"      // generated from config/*.yaml by tools/gen_params.py: namespace P
 
 using std::string;
@@ -1359,6 +1360,12 @@ int main(int argc, char** argv) {
     b.edge();                                      // the edge at which the bench of the SV flow starts to run; its first step is at the next one
     while (!b.fin_req) { b.step(); b.edge(); }
     b.finish_run();
+#ifdef PE_PROTOCOL_MONITORS
+    {   // contract monitors: reported, not part of pass / fail (the reference bench has none; docs/18 says which channels obey which rule)
+      long pvt = proto_report(t->pm_viol, t->pm_cnt, stdout);
+      std::printf("PROTO total_violations %ld\n", pvt);
+    }
+#endif
     double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     std::printf("HOST wall_seconds %.3f\nHOST sim_cycles_per_second %.0f\n", sec, sec > 0 ? b.cyc / sec : 0.0);
 #if VM_TRACE_FST
