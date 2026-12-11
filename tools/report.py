@@ -341,11 +341,191 @@ def pe_point_table():
         "\n\nEvidence: RTL-SIMULATED (both harnesses), CYCLE-SIMULATED (model columns). New stimulus on a candidate point, not a reproduction: there is no aix-arch record for these runs."
 
 
-GEN = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("J", "C", "table", "n", "main")}
+# ---------------------------------------------------------------- PE-1.1 (results/pe1_1)
+P11 = os.path.join(ROOT, "results", "pe1_1")
+
+
+def J11(*p):
+    f = os.path.join(P11, *p)
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def pe11_baseline():
+    b = J11("baseline.json")
+    if not b:
+        return NOT_RUN
+    rows = [("Tag", f"`{b['tag']}` ({b['tag_object']} object) -> `{b['baseline_commit']}`"), ("Source of the imported files", f"{b['source']['repository']} `{b['source']['commit'][:12]}`, {b['source']['imported_files']} files"),
+            ("C++ versus SV differential runs (PE-0)", b["pe0_evidence"]["differential_runs_cpp_vs_sv"]), ("Recorded cycle counts reproduced (PE-0)", b["pe0_evidence"]["recorded_cycle_counts_reproduced"]),
+            ("Target-scale 64x64 runs (PE-0)", b["pe0_evidence"]["target_scale_runs"]), ("Experiments with raw profiling artifacts (PE-0)", f"{b['pe0_evidence']['experiments_with_raw_artifacts']} under `results/pe0/`"),
+            ("PE-0 tools", "; ".join(f"{k}: {v}" for k, v in b["pe0_tools"].items())), ("PE-0 CI", b["pe0_ci"]),
+            ("PE-0 evidence (`results/pe0`, `results/aix_arch`) since the tag", "unchanged" if b["pe0_evidence_untouched"] else "CHANGED"), ("Imported RTL and benches since the tag", "unchanged" if b["imported_rtl_untouched"] and b["imported_benches_untouched"] else "CHANGED"),
+            ("Configurations that existed at the tag", "unchanged: " + ", ".join(f"`{k}` `{v['sha256_now'][:10]}`" for k, v in b["configuration_hashes"].items() if v["sha256_at_baseline"]) if b["historical_configurations_unchanged"] else "CHANGED"),
+            ("Workload hashes", f"{len(b['workload_hashes'])} committed workloads, SHA-256 in `results/pe1_1/baseline.json` and `tests/workloads/index.json`")]
+    return table(["Item", "Value"], rows)
+
+
+def pe11_feeder():
+    R = [r for r in (list(csv.DictReader(open(os.path.join(P11, "synthesis_summary.csv")))) if os.path.exists(os.path.join(P11, "synthesis_summary.csv")) else []) if r["job"].startswith("mx_feed")]
+    if not R:
+        return NOT_RUN
+    what = {k: v["what"] for k, v in (J11("synthesis", "synth.json") or {"jobs": {}})["jobs"].items()}
+    return table(["job", "configuration", "PE-0 status", "PE-1.1 status", "NAND2", "inverters", "flip-flops", "NAND2 levels", "GE range", "storage bits (register file)", "runtime s"],
+                 [(f"`{r['job']}`", what.get(r["job"], ""), r["pe0_status"], r["status"], n(r["nand2"]), n(r["inverters"]), n(r["flip_flops"]), r["depth_nand2"], f"{n(r['ge_low'])} - {n(r['ge_high'])}", n(r["register_file_bits"]), r["runtime_s"]) for r in R])
+
+
+def pe11_fwd():
+    d = J11("stimulus", "tb_fwd_versions.json")
+    if not d:
+        return NOT_RUN
+    V = [(k, v) for k, v in d.items() if isinstance(v, dict) and "verilator" in v]
+    V.sort(key=lambda x: x[1]["verilator"])
+    if len(V) < 2:
+        return "Only one Verilator version was available in this run; the other half is NOT verified.\n\n" + str(d.get("ci_version"))
+    ver = lambda v: v["verilator"].split()[1]
+    cols = [f"Original {ver(v)}" for _, v in V] + [f"Corrected {ver(v)}" for _, v in V]
+    get = lambda f: [f(v["original"]["F4"]) for _, v in V] + [f(v["corrected"]["F4"]) for _, v in V]
+    bugs = lambda key: [f"{sum(b[key] for b in v['seeded_bugs'].values())} of {len(v['seeded_bugs'])}" for _, v in V]
+    rows = [("Tests passed", *get(lambda x: f"{x['tests']} ({'PASS' if x['passed'] else 'FAIL'})")), ("Errors", *get(lambda x: x["errors"])), ("Processed rows", *get(lambda x: n(x["rows"]))), ("Stall cycles", *get(lambda x: n(x["stall_cycles"]))),
+            ("Cycles", *get(lambda x: n(x["cycles"]))), ("Seeded bugs detected", *(bugs("original_detected") + bugs("corrected_detected"))),
+            ("Stimulus hash", *(["n/a: drawn by a function with a side effect; differs with the simulator"] * len(V) + [f"`{v['corrected']['F4']['applied_stimulus_hash']}` (stream `{v['stimulus']['stream_sha256'][:12]}`)" for _, v in V]))]
+    out = table(["Metric"] + cols, rows)
+    dg = [(nm, *[f"{n(v['diagnostic'][nm]['rows'])} / {n(v['diagnostic'][nm]['stall_cycles'])} / {n(v['diagnostic'][nm]['rnd_calls'])}" for _, v in V]) for nm in ("counted", "lrm", "eager", "case_once")]
+    lab = dict(counted="tb_fwd.sv unchanged, calls of `rnd()` counted", lrm="`rnd()` calls in `&&` / `?:` operands made explicit, short-circuit as IEEE 1800 says", eager="the same, every operand evaluated", case_once="only the expression of `case (rnd() % 12)` evaluated once, into a variable")
+    out += "\n\nDiagnostic copies of the original bench (rows / stall cycles / calls of the random function):\n\n" + table(["variant"] + [f"Verilator {ver(v)}" for _, v in V], [(lab[r[0]], *r[1:]) for r in dg])
+    f = d["findings"]
+    out += f"\n\nOriginal differs between the versions: {f['original_differs_between_versions']}. Corrected identical between the versions (FIFO of 4 and of 16): {f['corrected_identical_between_versions']}. `case_once` identical between the versions: {f['diagnostics_identical_between_versions'].get('case_once')}."
+    return out
+
+
+SUGGEST = {  # future pipeline boundaries: what the attribution points at. Suggestions, not decisions; nothing was changed.
+    "mx_cell": "between the 8x8 multiply and the align shift, or a carry-save accumulator with a final adder outside the cell",
+    "win2f32": "between leading-zero count and the normalising shift, and before rounding",
+    "mx_stream_8x8": "a register between the converter input select (drain slot) and win2f32, or at the converter output before the result FIFO",
+    "matrix_subsystem_8x8": "the same path: engine drain slot -> converter -> result FIFO storage; a registered converter output would end it at the engine boundary",
+    "sem_engine": "split the issue decision (claim scan over the queues) from the counter update",
+    "l0_banked_b4x64_w3": "a registered slice between write-lane requests and the per-bank arbiters (the grant is combinational from the request)",
+    "l0_reader": "between slot selection (head) and the address / request outputs",
+    "l0_dma": "between the grant inputs (free-lane count) and the lane address computation",
+    "l0_ingress_q16_i4": "none needed at this depth; the read multiplexer of a larger buffer is what PE-1.2 compares",
+    "l0_warb_c3_b16": "none needed at this depth per bank; the age comparison grows with clients and age bits",
+    "l0_wback_c16": "the region mapping of the row address (base + stride) before the lane outputs",
+    "drain_fwd_c16": "the FIFO read multiplexer into the epilogue register",
+    "mx_feed_8x8_staged": "none: routing",
+    "mx_feed_16x16": "none: routing",
+}
+
+
+def pe11_critpath():
+    d = J11("critical_paths.json")
+    if not d:
+        return NOT_RUN
+    rows = []
+    for k, v in sorted(d["jobs"].items(), key=lambda x: -(x[1].get("gate_level", {}).get("depth_nand2") or 0)):
+        if "error" in v:
+            rows.append((f"`{k}`", "ERROR " + v["error"][:60], *[""] * 8)); continue
+        g, p = v["gate_level"], (v["paths"][0] if v["paths"] else {})
+        st = ", ".join(f"{a} {b}" for a, b in sorted(p.get("depth_by_structure", {}).items(), key=lambda x: -x[1]))
+        feat = "; ".join(x for x in (("arithmetic: " + ", ".join(dict.fromkeys(p.get("arithmetic_operators", [])))[:90]) if p.get("arithmetic_operators") else "", ("variable shifts: " + ", ".join(dict.fromkeys(p["variable_shifts"]))[:60]) if p.get("variable_shifts") else "",
+                                     ("wide multiplexers: " + ", ".join(dict.fromkeys(p["wide_multiplexers"]))) if p.get("wide_multiplexers") else "", f"multiplexer chain of {p['longest_mux_chain']}" if p.get("longest_mux_chain", 0) >= 4 else "",
+                                     ("reductions / compares: " + ", ".join(dict.fromkeys(p["reductions"]))[:60]) if p.get("reductions") else "", f"highest fanout on the path {p['highest_fanout_on_path'][0]}" if p.get("highest_fanout_on_path") else "") if x)
+        rows.append((f"`{k}`", g.get("depth_nand2"), f"`{g.get('startpoint')}` -> `{g.get('endpoint')}`", g.get("path_class", ""), p.get("kind", ""), " -> ".join(p.get("modules", [])) + (" (cross-module)" if p.get("cross_module") else ""),
+                     f"{p.get('estimated_depth_nand2', '')} ({v.get('estimate_over_measured', '')}x)" + ("" if p.get("is_measured_critical_endpoint") else " *other endpoint*"), st, feat, SUGGEST.get(k, "")))
+    return table(["module / subsystem", "measured NAND2 levels (ltp)", "measured longest path: start -> end", "class", "kind", "source modules on the word-level path", "word-level estimate (ratio to measured)",
+                  "estimate by structure (NAND2 levels)", "structures on the path", "suggested future boundary (not applied)"], rows) + \
+        f"\n\nTool: {d['tool']}. {d['method']}. Evidence: {d['evidence']}."
+
+
+def pe11_protocol():
+    d = J11("protocol", "protocol.json")
+    if not d:
+        return NOT_RUN
+    C = d["configurations"]
+    names = list(next(iter(C.values()))["scenarios"])
+    rows = []
+    for nm in names:
+        x = [C[c]["scenarios"][nm] for c in C]
+        a = x[0]
+        rows.append((f"`{nm}`" + (" (negative test)" if a["negative_test"] else ""), a["what"], *[("PASS" if y["passed"] else "FAIL") + (", logs identical" if y["cpp_and_sv_logs_identical"] else ", LOGS DIFFER") for y in x],
+                     f"{a['descriptors_completed']} of {a['descriptors_accepted']}", a["dma_words_committed"], a["max_link_words_per_cycle"], a["hazards"], a["resets"], sum(a["monitor_violations"].values()), f"`{a['stimulus_sha256'][:12]}`"))
+    hw = "; ".join(f"`{c}`: {v['hardware']['L0NB']} banks x {v['hardware']['L0WB']} B x {v['hardware']['L0DEPTH']}, link port {v['hardware']['INGNI']} words, ingress {v['hardware']['INGQ']} words, write bound {v['hardware']['L0WBND']}" for c, v in C.items())
+    return table(["scenario", "what", *[f"`{c}`" for c in C], "descriptors completed / accepted", "DMA words committed", "most link words in a cycle", "same-address collisions", "resets", "monitor violations", "stimulus SHA-256 (4 banks)"], rows) + \
+        f"\n\nHardware points: {hw}. Columns after the verdicts are those of the four-bank run. Evidence: RTL-SIMULATED in both benches; checked by the functional reference."
+
+
+def pe11_regression():
+    s = J11("summary.json")
+    if not s or not s["regression"]["suites"]:
+        return NOT_RUN
+    rows = [(k, v["runs"], f"{v['cycles_unchanged']} of {v['runs']}", f"{v['harnesses_identical']} of {v['runs']}", v["final_memory_mismatches"], n(v["monitor_transfers"]), v["monitor_violations"], v["runs_with_sender_violations"], v["unexplained"]) for k, v in s["regression"]["suites"].items()]
+    return table(["suite", "runs", "cycles equal to PE-0 (both harnesses)", "C++ = SV in every output", "final memory mismatches", "transfers seen by the contract monitors", "monitor violations", "runs where the only violation is the historical gated sender (CT4)",
+                  "unexplained differences"], rows) + "\n\nPer run: `results/pe1_1/regression.csv` (before = `results/pe0/reproduction/*.csv` at the tag; the stimulus is unchanged). Evidence: RTL-SIMULATED."
+
+
+def pe11_formal():
+    f = J11("formal_summary.json")
+    if not f:
+        return NOT_RUN
+    rows = [(c["check"] + (" (new)" if c["new_in_pe1_1"] else " (PE-0, re-run)"), f"`{c['module']}`", c["property"], f"{c['bmc']} to depth {c['bmc_depth']}", (f"{c['induction']} (k = {c['induction_k']})" if c["induction"] != "-" else "not attempted")) for c in f["checks"]]
+    out = table(["check", "module", "property", "bounded model checking", "k-induction"], rows)
+    out += "\n\nSeeded bugs (each must make its check fail):\n\n" + table(["check", "seeded bug", "detected"], [(b["check"], b["bug"], "yes" if b["detected"] else "NO") for b in f["seeded_bugs"]])
+    out += "\n\nNot verified formally:\n\n" + "\n".join(f"- {x}" for x in f["not_verified"]) + f"\n\nTools: {f['tools']['yosys']}; {f['tools']['solver']}."
+    return out
+
+
+def pe11_synth():
+    p = os.path.join(P11, "synthesis_summary.csv")
+    if not os.path.exists(p):
+        return NOT_RUN
+    R = list(csv.DictReader(open(p)))
+    return table(["job", "PE-0", "PE-1.1", "NAND2", "inverters", "flip-flops", "NAND2 levels", "GE range", "payload storage bits SRAM / register file", "control flip-flops", "GE without storage", "inferred memory bits", "interface bits in / out", "runtime s", "counts as in PE-0"],
+                 [(f"`{r['job']}`", r["pe0_status"][:40], r["status"], n(r["nand2"]), n(r["inverters"]), n(r["flip_flops"]), r["depth_nand2"], f"{n(r['ge_low'])} - {n(r['ge_high'])}", f"{n(r['sram_storage_bits'])} / {n(r['register_file_bits'])}", n(r["control_flip_flops"]),
+                   f"{n(r['ge_low_without_storage'])} - {n(r['ge_high_without_storage'])}", n(r["inferred_memory_bits"]), f"{n(r['interface_bits_in'])} / {n(r['interface_bits_out'])}", r["runtime_s"], {"True": "yes", "False": "NO", "": "-"}[r["same_counts_as_pe0"]]) for r in R]) + \
+        "\n\nEvidence: SYNTHESIZED to generic gates. Not an area, a power or a timing of any technology. The contract monitors are in no job."
+
+
+def pe11_experiments():
+    e = J11("experiments.json")
+    if not e:
+        return NOT_RUN
+    return table(["experiment", "what", "kind", "result", "cycles", "cycles in PE-0", "DMA descriptors", "monitor violations"],
+                 [(f"`results/pe1_1/{x['experiment']}/`", x["what"], x["kind"], "PASS" if x["passed"] else "FAIL", n(x["cycles"]), n(x.get("recorded_cycles_pe0")) if x.get("recorded_cycles_pe0") else "-", x.get("dma_descriptors", ""), x["monitor_violations"]) for x in e["experiments"]]) + \
+        "\n\nEach directory: manifest.json, config.yaml, summary.json, counters.json, transactions.jsonl.gz, events.jsonl.gz, tile_metrics.csv, perfetto.json, simulation.log; waveform.fst for the reset and dependency scenarios when generated locally (not committed)."
+
+
+def pe11_acceptance():
+    s = J11("summary.json")
+    if not s:
+        return NOT_RUN
+    return table(["#", "Criterion", "Evidence", "Status"], [(a["n"], a["criterion"], a["evidence"], "**met**" if a["met"] else "**NOT met**") for a in s["acceptance"]])
+
+
+def pe11_channels():
+    c = yaml.safe_load(open(os.path.join(ROOT, "spec", "memory_contract.yaml")))
+    rows = []
+    for ch in c["channels"]:
+        sg = ch.get("signals", {})
+        rows.append((f"`{ch['name']}`", ch["class"], ch["status"], ch["producer"], ch["consumer"], ", ".join(f"`{v}`" if isinstance(v, str) else ", ".join(f"`{x}`" for x in v) for v in sg.values()) or ", ".join(ch.get("payload", [])),
+                     ", ".join(ch.get("stability", []) + ch.get("rules", [])) or ch.get("transfer", ""), ch.get("outstanding", "-"), ch.get("reset", ch.get("doc", "-"))))
+    return table(["channel", "class", "status", "producer", "consumer", "signals / payload", "rules", "outstanding", "reset / note"], rows)
+
+
+def pe11_rules():
+    c = yaml.safe_load(open(os.path.join(ROOT, "spec", "memory_contract.yaml")))
+    return table(["rule", "statement"], [(k, v) for k, v in c["rules"].items()])
+
+
+def pe11_descriptor():
+    d = yaml.safe_load(open(os.path.join(ROOT, "spec", "dma_descriptor.yaml")))
+    out = table(["field", "bits", "status", "RTL port", "meaning"], [(f"`{f['name']}`", f"{f['lsb'] + f['width'] - 1}:{f['lsb']}", f["status"], f"`{f['port']}`" if "port" in f else "-", f["doc"]) for f in d["fields"]])
+    out += "\n\nEvents of one descriptor, in order:\n\n" + table(["event", "observable as", "status"], [(f"`{e['name']}`", e["observable"], e["status"]) for e in d["events"]])
+    return out
+
+
+GEN = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("J", "C", "J11", "table", "n", "main")}
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))) + [os.path.join(ROOT, "README.md"), os.path.join(PE0, "README.md")]
+    files = sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))) + [os.path.join(ROOT, "README.md"), os.path.join(PE0, "README.md")]      # results/pe1_1/analysis.md is written whole by tools/pe1_1.py summary
     changed = 0
     for f in files:
         if not os.path.exists(f):

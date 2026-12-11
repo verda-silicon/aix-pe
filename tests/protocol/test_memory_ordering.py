@@ -14,7 +14,7 @@ def test_rules_are_in_the_specification():
         if c["class"] == "ready_valid" and c["status"] == "rtl":
             assert c["stability"] == ["RV2", "RV3"] and "reset" in c
     assert "NOT reset" in " ".join(MC.CONTRACT["reset"]["semantics"])
-    assert [m["name"] for m in MC.CONTRACT["physical_link"]["models"] if not m["legal"]] == ["L0_abstract"]      # the historical credit model is not a legal link
+    assert [m["name"] for m in MC.CONTRACT["physical_link"]["models"] if not m["legal"]] == ["L2_gated_historical", "L0_abstract"]      # the historical gated sender and the historical credit model are not legal links
 
 
 def _log(tmp, lines):

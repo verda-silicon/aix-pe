@@ -64,7 +64,7 @@ module tb_proto;
   endtask
   // the inputs of cycle cyc + 1, by the driver rules
   task automatic decide_drive;
-    automatic int c1 = cyc + 1, left, av, n;
+    automatic int c1 = cyc + 1, left, av, n, held;
     if (rst_left > 0) begin rst_n <= 1'b0; dt_valid <= 1'b0; gt_valid <= 1'b0; bg_valid <= '0; ig_count <= '0; ig_data <= '0; return; end
     rst_n <= 1'b1;
     if (di < e_nd[e] && c1 >= d_nb[e][di]) begin dt_valid <= 1'b1; dt_base <= L0AWD'(d_base[e][di]); dt_words <= 16'(d_words[e][di]); dt_glg <= 4'(d_glg[e][di]); dt_g0 <= 8'(d_g0[e][di]); end else dt_valid <= 1'b0;
@@ -74,7 +74,10 @@ module tb_proto;
     end else gt_valid <= 1'b0;
     if (xi < e_nx[e] && c1 >= x_nb[e][xi]) begin bg_valid[0] <= 1'b1; bg_addr[L0AWD-1:0] <= L0AWD'(x_addr[e][xi]); bg_data[L0WB*8-1:0] <= x_w[e][xi]; bg_mask[L0MKW-1:0] <= '1; end else bg_valid[0] <= 1'b0;
     left = e_nw[e] - lsent; av = (e_np[e] == 0) ? 0 : pat[e][c1 % e_np[e]];
+    held = int'(ig_count) - int'(ig_take);                     // offered in the cycle that just ended and not taken: stays offered (CT4)
+    if (!rst_n || held < 0) held = 0;
     n = (INGQ != 0) ? ((av < left) ? av : left) : 0;
+    if (n < held) n = held;
     if (n > INGNI) n = INGNI;
     ig_count <= IGW'(n);
     for (int x = 0; x < INGNI; x++) ig_data[x*L0WB*8 +: L0WB*8] <= (x < n) ? w_w[e][lsent + x] : '0;

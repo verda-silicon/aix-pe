@@ -4,7 +4,8 @@ PYTHON ?= python3
 CONFIG ?= config/baseline.yaml
 NAME   := $(shell $(PYTHON) -c "import yaml,sys; print(yaml.safe_load(open('$(CONFIG)'))['name'])" 2>/dev/null)
 JOBS   ?= 6
-.PHONY: help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
+PE11 := protocol pe1_1 pe1_1-quick
+.PHONY: $(PE11) help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
 
 help:
 	@echo "make configure|build [CONFIG=config/x.yaml] [TRACE=1]   parameters and C++ simulator build/<name>/pe_sim"
@@ -16,6 +17,8 @@ help:
 	@echo "make reproduce     the whole baseline reproduction: legacy flow and all suites (long: target scale)"
 	@echo "make synth         synthesis smoke jobs;  synth-all: every job"
 	@echo "make formal        arbiter proofs + bounded semaphore check (quick);  formal-full: the depth of the aix-arch record"
+	@echo "make protocol      contract tests: addressing in three languages, descriptor, monitors, protocol scenarios in both benches"
+	@echo "make pe1_1         PE-1.1: every step, writes results/pe1_1/ (long);  pe1_1-quick: what CI runs"
 	@echo "make clean         build directories"
 
 configure:
@@ -33,7 +36,7 @@ unit:
 	$(PYTHON) -m pytest tests/unit -q
 integration:
 	$(PYTHON) -m pytest tests/integration -q
-test: provenance unit integration
+test: provenance unit protocol integration
 regress:
 	$(PYTHON) tools/reproduce.py suites regress --jobs $(JOBS)
 regress-legacy:
@@ -54,6 +57,12 @@ formal:
 	$(PYTHON) formal/run.py --quick
 formal-full:
 	$(PYTHON) formal/run.py
+protocol:
+	$(PYTHON) -m pytest tests/protocol -q
+pe1_1:
+	$(PYTHON) tools/pe1_1.py all
+pe1_1-quick:
+	$(PYTHON) tools/pe1_1.py quick
 docs:
 	$(PYTHON) tools/report.py
 clean:

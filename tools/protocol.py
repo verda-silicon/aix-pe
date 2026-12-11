@@ -138,6 +138,119 @@ def run(cfg, names=None, only_cpp=False, waves=None, out=OUT):
     return res
 
 
+def artifacts(name, cfg, outdir, waves=False):
+    """the artifact set of one protocol scenario (C++ bench), from its transaction log: results/pe1_1/<experiment>/ (docs/18)"""
+    import csv, gzip
+    hw = GP.load(cfg)["rtl"]
+    sc = scenarios(hw)[name]
+    os.makedirs(outdir, exist_ok=True)
+    stim, log = os.path.join(outdir, "stimulus.stim"), os.path.join(outdir, "simulation.log")
+    open(stim, "w").write(sc["text"])
+    cmd = [build_cpp(cfg), "--stim", stim, "--out", log]
+    subprocess.run(cmd, capture_output=True, text=True, check=True)
+    if waves:
+        subprocess.run([build_cpp(cfg, trace=True), "--stim", stim, "--out", log + ".w", "--trace", os.path.join(outdir, "waveform.fst")], capture_output=True, text=True, check=True)
+        assert filecmp.cmp(log, log + ".w", shallow=False); os.remove(log + ".w")
+    ex = sc["expect"]
+    chk = MC.check_log(stim, log, hw, expect_hazards=ex.get("expect_hazards", False), expect_sender_over_width=ex.get("expect_sender_over_width", False))
+    shutil.copy(cfg, os.path.join(outdir, "config.yaml"))
+    ev = [l.split() for l in open(log) if l.split()[0] not in ("M", "PROTO", "end")]
+    from protocol_names import CHANNELS
+    proto = {CHANNELS[int(f[1])]: dict(count=int(f[2]), violations=int(f[3])) for f in (l.split() for l in open(log)) if f[0] == "PROTO"}
+    # transactions: one record per DMA descriptor with the cycles of its contract events, one per committed word
+    cfg_, E = MC.parse_stimulus(stim)
+    T, cur, e, acc, woff = [], [], 0, {}, 0
+    commits, done = {}, {}
+    order = []
+    for f in ev:
+        c = int(f[1])
+        if f[0] == "reset":
+            for d in order:
+                d["lost_by_reset"] = d["completion_cycle"] is None
+            order = []; e += 1
+        elif f[0] == "dacc":
+            d = E[e]["D"][int(f[2])]
+            rec = dict(kind="dma_descriptor", epoch=e, descriptor_id=int(f[2]), words=d["words"], destination=d["base"], region_glg=d["glg"], region_g0=d["g0"], offered_from_cycle=d["nb"], acceptance_cycle=c, first_commit_cycle=None, last_commit_cycle=None,
+                       completion_cycle=None, visible_from_cycle=None, words_committed=0, lost_by_reset=False)
+            T.append(rec); order.append(rec)
+        elif f[0] == "wr" and int(f[2]) == 1:
+            rec = next((d for d in order if d["completion_cycle"] is None), None)
+            if rec:
+                rec["first_commit_cycle"] = rec["first_commit_cycle"] or c; rec["last_commit_cycle"] = c; rec["words_committed"] += 1
+        elif f[0] == "ddone":
+            rec = next((d for d in order if d["completion_cycle"] is None), None)
+            if rec:
+                rec["completion_cycle"] = c; rec["visible_from_cycle"] = c + 1
+    W = [dict(kind="l0_write_commit", cycle=int(f[1]), client=["result_writer", "dma", "vector_client", "external_writer"][int(f[2])], word_address=int(f[3]), data=f[4], mask=f[5]) for f in ev if f[0] == "wr"]
+    with gzip.GzipFile(os.path.join(outdir, "transactions.jsonl.gz"), "wb", mtime=0) as g:
+        for r in T + W:
+            g.write((json.dumps(r, separators=(",", ":")) + "\n").encode())
+    names = dict(dacc="dma_descriptor_accepted", ltake="link_beat_accepted", dtake="dma_words_taken_from_ingress", ddone="dma_descriptor_completed", gacc="vector_descriptor_accepted", gdone="vector_operation_done", rd="l0_read_granted",
+                 rdata="l0_read_response", reset="reset", timeout="timeout", wr="l0_write_committed")
+    with gzip.GzipFile(os.path.join(outdir, "events.jsonl.gz"), "wb", mtime=0) as g:
+        for f in ev:
+            g.write((json.dumps(dict(cycle=int(f[1]), event=names[f[0]], args=f[2:]), separators=(",", ":")) + "\n").encode())
+    with open(os.path.join(outdir, "tile_metrics.csv"), "w") as f:
+        f.write("tile_id,partition_id,mode,M,K,N\n")      # no rows: the matrix engine is idle in a protocol scenario
+    # Perfetto: one cycle = one microsecond
+    P_, tracks = [], {}
+    def tid(n):
+        if n not in tracks:
+            tracks[n] = len(tracks) + 1
+            P_.append(dict(ph="M", pid=1, tid=tracks[n], name="thread_name", args=dict(name=n))); P_.append(dict(ph="M", pid=1, tid=tracks[n], name="thread_sort_index", args=dict(sort_index=tracks[n])))
+        return tracks[n]
+    P_.append(dict(ph="M", pid=1, name="process_name", args=dict(name=f"protocol scenario {name}")))
+    for r in T:
+        P_.append(dict(ph="i", s="t", pid=1, tid=tid("DMA descriptor acceptance"), name=f"descriptor {r['descriptor_id']} ({r['words']} words)", ts=r["acceptance_cycle"]))
+        if r["acceptance_cycle"] > r["offered_from_cycle"] + 1:
+            P_.append(dict(ph="X", pid=1, tid=tid("Backpressure: descriptor offered and held (DMA queue full)"), name=f"descriptor {r['descriptor_id']}", ts=max(r["offered_from_cycle"], 1), dur=r["acceptance_cycle"] - max(r["offered_from_cycle"], 1)))
+        if r["first_commit_cycle"]:
+            P_.append(dict(ph="X", pid=1, tid=tid("DMA request to response: acceptance to last commit"), name=f"descriptor {r['descriptor_id']}" + (" (lost by reset)" if r["lost_by_reset"] else ""), ts=r["acceptance_cycle"],
+                           dur=r["last_commit_cycle"] - r["acceptance_cycle"] + 1, args=dict(words_committed=r["words_committed"], words=r["words"])))
+        if r["completion_cycle"]:
+            P_.append(dict(ph="i", s="t", pid=1, tid=tid("Descriptor completion"), name=f"descriptor {r['descriptor_id']} complete", ts=r["completion_cycle"]))
+    level = 0
+    for f in ev:
+        c = int(f[1])
+        if f[0] == "ltake":
+            P_.append(dict(ph="C", pid=1, name="Beat acceptance: link words per cycle", ts=c, args=dict(words=int(f[2])))); P_.append(dict(ph="C", pid=1, name="Beat acceptance: link words per cycle", ts=c + 1, args=dict(words=0)))
+            level += int(f[2])
+        if f[0] == "dtake":
+            level -= int(f[2])
+        if f[0] in ("ltake", "dtake"):
+            P_.append(dict(ph="C", pid=1, name="Ingress occupancy (words, from accepted and taken beats)", ts=c + 1, args=dict(words=level)))
+        if f[0] == "reset":
+            level = 0
+            P_.append(dict(ph="X", pid=1, tid=tid("Reset"), name="rst_n low", ts=c, dur=int(f[2])))
+            P_.append(dict(ph="C", pid=1, name="Ingress occupancy (words, from accepted and taken beats)", ts=c, args=dict(words=0)))
+        if f[0] == "wr":
+            cl = ["result writer", "DMA", "vector client", "external writer"][int(f[2])]
+            b = MC.l0_bank(int(f[3]), hw)[0]
+            P_.append(dict(ph="X", pid=1, tid=tid(f"L0 bank {b} grants (write commit)"), name=cl, ts=c, dur=1, args=dict(word=int(f[3]))))
+            if int(f[2]) == 1:
+                P_.append(dict(ph="X", pid=1, tid=tid("Destination write commit (DMA)"), name=f"word {f[3]}", ts=c, dur=1))
+        if f[0] == "rd":
+            P_.append(dict(ph="X", pid=1, tid=tid(f"L0 bank {MC.l0_bank(int(f[2]), hw)[0]} grants (read)"), name="vector client", ts=c, dur=1, args=dict(word=int(f[2]))))
+        if f[0] == "gacc":
+            dep = E[min(e, len(E) - 1)]["G"][int(f[2])].get("dep", -1) if E[min(e, len(E) - 1)]["G"] else -1
+            P_.append(dict(ph="i", s="t", pid=1, tid=tid("Dependency release (vector operation offered after the DMA completion it depends on)" if dep >= 0 else "Vector descriptor acceptance"), name=f"operation {f[2]}", ts=c))
+    for a, c in chk["hazard_list"]:
+        P_.append(dict(ph="i", s="t", pid=1, tid=tid("Protocol violations: same-address read / write collisions (MO1)"), name=f"word {c}", ts=a))
+    P_.append(dict(ph="C", pid=1, name="Contract monitors: violations at the end of the run", ts=chk["cycles"] or 0, args=dict(violations=sum(v["violations"] for v in proto.values()))))
+    json.dump(dict(displayTimeUnit="ns", otherData=dict(title=f"{name}: {sc['what']}", time_axis="1 microsecond = 1 clock cycle", evidence="RTL-SIMULATED (sim/cpp/proto_sim.cpp)", source="the transaction log of the run"), traceEvents=P_),
+              open(os.path.join(outdir, "perfetto.json"), "w"), separators=(",", ":"))
+    json.dump(dict(evidence="RTL-SIMULATED", counters={k: dict(value=v["count"], violations=v["violations"], source="rtl contract monitor (rtl/interfaces)") for k, v in proto.items()}), open(os.path.join(outdir, "counters.json"), "w"), indent=0)
+    ok = chk["passed"] and (not ex.get("expect_hazards") or chk["hazards"] > 0)
+    summ = dict(evidence="RTL-SIMULATED; checked by the functional reference", scenario=name, what=sc["what"], passed=bool(ok), **{k: v for k, v in chk.items() if k != "passed"})
+    json.dump(summ, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
+    sha = lambda p_: hashlib.sha256(open(p_, "rb").read()).hexdigest()
+    json.dump(dict(experiment=name, kind="protocol scenario (matrix engine idle)", evidence="RTL-SIMULATED", passed=bool(ok), configuration=dict(file=os.path.relpath(cfg, ROOT), sha256=sha(cfg)), stimulus_sha256=sha(stim),
+                   command=" ".join(os.path.relpath(x, ROOT) if os.path.isabs(x) else x for x in cmd), repository_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+                   verilator=subprocess.run(["verilator", "--version"], capture_output=True, text=True).stdout.strip(), files={f: sha(os.path.join(outdir, f)) for f in sorted(os.listdir(outdir)) if f not in ("manifest.json", "waveform.fst")}),
+              open(os.path.join(outdir, "manifest.json"), "w"), indent=1)
+    return summ
+
+
 def main():
     a = sys.argv[1:]
     cfgs = [a[a.index("--config") + 1]] if "--config" in a else [os.path.join(ROOT, "config", "proto.yaml"), os.path.join(ROOT, "config", "proto_b8.yaml")]

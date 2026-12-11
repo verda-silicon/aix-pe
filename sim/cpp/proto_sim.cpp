@@ -6,7 +6,8 @@
 // Driver rules (the same in both benches; one decision per channel per cycle, from what was sampled at the last clock edge):
 //   DMA descriptors, vector descriptors, external writes: item i is offered from its `not before` cycle on and HELD, unchanged, until taken (RV).
 //   A vector descriptor with a dependency is offered only after the DMA descriptor it names has COMPLETED (dependency release, MO5).
-//   Link into the ingress buffer: in cycle c the sender offers min(pattern[c mod period], words left) words, the oldest untaken word first (CT4).
+//   Link into the ingress buffer: in cycle c the sender offers min(pattern[c mod period], words left) words, and never fewer than the words it
+//   offered in the cycle before and that were not taken: an offer is not withdrawn; the oldest untaken word is first (CT4).
 //   Reset: at the cycle of an R line rst_n goes low for `len` cycles and the epoch ends; the next epoch starts with its own lists (docs/15, reset).
 // Log, one line per event, at the cycle of the clock edge that ended it:
 //   dacc c i | ltake c n | dtake c n | wr c client addr data mask | ddone c | gacc c i | rd c addr | rdata c lane data | gdone c | reset c len | M addr data
@@ -99,7 +100,10 @@ int main(int argc, char** argv) {
     n_gt = (GVU != 0) && gi < (int)ep.G.size() && c1 >= ep.G[gi].nb && ndone > ep.G[gi].dep;      // dep: released by the completion of that DMA descriptor (-1: no dependency)
     n_bg = xi < (int)ep.X.size() && c1 >= ep.X[xi].nb;
     int left = (int)ep.W.size() - lsent, av = ep.pat.empty() ? 0 : ep.pat[c1 % ep.pat.size()];
+    int held = (int)t->ig_count - (int)t->ig_take;                 // words offered in the cycle that just ended and not taken: they stay offered (CT4)
+    if (!t->rst_n || held < 0) held = 0;
     n_ig = (INGQ != 0) ? ((av < left) ? av : left) : 0;
+    if (n_ig < held) n_ig = held;
     if (n_ig > INGNI) n_ig = INGNI;
   };
   t->rst_n = 1; t->clk = 1; eval(); t->clk = 0; eval();          // the reset is released; nothing is offered yet

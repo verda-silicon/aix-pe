@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import gen_params as GP, workload as WL  # noqa: E402
 import yaml  # noqa: E402
 
-BUILD = os.path.join(ROOT, "build")
+BUILD = os.environ.get("PE_BUILD") or os.path.join(ROOT, "build")      # PE_BUILD: another build root (a container that shares the checkout with the host)
 SV_FLAGS = "--binary --timing -j 0 -Wno-fatal -Wno-WIDTH -Wno-UNOPTFLAT -Wno-UNUSED -Wno-CASEINCOMPLETE -Wno-MULTIDRIVEN -Wno-BLKSEQ -CFLAGS -std=gnu++20".split()      # as aix-arch tb/p51.py VFLAGS
 RAW = ("ev", "cx", "cyc", "txn", "wtx", "dtx", "gtx")      # raw output files both flows write
 # counters compared with the PE-0 baseline in the PE-1.1 regression (cycles, matrix use, DMA, L0 traffic, arbitration waits)
@@ -166,6 +166,11 @@ def diff(wpath, outdir=None, overrides=None, keep=False, overlay=None):
 
 def suite(name, ids=None, jobs=6, only_cpp=False):
     import suites as SU
+    # the workloads are generated in a process of their own: the aix-arch generator keeps state between experiment families, and preparing two
+    # suites from scratch in one process fails in it (found in PE-1.1). The call below then finds the files and generates nothing.
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "suites.py"), "prepare", name] + sorted(ids or []), capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"preparing suite {name} failed:\n{r.stderr[-1500:]}")
     items = SU.prepare(name, ids, quiet=True)
     exp = SU.expected(name)
     for cfg in sorted({config_for(WL.load(p)["hardware"]) for p, _ in items}):      # builds first, one after the other

@@ -90,6 +90,7 @@ physical_link:
   doc: "width = the most bytes the ingress accepts in one cycle (cfg_pw words); sustained rate = what the sender produces on average. A model that gives a 256 B/cycle link 1024 bytes in one cycle is not a link of that width"
   models:
     - {name: L1_steady, legal: true, doc: "ready / valid at the full width whenever words are left"}
-    - {name: L2_gated, legal: true, doc: "available `on` of every `period` cycles"}
+    - {name: L2_gated, legal: true, doc: "available `on` of every `period` cycles; words offered and not taken when a window closes stay offered (CT4)"}
+    - {name: L2_gated_historical, legal: false, doc: "the gated sender of the phase-5.2.4e.1 harness (run option lkmode = 2): it withdraws untaken words when its window closes, which CT4 forbids. No data is lost (the words are offered again later, in order). HISTORICAL REPRODUCTION ONLY"}
     - {name: L3_credit, legal: true, doc: "bursty production into an upstream queue; sends on credits returned `cl` cycles after the DMA takes a word"}
     - {name: L0_abstract, legal: false, doc: "phase-5.2.4e credit model without an ingress buffer (INGQ = 0): bursts up to the credit cap in one cycle. HISTORICAL REPRODUCTION ONLY"}

@@ -38,7 +38,7 @@ def git_head():
     return r.stdout.strip() or None
 
 
-def run(name, wpath, out=None, waves=False):
+def run(name, wpath, out=None, waves=False, pe1_1=False):
     out = os.path.join(out or os.path.join(ROOT, "results", "pe0"), name)
     shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     w = WL.load(wpath)
@@ -56,7 +56,10 @@ def run(name, wpath, out=None, waves=False):
     json.dump(dict(evidence="RTL-SIMULATED", note="counted by the simulation harness from the RTL's signals; the RTL has no performance-counter registers (sim/profiling/counters.yaml)",
                    counters={k: dict(value=v, group=classify(k)["group"], source=classify(k)["source"]) for k, v in r["cnt"].items()}), open(os.path.join(out, "counters.json"), "w"), indent=0)
     host = dict(wall_seconds=r["host"].get("wall_seconds"), simulated_cycles_per_second=r["host"].get("sim_cycles_per_second"), note="host timing varies from run to run; it is not part of any comparison")
-    s, tm = ART.build(out, os.path.join(raw, "cpp"), w, r["cnt"], host, f"{name}: {w.get('description', '')}")
+    s, tm = ART.build(out, os.path.join(raw, "cpp"), w, r["cnt"], host, f"{name}: {w.get('description', '')}", proto=r["proto"] if pe1_1 else None, with_transactions=pe1_1)
+    if pe1_1:
+        s["protocol_monitors"] = dict(total_violations=sum(v["violations"] for v in r["proto"].values()), channels=r["proto"])
+        json.dump(s, open(os.path.join(out, "summary.json"), "w"), indent=1)
     src = w.get("source") or {}
     files = sorted(f for f in os.listdir(out) if f != "manifest.json")
     json.dump(dict(experiment=name, evidence="RTL-SIMULATED", passed=r["ok"], errors=r["errors"], cycles=r["cnt"].get("cycles"), expected_cycles=src.get("expected_cycles"),

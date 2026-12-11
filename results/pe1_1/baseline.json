@@ -1,0 +1,163 @@
+{
+ "tag": "pe0-baseline",
+ "tag_object": "tag",
+ "baseline_commit": "0ef323f9bb40dfaa3c26fea5b1be406af7a636c7",
+ "head": "58b57f658b3148ce84717025698b4e061ca73950",
+ "commits_since_baseline": [
+  "58b57f6 PE-1.1: memory interface contract as specification, reference model, monitors and protocol benches",
+  "cdae318 PE-1.1: critical-path attribution, contract monitors, formal checks of the DMA write side and the ingress buffer",
+  "98e4518 PE-1.1 closure A and B: feeder synthesis failure traced to parameter rewriting; tb_fwd version discrepancy traced to a case expression with a side effect"
+ ],
+ "source": {
+  "repository": "https://github.com/verda-silicon/aix-arch",
+  "commit": "7d3cf502a5919f8ba50bd1537a9d93cef6b45113",
+  "imported_files": 177
+ },
+ "pe0_tools": {
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "cxx": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+  "cmake": "cmake version 4.5.1",
+  "python": "3.11.4"
+ },
+ "pe0_ci": "CI run 48653791398 on commit `208df9d75cc4`: success; 5 of 5 jobs passed (1 manual job skipped)",
+ "configuration_hashes": {
+  "baseline.yaml": {
+   "sha256_now": "6f86db555013a40f1064377841882852a464ab5959a503d907f2ad6ca7e89c6d",
+   "sha256_at_baseline": "6f86db555013a40f1064377841882852a464ab5959a503d907f2ad6ca7e89c6d",
+   "unchanged": true
+  },
+  "baseline_target.yaml": {
+   "sha256_now": "a47209b48368b94a99869c5d67d3f8bb46b10bf53cf91246f72341c390fb2c1e",
+   "sha256_at_baseline": "a47209b48368b94a99869c5d67d3f8bb46b10bf53cf91246f72341c390fb2c1e",
+   "unchanged": true
+  },
+  "dev.yaml": {
+   "sha256_now": "ab2fdfc65ed7bc316813e5b8793ef37325538997925907177a2a3e5bbff69ea8",
+   "sha256_at_baseline": "ab2fdfc65ed7bc316813e5b8793ef37325538997925907177a2a3e5bbff69ea8",
+   "unchanged": true
+  },
+  "pe.yaml": {
+   "sha256_now": "5c042eea5d0b9eec8b39185c87c8b0f49e3677ff61723260cffc9c5f7af91637",
+   "sha256_at_baseline": "5c042eea5d0b9eec8b39185c87c8b0f49e3677ff61723260cffc9c5f7af91637",
+   "unchanged": true
+  },
+  "proto.yaml": {
+   "sha256_now": "1ad06da6387532ababb47ce27759b55e27100119217cd6f27c95f5c276b446a9",
+   "sha256_at_baseline": null,
+   "unchanged": true
+  },
+  "proto_b8.yaml": {
+   "sha256_now": "4a3061dbda69d2d9ce5597c342462511bb7896ce85039cd3f88b8e66502699da",
+   "sha256_at_baseline": null,
+   "unchanged": true
+  },
+  "schema.yaml": {
+   "sha256_now": "37c8ad65aa870b8dc560c2420e89cab8a9f77d4df0a51ec5390981c276d3ae8c",
+   "sha256_at_baseline": "37c8ad65aa870b8dc560c2420e89cab8a9f77d4df0a51ec5390981c276d3ae8c",
+   "unchanged": true
+  }
+ },
+ "workload_hashes": {
+  "full_fresh_unary_w1.json.gz": "bb92a5d208969a0b1d91636580b0cb451ed9a8c21085d0219b31a375b9d44337",
+  "split_independent_binary_w2.json.gz": "cbf832bccffe6d4ab947ab9e064a74202092c03a419e083ef26a91cb520adf59",
+  "split_shared_operand_w3.json.gz": "fdad0ae5313d0de78e8a3f83e6b18bfc62435e4a7997722828a54714bbb721a6",
+  "full_resident_fill_w3.json.gz": "738afa75d466695207b722564d9d9402b7035bb75dce8b332e675e2e72390f8f",
+  "full_resident_a_eight_banks_w2.json.gz": "aae7ce9052501e7c6188c9ef7cff9453749b741e6394418f90b807790376cea8",
+  "dependency_chain_w3.json.gz": "4dbf97f5eda2124054a3225051fba36f30ec2313fbf55bbac2c10999002bcca0",
+  "dependency_chain_read_latency_2_link.json.gz": "215b6133525027696d123505dfb28bf29c833a7f52000e9a360bbafe376638f4",
+  "full_fresh_injected_stalls_w3.json.gz": "56df5cecac85a8284a4425e3664295c59318b8f78111927ce369dd55de3cc699",
+  "full_fresh_width_limited_link_w2.json.gz": "9fd10d27f53663b792b4da2c4ad24eb2a677c5ede44a57d3c8458811c8bb6e1b",
+  "split_bursty_link_credits_w2.json.gz": "7678a266bbb1bcc529baae4d66c094833f97f874314c108374f5d890805c6da2",
+  "irregular_tiles_gated_link_w3.json.gz": "44e7f87fc9ca7f746ac92d81e386508e93c5030af0457e07340c4a2621fabf85",
+  "special_values_w2.json.gz": "ec1aa0f5be00eabf771766b6792a9f1cd396e438afd5679f7711e9a41f8fbe94",
+  "full_fresh_bursty_link_w0.json.gz": "eaed3dec206c459f1672b4383e745531c292f10350cc3d495f51facec044e55e",
+  "baseline_16x16_full_fresh_binary_d128.json.gz": "6390d59a09ce227bb9468e0c85e7c3c8648ce20f860156270b794af78f4385e1",
+  "baseline_16x16_full_fresh_binary_d256.json.gz": "8e3e2d3acfcb6e31263f212c8c9f78eca104b917d34fc2b132c93257fc389e74"
+ },
+ "pe0_evidence": {
+  "differential_runs_cpp_vs_sv": "186 of 186",
+  "recorded_cycle_counts_reproduced": "184 of 184",
+  "target_scale_runs": 22,
+  "experiments_with_raw_artifacts": 15,
+  "files": "results/pe0/ (unchanged since the tag: see below)"
+ },
+ "changed_since_baseline": {
+  "tools, tests, documents, new benches, results of this phase": [
+   "A config/proto.yaml",
+   "A config/proto_b8.yaml",
+   "A model/reference/memory_contract.py",
+   "A results/pe1_1/critical_paths.json",
+   "A results/pe1_1/formal/contracts.json",
+   "A results/pe1_1/operator_depths.json",
+   "A results/pe1_1/protocol/address_boundaries.stim",
+   "A results/pe1_1/protocol/back_to_back_descriptors.stim",
+   "A results/pe1_1/protocol/completion_ordering.stim",
+   "A results/pe1_1/protocol/concurrent_refill_and_vector_traffic.stim",
+   "A results/pe1_1/protocol/continuous_transfer.stim",
+   "A results/pe1_1/protocol/dependent_consumer_release.stim",
+   "A results/pe1_1/protocol/long_stall.stim",
+   "A results/pe1_1/protocol/multi_beat_partial_final_beat.stim",
+   "A results/pe1_1/protocol/protocol.json",
+   "A results/pe1_1/protocol/randomized_backpressure.stim",
+   "A results/pe1_1/protocol/reset_during_active_transfer.stim",
+   "A results/pe1_1/protocol/reset_during_idle.stim",
+   "A results/pe1_1/protocol/same_address_hazard.stim",
+   "A results/pe1_1/protocol/same_bank_conflicts.stim",
+   "A results/pe1_1/protocol/sender_exceeds_width.stim",
+   "A results/pe1_1/protocol/single_beat_transfers.stim",
+   "A results/pe1_1/protocol/width_limited_link.stim",
+   "A results/pe1_1/regression/",
+   "A results/pe1_1/stimulus/tb_fwd_versions.json",
+   "A results/pe1_1/synthesis/synth.json",
+   "A results/pe1_1/synthesis/synthesis_summary.csv",
+   "A sim/cpp/proto_sim.cpp",
+   "A sim/include/memory_contract.hpp",
+   "A sim/include/protocol_monitor.hpp",
+   "A sim/sv/fwd/tb_fwd_det.sv",
+   "A sim/sv/protocol/tb_addr.sv",
+   "A sim/sv/protocol/tb_proto.sv",
+   "A spec/dma_descriptor.yaml",
+   "A spec/memory_contract.yaml",
+   "A synth/critpath.py",
+   "A tests/protocol/addr_test.cpp",
+   "A tests/protocol/conftest.py",
+   "A tests/protocol/test_address_mapping.py",
+   "A tests/protocol/test_completion.py",
+   "A tests/protocol/test_dma_descriptor.py",
+   "A tests/protocol/test_memory_ordering.py",
+   "A tests/protocol/test_ready_valid.py",
+   "A tools/docker/verilator-5.020.Dockerfile",
+   "A tools/fwd_stimulus.py",
+   "A tools/fwd_versions.py",
+   "A tools/pe1_1.py",
+   "A tools/protocol.py",
+   "A tools/protocol_names.py",
+   "M CMakeLists.txt",
+   "M sim/cpp/pe_sim.cpp",
+   "M sim/profiling/artifacts.py",
+   "M synth/modules.yaml",
+   "M synth/run.py",
+   "M tests/unit/test_provenance.py",
+   "M tools/experiment.py",
+   "M tools/pe_run.py",
+   "M tools/reproduce.py"
+  ],
+  "new: contract monitors and formal harnesses (simulation / formal only)": [
+   "A formal/contracts.py",
+   "A formal/contracts/dma_contract.sv",
+   "A formal/contracts/ingress_contract.sv",
+   "A rtl/interfaces/completion_monitor.sv",
+   "A rtl/interfaces/ct_monitor.sv",
+   "A rtl/interfaces/files_sim.f",
+   "A rtl/interfaces/mem_contract_pkg.sv",
+   "A rtl/interfaces/rv_monitor.sv"
+  ],
+  "integration top: monitor block added under PE_PROTOCOL_MONITORS (simulation only)": [
+   "M rtl/matrix_subsystem_top.sv"
+  ]
+ },
+ "pe0_evidence_untouched": true,
+ "imported_rtl_untouched": true,
+ "imported_benches_untouched": true,
+ "historical_configurations_unchanged": true
+}

@@ -134,7 +134,8 @@ def rtl_ports(d):
 # ---------------------------------------------------------------- physical link
 class PhysicalLink:
     """A sender on the DMA link that obeys the contract: per cycle it offers at most `width` words (never a burst beyond the width).
-    kind: steady | gated (on / period) | credit (bursty production into an upstream queue). pattern(n) -> offers for n cycles."""
+    kind: steady | gated (on / period) | credit (bursty production into an upstream queue). pattern(n) -> what the sender has available in each
+    of n cycles; the driver adds the closed-loop rule of the contract: words offered and not taken stay offered (CT4), also when a window closes."""
 
     def __init__(self, width, kind="steady", on=1, period=1, burst=None, queue=None, draws=None):
         self.width, self.kind, self.on, self.period, self.burst, self.queue, self.draws = width, kind, on, period, burst or width, queue or 4 * width, draws
@@ -213,7 +214,7 @@ def check_log(stim_path, log_path, hw, expect_hazards=False, expect_sender_over_
     grants = {}                      # (cycle, lane order) of read grants, for the data check
     rdq = []                         # read grants in order: (cycle, addr, hazard)
     stats = dict(descriptors_accepted=0, descriptors_completed=0, dma_words_committed=0, link_words_accepted=0, external_writes=0, vector_reads=0, vector_writes=0, hazards=0, resets=0, max_link_words_per_cycle=0, cycles=end)
-    hazards, last_cycle, done_cycle = [], 0, {}
+    hazards, last_cycle, done_cycle, held = [], 0, {}, 0
     by_cycle = {}
     for f in ev:
         by_cycle.setdefault(int(f[1]), []).append(f)
@@ -250,7 +251,7 @@ def check_log(stim_path, log_path, hw, expect_hazards=False, expect_sender_over_
             elif k == "ltake":
                 n = int(f[2]); stats["link_words_accepted"] += n; stats["max_link_words_per_cycle"] = max(stats["max_link_words_per_cycle"], n)
                 off = E[e]["pat"][c % len(E[e]["pat"])] if E[e]["pat"] else 0
-                off = min(off, len(E[e]["W"]) - lsent)
+                off = max(min(off, len(E[e]["W"]) - lsent), held)      # an offer is held until taken (CT4): never fewer than what was left over
                 if n > cfg["lkpw"]:
                     V.append(f"cycle {c}: {n} words accepted on a link of width {cfg['lkpw']} (CT2)")
                 if n > off:
@@ -312,6 +313,13 @@ def check_log(stim_path, log_path, hw, expect_hazards=False, expect_sender_over_
                         V.append(f"cycle {c}: read of word {g[1]} granted in cycle {g[0]} returned {f[3]}, the contract says {g[3]} (MO2)")
             elif k == "timeout":
                 V.append(f"timeout at cycle {c}")
+        # what the sender offered in this cycle and the ingress did not take stays offered in the next one
+        if c > in_reset_until and e < len(E):
+            o_ = E[e]["pat"][c % len(E[e]["pat"])] if E[e]["pat"] else 0
+            taken = sum(int(f[2]) for f in evs if f[0] == "ltake")
+            held = min(hw.get("INGNI", 16), max(min(o_, len(E[e]["W"]) - (lsent - taken)), held)) - taken
+        else:
+            held = 0
         for (cc, a, data) in pending:      # commits of this cycle become visible to reads granted from the next cycle on
             mem[a] = data
         pending = []

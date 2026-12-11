@@ -313,15 +313,17 @@ def analyse(job, top_k=5, want=None):
 
 def main():
     a = sys.argv[1:]
-    names = SET if "--set" in a else [x for x in a if not x.startswith("--")]
+    out = a[a.index("--out") + 1] if "--out" in a else OUT
+    names = SET if "--set" in a else [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--out")]
     if not names:
         sys.exit(__doc__)
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "critical_paths.json")
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, "critical_paths.json")
     doc = json.load(open(path)) if os.path.exists(path) else {}
     doc.update(method="word-level longest paths after `proc; flatten; opt -full; wreduce; opt -full`; every operator weighted by its own NAND2 depth in the generic flow (synth/critpath.py)", evidence="operator and module depths SYNTHESIZED (generic gates); path composition ANALYTICAL; no technology timing",
                tool=subprocess.run(["yosys", "-V"], capture_output=True, text=True).stdout.strip())
     doc.setdefault("jobs", {})
+    bad = False
     syn = os.path.join(OUT, "synthesis", "synth.json")
     syn = json.load(open(syn))["jobs"] if os.path.exists(syn) else {}
     for n in names:
@@ -351,7 +353,7 @@ def main():
         doc["jobs"][n] = r
         save_cache(); json.dump(doc, open(path, "w"), indent=1)
         if "error" in r:
-            print(n, "ERROR", r["error"]); continue
+            print(n, "ERROR", r["error"]); bad = True; continue
         p = r["paths"][0] if r["paths"] else {}
         r["word_level"]["measured_endpoint_found"] = bool(p.get("is_measured_critical_endpoint"))
         json.dump(doc, open(path, "w"), indent=1)

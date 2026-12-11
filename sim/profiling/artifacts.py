@@ -41,6 +41,7 @@ def tile_metrics(ev, w):
             r.setdefault("first_drain_cycle", c); r["last_drain_cycle"] = c
         elif k == "wb_row":
             r.setdefault("first_writeback_cycle", c); r["last_writeback_cycle"] = c
+    # a tile "waited for DMA" if the sequencer was in WAIT_DMA for its partition at some cycle before its first beat was requested and after the tile before it was accepted
     prev = {}
     for t in sorted(T):
         r = T[t]
@@ -136,13 +137,13 @@ def _rle(vals):
     return out
 
 
-def perfetto(cx, tm, wtx, dtx, gtx, w, title):
+def perfetto(cx, tm, wtx, dtx, gtx, w, title, proto=None):
     """Chrome trace-event JSON. A slice is something the simulation observed in those cycles; a gap is the absence of it."""
     hw = w["hardware"]; NB = hw["L0NB"]
     E, tracks = [], {}
 
     def track(group, name):
-        pid = ["Matrix engine", "Operand supply", "L0 memory", "DMA", "Result pipeline", "Synthetic vector traffic", "Control"].index(group) + 1
+        pid = ["Matrix engine", "Operand supply", "L0 memory", "DMA", "Result pipeline", "Synthetic vector traffic", "Control", "Backpressure", "Protocol"].index(group) + 1
         if (pid, name) not in tracks:
             if not any(p == pid for p, _ in tracks):
                 E.append(dict(ph="M", pid=pid, name="process_name", args=dict(name=group)))
@@ -198,6 +199,43 @@ def perfetto(cx, tm, wtx, dtx, gtx, w, title):
             runs("Synthetic vector traffic", "Vector client busy", "gvu_busy", "busy")
             runs("Synthetic vector traffic", "Vector client: critical operation", "gvu_critical", "critical")
             counter("Synthetic vector traffic", "Longest write wait (cycles)", "write_wait_age_max")
+    def inst(group, name, label, c, **args):
+        pid, tid = track(group, name)
+        E.append(dict(ph="i", s="t", pid=pid, tid=tid, name=str(label), ts=c, args=args))
+
+    # ---- PE-1.1: the events of the memory interface contract (docs/16): acceptance, beats, commit, completion, release, backpressure
+    for r in dtx:
+        if int(r["descriptor_cycle"]) >= 0:
+            inst("DMA", "DMA descriptor acceptance", f"{r['operand']}{r['block_id']} accepted", int(r["descriptor_cycle"]), words=int(r["words"]), after_tile=int(r["after_tile"]))
+            inst("DMA", "DMA descriptor completion (last word committed)", f"{r['operand']}{r['block_id']} complete", int(r["done_cycle"]), words=int(r["words"]))
+            if int(r["eligible_cycle"]) >= 0 and int(r["descriptor_cycle"]) > int(r["eligible_cycle"]):
+                sl("DMA", "DMA descriptor waiting for the engine (request to acceptance)", f"{r['operand']}{r['block_id']}", int(r["eligible_cycle"]), int(r["descriptor_cycle"]) - int(r["eligible_cycle"]))
+    if cx and "dma_lane_grant" in cx[0] and hw["DMA"]:
+        for s_, n_, v in _rle([bin(int(r["dma_lane_grant"])).count("1") for r in cx]):
+            if v:
+                sl("DMA", "Destination write commit (DMA words granted by their banks)", f"{v} word(s) per cycle", int(cx[s_]["cycle"]), n_)
+        for s_, n_, v in _rle([int(int(r["dma_lane_valid"]) & ~int(r["dma_lane_grant"]) != 0) for r in cx]):
+            if v:
+                sl("Backpressure", "DMA write lanes waiting for a bank grant", "waiting", int(cx[s_]["cycle"]), n_)
+    if cx and "link_words_accepted" in cx[0] and hw["DMA"] and hw["INGQ"]:
+        counter("DMA", "Beat acceptance: link words accepted per cycle", "link_words_accepted")
+        for s_, n_, v in _rle([int(int(r["link_words_offered"]) > int(r["link_words_accepted"])) for r in cx]):
+            if v:
+                sl("Backpressure", "Link backpressure (words offered and not accepted)", "ingress full or width limit", int(cx[s_]["cycle"]), n_)
+    if cx and "wb_result_path_hold" in cx[0]:
+        runs("Backpressure", "Result path held by the writer (row waiting for bank grants)", "wb_result_path_hold", "held")
+    if cx:
+        runs("Backpressure", "Result FIFO full (engine drain blocked)", "fifo_full", "full")
+    for t in tm:      # dependency release: a tile whose operands had to arrive by DMA starts loading when the block is resident
+        if t.get("load_start_cycle") is not None and t.get("waited_for_dma"):
+            inst("Control", "Dependency release (operand block resident after DMA completion)", f"tile {t['tile_id']} released", t["load_start_cycle"], tile=t["tile_id"])
+    if proto is not None:
+        pid, _ = track("Protocol", "Contract monitors: violations at the end of the run")
+        tot = sum(v["violations"] for v in proto.values())
+        E.append(dict(ph="C", pid=pid, name="Contract monitors: violations at the end of the run", ts=int(cx[-1]["cycle"]) if cx else 0, args={"violations": tot}))
+        for k, v in proto.items():
+            if v["violations"]:
+                inst("Protocol", "Contract monitors: violations at the end of the run", f"{k}: {v['violations']}", int(cx[-1]["cycle"]) if cx else 0)
     for t in tm:
         p = t["partition_id"]; lab = f"tile {t['tile_id']} {t['mode']} {t['M']}x{t['K']}x{t['N']}"
         for k in "AB":
@@ -222,9 +260,31 @@ def perfetto(cx, tm, wtx, dtx, gtx, w, title):
                                                      note="the vector traffic is a synthetic memory client, not a vector unit"), traceEvents=E)
 
 
-def build(outdir, raw, w, cnt, host, title):
+def transactions(txn, wtx, dtx, gtx):
+    """one record per transaction with the cycles of its contract events (docs/16): DMA descriptors (eligible, accepted, first word, completed), L0 writes (request, commit), operand beats (descriptor, delivery), vector operations"""
+    num = lambda r: {k: (int(v) if v.lstrip("-").isdigit() else v) for k, v in r.items()}
+    out = [dict(kind="dma_descriptor", descriptor_id=int(r["id"]), block=f"{r['operand']}{r['block_id']}", words=int(r["words"]), dependency_tile=int(r["after_tile"]), eligible_cycle=int(r["eligible_cycle"]), acceptance_cycle=int(r["descriptor_cycle"]),
+                first_word_cycle=int(r["first_word_cycle"]), completion_cycle=int(r["done_cycle"]), visible_from_cycle=int(r["done_cycle"]) + 1, wait_lane_cycles=int(r["wait_lane_cycles"]), link_limited_cycles=int(r["link_limited_cycles"])) for r in dtx]
+    out += [dict(kind="l0_write", **num(r)) for r in wtx] + [dict(kind="operand_beat", **num(r)) for r in txn] + [dict(kind="vector_operation", **num(r)) for r in gtx]
+    return out
+
+
+def build(outdir, raw, w, cnt, host, title, proto=None, with_transactions=False):
     ev, cx, txn, wtx, dtx, gtx = (_rows(f"{raw}.{x}") for x in ("ev", "cx", "txn", "wtx", "dtx", "gtx"))
     tm = tile_metrics(ev, w)
+    if cx and "dma_wait" in cx[0]:      # which tiles had to wait for their operands to arrive: the sequencer's WAIT_DMA cycles between the previous acceptance in the partition and the tile's first beat
+        waits = {0: [int(r["cycle"]) for r in cx if int(r["dma_wait"]) & 1], 1: [int(r["cycle"]) for r in cx if int(r["dma_wait"]) & 2]}
+        last = {0: 0, 1: 0}
+        for t in tm:
+            p = t["partition_id"]; ls = t.get("load_start_cycle")
+            t["waited_for_dma"] = int(ls is not None and any(last[p] < c <= ls for c in waits[p]))
+            if t.get("accepted_cycle") is not None:
+                last[p] = t["accepted_cycle"]
+    if with_transactions:
+        with open(os.path.join(outdir, "transactions.jsonl.gz"), "wb") as f:
+            with gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as g:
+                for e in transactions(txn, wtx, dtx, gtx):
+                    g.write((json.dumps(e, separators=(",", ":")) + "\n").encode())
     with open(os.path.join(outdir, "tile_metrics.csv"), "w", newline="") as f:
         cw = csv.writer(f, lineterminator="\n"); cw.writerow(TILE_COLS); cw.writerows([["" if t.get(c) is None else t.get(c) for c in TILE_COLS] for t in tm])
     with open(os.path.join(outdir, "events.jsonl.gz"), "wb") as f:
@@ -233,5 +293,5 @@ def build(outdir, raw, w, cnt, host, title):
                 g.write((json.dumps(e, separators=(",", ":")) + "\n").encode())
     s = summary(cnt, tm, w, cx, wtx, host)
     json.dump(s, open(os.path.join(outdir, "summary.json"), "w"), indent=1)
-    json.dump(perfetto(cx, tm, wtx, dtx, gtx, w, title), open(os.path.join(outdir, "perfetto.json"), "w"), separators=(",", ":"))
+    json.dump(perfetto(cx, tm, wtx, dtx, gtx, w, title, proto), open(os.path.join(outdir, "perfetto.json"), "w"), separators=(",", ":"))
     return s, tm
