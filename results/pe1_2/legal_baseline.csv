@@ -1,0 +1,77 @@
+suite,run,scale,banks,slots,width_words,historical_sender,recorded_cycles,historical_cycles,historical_reproduced,historical_contract_violations,historical_is_contract_legal,legal_sender,legal_cycles,legal_passed,legal_contract_violations,legal_final_memory_mismatches,cycles_legal_minus_historical,held_offer_cycles
+regress,reg1_fresh__l1_w2_post,8,4,16,2,steady,541,541,True,0,True,unchanged (already legal),541,True,0,0,0,0
+regress,reg1_weight__l1_w2_post,8,4,16,2,steady,532,532,True,0,True,unchanged (already legal),532,True,0,0,0,0
+regress,reg1_act__l1_w2_post,8,4,16,2,steady,439,439,True,0,True,unchanged (already legal),439,True,0,0,0,0
+regress,reg1_n5__l1_w2_post,8,4,16,2,steady,442,442,True,0,True,unchanged (already legal),442,True,0,0,0,0
+regress,reg1_split__l1_w2_post,8,4,16,2,steady,537,537,True,0,True,unchanged (already legal),537,True,0,0,0,0
+regress,reg1_split_weight__l1_w2_post,8,4,16,2,steady,353,353,True,0,True,unchanged (already legal),353,True,0,0,0,0
+regress,reg1_irregular__l1_w2_post,8,4,16,2,steady,278,278,True,0,True,unchanged (already legal),278,True,0,0,0,0
+regress,reg1_special__l1_w2_post,8,4,16,2,steady,311,311,True,0,True,unchanged (already legal),311,True,0,0,0,0
+regress,reg1_fresh__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",1850,1850,True,56,False,"gated, offers held",1534,True,0,0,-316,41
+regress,reg1_weight__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",1110,1110,True,33,False,"gated, offers held",914,True,0,0,-196,27
+regress,reg1_act__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",782,782,True,23,False,"gated, offers held",626,True,0,0,-156,26
+regress,reg1_n5__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",1491,1491,True,45,False,"gated, offers held",1203,True,0,0,-288,36
+regress,reg1_split__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",1970,1970,True,60,False,"gated, offers held",1589,True,0,0,-381,48
+regress,reg1_split_weight__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",809,809,True,24,False,"gated, offers held",651,True,0,0,-158,27
+regress,reg1_irregular__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",802,802,True,24,False,"gated, offers held",651,True,0,0,-151,26
+regress,reg1_special__l2_w3_red,8,4,4,4,"gated, withdraws offers (CT4 violation)",935,935,True,28,False,"gated, offers held",743,True,0,0,-192,25
+regress,reg1_fresh__l3_w2_post2,8,4,8,2,credits,1089,1089,True,0,True,unchanged (already legal),1089,True,0,0,0,0
+regress,reg1_weight__l3_w2_post2,8,4,8,2,credits,758,758,True,0,True,unchanged (already legal),758,True,0,0,0,0
+regress,reg1_act__l3_w2_post2,8,4,8,2,credits,683,683,True,0,True,unchanged (already legal),683,True,0,0,0,0
+regress,reg1_n5__l3_w2_post2,8,4,8,2,credits,869,869,True,0,True,unchanged (already legal),869,True,0,0,0,0
+regress,reg1_split__l3_w2_post2,8,4,8,2,credits,1148,1148,True,0,True,unchanged (already legal),1148,True,0,0,0,0
+regress,reg1_split_weight__l3_w2_post2,8,4,8,2,credits,504,504,True,0,True,unchanged (already legal),504,True,0,0,0,0
+regress,reg1_fresh__l3_w0_fill,8,4,64,4,credits,659,659,True,0,True,unchanged (already legal),659,True,0,0,0,0
+regress,reg1_weight__l3_w0_fill,8,4,64,4,credits,420,420,True,0,True,unchanged (already legal),420,True,0,0,0,0
+regress,reg1_act__l3_w0_fill,8,4,64,4,credits,322,322,True,0,True,unchanged (already legal),322,True,0,0,0,0
+regress,reg1_n5__l3_w0_fill,8,4,64,4,credits,528,528,True,0,True,unchanged (already legal),528,True,0,0,0,0
+regress,reg1_split__l3_w0_fill,8,4,64,4,credits,705,705,True,0,True,unchanged (already legal),705,True,0,0,0,0
+regress,reg1_split_weight__l3_w0_fill,8,4,64,4,credits,312,312,True,0,True,unchanged (already legal),312,True,0,0,0,0
+regress,reg1_irregular__l3_w0_fill,8,4,64,4,credits,292,292,True,0,True,unchanged (already legal),292,True,0,0,0,0
+regress,reg1_special__l3_w0_fill,8,4,64,4,credits,326,326,True,0,True,unchanged (already legal),326,True,0,0,0,0
+regress,reg1_chain__l1_r2_w3_chain,8,4,4,1,steady,653,653,True,0,True,unchanged (already legal),653,True,0,0,0,0
+regress,reg1_chain_fresh__l1_r2_w3_chain,8,4,4,1,steady,689,689,True,0,True,unchanged (already legal),689,True,0,0,0,0
+validate,r_54ea2c0af0,16,8,4,4,steady,3178,3178,True,0,True,unchanged (already legal),3178,True,0,0,0,0
+validate,r_72db1a5dda,16,8,64,4,steady,2349,2349,True,0,True,unchanged (already legal),2349,True,0,0,0,0
+validate,r_3ae35da5fb,16,8,16,1,steady,6250,6250,True,0,True,unchanged (already legal),6250,True,0,0,0,0
+validate,r_99d860396f,16,8,4,4,"gated, withdraws offers (CT4 violation)",12394,12394,True,192,False,"gated, offers held",10998,True,0,0,-1396,170
+validate,r_68bc62421e,16,8,256,4,"gated, withdraws offers (CT4 violation)",6250,6250,True,0,True,"gated, offers held",6250,True,0,0,0,0
+validate,r_ef8bba46ca,16,8,4,16,"gated, withdraws offers (CT4 violation)",12394,12394,True,192,False,"gated, offers held",8298,True,0,0,-4096,896
+validate,r_11cd8a1e8f,16,8,192,16,"gated, withdraws offers (CT4 violation)",2349,2349,True,33,False,"gated, offers held",2349,True,0,0,0,201
+validate,r_c02b1ad398,16,8,4,4,credits,16476,16476,True,0,True,unchanged (already legal),16476,True,0,0,0,0
+validate,r_c0efa72e39,16,8,64,4,credits,5243,5243,True,0,True,unchanged (already legal),5243,True,0,0,0,0
+validate,r_024fbb349d,16,8,16,4,credits,3185,3185,True,0,True,unchanged (already legal),3185,True,0,0,0,0
+validate,r_f9e41c2949,16,8,128,4,credits,2199,2199,True,0,True,unchanged (already legal),2199,True,0,0,0,0
+validate,r_06842dac2d,16,4,16,4,steady,3459,3459,True,0,True,unchanged (already legal),3459,True,0,0,0,0
+validate,r_bfeb157202,16,4,16,4,steady,2700,2700,True,0,True,unchanged (already legal),2700,True,0,0,0,0
+validate,r_11b3985c98,16,4,16,4,steady,2500,2500,True,0,True,unchanged (already legal),2500,True,0,0,0,0
+validate,r_b4e7ee2eaa,16,4,16,4,steady,2431,2431,True,0,True,unchanged (already legal),2431,True,0,0,0,0
+validate,r_e25bf6781d,16,4,16,4,steady,3458,3458,True,0,True,unchanged (already legal),3458,True,0,0,0,0
+validate,r_fae7937579,16,4,16,4,steady,2700,2700,True,0,True,unchanged (already legal),2700,True,0,0,0,0
+validate,r_046f0d2ec8,16,4,16,4,steady,2500,2500,True,0,True,unchanged (already legal),2500,True,0,0,0,0
+validate,r_579081bb77,16,4,16,4,steady,2431,2431,True,0,True,unchanged (already legal),2431,True,0,0,0,0
+validate,r_28b5c6f455,16,8,16,4,steady,2540,2540,True,0,True,unchanged (already legal),2540,True,0,0,0,0
+validate,r_fbcce8a5a6,16,8,16,4,steady,1874,1874,True,0,True,unchanged (already legal),1874,True,0,0,0,0
+validate,r_1848c52f19,16,8,16,4,steady,2349,2349,True,0,True,unchanged (already legal),2349,True,0,0,0,0
+validate,r_86fd62b74a,16,8,16,4,steady,2431,2431,True,0,True,unchanged (already legal),2431,True,0,0,0,0
+validate,r_d292b15334,16,8,16,4,steady,2540,2540,True,0,True,unchanged (already legal),2540,True,0,0,0,0
+validate,r_524a3c662d,16,8,16,4,steady,1874,1874,True,0,True,unchanged (already legal),1874,True,0,0,0,0
+validate,r_87dc4513d1,16,8,16,4,steady,2349,2349,True,0,True,unchanged (already legal),2349,True,0,0,0,0
+validate,r_6a0c13c387,16,8,16,4,steady,2431,2431,True,0,True,unchanged (already legal),2431,True,0,0,0,0
+validate,r_edec26ad6f,64,4,16,4,steady,6507,6507,True,0,True,unchanged (already legal),6507,True,0,0,0,0
+validate,r_0e06fbac9b,64,4,16,4,steady,5336,5336,True,0,True,unchanged (already legal),5336,True,0,0,0,0
+validate,r_8729632f8f,64,8,16,4,steady,4917,4917,True,0,True,unchanged (already legal),4917,True,0,0,0,0
+validate,r_e8e5ac5bbd,64,8,16,4,steady,3522,3522,True,0,True,unchanged (already legal),3522,True,0,0,0,0
+validate,r_34fa9f2fc3,16,8,64,4,credits,3577,3577,True,0,True,unchanged (already legal),3577,True,0,0,0,0
+validate,r_51dd36610a,16,4,64,1,steady,4250,4250,True,0,True,unchanged (already legal),4250,True,0,0,0,0
+validate,r_6b6cdc10de,16,4,4,8,"gated, withdraws offers (CT4 violation)",12404,12404,True,192,False,"gated, offers held",9979,True,0,0,-2425,458
+validate,r_9d10dc0d23,16,4,256,4,"gated, withdraws offers (CT4 violation)",6889,6889,True,75,False,"gated, offers held",6889,True,0,0,0,1994
+validate,r_73da23f78b,16,4,128,2,credits,2426,2426,True,0,True,unchanged (already legal),2426,True,0,0,0,0
+validate,r_8505dd9867,16,4,16,4,credits,3144,3144,True,0,True,unchanged (already legal),3144,True,0,0,0,0
+validate,r_98f979bbbd,16,8,16,2,steady,2453,2453,True,0,True,unchanged (already legal),2453,True,0,0,0,0
+validate,r_540488648b,16,8,16,2,"gated, withdraws offers (CT4 violation)",4250,4250,True,0,True,"gated, offers held",4250,True,0,0,0,0
+validate,r_3ebe668d15,16,8,64,2,steady,3178,3178,True,0,True,unchanged (already legal),3178,True,0,0,0,0
+validate,r_a8cecb6e5a,64,4,16,4,"gated, withdraws offers (CT4 violation)",7847,7847,True,22,False,"gated, offers held",7835,True,0,0,-12,584
+validate,r_531b602ced,64,4,64,16,"gated, withdraws offers (CT4 violation)",7662,7662,True,114,False,"gated, offers held",7083,True,0,0,-579,626
+pe_point,r_d51bed9c8e,64,8,16,4,steady,,4917,True,0,True,unchanged (already legal),4917,True,0,0,0,0
+pe_point,r_d444ef63fe,64,8,16,4,steady,,3522,True,0,True,unchanged (already legal),3522,True,0,0,0,0

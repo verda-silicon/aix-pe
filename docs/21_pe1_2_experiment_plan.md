@@ -1,4 +1,6 @@
-# 21. PE-1.2 experiment plan: DMA ingress organisation (PROPOSED; not started)
+# 21. PE-1.2 experiment plan: DMA ingress organisation
+
+> Status: executed in PE-1.2; results and the two points where the built candidates differ from the sketches below are in docs/22. The text below is the plan as written in PE-1.1.
 
 PE-1.2 compares organisations of the DMA ingress buffer under the contract of docs/15. Nothing below is implemented, and no
 organisation is selected here.

@@ -1,0 +1,787 @@
+{
+ "phase": "PE-1.2",
+ "baseline_tag": "pe1_1-baseline",
+ "baseline_commit": "07f34d173175c0389b2055d03cad5f6adfa17518",
+ "tools": {
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit",
+  "python": "3.11.4",
+  "cmake": "cmake version 4.5.1"
+ },
+ "commands": [
+  "python3 tools/pe1_2.py baseline",
+  "python3 tools/pe1_2.py unit",
+  "python3 tools/pe1_2.py screen",
+  "python3 tools/pe1_2.py legal",
+  "python3 tools/pe1_2.py reduced",
+  "python3 tools/pe1_2.py target",
+  "python3 tools/pe1_2.py differential",
+  "python3 tools/pe1_2.py protocol",
+  "python3 tools/pe1_2.py formal",
+  "python3 tools/pe1_2.py synth",
+  "python3 tools/pe1_2.py regression",
+  "python3 tools/pe1_2.py traces",
+  "python3 tools/pe1_2.py summary"
+ ],
+ "stimulus": {
+  "rule": "every organisation runs the same workload file except for hardware.INGORG / INGQ / INGNI and the sender options; base workloads come from the unchanged aix-arch generator with its seeds",
+  "bases": {
+   "r8_fresh_post_b4": {
+    "suite": "regress",
+    "run": "reg1_fresh__l1_w2_post",
+    "hardware_overrides": {
+     "L0WARB": 4,
+     "L0WBND": 16
+    },
+    "what": "8x8 FULL fresh operands, unary vector traffic, 4 banks, as W3"
+   },
+   "r8_split_post2_b4": {
+    "suite": "regress",
+    "run": "reg1_split__l3_w2_post2",
+    "hardware_overrides": {
+     "L0WARB": 4,
+     "L0WBND": 16
+    },
+    "what": "8x8 independent SPLIT, binary vector traffic, 4 banks, as W3"
+   },
+   "r8_irregular_red_b4": {
+    "suite": "regress",
+    "run": "reg1_irregular__l2_w3_red",
+    "hardware_overrides": {},
+    "what": "8x8 irregular tiles, vector reductions, 4 banks, W3 bound 4"
+   },
+   "r8_chain_b4": {
+    "suite": "regress",
+    "run": "reg1_chain_fresh__l1_r2_w3_chain",
+    "hardware_overrides": {},
+    "what": "8x8 dependency chain waiting for the DMA, read latency 2, 4 banks, W3 bound 8"
+   },
+   "r16_b8_w3": {
+    "suite": "validate",
+    "run": "r_524a3c662d",
+    "hardware_overrides": {},
+    "what": "16x16, 8 banks, W3 bound 16"
+   },
+   "r16_b4_w3": {
+    "suite": "validate",
+    "run": "r_046f0d2ec8",
+    "hardware_overrides": {},
+    "what": "16x16, 4 banks, W3 bound 16"
+   },
+   "t64_fresh_post2_b8": {
+    "suite": "pe_point",
+    "run": "r_d444ef63fe",
+    "hardware_overrides": {},
+    "what": "64x64 FULL fresh operands, binary vector traffic, 8 banks, W3 bound 16 (config/pe.yaml)"
+   },
+   "t64_split_post_b8": {
+    "suite": "pe_point",
+    "run": "r_d51bed9c8e",
+    "hardware_overrides": {},
+    "what": "64x64 SPLIT, unary vector traffic, 8 banks, W3 bound 16 (config/pe.yaml)"
+   },
+   "t64_b4_a": {
+    "suite": "validate",
+    "run": "r_0e06fbac9b",
+    "hardware_overrides": {
+     "L0WARB": 4,
+     "L0WBND": 16
+    },
+    "what": "64x64, 4 banks, as W3 bound 16"
+   },
+   "t64_b4_b": {
+    "suite": "validate",
+    "run": "r_edec26ad6f",
+    "hardware_overrides": {
+     "L0WARB": 4,
+     "L0WBND": 16
+    },
+    "what": "64x64, 4 banks, as W3 bound 16"
+   }
+  },
+  "senders": {
+   "steady": {
+    "lkmode": 1
+   },
+   "gated_8_of_32": {
+    "lkmode": 4,
+    "lkon": 8,
+    "lkper": 32
+   },
+   "gated_16_of_64": {
+    "lkmode": 4,
+    "lkon": 16,
+    "lkper": 64
+   },
+   "credit_burst": {
+    "lkmode": 3,
+    "lkon": 8,
+    "lkper": 32,
+    "lkburst": 8,
+    "lkuq": 64,
+    "lkcl": 2
+   }
+  },
+  "widths_words": [
+   1,
+   2,
+   4
+  ],
+  "organisations": {
+   "A": 0,
+   "B": 1,
+   "C": 2,
+   "D": 3,
+   "E": 4
+  },
+  "screening_generator": "SplitMix64 seed 1202 (tools/ingress_dse.py screen)",
+  "unit_generator": "SplitMix64 seed 12 (tools/ingress_unit.py)",
+  "workload_hash_column": "workload_sha256 in reduced.csv and target.csv"
+ },
+ "selected_for_target_scale": {
+  "organisations": [
+   "A",
+   "C",
+   "D"
+  ],
+  "how": "fixed in tools/pe1_2.py after the reduced-scale results; docs/22 gives the reasons"
+ },
+ "files": [
+  {
+   "path": "results/pe1_2/analysis.md",
+   "bytes": 52239,
+   "sha256": "3d7fecde846ba1d11702b306f18358cffb6b0eed20b31c30a402d6c0519c551b"
+  },
+  {
+   "path": "results/pe1_2/baseline.json",
+   "bytes": 831,
+   "sha256": "9039b58c43e4b5765c730d5efcccb79c9d07bb05d3df83a2c44a97bcf3d3fa64"
+  },
+  {
+   "path": "results/pe1_2/differential.csv",
+   "bytes": 7816,
+   "sha256": "dbb4b199a6b756c4849e07bd9e10215f29c43557021b8e5d96fb752e961df819"
+  },
+  {
+   "path": "results/pe1_2/formal/contracts.json",
+   "bytes": 11081,
+   "sha256": "805ab72533bc35911c3a889ecada8c575592c1d13bce5a81cfd71da999b4f237"
+  },
+  {
+   "path": "results/pe1_2/ingress_synthesis.csv",
+   "bytes": 7939,
+   "sha256": "0965345658d5f4ad4b9e636ef97ee82059d3f5a6a84ab709d43e67c14382f9e7"
+  },
+  {
+   "path": "results/pe1_2/legal_baseline.csv",
+   "bytes": 9134,
+   "sha256": "9807bcc49a6912fa235dabdcdba18069e60137eed23657c844df1cd698fb29be"
+  },
+  {
+   "path": "results/pe1_2/pareto.csv",
+   "bytes": 3723,
+   "sha256": "8ed672e3d5f4ca0ab2afd61a69932a0d4b06e4d6ac73c1aa406d6c466ffc279e"
+  },
+  {
+   "path": "results/pe1_2/protocol.csv",
+   "bytes": 17117,
+   "sha256": "858bf7ec538c2dc8bd448b5b65c74d0785641c6f55750f64c372c5aa82b33e2a"
+  },
+  {
+   "path": "results/pe1_2/reduced.csv",
+   "bytes": 252915,
+   "sha256": "e32a234a36323ebb109f0c21cd96acc5057490357e9fd19ab3dd13d986687074"
+  },
+  {
+   "path": "results/pe1_2/regression.csv",
+   "bytes": 43752,
+   "sha256": "23969b8358529d0cd28f85bb08d1dfa1d278a66958e9ae4a9b57064584fe9830"
+  },
+  {
+   "path": "results/pe1_2/regression/baseline.csv",
+   "bytes": 1387,
+   "sha256": "2bed573e52ad167b16a5d4f44fcb26e4d237cb20be81758e8d5ee3efeca7de4a"
+  },
+  {
+   "path": "results/pe1_2/regression/baseline_host.json",
+   "bytes": 823,
+   "sha256": "6ce4648a086fd35d3b9d10deae36be735e2652ae23f3394b5efcd051f27496e2"
+  },
+  {
+   "path": "results/pe1_2/regression/baseline_monitors.json",
+   "bytes": 2975,
+   "sha256": "7d28f1ba342fdbea8b9d92eff2b1755acf61ceb85f2b0ecb6933d132c819238d"
+  },
+  {
+   "path": "results/pe1_2/regression/pe_point.csv",
+   "bytes": 671,
+   "sha256": "6cebabc6644f7a804a8e7506efcd404bb726a8fc7459c30cc8af96c7b8b10dfc"
+  },
+  {
+   "path": "results/pe1_2/regression/pe_point_host.json",
+   "bytes": 315,
+   "sha256": "689fcd5087d7d61725a1c9bf2dd67328a2b25d69534463bec52d4005116edfa6"
+  },
+  {
+   "path": "results/pe1_2/regression/pe_point_monitors.json",
+   "bytes": 1046,
+   "sha256": "6f9667d89ca624f1acd1224aae8d479cf112892ec8e112581622655bf4c41a80"
+  },
+  {
+   "path": "results/pe1_2/regression/regress.csv",
+   "bytes": 14480,
+   "sha256": "2e2ab806945ab225abe2a5c371d37b46692b2be545276b6174b27b244cff739d"
+  },
+  {
+   "path": "results/pe1_2/regression/regress_host.json",
+   "bytes": 12355,
+   "sha256": "b0bb90abaaa840e7c3fb64b7d9e90a0046cfa1bf10fe52806d0614607a2132de"
+  },
+  {
+   "path": "results/pe1_2/regression/regress_monitors.json",
+   "bytes": 41874,
+   "sha256": "53d7865830256fa0677b4d7712957d09f82186315c85b7de0068fa113a495a98"
+  },
+  {
+   "path": "results/pe1_2/regression/validate.csv",
+   "bytes": 17111,
+   "sha256": "84448333ac79465698cbe1321f87c2e060e5d2413e8f258d0dcddf5bda0470e9"
+  },
+  {
+   "path": "results/pe1_2/regression/validate_host.json",
+   "bytes": 11223,
+   "sha256": "d875e626292eb4a128db8e593667d7b730c8d40b353acde485e93cde7f1cc9ea"
+  },
+  {
+   "path": "results/pe1_2/regression/validate_monitors.json",
+   "bytes": 44501,
+   "sha256": "c1b95c0e7b8502d7e194c0c5ce5304720e52ba4048484e48df0b90661ffc5d3b"
+  },
+  {
+   "path": "results/pe1_2/report.html",
+   "bytes": 96698,
+   "sha256": "e5d4d6fbd64d554e707d82e66307f16428e66101ae99043f97e6bf635d45ee4e"
+  },
+  {
+   "path": "results/pe1_2/reproduce.sh",
+   "bytes": 1467,
+   "sha256": "3b9fe210e7dae661bf2db793ed5a4846c5ccc51c99f8e7383036269199f48ede"
+  },
+  {
+   "path": "results/pe1_2/screening.csv",
+   "bytes": 140634,
+   "sha256": "93b73667fc0ab11595b50fe234094bc877d4dbb869195386589cf6737f6855f7"
+  },
+  {
+   "path": "results/pe1_2/summary.json",
+   "bytes": 15528,
+   "sha256": "b65f239413a8c9aa95cb3610a3321a3d7d1f5468f038dee121585ddb4de1a134"
+  },
+  {
+   "path": "results/pe1_2/synthesis/ingress_synth.json",
+   "bytes": 90915,
+   "sha256": "2212377d6d7f3d1f093726a3be6f8312384319b102eecdf7755f8ca56fbe7503"
+  },
+  {
+   "path": "results/pe1_2/synthesis/operator_depths.json",
+   "bytes": 7046,
+   "sha256": "9b2cc80618c0108c16c044b317597dba1800bc11637e8e41e8b6b01a47559e61"
+  },
+  {
+   "path": "results/pe1_2/target.csv",
+   "bytes": 46585,
+   "sha256": "1ebbf69a621584fc689c1bc036ffb771f5534d6c6383280722d37dce4839bd4f"
+  },
+  {
+   "path": "results/pe1_2/traces/index.json",
+   "bytes": 2652,
+   "sha256": "5520b2f500e8546ee900929e80463f8e057161cfe8ed271f8047e7492d7d6f8c"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/config.yaml",
+   "bytes": 479,
+   "sha256": "13fc369e6289c5ab4106d4b2e3e05f6eed271b02a5c792808241fbcd31799ddc"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/counters.json",
+   "bytes": 26840,
+   "sha256": "71b60fda681c00084e14fcdba74da4b0e6f64d2e0134486489d5343f5a6a304b"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/events.jsonl.gz",
+   "bytes": 7260,
+   "sha256": "7f30785e134b6fb90544ee9abcaf3fef52d8e4278345ccdd8df1c69305e91b94"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/ingress.json",
+   "bytes": 490,
+   "sha256": "aeaf8f588a88b272318464adea10d53e361f12d5636822d6e1d38b3440d5c238"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/perfetto.json",
+   "bytes": 131878,
+   "sha256": "fd05cd36c0b31ca5afb6b709cbad4a594ffb194c98afb7bed76ecf20fbb23eeb"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/simulation.log",
+   "bytes": 10443,
+   "sha256": "cd1cf0eef71870750976f135dafb05193ab30479ef0c94f2c528ef9bdf8546ae"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/summary.json",
+   "bytes": 5813,
+   "sha256": "4b2a50eb67a36b261996882ba78048b1a990969201c452d74d3ea9a510fa8881"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/tile_metrics.csv",
+   "bytes": 1654,
+   "sha256": "0e6ac93d9927905ff857289b1e862fe4422f1a56c51e497e8f4676f151316d01"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/transactions.jsonl.gz",
+   "bytes": 4152,
+   "sha256": "e90fea81b9fc8b2c2692dc354c014afc17914264aff3309332bc5a28c7428388"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_gated_sender_offers_held/waveform.fst",
+   "bytes": 337668,
+   "sha256": "21197823c44e34f4132eecb715c00231d7c8edd7ef0edfcb8909ca9aeb7a4df4"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/config.yaml",
+   "bytes": 480,
+   "sha256": "761929cae8905799a8e49837aadd38c9148058170bac080895688259dc46c33f"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/counters.json",
+   "bytes": 26909,
+   "sha256": "8a2ea898611072dac471df6cfe9714e5626665b4d5ccc38ccdb820a2fba94b22"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/events.jsonl.gz",
+   "bytes": 11308,
+   "sha256": "343bea6218dde0d23b5d6c0da57d822594c1a249bd368c3f52c0101057897c4a"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/ingress.json",
+   "bytes": 492,
+   "sha256": "3dcbac98f5e18afcd3493fe8304f051e34890ef2274ec1e2b956fd15f2d5d4c9"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/perfetto.json",
+   "bytes": 298067,
+   "sha256": "69166ece8dff35d6ad4fb15931eb19ea448f34596cfdfe162fe7b75fa1f07147"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/simulation.log",
+   "bytes": 10519,
+   "sha256": "633a5904bf09890beee65161d2b7d1fbf1cce3a945e51a6c239a1b33ce4c0142"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/summary.json",
+   "bytes": 5840,
+   "sha256": "bc3ded215382b37f46803b60040d6e10fc039329aa6062c8ebdeaec5b6c1ce5e"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/tile_metrics.csv",
+   "bytes": 1900,
+   "sha256": "b349efc329979728cf07dbec6dd0c2212d11c0a044d77806475f447ee0338cf3"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/transactions.jsonl.gz",
+   "bytes": 7171,
+   "sha256": "ba66b5a1aaa46d79487616a971df8c1629e6d5e5c9cb5e68a020fd6c5c82d7a2"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_A_reference_fifo_w2_steady/waveform.fst",
+   "bytes": 1158950,
+   "sha256": "a71d8727a1f26bf1cc5ba50c77d91f61bd682530cc261da617a0dce42935ec6f"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/config.yaml",
+   "bytes": 480,
+   "sha256": "cecb8a0c2fc6cd6e8e2abe09fc1b3ecd239d5a941e6291fbec1884d92309fb51"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/counters.json",
+   "bytes": 26892,
+   "sha256": "f11e699a2056113ed028cf1675c96519993161daadb10eb0f3d8c7c9ea6a6683"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/events.jsonl.gz",
+   "bytes": 10941,
+   "sha256": "7456cec2d0803285f9d693f34d897a752058a68dba3727113aaa8bfccb3d8c1f"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/ingress.json",
+   "bytes": 496,
+   "sha256": "f8187eb7afa4c342667dee47d203666e7cae710dc24b578f3195d5c0d3444668"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/perfetto.json",
+   "bytes": 308780,
+   "sha256": "ead90c4ad6e7fd4c36b34e98d5ccc862436c984a08410cad13e3d539f68f348c"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/simulation.log",
+   "bytes": 10509,
+   "sha256": "eff6117bd70c629791c1c13369dcb6de77dfd72eb6d522d2977825a7ca025635"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/summary.json",
+   "bytes": 5833,
+   "sha256": "7af9808811fa23d7a651d153b404623e30c4f59631e08434c2134e9ebef0b0fa"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/tile_metrics.csv",
+   "bytes": 1900,
+   "sha256": "2f538077148328fdf8d6fa8cf2e696c63245c2137aefdfb99054c9281b5ed369"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/transactions.jsonl.gz",
+   "bytes": 6788,
+   "sha256": "61cbaf19db8cb8d4b5a0fea411a69362ebeaed5cb29bb36a51a9bd90cbfcc394"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_B_fixed_lane_w2_steady_head_of_line/waveform.fst",
+   "bytes": 1174734,
+   "sha256": "cc6fb7028344fbd642f4ab7bae67da15ff54a828d493589b85e9ef33e49f7f45"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/config.yaml",
+   "bytes": 480,
+   "sha256": "c805761da9abe990e44994d355d7bbeafdb90be44109d7d7276916e9272458e5"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/counters.json",
+   "bytes": 26909,
+   "sha256": "8a2ea898611072dac471df6cfe9714e5626665b4d5ccc38ccdb820a2fba94b22"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/events.jsonl.gz",
+   "bytes": 11308,
+   "sha256": "343bea6218dde0d23b5d6c0da57d822594c1a249bd368c3f52c0101057897c4a"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/ingress.json",
+   "bytes": 492,
+   "sha256": "92c7fe9262d947a0f69af11ae6b538be33a2b6b802454c8d1a7292731403cbe0"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/perfetto.json",
+   "bytes": 298068,
+   "sha256": "37189ab987aee62e90d497bc617f879a6d307ea06fa9d7f34c3590f74fa4ac33"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/simulation.log",
+   "bytes": 10519,
+   "sha256": "0c1d463772f419e5d4457e9dd4feae7873a3dcaa31d9a03bf982b962ca327909"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/summary.json",
+   "bytes": 5840,
+   "sha256": "9b7b18282a2474ebd55efde1260c81fafb99b71c96f3103e380d2f1dba75d449"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/tile_metrics.csv",
+   "bytes": 1900,
+   "sha256": "b349efc329979728cf07dbec6dd0c2212d11c0a044d77806475f447ee0338cf3"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/transactions.jsonl.gz",
+   "bytes": 7171,
+   "sha256": "ba66b5a1aaa46d79487616a971df8c1629e6d5e5c9cb5e68a020fd6c5c82d7a2"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_banked_circular_w2_steady/waveform.fst",
+   "bytes": 1189425,
+   "sha256": "518efaf4b08b5ae3a1681e1e04e65e8951df18e49a7c7bc46e03c5e5fe08365b"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/config.yaml",
+   "bytes": 480,
+   "sha256": "c805761da9abe990e44994d355d7bbeafdb90be44109d7d7276916e9272458e5"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/counters.json",
+   "bytes": 26922,
+   "sha256": "1f028083914c1a4f875f0453f3a825df2512d80c62b0510177d86562ad7f653d"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/events.jsonl.gz",
+   "bytes": 12080,
+   "sha256": "e67a4b7b53bdc39ec3a81ff239fb16cbe7cf4ebfff00db0fd3da9ad26c953cd2"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/ingress.json",
+   "bytes": 491,
+   "sha256": "a93f25c82295c208ea24f4897eb1c1348031daa6871689e138f68c1a1046b974"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/perfetto.json",
+   "bytes": 308309,
+   "sha256": "3a75be92b724cdd73ba507085f405476fbe2924c80a11ccf614c4bd1c5403f23"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/simulation.log",
+   "bytes": 10530,
+   "sha256": "73b3eeaa987a4bee1560a519d6ac81f270509299457a55ebceb22e5c700dce50"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/summary.json",
+   "bytes": 5847,
+   "sha256": "b830dbfdc46ea4a6b7af1168b6d535d140ea2b0b5479e7f04fdb800e85ae3d4c"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/tile_metrics.csv",
+   "bytes": 2515,
+   "sha256": "fea29aa1b58c5a91c38fd2fc4f00510a481f6cdd05c22ce65bb2a314fcee116e"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_C_credit_sender/transactions.jsonl.gz",
+   "bytes": 7592,
+   "sha256": "d41b0b567c458988ee73e0b930bb4131f22dd8c46de8acdcc92b2fe06ec63d45"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/config.yaml",
+   "bytes": 480,
+   "sha256": "2ec9e18c2b89e9c5ab8b5afe2d98ee9ef5ab158f79206ac73ba242a6163e5800"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/counters.json",
+   "bytes": 26909,
+   "sha256": "8a2ea898611072dac471df6cfe9714e5626665b4d5ccc38ccdb820a2fba94b22"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/events.jsonl.gz",
+   "bytes": 11308,
+   "sha256": "343bea6218dde0d23b5d6c0da57d822594c1a249bd368c3f52c0101057897c4a"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/ingress.json",
+   "bytes": 492,
+   "sha256": "0eee545865c63215fe2fb2f51e1380fb596f5ff2a7797906a4539f8cd295334a"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/perfetto.json",
+   "bytes": 298066,
+   "sha256": "4d839babe40a45231ec67ff121666fcc1562aba0e39be033ecc3f17bcbceacca"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/simulation.log",
+   "bytes": 10519,
+   "sha256": "4028c629dcfaa8706e9932562bb1f2e396beda337ad76b4e7b78485e9b0e8646"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/summary.json",
+   "bytes": 5840,
+   "sha256": "2ac092c22d31f049e9c16f3217dba30dfc7d19c0a78569f1fb08a85e01ab7095"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/tile_metrics.csv",
+   "bytes": 1900,
+   "sha256": "b349efc329979728cf07dbec6dd0c2212d11c0a044d77806475f447ee0338cf3"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/transactions.jsonl.gz",
+   "bytes": 7171,
+   "sha256": "ba66b5a1aaa46d79487616a971df8c1629e6d5e5c9cb5e68a020fd6c5c82d7a2"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_D_per_lane_skid_w2_steady/waveform.fst",
+   "bytes": 1189777,
+   "sha256": "fc1db4e272c06ee1829d63984e1d100c9a80c0f1c560ddd92b9d6e0f49d23e12"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/config.yaml",
+   "bytes": 480,
+   "sha256": "c73c88ec9728b23c46b7a4e565d4699748106497ad9bbd34206a8d07d72be05c"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/counters.json",
+   "bytes": 26896,
+   "sha256": "ba1a4b6414f8d4ce842fbfb52d10b37868df8485973d4bac20d8438636dfbaea"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/events.jsonl.gz",
+   "bytes": 11078,
+   "sha256": "3acc3e0a870d248ce0a1cd4b53b57673d309f0d61b6b12b9990b155b8095b438"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/ingress.json",
+   "bytes": 497,
+   "sha256": "0ccd51a08d142441d4add195c8ec32ea7d205d8574a71ac694617076124d7c56"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/perfetto.json",
+   "bytes": 317896,
+   "sha256": "16fd050af40e11b726b2d1bfe1e75b41c448dac0cf927f26cc20f785fe696eec"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/simulation.log",
+   "bytes": 10511,
+   "sha256": "e7fe2e8bb6d804b24041aa0b04187a130ac0b1594fd911ff8abe95b8cba77d39"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/summary.json",
+   "bytes": 5827,
+   "sha256": "1c2c995fc72d933e976301f8ca66304ed48372bd290682d3f2775119047fd0f7"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/tile_metrics.csv",
+   "bytes": 1917,
+   "sha256": "90eaf9dd699a915be017be4aca8b08e9021c9942455cab107fdb5abab6574922"
+  },
+  {
+   "path": "results/pe1_2/traces/r8_E_limited_rotation_w1_steady/transactions.jsonl.gz",
+   "bytes": 7043,
+   "sha256": "5c8ceb95242ee7d6b226eb13f609c71ce59f16df1e4284af53fcb9df6db5383f"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/config.yaml",
+   "bytes": 2087,
+   "sha256": "5c042eea5d0b9eec8b39185c87c8b0f49e3677ff61723260cffc9c5f7af91637"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/counters.json",
+   "bytes": 29096,
+   "sha256": "45190b6d2c45efe271cedf77e76af991f76a1f6722ece1b873b85f068a7610c0"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/events.jsonl.gz",
+   "bytes": 97076,
+   "sha256": "42099258bf7a1f814a85d4248cb229c6c2bf1bc916b1eb65e91266224f10bc95"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/ingress.json",
+   "bytes": 495,
+   "sha256": "46c9c66bef0863ea7c79d5a860cdf73111508bbe9230314ee58b793966fcb444"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/perfetto.json",
+   "bytes": 2239858,
+   "sha256": "3410acdeee409815edf989fd5d5f007929ce90b0b9e06b211abdecbb89307020"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/simulation.log",
+   "bytes": 11352,
+   "sha256": "a27a74fda606d7d5dcdfe6e20c3893c74beb23ce1f984c86b99cd3a501c29d60"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/summary.json",
+   "bytes": 6145,
+   "sha256": "414bf98e4d417e484cde49caab293761437ac82d099341d1120bc4484cee45b0"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/tile_metrics.csv",
+   "bytes": 4510,
+   "sha256": "0dc75e7493b3c7398701a07b96eea660ec93c8ab920862a0747a3e1964b8f856"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_A_reference_fifo_b8_w4_steady/transactions.jsonl.gz",
+   "bytes": 64191,
+   "sha256": "317aeba1cc28235b2b0cffa4bf8d35e982d483f7379e8907eba9156c9ad703f5"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/config.yaml",
+   "bytes": 485,
+   "sha256": "3e9cb19a208899dc6efba90437d2814149e58e483c5531e6cbe2e72f996eb95e"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/counters.json",
+   "bytes": 29096,
+   "sha256": "45190b6d2c45efe271cedf77e76af991f76a1f6722ece1b873b85f068a7610c0"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/events.jsonl.gz",
+   "bytes": 97076,
+   "sha256": "42099258bf7a1f814a85d4248cb229c6c2bf1bc916b1eb65e91266224f10bc95"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/ingress.json",
+   "bytes": 495,
+   "sha256": "458974849b8d87ba13f16bc23ef6ea40f46880ce123465fc2b18b692bd3a948d"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/perfetto.json",
+   "bytes": 2239859,
+   "sha256": "245611b1724845f3fe9c63980820ea6cebd55c6a994ae93cc2786517df255be6"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/simulation.log",
+   "bytes": 11365,
+   "sha256": "62023f5fabd8dc54420992267856f322ea5c7b6e146bc818a5d665e0573b40e6"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/summary.json",
+   "bytes": 6145,
+   "sha256": "985b328bf64063bd35df674ee62474c1f0fdeb1bb093dd5f9458977bacde3318"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/tile_metrics.csv",
+   "bytes": 4510,
+   "sha256": "0dc75e7493b3c7398701a07b96eea660ec93c8ab920862a0747a3e1964b8f856"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_C_banked_circular_b8_w4_steady/transactions.jsonl.gz",
+   "bytes": 64191,
+   "sha256": "317aeba1cc28235b2b0cffa4bf8d35e982d483f7379e8907eba9156c9ad703f5"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/config.yaml",
+   "bytes": 486,
+   "sha256": "c680e99d30162c3d504da5799a7601313aee771709317daf5527ba46add64b22"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/counters.json",
+   "bytes": 27120,
+   "sha256": "ef5dfe351059be039d7d70ec063786836aabf2f3468406ace84b3887da2a2137"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/events.jsonl.gz",
+   "bytes": 96825,
+   "sha256": "6e1f30657e38d07f9f8fd4bbb4216d6c1f0f89bb135b3ddfdd93305de8787d8c"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/ingress.json",
+   "bytes": 497,
+   "sha256": "9c13755a4855e4fa37960eb7170a26b3a3e40307e882e288b2369a5dee9e6fd2"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/perfetto.json",
+   "bytes": 3360553,
+   "sha256": "14c5d982fc636dd93171dc0e8a0d34db71b449fa191f09994347b1e8cd8f5be9"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/simulation.log",
+   "bytes": 10760,
+   "sha256": "0046f0aa833d0c27ff3ee7a2a2c4afc671da8991e087d264eeb6d211928b0afa"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/summary.json",
+   "bytes": 5936,
+   "sha256": "a4362b76139f9a409f9aba4a203807d4b34039d183c01f2d77692c35178e9a0e"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/tile_metrics.csv",
+   "bytes": 5116,
+   "sha256": "aed4d59816184cd44768d75c308760a99ddec029259c398cb616f25f98c67251"
+  },
+  {
+   "path": "results/pe1_2/traces/t64_D_per_lane_skid_b4_w1_gated/transactions.jsonl.gz",
+   "bytes": 65394,
+   "sha256": "d2740bdbfab379356a670145bd3371e65305eaa8295660e5edf0da4ce8113ed0"
+  },
+  {
+   "path": "results/pe1_2/unit.json",
+   "bytes": 87977,
+   "sha256": "039afeefd51c3948c9c25dae2649589c134bbfc695b9e0d518df1b146ef693a5"
+  },
+  {
+   "path": "results/pe1_2/verilator_5_020.json",
+   "bytes": 358,
+   "sha256": "5c8d2514d9768d94c9ce119df1b99662e846df3dd25a04d6ba2e30828ad99581"
+  }
+ ]
+}

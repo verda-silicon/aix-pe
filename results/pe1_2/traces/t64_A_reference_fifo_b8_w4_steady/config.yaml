@@ -1,0 +1,50 @@
+# Target-scale PE development point. CANDIDATES, not a frozen specification (aix-arch docs/38 freezes none of them).
+# The rtl section is what the RTL of this repository is built with; the architecture section records parameters that no RTL
+# here implements, each with the evidence class of its value (docs/04_configuration.md lists the discrepancies with the
+# historical analytical models).
+schema: aix-pe-config/1
+name: pe
+purpose: target-scale PE development
+rtl:
+  R: 64           # 64 x 64 array; SPLIT = 2 x (32 x 64)
+  C: 64
+  KMAX: 128       # candidate
+  NC: 2           # double-buffered operand contexts
+  F: 4            # result FIFO rows, candidate
+  NP: 1
+  BW: 128         # matrix feeder 256 B / cycle, candidate
+  PF: 2
+  BWR: 2
+  TOPO: 0
+  DENSE: 0
+  L0NB: 8         # 4 or 8; 8 is the default recommended by phase 5.2.4e.1
+  L0WB: 64        # 64-byte bank words
+  L0DEPTH: 512    # 8 x 64 B x 512 = 256 KiB
+  L0RLAT: 1       # 1 or 2
+  L0TP: 1         # 1R1W
+  L0MAP: 0
+  L0RB: 6
+  L0ARB: 0
+  L0ACC: 1
+  L0FIX: 0
+  L0MASKG: 1
+  L0RDW: 0
+  L0RARB: 0
+  L0RBND: 8
+  L0WARB: 4       # priority levels; W3 = result > critical vector > DMA > independent vector, with the bound below
+  L0WBND: 16      # bounded-wait threshold, candidate
+  L0WFIX: 0
+  NCB: 1          # single converter
+  CARB: 1         # sticky
+  DMA: 1
+  GVU: 1          # the synthetic client; not a vector unit
+  INGQ: 16        # 16 words x 64 B = 1 KiB ingress buffer, candidate
+  INGNI: 4        # DMA interface up to 4 words = 256 B / cycle
+architecture:
+  target_clock_ghz: 1.5              # ASSUMPTION: no timing closure exists for any block
+  l1_capacity_bytes: 1048576         # ASSUMPTION, provisional; no L1 RTL
+  gvu_lanes: 16                      # PROPOSED: 16 or 32; no vector unit RTL
+  programmable_epilogue: future      # PROPOSED
+  persistent_k_blocking: future      # PROPOSED
+  write_policy: W3                   # RTL-SIMULATED candidate (run levels prw 0, pgc 1, pdm 2, pgi 3)
+  dma_link_bytes_per_cycle: 256      # ANALYTICAL: a width, not a sustained rate (aix-arch docs/59)

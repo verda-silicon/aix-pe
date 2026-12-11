@@ -522,6 +522,19 @@ def pe11_descriptor():
 
 
 GEN = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("J", "C", "J11", "table", "n", "main")}
+_PE12 = {}
+
+
+def _pe12(key):
+    def f():
+        if not _PE12:
+            import pe1_2_report as RP
+            _PE12.update(RP.sections()[1])
+        return _PE12[key]
+    return f
+
+
+GEN.update({"pe12_" + k: _pe12(k) for k in ("acceptance", "pareto", "legal", "legal_runs", "screening", "reduced", "reduced_width", "target", "target_width", "synth64", "synth8", "formal", "bugs", "differential", "protocol", "regression", "traces")})      # PE-1.2: the tables of results/pe1_2/analysis.md
 
 
 def main():

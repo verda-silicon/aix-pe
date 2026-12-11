@@ -3,9 +3,11 @@
 Implementation, simulation, verification, profiling and synthesis of the AIX v2 Processing Element (PE).
 Architecture research stays in `verda-silicon/aix-arch`; this repository starts from its validated RTL.
 
-**Status: phase PE-1.1** - memory interface contract and engineering closure, on top of PE-0 (repository bootstrap and baseline
-reproduction; tag `pe0-baseline`). No RTL module has been changed since the import. PE-1.1: [docs/20](docs/20_pe1_1_engineering_closure.md),
-`results/pe1_1/report.html`. There is no complete PE
+**Status: phase PE-1.2** - DMA ingress organisation DSE ([docs/22](docs/22_pe1_2_ingress_dse.md), `results/pe1_2/report.html`): four
+candidate organisations of the ingress buffer as RTL beside the unchanged reference, compared under the PE-1.1 contract; a recommendation
+for architecture review, nothing selected or frozen. On top of PE-1.1 (memory interface contract and engineering closure,
+[docs/20](docs/20_pe1_1_engineering_closure.md), `results/pe1_1/report.html`, tag `pe1_1-baseline`) and PE-0 (repository bootstrap and
+baseline reproduction, tag `pe0-baseline`). No imported RTL module has been changed. There is no complete PE
 here: there is the matrix / L0 subsystem of aix-arch phase 5.2.4e.1 (`rtl/matrix_subsystem_top.sv`) and the phase-4 minimum PE
 (`rtl/pe_top.v`), each validated in simulation, not integrated with each other. L1, a vector unit, a programmable epilogue, a command
 processor and a NoC port do not exist ([docs/11](docs/11_known_limitations.md)).
@@ -98,6 +100,7 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [18 Protocol verification](docs/18_protocol_verification.md) | monitors, protocol scenarios in two benches, formal coverage |
 | [19 Critical-path analysis](docs/19_critical_path_analysis.md) | attribution of the longest paths, timing-risk register |
 | [20 PE-1.1 engineering closure](docs/20_pe1_1_engineering_closure.md) | acceptance, baseline, the three closures, regression |
-| [21 PE-1.2 experiment plan](docs/21_pe1_2_experiment_plan.md) | DMA ingress candidates and how they will be compared (not started) |
+| [21 PE-1.2 experiment plan](docs/21_pe1_2_experiment_plan.md) | DMA ingress candidates and how they are compared (the plan PE-1.2 followed) |
+| [22 PE-1.2 ingress organisation DSE](docs/22_pe1_2_ingress_dse.md) | five organisations as RTL, contract-legal baseline, Pareto comparison, recommendation for review (nothing frozen) |
 
 This repository is private.

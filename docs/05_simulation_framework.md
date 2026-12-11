@@ -59,7 +59,7 @@ is `step()` (reads the ports, writes `nx`), then `edge()` (`clk = 1; eval; input
 
 <!-- GEN:cpp_command -->
 ```bash
-verilator --cc --exe --build --trace-fst --top-module matrix_subsystem_top -DPE_SIM_PROBES --unroll-count 4096 --unroll-stmts 1000000 -GR=16 -GC=16 -GKMAX=128 -GNC=2 -GF=4 -GNP=1 -GBW=32 -GPF=2 -GBWR=2 -GTOPO=0 -GDENSE=0 -GL0NB=4 -GL0WB=16 -GL0DEPTH=256 -GL0RLAT=1 -GL0TP=1 -GL0MAP=0 -GL0RB=6 -GL0ARB=0 -GL0ACC=1 -GL0FIX=0 -GL0MASKG=1 -GL0RDW=0 -GL0RARB=0 -GL0RBND=8 -GL0WARB=0 -GL0WBND=0 -GL0WFIX=0 -GNCB=1 -GCARB=0 -GDMA=1 -GGVU=1 -GINGQ=0 -GINGNI=16 -GRW=5 -GCW=5 -GKW=8 -GFW=3 -GTW=10 -f rtl/files.f sim/cpp/pe_sim.cpp -CFLAGS '-std=c++17 -Isim/include -I<gen>' -o pe_sim
+verilator --cc --exe --build --trace-fst --top-module matrix_subsystem_top -DPE_SIM_PROBES --unroll-count 4096 --unroll-stmts 1000000 -GR=16 -GC=16 -GKMAX=128 -GNC=2 -GF=4 -GNP=1 -GBW=32 -GPF=2 -GBWR=2 -GTOPO=0 -GDENSE=0 -GL0NB=4 -GL0WB=16 -GL0DEPTH=256 -GL0RLAT=1 -GL0TP=1 -GL0MAP=0 -GL0RB=6 -GL0ARB=0 -GL0ACC=1 -GL0FIX=0 -GL0MASKG=1 -GL0RDW=0 -GL0RARB=0 -GL0RBND=8 -GL0WARB=0 -GL0WBND=0 -GL0WFIX=0 -GNCB=1 -GCARB=0 -GDMA=1 -GGVU=1 -GINGQ=0 -GINGNI=16 -GINGORG=0 -GRW=5 -GCW=5 -GKW=8 -GFW=3 -GTW=10 -f rtl/files.f sim/cpp/pe_sim.cpp -CFLAGS '-std=c++17 -Isim/include -I<gen>' -o pe_sim
 ```
 <!-- /GEN -->
 

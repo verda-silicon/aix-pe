@@ -1,0 +1,15 @@
+{
+"evidence": "RTL-SIMULATED",
+"note": "ingress measurements of the C++ harness (INGS lines): latency of every word from acceptance to the DMA's take, head-of-line cycles, padding",
+"organisation": 4.0,
+"capacity_words": 16.0,
+"latency_mean_cycles": 1.4766,
+"latency_max_cycles": 6.0,
+"words": 896.0,
+"head_of_line_cycles": 117.0,
+"head_of_line_cycles_reader_took_all": 62.0,
+"padding_word_cycles": 1323.0,
+"presented_words_sum": 1060.0,
+"observed_cycles": 963.0,
+"sender_held_offer_cycles": 0.0
+}

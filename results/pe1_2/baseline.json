@@ -1,0 +1,19 @@
+{
+ "baseline_tag": "pe1_1-baseline",
+ "baseline_commit": "07f34d173175c0389b2055d03cad5f6adfa17518",
+ "pe0_tag_commit": "0ef323f9bb40dfaa3c26fea5b1be406af7a636c7",
+ "head": "338c871b2c305f8ab9a8fe60882c625d1c1a6516",
+ "historical_result_files_changed": [],
+ "historical_results_unchanged": true,
+ "rtl_files_modified_since_baseline": [
+  "rtl/files.f",
+  "rtl/matrix_subsystem_top.sv"
+ ],
+ "rtl_files_added_since_baseline": [
+  "rtl/dma/l0_ingress_framed.v",
+  "rtl/dma/l0_ingress_lanes.v",
+  "rtl/dma/l0_ingress_sel.v"
+ ],
+ "imported_files_differing_from_provenance": [],
+ "note": "rtl/matrix_subsystem_top.sv (the wiring top of this repository, not imported RTL) instantiates the ingress buffer through rtl/dma/l0_ingress_sel.v; with INGORG = 0 that is rtl/dma/l0_ingress.v itself, unchanged. No imported RTL file is modified."
+}

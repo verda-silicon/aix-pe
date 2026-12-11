@@ -1,0 +1,10 @@
+{
+ "verified": true,
+ "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+ "reduced_ci": "120 points, 0 differ from results/pe1_2/reduced.csv or fail []",
+ "unit_runs": 340,
+ "unit_traces_identical": 340,
+ "protocol_runs": 160,
+ "protocol_rows_identical": 160,
+ "note": "compared with the committed results of the development Verilator version"
+}

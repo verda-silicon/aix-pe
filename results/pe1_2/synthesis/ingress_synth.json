@@ -1,0 +1,3974 @@
+{
+ "jobs": {
+  "ingress_A_q16_wb8": {
+   "job": "ingress_A_q16_wb8",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 16 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 17499,
+   "inv": 2662,
+   "ff": 1037,
+   "other": 0,
+   "depth_nand2": 36,
+   "ge_high": 24986,
+   "ge_low": 16718,
+   "runtime_s": 1.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 13,
+   "ge_high_logic": 19354,
+   "ge_low_logic": 12110,
+   "input_bits": 267,
+   "output_bits": 272,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 1024,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$271 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 32,
+    "register_bits": 13,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 36,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 36
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 8
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 16
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 14,
+     "reader_count": 7,
+     "registers": 35
+    }
+   },
+   "port_depths_max": 36,
+   "organisation": "A",
+   "slots": 16,
+   "word_bytes": 8,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_A_q4_wb8": {
+   "job": "ingress_A_q4_wb8",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 4 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 4,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 3991,
+   "inv": 669,
+   "ff": 263,
+   "other": 0,
+   "depth_nand2": 32,
+   "ge_high": 5886,
+   "ge_low": 3958,
+   "runtime_s": 0.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 256
+   },
+   "ff_logic": 7,
+   "ge_high_logic": 4478,
+   "ge_low_logic": 2806,
+   "input_bits": 267,
+   "output_bits": 268,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 256,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "i_count",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 6
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 10,
+     "startpoint": "rp",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "memory read": 5
+     },
+     "wide_multiplexers": [],
+     "operators": 2
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 5,
+     "startpoint": "wp",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$274 (ADDR)",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5
+     },
+     "wide_multiplexers": [],
+     "operators": 1
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 31,
+    "register_bits": 7,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 36
+   },
+   "gate_path": {
+    "depth_nand2": 32,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 32
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 12
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 7,
+     "reader_count": 3,
+     "registers": 29
+    }
+   },
+   "port_depths_max": 32,
+   "organisation": "A",
+   "slots": 4,
+   "word_bytes": 8,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_B_q16_wb8": {
+   "job": "ingress_B_q16_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 16 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 14997,
+   "inv": 3137,
+   "ff": 1051,
+   "other": 0,
+   "depth_nand2": 38,
+   "ge_high": 22879,
+   "ge_low": 15416,
+   "runtime_s": 1.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 27,
+   "ge_high_logic": 17247,
+   "ge_low_logic": 10808,
+   "input_bits": 267,
+   "output_bits": 272,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 1036,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 35,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 44,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 16,
+      "arithmetic": 22,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 38,
+     "startpoint": "rf",
+     "endpoint": "ho",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 5,
+      "arithmetic": 25,
+      "multiplexer": 6,
+      "reduction / compare": 2
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 15,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 38,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 12,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 31
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 22
+    },
+    "registers": {
+     "link_take": 9,
+     "reader_data": 36,
+     "reader_count": 20,
+     "registers": 38
+    }
+   },
+   "port_depths_max": 38,
+   "organisation": "B",
+   "slots": 16,
+   "word_bytes": 8,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_B_q8_wb8": {
+   "job": "ingress_B_q8_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 8 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 8,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 7242,
+   "inv": 1968,
+   "ff": 529,
+   "other": 0,
+   "depth_nand2": 31,
+   "ge_high": 11470,
+   "ge_low": 7731,
+   "runtime_s": 0.9,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 512
+   },
+   "ff_logic": 17,
+   "ge_high_logic": 8654,
+   "ge_low_logic": 5427,
+   "input_bits": 267,
+   "output_bits": 270,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 518,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 42,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 37,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 10,
+      "arithmetic": 21,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "rf",
+     "endpoint": "ho",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 3,
+      "arithmetic": 25,
+      "multiplexer": 6,
+      "reduction / compare": 2
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 19,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 13,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 11,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 42
+   },
+   "gate_path": {
+    "depth_nand2": 31,
+    "startpoint": "rf",
+    "endpoint": "nfr [0]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 12,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 28
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 19
+    },
+    "registers": {
+     "link_take": 6,
+     "reader_data": 30,
+     "reader_count": 17,
+     "registers": 31
+    }
+   },
+   "port_depths_max": 31,
+   "organisation": "B",
+   "slots": 8,
+   "word_bytes": 8,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_B_q64_wb8": {
+   "job": "ingress_B_q64_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 64 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 64,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 60771,
+   "inv": 11578,
+   "ff": 4167,
+   "other": 0,
+   "depth_nand2": 48,
+   "ge_high": 91447,
+   "ge_low": 61582,
+   "runtime_s": 4.9,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 71,
+   "ge_high_logic": 68919,
+   "ge_low_logic": 43150,
+   "input_bits": 267,
+   "output_bits": 276,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 4144,
+   "paths": {
+    "register-to-output": {
+     "estimated_depth_nand2": 60,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 28,
+      "arithmetic": 26,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 60,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 51,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 23,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 60
+   },
+   "gate_path": {
+    "depth_nand2": 48,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 11,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 33
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 26
+    },
+    "registers": {
+     "link_take": 13,
+     "reader_data": 47,
+     "reader_count": 26,
+     "registers": 48
+    }
+   },
+   "port_depths_max": 48,
+   "organisation": "B",
+   "slots": 64,
+   "word_bytes": 8,
+   "capacity_class": "guaranteed_16",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_C_q16_wb8": {
+   "job": "ingress_C_q16_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 16 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 6128,
+   "inv": 838,
+   "ff": 1049,
+   "other": 0,
+   "depth_nand2": 37,
+   "ge_high": 12459,
+   "ge_low": 8901,
+   "runtime_s": 1.0,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 25,
+   "ge_high_logic": 6827,
+   "ge_low_logic": 4293,
+   "input_bits": 267,
+   "output_bits": 272,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 1024,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 93,
+    "register_bits": 25,
+    "operators": {
+     "$eq": 20,
+     "$add": 14,
+     "$mux": 11,
+     "$lt": 10,
+     "$sub": 8,
+     "$adffe": 8,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$adff": 3,
+     "$not": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 37,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 37
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 15
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 16,
+     "reader_count": 7,
+     "registers": 34
+    }
+   },
+   "port_depths_max": 37,
+   "organisation": "C",
+   "slots": 16,
+   "word_bytes": 8,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_C_q4_wb8": {
+   "job": "ingress_C_q4_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 4 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 4,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 3734,
+   "inv": 1889,
+   "ff": 263,
+   "other": 0,
+   "depth_nand2": 32,
+   "ge_high": 6446,
+   "ge_low": 4308,
+   "runtime_s": 0.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 256
+   },
+   "ff_logic": 7,
+   "ge_high_logic": 5038,
+   "ge_low_logic": 3156,
+   "input_bits": 267,
+   "output_bits": 268,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 256,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "i_count",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 6
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 26,
+     "startpoint": "wl",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$288 (DATA)",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "variable shift": 21
+     },
+     "wide_multiplexers": [],
+     "operators": 2
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 16,
+     "startpoint": "rl",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "reduction / compare": 5,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 52,
+    "register_bits": 7,
+    "operators": {
+     "$eq": 12,
+     "$lt": 6,
+     "$add": 6,
+     "$sub": 5,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 36
+   },
+   "gate_path": {
+    "depth_nand2": 32,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 32
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 12
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 15,
+     "reader_count": 3,
+     "registers": 29
+    }
+   },
+   "port_depths_max": 32,
+   "organisation": "C",
+   "slots": 4,
+   "word_bytes": 8,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_D_q16_wb8": {
+   "job": "ingress_D_q16_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation D: 16 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "STYLE": 1,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 6244,
+   "inv": 2055,
+   "ff": 1045,
+   "other": 0,
+   "depth_nand2": 40,
+   "ge_high": 13368,
+   "ge_low": 9466,
+   "runtime_s": 1.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 21,
+   "ge_high_logic": 7736,
+   "ge_low_logic": 4858,
+   "input_bits": 267,
+   "output_bits": 272,
+   "ports": 11,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 141,
+    "register_bits": 1045,
+    "operators": {
+     "$eq": 24,
+     "$sub": 16,
+     "$logic_and": 16,
+     "$dffe": 16,
+     "$mux": 15,
+     "$reduce_bool": 12,
+     "$lt": 10,
+     "$add": 10,
+     "$adff": 7,
+     "$logic_not": 5,
+     "$shiftx": 4,
+     "$pmux": 4,
+     "$not": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 40,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "lc[2] [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 40
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 22
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 15,
+     "reader_count": 7,
+     "registers": 37
+    }
+   },
+   "port_depths_max": 40,
+   "organisation": "D",
+   "slots": 16,
+   "word_bytes": 8,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 lanes of shift registers: registers only"
+  },
+  "ingress_D_q8_wb8": {
+   "job": "ingress_D_q8_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation D: 8 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 8,
+    "NI": 4,
+    "STYLE": 1,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 4604,
+   "inv": 1958,
+   "ff": 528,
+   "other": 0,
+   "depth_nand2": 34,
+   "ge_high": 8820,
+   "ge_low": 6073,
+   "runtime_s": 0.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 512
+   },
+   "ff_logic": 16,
+   "ge_high_logic": 6004,
+   "ge_low_logic": 3769,
+   "input_bits": 267,
+   "output_bits": 270,
+   "ports": 11,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 43,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 40,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 21,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 18,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 101,
+    "register_bits": 528,
+    "operators": {
+     "$sub": 16,
+     "$eq": 16,
+     "$lt": 10,
+     "$add": 10,
+     "$logic_and": 8,
+     "$dffe": 8,
+     "$mux": 7,
+     "$adff": 7,
+     "$logic_not": 5,
+     "$shiftx": 4,
+     "$reduce_bool": 4,
+     "$pmux": 4,
+     "$not": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 43
+   },
+   "gate_path": {
+    "depth_nand2": 34,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 34
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 21
+    },
+    "registers": {
+     "link_take": 14,
+     "reader_data": 16,
+     "reader_count": 5,
+     "registers": 30
+    }
+   },
+   "port_depths_max": 34,
+   "organisation": "D",
+   "slots": 8,
+   "word_bytes": 8,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "4 lanes of shift registers: registers only"
+  },
+  "ingress_E_q16_wb8": {
+   "job": "ingress_E_q16_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 16 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 15167,
+   "inv": 3501,
+   "ff": 1057,
+   "other": 0,
+   "depth_nand2": 43,
+   "ge_high": 23326,
+   "ge_low": 15702,
+   "runtime_s": 1.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 33,
+   "ge_high_logic": 17694,
+   "ge_low_logic": 11094,
+   "input_bits": 267,
+   "output_bits": 272,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 1040,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 52,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 43,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 40,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 18,
+      "arithmetic": 16,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 17,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 52
+   },
+   "gate_path": {
+    "depth_nand2": 43,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 40
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 29
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 35,
+     "reader_count": 23,
+     "registers": 43
+    }
+   },
+   "port_depths_max": 43,
+   "organisation": "E",
+   "slots": 16,
+   "word_bytes": 8,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  },
+  "ingress_E_q8_wb8": {
+   "job": "ingress_E_q8_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 8 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 8,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 7286,
+   "inv": 1602,
+   "ff": 533,
+   "other": 0,
+   "depth_nand2": 39,
+   "ge_high": 11291,
+   "ge_low": 7623,
+   "runtime_s": 1.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 512
+   },
+   "ff_logic": 21,
+   "ge_high_logic": 8475,
+   "ge_low_logic": 5319,
+   "input_bits": 267,
+   "output_bits": 270,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 520,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 48,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 36,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 32,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 12,
+      "arithmetic": 14,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 32,
+     "startpoint": "rf",
+     "endpoint": "rf",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 5,
+      "arithmetic": 12,
+      "multiplexer": 6,
+      "reduction / compare": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 19,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 13,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 13,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 48
+   },
+   "gate_path": {
+    "depth_nand2": 39,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "nfr [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 17,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 39
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 27
+    },
+    "registers": {
+     "link_take": 13,
+     "reader_data": 30,
+     "reader_count": 21,
+     "registers": 39
+    }
+   },
+   "port_depths_max": 39,
+   "organisation": "E",
+   "slots": 8,
+   "word_bytes": 8,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  },
+  "ingress_E_q32_wb8": {
+   "job": "ingress_E_q32_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 32 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 32,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 30853,
+   "inv": 6805,
+   "ff": 2101,
+   "other": 0,
+   "depth_nand2": 48,
+   "ge_high": 46968,
+   "ge_low": 31587,
+   "runtime_s": 2.9,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 53,
+   "ge_high_logic": 35704,
+   "ge_low_logic": 22371,
+   "input_bits": 267,
+   "output_bits": 274,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 2080,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 59,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 50,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 48,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 24,
+      "arithmetic": 18,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 21,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 59
+   },
+   "gate_path": {
+    "depth_nand2": 48,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 42
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 33
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 38,
+     "reader_count": 24,
+     "registers": 48
+    }
+   },
+   "port_depths_max": 48,
+   "organisation": "E",
+   "slots": 32,
+   "word_bytes": 8,
+   "capacity_class": "guaranteed_16",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  },
+  "ingress_A_q16_wb64": {
+   "job": "ingress_A_q16_wb64",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 16 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 137562,
+   "inv": 15131,
+   "ff": 8205,
+   "other": 0,
+   "depth_nand2": 38,
+   "ge_high": 192827,
+   "ge_low": 129235,
+   "runtime_s": 7.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 13,
+   "ge_high_logic": 147771,
+   "ge_low_logic": 92371,
+   "input_bits": 2059,
+   "output_bits": 2064,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 8192,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$271 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 32,
+    "register_bits": 13,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 38,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 38
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 16
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 14,
+     "reader_count": 7,
+     "registers": 35
+    }
+   },
+   "port_depths_max": 38,
+   "organisation": "A",
+   "slots": 16,
+   "word_bytes": 64,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_A_q4_wb64": {
+   "job": "ingress_A_q4_wb64",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 4 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 4,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 30871,
+   "inv": 4697,
+   "ff": 2055,
+   "other": 0,
+   "depth_nand2": 32,
+   "ge_high": 45320,
+   "ge_low": 30509,
+   "runtime_s": 1.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 7,
+   "ge_high_logic": 34056,
+   "ge_low_logic": 21293,
+   "input_bits": 2059,
+   "output_bits": 2060,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 2048,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "i_count",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 6
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 10,
+     "startpoint": "rp",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "memory read": 5
+     },
+     "wide_multiplexers": [],
+     "operators": 2
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 5,
+     "startpoint": "wp",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$274 (ADDR)",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5
+     },
+     "wide_multiplexers": [],
+     "operators": 1
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 31,
+    "register_bits": 7,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 36
+   },
+   "gate_path": {
+    "depth_nand2": 32,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 32
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 12
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 7,
+     "reader_count": 3,
+     "registers": 29
+    }
+   },
+   "port_depths_max": 32,
+   "organisation": "A",
+   "slots": 4,
+   "word_bytes": 64,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_A_q8_wb8": {
+   "job": "ingress_A_q8_wb8",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 8 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 8,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 8420,
+   "inv": 1562,
+   "ff": 522,
+   "other": 0,
+   "depth_nand2": 36,
+   "ge_high": 12338,
+   "ge_low": 8266,
+   "runtime_s": 0.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 512
+   },
+   "ff_logic": 10,
+   "ge_high_logic": 9522,
+   "ge_low_logic": 5962,
+   "input_bits": 267,
+   "output_bits": 270,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 512,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 43,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 40,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 21,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 18,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$271 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 32,
+    "register_bits": 10,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 43
+   },
+   "gate_path": {
+    "depth_nand2": 36,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 36
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 8
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 14
+    },
+    "registers": {
+     "link_take": 16,
+     "reader_data": 11,
+     "reader_count": 5,
+     "registers": 32
+    }
+   },
+   "port_depths_max": 36,
+   "organisation": "A",
+   "slots": 8,
+   "word_bytes": 8,
+   "capacity_class": "nominal_8",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_A_q32_wb8": {
+   "job": "ingress_A_q32_wb8",
+   "top": "l0_ingress",
+   "what": "ingress organisation A: 32 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 32,
+    "NI": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 35616,
+   "inv": 5077,
+   "ff": 2064,
+   "other": 0,
+   "depth_nand2": 39,
+   "ge_high": 50370,
+   "ge_low": 33674,
+   "runtime_s": 10.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 16,
+   "ge_high_logic": 39106,
+   "ge_low_logic": 24458,
+   "input_bits": 267,
+   "output_bits": 274,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 2048,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 54,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 51,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 25,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 22,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$271 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 32,
+    "register_bits": 16,
+    "operators": {
+     "$add": 9,
+     "$lt": 6,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$sub": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 54
+   },
+   "gate_path": {
+    "depth_nand2": 39,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [5]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 19,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 39
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 8
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 18
+    },
+    "registers": {
+     "link_take": 16,
+     "reader_data": 20,
+     "reader_count": 7,
+     "registers": 36
+    }
+   },
+   "port_depths_max": 39,
+   "organisation": "A",
+   "slots": 32,
+   "word_bytes": 8,
+   "capacity_class": "nominal_32",
+   "payload_organisation": "one array, 4 writes and 4 reads per cycle at rotating positions: registers, or a 4W4R memory"
+  },
+  "ingress_B_q16_wb64": {
+   "job": "ingress_B_q16_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 16 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 16,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 116692,
+   "inv": 25696,
+   "ff": 8219,
+   "other": 0,
+   "depth_nand2": 38,
+   "ge_high": 179113,
+   "ge_low": 120678,
+   "runtime_s": 25.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 27,
+   "ge_high_logic": 134057,
+   "ge_low_logic": 83814,
+   "input_bits": 2059,
+   "output_bits": 2064,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 8204,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 35,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 44,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 16,
+      "arithmetic": 22,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 38,
+     "startpoint": "rf",
+     "endpoint": "ho",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 5,
+      "arithmetic": 25,
+      "multiplexer": 6,
+      "reduction / compare": 2
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 15,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 38,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 12,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 31
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 22
+    },
+    "registers": {
+     "link_take": 9,
+     "reader_data": 36,
+     "reader_count": 20,
+     "registers": 38
+    }
+   },
+   "port_depths_max": 38,
+   "organisation": "B",
+   "slots": 16,
+   "word_bytes": 64,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_B_q8_wb64": {
+   "job": "ingress_B_q8_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 8 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 8,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 55784,
+   "inv": 15867,
+   "ff": 4113,
+   "other": 0,
+   "depth_nand2": 31,
+   "ge_high": 89036,
+   "ge_low": 60018,
+   "runtime_s": 4.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 17,
+   "ge_high_logic": 66508,
+   "ge_low_logic": 41586,
+   "input_bits": 2059,
+   "output_bits": 2062,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 4102,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 42,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 37,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 10,
+      "arithmetic": 21,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "rf",
+     "endpoint": "ho",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "memory read": 3,
+      "arithmetic": 25,
+      "multiplexer": 6,
+      "reduction / compare": 2
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 19,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 13,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 11,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 42
+   },
+   "gate_path": {
+    "depth_nand2": 31,
+    "startpoint": "rf",
+    "endpoint": "nfr [1]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 12,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 28
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 19
+    },
+    "registers": {
+     "link_take": 6,
+     "reader_data": 30,
+     "reader_count": 17,
+     "registers": 31
+    }
+   },
+   "port_depths_max": 31,
+   "organisation": "B",
+   "slots": 8,
+   "word_bytes": 64,
+   "capacity_class": "native_minimal+nominal_8",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_B_q64_wb64": {
+   "job": "ingress_B_q64_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 64 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 64,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 479653,
+   "inv": 100884,
+   "ff": 32839,
+   "other": 0,
+   "depth_nand2": 48,
+   "ge_high": 727860,
+   "ge_low": 489804,
+   "runtime_s": 57.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 32768
+   },
+   "ff_logic": 71,
+   "ge_high_logic": 547636,
+   "ge_low_logic": 342348,
+   "input_bits": 2059,
+   "output_bits": 2068,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 32816,
+   "paths": {
+    "register-to-output": {
+     "estimated_depth_nand2": 60,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 28,
+      "arithmetic": 26,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 60,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 51,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 23,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 60
+   },
+   "gate_path": {
+    "depth_nand2": 48,
+    "startpoint": "rf [0]",
+    "endpoint": "o_data [469]",
+    "endpoint_kind": "output or internal net"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 11,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 34
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 26
+    },
+    "registers": {
+     "link_take": 13,
+     "reader_data": 48,
+     "reader_count": 26,
+     "registers": 48
+    }
+   },
+   "port_depths_max": 48,
+   "organisation": "B",
+   "slots": 64,
+   "word_bytes": 64,
+   "capacity_class": "guaranteed_16",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_B_q32_wb8": {
+   "job": "ingress_B_q32_wb8",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation B: 32 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 32,
+    "NI": 4,
+    "G": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 30312,
+   "inv": 7360,
+   "ff": 2091,
+   "other": 0,
+   "depth_nand2": 45,
+   "ge_high": 46744,
+   "ge_low": 31436,
+   "runtime_s": 2.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 43,
+   "ge_high_logic": 35480,
+   "ge_low_logic": 22220,
+   "input_bits": 267,
+   "output_bits": 274,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 2072,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 53,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 50,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 20,
+      "arithmetic": 24,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 80,
+    "register_bits": 19,
+    "operators": {
+     "$add": 16,
+     "$mux": 13,
+     "$sub": 10,
+     "$lt": 10,
+     "$memrd": 9,
+     "$memwr_v2": 6,
+     "$reduce_bool": 4,
+     "$adff": 3,
+     "$eq": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1,
+     "$logic_and": 1,
+     "$gt": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 53
+   },
+   "gate_path": {
+    "depth_nand2": 45,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 12,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 33
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 0
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 24
+    },
+    "registers": {
+     "link_take": 11,
+     "reader_data": 44,
+     "reader_count": 23,
+     "registers": 45
+    }
+   },
+   "port_depths_max": 45,
+   "organisation": "B",
+   "slots": 32,
+   "word_bytes": 8,
+   "capacity_class": "nominal_32",
+   "payload_organisation": "4 slot columns; a column takes 1 write and up to 2 reads per cycle: 1W2R memories possible"
+  },
+  "ingress_C_q16_wb64": {
+   "job": "ingress_C_q16_wb64",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 16 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 16,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 47344,
+   "inv": 5317,
+   "ff": 8217,
+   "other": 0,
+   "depth_nand2": 37,
+   "ge_high": 96100,
+   "ge_low": 68793,
+   "runtime_s": 2.9,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 25,
+   "ge_high_logic": 51044,
+   "ge_low_logic": 31929,
+   "input_bits": 2059,
+   "output_bits": 2064,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 8192,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 93,
+    "register_bits": 25,
+    "operators": {
+     "$eq": 20,
+     "$add": 14,
+     "$mux": 11,
+     "$lt": 10,
+     "$sub": 8,
+     "$adffe": 8,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$adff": 3,
+     "$not": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 37,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 37
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 15
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 16,
+     "reader_count": 7,
+     "registers": 34
+    }
+   },
+   "port_depths_max": 37,
+   "organisation": "C",
+   "slots": 16,
+   "word_bytes": 64,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_C_q4_wb64": {
+   "job": "ingress_C_q4_wb64",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 4 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 4,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 28822,
+   "inv": 14433,
+   "ff": 2055,
+   "other": 0,
+   "depth_nand2": 32,
+   "ge_high": 49795,
+   "ge_low": 33305,
+   "runtime_s": 2.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 7,
+   "ge_high_logic": 38531,
+   "ge_low_logic": 24089,
+   "input_bits": 2059,
+   "output_bits": 2060,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 2048,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 36,
+     "startpoint": "i_count",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 30,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 6
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 32,
+     "startpoint": "wl",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$288 (DATA)",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "variable shift": 27
+     },
+     "wide_multiplexers": [],
+     "operators": 2
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 18,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 12,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 16,
+     "startpoint": "rl",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "arithmetic": 5,
+      "reduction / compare": 5,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 52,
+    "register_bits": 7,
+    "operators": {
+     "$eq": 12,
+     "$lt": 6,
+     "$add": 6,
+     "$sub": 5,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$mux": 3,
+     "$adff": 3,
+     "$not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 36
+   },
+   "gate_path": {
+    "depth_nand2": 32,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 32
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 12
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 15,
+     "reader_count": 3,
+     "registers": 29
+    }
+   },
+   "port_depths_max": 32,
+   "organisation": "C",
+   "slots": 4,
+   "word_bytes": 64,
+   "capacity_class": "native_minimal",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_C_q8_wb8": {
+   "job": "ingress_C_q8_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 8 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 8,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 4540,
+   "inv": 1160,
+   "ff": 528,
+   "other": 0,
+   "depth_nand2": 33,
+   "ge_high": 8221,
+   "ge_low": 5699,
+   "runtime_s": 0.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 512
+   },
+   "ff_logic": 16,
+   "ge_high_logic": 5405,
+   "ge_low_logic": 3395,
+   "input_bits": 267,
+   "output_bits": 270,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 512,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 43,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 40,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 21,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 18,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 85,
+    "register_bits": 16,
+    "operators": {
+     "$add": 14,
+     "$eq": 12,
+     "$mux": 11,
+     "$lt": 10,
+     "$sub": 8,
+     "$adffe": 8,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$adff": 3,
+     "$not": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 43
+   },
+   "gate_path": {
+    "depth_nand2": 33,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 33
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 13
+    },
+    "registers": {
+     "link_take": 14,
+     "reader_data": 15,
+     "reader_count": 5,
+     "registers": 29
+    }
+   },
+   "port_depths_max": 33,
+   "organisation": "C",
+   "slots": 8,
+   "word_bytes": 8,
+   "capacity_class": "nominal_8",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_C_q32_wb8": {
+   "job": "ingress_C_q32_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation C: 32 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 32,
+    "NI": 4,
+    "STYLE": 0,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 8789,
+   "inv": 2608,
+   "ff": 2082,
+   "other": 0,
+   "depth_nand2": 37,
+   "ge_high": 21987,
+   "ge_low": 15954,
+   "runtime_s": 1.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 34,
+   "ge_high_logic": 10723,
+   "ge_low_logic": 6738,
+   "input_bits": 267,
+   "output_bits": 274,
+   "ports": 11,
+   "inferred_memories": 1,
+   "inferred_memory_bits": 2048,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 54,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 51,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 25,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 22,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 93,
+    "register_bits": 34,
+    "operators": {
+     "$eq": 20,
+     "$add": 14,
+     "$mux": 11,
+     "$lt": 10,
+     "$sub": 8,
+     "$adffe": 8,
+     "$shiftx": 4,
+     "$memrd": 4,
+     "$memwr_v2": 4,
+     "$pmux": 4,
+     "$adff": 3,
+     "$not": 2,
+     "$logic_not": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 54
+   },
+   "gate_path": {
+    "depth_nand2": 37,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [5]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 37
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 4
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 17
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 21,
+     "reader_count": 7,
+     "registers": 36
+    }
+   },
+   "port_depths_max": 37,
+   "organisation": "C",
+   "slots": 32,
+   "word_bytes": 8,
+   "capacity_class": "nominal_32",
+   "payload_organisation": "4 lanes; a lane takes 1 write and 1 read per cycle: 1W1R memories possible"
+  },
+  "ingress_D_q16_wb64": {
+   "job": "ingress_D_q16_wb64",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation D: 16 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 16,
+    "NI": 4,
+    "STYLE": 1,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 47460,
+   "inv": 14599,
+   "ff": 8213,
+   "other": 0,
+   "depth_nand2": 40,
+   "ge_high": 102413,
+   "ge_low": 72734,
+   "runtime_s": 3.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 21,
+   "ge_high_logic": 57357,
+   "ge_low_logic": 35870,
+   "input_bits": 2059,
+   "output_bits": 2064,
+   "ports": 11,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 47,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 44,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 22,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 19,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 141,
+    "register_bits": 8213,
+    "operators": {
+     "$eq": 24,
+     "$sub": 16,
+     "$logic_and": 16,
+     "$dffe": 16,
+     "$mux": 15,
+     "$reduce_bool": 12,
+     "$lt": 10,
+     "$add": 10,
+     "$adff": 7,
+     "$logic_not": 5,
+     "$shiftx": 4,
+     "$pmux": 4,
+     "$not": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 47
+   },
+   "gate_path": {
+    "depth_nand2": 40,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "lc[2] [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 20,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 40
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 22
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 15,
+     "reader_count": 7,
+     "registers": 37
+    }
+   },
+   "port_depths_max": 40,
+   "organisation": "D",
+   "slots": 16,
+   "word_bytes": 64,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "4 lanes of shift registers: registers only"
+  },
+  "ingress_D_q8_wb64": {
+   "job": "ingress_D_q8_wb64",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation D: 8 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 8,
+    "NI": 4,
+    "STYLE": 1,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 35068,
+   "inv": 14502,
+   "ff": 4112,
+   "other": 0,
+   "depth_nand2": 34,
+   "ge_high": 67400,
+   "ge_low": 46494,
+   "runtime_s": 2.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 16,
+   "ge_high_logic": 44872,
+   "ge_low_logic": 28062,
+   "input_bits": 2059,
+   "output_bits": 2062,
+   "ports": 11,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 43,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 40,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 21,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 18,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 101,
+    "register_bits": 4112,
+    "operators": {
+     "$sub": 16,
+     "$eq": 16,
+     "$lt": 10,
+     "$add": 10,
+     "$logic_and": 8,
+     "$dffe": 8,
+     "$mux": 7,
+     "$adff": 7,
+     "$logic_not": 5,
+     "$shiftx": 4,
+     "$reduce_bool": 4,
+     "$pmux": 4,
+     "$not": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 43
+   },
+   "gate_path": {
+    "depth_nand2": 34,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "cnt [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 34
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 21
+    },
+    "registers": {
+     "link_take": 14,
+     "reader_data": 16,
+     "reader_count": 5,
+     "registers": 30
+    }
+   },
+   "port_depths_max": 34,
+   "organisation": "D",
+   "slots": 8,
+   "word_bytes": 64,
+   "capacity_class": "native_minimal+nominal_8",
+   "payload_organisation": "4 lanes of shift registers: registers only"
+  },
+  "ingress_D_q32_wb8": {
+   "job": "ingress_D_q32_wb8",
+   "top": "l0_ingress_lanes",
+   "what": "ingress organisation D: 32 slots of 8 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 8,
+    "QW": 32,
+    "NI": 4,
+    "STYLE": 1,
+    "NL": 4,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 9417,
+   "inv": 2187,
+   "ff": 2074,
+   "other": 0,
+   "depth_nand2": 41,
+   "ge_high": 22289,
+   "ge_low": 16134,
+   "runtime_s": 1.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 26,
+   "ge_high_logic": 11025,
+   "ge_low_logic": 6918,
+   "input_bits": 267,
+   "output_bits": 274,
+   "ports": 11,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 54,
+     "startpoint": "cnt",
+     "endpoint": "cnt",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 51,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 5
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 25,
+     "startpoint": "cnt",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 22,
+      "multiplexer": 3
+     },
+     "wide_multiplexers": [],
+     "operators": 3
+    }
+   },
+   "widest_multiplexers": [
+    "$pmux s3"
+   ],
+   "word_level": {
+    "cells": 221,
+    "register_bits": 2074,
+    "operators": {
+     "$eq": 40,
+     "$logic_and": 32,
+     "$dffe": 32,
+     "$mux": 31,
+     "$reduce_bool": 28,
+     "$sub": 16,
+     "$lt": 10,
+     "$add": 10,
+     "$adff": 7,
+     "$logic_not": 5,
+     "$shiftx": 4,
+     "$pmux": 4,
+     "$not": 2
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 54
+   },
+   "gate_path": {
+    "depth_nand2": 41,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "lc[0] [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 41
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 6
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 21
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 14,
+     "reader_count": 7,
+     "registers": 40
+    }
+   },
+   "port_depths_max": 41,
+   "organisation": "D",
+   "slots": 32,
+   "word_bytes": 8,
+   "capacity_class": "nominal_32",
+   "payload_organisation": "4 lanes of shift registers: registers only"
+  },
+  "ingress_E_q16_wb64": {
+   "job": "ingress_E_q16_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 16 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 16,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 117311,
+   "inv": 26376,
+   "ff": 8225,
+   "other": 0,
+   "depth_nand2": 43,
+   "ge_high": 180220,
+   "ge_low": 121377,
+   "runtime_s": 5.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 33,
+   "ge_high_logic": 135164,
+   "ge_low_logic": 84513,
+   "input_bits": 2059,
+   "output_bits": 2064,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 8208,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 52,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 43,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 40,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 18,
+      "arithmetic": 16,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 17,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 52
+   },
+   "gate_path": {
+    "depth_nand2": 43,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [3]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 40
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 29
+    },
+    "registers": {
+     "link_take": 15,
+     "reader_data": 35,
+     "reader_count": 23,
+     "registers": 43
+    }
+   },
+   "port_depths_max": 43,
+   "organisation": "E",
+   "slots": 16,
+   "word_bytes": 64,
+   "capacity_class": "nominal_16",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  },
+  "ingress_E_q8_wb64": {
+   "job": "ingress_E_q8_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 8 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 8,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 55676,
+   "inv": 14309,
+   "ff": 4117,
+   "other": 0,
+   "depth_nand2": 39,
+   "ge_high": 87907,
+   "ge_low": 59316,
+   "runtime_s": 3.4,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 21,
+   "ge_high_logic": 65379,
+   "ge_low_logic": 40884,
+   "input_bits": 2059,
+   "output_bits": 2062,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 4104,
+   "paths": {
+    "input-to-register": {
+     "estimated_depth_nand2": 48,
+     "startpoint": "i_count",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 36,
+      "multiplexer": 12
+     },
+     "wide_multiplexers": [],
+     "operators": 9
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 32,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 12,
+      "arithmetic": 14,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "register-to-register": {
+     "estimated_depth_nand2": 32,
+     "startpoint": "rf",
+     "endpoint": "rf",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 5,
+      "arithmetic": 12,
+      "multiplexer": 6,
+      "reduction / compare": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-output": {
+     "estimated_depth_nand2": 19,
+     "startpoint": "i_count",
+     "endpoint": "i_take",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 13,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 4
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 13,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 48
+   },
+   "gate_path": {
+    "depth_nand2": 39,
+    "startpoint": "cfg_pw [2]",
+    "endpoint": "nfr [2]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 17,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 39
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 27
+    },
+    "registers": {
+     "link_take": 13,
+     "reader_data": 30,
+     "reader_count": 21,
+     "registers": 39
+    }
+   },
+   "port_depths_max": 39,
+   "organisation": "E",
+   "slots": 8,
+   "word_bytes": 64,
+   "capacity_class": "native_minimal+nominal_8",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  },
+  "ingress_E_q32_wb64": {
+   "job": "ingress_E_q32_wb64",
+   "top": "l0_ingress_framed",
+   "what": "ingress organisation E: 32 slots of 64 bytes, 4 words in, 4 words out",
+   "params": {
+    "WB": 64,
+    "QW": 32,
+    "NI": 4,
+    "G": 2,
+    "NO": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 240517,
+   "inv": 51703,
+   "ff": 16437,
+   "other": 0,
+   "depth_nand2": 48,
+   "ge_high": 365562,
+   "ge_low": 245940,
+   "runtime_s": 10.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 16384
+   },
+   "ff_logic": 53,
+   "ge_high_logic": 275450,
+   "ge_low_logic": 172212,
+   "input_bits": 2059,
+   "output_bits": 2066,
+   "ports": 11,
+   "inferred_memories": 2,
+   "inferred_memory_bits": 16416,
+   "paths": {
+    "register-to-register": {
+     "estimated_depth_nand2": 59,
+     "startpoint": "nfr",
+     "endpoint": "nfr",
+     "kind": "arithmetic datapath",
+     "depth_by_structure": {
+      "arithmetic": 50,
+      "multiplexer": 9
+     },
+     "wide_multiplexers": [],
+     "operators": 8
+    },
+    "register-to-output": {
+     "estimated_depth_nand2": 48,
+     "startpoint": "rf",
+     "endpoint": "o_data",
+     "kind": "control",
+     "depth_by_structure": {
+      "memory read": 24,
+      "arithmetic": 18,
+      "multiplexer": 6
+     },
+     "wide_multiplexers": [],
+     "operators": 7
+    },
+    "input-to-register": {
+     "estimated_depth_nand2": 0,
+     "startpoint": "i_data",
+     "endpoint": "$auto$proc_memwr.cc:46:proc_memwr$313 (DATA)",
+     "kind": "control",
+     "depth_by_structure": {},
+     "wide_multiplexers": [],
+     "operators": 0
+    }
+   },
+   "widest_multiplexers": [],
+   "word_level": {
+    "cells": 88,
+    "register_bits": 21,
+    "operators": {
+     "$mux": 16,
+     "$add": 16,
+     "$sub": 9,
+     "$lt": 9,
+     "$memrd": 9,
+     "$reduce_bool": 6,
+     "$memwr_v2": 6,
+     "$logic_and": 3,
+     "$eq": 3,
+     "$adff": 3,
+     "$gt": 2,
+     "$adffe": 2,
+     "$logic_not": 1,
+     "$ge": 1
+    },
+    "unknown_operator_types": {},
+    "combinational_cycles_cut": 0,
+    "estimated_depth_nand2": 59
+   },
+   "gate_path": {
+    "depth_nand2": 48,
+    "startpoint": "rf [0]",
+    "endpoint": "nfr [4]",
+    "endpoint_kind": "register"
+   },
+   "port_depths": {
+    "link_in": {
+     "link_take": 18,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 42
+    },
+    "link_data": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 2
+    },
+    "reader_take": {
+     "link_take": null,
+     "reader_data": null,
+     "reader_count": null,
+     "registers": 33
+    },
+    "registers": {
+     "link_take": 17,
+     "reader_data": 38,
+     "reader_count": 24,
+     "registers": 48
+    }
+   },
+   "port_depths_max": 48,
+   "organisation": "E",
+   "slots": 32,
+   "word_bytes": 64,
+   "capacity_class": "guaranteed_16+nominal_32",
+   "payload_organisation": "2 slot columns of frames; a column takes up to 2 writes and 2 reads per cycle: registers, or 2W2R memories"
+  }
+ },
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "evidence": "SYNTHESIZED (generic gates: no cell library, no memory macro, no wires, no timing); path classes ANALYTICAL composition"
+}

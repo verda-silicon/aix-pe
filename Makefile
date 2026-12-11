@@ -4,7 +4,7 @@ PYTHON ?= python3
 CONFIG ?= config/baseline.yaml
 NAME   := $(shell $(PYTHON) -c "import yaml,sys; print(yaml.safe_load(open('$(CONFIG)'))['name'])" 2>/dev/null)
 JOBS   ?= 6
-PE11 := protocol pe1_1 pe1_1-quick
+PE11 := protocol pe1_1 pe1_1-quick pe1_2 pe1_2-quick
 .PHONY: $(PE11) help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
 
 help:
@@ -19,6 +19,7 @@ help:
 	@echo "make formal        arbiter proofs + bounded semaphore check (quick);  formal-full: the depth of the aix-arch record"
 	@echo "make protocol      contract tests: addressing in three languages, descriptor, monitors, protocol scenarios in both benches"
 	@echo "make pe1_1         PE-1.1: every step, writes results/pe1_1/ (long);  pe1_1-quick: what CI runs"
+	@echo "make pe1_2         PE-1.2: ingress organisation DSE, writes results/pe1_2/ (long);  pe1_2-quick: what CI runs"
 	@echo "make clean         build directories"
 
 configure:
@@ -63,6 +64,10 @@ pe1_1:
 	$(PYTHON) tools/pe1_1.py all
 pe1_1-quick:
 	$(PYTHON) tools/pe1_1.py quick
+pe1_2:
+	$(PYTHON) tools/pe1_2.py all
+pe1_2-quick:
+	$(PYTHON) tools/pe1_2.py quick
 docs:
 	$(PYTHON) tools/report.py
 clean:

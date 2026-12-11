@@ -1,0 +1,122 @@
+[
+ {
+  "experiment": "r8_A_reference_fifo_w2_steady",
+  "base": "r8_fresh_post_b4",
+  "organisation": "A",
+  "slots": 16,
+  "width_words": 2,
+  "sender": "steady",
+  "waveform": true,
+  "cycles": 541,
+  "passed": true,
+  "workload_sha256": "4388cdefb05841e2"
+ },
+ {
+  "experiment": "r8_C_banked_circular_w2_steady",
+  "base": "r8_fresh_post_b4",
+  "organisation": "C",
+  "slots": 16,
+  "width_words": 2,
+  "sender": "steady",
+  "waveform": true,
+  "cycles": 541,
+  "passed": true,
+  "workload_sha256": "889ae2f76cd7d004"
+ },
+ {
+  "experiment": "r8_D_per_lane_skid_w2_steady",
+  "base": "r8_fresh_post_b4",
+  "organisation": "D",
+  "slots": 16,
+  "width_words": 2,
+  "sender": "steady",
+  "waveform": true,
+  "cycles": 541,
+  "passed": true,
+  "workload_sha256": "1d91c687d6fbed89"
+ },
+ {
+  "experiment": "r8_B_fixed_lane_w2_steady_head_of_line",
+  "base": "r8_fresh_post_b4",
+  "organisation": "B",
+  "slots": 16,
+  "width_words": 2,
+  "sender": "steady",
+  "waveform": true,
+  "cycles": 624,
+  "passed": true,
+  "workload_sha256": "3fc3a0377ba263c6"
+ },
+ {
+  "experiment": "r8_E_limited_rotation_w1_steady",
+  "base": "r8_fresh_post_b4",
+  "organisation": "E",
+  "slots": 16,
+  "width_words": 1,
+  "sender": "steady",
+  "waveform": false,
+  "cycles": 963,
+  "passed": true,
+  "workload_sha256": "8b9716eef6149b57"
+ },
+ {
+  "experiment": "r8_A_gated_sender_offers_held",
+  "base": "r8_irregular_red_b4",
+  "organisation": "A",
+  "slots": 16,
+  "width_words": 4,
+  "sender": "gated_8_of_32",
+  "waveform": true,
+  "cycles": 417,
+  "passed": true,
+  "workload_sha256": "26ab195e366af346"
+ },
+ {
+  "experiment": "r8_C_credit_sender",
+  "base": "r8_split_post2_b4",
+  "organisation": "C",
+  "slots": 16,
+  "width_words": 2,
+  "sender": "credit_burst",
+  "waveform": false,
+  "cycles": 548,
+  "passed": true,
+  "workload_sha256": "686c6a26e55e4051"
+ },
+ {
+  "experiment": "t64_A_reference_fifo_b8_w4_steady",
+  "base": "t64_fresh_post2_b8",
+  "organisation": "A",
+  "slots": 16,
+  "width_words": 4,
+  "sender": "steady",
+  "waveform": false,
+  "cycles": 3522,
+  "passed": true,
+  "workload_sha256": "e566b434ed261836"
+ },
+ {
+  "experiment": "t64_C_banked_circular_b8_w4_steady",
+  "base": "t64_fresh_post2_b8",
+  "organisation": "C",
+  "slots": 16,
+  "width_words": 4,
+  "sender": "steady",
+  "waveform": false,
+  "cycles": 3522,
+  "passed": true,
+  "workload_sha256": "9f3c0572eddd041a"
+ },
+ {
+  "experiment": "t64_D_per_lane_skid_b4_w1_gated",
+  "base": "t64_b4_a",
+  "organisation": "D",
+  "slots": 16,
+  "width_words": 1,
+  "sender": "gated_8_of_32",
+  "waveform": false,
+  "cycles": 49482,
+  "passed": true,
+  "workload_sha256": "5f06dad1a136d1e9"
+ }
+]

@@ -66,4 +66,39 @@ module l0_ingress_lanes #(parameter WB = 8, parameter QW = 16, parameter NI = 4,
     wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0];             // modulo NL (a power of two)
     cnt <= cnt + i_take - o_take;
   end
+`ifdef FORMAL_LANES
+  // Structural invariants of the control state, for an INDUCTIVE proof (formal/contracts.py, check ingress_lanes_invariants_*): they hold in
+  // every reachable state, not only within a bound. Environment: the reader takes no more than is presented; the offer and the configured width are at most the port width.
+  //   the level never exceeds the slots; the lane pointers differ by the level; lane number k after the read lane holds ceil((level - k) / NL)
+  //   words, so the lanes differ by at most one word and none overflows or underflows.
+  // They do not state the order of the DATA: that is the bounded check of formal/contracts/ingress_contract.sv.
+  reg f_init = 1'b1;
+  always @(posedge clk) f_init <= 1'b0;
+  always @(*) if (f_init) assume (!rst_n); else assume (rst_n);
+  always @(*) assume (o_take <= o_count && i_count <= NI && cfg_pw <= NI);
+  wire [LW-1:0] f_d = wl - rl;
+  genvar fl;
+  generate
+    for (fl = 0; fl < NL; fl = fl + 1) begin : f_lane
+      wire [LW-1:0] f_k = fl[LW-1:0] - rl;
+      wire [CW:0] f_fill = ({1'b0, cnt} + NL - 1 - {{(CW+1-LW){1'b0}}, f_k}) / NL;      // ceil((cnt - k) / NL), 0 when cnt <= k
+      if (STYLE == 0) begin : f_c
+        wire [DW:0] f_diff = (wi[fl] >= ri[fl]) ? (wi[fl] - ri[fl]) : (DP + wi[fl] - ri[fl]);
+        always @(*) if (!f_init) begin
+          assert (wi[fl] < DP && ri[fl] < DP);
+          assert (f_fill <= DP);
+          assert (f_diff == ((f_fill == DP) ? 0 : f_fill));
+        end
+      end else begin : f_d
+        always @(*) if (!f_init) assert (lc[fl] == f_fill[DC-1:0] && f_fill <= DP);
+      end
+    end
+  endgenerate
+  always @(*) if (!f_init) begin
+    assert (cnt <= QW);
+    assert (f_d == cnt[LW-1:0]);
+    assert (i_take <= NI && {1'b0, cnt} + i_take <= QW);      // never accepts beyond its room
+    assert (o_count <= NO && o_count <= cnt);
+  end
+`endif
 endmodule

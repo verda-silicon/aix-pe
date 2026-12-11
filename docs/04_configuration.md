@@ -69,6 +69,7 @@ hardware sections into `build/auto/<hash>/config.yaml`; they are test points, no
 | `GVU` | synthetic vector-unit memory client l0_vsyn present | 1 | 1 | 1 | 1 | 1 | 1 |
 | `INGQ` | DMA ingress buffer in L0 words (0 = no buffer RTL, the abstract credit link of phase 5.2.4e) | 0 | 0 | 64 | 16 | 16 | 16 |
 | `INGNI` | widest input of the ingress buffer in words per cycle (the physical DMA interface width, at most) | 16 | 16 | 16 | 4 | 4 | 4 |
+| `INGORG` | organisation of the DMA ingress buffer (PE-1.2): 0 A generalized FIFO (reference), 1 B fixed-lane FIFO, 2 C banked circular, 3 D per-lane skid, 4 E limited rotation. Optional: a configuration without it is the reference | 0 | 0 | 0 | 0 | 0 | 0 |
 |  | **L0 capacity** | 16 KiB | 256 KiB | 16 KiB | 256 KiB | 2 KiB | 2 KiB |
 |  | **matrix feeder width** | 64 B/cycle | 256 B/cycle | 64 B/cycle | 256 B/cycle | 32 B/cycle | 32 B/cycle |
 |  | **ingress buffer** | none (abstract link) | none (abstract link) | 1024 B | 1024 B | 128 B | 128 B |

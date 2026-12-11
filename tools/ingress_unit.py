@@ -28,7 +28,7 @@ def build(org, QW, NI, NO, WB):
         return exe
     os.makedirs(d, exist_ok=True)
     cmd = ["verilator", "--cc", "--exe", "--build", "-j", "4", "-Wno-fatal", "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-UNUSED", "-Wno-MULTIDRIVEN", "-Wno-BLKSEQ", "--top-module", "l0_ingress_sel", f"-GORG={org}", f"-GQW={QW}", f"-GNI={NI}", f"-GNO={NO}",
-           f"-GWB={WB}", "--Mdir", d, "-CFLAGS", f"-std=c++17 -I{ROOT}/sim/include -DP_WB={WB} -DP_NI={NI} -DP_NO={NO}"] + SRC + ["sim/cpp/ing_sim.cpp", "-o", "ing_sim"]
+           f"-GWB={WB}", "--Mdir", d, "-CFLAGS", f"-std=c++17 -I{ROOT}/sim/include -DP_WB={WB} -DP_NI={NI} -DP_NO={NO}"] + [os.path.join(ROOT, x) for x in SRC + ["sim/cpp/ing_sim.cpp"]] + ["-o", "ing_sim"]      # absolute: the build directory may lie outside the checkout
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])

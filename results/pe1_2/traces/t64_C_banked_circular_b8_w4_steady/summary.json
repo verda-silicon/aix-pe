@@ -1,0 +1,365 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "cycles": 3522,
+ "simulated_cycles": 3561,
+ "tiles": 32,
+ "matrix": {
+  "total_execution_cycles": 3522,
+  "compute_active_cycles": 3316,
+  "useful_mac_operations": 8388608,
+  "matrix_utilization": 0.58149,
+  "mac_cells_peak": 3008,
+  "tile_latency_cycles": {
+   "n": 32,
+   "min": 227,
+   "mean": 227,
+   "max": 227
+  },
+  "initiation_interval_cycles": {
+   "n": 30,
+   "min": 196,
+   "mean": 199.667,
+   "max": 200
+  },
+  "full_tiles": 0,
+  "split_tiles": 32,
+  "partition_compute_cycles": [
+   3216,
+   3218
+  ],
+  "partition_useful_macs": [
+   4194304,
+   4194304
+  ],
+  "partition_utilization": [
+   0.58149,
+   0.58149
+  ]
+ },
+ "operand_supply": {
+  "operand_load_cycles": [
+   1536,
+   1536
+  ],
+  "bytes_loaded": 786432,
+  "bytes_reused": 0,
+  "operand_starved_cycles": [
+   199,
+   297
+  ],
+  "wait_reader_cycles": [
+   0,
+   0
+  ],
+  "wait_l0_response_cycles": [
+   48,
+   48
+  ],
+  "reader_stall_cycles": 64,
+  "operand_context_occupancy_mean": 4.73367,
+  "operand_context_occupancy_max": 6,
+  "operand_context_wait_cycles": 0,
+  "load_compute_overlap_cycles": [
+   1440,
+   1440
+  ],
+  "load_compute_drain_overlap_cycles": [
+   99,
+   101
+  ]
+ },
+ "memory": {
+  "l0_read_bytes": 1048576,
+  "l0_write_bytes": 1310720,
+  "bank_reads": [
+   2048,
+   2048,
+   2048,
+   2048,
+   2048,
+   2048,
+   2048,
+   2048
+  ],
+  "bank_writes": [
+   2560,
+   2560,
+   2560,
+   2560,
+   2560,
+   2560,
+   2560,
+   2560
+  ],
+  "bank_read_utilization": [
+   0.58149,
+   0.58149,
+   0.58149,
+   0.58149,
+   0.58149,
+   0.58149,
+   0.58149,
+   0.58149
+  ],
+  "bank_write_utilization": [
+   0.72686,
+   0.72686,
+   0.72686,
+   0.72686,
+   0.72686,
+   0.72686,
+   0.72686,
+   0.72686
+  ],
+  "bank_read_conflict_cycles": [
+   56,
+   56,
+   56,
+   56,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bank_write_conflict_cycles": [
+   56,
+   56,
+   56,
+   56,
+   0,
+   0,
+   0,
+   0
+  ],
+  "write_wait": {
+   "result_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     4096,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "dma": {
+    "max": 1,
+    "sum": 224,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     12064,
+     224,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "vector_client": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     4096,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "external_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "same_cycle_read_write_hazards": 0,
+  "final_memory_mismatches": 0,
+  "dma": {
+   "transfers": 64,
+   "words": 12288,
+   "bytes": 786432,
+   "accepted_bytes_per_cycle": 223.29131,
+   "lane_wait_cycles": 224,
+   "link_limited_cycles": 0,
+   "no_region_cycles": 0,
+   "busy_cycles": 3193,
+   "wait_dma_cycles": [
+    1594,
+    1694
+   ],
+   "ingress": {
+    "capacity_words": 16,
+    "level_max_words": 16,
+    "level_mean_words": 10.9665,
+    "full_cycles": 118,
+    "empty_cycles": 330,
+    "link_backpressure_cycles": 118,
+    "link_words_offered": 12760,
+    "link_words_accepted": 12288,
+    "credit_starved_cycles": 0
+   }
+  }
+ },
+ "result_pipeline": {
+  "converter_active_cycles": 1024,
+  "converter_utilization": 0.29074,
+  "converter_contention_cycles": 0,
+  "result_fifo_rows": 4,
+  "result_fifo_level_mean": 0.29074,
+  "result_fifo_level_max": 1,
+  "result_fifo_full_cycles": 0,
+  "drain_stall_cycles": 0,
+  "writeback_rows": 1024,
+  "writeback_row_latency_cycles": {
+   "n": 1024,
+   "min": 1,
+   "mean": 1,
+   "max": 1
+  },
+  "writeback_lane_wait_cycles": 0,
+  "result_path_hold_cycles": 0,
+  "result_visibility_cycles": {
+   "n": 32,
+   "min": 3,
+   "mean": 3,
+   "max": 3
+  },
+  "compute_drain_overlap_cycles": 1023
+ },
+ "vector_traffic": {
+  "synthetic": true,
+  "operations": 32,
+  "critical_operations": 32,
+  "words_read": 4096,
+  "words_written": 4096,
+  "read_lane_wait_cycles": 0,
+  "write_lane_wait_cycles": 0,
+  "latency_max_cycles": 38,
+  "busy_cycles": 1184
+ },
+ "control": {
+  "dependency_stall_cycles": [
+   0,
+   0
+  ],
+  "wait_vector_operation_cycles": [
+   0,
+   0
+  ],
+  "injected_stall_cycles": [
+   0,
+   0
+  ],
+  "mode_switch_cycles": [
+   1,
+   0
+  ],
+  "queue_occupancy": "not implemented: no instruction queues in this subsystem",
+  "semaphore_waits": "not implemented: no semaphore engine in this subsystem",
+  "timeout": false,
+  "forward_progress": "every tile completed"
+ },
+ "host": {
+  "wall_seconds": 0.791,
+  "simulated_cycles_per_second": 4503.0,
+  "note": "host timing varies from run to run; it is not part of any comparison"
+ },
+ "protocol_monitors": {
+  "total_violations": 0,
+  "channels": {
+   "reader_to_feeder_beat": {
+    "count": 3072,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p0": {
+    "count": 512,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p1": {
+    "count": 512,
+    "violations": 0
+   },
+   "result_fifo_to_writer": {
+    "count": 1024,
+    "violations": 0
+   },
+   "write_lanes_client0_result_writer": {
+    "count": 4096,
+    "violations": 0
+   },
+   "write_lanes_client1": {
+    "count": 12288,
+    "violations": 0
+   },
+   "write_lanes_client2": {
+    "count": 4096,
+    "violations": 0
+   },
+   "write_lanes_client3": {
+    "count": 0,
+    "violations": 0
+   },
+   "read_lanes_feeder": {
+    "count": 12288,
+    "violations": 0
+   },
+   "read_lanes_vector_client": {
+    "count": 4096,
+    "violations": 0
+   },
+   "dma_source_stream_consumer": {
+    "count": 12288,
+    "violations": 0
+   },
+   "dma_source_stream_producer": {
+    "count": 12288,
+    "violations": 0
+   },
+   "link_to_ingress_consumer": {
+    "count": 12288,
+    "violations": 0
+   },
+   "link_to_ingress_producer": {
+    "count": 12288,
+    "violations": 0
+   },
+   "dma_descriptor_completion": {
+    "count": 64,
+    "violations": 0
+   },
+   "beat_descriptors": {
+    "count": 3072,
+    "violations": 0
+   },
+   "dma_descriptors": {
+    "count": 64,
+    "violations": 0
+   },
+   "vector_descriptors": {
+    "count": 32,
+    "violations": 0
+   }
+  }
+ }
+}
