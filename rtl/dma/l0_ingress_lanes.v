@@ -19,6 +19,10 @@ module l0_ingress_lanes #(parameter WB = 8, parameter QW = 16, parameter NI = 4,
   input  wire [IW-1:0] cfg_pw,
   input  wire [IW-1:0] i_count, input wire [NI*WB*8-1:0] i_data, output wire [IW-1:0] i_take, output wire [CW-1:0] free,
   output wire [OW-1:0] o_count, output wire [NO*WB*8-1:0] o_data, input wire [OW-1:0] o_take, output wire [CW-1:0] level
+`ifdef FORMAL_EXPOSE
+  // formal only (formal/pe1_3/ingress_miter.sv): the state, for the queue mapping of the equivalence proof. Observation; nothing reads it back.
+  , output wire [LW-1:0] f_rl, output wire [NL*DW-1:0] f_ri, output wire [NL*DP*WB*8-1:0] f_mem
+`endif
 );
   // PE-1.3: an instance with illegal lane count, port widths, capacity or pointer widths does not elaborate (the same checks: tools/gen_params.py)
   generate if (NL < 1 || (NL & (NL - 1)) != 0 || NI < 1 || NO < 1 || NI > NL || NO > NL || QW < NL || QW % NL != 0 || DP != QW / NL || (1 << LW) < NL || (1 << DW) < DP || (1 << CW) <= QW || (STYLE != 0 && STYLE != 1)) begin : g_illegal
@@ -69,6 +73,16 @@ module l0_ingress_lanes #(parameter WB = 8, parameter QW = 16, parameter NI = 4,
     if (NL > 1) begin wl <= wl + i_take[LW-1:0]; rl <= rl + o_take[LW-1:0]; end      // modulo NL (a power of two); one lane: the pointers stay 0 (PE-1.3: with NL = 1 the one-bit pointers wrapped wrongly; NL = 1 was never built in PE-1.2)
     cnt <= cnt + i_take - o_take;
   end
+`ifdef FORMAL_EXPOSE
+  assign f_rl = rl;
+  genvar fe, fd_;
+  generate
+    for (fe = 0; fe < NL; fe = fe + 1) begin : f_x
+      assign f_ri[fe*DW +: DW] = (STYLE == 0) ? ri[fe] : {DW{1'b0}};
+      for (fd_ = 0; fd_ < DP; fd_ = fd_ + 1) begin : f_m assign f_mem[(fe*DP + fd_)*WB*8 +: WB*8] = mem[fe*DP + fd_]; end
+    end
+  endgenerate
+`endif
 `ifdef FORMAL_LANES
   // Structural invariants of the control state, for an INDUCTIVE proof (formal/contracts.py, check ingress_lanes_invariants_*): they hold in
   // every reachable state, not only within a bound. Environment: the reader takes no more than is presented; the offer and the configured width are at most the port width.

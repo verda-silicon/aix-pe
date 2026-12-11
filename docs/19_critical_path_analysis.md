@@ -82,3 +82,61 @@ High-fanout nets, widest multiplexers and the operator census per module are in 
 - Unconstrained mapping: a timing-driven flow restructures adders and multiplexer trees; rank order can change.
 - Storage is flip-flops here; read paths of real SRAM and register files differ.
 - Word-level cells without a source attribute (created by the optimiser) appear as module `?`.
+
+## PE-1.3: paths of the read side
+
+Generic gates, measured on the mapped netlist between named groups of ports and the registers (`synth/pe1_3.py`); NAND2 levels, not delays.
+
+<!-- GEN:pe13_paths -->
+| job | lane grant -> register | register -> lane request | response -> register | link take -> register | register -> link offer | read request -> read grant | read request -> register | register -> response | write request -> write grant | request -> select |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dmao_ordered_q16_wb64 | 47 | 0 | 13 | 42 | 22 |  |  |  |  |  |
+| dmao_tagged_q16_wb64 | 55 | 0 | 26 | 42 | 20 |  |  |  |  |  |
+| dmao_ordered_q16_wb64_form_of_l0_dma | 102 | 0 | 13 | 42 | 24 |  |  |  |  |  |
+| dmao_tagged_q16_wb64_form_of_l0_dma | 98 | 0 | 27 | 42 | 20 |  |  |  |  |  |
+| rarb_R0_c3 |  |  |  |  |  |  |  |  |  | 8 |
+| rarb_R0_c4 |  |  |  |  |  |  |  |  |  | 5 |
+| rarb_R1_c3 |  |  |  |  |  |  |  |  |  | 11 |
+| rarb_R1_c4 |  |  |  |  |  |  |  |  |  | 15 |
+| rarb_R2_c3 |  |  |  |  |  |  |  |  |  | 5 |
+| rarb_R2_c4 |  |  |  |  |  |  |  |  |  | 5 |
+| rarb_R3_c3 |  |  |  |  |  |  |  |  |  | 51 |
+| rarb_R3_c4 |  |  |  |  |  |  |  |  |  | 69 |
+| l0_rx_b8x64_R0 |  |  |  |  |  | 57 | 71 | 15 | 158 |  |
+| l0_rx_b8x64_R1 |  |  |  |  |  | 68 | 85 | 15 | 157 |  |
+| l0_rx_b8x64_R2 |  |  |  |  |  | 50 | 58 | 15 | 149 |  |
+| l0_rx_b8x64_R3 |  |  |  |  |  | 104 | 118 | 15 | 149 |  |
+| l0_rx_b8x64_R3_two_clients |  |  |  |  |  | 81 | 86 | 15 | 154 |  |
+| l0_banked_b8x64_imported |  |  |  |  |  | 54 | 61 | 15 | 158 |  |
+| dma_in_c_wb64 | 118 | 0 |  |  |  |  |  |  |  |  |
+| dma_bidir_ordered_wb64 | 121 | 0 | 13 | 42 | 26 |  |  |  |  |  |
+| dma_bidir_tagged_wb64 | 121 | 0 | 26 | 42 | 22 |  |  |  |  |  |
+| read_path_R0_ordered_wb8 |  |  |  | 42 | 20 | 77 | 122 | 17 | 156 |  |
+| read_path_R2_ordered_wb8 |  |  |  | 42 | 20 | 70 | 114 | 15 | 148 |  |
+| read_path_R3_ordered_wb8 |  |  |  | 42 | 20 | 123 | 168 | 17 | 156 |  |
+| read_path_R3_tagged_wb8 |  |  |  | 42 | 18 | 118 | 164 | 15 | 139 |  |
+<!-- /GEN -->
+
+**What the measurement found, and what was done.** Written the way `l0_dma` (imported) writes its issue logic - one lane after the other,
+each deciding whether it takes a word and then computing that word's L0 address - the read-out engine had the same longest path as
+`l0_dma`: from the remaining-length register through the chain of lane decisions and the address translation into a lane's address
+register, with this cycle's bank grants entering at the start of the chain. That path crosses the module boundary: bank arbiter -> grant ->
+issue chain -> address translation -> lane register. The engine's issue logic was therefore restructured (parameter `ASEL`, default 1; the
+`l0_dma` form is kept as `ASEL = 0` for this comparison): everything that does not depend on the grants of the cycle is prepared from
+registers - the L0 addresses of the next words, whether a lane's store has a free slot, how many words are left - and the grants only
+select. It is the same function (the unit bench runs both forms against the cycle model), not a pipeline stage: no cycle and no storage is
+added. The rows `dmao_*` above are the restructured engine; the engine table of docs/27 and the synthesis table of
+`results/pe1_3/analysis.md` give its cost.
+
+**What remains.**
+
+- The engine's longest path is now the address translation alone (a variable shift by the region's bank-group size, a multiplication by the
+  bank count and an addition), from the address register to a lane register. A registered address stage would cut it at the cost of one
+  cycle at the start of a descriptor and one address register per lane; it was not built, because the same translation sits unregistered
+  in `l0_dma`, which this phase must not change, so the subsystem's longest path would not move.
+- `l0_dma` still has the long form. Applying the same restructuring to it is a candidate for a later phase and needs its own review
+  (imported RTL).
+- R3's arbiter is the deepest of the four (ages are compared before the grant); R0 and R2 are a few gates. The arbiter's request-to-select
+  depth adds to the engine's grant-to-register depth on the cross-module path; the wrapper rows `read_path_*` measure the two together.
+- No registered boundary between the arbiters and the read clients was introduced. Whether one is needed is a question for a timing-driven
+  flow with a library; the numbers here cannot decide it.

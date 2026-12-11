@@ -1,0 +1,888 @@
+{
+ "checks": {
+  "miter_bounded_8_2": {
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 38.7,
+   "group": "miter",
+   "what": "BOUNDED. A and C, 8 words, port of 2 words in and out, resets in any cycle: accepted count, presented count, free space, level and every presented word equal in every cycle up to the depth",
+   "parameters": {
+    "WB": 1,
+    "QW": 8,
+    "NI": 2,
+    "NO": 2,
+    "RESETS": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_bounded_16_4": {
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 125.0,
+   "group": "miter",
+   "what": "BOUNDED. A and C at the candidate's shape (16 words, four lanes, port of 4 words in and out; one-byte words), resets in any cycle: the same comparison",
+   "parameters": {
+    "WB": 1,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4,
+    "RESETS": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_lemma_8_2": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 3.5,
+   "group": "miter",
+   "what": "INDUCTIVE, part 1 of 2. A and C, 8 words, port of 2, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
+   "parameters": {
+    "WB": 1,
+    "QW": 8,
+    "NI": 2,
+    "NO": 2,
+    "INDUCT": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_outputs_8_2": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.0,
+   "group": "miter",
+   "what": "INDUCTIVE, part 2 of 2. A and C, 8 words, port of 2, 1-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
+   "parameters": {
+    "WB": 1,
+    "QW": 8,
+    "NI": 2,
+    "NO": 2,
+    "INDUCT": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_lemma_16_4": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 96.4,
+   "group": "miter",
+   "what": "INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
+   "parameters": {
+    "WB": 1,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_outputs_16_4": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 12.7,
+   "group": "miter",
+   "what": "INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
+   "parameters": {
+    "WB": 1,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_lemma_16_4_w8": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 2.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 393.5,
+   "group": "miter",
+   "what": "INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 8-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
+   "parameters": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_outputs_16_4_w8": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 2.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 463.9,
+   "group": "miter",
+   "what": "INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 8-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
+   "parameters": {
+    "WB": 8,
+    "QW": 16,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_lemma_32_4": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 366.9,
+   "group": "miter",
+   "what": "INDUCTIVE, part 1 of 2. A and C, 32 words, port of 4, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
+   "parameters": {
+    "WB": 1,
+    "QW": 32,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "miter_outputs_32_4": {
+   "bmc": "PASS",
+   "bmc_depth": 3,
+   "bmc_seconds": 0.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 41.8,
+   "group": "miter",
+   "what": "INDUCTIVE, part 2 of 2. A and C, 32 words, port of 4, 1-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
+   "parameters": {
+    "WB": 1,
+    "QW": 32,
+    "NI": 4,
+    "NO": 4,
+    "INDUCT": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_invariants_ordered": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "dmao",
+   "what": "ordered issue (2 lanes of 2 words): per lane stored + reserved <= capacity, indices agree with counts (no overflow, no underflow), queue counters in range, no completion without a started descriptor; responses arbitrary",
+   "parameters": {
+    "NB": 2,
+    "WB": 1,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "EGQ": 0,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 1,
+    "CQ": 2,
+    "LW": 4,
+    "L1AW": 4,
+    "IDW": 2,
+    "ISS": 0
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_invariants_ordered_4x4": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3,
+   "group": "dmao",
+   "what": "ordered issue at the candidate's shape (4 lanes of 4 words): the same invariants",
+   "parameters": {
+    "NB": 4,
+    "WB": 1,
+    "DEPTH": 4,
+    "AWD": 4,
+    "NLO": 4,
+    "ORW": 16,
+    "EGQ": 0,
+    "NO": 4,
+    "TGW": 4,
+    "DQ": 1,
+    "CQ": 2,
+    "LW": 4,
+    "L1AW": 4,
+    "IDW": 2,
+    "ISS": 0
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_invariants_tagged": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 3.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.4,
+   "group": "dmao",
+   "what": "tagged issue (reorder buffer of 4): allocated <= capacity, valid and in-flight slots inside the allocated window and disjoint, a slot reserved for one word, every request and word in flight holds a slot; responses arbitrary",
+   "parameters": {
+    "NB": 2,
+    "WB": 1,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "EGQ": 0,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 1,
+    "CQ": 2,
+    "LW": 4,
+    "L1AW": 4,
+    "IDW": 2,
+    "ISS": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_invariants_tagged_8": {
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 8.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 96.8,
+   "group": "dmao",
+   "what": "tagged issue, 4 lanes, reorder buffer of 8: the same invariants",
+   "parameters": {
+    "NB": 4,
+    "WB": 1,
+    "DEPTH": 4,
+    "AWD": 4,
+    "NLO": 4,
+    "ORW": 8,
+    "EGQ": 0,
+    "NO": 4,
+    "TGW": 3,
+    "DQ": 1,
+    "CQ": 2,
+    "LW": 4,
+    "L1AW": 4,
+    "IDW": 2,
+    "ISS": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_invariants_ordered_fifo": {
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 1.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.2,
+   "group": "dmao",
+   "what": "ordered issue with candidate C as egress FIFO (4 words): the engine's invariants and the FIFO's lane invariants together",
+   "parameters": {
+    "NB": 2,
+    "WB": 1,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "EGQ": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 1,
+    "CQ": 2,
+    "LW": 4,
+    "L1AW": 4,
+    "IDW": 2,
+    "ISS": 0
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_contract_ordered": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 57.0,
+   "group": "dmao",
+   "what": "BOUNDED. ordered issue: order and data of the egress stream, refusal, L1 write request, completion on arbitrary acknowledgments, stale responses, resets in any cycle. Depth 10 covers the whole life of short descriptors (acceptance to completion in 7 cycles)",
+   "parameters": {
+    "ISS": 0
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_contract_tagged": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 77.9,
+   "group": "dmao",
+   "what": "tagged issue: the same contract",
+   "parameters": {
+    "ISS": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_contract_ordered_lat2": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 27.4,
+   "group": "dmao",
+   "what": "ordered issue, read latency 2: the same contract",
+   "parameters": {
+    "ISS": 0,
+    "RLAT": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_contract_tagged_fifo": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 31.5,
+   "group": "dmao",
+   "what": "tagged issue with an egress FIFO of 2 words: the same contract",
+   "parameters": {
+    "ISS": 1,
+    "EGQ": 2
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "dmao_contract_ordered_deep": {
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 889.7,
+   "group": "dmao",
+   "what": "ordered issue, legal descriptors only, no reset after the first: the same contract two cycles deeper (the solver time grows steeply with the depth; reported as it comes out)",
+   "parameters": {
+    "ISS": 0,
+    "LEGAL": 1,
+    "RESETS": 0
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_safety_R0": {
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R0, 3 clients, bank free to refuse: at most one client selected, only one that asks, somebody whenever somebody asks",
+   "parameters": {
+    "NC": 3,
+    "POL": 0,
+    "FFREE": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_safety_R1": {
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R1: the same safety",
+   "parameters": {
+    "NC": 3,
+    "POL": 1,
+    "FFREE": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_safety_R2": {
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.0,
+   "group": "rarb",
+   "what": "R2: the same safety",
+   "parameters": {
+    "NC": 3,
+    "POL": 2,
+    "FFREE": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_safety_R3": {
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R3 (bound 4): the same safety",
+   "parameters": {
+    "NC": 3,
+    "POL": 3,
+    "BND": 4,
+    "AGW": 4,
+    "FFREE": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R1": {
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R1, 3 clients: no client waits more than NC - 1 = 2 cycles (the bank reads whenever somebody asks; requests persist)",
+   "parameters": {
+    "NC": 3,
+    "POL": 1,
+    "FBND": 2,
+    "FMASK": 7
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R1_4": {
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R1, 4 clients: no client waits more than 3 cycles",
+   "parameters": {
+    "NC": 4,
+    "POL": 1,
+    "FBND": 3,
+    "FMASK": 15
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R3_b4": {
+   "bmc": "PASS",
+   "bmc_depth": 30,
+   "bmc_seconds": 0.7,
+   "induction": "PASS",
+   "induction_k": 9,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R3, 3 clients, bound 4: no client waits more than BND + NC - 1 = 6 cycles, whatever the levels are in any cycle",
+   "parameters": {
+    "NC": 3,
+    "POL": 3,
+    "BND": 4,
+    "AGW": 4,
+    "FBND": 6,
+    "FMASK": 7
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R3_b16": {
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 2.2,
+   "induction": "PASS",
+   "induction_k": 21,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R3, 3 clients, the candidate's bound 16: no client waits more than 18 cycles",
+   "parameters": {
+    "NC": 3,
+    "POL": 3,
+    "BND": 16,
+    "AGW": 8,
+    "FBND": 18,
+    "FMASK": 7
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R3_b16_4": {
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 4.9,
+   "induction": "PASS",
+   "induction_k": 22,
+   "induction_seconds": 0.1,
+   "group": "rarb",
+   "what": "R3, 4 clients (two matrix readers, vector client, read-out), bound 16: no client waits more than 19 cycles",
+   "parameters": {
+    "NC": 4,
+    "POL": 3,
+    "BND": 16,
+    "AGW": 8,
+    "FBND": 19,
+    "FMASK": 15
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R2_matrix": {
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.0,
+   "group": "rarb",
+   "what": "R2: the first client (the matrix readers) never waits",
+   "parameters": {
+    "NC": 3,
+    "POL": 2,
+    "FBND": 0,
+    "FMASK": 1
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_wait_R0_two_clients": {
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.0,
+   "group": "rarb",
+   "what": "R0 with two clients (the subsystem before PE-1.3): no client waits more than one cycle",
+   "parameters": {
+    "NC": 2,
+    "POL": 0,
+    "FBND": 1,
+    "FMASK": 3
+   },
+   "expected": "PASS",
+   "as_expected": true
+  },
+  "rarb_nobound_R2_others": {
+   "bmc": "FAIL",
+   "bmc_depth": 46,
+   "bmc_seconds": 1.0,
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$668)",
+   "failed_in_step": 42,
+   "group": "rarb",
+   "what": "FINDING: R2 gives the vector client and the read-out no bound: a counterexample in which one of them waits more than 40 cycles",
+   "parameters": {
+    "NC": 3,
+    "POL": 2,
+    "FBND": 40,
+    "FMASK": 6
+   },
+   "expected": "FAIL",
+   "as_expected": true
+  },
+  "rarb_nobound_R0_middle": {
+   "bmc": "FAIL",
+   "bmc_depth": 46,
+   "bmc_seconds": 1.5,
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$674)",
+   "failed_in_step": 42,
+   "group": "rarb",
+   "what": "FINDING: R0 with three clients gives the middle client (the vector client) no bound: a counterexample in which it waits more than 40 cycles while the first and the last alternate",
+   "parameters": {
+    "NC": 3,
+    "POL": 0,
+    "FBND": 40,
+    "FMASK": 2
+   },
+   "expected": "FAIL",
+   "as_expected": true
+  }
+ },
+ "seeded_bugs": [
+  {
+   "bug_class": "early completion",
+   "what": "a descriptor completes when its last word has left on the link, without the acknowledgment of the commit",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000.mon: out_completion_monitor.sv:24.36-24.49 ($out_completion_monitor.sv:24$assert$1686)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": false,
+    "finished_rtl": true,
+    "traffic_identical": false
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "duplicate completion",
+   "what": "the completed descriptor is not removed: the next acknowledgment with its identifier completes it again",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000.mon: out_completion_monitor.sv:24.36-24.49 ($out_completion_monitor.sv:24$assert$1692)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": true,
+    "finished_rtl": false,
+    "traffic_identical": false
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "missing response reservation",
+   "what": "ordered issue: a read is requested without a free slot in its lane store",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_invariants_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in l0_dma_out: l0_dma_out.v:272.11-272.58 ($l0_dma_out.v:272$assert$11061)",
+     "refuted": true
+    },
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000: dmao_contract.sv:87.5-87.43 ($dmao_contract.sv:87$assert$2347)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": false,
+    "finished_rtl": true,
+    "traffic_identical": true
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "response tag corruption",
+   "what": "tagged issue: the tag sent with a read request is not the reserved slot",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_invariants_tagged": {
+     "bmc": "PASS",
+     "induction": "PASS",
+     "detail": null,
+     "refuted": false
+    },
+    "dmao_contract_tagged": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000001: dmao_contract.sv:88.5-88.16 ($dmao_contract.sv:88$assert$2505)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": false,
+    "finished_rtl": false,
+    "traffic_identical": false
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "response reordering",
+   "what": "ordered issue: the lane stores are read out in the wrong lane order",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000: dmao_contract.sv:88.5-88.16 ($dmao_contract.sv:88$assert$2368)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": true,
+    "l1_is_reference": false,
+    "finished_rtl": true,
+    "traffic_identical": true
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "dropped responses",
+   "what": "ordered issue: a response of lane 1 is counted and its word is not stored",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000: dmao_contract.sv:88.5-88.16 ($dmao_contract.sv:88$assert$2392)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": true,
+    "l1_is_reference": false,
+    "finished_rtl": true,
+    "traffic_identical": true
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "illegal response acceptance after reset",
+   "what": "a response is taken although nothing is in flight on its lane (a response that survived a reset)",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_invariants_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in l0_dma_out: l0_dma_out.v:272.11-272.58 ($l0_dma_out.v:272$assert$11165)",
+     "refuted": true
+    },
+    "dmao_contract_ordered": {
+     "bmc": "PASS",
+     "induction": null,
+     "detail": null,
+     "refuted": false
+    }
+   },
+   "simulation": null,
+   "detected_by_formal": true,
+   "detected_by_simulation": null,
+   "simulation_note": "needs a response that survives a reset: the unit bench resets the memory with the engine; shown in the formal harness, whose response pipeline is not reset"
+  },
+  {
+   "bug_class": "credit overflow",
+   "what": "tagged issue: one slot more than the reorder buffer has is allocated",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_invariants_tagged": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in l0_dma_out: l0_dma_out.v:291.9-291.27 ($l0_dma_out.v:291$assert$11405)",
+     "refuted": true
+    },
+    "dmao_contract_tagged": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000001: dmao_contract.sv:87.5-87.43 ($dmao_contract.sv:87$assert$2500)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": false,
+    "finished_rtl": false,
+    "traffic_identical": false
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "arbitration starvation",
+   "what": "R3: a client that has waited the bound is not promoted",
+   "mutated": "rtl/memory/l0_rarb.v",
+   "formal": {
+    "rarb_wait_R3_b4": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$731)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": false,
+    "l1_is_reference": false,
+    "finished_rtl": false,
+    "traffic_identical": false
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  },
+  {
+   "bug_class": "incorrect destination address",
+   "what": "the L1 write request carries another address than the descriptor's",
+   "mutated": "rtl/dma/l0_dma_out.v",
+   "formal": {
+    "dmao_contract_ordered": {
+     "bmc": "FAIL",
+     "induction": null,
+     "detail": "Assert failed in $paramodISS=s32'00000000000000000000000000000000: dmao_contract.sv:89.55-89.207 ($dmao_contract.sv:89$assert$2390)",
+     "refuted": true
+    }
+   },
+   "simulation": {
+    "detected": true,
+    "trace_identical": true,
+    "l1_is_reference": false,
+    "finished_rtl": true,
+    "traffic_identical": true
+   },
+   "detected_by_formal": true,
+   "detected_by_simulation": true,
+   "simulation_note": null
+  }
+ ],
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "solver": "Z3 version 5.5.0 - 64 bit",
+ "meaning": "bmc PASS: no violation within the depth from reset. induction PASS: the assertions hold in every reachable state of the reduced-size module under the harness's assumptions. expected FAIL: the check exists to show a counterexample. None of this is a statement about the memory subsystem or the PE as a whole.",
+ "quick": false,
+ "all_as_expected": true
+}

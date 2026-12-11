@@ -33,8 +33,29 @@ Working configuration, as its own file `config/pe13_candidate.yaml` (no historic
 
 ## What PE-1.3 adds to the evidence
 
+A sequential equivalence miter of A and C at equal capacity (`formal/pe1_3/ingress_miter.sv`): the same arbitrary legal offer, configured
+width and consumption into both; compared in every cycle: accepted word count, presented word count, free space, level and every presented
+word. Bounded and inductive results are apart; `PASS` under *induction* means the comparison holds in every reachable state for that size.
+
 <!-- GEN:pe13_miter -->
+| check | what is checked (reduced size) | bounded | depth | induction | seconds (bounded / induction) |  |
+|---|---|---|---|---|---|---|
+| miter_bounded_8_2 | BOUNDED. A and C, 8 words, port of 2 words in and out, resets in any cycle: accepted count, presented count, free space, level and every presented word equal in every cycle up to the depth | PASS | 8 | - | 38.7 / - | as expected |
+| miter_bounded_16_4 | BOUNDED. A and C at the candidate's shape (16 words, four lanes, port of 4 words in and out; one-byte words), resets in any cycle: the same comparison | PASS | 6 | - | 125.0 / - | as expected |
+| miter_lemma_8_2 | INDUCTIVE, part 1 of 2. A and C, 8 words, port of 2, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot | PASS | 3 | PASS (k = 1) | 0.1 / 3.5 | as expected |
+| miter_outputs_8_2 | INDUCTIVE, part 2 of 2. A and C, 8 words, port of 2, 1-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state | PASS | 3 | PASS (k = 1) | 0.1 / 1.0 | as expected |
+| miter_lemma_16_4 | INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot | PASS | 3 | PASS (k = 1) | 0.2 / 96.4 | as expected |
+| miter_outputs_16_4 | INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state | PASS | 3 | PASS (k = 1) | 0.3 / 12.7 | as expected |
+| miter_lemma_16_4_w8 | INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 8-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot | PASS | 3 | PASS (k = 1) | 2.1 / 393.5 | as expected |
+| miter_outputs_16_4_w8 | INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 8-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state | PASS | 3 | PASS (k = 1) | 2.6 / 463.9 | as expected |
+| miter_lemma_32_4 | INDUCTIVE, part 1 of 2. A and C, 32 words, port of 4, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot | PASS | 3 | PASS (k = 1) | 0.3 / 366.9 | as expected |
+| miter_outputs_32_4 | INDUCTIVE, part 2 of 2. A and C, 32 words, port of 4, 1-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state | PASS | 3 | PASS (k = 1) | 0.5 / 41.8 | as expected |
 <!-- /GEN -->
+
+How the inductive proof is built (a lemma about one arbitrary slot, then the presented words from the lemma), what its assumptions are (a
+legal offer, a consumer that takes no more than is presented, one reset at the start; resets in any cycle are in the bounded checks), and
+what is **not** established - sizes for which the solver did not finish, and words wider than those proved, which rest on a
+data-independence argument that no tool checked - is in docs/18. Bounded equivalence is not presented as an unbounded proof anywhere.
 
 ## Limits of the decision
 

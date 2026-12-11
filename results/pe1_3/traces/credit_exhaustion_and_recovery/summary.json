@@ -1,0 +1,341 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "cycles": 696,
+ "simulated_cycles": 784,
+ "tiles": 14,
+ "matrix": {
+  "total_execution_cycles": 696,
+  "compute_active_cycles": 420,
+  "useful_mac_operations": 14336,
+  "matrix_utilization": 0.32184,
+  "mac_cells_peak": 64,
+  "tile_latency_cycles": {
+   "n": 14,
+   "min": 35,
+   "mean": 35,
+   "max": 35
+  },
+  "initiation_interval_cycles": {
+   "n": 13,
+   "min": 32,
+   "mean": 46.538,
+   "max": 54
+  },
+  "full_tiles": 14,
+  "split_tiles": 0,
+  "partition_compute_cycles": [
+   420,
+   0
+  ],
+  "partition_useful_macs": [
+   14336,
+   0
+  ],
+  "partition_utilization": [
+   0.32184,
+   null
+  ]
+ },
+ "operand_supply": {
+  "operand_load_cycles": [
+   224,
+   0
+  ],
+  "bytes_loaded": 7168,
+  "bytes_reused": 0,
+  "operand_starved_cycles": [
+   228,
+   0
+  ],
+  "wait_reader_cycles": [
+   0,
+   0
+  ],
+  "wait_l0_response_cycles": [
+   42,
+   0
+  ],
+  "reader_stall_cycles": 28,
+  "operand_context_occupancy_mean": 2.43391,
+  "operand_context_occupancy_max": 6,
+  "operand_context_wait_cycles": 0,
+  "load_compute_overlap_cycles": [
+   49,
+   0
+  ],
+  "load_compute_drain_overlap_cycles": [
+   36,
+   0
+  ]
+ },
+ "memory": {
+  "l0_read_bytes": 14336,
+  "l0_write_bytes": 14336,
+  "bank_reads": [
+   448,
+   448,
+   448,
+   448
+  ],
+  "bank_writes": [
+   448,
+   448,
+   448,
+   448
+  ],
+  "bank_read_utilization": [
+   0.64368,
+   0.64368,
+   0.64368,
+   0.64368
+  ],
+  "bank_write_utilization": [
+   0.64368,
+   0.64368,
+   0.64368,
+   0.64368
+  ],
+  "bank_read_conflict_cycles": [
+   301,
+   301,
+   251,
+   251
+  ],
+  "bank_write_conflict_cycles": [
+   155,
+   155,
+   154,
+   154
+  ],
+  "write_wait": {
+   "result_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     448,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "dma": {
+    "max": 8,
+    "sum": 600,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     594,
+     256,
+     0,
+     0,
+     46,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "vector_client": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     448,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "external_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "same_cycle_read_write_hazards": 0,
+  "final_memory_mismatches": 0,
+  "dma": {
+   "transfers": 28,
+   "words": 896,
+   "bytes": 7168,
+   "accepted_bytes_per_cycle": 10.29885,
+   "lane_wait_cycles": 618,
+   "link_limited_cycles": 0,
+   "no_region_cycles": 76,
+   "busy_cycles": 508,
+   "wait_dma_cycles": [
+    64,
+    0
+   ],
+   "ingress": {
+    "capacity_words": 16,
+    "level_max_words": 16,
+    "level_mean_words": 2.93391,
+    "full_cycles": 5,
+    "empty_cycles": 207,
+    "link_backpressure_cycles": 5,
+    "link_words_offered": 906,
+    "link_words_accepted": 896,
+    "credit_starved_cycles": 0
+   }
+  }
+ },
+ "result_pipeline": {
+  "converter_active_cycles": 112,
+  "converter_utilization": 0.16092,
+  "converter_contention_cycles": 0,
+  "result_fifo_rows": 4,
+  "result_fifo_level_mean": 0.16092,
+  "result_fifo_level_max": 1,
+  "result_fifo_full_cycles": 0,
+  "drain_stall_cycles": 0,
+  "writeback_rows": 112,
+  "writeback_row_latency_cycles": {
+   "n": 112,
+   "min": 1,
+   "mean": 1,
+   "max": 1
+  },
+  "writeback_lane_wait_cycles": 0,
+  "result_path_hold_cycles": 0,
+  "result_visibility_cycles": {
+   "n": 14,
+   "min": 3,
+   "mean": 3,
+   "max": 3
+  },
+  "compute_drain_overlap_cycles": 98
+ },
+ "vector_traffic": {
+  "synthetic": true,
+  "operations": 14,
+  "critical_operations": 14,
+  "words_read": 448,
+  "words_written": 448,
+  "read_lane_wait_cycles": 202,
+  "write_lane_wait_cycles": 0,
+  "latency_max_cycles": 38,
+  "busy_cycles": 394
+ },
+ "control": {
+  "dependency_stall_cycles": [
+   316,
+   0
+  ],
+  "wait_vector_operation_cycles": [
+   4,
+   0
+  ],
+  "injected_stall_cycles": [
+   0,
+   0
+  ],
+  "mode_switch_cycles": [
+   0,
+   0
+  ],
+  "queue_occupancy": "not implemented: no instruction queues in this subsystem",
+  "semaphore_waits": "not implemented: no semaphore engine in this subsystem",
+  "timeout": false,
+  "forward_progress": "every tile completed"
+ },
+ "host": {
+  "wall_seconds": 0.023,
+  "simulated_cycles_per_second": 34766.0,
+  "note": "host timing varies from run to run; it is not part of any comparison"
+ },
+ "protocol_monitors": {
+  "total_violations": 0,
+  "channels": {
+   "reader_to_feeder_beat": {
+    "count": 224,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p0": {
+    "count": 112,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p1": {
+    "count": 0,
+    "violations": 0
+   },
+   "result_fifo_to_writer": {
+    "count": 112,
+    "violations": 0
+   },
+   "write_lanes_client0_result_writer": {
+    "count": 448,
+    "violations": 0
+   },
+   "write_lanes_client1": {
+    "count": 896,
+    "violations": 0
+   },
+   "write_lanes_client2": {
+    "count": 448,
+    "violations": 0
+   },
+   "write_lanes_client3": {
+    "count": 0,
+    "violations": 0
+   },
+   "read_lanes_feeder": {
+    "count": 896,
+    "violations": 0
+   },
+   "read_lanes_vector_client": {
+    "count": 448,
+    "violations": 0
+   },
+   "dma_source_stream_consumer": {
+    "count": 896,
+    "violations": 0
+   },
+   "dma_source_stream_producer": {
+    "count": 896,
+    "violations": 0
+   },
+   "link_to_ingress_consumer": {
+    "count": 896,
+    "violations": 0
+   },
+   "link_to_ingress_producer": {
+    "count": 896,
+    "violations": 0
+   },
+   "dma_descriptor_completion": {
+    "count": 28,
+    "violations": 0
+   },
+   "beat_descriptors": {
+    "count": 224,
+    "violations": 0
+   },
+   "dma_descriptors": {
+    "count": 28,
+    "violations": 0
+   },
+   "vector_descriptors": {
+    "count": 14,
+    "violations": 0
+   }
+  }
+ }
+}

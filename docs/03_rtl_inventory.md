@@ -48,30 +48,34 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 |---|---|
 | `rtl/control/sem_engine.v` | 136 |
 | `rtl/dma/l0_dma.v` | 79 |
+| `rtl/dma/l0_dma_out.v` | 306 |
 | `rtl/dma/l0_ingress.v` | 37 |
 | `rtl/dma/l0_ingress_framed.v` | 70 |
-| `rtl/dma/l0_ingress_lanes.v` | 104 |
+| `rtl/dma/l0_ingress_lanes.v` | 121 |
 | `rtl/dma/l0_ingress_sel.v` | 25 |
 | `rtl/epilogue/drain_fwd.v` | 83 |
 | `rtl/interfaces/completion_monitor.sv` | 43 |
 | `rtl/interfaces/ct_monitor.sv` | 42 |
 | `rtl/interfaces/mem_contract_pkg.sv` | 39 |
+| `rtl/interfaces/out_completion_monitor.sv` | 39 |
 | `rtl/interfaces/rv_monitor.sv` | 32 |
 | `rtl/matrix/mx_cell.v` | 37 |
 | `rtl/matrix/mx_engine.v` | 180 |
 | `rtl/matrix/mx_feed.v` | 135 |
 | `rtl/matrix/mx_stream.v` | 381 |
 | `rtl/matrix/win2f32.v` | 46 |
-| `rtl/matrix_subsystem_top.sv` | 279 |
+| `rtl/matrix_subsystem_top.sv` | 395 |
 | `rtl/memory/l0_bank.v` | 26 |
 | `rtl/memory/l0_banked.v` | 165 |
+| `rtl/memory/l0_banked_rx.v` | 150 |
+| `rtl/memory/l0_rarb.v` | 81 |
 | `rtl/memory/l0_reader.v` | 78 |
 | `rtl/memory/l0_warb.v` | 79 |
 | `rtl/memory/l0_wback.v` | 91 |
 | `rtl/pe_top.v` | 171 |
 | `rtl/vector/l0_vsyn.v` | 147 |
 
-Total: 2,505 lines of RTL.
+Total: 3,214 lines of RTL.
 <!-- /GEN -->
 
 ## External dependencies

@@ -1,8 +1,8 @@
 {
 "evidence": "RTL-SIMULATED against the cycle model and the functional reference of the L1 image",
-"runs": 663,
-"passed": 663,
-"hardware_points": 39,
+"runs": 731,
+"passed": 731,
+"hardware_points": 43,
 "rows": [
 {
 "hardware": {
@@ -20,7 +20,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -53,7 +54,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -86,7 +88,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -119,7 +122,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -152,7 +156,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -185,7 +190,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -218,7 +224,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -251,7 +258,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -284,7 +292,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -317,7 +326,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -350,7 +360,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -383,7 +394,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -416,7 +428,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -449,7 +462,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -482,7 +496,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -515,7 +530,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -548,7 +564,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -581,7 +598,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -614,7 +632,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -647,7 +666,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -680,7 +700,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -713,7 +734,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -746,7 +768,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -779,7 +802,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -812,7 +836,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -845,7 +870,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -878,7 +904,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -911,7 +938,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -944,7 +972,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -977,7 +1006,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -1010,7 +1040,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -1043,7 +1074,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -1076,7 +1108,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -1109,7 +1142,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -1142,7 +1176,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -1175,7 +1210,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -1208,7 +1244,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -1241,7 +1278,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -1274,7 +1312,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -1307,7 +1346,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -1340,7 +1380,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -1373,7 +1414,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -1406,7 +1448,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -1439,7 +1482,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -1472,7 +1516,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -1505,7 +1550,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -1538,7 +1584,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -1571,7 +1618,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -1604,7 +1652,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -1637,7 +1686,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -1670,7 +1720,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -1703,7 +1754,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -1736,7 +1788,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -1769,7 +1822,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -1802,7 +1856,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -1835,7 +1890,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -1868,7 +1924,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -1901,7 +1958,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -1934,7 +1992,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -1967,7 +2026,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -2000,7 +2060,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -2033,7 +2094,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -2066,7 +2128,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -2099,7 +2162,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -2132,7 +2196,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -2165,7 +2230,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -2198,7 +2264,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -2231,7 +2298,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -2264,7 +2332,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -2297,7 +2366,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -2330,7 +2400,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -2363,7 +2434,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -2396,7 +2468,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -2429,7 +2502,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -2462,7 +2536,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -2495,7 +2570,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -2528,7 +2604,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -2561,7 +2638,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -2594,7 +2672,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -2627,7 +2706,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -2660,7 +2740,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -2693,7 +2774,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -2726,7 +2808,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -2759,7 +2842,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -2792,7 +2876,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -2825,7 +2910,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -2858,7 +2944,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -2891,7 +2978,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -2924,7 +3012,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -2957,7 +3046,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -2990,7 +3080,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -3023,7 +3114,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -3056,7 +3148,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -3089,7 +3182,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -3122,7 +3216,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -3155,7 +3250,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -3188,7 +3284,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -3221,7 +3318,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -3254,7 +3352,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -3287,7 +3386,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -3320,7 +3420,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -3353,7 +3454,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -3386,7 +3488,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -3419,7 +3522,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -3452,7 +3556,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -3485,7 +3590,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -3518,7 +3624,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -3551,7 +3658,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -3584,7 +3692,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -3617,7 +3726,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -3650,7 +3760,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -3683,7 +3794,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -3716,7 +3828,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -3749,7 +3862,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -3782,7 +3896,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -3815,7 +3930,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -3848,7 +3964,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -3881,7 +3998,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -3914,7 +4032,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -3947,7 +4066,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -3980,7 +4100,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -4013,7 +4134,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -4046,7 +4168,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -4079,7 +4202,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -4112,7 +4236,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -4145,7 +4270,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -4178,7 +4304,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -4211,7 +4338,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -4244,7 +4372,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -4277,7 +4406,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -4310,7 +4440,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -4343,7 +4474,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -4376,7 +4508,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -4409,7 +4542,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -4442,7 +4576,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -4475,7 +4610,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -4508,7 +4644,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -4541,7 +4678,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -4574,7 +4712,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -4607,7 +4746,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -4640,7 +4780,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -4673,7 +4814,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -4706,7 +4848,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -4739,7 +4882,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -4772,7 +4916,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -4805,7 +4950,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -4838,7 +4984,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -4871,7 +5018,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -4904,7 +5052,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -4937,7 +5086,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -4970,7 +5120,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -5003,7 +5154,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -5036,7 +5188,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -5069,7 +5222,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -5102,7 +5256,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -5135,7 +5290,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -5168,7 +5324,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -5201,7 +5358,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -5234,7 +5392,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -5267,7 +5426,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -5300,7 +5460,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -5333,7 +5494,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -5366,7 +5528,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -5399,7 +5562,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -5432,7 +5596,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -5465,7 +5630,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -5498,7 +5664,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -5531,7 +5698,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -5564,7 +5732,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -5597,7 +5766,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -5630,7 +5800,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -5663,7 +5834,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -5696,7 +5868,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -5729,7 +5902,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -5762,7 +5936,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -5795,7 +5970,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -5828,7 +6004,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -5861,7 +6038,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -5894,7 +6072,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -5927,7 +6106,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -5960,7 +6140,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -5993,7 +6174,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -6026,7 +6208,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -6059,7 +6242,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -6092,7 +6276,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -6125,7 +6310,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -6158,7 +6344,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -6191,7 +6378,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -6224,7 +6412,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -6257,7 +6446,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -6290,7 +6480,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -6323,7 +6514,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -6356,7 +6548,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -6389,7 +6582,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -6422,7 +6616,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -6455,7 +6650,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -6488,7 +6684,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -6521,7 +6718,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -6554,7 +6752,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -6587,7 +6786,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -6620,7 +6820,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -6653,7 +6854,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -6686,7 +6888,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -6719,7 +6922,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -6752,7 +6956,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -6785,7 +6990,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -6818,7 +7024,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -6851,7 +7058,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -6884,7 +7092,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -6917,7 +7126,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -6950,7 +7160,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -6983,7 +7194,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -7016,7 +7228,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -7049,7 +7262,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -7082,7 +7296,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -7115,7 +7330,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -7148,7 +7364,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -7181,7 +7398,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -7214,7 +7432,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -7247,7 +7466,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -7280,7 +7500,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -7313,7 +7534,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -7346,7 +7568,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -7379,7 +7602,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -7412,7 +7636,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -7445,7 +7670,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -7478,7 +7704,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -7511,7 +7738,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -7544,7 +7772,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -7577,7 +7806,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -7610,7 +7840,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -7643,7 +7874,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -7676,7 +7908,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -7709,7 +7942,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -7742,7 +7976,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -7775,7 +8010,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -7808,7 +8044,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -7841,7 +8078,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -7874,7 +8112,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -7907,7 +8146,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -7940,7 +8180,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -7973,7 +8214,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -8006,7 +8248,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -8039,7 +8282,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -8072,7 +8316,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -8105,7 +8350,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -8138,7 +8384,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -8171,7 +8418,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -8204,7 +8452,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -8237,7 +8486,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -8270,7 +8520,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -8303,7 +8554,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -8336,7 +8588,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -8369,7 +8622,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -8402,7 +8656,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -8435,7 +8690,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -8468,7 +8724,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -8501,7 +8758,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -8534,7 +8792,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -8567,7 +8826,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -8600,7 +8860,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -8633,7 +8894,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -8666,7 +8928,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -8699,7 +8962,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -8732,7 +8996,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -8765,7 +9030,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -8798,7 +9064,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -8831,7 +9098,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -8864,7 +9132,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -8897,7 +9166,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -8930,7 +9200,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -8963,7 +9234,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -8996,7 +9268,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -9029,7 +9302,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -9062,7 +9336,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -9095,7 +9370,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -9128,7 +9404,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -9161,7 +9438,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -9194,7 +9472,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -9227,7 +9506,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -9260,7 +9540,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -9293,7 +9574,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -9326,7 +9608,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -9359,7 +9642,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -9392,7 +9676,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -9425,7 +9710,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -9458,7 +9744,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -9491,7 +9778,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -9524,7 +9812,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -9557,7 +9846,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -9590,7 +9880,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -9623,7 +9914,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -9656,7 +9948,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -9689,7 +9982,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -9722,7 +10016,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -9755,7 +10050,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -9788,7 +10084,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -9821,7 +10118,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -9854,7 +10152,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -9887,7 +10186,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -9920,7 +10220,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -9953,7 +10254,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -9986,7 +10288,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -10019,7 +10322,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -10052,7 +10356,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -10085,7 +10390,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -10110,6 +10416,1162 @@
 "RLAT": 1,
 "MAP": 0,
 "NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 31,
+"cycles_model": 31,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 96,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b89fe0ade27ffd19"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "short_and_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 31,
+"cycles_model": 31,
+"completed": 6,
+"refused": 0,
+"finished": true,
+"words": 64,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "f6d4a5c541942315"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 57,
+"cycles_model": 57,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "3f9b514608a59b34"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_and_vector_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 77,
+"cycles_model": 77,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "86898d4480e48aa9"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "same_banks_as_matrix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 31,
+"cycles_model": 31,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 48,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "9c81228abc2fc594"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_bank_region",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 43,
+"cycles_model": 43,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 28,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "3fee970d825e8c34"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "narrow_link",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 47,
+"cycles_model": 47,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 40,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "a5c1f38eabbeef22"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "slow_commit",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 188,
+"cycles_model": 188,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 60,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "0a87b5d3b60a196a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "l1_latency_32",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 279,
+"cycles_model": 279,
+"completed": 8,
+"refused": 0,
+"finished": true,
+"words": 56,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "e694a1b45b257e8d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "outstanding_limit_1",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 74,
+"cycles_model": 74,
+"completed": 10,
+"refused": 0,
+"finished": true,
+"words": 30,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7e3a5c02ee996d58"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_window",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 71,
+"cycles_model": 71,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "405bd006aa55c284"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_random",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 57,
+"cycles_model": 57,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b5eace9a05a0be29"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "long_destination_stall",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 341,
+"cycles_model": 341,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 80,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "0f314fad82811f80"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "refused_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 42,
+"cycles_model": 42,
+"completed": 3,
+"refused": 4,
+"finished": true,
+"words": 15,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7ede9feb228efcb9"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "late_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 210,
+"cycles_model": 210,
+"completed": 4,
+"refused": 0,
+"finished": true,
+"words": 36,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "580403748d2317c4"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "random_mix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 96,
+"cycles_model": 96,
+"completed": 12,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "a741bf1dd6d352ae"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 0,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "finite_traffic_after_dma",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 240,
+"cycles_model": 240,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 16,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7fc664e84ea008a3"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 67,
+"cycles_model": 67,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 96,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "382a0b93eb25e5e6"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "short_and_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 53,
+"cycles_model": 53,
+"completed": 6,
+"refused": 0,
+"finished": true,
+"words": 64,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "2b434514372d1099"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 78,
+"cycles_model": 78,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "f7e3d0380cee350f"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_and_vector_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 94,
+"cycles_model": 94,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "64d618df8737c842"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "same_banks_as_matrix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 37,
+"cycles_model": 37,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 48,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "87f6a9e297bf960a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_bank_region",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 44,
+"cycles_model": 44,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 28,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "2c3464d5d3ab9228"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "narrow_link",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 48,
+"cycles_model": 48,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 40,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b180355fc735a422"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "slow_commit",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 189,
+"cycles_model": 189,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 60,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "391953a0e541cc2e"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "l1_latency_32",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 287,
+"cycles_model": 287,
+"completed": 8,
+"refused": 0,
+"finished": true,
+"words": 56,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "04c14e1c6df6125d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "outstanding_limit_1",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 85,
+"cycles_model": 85,
+"completed": 10,
+"refused": 0,
+"finished": true,
+"words": 30,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7e9132ec0a0c803a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_window",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 137,
+"cycles_model": 137,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7d024989938555b5"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_random",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 90,
+"cycles_model": 90,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7f80ea74de1d1e51"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "long_destination_stall",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 361,
+"cycles_model": 361,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 80,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "da682ea1e0e542ee"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "refused_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 45,
+"cycles_model": 45,
+"completed": 3,
+"refused": 4,
+"finished": true,
+"words": 15,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b8388b8cfe5d8b29"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "late_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 214,
+"cycles_model": 214,
+"completed": 4,
+"refused": 0,
+"finished": true,
+"words": 36,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "65c3358e8bd921e8"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "random_mix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 175,
+"cycles_model": 175,
+"completed": 12,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "55749385ad26c7a4"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 0,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "finite_traffic_after_dma",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 241,
+"cycles_model": 241,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 16,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "580f7894eb50b572"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
 "RPOL": 0,
 "RBND": 4,
 "ISS": 1,
@@ -10118,7 +11580,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -10151,7 +11614,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -10184,7 +11648,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -10217,7 +11682,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -10250,7 +11716,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -10283,7 +11750,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -10316,7 +11784,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -10349,7 +11818,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -10382,7 +11852,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -10415,7 +11886,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -10448,7 +11920,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -10481,7 +11954,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -10514,7 +11988,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -10547,7 +12022,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -10580,7 +12056,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -10613,7 +12090,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -10646,7 +12124,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -10679,7 +12158,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -10712,7 +12192,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -10745,7 +12226,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -10778,7 +12260,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -10811,7 +12294,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -10844,7 +12328,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -10877,7 +12362,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -10910,7 +12396,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -10943,7 +12430,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -10976,7 +12464,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -11009,7 +12498,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -11042,7 +12532,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -11075,7 +12566,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -11108,7 +12600,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -11141,7 +12634,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -11174,7 +12668,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -11207,7 +12702,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -11240,7 +12736,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -11273,7 +12770,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -11306,7 +12804,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -11339,7 +12838,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -11372,7 +12872,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -11405,7 +12906,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -11438,7 +12940,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -11471,7 +12974,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -11504,7 +13008,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -11537,7 +13042,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -11570,7 +13076,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -11603,7 +13110,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -11636,7 +13144,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -11669,7 +13178,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -11702,7 +13212,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -11735,7 +13246,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -11768,7 +13280,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -11801,7 +13314,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -11834,7 +13348,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -11867,7 +13382,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -11900,7 +13416,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -11933,7 +13450,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -11966,7 +13484,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -11999,7 +13518,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -12032,7 +13552,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -12065,7 +13586,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -12098,7 +13620,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -12131,7 +13654,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -12164,7 +13688,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -12197,7 +13722,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -12230,7 +13756,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -12263,7 +13790,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -12296,7 +13824,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -12329,7 +13858,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -12362,7 +13892,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -12395,7 +13926,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -12428,7 +13960,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -12461,7 +13994,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -12494,7 +14028,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -12527,7 +14062,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -12560,7 +14096,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -12593,7 +14130,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -12626,7 +14164,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -12659,7 +14198,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -12692,7 +14232,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -12725,7 +14266,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -12758,7 +14300,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -12791,7 +14334,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -12824,7 +14368,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -12857,7 +14402,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -12890,7 +14436,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -12923,7 +14470,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -12956,7 +14504,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -12989,7 +14538,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -13022,7 +14572,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -13055,7 +14606,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -13088,7 +14640,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -13121,7 +14674,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -13154,7 +14708,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -13187,7 +14742,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -13220,7 +14776,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -13253,7 +14810,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -13286,7 +14844,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -13319,7 +14878,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -13352,7 +14912,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -13385,7 +14946,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -13418,7 +14980,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -13451,7 +15014,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -13484,7 +15048,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -13517,7 +15082,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -13550,7 +15116,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -13583,7 +15150,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -13616,7 +15184,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -13649,7 +15218,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -13682,7 +15252,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -13715,7 +15286,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -13748,7 +15320,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -13781,7 +15354,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -13814,7 +15388,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -13847,7 +15422,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -13880,7 +15456,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -13913,7 +15490,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -13946,7 +15524,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -13979,7 +15558,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -14012,7 +15592,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -14045,7 +15626,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -14078,7 +15660,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -14111,7 +15694,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -14144,7 +15728,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -14177,7 +15762,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -14210,7 +15796,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -14243,7 +15830,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -14276,7 +15864,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -14309,7 +15898,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -14342,7 +15932,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -14375,7 +15966,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -14408,7 +16000,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -14441,7 +16034,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -14474,7 +16068,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -14507,7 +16102,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -14540,7 +16136,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -14573,7 +16170,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -14606,7 +16204,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -14639,7 +16238,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -14672,7 +16272,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -14705,7 +16306,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -14738,7 +16340,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -14771,7 +16374,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -14804,7 +16408,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -14837,7 +16442,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -14870,7 +16476,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -14903,7 +16510,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -14936,7 +16544,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -14969,7 +16578,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -15002,7 +16612,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -15035,7 +16646,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -15068,7 +16680,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -15101,7 +16714,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -15134,7 +16748,8 @@
 "EGQ": 0,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -15167,7 +16782,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -15200,7 +16816,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -15233,7 +16850,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -15266,7 +16884,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -15299,7 +16918,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -15332,7 +16952,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -15365,7 +16986,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -15398,7 +17020,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -15431,7 +17054,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -15464,7 +17088,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -15497,7 +17122,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -15530,7 +17156,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -15563,7 +17190,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -15596,7 +17224,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -15629,7 +17258,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -15662,7 +17292,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -15695,7 +17326,8 @@
 "EGQ": 0,
 "NO": 1,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -15728,7 +17360,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -15761,7 +17394,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -15794,7 +17428,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -15827,7 +17462,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -15860,7 +17496,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -15893,7 +17530,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -15926,7 +17564,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -15959,7 +17598,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -15992,7 +17632,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -16025,7 +17666,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -16058,7 +17700,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -16091,7 +17734,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -16124,7 +17768,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -16157,7 +17802,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -16190,7 +17836,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -16223,7 +17870,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -16256,7 +17904,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -16289,7 +17938,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -16322,7 +17972,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -16355,7 +18006,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -16388,7 +18040,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -16421,7 +18074,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -16454,7 +18108,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -16487,7 +18142,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -16520,7 +18176,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -16553,7 +18210,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -16586,7 +18244,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -16619,7 +18278,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -16652,7 +18312,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -16685,7 +18346,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -16718,7 +18380,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -16751,7 +18414,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -16784,7 +18448,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -16817,7 +18482,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -16850,7 +18516,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -16883,7 +18550,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -16916,7 +18584,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -16949,7 +18618,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -16982,7 +18652,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -17015,7 +18686,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -17048,7 +18720,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -17081,7 +18754,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -17114,7 +18788,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -17147,7 +18822,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -17180,7 +18856,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -17213,7 +18890,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -17246,7 +18924,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -17279,7 +18958,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -17312,7 +18992,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -17345,7 +19026,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -17378,7 +19060,8 @@
 "EGQ": 16,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -17411,7 +19094,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -17444,7 +19128,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -17477,7 +19162,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -17510,7 +19196,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -17543,7 +19230,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -17576,7 +19264,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -17609,7 +19298,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -17642,7 +19332,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -17675,7 +19366,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -17708,7 +19400,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -17741,7 +19434,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -17774,7 +19468,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -17807,7 +19502,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -17840,7 +19536,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -17873,7 +19570,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -17906,7 +19604,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -17939,7 +19638,8 @@
 "EGQ": 8,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -17972,7 +19672,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -18005,7 +19706,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -18038,7 +19740,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -18071,7 +19774,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -18104,7 +19808,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -18137,7 +19842,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -18170,7 +19876,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -18203,7 +19910,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -18236,7 +19944,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -18269,7 +19978,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -18302,7 +20012,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -18335,7 +20046,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -18368,7 +20080,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -18401,7 +20114,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -18434,7 +20148,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -18467,7 +20182,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -18500,7 +20216,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -18533,7 +20250,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -18566,7 +20284,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -18599,7 +20318,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -18632,7 +20352,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -18665,7 +20386,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -18698,7 +20420,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -18731,7 +20454,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -18764,7 +20488,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -18797,7 +20522,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -18830,7 +20556,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -18863,7 +20590,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -18896,7 +20624,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -18929,7 +20658,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -18962,7 +20692,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -18995,7 +20726,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -19028,7 +20760,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -19061,7 +20794,8 @@
 "EGQ": 8,
 "NO": 2,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -19094,7 +20828,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -19127,7 +20862,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -19160,7 +20896,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -19193,7 +20930,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -19226,7 +20964,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -19259,7 +20998,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -19292,7 +21032,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -19325,7 +21066,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -19358,7 +21100,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -19391,7 +21134,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -19424,7 +21168,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -19457,7 +21202,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -19490,7 +21236,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -19523,7 +21270,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -19556,7 +21304,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -19589,7 +21338,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -19622,7 +21372,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 1,
-"CQ": 2
+"CQ": 2,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -19655,7 +21406,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -19688,7 +21440,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -19721,7 +21474,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -19754,7 +21508,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -19787,7 +21542,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -19820,7 +21576,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -19853,7 +21610,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -19886,7 +21644,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -19919,7 +21678,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -19952,7 +21712,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -19985,7 +21746,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -20018,7 +21780,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -20051,7 +21814,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -20084,7 +21848,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -20117,7 +21882,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -20150,7 +21916,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -20183,7 +21950,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -20212,11 +21980,1168 @@
 "RBND": 8,
 "ISS": 1,
 "NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 31,
+"cycles_model": 31,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 96,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b89fe0ade27ffd19"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "short_and_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 31,
+"cycles_model": 31,
+"completed": 6,
+"refused": 0,
+"finished": true,
+"words": 64,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "f298921a9151bed3"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 57,
+"cycles_model": 57,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "77044951778f024a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_and_vector_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 77,
+"cycles_model": 77,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "236cca85cfa9c9ca"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "same_banks_as_matrix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 35,
+"cycles_model": 35,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 48,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "c7b6112e15b1da65"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_bank_region",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 44,
+"cycles_model": 44,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 28,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "23e869cff8db1333"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "narrow_link",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 47,
+"cycles_model": 47,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 40,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "bcc30188ee899f7d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "slow_commit",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 188,
+"cycles_model": 188,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 60,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7bd493e5d923255b"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "l1_latency_32",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 279,
+"cycles_model": 279,
+"completed": 8,
+"refused": 0,
+"finished": true,
+"words": 56,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "e4f6dc707c9f9c0d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "outstanding_limit_1",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 74,
+"cycles_model": 74,
+"completed": 10,
+"refused": 0,
+"finished": true,
+"words": 30,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "635d8a1bf8a6a585"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_window",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 71,
+"cycles_model": 71,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "fe46b1e1ea8e23f0"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_random",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 57,
+"cycles_model": 57,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "0283839653e03a3b"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "long_destination_stall",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 341,
+"cycles_model": 341,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 80,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "141223795ad38def"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "refused_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 42,
+"cycles_model": 42,
+"completed": 3,
+"refused": 4,
+"finished": true,
+"words": 15,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "75c9b9f986ddd745"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "late_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 210,
+"cycles_model": 210,
+"completed": 4,
+"refused": 0,
+"finished": true,
+"words": 36,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "aa493d66341385f2"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "random_mix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 97,
+"cycles_model": 97,
+"completed": 12,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "c86b96fcd91d392a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
+"ORW": 16,
+"EGQ": 0,
+"NO": 4,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "finite_traffic_after_dma",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 240,
+"cycles_model": 240,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 16,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "78819fce75003f08"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 67,
+"cycles_model": 67,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 96,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "382a0b93eb25e5e6"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "short_and_long",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 53,
+"cycles_model": 53,
+"completed": 6,
+"refused": 0,
+"finished": true,
+"words": 64,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "da34072228c06ad9"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 78,
+"cycles_model": 78,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "8f321e39576c60c5"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "matrix_and_vector_traffic",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 94,
+"cycles_model": 94,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "e35db4c634a9029d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "same_banks_as_matrix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 37,
+"cycles_model": 37,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 48,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "87f6a9e297bf960a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "one_bank_region",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 51,
+"cycles_model": 51,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 28,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "d2d0c089457b7990"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "narrow_link",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 48,
+"cycles_model": 48,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 40,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "10423bf1127a185f"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "slow_commit",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 189,
+"cycles_model": 189,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 60,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "4cd829c87821701d"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "l1_latency_32",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 287,
+"cycles_model": 287,
+"completed": 8,
+"refused": 0,
+"finished": true,
+"words": 56,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "a715feaf8cd30322"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "outstanding_limit_1",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 85,
+"cycles_model": 85,
+"completed": 10,
+"refused": 0,
+"finished": true,
+"words": 30,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "806a6d6c72fd1888"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_window",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 137,
+"cycles_model": 137,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "7d024989938555b5"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "destination_random",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 90,
+"cycles_model": 90,
+"completed": 2,
+"refused": 0,
+"finished": true,
+"words": 72,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "ff95a310d13443e9"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "long_destination_stall",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 361,
+"cycles_model": 361,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 80,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "a35541bb896eb30a"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "refused_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 45,
+"cycles_model": 45,
+"completed": 3,
+"refused": 4,
+"finished": true,
+"words": 15,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "b8388b8cfe5d8b29"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "late_descriptors",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 214,
+"cycles_model": 214,
+"completed": 4,
+"refused": 0,
+"finished": true,
+"words": 36,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "9c837f4b6acb0a34"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "random_mix",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 175,
+"cycles_model": 175,
+"completed": 12,
+"refused": 0,
+"finished": true,
+"words": 104,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "e933581cef9405e2"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 2,
+"MAP": 0,
+"NL": 4,
+"RPOL": 1,
+"RBND": 8,
+"ISS": 1,
+"NLO": 2,
+"ORW": 8,
+"EGQ": 0,
+"NO": 2,
+"DQ": 2,
+"CQ": 4,
+"ASEL": 0
+},
+"stimulus": "finite_traffic_after_dma",
+"trace_identical": true,
+"traffic_identical": true,
+"l1_rtl_is_reference": true,
+"l1_model_is_reference": true,
+"cycles_rtl": 241,
+"cycles_model": 241,
+"completed": 1,
+"refused": 0,
+"finished": true,
+"words": 16,
+"dropped_responses": 0,
+"passed": true,
+"trace_sha256": "5a649a7f663e9218"
+},
+{
+"hardware": {
+"NB": 4,
+"WB": 8,
+"DEPTH": 64,
+"RLAT": 1,
+"MAP": 0,
+"NL": 4,
+"RPOL": 3,
+"RBND": 8,
+"ISS": 1,
+"NLO": 4,
 "ORW": 4,
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -20249,7 +23174,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -20282,7 +23208,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -20315,7 +23242,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -20348,7 +23276,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -20381,7 +23310,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -20414,7 +23344,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -20447,7 +23378,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -20480,7 +23412,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -20513,7 +23446,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -20546,7 +23480,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -20579,7 +23514,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -20612,7 +23548,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -20645,7 +23582,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -20678,7 +23616,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -20711,7 +23650,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -20744,7 +23684,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -20777,7 +23718,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -20810,7 +23752,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -20843,7 +23786,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -20876,7 +23820,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -20909,7 +23854,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -20942,7 +23888,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -20975,7 +23922,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -21008,7 +23956,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -21041,7 +23990,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -21074,7 +24024,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -21107,7 +24058,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -21140,7 +24092,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -21173,7 +24126,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -21206,7 +24160,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -21239,7 +24194,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -21272,7 +24228,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -21305,7 +24262,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,
@@ -21338,7 +24296,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_long",
 "trace_identical": true,
@@ -21371,7 +24330,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "short_and_long",
 "trace_identical": true,
@@ -21404,7 +24364,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_traffic",
 "trace_identical": true,
@@ -21437,7 +24398,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "matrix_and_vector_traffic",
 "trace_identical": true,
@@ -21470,7 +24432,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "same_banks_as_matrix",
 "trace_identical": true,
@@ -21503,7 +24466,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "one_bank_region",
 "trace_identical": true,
@@ -21536,7 +24500,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "narrow_link",
 "trace_identical": true,
@@ -21569,7 +24534,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "slow_commit",
 "trace_identical": true,
@@ -21602,7 +24568,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "l1_latency_32",
 "trace_identical": true,
@@ -21635,7 +24602,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "outstanding_limit_1",
 "trace_identical": true,
@@ -21668,7 +24636,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_window",
 "trace_identical": true,
@@ -21701,7 +24670,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "destination_random",
 "trace_identical": true,
@@ -21734,7 +24704,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "long_destination_stall",
 "trace_identical": true,
@@ -21767,7 +24738,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "refused_descriptors",
 "trace_identical": true,
@@ -21800,7 +24772,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "late_descriptors",
 "trace_identical": true,
@@ -21833,7 +24806,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "random_mix",
 "trace_identical": true,
@@ -21866,7 +24840,8 @@
 "EGQ": 0,
 "NO": 4,
 "DQ": 2,
-"CQ": 4
+"CQ": 4,
+"ASEL": 1
 },
 "stimulus": "finite_traffic_after_dma",
 "trace_identical": true,

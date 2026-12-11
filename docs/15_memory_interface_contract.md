@@ -176,3 +176,13 @@ with an empty ingress buffer, a writer with no row), and nothing about read arbi
 | Future L1 response queues <- DMA <- ... | a response that cannot be delivered blocks the request path | to be specified with L1: responses must always be accepted or be bounded by outstanding-request credits |
 
 Evidence of forward progress today is per run: every workload of the suites completes (RTL-SIMULATED).
+
+## Version 2 (PE-1.3)
+
+Version 2 of this contract adds the second DMA direction and the read arbitration with three clients: `spec/memory_contract_v2.yaml`,
+docs/25 (channels `dma_readout_descriptor`, `l1_write_request`, `dma_egress`, `l1_commit_acknowledgment`, `dma_readout_completion`,
+`dma_readout_source_release`; rules RS1 to RS3, EP1, MO6, CP1 to CP5 for direction 1) and docs/26 (rules RA1 to RA3). Every rule and
+channel above keeps its text: version 1 is what a configuration without the read-out engine implements, and the three channels listed
+above with status `spec` (`l1_request`, `l1_response`, `dma_egress`) are the version-1 placeholders of what version 2 defines. The last
+row of the dependency-cycle table ("future L1 response queues") is answered for the read-out direction by rule RS1: a read is requested
+only for a word that holds a reserved slot, so a response can always be delivered.

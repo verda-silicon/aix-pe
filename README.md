@@ -3,9 +3,11 @@
 Implementation, simulation, verification, profiling and synthesis of the AIX v2 Processing Element (PE).
 Architecture research stays in `verda-silicon/aix-arch`; this repository starts from its validated RTL.
 
-**Status: phase PE-1.2** - DMA ingress organisation DSE ([docs/22](docs/22_pe1_2_ingress_dse.md), `results/pe1_2/report.html`): four
-candidate organisations of the ingress buffer as RTL beside the unchanged reference, compared under the PE-1.1 contract; a recommendation
-for architecture review, nothing selected or frozen. On top of PE-1.1 (memory interface contract and engineering closure,
+**Status: phase PE-1.3** - bidirectional DMA and L0 read arbitration ([docs/27](docs/27_pe1_3_dse.md), [docs/28](docs/28_pe1_3_acceptance.md),
+`results/pe1_3/report.html`): a DMA read-out engine (L0 to L1) with two issue organisations, an extended read interconnect with four
+arbitration policies, both DMA directions running together against a **behavioural** L1 model, contract version 2; a recommendation for
+architecture review, nothing selected or frozen. On top of PE-1.2 (DMA ingress organisation DSE, [docs/22](docs/22_pe1_2_ingress_dse.md),
+`results/pe1_2/report.html`, tag `pe1_2-baseline`), PE-1.1 (memory interface contract and engineering closure,
 [docs/20](docs/20_pe1_1_engineering_closure.md), `results/pe1_1/report.html`, tag `pe1_1-baseline`) and PE-0 (repository bootstrap and
 baseline reproduction, tag `pe0-baseline`). No imported RTL module has been changed. There is no complete PE
 here: there is the matrix / L0 subsystem of aix-arch phase 5.2.4e.1 (`rtl/matrix_subsystem_top.sv`) and the phase-4 minimum PE
@@ -102,5 +104,11 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [20 PE-1.1 engineering closure](docs/20_pe1_1_engineering_closure.md) | acceptance, baseline, the three closures, regression |
 | [21 PE-1.2 experiment plan](docs/21_pe1_2_experiment_plan.md) | DMA ingress candidates and how they are compared (the plan PE-1.2 followed) |
 | [22 PE-1.2 ingress organisation DSE](docs/22_pe1_2_ingress_dse.md) | five organisations as RTL, contract-legal baseline, Pareto comparison, recommendation for review (nothing frozen) |
+| [23 PE-1.3 experiment plan](docs/23_pe1_3_experiment_plan.md) | scope, interface questions, staged experiments, acceptance criteria (written before implementation) |
+| [24 Ingress architecture decision](docs/24_ingress_architecture_decision.md) | candidate C as the working production candidate; A against C by an inductive equivalence proof |
+| [25 Bidirectional DMA](docs/25_bidirectional_dma.md) | read-out engine, contract and descriptor version 2, completion at the destination commit, reset and epochs, the behavioural L1 model |
+| [26 L0 read arbitration](docs/26_l0_read_arbitration.md) | policies R0 to R3 with three read clients, what is proved about waiting, measured comparison |
+| [27 PE-1.3 design-space exploration](docs/27_pe1_3_dse.md) | screening, reduced- and target-scale RTL, held-out workloads, synthesis, Pareto recommendation for review |
+| [28 PE-1.3 acceptance report](docs/28_pe1_3_acceptance.md) | the seventeen criteria, verification evidence by class, open items, limitations, reproduction |
 
 This repository is private.

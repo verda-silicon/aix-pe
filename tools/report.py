@@ -537,6 +537,43 @@ def _pe12(key):
 GEN.update({"pe12_" + k: _pe12(k) for k in ("acceptance", "pareto", "legal", "legal_runs", "screening", "reduced", "reduced_width", "target", "target_width", "synth64", "synth8", "formal", "bugs", "differential", "protocol", "regression", "traces")})      # PE-1.2: the tables of results/pe1_2/analysis.md
 
 
+_PE13 = {}
+
+
+def _pe13(key):
+    def f():
+        if not _PE13:
+            import pe1_3_report as RP
+            _PE13.update(RP.sections()[1])
+        return _PE13[key]
+    return f
+
+
+GEN.update({"pe13_" + k: _pe13(k) for k in ("acceptance", "pareto", "miter", "unit", "protocol", "scenarios", "rx", "screen_policy", "screen_factors", "screen_capacity", "reduced_hw", "reduced_candidate", "reduced_factors", "target_hw", "target_runs",
+                                             "heldout_runs", "synth_engine", "synth_fifo", "synth_arbiter", "synth_interconnect", "synth_integrated", "paths", "formal_miter", "formal_dmao", "formal_rarb", "bugs", "regression", "pe1_2_again", "traces", "findings")})      # PE-1.3: tables of docs/24 to docs/28
+
+
+def pe13_descriptor():
+    d = yaml.safe_load(open(os.path.join(ROOT, "spec", "dma_descriptor_v2.yaml")))
+    out = table(["field", "bits", "status", "RTL port (direction 0 | 1)", "meaning"], [(f"`{f['name']}`", f"{f['lsb'] + f['width'] - 1}:{f['lsb']}", f["status"], f"`{f['port']}`" if "port" in f else "-", f["doc"]) for f in d["fields"]])
+    out += "\n\nEvents of a read-out descriptor (direction 1), in order:\n\n" + table(["event", "observable as", "status"], [(f"`{e['name']}`", e["observable"], e["status"]) for e in d["events_direction_1"]])
+    return out
+
+
+def pe13_rules():
+    d = yaml.safe_load(open(os.path.join(ROOT, "spec", "memory_contract_v2.yaml")))
+    return table(["rule", "statement (version 2)"], [(r["id"] + (f" (direction {r['direction']})" if "direction" in r else ""), r["text"]) for r in d["rules"]])
+
+
+def pe13_channels():
+    d = yaml.safe_load(open(os.path.join(ROOT, "spec", "memory_contract_v2.yaml")))
+    return table(["channel", "class", "status", "producer", "consumer", "signals", "rules", "outstanding", "reset"],
+                 [(f"`{c['name']}`", c["class"], c["status"], c["producer"], c["consumer"], c["signals"], ", ".join(c["rules"]), c["outstanding"], c["reset"]) for c in d["channels"]])
+
+
+GEN.update(pe13_descriptor=pe13_descriptor, pe13_rules=pe13_rules, pe13_channels=pe13_channels)
+
+
 def main():
     files = sorted(glob.glob(os.path.join(ROOT, "docs", "*.md"))) + [os.path.join(ROOT, "README.md"), os.path.join(PE0, "README.md")]      # results/pe1_1/analysis.md is written whole by tools/pe1_1.py summary
     changed = 0

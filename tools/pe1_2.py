@@ -57,7 +57,8 @@ def baseline():
                note="rtl/matrix_subsystem_top.sv (the wiring top of this repository, not imported RTL) instantiates the ingress buffer through rtl/dma/l0_ingress_sel.v; with INGORG = 0 that is rtl/dma/l0_ingress.v itself, unchanged. No imported RTL file is modified.")
     json.dump(doc, open(os.path.join(OUT, "baseline.json"), "w"), indent=1)
     print(json.dumps({k: doc[k] for k in ("baseline_commit", "historical_results_unchanged", "rtl_files_modified_since_baseline", "rtl_files_added_since_baseline", "imported_files_differing_from_provenance")}))
-    return 0 if not hist and not imp_bad and set(rtl_mod) <= {"rtl/matrix_subsystem_top.sv", "rtl/files.f"} else 1
+    # rtl/interfaces/files_sim.f: PE-1.3 added a simulation-only monitor to the list (the monitors of PE-1.1 are unchanged)
+    return 0 if not hist and not imp_bad and set(rtl_mod) <= {"rtl/matrix_subsystem_top.sv", "rtl/files.f", "rtl/interfaces/files_sim.f"} else 1
 
 
 def regression():

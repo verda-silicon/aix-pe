@@ -1,0 +1,341 @@
+{
+ "evidence": "RTL-SIMULATED",
+ "cycles": 235,
+ "simulated_cycles": 523,
+ "tiles": 12,
+ "matrix": {
+  "total_execution_cycles": 235,
+  "compute_active_cycles": 144,
+  "useful_mac_operations": 1648,
+  "matrix_utilization": 0.10957,
+  "mac_cells_peak": 50,
+  "tile_latency_cycles": {
+   "n": 12,
+   "min": 13,
+   "mean": 20.25,
+   "max": 30
+  },
+  "initiation_interval_cycles": {
+   "n": 11,
+   "min": 8,
+   "mean": 17.364,
+   "max": 33
+  },
+  "full_tiles": 12,
+  "split_tiles": 0,
+  "partition_compute_cycles": [
+   144,
+   0
+  ],
+  "partition_useful_macs": [
+   1648,
+   0
+  ],
+  "partition_utilization": [
+   0.10957,
+   null
+  ]
+ },
+ "operand_supply": {
+  "operand_load_cycles": [
+   96,
+   0
+  ],
+  "bytes_loaded": 1360,
+  "bytes_reused": 0,
+  "operand_starved_cycles": [
+   74,
+   0
+  ],
+  "wait_reader_cycles": [
+   0,
+   0
+  ],
+  "wait_l0_response_cycles": [
+   36,
+   0
+  ],
+  "reader_stall_cycles": 24,
+  "operand_context_occupancy_mean": 3.62553,
+  "operand_context_occupancy_max": 6,
+  "operand_context_wait_cycles": 19,
+  "load_compute_overlap_cycles": [
+   48,
+   0
+  ],
+  "load_compute_drain_overlap_cycles": [
+   18,
+   0
+  ]
+ },
+ "memory": {
+  "l0_read_bytes": 7024,
+  "l0_write_bytes": 4184,
+  "bank_reads": [
+   248,
+   227,
+   209,
+   194
+  ],
+  "bank_writes": [
+   150,
+   140,
+   125,
+   108
+  ],
+  "bank_read_utilization": [
+   1.05532,
+   0.96596,
+   0.88936,
+   0.82553
+  ],
+  "bank_write_utilization": [
+   0.6383,
+   0.59574,
+   0.53191,
+   0.45957
+  ],
+  "bank_read_conflict_cycles": [
+   133,
+   97,
+   96,
+   58
+  ],
+  "bank_write_conflict_cycles": [
+   46,
+   26,
+   17,
+   13
+  ],
+  "write_wait": {
+   "result_writer": {
+    "max": 1,
+    "sum": 11,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     128,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "dma": {
+    "max": 4,
+    "sum": 82,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     357,
+     5,
+     0,
+     22,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "vector_client": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "external_writer": {
+    "max": 0,
+    "sum": 0,
+    "histogram_le_0_1_2_4_8_16_32_64_more": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "same_cycle_read_write_hazards": 0,
+  "final_memory_mismatches": 0,
+  "dma": {
+   "transfers": 24,
+   "words": 384,
+   "bytes": 3072,
+   "accepted_bytes_per_cycle": 13.07234,
+   "lane_wait_cycles": 119,
+   "link_limited_cycles": 0,
+   "no_region_cycles": 28,
+   "busy_cycles": 160,
+   "wait_dma_cycles": [
+    52,
+    0
+   ],
+   "ingress": {
+    "capacity_words": 16,
+    "level_max_words": 16,
+    "level_mean_words": 5.1617,
+    "full_cycles": 12,
+    "empty_cycles": 91,
+    "link_backpressure_cycles": 29,
+    "link_words_offered": 464,
+    "link_words_accepted": 384,
+    "credit_starved_cycles": 0
+   }
+  }
+ },
+ "result_pipeline": {
+  "converter_active_cycles": 54,
+  "converter_utilization": 0.22979,
+  "converter_contention_cycles": 0,
+  "result_fifo_rows": 4,
+  "result_fifo_level_mean": 0.24255,
+  "result_fifo_level_max": 1,
+  "result_fifo_full_cycles": 0,
+  "drain_stall_cycles": 0,
+  "writeback_rows": 54,
+  "writeback_row_latency_cycles": {
+   "n": 54,
+   "min": 1,
+   "mean": 1.074,
+   "max": 2
+  },
+  "writeback_lane_wait_cycles": 11,
+  "result_path_hold_cycles": 4,
+  "result_visibility_cycles": {
+   "n": 12,
+   "min": 3,
+   "mean": 3.333,
+   "max": 4
+  },
+  "compute_drain_overlap_cycles": 47
+ },
+ "vector_traffic": {
+  "synthetic": true,
+  "operations": 14,
+  "critical_operations": 0,
+  "words_read": 392,
+  "words_written": 0,
+  "read_lane_wait_cycles": 231,
+  "write_lane_wait_cycles": 0,
+  "latency_max_cycles": 68,
+  "busy_cycles": 383
+ },
+ "control": {
+  "dependency_stall_cycles": [
+   0,
+   0
+  ],
+  "wait_vector_operation_cycles": [
+   0,
+   0
+  ],
+  "injected_stall_cycles": [
+   0,
+   0
+  ],
+  "mode_switch_cycles": [
+   0,
+   0
+  ],
+  "queue_occupancy": "not implemented: no instruction queues in this subsystem",
+  "semaphore_waits": "not implemented: no semaphore engine in this subsystem",
+  "timeout": false,
+  "forward_progress": "every tile completed"
+ },
+ "host": {
+  "wall_seconds": 0.02,
+  "simulated_cycles_per_second": 26186.0,
+  "note": "host timing varies from run to run; it is not part of any comparison"
+ },
+ "protocol_monitors": {
+  "total_violations": 0,
+  "channels": {
+   "reader_to_feeder_beat": {
+    "count": 96,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p0": {
+    "count": 54,
+    "violations": 0
+   },
+   "engine_to_result_fifo_p1": {
+    "count": 0,
+    "violations": 0
+   },
+   "result_fifo_to_writer": {
+    "count": 54,
+    "violations": 0
+   },
+   "write_lanes_client0_result_writer": {
+    "count": 139,
+    "violations": 0
+   },
+   "write_lanes_client1": {
+    "count": 384,
+    "violations": 0
+   },
+   "write_lanes_client2": {
+    "count": 0,
+    "violations": 0
+   },
+   "write_lanes_client3": {
+    "count": 0,
+    "violations": 0
+   },
+   "read_lanes_feeder": {
+    "count": 270,
+    "violations": 0
+   },
+   "read_lanes_vector_client": {
+    "count": 392,
+    "violations": 0
+   },
+   "dma_source_stream_consumer": {
+    "count": 384,
+    "violations": 0
+   },
+   "dma_source_stream_producer": {
+    "count": 384,
+    "violations": 0
+   },
+   "link_to_ingress_consumer": {
+    "count": 384,
+    "violations": 0
+   },
+   "link_to_ingress_producer": {
+    "count": 384,
+    "violations": 0
+   },
+   "dma_descriptor_completion": {
+    "count": 24,
+    "violations": 0
+   },
+   "beat_descriptors": {
+    "count": 96,
+    "violations": 0
+   },
+   "dma_descriptors": {
+    "count": 24,
+    "violations": 0
+   },
+   "vector_descriptors": {
+    "count": 14,
+    "violations": 0
+   }
+  }
+ }
+}

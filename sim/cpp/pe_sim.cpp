@@ -170,8 +170,8 @@ struct Bench {
 
   // ---------------- PE-1.3: bidirectional DMA (docs/25, docs/26). C++ harness only: read-out descriptors of the workload's `egress` list, the behavioural L1 model on
   // both links (option l1on), statistics of the read arbitration and of the read-out path; printed as BD lines, not counters of the reference bench
-  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; };
-  vector<EO> eob; int neo = 0, epush = 0, esr = 0, etk = 0, ecm = 0, edone = 0; vector<int> hold_eg;
+  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile, pre_vop; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; };
+  vector<EO> eob; int neo = 0, epush = 0, esr = 0, etk = 0, ecm = 0, edone = 0; vector<vector<int>> hold_eg;      // hold_eg[tile]: the read-out descriptors that must be released before the tile starts
   int o_l1on = 0, o_egrel = 0, o_l1src = 0, o_rpm = 0, o_rpgc = 1, o_rpgi = 3, o_rpd = 2;
   std::unordered_map<int, int> eg_src; std::map<int, int> l1exp; std::deque<int> eg_tkc; FILE *fbc = nullptr, *fbx = nullptr;
   ll bd_words = 0, bd_grants = 0, bd_arbw = 0, bd_selfc = 0, bd_cwait = 0, bd_bp = 0, bd_unav = 0, bd_fifo = 0, bd_nohdr = 0, bd_occ_sum = 0, bd_resv_sum = 0, bd_eg_sum = 0, bd_drop = 0, bd_kerr = 0, bd_active = 0, bd_hol = 0;
@@ -430,7 +430,7 @@ struct Bench {
         if (j_seg[j] != seg_cur) { dact[p] = A_WAITSEG; return false; }
         if ((depA[j_a[j]] >= 0 && !complete[depA[j_a[j]]]) || (depB[j_b[j]] >= 0 && !complete[depB[j_b[j]]])) { dact[p] = A_DEP; return false; }
         if (GVU != 0 && gv_need[j] >= 0 && gcur <= gv_need[j]) { dact[p] = A_DEP; n_wgv[p]++; return false; }
-        if (hold_eg[j] >= 0 && !eg_released(hold_eg[j])) { dact[p] = A_DEP; bd_weg[p]++; return false; }      // PE-1.3: the tile's result region is still being read out
+        { bool held = false; for (int e : hold_eg[j]) if (!eg_released(e)) held = true; if (held) { dact[p] = A_DEP; bd_weg[p]++; return false; } }      // PE-1.3: the tile's result region is still being read out
         if (DMA != 0 && !opnd_ok(p, j)) { dact[p] = A_DMA; return false; }
         dj[p] = j; dlda[p] = false; dldb[p] = false;
         if (darr[p] < 0) darr[p] = j_arr[j];
@@ -602,7 +602,7 @@ void Bench::bd_drive() {
     nx.ot_valid = false;
     if (nxt_e < neo) {
       EO& e = eob[nxt_e];
-      bool elig = (e.pre_tile < 0 || complete[e.pre_tile]) && (e.pre_dma < 0 || dcur > e.pre_dma) && cyc >= e.at;
+      bool elig = (e.pre_tile < 0 || complete[e.pre_tile]) && (e.pre_dma < 0 || dcur > e.pre_dma) && (e.pre_vop < 0 || gcur > e.pre_vop) && cyc >= e.at;
       if (elig) { if (e.elig < 0) e.elig = cyc; nx.ot_valid = true; nx.ot_base = e.base & ((1 << L0AWD) - 1); nx.ot_words = e.words; nx.ot_last = e.last; nx.ot_glg = e.glg; nx.ot_g0 = e.g0; nx.ot_l1 = e.l1; nx.ot_id = e.id & 255; }
     }
   }
@@ -1435,15 +1435,15 @@ void Bench::load(const Json& w, const Opts& o) {
   }
   // PE-1.3: options and the read-out list
   o_l1on = o.get("l1on", 0); o_egrel = o.get("egrel", 0); o_l1src = o.get("l1src", 0); o_rpm = o.get("rpm", 0); o_rpgc = o.get("rpgc", 1); o_rpgi = o.get("rpgi", 3); o_rpd = o.get("rpd", 2);
-  hold_eg.assign(nj, -1);
+  hold_eg.assign(nj, vector<int>());
   if (w.has("egress")) {
     if (DMAO == 0) fatal("workload: read-out descriptors need the read-out engine (DMAO)");
     const Json& eg = w.at("egress");
     for (size_t i = 0; i < eg.size(); i++) {
       const Json& q = eg[i]; EO x{};
       x.id = q.at("id").i(); x.base = q.at("base").i(); x.words = q.at("words").i(); x.last = q.geti("last_bytes", 0); x.glg = q.at("glg").i(); x.g0 = q.at("g0").i(); x.l1 = q.at("l1_address").i();
-      x.pre_tile = q.geti("after_tile", -1); x.pre_dma = q.geti("after_dma", -1); x.at = q.geti("not_before_cycle", 0); x.hold_tile = q.geti("hold_tile", -1);
-      if (x.hold_tile >= 0) hold_eg.at(x.hold_tile) = (int)i;
+      x.pre_tile = q.geti("after_tile", -1); x.pre_dma = q.geti("after_dma", -1); x.at = q.geti("not_before_cycle", 0); x.hold_tile = -1; x.pre_vop = q.geti("after_vector_operation", -1);
+      if (q.has("hold_tiles")) for (size_t h = 0; h < q.at("hold_tiles").size(); h++) hold_eg.at(q.at("hold_tiles")[h].i()).push_back((int)i);
       eob.push_back(x);
     }
     neo = (int)eob.size();

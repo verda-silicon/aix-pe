@@ -15,6 +15,7 @@ sys.path[:0] = [os.path.dirname(__file__), ROOT]
 import gen_params as GP, pe_run as P  # noqa: E402
 from fwd_stimulus import SplitMix64  # noqa: E402
 from model.reference import bidir_contract as BC  # noqa: E402
+from model.reference import dma_descriptor_v2 as DV  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "pe1_3", "protocol")
 DEV = GP.load(os.path.join(ROOT, "config", "pe13_dev.yaml"))["rtl"]
@@ -50,8 +51,13 @@ def scenarios(hw):
         T += [f"M {a} {hexw(w)}" for a, w in pre] + [f"S {i * WB} {hexw(w)}" for i, w in enumerate(src)]
         for ep in epochs:
             T.append("E")
-            T += [f"D {d[0]} {d[1]} {d[2]} {d[3]} {d[4]} {d[5]}" for d in ep.get("D", [])]
-            T += ["O " + " ".join(map(str, o)) for o in ep.get("O", [])]
+            # every descriptor goes through the version-2 record (spec/dma_descriptor_v2.yaml): packed to 128 bits, unpacked, and the engine's port values taken from it
+            for d in ep.get("D", []):
+                q = DV.ports(DV.unpack(DV.pack(dict(transfer_direction=0, source_memory_space=1, destination_memory_space=0, l0_address=d[1], transfer_length=d[2], region_glg=d[3], region_g0=d[4], l1_address=d[5]))))
+                T.append(f"D {d[0]} {q['dt_base']} {q['dt_words']} {q['dt_glg']} {q['dt_g0']} {q['l1_read_address']}")
+            for o in ep.get("O", []):
+                q = DV.ports(DV.unpack(DV.pack(dict(transfer_direction=1, source_memory_space=0, destination_memory_space=1, l0_address=o[1], transfer_length=o[2], last_word_bytes=o[3], region_glg=o[4], region_g0=o[5], l1_address=o[6], descriptor_id=o[7]))))
+                T.append(f"O {o[0]} {q['ot_base']} {q['ot_words']} {q['ot_last']} {q['ot_glg']} {q['ot_g0']} {q['ot_l1']} {q['ot_id']} {o[8]}")
             T += [f"X {x[0]} {x[1]} {hexw(x[2])}" for x in ep.get("X", [])]
             T += ["G " + " ".join(map(str, q)) for q in ep.get("G", [])]
             if ep.get("B"):

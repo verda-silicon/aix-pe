@@ -1,0 +1,3 @@
+suite,config_id,workload_id,categories,held_out,configuration,recorded_cycles_aix_arch,cycles_sv_bench,cycles_cpp_harness,sv_bench_passed,cpp_harness_passed,harnesses_identical,counters_compared,files_compared,final_memory_mismatches_sv,final_memory_mismatches_cpp,reproduced,differences
+pe_point,pe_point__t_fresh_post2__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256,r_d51bed9c8e,pe_candidate_point,0,config/pe.yaml,,4917,4917,1,1,1,355,ev cx cyc txn wtx dtx gtx,0,0,1,
+pe_point,pe_point__t_split_post__b8x64_d256_q1024_v4_f4_ra0_wa4_i_st_do_p0213n16_L1w256,r_d444ef63fe,pe_candidate_point,0,config/pe.yaml,,3522,3522,1,1,1,355,ev cx cyc txn wtx dtx gtx,0,0,1,

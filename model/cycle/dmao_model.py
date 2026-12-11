@@ -15,7 +15,7 @@ import os, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from model.reference.ingress_models import Ingress  # noqa: E402
 
-HW = dict(NB=4, WB=8, DEPTH=64, RLAT=1, MAP=0, NL=4, RPOL=0, RBND=8, ISS=0, NLO=4, ORW=16, EGQ=0, NO=4, DQ=2, CQ=4)
+HW = dict(NB=4, WB=8, DEPTH=64, RLAT=1, MAP=0, NL=4, RPOL=0, RBND=8, ISS=0, NLO=4, ORW=16, EGQ=0, NO=4, DQ=2, CQ=4, ASEL=1)      # ASEL: two forms of the same issue logic in the RTL; the model has one
 CFG = dict(t0_en=0, t0_nw=1, t0_gap=0, t0_base=0, t0_span=16, t0_stride=1, t0_beats=0, t1_en=0, t1_nw=1, t1_gap=0, t1_base=0, t1_span=16, t1_stride=1, t1_beats=0,
            rp0=0, rp1=1, rpd=2, wlat=1, klat=1, ew=4, cw=4, wmax=4, wfifo=64, eon=0, eper=0, ethr=0, eseed=1, estall_at=0, estall_len=0, max=200000, l1top=4096)
 RQ, FQ, NCM, SW = 16, 256, 4, 20
@@ -208,7 +208,8 @@ def run(hw=None, cfg=None, descs=(), trace=True):
     T = []
     st = dict(words=0, arb_wait=0, self_conflict=0, credit_wait=0, backpressure=0, hol=0, occ_max=0, occ_sum=0, resv_max=0, total_max=0, eg_max=0, eg_sum=0, active=0, first=None, last=None,
               done_cycles=[], acc_cycles=[], sr_cycles=[], stall_unavail=0, stall_fifo=0, stall_nohdr=0, grants=0, bank_rd=[0] * NB, t_grants=[0, 0])
-    cyc, fin = 0, False
+    cyc, fin, oage = 0, False, [0] * NLO
+    st["dma_wait_max"] = 0
     while cyc < c["max"] and not fin:
         # ---- requests and arbitration
         rq = tr[0].req() + tr[1].req() + [(lv[j], la[j]) for j in range(NLO)]
@@ -284,6 +285,8 @@ def run(hw=None, cfg=None, descs=(), trace=True):
         if act or any(lv) or occ or resv or eglevel or cq:
             st["active"] += 1
         for j in range(NLO):
+            oage[j] = oage[j] + 1 if (lv[j] and not og[j]) else 0
+            st["dma_wait_max"] = max(st["dma_wait_max"], oage[j])
             if lv[j] and not og[j]:
                 b = bank(la[j])
                 if sels[b] == 2:

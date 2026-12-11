@@ -152,7 +152,7 @@ module matrix_subsystem_top #(
   wire [IGW-1:0] ig_count_e; wire [INGNI*L0WB*8-1:0] ig_data_e; wire [DOOW-1:0] eg_take_e; wire oh_ready_e, ok_valid_e; wire [7:0] ok_id_e; wire [1:0] ok_epoch_e;
 `ifdef PE_L1_MODEL
   wire [IGW-1:0] m_ig_count; wire [INGNI*L0WB*8-1:0] m_ig_data; wire [DOOW-1:0] m_eg_take; wire m_oh_ready, m_k_valid; wire [7:0] m_k_id; wire [1:0] m_k_epoch;
-  l1_model #(.WB(L0WB), .NI(INGNI), .NO(DONO), .AW(20), .DCW(DCW)) u_l1 (.clk(clk), .rst_n(rst_n), .cfg_rlat(l1_rlat), .cfg_wlat(l1_wlat), .cfg_klat(l1_klat), .cfg_clat(l1_clat), .cfg_iw(l1_iw), .cfg_ew(l1_ew), .cfg_cw(l1_cw),
+  l1_model #(.WB(L0WB), .NI(INGNI), .NO(DONO), .AW(24), .DCW(DCW)) u_l1 (.clk(clk), .rst_n(rst_n), .cfg_rlat(l1_rlat), .cfg_wlat(l1_wlat), .cfg_klat(l1_klat), .cfg_clat(l1_clat), .cfg_iw(l1_iw), .cfg_ew(l1_ew), .cfg_cw(l1_cw),
     .cfg_shared(l1_shared), .cfg_sw(l1_sw), .cfg_rmax(l1_rmax), .cfg_wmax(l1_wmax), .cfg_wfifo(l1_wfifo), .cfg_credit(l1_credit), .cfg_cred(l1_cred), .cfg_ion(l1_ion), .cfg_iper(l1_iper), .cfg_ithr(l1_ithr), .cfg_iseed(l1_iseed),
     .cfg_eon(l1_eon), .cfg_eper(l1_eper), .cfg_ethr(l1_ethr), .cfg_eseed(l1_eseed), .cfg_estall_at(l1_estall_at), .cfg_estall_len(l1_estall_len), .cfg_flush(l1_flush),
     .rq_valid(l1_rq_valid && l1_on), .rq_ready(l1_rq_ready), .rq_addr(l1_rq_addr), .rq_words(l1_rq_words), .rq_last(l1_rq_last),

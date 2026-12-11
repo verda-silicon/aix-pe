@@ -187,3 +187,25 @@ Nothing is drawn that the simulation did not see.
 
 Evidence class: RTL-SIMULATED (C++ harness). Each directory holds config.yaml, manifest.json, summary.json, counters.json, tile_metrics.csv, events.jsonl.gz, perfetto.json and simulation.log.
 <!-- /GEN -->
+
+## PE-1.3: statistics of the bidirectional DMA (`BD` lines)
+
+The C++ harness prints them when the extended interconnect or the L1 model is in use; they are not counters of the imported bench and are
+kept apart from the `CNT` catalog above (`results/pe1_3/*_counters.json.gz` holds both per run). Source: the RTL's observation outputs and
+the behavioural L1 model's, sampled every cycle.
+
+| Group | Names | Meaning |
+|---|---|---|
+| Execution | `total_cycles`, `egress_first_cycle`, `egress_last_cycle` | the cycle of the last tile commit or read-out completion, whichever is later; `CNT cycles` keeps its historical meaning (last tile commit) |
+| Read-out throughput | `egress_descriptors`, `egress_words`, `dma_out_busy_cycles`, `dma_out_read_grants` | words out of L0; cycles in which the engine holds a descriptor |
+| Waiting, by kind | `dma_out_arbitration_wait_lane_cycles`, `dma_out_own_bank_conflict_lane_cycles`, `dma_out_credit_wait_cycles`, `egress_backpressure_cycles`, `egress_stall_destination_unavailable`, `egress_stall_receive_fifo_full`, `egress_stall_no_write_request`, `egress_head_of_line_cycles` | docs/26, "four kinds of waiting" |
+| Read arbitration per client | `read_<matrix,vector,dma_out>_request_bank_cycles`, `_wait_bank_cycles`, `_grants`, `_wait_max`, `_wait_hist_0..6` | per bank and cycle: a client asked / asked and was not granted; the longest wait of a request; waits of 0, 1, 2-3, 4-7, 8-15, 16-31, 32+ cycles at the grant |
+| Occupancy | `response_store_max` / `_sum`, `reserved_max` / `_sum`, `stored_plus_reserved_max`, `response_capacity`, `egress_fifo_max` / `_sum`, `l1_receive_fifo_max`, `l1_outstanding_write_requests_max` | words stored, slots reserved and not yet filled, their sum against the capacity |
+| Latency | `commit_latency_sum` / `_words` / `_max`, `completion_after_commit_sum` / `_max`, `descriptor_latency_sum` / `_max`, `descriptor_eligible_wait_sum` | link transfer to commit in L1; last commit to completion; acceptance to completion; eligible to accepted |
+| Overlap | `load_cycles`, `compute_cycles`, `store_cycles`, `load_compute_cycles`, `load_store_cycles`, `compute_store_cycles`, `load_compute_store_cycles` | cycles in which the DMA into L0, the matrix engine, the read-out are busy, alone and together |
+| Scheduling | `tile_wait_read_out_p0/1`, `ingress_source_unavailable_cycles`, `ingress_credit_starved_cycles` | a tile waits for the read-out of its result buffer; the L1 source could not offer words |
+| Checks | `dropped_responses`, `ignored_acknowledgments`, `source_written_while_read`, `refused_descriptors`, `l1_bytes_checked`, `l1_bytes_wrong` | zero in every legal run (the harness fails otherwise) |
+
+Per-descriptor events (`egress_descriptors.csv`: eligible, accepted, first read grant, source released, first and last word on the link, last
+commit, completion) and per-cycle signals (`bidir_cycles.csv.gz`) are written for the trace experiments, with a Perfetto timeline of the
+read-out path (`perfetto_dma.json`).

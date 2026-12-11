@@ -32,6 +32,7 @@
 module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, parameter AWD = 8, parameter NLO = 4, parameter ISS = 0, parameter ORW = 16,
                     parameter EGQ = 0, parameter NO = 4, parameter TGW = 4, parameter DQ = 2, parameter CQ = 4, parameter LW = 16,
                     parameter L1AW = 32, parameter IDW = 8, parameter EPW = 2,
+                    parameter ASEL = 1,                                    // lane address: 1 selected among the precomputed addresses of the next NLO words; 0 computed after the selection (as rtl/dma/l0_dma.v does). The same function; docs/19
                     parameter LBW = $clog2(WB + 1), parameter OW = $clog2(NO + 1), parameter SCW = $clog2(ORW + 1),
                     parameter DP = (ISS == 0) ? ORW / NLO : ORW,               // ISS 0: words per lane store
                     parameter LNW = (NLO > 1) ? $clog2(NLO) : 1, parameter DPW = (DP > 1) ? $clog2(DP) : 1, parameter DPC = $clog2(DP + 1),
@@ -76,21 +77,62 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
   reg [DPC-1:0] sc [0:NLO-1]; reg [2:0] fl [0:NLO-1];  // ISS 0, per lane: words stored, reads granted whose word has not arrived
   reg [RXW-1:0] hp, tp; reg [SCW-1:0] ac;              // ISS 1: head and tail of the reorder buffer, slots allocated
   reg [ORW-1:0] rv, rf;                                // ISS 1, per slot: valid, in flight
-  integer l, k, j; reg stop; reg [NLO-1:0] fill; reg [31:0] kof [0:NLO-1]; reg cw;
+  // The words issued in this cycle. Position l of the issue order is lane (il + l) mod NLO with ordered issue and lane l with tagged issue;
+  // fr[l]: position l takes a word, kr[l]: which word of this cycle (0 first). Then the same per lane: fill, kof.
+  // ASEL = 1 (the implementation): everything that does not depend on this cycle's grants is prepared from registers - whether a lane's
+  //   store has a free slot (hroom), whether more than c words are left and the reorder buffer has room for word c (lim) - and the grants
+  //   only decide which positions are free. Ordered issue fills a PREFIX of the positions (word l at position l); tagged issue fills the
+  //   first free positions (word number = free positions before it).
+  // ASEL = 0: the same function written as rtl/dma/l0_dma.v writes it, one position after the other (kept for the depth comparison of docs/19).
+  integer l, k; reg stop; reg cw; reg [NLO-1:0] fill, fr, okr, frr, hroom, lim, pre; reg [LNW:0] kr [0:NLO-1]; reg [LNW:0] kof [0:NLO-1];
+  reg [LNW-1:0] jr, lr; reg [LNW:0] cnt_;
   always @* begin
-    k = 0; fill = {NLO{1'b0}}; stop = 1'b0; cw = 1'b0;
     for (l = 0; l < NLO; l = l + 1) begin
-      j = (ISS == 0) ? ((il + l) % NLO) : l;
-      kof[j] = k;
-      if (ISS == 0) begin
-        if (!stop && act && k < left && free[j] && ({1'b0, sc[j]} + fl[j] + lv[j] < DP)) begin fill[j] = 1'b1; k = k + 1; end
-        else begin if (!stop && act && k < left && free[j]) cw = 1'b1; stop = 1'b1; end
-      end else begin
-        if (act && k < left && free[j] && ({1'b0, ac} + k < ORW)) begin fill[j] = 1'b1; k = k + 1; end
-        else if (act && k < left && free[j]) cw = 1'b1;
+      hroom[l] = (ISS == 0) ? ({1'b0, sc[l]} + fl[l] + lv[l] < DP) : 1'b1;
+      lim[l] = (left > l) && ((ISS == 0) || ({1'b0, ac} + l < ORW));
+    end
+    for (l = 0; l < NLO; l = l + 1) begin
+      jr = (ISS == 0 && NLO > 1) ? (il + l) : l;                    // modulo NLO: a power of two
+      frr[l] = free[jr];
+      okr[l] = free[jr] && hroom[jr];
+    end
+    fr = {NLO{1'b0}}; cw = 1'b0; k = 0; stop = 1'b0;
+    if (ASEL != 0) begin
+      cnt_ = 0;
+      for (l = 0; l < NLO; l = l + 1) begin
+        pre[l] = (l == 0) ? 1'b1 : (pre[(l == 0) ? 0 : l - 1] && okr[(l == 0) ? 0 : l - 1]);      // every earlier position takes a word
+        if (ISS == 0) begin
+          kr[l] = l;
+          fr[l] = act && lim[l] && pre[l] && okr[l];
+          if (act && lim[l] && pre[l] && frr[l] && !okr[l]) cw = 1'b1;
+        end else begin
+          kr[l] = cnt_;
+          fr[l] = act && frr[l] && lim[cnt_[LNW-1:0]] && (cnt_ < NLO);
+          if (act && frr[l] && (cnt_ < NLO) && (left > cnt_) && !lim[cnt_[LNW-1:0]]) cw = 1'b1;
+          cnt_ = cnt_ + frr[l];
+        end
+      end
+      for (l = 0; l < NLO; l = l + 1) k = k + fr[l];
+    end else begin
+      for (l = 0; l < NLO; l = l + 1) begin
+        kr[l] = k;
+        if (ISS == 0) begin
+          if (!stop && act && k < left && okr[l]) begin fr[l] = 1'b1; k = k + 1; end
+          else begin if (!stop && act && k < left && frr[l]) cw = 1'b1; stop = 1'b1; end
+        end else begin
+          if (act && k < left && frr[l] && ({1'b0, ac} + k < ORW)) begin fr[l] = 1'b1; k = k + 1; end
+          else if (act && k < left && frr[l]) cw = 1'b1;
+        end
       end
     end
+    for (l = 0; l < NLO; l = l + 1) begin
+      lr = (ISS == 0 && NLO > 1) ? (l - il) : l;                    // the position of lane l in the issue order
+      fill[l] = fr[lr]; kof[l] = kr[lr];
+    end
   end
+  // the L0 addresses of the next NLO words of the descriptor in progress, from registers only (ASEL = 1: a lane takes one of them)
+  reg [AWD-1:0] pa_ [0:NLO-1]; integer pi_;
+  always @* for (pi_ = 0; pi_ < NLO; pi_ = pi_ + 1) pa_[pi_] = (ASEL != 0) ? phys(cur + pi_[AWD-1:0], glg, g0) : {AWD{1'b0}};
   wire [LNW:0] nfill = k[LNW:0];
   assign o_cwait = cw;
   wire done_iss = act && (left == 0) && ((lv & ~rq_grant) == {NLO{1'b0}});
@@ -153,8 +195,8 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
       always @* begin sn = 0; st = 1'b0; for (a = 0; a < NO; a = a + 1) if (!st && rv[wrap({1'b0, hp} + a)]) sn = sn + 1'b1; else st = 1'b1; end
       assign s_count = sn;
       for (go = 0; go < NO; go = go + 1) begin : g_out assign s_data[go*WB*8 +: WB*8] = rob[wrap({1'b0, hp} + go)]; end
-      integer m;
-      always @(posedge clk) for (m = 0; m < NLO; m = m + 1) if (rok[m]) rob[rs_tag[m*TGW +: TGW] % ORW] <= rs_data[m*WB*8 +: WB*8];
+      integer m, mw_;                             // one loop variable per process
+      always @(posedge clk) for (mw_ = 0; mw_ < NLO; mw_ = mw_ + 1) if (rok[mw_]) rob[rs_tag[mw_*TGW +: TGW] % ORW] <= rs_data[mw_*WB*8 +: WB*8];
       always @(posedge clk or negedge rst_n) if (!rst_n) begin hp <= {RXW{1'b0}}; tp <= {RXW{1'b0}}; ac <= {SCW{1'b0}}; rv <= {ORW{1'b0}}; rf <= {ORW{1'b0}}; end
       else begin
         for (m = 0; m < NLO; m = m + 1) begin
@@ -207,7 +249,7 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
     sent <= sent + e_take;
     if (NLO > 1) il <= il + nfill[LNW-1:0];
     for (i = 0; i < NLO; i = i + 1) begin
-      if (fill[i]) begin lv[i] <= 1'b1; la[i] <= phys(cur + kof[i][AWD-1:0], glg, g0); lt[i] <= ({1'b0, tp} + kof[i] >= ORW) ? (tp + kof[i] - ORW) : (tp + kof[i]); end
+      if (fill[i]) begin lv[i] <= 1'b1; la[i] <= (ASEL != 0) ? pa_[kof[i][LNW-1:0]] : phys(cur + {{(AWD){1'b0}}, kof[i]}, glg, g0); lt[i] <= ({1'b0, tp} + kof[i] >= ORW) ? (tp + kof[i] - ORW) : (tp + kof[i]); end
       else if (rq_grant[i]) lv[i] <= 1'b0;
     end
   end

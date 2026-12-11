@@ -80,6 +80,7 @@ def hardware(quick=False):
         P += [dict(base, RLAT=2, RPOL=3), dict(base, RLAT=4, RPOL=1), dict(base, NB=8, DEPTH=32, RPOL=3), dict(base, MAP=1, RPOL=2), dict(base, NLO=2, NO=2, ORW=8, RPOL=3), dict(base, NLO=1, NO=1, ORW=4, RPOL=1),
               dict(base, ORW=8, RPOL=3), dict(base, ORW=32, RPOL=0, RLAT=2), dict(base, EGQ=16, RPOL=3), dict(base, EGQ=8, ORW=8, RPOL=1, RLAT=2), dict(base, WB=64, NB=8, DEPTH=16, RPOL=3), dict(base, NO=2, EGQ=8, RPOL=2),
               dict(base, DQ=1, CQ=2, RPOL=3), dict(base, NL=2, NB=8, DEPTH=32, RPOL=0)]
+        P += [dict(base, ASEL=0, RPOL=3), dict(base, ASEL=0, RPOL=1, NLO=2, NO=2, ORW=8, RLAT=2)]      # the issue logic in the form of l0_dma.v: the same function
         if iss:
             P += [dict(base, ORW=4, RPOL=3), dict(base, ORW=12, RPOL=1), dict(base, ORW=64, NO=4, RPOL=3, RLAT=4)]
     return P

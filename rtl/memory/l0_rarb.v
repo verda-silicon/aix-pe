@@ -17,33 +17,9 @@ module l0_rarb #(parameter NC = 3, parameter POL = 0, parameter BND = 8, paramet
   input  wire [NC-1:0] req, input wire [NC*PW-1:0] pri, input wire fire,
   output reg  [NC-1:0] sel
 );
-  generate
-    if (POL < 0 || POL > 3 || NC < 1 || (POL == 3 && (BND < 1 || BND + NC > (1 << AGW)))) begin : g_illegal PE_ILLEGAL_PARAMETERS_l0_rarb u(); end
-    if (POL == 3) begin : g_r3
-      wire [NC-1:0] s; wire [NC*AGW-1:0] ag;
-      l0_warb #(.NWC(NC), .PW(PW), .WBND(BND), .AGW(AGW)) u (.clk(clk), .rst_n(rst_n), .req(req), .pri(pri), .fire(fire), .sel(s), .age_o(ag));
-      always @* sel = s;
-    end else begin : g_r012
-      reg rev; reg [CW-1:0] ptr;
-      integer i, c; reg found;
-      always @* begin
-        sel = {NC{1'b0}}; found = 1'b0;
-        for (i = 0; i < NC; i = i + 1) begin
-          c = (POL == 0) ? (rev ? NC - 1 - i : i) : (POL == 1) ? ((ptr + i) % NC) : i;
-          if (!found && req[c]) begin found = 1'b1; sel[c] = 1'b1; end
-        end
-      end
-      integer k;
-      always @(posedge clk or negedge rst_n) if (!rst_n) begin rev <= 1'b0; ptr <= {CW{1'b0}}; end
-      else if (fire) begin
-        if ((req & ~sel) != {NC{1'b0}}) rev <= ~rev;
-        for (k = 0; k < NC; k = k + 1) if (sel[k]) ptr <= (k == NC - 1) ? {CW{1'b0}} : k[CW-1:0] + 1'b1;
-      end
-    end
-  endgenerate
 `ifdef FORMAL_RARB
-  // Safety, and the bound FBND on waiting for the clients named in FMASK, under the two assumptions of the header. FFREE: the bank may also
-  // not read although somebody asks (it is busy): safety only.
+  // Safety, and the bound FBND on waiting for the clients named in FMASK, under the two assumptions of the header (formal/pe1_3.py). FFREE: the
+  // bank may also not read although somebody asks (it is busy): safety only. f_age[c]: the cycles client c has asked without a grant.
   parameter FBND = 0; parameter FMASK = 0; parameter FFREE = 0;
   reg f_init = 1'b1; reg f_past = 1'b0; reg [NC-1:0] f_req, f_gnt; reg [7:0] f_age [0:NC-1];
   integer f;
@@ -61,4 +37,45 @@ module l0_rarb #(parameter NC = 3, parameter POL = 0, parameter BND = 8, paramet
     if (FFREE == 0 && !f_init) for (f = 0; f < NC; f = f + 1) if ((FMASK >> f) & 1) assert (f_age[f] <= FBND);
   end
 `endif
+  generate
+    if (POL < 0 || POL > 3 || NC < 1 || (POL == 3 && (BND < 1 || BND + NC > (1 << AGW)))) begin : g_illegal PE_ILLEGAL_PARAMETERS_l0_rarb u(); end
+    if (POL == 3) begin : g_r3
+      wire [NC-1:0] s; wire [NC*AGW-1:0] ag;
+      l0_warb #(.NWC(NC), .PW(PW), .WBND(BND), .AGW(AGW)) u (.clk(clk), .rst_n(rst_n), .req(req), .pri(pri), .fire(fire), .sel(s), .age_o(ag));
+      always @* sel = s;
+`ifdef FORMAL_RARB
+      // what makes the bound inductive: the ages of this file's observer are the arbiter's own ages
+      integer fa_;
+      always @* if (rst_n && !f_init && FFREE == 0) for (fa_ = 0; fa_ < NC; fa_ = fa_ + 1) assert (f_age[fa_] == {{(8-AGW){1'b0}}, ag[fa_*AGW +: AGW]});      // (with a bank free to refuse, ages saturate at different widths: the relation is needed for the bound only)
+`endif
+    end else begin : g_r012
+      reg rev; reg [CW-1:0] ptr;
+      integer i, c; reg found;
+      always @* begin
+        sel = {NC{1'b0}}; found = 1'b0;
+        for (i = 0; i < NC; i = i + 1) begin
+          c = (POL == 0) ? (rev ? NC - 1 - i : i) : (POL == 1) ? ((ptr + i) % NC) : i;
+          if (!found && req[c]) begin found = 1'b1; sel[c] = 1'b1; end
+        end
+      end
+      integer k;
+      always @(posedge clk or negedge rst_n) if (!rst_n) begin rev <= 1'b0; ptr <= {CW{1'b0}}; end
+      else if (fire) begin
+        if ((req & ~sel) != {NC{1'b0}}) rev <= ~rev;
+        for (k = 0; k < NC; k = k + 1) if (sel[k]) ptr <= (k == NC - 1) ? {CW{1'b0}} : k[CW-1:0] + 1'b1;
+      end
+`ifdef FORMAL_RARB
+      // what makes the bounds inductive.  R1: a waiting client is at most NC - 1 - age places behind the pointer (every grant moves the pointer
+      // towards it).  R0 with two clients: a client that has waited one cycle is the first of the order now.
+      integer fb_;
+      always @* if (rst_n && !f_init && FFREE == 0) begin
+        if (POL == 1) begin
+          assert (ptr < NC);
+          for (fb_ = 0; fb_ < NC; fb_ = fb_ + 1) assert (f_age[fb_] + ((fb_ + NC - ptr) % NC) <= NC - 1);
+        end
+        if (POL == 0 && NC == 2) for (fb_ = 0; fb_ < NC; fb_ = fb_ + 1) assert (f_age[fb_] == 0 || (f_age[fb_] == 1 && fb_ == (rev ? NC - 1 : 0)));
+      end
+`endif
+    end
+  endgenerate
 endmodule

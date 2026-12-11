@@ -84,3 +84,18 @@ engine. They are not integrated with each other, deliberately (PE-2, PE-7).
 - One seeded bug of phase 5.2.4e is unobservable ("silent"); the pushed phase-5.2.4e files of aix-arch still count it as found
   (erratum in its phase-5.2.4e.1 record).
 - The discrepancies between the historical analytical record and newer decisions (L1 capacity, DMA bandwidth, read bandwidth): docs/04.
+
+## PE-1.3
+
+- **L1 is a behavioural model** (`sim/models/l1_model.sv`). Latencies, bandwidths, FIFO capacities, credits and backpressure are parameters
+  of a model, not properties of an L1 implementation; every DMA throughput here depends on them.
+- The workload harness with both DMA directions exists in C++ only: the SV subsystem bench is imported and is not edited. The SV coverage of
+  the new parts is the protocol pair (engine idle) and the unchanged SV bench on the historical workloads.
+- The workload harness cannot reset in the middle of a run; reset during transfers is exercised by the protocol pair and by the bounded
+  formal harness only. Workloads without matrix tiles (DMA only) run in the protocol pair and the unit bench, not in the workload harness.
+- The read-out engine handles one descriptor at a time; one read-out per tile (or per row) is what the workloads issue. Two-dimensional
+  transfers, strides, scatter / gather and L0-to-L0 transfers are not implemented.
+- The DMA write engine (`l0_dma`, imported) still has no error signal and no identifier; only the read-out engine refuses illegal descriptors.
+- The version-2 descriptor record is packed and unpacked in Python only.
+- Ordered issue relies on one read latency for all banks (docs/25).
+- The lane-address path of `l0_dma` (imported) has the depth the read-out engine had before its restructuring (docs/19); `l0_dma` is unchanged.

@@ -30,7 +30,6 @@ def expected_l1(w):
         mem[a][:] = word(h)
     tr = w.get("dma", {}).get("transfers", [])
     eg = w.get("egress", [])
-    assert not w.get("vector", {}).get("loop") or all(e.get("after_tile", -1) >= 0 or e.get("after_dma", -1) >= 0 for e in eg) or True
     out = {}
 
     def copy(e, m):
@@ -46,6 +45,28 @@ def expected_l1(w):
             for j in range(t["words"]):
                 m[phys(t["base"] + j, t["glg"], t["g0"])][:] = word(w["dma"]["data"][t["data_offset"] + j])
 
+    ops = w.get("vector", {}).get("operations", [])
+    awd = max(1, (NB * hw["L0DEPTH"] - 1).bit_length())
+
+    def vec(op):                                   # the synthetic vector client's function, as model/reference/pe_ref.py final_memory
+        r0, r1, wr, fn = op["op"] & 1, op["op"] & 2, op["op"] & 4, op["op"] & 8
+        src = [[bytes(mem[phys(op[k] + i, op["glg"][s], op["g0"][s])]) for i in range(op["words"])] if r else None for s, (k, r) in enumerate((("s0", r0), ("s1", r1)))]
+        if not wr:
+            return
+        for i in range(op["words"]):
+            if r0 and r1:
+                v = bytes(x ^ y for x, y in zip(src[0][i], src[1][i]))
+            elif r0 or r1:
+                sv = src[1 if r1 else 0][i]
+                v = bytes((~x) & 0xFF for x in sv) if fn else sv
+            else:
+                av = (op["d"] + i) & ((1 << awd) - 1) & 0xFFFF
+                v = bytes((((av & 0xFF) ^ (av >> 8)) + b * 29 + (0xFF if fn else 0)) & 0xFF for b in range(WB))
+            mem[phys(op["d"] + i, op["glg"][2], op["g0"][2])][:] = v
+
+    for op in ops:
+        if op["after_tile"] < 0:
+            vec(op)
     for e in eg:                                   # descriptors that follow a transfer or nothing: the image with the transfers up to it
         if e.get("after_tile", -1) < 0:
             m = [bytearray(x) for x in mem]
@@ -63,8 +84,14 @@ def expected_l1(w):
                 if (mm // MASKG) * MASKG < nb:
                     mem[phys(base + mm // WB, resglg, resg0)][mm % WB] = row[mm]
         for e in eg:
-            if e.get("after_tile", -1) == t["id"]:
+            if e.get("after_tile", -1) == t["id"] and e.get("after_vector_operation", -1) < 0:
                 copy(e, mem)
+        for i, op in enumerate(ops):                # the vector operations that follow the tile, in list order (as pe_ref.final_memory)
+            if op["after_tile"] == t["id"]:
+                vec(op)
+                for e in eg:
+                    if e.get("after_vector_operation", -1) == i:
+                        copy(e, mem)
     return out
 
 

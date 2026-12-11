@@ -97,3 +97,11 @@ for the phase that connects the semaphore engine (PE-7); the contract already re
 | completion only after commit, seeded bug detected | formal and simulation (`tests/protocol/test_ready_valid.py`) |
 | release by completion | RTL-SIMULATED: harness check "tile reads an operand block that is not in L0" in every run; protocol scenario with the reference rule MO5 |
 | descriptor layout identical in three languages | `tests/protocol/test_address_mapping.py` |
+
+## Version 2 (PE-1.3)
+
+`spec/dma_descriptor_v2.yaml`, docs/25: the same 128 bits; `transfer_direction` 1 becomes legal, the two address fields are named by the
+memory they address (`l0_address`, `l1_address`), eight reserved bits carry the valid bytes of the last word, and the identifier is carried
+in RTL for direction 1. Completion of a read-out descriptor is the arrival of the acknowledgment of its last destination commit (CP1 for
+direction 1); completion of direction 0 is unchanged. `tests/protocol/test_bidir.py` checks that a version-1 record means the same under
+version 2.

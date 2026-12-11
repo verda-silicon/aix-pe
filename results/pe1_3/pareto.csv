@@ -1,0 +1,13 @@
+hardware,policy,bound,issue,response_words,egress_fifo_words,runs,runs_passed,matrix_cycles_ratio_mean,matrix_cycles_ratio_worst,total_cycles_ratio_mean,total_cycles_ratio_worst,read_out_bytes_per_busy_cycle,matrix_wait_max,vector_wait_max,read_out_wait_max,wait_bound_proved,payload_bits_64B,engine_ge_without_payload_64B,arbiters_ge_8_banks,engine_depth_nand2,engine_grant_to_register_nand2,arbiter_request_to_select_nand2,synthesis_job,dominated_by,on_pareto_front
+"R0 (existing policy), ordered 16",R0,,ordered,16,0,14,14,1.0,1.0,1.0,1.0,15.62,1,9,1,none for the vector client (counterexample),8192,98753,216,62,47,8,dmao_ordered_q16_wb64,,yes
+"R1 round robin, ordered 16",R1,,ordered,16,0,14,14,1.003,1.0466,1.0044,1.0467,14.06,2,2,2,"2 cycles, inductive",8192,98753,488,62,47,11,dmao_ordered_q16_wb64,,yes
+"R2 matrix first, ordered 16",R2,,ordered,16,0,14,14,0.9784,1.0321,0.9836,1.0281,11.84,0,16,32,none for vector client and read-out (counterexample),8192,98753,48,62,47,5,dmao_ordered_q16_wb64,,yes
+"R3 bound 4, ordered 16",R3,4,ordered,16,0,14,14,0.9882,1.0366,0.989,1.0362,12.45,2,4,5,"6 cycles, inductive",8192,98753,4696,62,47,51,dmao_ordered_q16_wb64,,yes
+"R3 bound 8, ordered 16",R3,8,ordered,16,0,14,14,0.9854,1.0372,0.9872,1.0331,12.28,2,8,9,"10 cycles, inductive",8192,98753,4696,62,47,51,dmao_ordered_q16_wb64,,yes
+"R3 bound 16, ordered 16",R3,16,ordered,16,0,65,65,0.9788,1.0321,0.9816,1.0281,11.99,1,16,17,"18 cycles, inductive",8192,98753,4696,62,47,51,dmao_ordered_q16_wb64,,yes
+"R3 bound 32, ordered 16",R3,32,ordered,16,0,14,14,0.9784,1.0321,0.9813,1.0281,11.95,0,18,32,"34 cycles, inductive",8192,98753,4696,62,47,51,dmao_ordered_q16_wb64,,yes
+"R3 bound 16, tagged 16",R3,16,tagged,16,0,14,14,0.9796,1.0321,0.9824,1.033,11.71,1,16,17,"18 cycles, inductive",8192,159909,4696,66,55,51,dmao_tagged_q16_wb64,"R3 bound 16, ordered 16",no
+"R3 bound 16, tagged 8 + FIFO 8",R3,16,tagged,8,8,14,14,1.0119,1.2303,1.0208,1.2342,9.72,1,16,17,"18 cycles, inductive",8192,121607,4696,66,53,51,dmao_tagged_q8_fifo8_wb64,"R0 (existing policy), ordered 16; R3 bound 16, ordered 16",no
+"R3 bound 16, ordered 8",R3,16,ordered,8,0,14,14,1.0451,1.3658,1.0574,1.39,9.45,1,16,17,"18 cycles, inductive",4096,49199,4696,66,51,51,dmao_ordered_q8_wb64,,yes
+"R3 bound 16, ordered 32",R3,16,ordered,32,0,14,14,0.9777,1.0321,0.9799,1.0281,12.03,1,16,17,"18 cycles, inductive",16384,197361,4696,66,53,51,dmao_ordered_q32_wb64,,yes
+"R3 bound 16, ordered 16 + FIFO 16",R3,16,ordered,16,16,14,14,0.9783,1.0321,0.9818,1.0298,11.71,1,16,17,"18 cycles, inductive",16384,152402,4696,66,51,51,dmao_ordered_q16_fifo16_wb64,,yes

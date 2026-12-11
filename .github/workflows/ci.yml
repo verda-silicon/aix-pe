@@ -92,6 +92,10 @@ jobs:
         run: python3 formal/contracts.py --quick --out build/formal_ci
       - name: PE-1.2 every ingress organisation (bounded, depth 8 here), inductive invariants of the lane organisations, seeded bugs
         run: python3 formal/contracts.py --set pe1_2 --quick --out build/formal_pe1_2_ci
+      - name: PE-1.3 read arbiter (safety, bounded waiting by induction, the two counterexamples), read-out engine invariants by induction, A against C by induction at 8 words
+        run: python3 formal/pe1_3.py --only rarb --out build/formal_pe1_3_ci && python3 formal/pe1_3.py --only dmao_invariants --out build/formal_pe1_3_ci && python3 formal/pe1_3.py --only miter_lemma_8_2 --out build/formal_pe1_3_ci && python3 formal/pe1_3.py --only miter_outputs_8_2 --out build/formal_pe1_3_ci
+      - name: PE-1.3 synthesis smoke (read-out engine, read arbiters)
+        run: python3 synth/pe1_3.py --quick
       - name: PE-1.1 feeder synthesis and critical-path attribution smoke
         run: python3 synth/run.py mx_feed_8x8 mx_feed_8x8_staged mx_feed_16x16 --out build/synth_ci && python3 synth/critpath.py --out build/synth_ci mx_cell l0_ingress_q16_i4 mx_feed_8x8_staged
   pe1_2:
@@ -105,6 +109,17 @@ jobs:
           fetch-depth: 0        # the baseline step compares with the tag pe1_1-baseline
       - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
       - run: python3 tools/pe1_2.py quick
+  pe1_3:
+    name: PE-1.3 bidirectional DMA (read-out RTL against the cycle model, protocol pair in C++ and SV against the record, interconnect equivalence, reduced-scale workloads against the record)
+    runs-on: ubuntu-24.04
+    env:
+      PE_COMMITTED_BASES: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # the baseline step compares with the tag pe1_2-baseline
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: python3 tools/pe1_3.py quick --jobs 4
   target-scale:
     name: baseline suite with the 64x64 runs (manual)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_scale }}

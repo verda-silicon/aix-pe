@@ -1,0 +1,13 @@
+{
+ "verified": true,
+ "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+ "output": [
+  "136 unit runs (8 hardware points): 136 identical to the cycle model with the reference L1 image, 0 not",
+  "40 protocol runs (2 hardware points, 20 scenarios): 40 pass, C++ and SV logs identical in 40",
+  "protocol logs identical to the record: True (40 runs)",
+  "extended interconnect against the imported one: 4 of 4 runs identical in every counter and raw file",
+  "reduced: 12 runs, 12 pass, in 46 s",
+  "   cycle counts identical to the record: True"
+ ],
+ "note": "tools/pe1_3.py quick: the unit bench against the cycle model, the protocol pair with its logs compared with the committed record, the interconnect equivalence, and a subset of the reduced-scale stage with its cycle counts compared with the committed record"
+}

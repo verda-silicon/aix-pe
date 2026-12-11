@@ -1,0 +1,36 @@
+# DMA descriptor, version 2 (docs/25_bidirectional_dma.md): version 1 (spec/dma_descriptor.yaml, unchanged) with the second direction.
+# The bit layout is that of version 1. What changes: transfer_direction 1 is legal; the two address fields are named by the memory they address
+# instead of by their role, because the roles swap with the direction; eight reserved bits carry the valid bytes of the last word; the identifier
+# is carried by RTL for direction 1. A version-1 descriptor is a legal version-2 descriptor of direction 0 with the same meaning in every bit
+# (tests/protocol/test_bidir.py). Not an ISA encoding: a transaction record between the DMA scheduler and the DMA engines.
+descriptor: aix-pe-dma-descriptor
+version: 2
+bits: 128
+fields:   # name, lsb, width, status, port by direction, meaning
+  - {name: version,                  lsb: 0,   width: 4,  status: harness,  doc: "2 (1: a version-1 descriptor, direction 0)"}
+  - {name: transfer_direction,       lsb: 4,   width: 2,  status: rtl,      doc: "0 into L0 (rtl/dma/l0_dma.v, descriptor port dt_*); 1 out of L0 (rtl/dma/l0_dma_out.v, descriptor port ot_*); 2 L0 to L0 reserved. The direction selects the engine: the scheduler offers the descriptor on that engine's port", legal: [0, 1]}
+  - {name: source_memory_space,      lsb: 6,   width: 2,  status: harness,  doc: "direction 0: 0 link stream (version 1: words arrive in order, no address) or 1 L1 (the L1 byte address is used); direction 1: 0 L0", legal: [0, 1]}
+  - {name: destination_memory_space, lsb: 8,   width: 2,  status: harness,  doc: "direction 0: 0 L0; direction 1: 1 L1", legal: [0, 1]}
+  - {name: priority_or_criticality,  lsb: 10,  width: 2,  status: harness,  doc: "arbitration level of the transfer's words: write level cfg_pdm (direction 0), read level cfg_rpd (direction 1); one level per engine, not per descriptor"}
+  - {name: region_glg,               lsb: 12,  width: 4,  status: rtl,      port: "t_glg | ot_glg",   doc: "log2 of the banks of the L0 region"}
+  - {name: region_g0,                lsb: 16,  width: 8,  status: rtl,      port: "t_g0 | ot_g0",     doc: "first bank of the L0 region"}
+  - {name: transfer_length,          lsb: 24,  width: 16, status: rtl,      port: "t_words | ot_words", doc: "L0 words; at least 1. With last_word_bytes the length in bytes is (transfer_length - 1) * L0WB + last_word_bytes"}
+  - {name: l0_address,               lsb: 40,  width: 24, status: rtl,      port: "t_base | ot_base", doc: "first logical word of the L0 region: the destination (direction 0; version 1 `destination_address`) or the source (direction 1)"}
+  - {name: l1_address,               lsb: 64,  width: 32, status: rtl,      port: "(L1 read request) | ot_l1", doc: "L1 byte address, a multiple of L0WB: the source (direction 0 with source_memory_space 1; version 1 `source_address`, unused there) or the destination (direction 1). Direction 0: the scheduler gives it to L1 with the read request; the write engine does not see it"}
+  - {name: descriptor_id,            lsb: 96,  width: 8,  status: rtl,      port: "- | ot_id",        doc: "direction 1: carried by the engine, the L1 write request, the commit acknowledgment, the completion and the source release. Direction 0: harness only (the write engine completes in order, without an identifier)"}
+  - {name: dependency_id,            lsb: 104, width: 8,  status: harness,  doc: "what must be complete before the descriptor is offered: a tile, a transfer or a vector operation (255 = none)"}
+  - {name: completion_id,            lsb: 112, width: 8,  status: harness,  doc: "what the completion releases"}
+  - {name: last_word_bytes,          lsb: 120, width: 8,  status: rtl,      port: "- | ot_last",      doc: "valid bytes of the last word, 0 = all (version 1: reserved, 0). Direction 1: L1 commits only these bytes of the last word. Direction 0: the last word is written whole into L0; bytes beyond the length are zero"}
+events_direction_1:   # in order; a later event never precedes an earlier one for the same descriptor
+  - {name: descriptor_acceptance,    observable: "ot_valid && ot_ready && !ot_err", status: rtl}
+  - {name: descriptor_refusal,       observable: "ot_valid && ot_ready && ot_err: no words, an illegal region, a run that leaves L0, more valid bytes than a word has. Not queued; no other event follows", status: rtl}
+  - {name: l1_write_request,         observable: "oh_valid && oh_ready: address, words, valid bytes of the last word, identifier, epoch", status: rtl}
+  - {name: l0_read_grant,            observable: "oq_valid[lane] && oq_grant[lane], one per word; a slot of the response store was reserved before the request", status: rtl}
+  - {name: source_release,           observable: "osr_valid with osr_id, in the cycle of the descriptor's last read grant: the L0 region may be written from the next cycle on", status: rtl}
+  - {name: l0_response_arrival,      observable: "os_valid[lane], L0RLAT cycles after the grant; the word enters the response store", status: rtl}
+  - {name: egress_acceptance,        observable: "the word is presented on the egress stream in stream order (directly from the response store, or through the egress FIFO)", status: rtl}
+  - {name: link_transfer,            observable: "eg_take words taken by the destination", status: rtl}
+  - {name: destination_commit,       observable: "the word is written in L1 (behavioural model: cfg_wlat cycles after the link transfer)", status: behavioral}
+  - {name: descriptor_completion,    observable: "od_done with od_id, in the cycle in which the acknowledgment of the last commit arrives (ok_valid, same identifier, current epoch) and all words have left", status: rtl}
+  - {name: dependency_release,       observable: "the scheduler lets what waits for the data in L1, or for the L0 region, proceed", status: behavioral}
+release_rule: "what waits for the data at the destination is released by descriptor_completion only. What waits to overwrite the L0 source region may be released by source_release."

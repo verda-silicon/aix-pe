@@ -1,0 +1,13 @@
+base,l0_banked_rarb,rx_policy,passed_imported,passed_rx,cycles_imported,cycles_rx,counters_compared,counters_different,files_compared,files_different,identical
+r8_fresh_post_b4,0,R0,True,True,517,517,331,0,8,0,True
+r8_fresh_post_b4,1,R2,True,True,525,525,331,0,8,0,True
+r8_split_post2_b4,0,R0,True,True,523,523,331,0,8,0,True
+r8_split_post2_b4,1,R2,True,True,584,584,331,0,8,0,True
+r8_irregular_red_b4,0,R0,True,True,243,243,331,0,8,0,True
+r8_irregular_red_b4,1,R2,True,True,235,235,331,0,8,0,True
+r8_chain_b4,0,R0,True,True,655,655,331,0,8,0,True
+r8_chain_b4,1,R2,True,True,655,655,331,0,8,0,True
+r16_b8_w3,0,R0,True,True,1874,1874,355,0,8,0,True
+r16_b8_w3,1,R2,True,True,1874,1874,355,0,8,0,True
+r16_b4_w3,0,R0,True,True,2500,2500,320,0,8,0,True
+r16_b4_w3,1,R2,True,True,2500,2500,320,0,8,0,True

@@ -28,3 +28,10 @@ Nothing below is implemented or started. PE-0 ends with a review; PE-1 does not 
    more RTL is attached to it. Today that interface is the port list of `matrix_subsystem_top`.
 
 This is a recommendation for the review, not a decision.
+
+## Status after PE-1.3
+
+PE-1.1 (memory interface contract), PE-1.2 (DMA ingress organisation) and PE-1.3 (bidirectional DMA against a behavioural L1 model, L0 read
+arbitration with three clients) are done; each ends with a recommendation for architecture review (docs/20, docs/22, docs/27). PE-1.4, an L1
+implementation and PE-2 are not started.
+

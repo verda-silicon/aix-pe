@@ -77,3 +77,13 @@ NOT legal: reading word x in cycle 4 while a write to x is granted in cycle 4 (M
 
 The scenario `dependent_consumer_release` runs the first example on the RTL: the dependent operation is offered after `dm_done`, its
 first read is granted after that, and every word it reads is the new data (checked against the model memory, MO2).
+
+## Read-out of a region (PE-1.3, rule MO6)
+
+A read-out descriptor reads its L0 region between its acceptance and its **source release** (the cycle of its last read grant). In that
+interval the region must not be written (MO6): as with MO1, the hardware does not resolve the collision, the schedule excludes it. A region
+is therefore offered for read-out only after its producer completed (MO5: tile commit, completion of the transfer that filled it, or of the
+vector operation that rewrote it), and a tile whose result rows overlap it is held until the release. The C++ harness checks every write
+grant against the regions being read ("written while a read-out descriptor reads it", zero in every legal run), and protocol scenario
+`write_into_read_out_region` shows that the reference checker reports such a schedule. What waits for the data **in L1** is released by the
+descriptor's completion, never by the source release (docs/25).

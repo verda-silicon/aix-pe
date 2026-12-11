@@ -5,7 +5,7 @@
 // The banks are preloaded with a function of the address (word a, byte b: (a * 131 + b * 17 + 7) ^ (a >> 3)), so that every word that
 // reaches L1 can be checked. No L0 write client is active.
 module dmao_unit_top #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, parameter RLAT = 1, parameter MAP = 0, parameter NL = 4, parameter RPOL = 0, parameter RBND = 8,
-                       parameter ISS = 0, parameter NLO = 4, parameter ORW = 16, parameter EGQ = 0, parameter NO = 4, parameter DQ = 2, parameter CQ = 4,
+                       parameter ISS = 0, parameter NLO = 4, parameter ORW = 16, parameter EGQ = 0, parameter NO = 4, parameter DQ = 2, parameter CQ = 4, parameter ASEL = 1,
                        parameter AWD = $clog2(NB * DEPTH), parameter TGW = (ORW > 8) ? $clog2(ORW) : 3, parameter TL = 2 * NL + NLO, parameter LBW = $clog2(WB + 1), parameter OW = $clog2(NO + 1),
                        parameter SCW = $clog2(ORW + 1)) (
   input  wire clk, input wire rst_n,
@@ -37,7 +37,7 @@ module dmao_unit_top #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64,
     .b_rreq(b_rreq), .b_rgnt(b_rgnt));
   wire oh_valid, oh_ready; wire [31:0] oh_addr; wire [15:0] oh_words; wire [LBW-1:0] oh_last; wire [7:0] oh_id; wire [1:0] oh_epoch, k_epoch; wire [NO*WB*8-1:0] eg_data;
   assign oh_fire = oh_valid && oh_ready;
-  l0_dma_out #(.NB(NB), .WB(WB), .DEPTH(DEPTH), .AWD(AWD), .NLO(NLO), .ISS(ISS), .ORW(ORW), .EGQ(EGQ), .NO(NO), .TGW(TGW), .DQ(DQ), .CQ(CQ)) u_do (.clk(clk), .rst_n(rst_n), .cfg_epoch(cfg_epoch),
+  l0_dma_out #(.NB(NB), .WB(WB), .DEPTH(DEPTH), .AWD(AWD), .NLO(NLO), .ISS(ISS), .ORW(ORW), .EGQ(EGQ), .NO(NO), .TGW(TGW), .DQ(DQ), .CQ(CQ), .ASEL(ASEL)) u_do (.clk(clk), .rst_n(rst_n), .cfg_epoch(cfg_epoch),
     .t_valid(ot_valid), .t_ready(ot_ready), .t_err(ot_err), .t_base(ot_base), .t_words(ot_words), .t_last(ot_last), .t_glg(ot_glg), .t_g0(ot_g0), .t_l1(ot_l1), .t_id(ot_id),
     .rq_valid(rq_valid[TL-1 -: NLO]), .rq_addr(rq_addr[TL*AWD-1 -: NLO*AWD]), .rq_tag(rq_tag[TL*TGW-1 -: NLO*TGW]), .rq_grant(rq_grant[TL-1 -: NLO]),
     .rs_valid(rs_valid[TL-1 -: NLO]), .rs_tag(rs_tag[TL*TGW-1 -: NLO*TGW]), .rs_data(rs_data[TL*WB*8-1 -: NLO*WB*8]),

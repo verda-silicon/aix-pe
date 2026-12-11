@@ -1,0 +1,12 @@
+{
+ "evidence": "RTL-SIMULATED again with the tools and records of PE-1.2",
+ "unit": "340 unit runs (5 organisations, 6 geometries): 340 identical to the reference model with correct data, 0 not",
+ "unit_ok": true,
+ "reduced_ci_subset": "120 points, 0 differ from results/pe1_2/reduced.csv or fail []",
+ "reduced_ci_ok": true,
+ "protocol_runs": 160,
+ "protocol_rows_identical_to_record": 160,
+ "protocol_ok": true,
+ "historical_runs": 186,
+ "historical_runs_not_as_recorded": 0
+}

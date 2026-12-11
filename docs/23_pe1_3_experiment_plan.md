@@ -1,7 +1,8 @@
 # 23. PE-1.3 experiment plan: bidirectional DMA and L0 read arbitration
 
-> Status: plan, written before any PE-1.3 implementation. Results and every point where the implementation differs from this plan are
-> in docs/24 to docs/27. Nothing here freezes a microarchitecture, an arbitration policy or a buffer capacity.
+> Status: executed in PE-1.3. Results: docs/24 to docs/28, `results/pe1_3/`. Where the implementation differs from the plan below is listed in
+> docs/28 ("differences from the plan"). The text below is the plan as written before any implementation. Nothing here freezes a
+> microarchitecture, an arbitration policy or a buffer capacity.
 
 ## Source
 
