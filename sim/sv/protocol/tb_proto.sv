@@ -6,7 +6,7 @@ module tb_proto;
   timeunit 1ns; timeprecision 1ps;
   parameter R = 8, C = 8, KMAX = 16, RW = 4, CW = 4, KW = 5, NC = 2, F = 4, FW = 3, TW = 10, NP = 1, BW = 0, PF = 1, BWR = 1, TOPO = 0, DENSE = 0;
   parameter L0NB = 4, L0WB = 8, L0DEPTH = 64, L0RLAT = 1, L0TP = 1, L0MAP = 0, L0RB = 6, L0ARB = 0, L0ACC = 1, L0FIX = 0, L0MASKG = 1, L0RDW = 0, NCB = 1, CARB = 0, DMA = 0, GVU = 0;
-  parameter L0RARB = 0, L0RBND = 8, INGQ = 0, INGNI = 16, L0WBND = 0, L0WARB = 0, L0WFIX = 0;
+  parameter L0RARB = 0, L0RBND = 8, INGQ = 0, INGNI = 16, INGORG = 0, L0WBND = 0, L0WARB = 0, L0WFIX = 0;
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
   localparam L0NWC = 2 + ((DMA != 0) ? 1 : 0) + ((GVU != 0) ? 1 : 0), L0NWX = L0NWC * L0NWL, L0MKW = L0WB / L0MASKG, BGX = (L0NWC - 1) * L0NWL, NWORDS = L0NB * L0DEPTH;
@@ -19,18 +19,18 @@ module tb_proto;
   logic gt_valid = 0; logic [3:0] gt_op = 0; logic [3*L0AWD-1:0] gt_base = 0; logic [15:0] gt_words = 0; logic [11:0] gt_glg = 0; logic [23:0] gt_g0 = 0; logic gt_crit = 0; wire gt_ready;
   logic [L0NWL-1:0] bg_valid = 0; logic [L0NWL*L0AWD-1:0] bg_addr = 0; logic [L0NWL*L0WB*8-1:0] bg_data = 0; logic [L0NWL*L0MKW-1:0] bg_mask = 0;
   logic [1:0] cfg_prw = 0, cfg_pdm = 1, cfg_pgc = 2, cfg_pgi = 2; logic [IGW-1:0] cfg_pw = 1; logic [GVW-1:0] gcfg_vl = 1;
-  wire [DCW-1:0] ds_take; wire dm_done, dm_busy, gv_done, gv_busy;
+  wire [DCW-1:0] ds_take, dq_count; wire dm_done, dm_busy, gv_done, gv_busy;
   wire [L0NWX-1:0] wr_valid, wr_ready; wire [L0NWX*L0AWD-1:0] wr_addr; wire [L0NWX*L0WB*8-1:0] wr_data; wire [L0NWX*L0MKW-1:0] wr_mask;
   wire [L0NL-1:0] gq_valid, gq_grant, gs_valid; wire [L0NL*L0AWD-1:0] gq_addr; wire [L0NL*L0WB*8-1:0] gs_data;
   wire [16*18-1:0] pm_viol; wire [32*18-1:0] pm_cnt;
   logic bd_we = 0; logic [L0AWD-1:0] bd_addr = 0; wire [L0WB*8-1:0] bd_rdata;
   matrix_subsystem_top #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .CW(CW), .KW(KW), .NC(NC), .F(F), .FW(FW), .TW(TW), .NP(NP), .BW(BW), .PF(PF), .BWR(BWR), .TOPO(TOPO), .DENSE(DENSE), .L0NB(L0NB), .L0WB(L0WB), .L0DEPTH(L0DEPTH),
     .L0RLAT(L0RLAT), .L0TP(L0TP), .L0MAP(L0MAP), .L0RB(L0RB), .L0ARB(L0ARB), .L0ACC(L0ACC), .L0FIX(L0FIX), .L0MASKG(L0MASKG), .L0RDW(L0RDW), .NCB(NCB), .CARB(CARB), .DMA(DMA), .GVU(GVU), .L0RARB(L0RARB), .L0RBND(L0RBND),
-    .INGQ(INGQ), .INGNI(INGNI), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX)) dut (.clk(clk), .rst_n(rst_n),
+    .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX)) dut (.clk(clk), .rst_n(rst_n),
     .d_valid('0), .d_nw('0), .d_addr('0), .d_shift('0), .d_nbytes('0), .d_meta('0), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(dt_valid), .dt_base(dt_base), .dt_words(dt_words), .dt_glg(dt_glg), .dt_g0(dt_g0), .dt_ready(dt_ready), .ds_count('0), .ds_data('0), .ds_take(ds_take),
-    .ig_count(ig_count), .ig_data(ig_data), .cfg_pw(cfg_pw), .cfg_dmalanes(DCW'(L0NWL)), .ig_take(ig_take), .ig_free(ig_free), .ig_level(ig_level), .dm_done(dm_done), .dm_busy(dm_busy),
+    .ig_count(ig_count), .ig_data(ig_data), .cfg_pw(cfg_pw), .cfg_dmalanes(DCW'(L0NWL)), .ig_take(ig_take), .ig_free(ig_free), .ig_level(ig_level), .dm_done(dm_done), .dm_busy(dm_busy), .dq_count(dq_count),
     .gt_valid(gt_valid), .gt_op(gt_op), .gt_base(gt_base), .gt_words(gt_words), .gt_glg(gt_glg), .gt_g0(gt_g0), .gt_crit(gt_crit), .gcfg_vl(gcfg_vl), .gcfg_gap(8'd0), .gt_ready(gt_ready), .gv_done(gv_done), .gv_busy(gv_busy),
     .bg_valid(bg_valid), .bg_addr(bg_addr), .bg_data(bg_data), .bg_mask(bg_mask),
     .wr_valid(wr_valid), .wr_ready(wr_ready), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .gq_valid(gq_valid), .gq_grant(gq_grant), .gs_valid(gs_valid), .gq_addr(gq_addr), .gs_data(gs_data),
@@ -93,6 +93,7 @@ module tb_proto;
         if (dt_valid && dt_ready) begin $fdisplay(lg, "dacc %0d %0d", cyc, di); di++; end
         if (int'(ig_take) > 0) begin $fdisplay(lg, "ltake %0d %0d", cyc, ig_take); lsent += int'(ig_take); end
         if (int'(ds_take) > 0) $fdisplay(lg, "dtake %0d %0d", cyc, ds_take);
+        if (int'(dq_count) < ((int'(ig_level) < L0NWL) ? int'(ig_level) : L0NWL)) $fdisplay(lg, "hol %0d %0d %0d", cyc, dq_count, ig_level);
         for (int x = 0; x < L0NWX; x++) if (wr_valid[x] && wr_ready[x]) $fdisplay(lg, "wr %0d %0d %0d %h %0h", cyc, x / L0NWL, wr_addr[x*L0AWD +: L0AWD], wr_data[x*L0WB*8 +: L0WB*8], wr_mask[x*L0MKW +: L0MKW]);
         if (bg_valid[0] && wr_ready[BGX]) xi++;
         if (dm_done) begin $fdisplay(lg, "ddone %0d", cyc); ndone++; end

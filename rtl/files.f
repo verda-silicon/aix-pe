@@ -12,5 +12,8 @@ rtl/memory/l0_reader.v
 rtl/memory/l0_wback.v
 rtl/dma/l0_dma.v
 rtl/dma/l0_ingress.v
+rtl/dma/l0_ingress_sel.v
+rtl/dma/l0_ingress_lanes.v
+rtl/dma/l0_ingress_framed.v
 rtl/vector/l0_vsyn.v
 rtl/epilogue/drain_fwd.v

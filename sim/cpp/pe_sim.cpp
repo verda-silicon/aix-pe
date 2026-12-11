@@ -162,6 +162,8 @@ struct Bench {
   int mt_id[16], mt_ct[16], mt_pt[16], mt_n = 0, rdy_rows[2] = {};
   bool running = false, fin_req = false; bool fired[2] = {}; int ftag[2] = {}, macs_now[2] = {}; bool wave[2] = {}; int accocc[2] = {};
   int l0_mis = 0; bool quiet = false;
+  // ---------------- PE-1.2: measurements of the ingress buffer (C++ harness only; printed as INGS lines, not counters of the reference bench)
+  std::vector<int> ing_acc; size_t ing_head = 0; ll ing_lat_sum = 0, ing_lat_n = 0, ing_hol = 0, ing_hol_taken_all = 0, ing_pad_sum = 0, ing_cyc = 0, ing_presented = 0, ing_bp_hold = 0; int ing_lat_max = 0, o_lkcred = -1;
 
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
                          "PARTITION_CONFLICT", "MODE_SWITCH", "MEMORY_PORT", "DEPENDENCY", "INJECTED_STALL", "OTHER"};
@@ -707,6 +709,16 @@ void Bench::step() {
         }
         lk_sent += a;
         if (o_lkmode == 3) { lk_uq -= a; lk_cred -= a; }
+        {   // PE-1.2: latency of every word through the buffer (accepted -> taken by the DMA; strict FIFO), head-of-line blocking, padding
+          int pres = (int)t->dq_count, cap = (lv < L0NWL) ? lv : L0NWL;
+          for (int i = 0; i < a; i++) ing_acc.push_back(cyc);
+          for (int i = 0; i < tk && ing_head < ing_acc.size(); i++) { int d = cyc - ing_acc[ing_head++]; ing_lat_sum += d; ing_lat_n++; if (d > ing_lat_max) ing_lat_max = d; }
+          if (ncomplete < nj || cyc <= last_cyc) {
+            ing_cyc++; ing_presented += pres;
+            if (pres < cap) { ing_hol++; if (tk == pres) ing_hol_taken_all++; }      // words are stored and not presented although the output has lanes
+            ing_pad_sum += INGQ - lv - (int)t->ig_free;                              // word slots neither used nor free: padding of partly filled frames
+          }
+        }
       }
       if (tk > 0 && dcur < ndo && dob[dcur].first < 0) dob[dcur].first = cyc;
       dsp += tk; dcredit -= (ll)1000 * L0WB * tk; n_dm_take += tk;
@@ -1019,6 +1031,10 @@ void Bench::step() {
         lk_uq += p; lk_prod += p; if (lk_uq > lk_uq_max) lk_uq_max = lk_uq;
         off = (lk_uq < o_lkpw) ? lk_uq : o_lkpw;
         if (off > lk_cred) { n_lk_cstarve++; off = lk_cred; }
+      } else if (o_lkmode == 4) {                // PE-1.2: the gated sender, contract-legal: available `on` of every `period` cycles, and an offer is HELD until taken (CT4)
+        int held = cur.ig_count - (int)t->ig_take; if (held < 0) held = 0;
+        off = on ? ((rem < o_lkpw) ? rem : o_lkpw) : 0;
+        if (off < held) { off = held; ing_bp_hold++; }
       } else off = (o_lkmode == 2 && !on) ? 0 : ((rem < o_lkpw) ? rem : o_lkpw);
       if (o_lkover != 0 && rem > off) off = (rem < INGNI) ? rem : INGNI;
       nx.ig_count = off & ((1 << IGW) - 1); nx.ig_base = lk_sent;
@@ -1171,7 +1187,7 @@ void Bench::load(const Json& w, const Opts& o) {
   const Json& hw = w.at("hardware");            // the workload names the hardware it was made for; it must be the hardware this executable was built from
   const std::pair<const char*, int> chk[] = {{"R", R}, {"C", C}, {"KMAX", KMAX}, {"F", F}, {"NC", NC}, {"NP", NP}, {"BW", P::BW}, {"PF", PF}, {"BWR", BWR}, {"TOPO", TOPO}, {"DENSE", DENSE}, {"L0NB", L0NB}, {"L0WB", L0WB},
     {"L0DEPTH", L0DEPTH}, {"L0RLAT", L0RLAT}, {"L0TP", L0TP}, {"L0MAP", L0MAP}, {"L0RB", L0RB}, {"L0ARB", L0ARB}, {"L0ACC", L0ACC}, {"L0FIX", L0FIX}, {"L0MASKG", L0MASKG}, {"L0RDW", L0RDW}, {"NCB", NCB}, {"CARB", CARB},
-    {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX}};
+    {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX}};
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1180,7 +1196,7 @@ void Bench::load(const Json& w, const Opts& o) {
   o_wrmb = o.get("wrmb", 0); o_wrmode = o.get("wrmode", 0); o_wrburst = o.get("wrburst", 1); o_wrboff = o.get("wrboff", 0); o_wrgroup = o.get("wrgroup", 0); o_wrbase = o.get("wrbase", 0); o_wrspan = o.get("wrspan", 1); o_wrmask = o.get("wrmask", 0);
   o_resglg = o.get("resglg", clog2c(L0NB)); o_resg0 = o.get("resg0", 0); o_dmamb = o.get("dmamb", 0); o_dmalanes = o.get("dmalanes", 1); o_dmacap = o.get("dmacap", L0NWL * L0WB);
   if (DMA != 0 && (o_dmalanes > L0NWL || o_dmalanes < 1)) fatal("unsupported DMA configuration");
-  o_lkmode = o.get("lkmode", 1); o_lkpw = o.get("lkpw", 4); o_lkper = o.get("lkper", 64); o_lkon = o.get("lkon", 16); o_lkburst = o.get("lkburst", 4); o_lkuq = o.get("lkuq", 64); o_lkcl = o.get("lkcl", 0); o_lkover = o.get("lkover", 0); lk_cred = INGQ;
+  o_lkmode = o.get("lkmode", 1); o_lkpw = o.get("lkpw", 4); o_lkper = o.get("lkper", 64); o_lkon = o.get("lkon", 16); o_lkburst = o.get("lkburst", 4); o_lkuq = o.get("lkuq", 64); o_lkcl = o.get("lkcl", 0); o_lkover = o.get("lkover", 0); o_lkcred = o.get("lkcred", INGQ); lk_cred = o_lkcred;      // lkcred: the credits of a credit sender = the capacity it may count on (a framed buffer guarantees fewer words than it has slots)
   if (INGQ != 0 && (o_lkpw < 1 || o_lkpw > INGNI || o_lkcl > 62 || INGQ < L0NWL)) fatal("unsupported link configuration");
   o_prw = o.get("prw", 0); o_pdm = o.get("pdm", 1); o_pgc = o.get("pgc", 2); o_pgi = o.get("pgi", 2); o_wurg = o.get("wurg", (F + 1) / 2); o_dmaper = o.get("dmaper", 0); o_dmaon = o.get("dmaon", 1);
   o_gvuvl = o.get("gvuvl", 1); o_gvugap = o.get("gvugap", 0);
@@ -1360,6 +1376,11 @@ int main(int argc, char** argv) {
     b.edge();                                      // the edge at which the bench of the SV flow starts to run; its first step is at the next one
     while (!b.fin_req) { b.step(); b.edge(); }
     b.finish_run();
+    if (INGQ != 0 && DMA != 0) {
+      std::printf("INGS organisation %d\nINGS capacity_words %d\nINGS latency_mean_cycles %.4f\nINGS latency_max_cycles %d\nINGS words %lld\n", INGORG, INGQ, b.ing_lat_n ? (double)b.ing_lat_sum / b.ing_lat_n : 0.0, b.ing_lat_max, b.ing_lat_n);
+      std::printf("INGS head_of_line_cycles %lld\nINGS head_of_line_cycles_reader_took_all %lld\nINGS padding_word_cycles %lld\nINGS presented_words_sum %lld\nINGS observed_cycles %lld\nINGS sender_held_offer_cycles %lld\n",
+                  b.ing_hol, b.ing_hol_taken_all, b.ing_pad_sum, b.ing_presented, b.ing_cyc, b.ing_bp_hold);
+    }
 #ifdef PE_PROTOCOL_MONITORS
     {   // contract monitors: reported, not part of pass / fail (the reference bench has none; docs/18 says which channels obey which rule)
       long pvt = proto_report(t->pm_viol, t->pm_cnt, stdout);

@@ -20,7 +20,10 @@ def _log2(x):
 
 def validate(cfg, name="configuration"):
     assert cfg.get("schema") == SCHEMA["schema"], f"{name}: schema {cfg.get('schema')!r}, expected {SCHEMA['schema']!r}"
-    rtl = cfg.get("rtl") or {}
+    rtl = cfg.setdefault("rtl", {})
+    for k, s in SCHEMA["rtl"].items():      # optional parameters (added after PE-0): absent = the default, so that the historical files stay as they are
+        if "default" in s:
+            rtl.setdefault(k, s["default"])
     missing, unknown = sorted(set(SCHEMA["rtl"]) - set(rtl)), sorted(set(rtl) - set(SCHEMA["rtl"]))
     assert not missing and not unknown, f"{name}: rtl parameters missing {missing}, unknown {unknown}"
     for k, s in SCHEMA["rtl"].items():
@@ -38,6 +41,11 @@ def validate(cfg, name="configuration"):
     assert bwe >= rtl["C"] and rtl["KMAX"] % min(bwe, rtl["KMAX"]) == 0 and rtl["BWR"] <= rtl["PF"] and rtl["PF"] == rtl["BWR"], f"{name}: feeder geometry not supported by the L0 path"
     assert rtl["NP"] == (1 if rtl["TOPO"] == 0 else 2), f"{name}: NP does not match TOPO"
     assert not rtl["INGQ"] or rtl["DMA"], f"{name}: an ingress buffer needs the DMA"
+    if rtl["INGORG"]:
+        nwl = (rtl["C"] * 4 + rtl["L0WB"] - 1) // rtl["L0WB"]
+        g_ = rtl["INGNI"] if rtl["INGORG"] == 1 else max(1, rtl["INGNI"] // 2) if rtl["INGORG"] == 4 else max(rtl["INGNI"], nwl)
+        assert rtl["INGQ"] and rtl["INGQ"] % g_ == 0, f"{name}: INGQ must be a multiple of {g_} for this ingress organisation"
+        assert rtl["INGORG"] in (2, 3) or nwl <= 2 * g_, f"{name}: a framed ingress presents at most two frames per cycle"
     return cfg
 
 
@@ -56,6 +64,7 @@ def bench_generics(cfg):
     """the same hardware point as parameters of the SV bench tb_mxs (OVL = operand contexts, result writeback on)"""
     g = generics(cfg)
     nc = g.pop("NC"); g.pop("TW")
+    g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)
     return g
 

@@ -11,6 +11,7 @@
 //            +---------------------------- l0_banked (NB banks, 1R1W) <-----------------------------+
 //                                              ^   ^        ^
 //                  l0_ingress --> l0_dma ------+   |        +---- external write client (lowest priority)
+//                  (l0_ingress_sel: the organisation INGORG; 0 = l0_ingress itself)
 //                                         l0_vsyn (synthetic vector-unit traffic; read client and write client)
 //
 // Configuration covered: the streaming engine (mx_stream; NC operand contexts), a banked L0 (NB >= 1) and the result
@@ -35,6 +36,7 @@ module matrix_subsystem_top #(
   parameter DMA = 0, parameter GVU = 0,
   parameter L0RARB = 0, parameter L0RBND = 8,
   parameter INGQ = 0, parameter INGNI = 16,
+  parameter INGORG = 0,                    // organisation of the DMA ingress buffer (PE-1.2 candidates, rtl/dma/l0_ingress_sel.v): 0 A generalized FIFO (the reference), 1 B, 2 C, 3 D, 4 E
   parameter L0WBND = 0, parameter L0WARB = 0, parameter L0WFIX = 0,
   // derived (do not override)
   parameter LD = (KMAX > C) ? KMAX : C,
@@ -188,7 +190,7 @@ module matrix_subsystem_top #(
       assign dm_valid = '0; assign dm_addr = '0; assign dm_data = '0; assign dm_mask = '0; assign dt_ready = 1'b1; assign ds_take = '0; assign dm_done = 1'b0; assign dm_busy = 1'b0;
     end
     if (INGQ != 0 && DMA != 0) begin : g_ing
-      l0_ingress #(.WB(L0WB), .QW(INGQ), .NI(INGNI), .NO(L0NWL)) u_ing (.clk(clk), .rst_n(rst_n), .cfg_pw(cfg_pw), .i_count(ig_count), .i_data(ig_data), .i_take(ig_take), .free(ig_free),
+      l0_ingress_sel #(.ORG(INGORG), .WB(L0WB), .QW(INGQ), .NI(INGNI), .NO(L0NWL)) u_ing (.clk(clk), .rst_n(rst_n), .cfg_pw(cfg_pw), .i_count(ig_count), .i_data(ig_data), .i_take(ig_take), .free(ig_free),
         .o_count(ig_ocount), .o_data(ig_odata), .o_take(ds_take), .level(ig_level));
       assign dq_count = (ig_ocount < cfg_dmalanes) ? ig_ocount : cfg_dmalanes; assign dq_data = ig_odata;
     end else begin : g_noing

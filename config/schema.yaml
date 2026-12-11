@@ -40,6 +40,7 @@ rtl:
   GVU:      {type: int, choices: [0, 1], doc: "synthetic vector-unit memory client l0_vsyn present"}
   INGQ:     {type: int, min: 0, doc: "DMA ingress buffer in L0 words (0 = no buffer RTL, the abstract credit link of phase 5.2.4e)"}
   INGNI:    {type: int, min: 1, doc: "widest input of the ingress buffer in words per cycle (the physical DMA interface width, at most)"}
+  INGORG:   {type: int, choices: [0, 1, 2, 3, 4], default: 0, doc: "organisation of the DMA ingress buffer (PE-1.2): 0 A generalized FIFO (reference), 1 B fixed-lane FIFO, 2 C banked circular, 3 D per-lane skid, 4 E limited rotation. Optional: a configuration without it is the reference"}
 architecture:
   target_clock_ghz:        {type: number}
   l1_capacity_bytes:       {type: int}

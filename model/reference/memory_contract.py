@@ -311,6 +311,8 @@ def check_log(stim_path, log_path, hw, expect_hazards=False, expect_sender_over_
                     rdq.remove(g)
                     if not g[2] and f[3] != g[3]:
                         V.append(f"cycle {c}: read of word {g[1]} granted in cycle {g[0]} returned {f[3]}, the contract says {g[3]} (MO2)")
+            elif k == "hol":
+                stats["head_of_line_cycles"] = stats.get("head_of_line_cycles", 0) + 1
             elif k == "timeout":
                 V.append(f"timeout at cycle {c}")
         # what the sender offered in this cycle and the ingress did not take stays offered in the next one

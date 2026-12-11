@@ -29,7 +29,7 @@ def test_generated_definitions_agree(path):
         assert int(h[k]) == int(sv[k]) == int(vc[k]) == py[k] == v, k
     assert json.load(open(os.path.join(d, "config.json")))["rtl"] == cfg["rtl"]
     bench = dict(l.strip()[2:].split("=") for l in open(os.path.join(d, "sv_bench.vc")))
-    assert bench["OVL"] == str(cfg["rtl"]["NC"]) and bench["WBK"] == "1" and all(bench[k] == str(v) for k, v in cfg["rtl"].items() if k != "NC")
+    assert bench["OVL"] == str(cfg["rtl"]["NC"]) and bench["WBK"] == "1" and all(bench[k] == str(v) for k, v in cfg["rtl"].items() if k not in ("NC", "INGORG")) and "INGORG" not in bench
 
 
 def test_the_rtl_top_has_exactly_the_configured_parameters():
@@ -46,6 +46,9 @@ def test_invalid_configurations_are_refused():
             GP.validate(bad)
     with pytest.raises(AssertionError):
         GP.validate(dict(base, rtl={k: v for k, v in base["rtl"].items() if k != "F"}))
+    assert GP.validate(dict(base, rtl={k: v for k, v in base["rtl"].items() if k != "INGORG"}))["rtl"]["INGORG"] == 0      # optional: absent = the reference organisation
+    with pytest.raises(AssertionError):
+        GP.validate(dict(base, rtl=dict(base["rtl"], INGORG=1)))                                                          # another organisation needs an ingress buffer
     with pytest.raises(AssertionError):
         GP.validate(dict(base, architecture=dict(l2_capacity=1)))
 
@@ -66,7 +69,7 @@ def test_historical_baseline_is_the_source_configuration():
         ent = next(e for e in SU.entries("baseline") if e[1] == cid)
         run = SU.prepared_run("baseline", ent, os.path.join(ROOT, "build", "legacy_work", "baseline"))
         hw = dict(R=run["R"], C=run["C"], KMAX=run["KMAX"], F=run["F"], NC=2, **{k: run["feed"].get(k, d) for k, d in WL.HW_DEFAULT.items()})
-        assert GP.load(os.path.join(ROOT, "config", name + ".yaml"))["rtl"] == hw
+        assert GP.load(os.path.join(ROOT, "config", name + ".yaml"))["rtl"] == dict(hw, INGORG=0)
 
 
 def test_the_pe_point_workloads_are_for_exactly_config_pe():
@@ -76,6 +79,6 @@ def test_the_pe_point_workloads_are_for_exactly_config_pe():
     for ent in SU.entries("pe_point"):
         run = SU.prepared_run("pe_point", ent, os.path.join(ROOT, "build", "legacy_work", "pe_point"))
         feed = dict(run["feed"], **ent[4]["hw"])
-        assert dict(R=run["R"], C=run["C"], KMAX=run["KMAX"], F=run["F"], NC=2, **{k: feed.get(k, d) for k, d in WL.HW_DEFAULT.items()}) == pe
+        assert dict(R=run["R"], C=run["C"], KMAX=run["KMAX"], F=run["F"], NC=2, INGORG=0, **{k: feed.get(k, d) for k, d in WL.HW_DEFAULT.items()}) == pe
         o = run["opts"]
         assert (o["prw"], o["pgc"], o["pdm"], o["pgi"]) == (0, 1, 2, 3) and o["lkpw"] * pe["L0WB"] == 256      # W3 levels; a 256 B/cycle link

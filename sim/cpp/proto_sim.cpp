@@ -10,7 +10,7 @@
 //   offered in the cycle before and that were not taken: an offer is not withdrawn; the oldest untaken word is first (CT4).
 //   Reset: at the cycle of an R line rst_n goes low for `len` cycles and the epoch ends; the next epoch starts with its own lists (docs/15, reset).
 // Log, one line per event, at the cycle of the clock edge that ended it:
-//   dacc c i | ltake c n | dtake c n | wr c client addr data mask | ddone c | gacc c i | rd c addr | rdata c lane data | gdone c | reset c len | M addr data
+//   dacc c i | ltake c n | dtake c n | hol c presented level | wr c client addr data mask | ddone c | gacc c i | rd c addr | rdata c lane data | gdone c | reset c len | M addr data
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -117,6 +117,7 @@ int main(int argc, char** argv) {
       if (t->dt_valid && t->dt_ready) { std::fprintf(lg, "dacc %d %d\n", cyc, di); di++; }
       if ((int)t->ig_take > 0) { std::fprintf(lg, "ltake %d %d\n", cyc, (int)t->ig_take); lsent += (int)t->ig_take; }
       if ((int)t->ds_take > 0) std::fprintf(lg, "dtake %d %d\n", cyc, (int)t->ds_take);
+      { int lv = (int)t->ig_level, pres = (int)t->dq_count; if (pres < ((lv < L0NWL) ? lv : L0NWL)) std::fprintf(lg, "hol %d %d %d\n", cyc, pres, lv); }      // stored words not presented although the output has lanes
       for (int x = 0; x < L0NWX; x++) if (G(t->wr_valid, x, 1) && G(t->wr_ready, x, 1)) {
         std::fprintf(lg, "wr %d %d %d ", cyc, x / L0NWL, (int)G(t->wr_addr, x * L0AWD, L0AWD)); hexw(lg, getw(t->wr_data, x * WBITS, L0WB)); std::fprintf(lg, " %llx\n", (unsigned long long)G(t->wr_mask, x * L0MKW, L0MKW));
       }
