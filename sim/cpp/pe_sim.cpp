@@ -17,6 +17,7 @@
 #include <cinttypes>
 #include <cstdarg>
 #include <cstdio>
+#include <deque>
 #include <cstdlib>
 #include <cstring>
 #include <map>
@@ -55,6 +56,7 @@ constexpr int L0NWL = (C * 4 + L0WB - 1) / L0WB, L0NWC = 2 + ((DMA != 0) ? 1 : 0
 constexpr int BGX = (L0NWC - 1) * L0NWL, DMX = L0NWL, DCW = clog2c(L0NWL + 1), GVX = L0NWL * ((DMA != 0) ? 2 : 1);
 constexpr int GVW = clog2c(((L0NL > L0NWL) ? L0NL : L0NWL) + 1), IGW = clog2c(INGNI + 1);
 constexpr int RSW = 8, RNBW = clog2c(C * 4 + 1), WBITS = L0WB * 8, NWORDS = L0NB * L0DEPTH;
+constexpr int L0NRC = NP + ((GVU != 0) ? 1 : 0), L0NCL = L0NRC + ((DMAO != 0) ? 1 : 0);      // PE-1.3: read clients of the extended interconnect (readers, vector client, read-out engine)
 }
 using namespace D;
 static_assert(L0NL <= 16 && L0NWL <= 16 && L0NB <= 64 && NP <= 2 && L0WB <= 64 && L0WB % 4 == 0 && MW <= 64, "configuration outside the harness limits");
@@ -69,6 +71,7 @@ struct In {
   int ds_count = 0, ds_base = 0, ig_count = 0, ig_base = 0;
   bool gt_valid = false, gt_crit = false; int gt_op = 0, gt_base[3] = {}, gt_words = 0, gt_glg[3] = {}, gt_g0[3] = {};
   int bg_valid = 0, bg_addr[16] = {}; Word bg_data[16]; uint64_t bg_mask[16] = {};
+  bool ot_valid = false, rq_valid = false; int ot_base = 0, ot_words = 0, ot_last = 0, ot_glg = 0, ot_g0 = 0, ot_l1 = 0, ot_id = 0, rq_addr = 0, rq_words = 0;      // PE-1.3: read-out descriptor, L1 read request
 };
 
 struct Opts {      // run options: the plusargs of the bench, by the same names
@@ -165,6 +168,19 @@ struct Bench {
   // ---------------- PE-1.2: measurements of the ingress buffer (C++ harness only; printed as INGS lines, not counters of the reference bench)
   std::vector<int> ing_acc; size_t ing_head = 0; ll ing_lat_sum = 0, ing_lat_n = 0, ing_hol = 0, ing_hol_taken_all = 0, ing_pad_sum = 0, ing_cyc = 0, ing_presented = 0, ing_bp_hold = 0; int ing_lat_max = 0, o_lkcred = -1;
 
+  // ---------------- PE-1.3: bidirectional DMA (docs/25, docs/26). C++ harness only: read-out descriptors of the workload's `egress` list, the behavioural L1 model on
+  // both links (option l1on), statistics of the read arbitration and of the read-out path; printed as BD lines, not counters of the reference bench
+  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; };
+  vector<EO> eob; int neo = 0, epush = 0, esr = 0, etk = 0, ecm = 0, edone = 0; vector<int> hold_eg;
+  int o_l1on = 0, o_egrel = 0, o_l1src = 0, o_rpm = 0, o_rpgc = 1, o_rpgi = 3, o_rpd = 2;
+  std::unordered_map<int, int> eg_src; std::map<int, int> l1exp; std::deque<int> eg_tkc; FILE *fbc = nullptr, *fbx = nullptr;
+  ll bd_words = 0, bd_grants = 0, bd_arbw = 0, bd_selfc = 0, bd_cwait = 0, bd_bp = 0, bd_unav = 0, bd_fifo = 0, bd_nohdr = 0, bd_occ_sum = 0, bd_resv_sum = 0, bd_eg_sum = 0, bd_drop = 0, bd_kerr = 0, bd_active = 0, bd_hol = 0;
+  ll bd_clat_sum = 0, bd_clat_n = 0, bd_klat_sum = 0, bd_dlat_sum = 0, bd_ewait_sum = 0, bd_isun = 0, bd_iscr = 0, bd_L = 0, bd_C = 0, bd_S = 0, bd_LC = 0, bd_LS = 0, bd_CS = 0, bd_LCS = 0, bd_weg[2] = {}, bd_src_written = 0, bd_refused = 0, bd_l1mis = 0;
+  int bd_occ_max = 0, bd_resv_max = 0, bd_tot_max = 0, bd_eg_max = 0, bd_clat_max = 0, bd_klat_max = 0, bd_dlat_max = 0, bd_last = 0, bd_wfifo_max = 0, bd_wout_max = 0;
+  ll rd_req[4] = {}, rd_wait[4] = {}, rd_gnt[4] = {}, rd_hist[4][7] = {}; int rd_age[64][4] = {}, rd_max[4] = {};
+  bool eg_released(int e) const { return o_egrel ? (eob[e].sr >= 0) : (eob[e].done >= 0); }
+  void bd_observe(); void bd_drive(); void bd_finish();
+
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
                          "PARTITION_CONFLICT", "MODE_SWITCH", "MEMORY_PORT", "DEPENDENCY", "INJECTED_STALL", "OTHER"};
   const char* CLS2[19] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_MEMORY_PORT", "WAIT_ACC_CONTEXT", "WAIT_ACC_ROW", "WAIT_RESULT_FIFO",
@@ -206,6 +222,8 @@ struct Bench {
     if (INGQ != 0 && i.ig_base != last_ig_base) { for (int x = 0; x < INGNI; x++) setw(t->ig_data, x * WBITS, L0WB, (i.ig_base + x < dwtot) ? ddw[i.ig_base + x] : Word()); last_ig_base = i.ig_base; }
     t->gt_valid = i.gt_valid; t->gt_crit = i.gt_crit; t->gt_op = i.gt_op; t->gt_words = i.gt_words;
     for (int s = 0; s < 3; s++) { S(t->gt_base, s * L0AWD, L0AWD, i.gt_base[s]); S(t->gt_glg, s * 4, 4, i.gt_glg[s]); S(t->gt_g0, s * 8, 8, i.gt_g0[s]); }
+    t->ot_valid = i.ot_valid; t->ot_base = i.ot_base; t->ot_words = i.ot_words; t->ot_last = i.ot_last; t->ot_glg = i.ot_glg; t->ot_g0 = i.ot_g0; t->ot_l1 = i.ot_l1; t->ot_id = i.ot_id;
+    t->l1_rq_valid = i.rq_valid; t->l1_rq_addr = i.rq_addr; t->l1_rq_words = i.rq_words; t->l1_rq_last = 0;
     for (int l = 0; l < L0NWL; l++) {
       S(t->bg_valid, l, 1, (i.bg_valid >> l) & 1); S(t->bg_addr, l * L0AWD, L0AWD, i.bg_addr[l]); S(t->bg_mask, l * L0MKW, L0MKW, i.bg_mask[l]);
       if ((i.bg_valid >> l) & 1) setw(t->bg_data, l * WBITS, L0WB, i.bg_data[l]);
@@ -412,6 +430,7 @@ struct Bench {
         if (j_seg[j] != seg_cur) { dact[p] = A_WAITSEG; return false; }
         if ((depA[j_a[j]] >= 0 && !complete[depA[j_a[j]]]) || (depB[j_b[j]] >= 0 && !complete[depB[j_b[j]]])) { dact[p] = A_DEP; return false; }
         if (GVU != 0 && gv_need[j] >= 0 && gcur <= gv_need[j]) { dact[p] = A_DEP; n_wgv[p]++; return false; }
+        if (hold_eg[j] >= 0 && !eg_released(hold_eg[j])) { dact[p] = A_DEP; bd_weg[p]++; return false; }      // PE-1.3: the tile's result region is still being read out
         if (DMA != 0 && !opnd_ok(p, j)) { dact[p] = A_DMA; return false; }
         dj[p] = j; dlda[p] = false; dldb[p] = false;
         if (darr[p] < 0) darr[p] = j_arr[j];
@@ -495,6 +514,137 @@ struct Bench {
   void finish_run();
   void load(const Json& w, const Opts& o);
 };
+
+// ---------------------------------------------------------------- PE-1.3: the read-out path and the read arbitration in the cycle that just ended
+void Bench::bd_observe() {
+  // read arbitration per bank and client (the extended interconnect reports who asked and who was granted)
+  if (L0RX != 0) for (int b = 0; b < L0NB; b++) for (int c = 0; c < L0NCL; c++) {
+    int k = (c < NP) ? 0 : (GVU != 0 && c == NP) ? 1 : 2;              // 0 matrix readers, 1 vector client, 2 DMA read-out
+    bool rq = G(t->b_rreq, b * L0NCL + c, 1), gn = G(t->b_rgnt, b * L0NCL + c, 1);
+    if (rq) { rd_req[k]++; if (gn) { rd_gnt[k]++; int a = rd_age[b][c]; rd_hist[k][(a == 0) ? 0 : (a == 1) ? 1 : (a < 4) ? 2 : (a < 8) ? 3 : (a < 16) ? 4 : (a < 32) ? 5 : 6]++; rd_age[b][c] = 0; }
+              else { rd_wait[k]++; rd_age[b][c]++; if (rd_age[b][c] > rd_max[k]) rd_max[k] = rd_age[b][c]; } }
+    else rd_age[b][c] = 0;
+  }
+  bool L = t->dm_busy, Cc = (t->busy != 0), Sx = t->do_busy;
+  bd_L += L; bd_C += Cc; bd_S += Sx; bd_LC += L && Cc; bd_LS += L && Sx; bd_CS += Cc && Sx; bd_LCS += L && Cc && Sx;
+  if (o_l1on) { bd_isun += t->l1_is_unavail; bd_iscr += t->l1_is_credit; if ((int)t->l1_wfifo_o > bd_wfifo_max) bd_wfifo_max = t->l1_wfifo_o; if ((int)t->l1_wout > bd_wout_max) bd_wout_max = t->l1_wout; }
+  if (DMAO == 0) return;
+  // a write into a region that is being read out is not a legal schedule (MO1, MO5)
+  if (!eg_src.empty()) for (int x = 0; x < L0NWX; x++) if (G(t->wr_valid, x, 1) && G(t->wr_ready, x, 1) && eg_src.count((int)G(t->wr_addr, x * L0AWD, L0AWD))) { bd_src_written++; err("cycle %d: word %d is written while a read-out descriptor reads it", cyc, (int)G(t->wr_addr, x * L0AWD, L0AWD)); }
+  if (cur.ot_valid && t->ot_ready) {
+    EO& e = eob[epush];
+    if (t->ot_err) { bd_refused++; err("cycle %d: read-out descriptor %d was refused", cyc, e.id); e.acc = e.sr = e.done = cyc; }
+    else {
+      e.acc = cyc; bd_ewait_sum += cyc - e.elig;
+      for (int k = 0; k < e.words; k++) {
+        int a = gphys(e.base + k, e.glg, e.g0), nb = (k == e.words - 1 && e.last) ? e.last : L0WB;
+        eg_src[a]++;
+        for (int m = 0; m < nb; m++) l1exp[e.l1 + k * L0WB + m] = l0img[a].b[m];
+      }
+    }
+    epush++;
+  }
+  int ov = (int)t->oq_valid, og = (int)t->oq_grant;
+  for (int l = 0; l < DONL; l++) if ((ov >> l) & 1) {
+    int a = (int)G(t->oq_addr, l * L0AWD, L0AWD), b = (L0MAP == 0) ? (a % L0NB) : (a / L0DEPTH);
+    if ((og >> l) & 1) { bd_grants++; for (int e = esr; e < epush; e++) if (eob[e].acc >= 0 && eob[e].sr < 0) { if (eob[e].gr0 < 0) eob[e].gr0 = cyc; break; } }
+    else if (G(t->b_rgnt, b * L0NCL + L0NCL - 1, 1)) bd_selfc++; else bd_arbw++;
+  }
+  if (t->osr_valid) {
+    while (esr < neo && eob[esr].sr >= 0) esr++;
+    if (esr >= epush || eob[esr].id != (int)t->osr_id) err("cycle %d: source release of descriptor %d out of order", cyc, (int)t->osr_id);
+    else { EO& e = eob[esr]; e.sr = cyc; for (int k = 0; k < e.words; k++) { int a = gphys(e.base + k, e.glg, e.g0); if (--eg_src[a] == 0) eg_src.erase(a); } esr++; }
+  }
+  int ec = (int)t->eg_count, et = o_l1on ? (int)t->l1_eg_take : 0;
+  for (int i = 0; i < et; i++) {
+    while (etk < neo && (eob[etk].done >= 0 && eob[etk].acc == eob[etk].done)) etk++;      // refused descriptors have no words
+    if (etk >= epush) { err("cycle %d: a word left on the egress stream that no descriptor names", cyc); break; }
+    EO& e = eob[etk]; if (e.tk0 < 0) e.tk0 = cyc; e.taken++; eg_tkc.push_back(cyc);
+    if (e.taken == e.words) { e.tk1 = cyc; etk++; }
+  }
+  if (et) { bd_words += et; bd_last = cyc; }
+  int cmn = o_l1on ? (int)t->l1_cm_count : 0;                                  // committed at the edge that ended the cycle before this one
+  for (int i = 0; i < cmn; i++) {
+    while (ecm < neo && (eob[ecm].done >= 0 && eob[ecm].acc == eob[ecm].done)) ecm++;
+    if (ecm >= epush || eg_tkc.empty()) { err("cycle %d: L1 committed a word nobody sent", cyc); break; }
+    int d = (cyc - 1) - eg_tkc.front(); eg_tkc.pop_front(); bd_clat_sum += d; bd_clat_n++; if (d > bd_clat_max) bd_clat_max = d;
+    EO& e = eob[ecm]; e.committed++;
+    if (e.committed == e.words) { e.cm = cyc - 1; ecm++; }
+  }
+  if (t->od_done) {
+    while (edone < neo && eob[edone].done >= 0) edone++;
+    if (edone >= epush || eob[edone].id != (int)t->od_id) err("cycle %d: completion of read-out descriptor %d out of order", cyc, (int)t->od_id);
+    else {
+      EO& e = eob[edone];
+      if (e.cm < 0 || e.cm >= cyc) err("cycle %d: read-out descriptor %d completed before its last word was committed in L1", cyc, e.id);
+      e.done = cyc; bd_last = cyc; int kl = cyc - e.cm, dl = cyc - e.acc; bd_klat_sum += kl; bd_dlat_sum += dl; if (kl > bd_klat_max) bd_klat_max = kl; if (dl > bd_dlat_max) bd_dlat_max = dl;
+      edone++;
+    }
+  }
+  while (edone < neo && eob[edone].done >= 0) edone++;
+  int occ = (int)t->do_occ, rsv = (int)t->do_resv, egl = (int)t->do_eglevel;
+  bd_active += t->do_busy; bd_cwait += t->do_cwait; bd_drop += t->do_drop; bd_kerr += t->do_kerr; bd_bp += (ec > et);
+  if (o_l1on) { bd_unav += t->l1_es_unavail; bd_fifo += t->l1_es_fifo; bd_nohdr += t->l1_es_nohdr; }
+  bd_hol += (occ > 0 && ec == 0 && DOEGQ == 0);
+  bd_occ_sum += occ; bd_resv_sum += rsv; bd_eg_sum += egl; if (occ > bd_occ_max) bd_occ_max = occ; if (rsv > bd_resv_max) bd_resv_max = rsv; if (occ + rsv > bd_tot_max) bd_tot_max = occ + rsv; if (egl > bd_eg_max) bd_eg_max = egl;
+  if (fbc) std::fprintf(fbc, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%llu,%llu,%d,%d,%d,%d\n", cyc, ov, og, (int)t->os_valid, ec, et, occ, rsv, egl,
+                        (int)t->do_cwait | ((int)t->do_drop << 1) | ((int)t->do_kerr << 2) | ((int)(t->oh_valid && (o_l1on ? t->l1_oh_ready : 0)) << 3) | ((int)(o_l1on ? t->l1_k_valid : 0) << 4) | ((int)t->od_done << 5) | ((int)t->osr_valid << 6),
+                        cur.ig_count, (int)t->ig_take, cmn, (unsigned long long)G(t->b_rreq, 0, L0NB * L0NCL), (unsigned long long)G(t->b_rgnt, 0, L0NB * L0NCL), (int)t->rd_stall, (int)t->dm_busy, (int)t->do_busy, (int)(t->busy != 0));
+}
+
+// the read-out scheduler in the next cycle: a descriptor is offered when the tile or the transfer it follows is complete, and held until taken (RV)
+void Bench::bd_drive() {
+  nx.rq_valid = false;
+  if (DMAO == 0) return;
+  bool keep = cur.ot_valid && !t->ot_ready;
+  int nxt_e = epush + ((cur.ot_valid && t->ot_ready) ? 0 : 0);
+  if (!keep) {
+    nx.ot_valid = false;
+    if (nxt_e < neo) {
+      EO& e = eob[nxt_e];
+      bool elig = (e.pre_tile < 0 || complete[e.pre_tile]) && (e.pre_dma < 0 || dcur > e.pre_dma) && cyc >= e.at;
+      if (elig) { if (e.elig < 0) e.elig = cyc; nx.ot_valid = true; nx.ot_base = e.base & ((1 << L0AWD) - 1); nx.ot_words = e.words; nx.ot_last = e.last; nx.ot_glg = e.glg; nx.ot_g0 = e.g0; nx.ot_l1 = e.l1; nx.ot_id = e.id & 255; }
+    }
+  }
+}
+
+void Bench::bd_finish() {
+  if (DMAO != 0 || o_l1on) {
+    if (edone != neo || t->do_busy) { errors++; std::printf("ERROR: read-out: %d of %d descriptors complete\n", edone, neo); }
+    if (!eg_src.empty()) { errors++; std::printf("ERROR: read-out: %zu source words never released\n", eg_src.size()); }
+    for (auto& kv : l1exp) { t->l1_bd_addr = kv.first; t->eval(); if ((int)t->l1_bd_rdata != kv.second) bd_l1mis++; }
+    if (bd_l1mis) { errors++; std::printf("ERROR: %lld L1 bytes differ from the expected contents\n", bd_l1mis); }
+    if (bd_drop || bd_kerr) { errors++; std::printf("ERROR: read-out: %lld responses dropped, %lld acknowledgments ignored in a legal run\n", bd_drop, bd_kerr); }
+    if (!outpfx.empty()) {
+      FILE* f = std::fopen((outpfx + ".l1final").c_str(), "w");                // every byte a read-out descriptor wrote, by address: for the functional reference
+      for (auto& kv : l1exp) { t->l1_bd_addr = kv.first; t->eval(); std::fprintf(f, "%d %02x\n", kv.first, (int)t->l1_bd_rdata); }
+      std::fclose(f);
+      f = std::fopen((outpfx + ".etx").c_str(), "w");
+      std::fprintf(f, "id,base,words,last_bytes,l1_address,after_tile,after_dma,eligible_cycle,accepted_cycle,first_grant_cycle,source_released_cycle,first_link_cycle,last_link_cycle,last_commit_cycle,completion_cycle\n");
+      for (auto& e : eob) std::fprintf(f, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", e.id, e.base, e.words, e.last, e.l1, e.pre_tile, e.pre_dma, e.elig, e.acc, e.gr0, e.sr, e.tk0, e.tk1, e.cm, e.done);
+      std::fclose(f);
+    }
+  }
+  if (fbc) std::fclose(fbc);
+  if (quiet || (L0RX == 0 && !o_l1on)) return;
+#define BD(name, v) std::printf("BD %s %lld\n", name, (ll)(v))
+  BD("total_cycles", (bd_last > last_cyc) ? bd_last : last_cyc); BD("egress_descriptors", neo); BD("egress_words", bd_words); BD("egress_last_cycle", bd_last);
+  BD("egress_first_cycle", neo ? eob[0].acc : 0); BD("dma_out_busy_cycles", bd_active); BD("dma_out_read_grants", bd_grants);
+  BD("dma_out_arbitration_wait_lane_cycles", bd_arbw); BD("dma_out_own_bank_conflict_lane_cycles", bd_selfc); BD("dma_out_credit_wait_cycles", bd_cwait); BD("egress_backpressure_cycles", bd_bp);
+  BD("egress_stall_destination_unavailable", bd_unav); BD("egress_stall_receive_fifo_full", bd_fifo); BD("egress_stall_no_write_request", bd_nohdr); BD("egress_head_of_line_cycles", bd_hol);
+  BD("response_store_max", bd_occ_max); BD("response_store_sum", bd_occ_sum); BD("reserved_max", bd_resv_max); BD("reserved_sum", bd_resv_sum); BD("stored_plus_reserved_max", bd_tot_max); BD("response_capacity", DORW);
+  BD("egress_fifo_max", bd_eg_max); BD("egress_fifo_sum", bd_eg_sum); BD("dropped_responses", bd_drop); BD("ignored_acknowledgments", bd_kerr);
+  BD("commit_latency_sum", bd_clat_sum); BD("commit_latency_words", bd_clat_n); BD("commit_latency_max", bd_clat_max); BD("completion_after_commit_sum", bd_klat_sum); BD("completion_after_commit_max", bd_klat_max);
+  BD("descriptor_latency_sum", bd_dlat_sum); BD("descriptor_latency_max", bd_dlat_max); BD("descriptor_eligible_wait_sum", bd_ewait_sum);
+  BD("l1_receive_fifo_max", bd_wfifo_max); BD("l1_outstanding_write_requests_max", bd_wout_max); BD("ingress_source_unavailable_cycles", bd_isun); BD("ingress_credit_starved_cycles", bd_iscr);
+  BD("load_cycles", bd_L); BD("compute_cycles", bd_C); BD("store_cycles", bd_S); BD("load_compute_cycles", bd_LC); BD("load_store_cycles", bd_LS); BD("compute_store_cycles", bd_CS); BD("load_compute_store_cycles", bd_LCS);
+  BD("tile_wait_read_out_p0", bd_weg[0]); BD("tile_wait_read_out_p1", bd_weg[1]); BD("source_written_while_read", bd_src_written); BD("refused_descriptors", bd_refused); BD("l1_bytes_checked", l1exp.size()); BD("l1_bytes_wrong", bd_l1mis);
+  static const char* CN[3] = {"matrix", "vector", "dma_out"};
+  for (int k = 0; k < 3; k++) {
+    std::printf("BD read_%s_request_bank_cycles %lld\nBD read_%s_wait_bank_cycles %lld\nBD read_%s_grants %lld\nBD read_%s_wait_max %d\n", CN[k], rd_req[k], CN[k], rd_wait[k], CN[k], rd_gnt[k], CN[k], rd_max[k]);
+    for (int h = 0; h < 7; h++) std::printf("BD read_%s_wait_hist_%d %lld\n", CN[k], h, rd_hist[k][h]);
+  }
+}
 
 // ---------------------------------------------------------------- the clocked bench: one call per rising edge, before the edge is applied to the DUT
 void Bench::step() {
@@ -699,6 +849,7 @@ void Bench::step() {
       if (tk > (int)t->dq_count) err("cycle %d: the DMA took more words than offered", cyc);
       if (INGQ != 0) {                           // the physical interface and the ingress buffer in the cycle that just ended
         int a = (int)t->ig_take, lv = (int)t->ig_level;
+        if (o_l1on) cur.ig_count = (int)t->l1_ig_count;      // PE-1.3: the L1 model is the sender; what it offered
         if (a > cur.ig_count || a > o_lkpw) err("cycle %d: the ingress buffer accepted %d words; offered %d, physical width %d", cyc, a, cur.ig_count, o_lkpw);
         if (lv > INGQ || a > INGQ - lv) err("cycle %d: the ingress buffer holds %d of %d words and accepted %d", cyc, lv, INGQ, a);
         if (o_lkmode == 3 && o_lkover == 0 && a != cur.ig_count) err("cycle %d: a word sent on a credit was not accepted", cyc);
@@ -955,8 +1106,10 @@ void Bench::step() {
     std::fprintf(fcx, "\n");
   }
   if (o_cyc != 0) std::fprintf(fcy, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", cyc, cls[0], cls[1], macs_now[0], macs_now[1], L ? ldp : -1, fire_p, (int)Wb, f_level, accocc[0], accocc[1], occ, p_en & 1, (p_en >> 1) & 1, nflag);
+  bd_observe();
   // ---------------- 4. the sequencer drives the next cycle
   nx = cur;
+  bd_drive();
   nx.d_valid = 0; nx.wd_valid = 0; rq_kind[0] = rq_kind[1] = 0; rq_bytes[0] = rq_bytes[1] = 0; cyc_phys = 0;
   for (int h = 0; h < 2; h++) for (int c = 0; c < 2; c++) { grA[h][c] = false; grB[h][c] = false; }
   for (int q = 0; q < 2; q++) {
@@ -997,8 +1150,9 @@ void Bench::step() {
     bool elig = (dpush < ndo) && (dob[dpush].pre < 0 || acc_t[dob[dpush].pre]);
     if (elig && dob[dpush].elig < 0) dob[dpush].elig = cyc;
     if (dpush < ndo && !elig && !t->dm_busy) n_dm_noreg++;
-    if (elig && t->dt_ready && !dt_prev) {
-      DO& o = dob[dpush]; int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
+    if (elig && t->dt_ready && !dt_prev && (!o_l1on || t->l1_rq_ready)) {
+      DO& o = dob[dpush];
+      if (o_l1on) { nx.rq_valid = true; nx.rq_addr = o_l1src + o.off * L0WB; nx.rq_words = o.words; } int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
       if (sb >= 0) {
         for (int p = 0; p < 2; p++) if (dstate[p] == D_LOAD && ((sk == 0 && dlda[p] && j_a[dj[p]] == sb && (sst[p][0] != S_DONE || sst[p][1] != S_DONE || sout[p][0] + sout[p][1] != 0)) ||
                                                                  (sk == 1 && dldb[p] && j_b[dj[p]] == sb && (sst[p][2] != S_DONE || sout[p][2] != 0))))
@@ -1018,7 +1172,7 @@ void Bench::step() {
       dpush++;
       while (dpush < ndo && dob[dpush].init != 0) dpush++;
     }
-    if (INGQ != 0) {                             // the sender's side of the physical interface in the next cycle
+    if (INGQ != 0 && !o_l1on) {                  // the sender's side of the physical interface in the next cycle (with the L1 model: the model is the sender)
       int rem = dwtot - lk_sent, off = 0;
       bool on = (o_lkper == 0) || ((cyc % o_lkper) < o_lkon);
       if (o_lkmode == 3) {
@@ -1084,7 +1238,7 @@ void Bench::step() {
   rnd = nxt(nxt(nxt(rnd)));
   nx.stall = (o_stall != 0) ? (((((rnd >> 9) & (rnd >> 13)) & 1) << 1) | (((rnd >> 17) & (rnd >> 21)) & 1)) : 0;
   if (cyc > o_maxcyc) { std::printf("ERROR: timeout at cycle %d (%d of %d tiles complete)\n", cyc, ncomplete, nj); errors++; running = false; fin_req = true; }
-  else if (ncomplete == nj && busy == 0 && f_level == 0 && !t->l0_valid && !t->wk_busy && (GVU == 0 || (!t->gv_busy && !cur.gt_valid && gcur == gpush && (g_loop != 0 || gpush == ngo)))) { running = false; fin_req = true; }
+  else if (ncomplete == nj && edone == neo && !t->do_busy && !cur.ot_valid && busy == 0 && f_level == 0 && !t->l0_valid && !t->wk_busy && (GVU == 0 || (!t->gv_busy && !cur.gt_valid && gcur == gpush && (g_loop != 0 || gpush == ngo)))) { running = false; fin_req = true; }
 }
 
 void Bench::finish_run() {
@@ -1176,6 +1330,7 @@ void Bench::finish_run() {
     }
     std::fclose(ftx); std::fclose(fcx); if (fwx) std::fclose(fwx); if (fdx) std::fclose(fdx); if (fgx) std::fclose(fgx);
   }
+  bd_finish();
   std::printf("pe_sim: config %s R=%d C=%d KMAX=%d: %d tiles, %d cycles, %d errors\n", P::CONFIG_NAME, R, C, KMAX, ncomplete, last_cyc, errors);
   std::printf("RESULT: %s\n", (errors == 0 && ncomplete == nj && nj > 0) ? "PASS" : "FAIL");
   std::fclose(fev); if (fcy) std::fclose(fcy);
@@ -1187,7 +1342,8 @@ void Bench::load(const Json& w, const Opts& o) {
   const Json& hw = w.at("hardware");            // the workload names the hardware it was made for; it must be the hardware this executable was built from
   const std::pair<const char*, int> chk[] = {{"R", R}, {"C", C}, {"KMAX", KMAX}, {"F", F}, {"NC", NC}, {"NP", NP}, {"BW", P::BW}, {"PF", PF}, {"BWR", BWR}, {"TOPO", TOPO}, {"DENSE", DENSE}, {"L0NB", L0NB}, {"L0WB", L0WB},
     {"L0DEPTH", L0DEPTH}, {"L0RLAT", L0RLAT}, {"L0TP", L0TP}, {"L0MAP", L0MAP}, {"L0RB", L0RB}, {"L0ARB", L0ARB}, {"L0ACC", L0ACC}, {"L0FIX", L0FIX}, {"L0MASKG", L0MASKG}, {"L0RDW", L0RDW}, {"NCB", NCB}, {"CARB", CARB},
-    {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX}};
+    {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX},
+    {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ}};
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1277,6 +1433,23 @@ void Bench::load(const Json& w, const Opts& o) {
     dcur = dpush;
     for (int i = 0; i < NOP; i++) { if (depA[i] >= 0) resA[i] = 1; if (depB[i] >= 0) resB[i] = 1; }      // a chained block is in L0 when its producer has committed
   }
+  // PE-1.3: options and the read-out list
+  o_l1on = o.get("l1on", 0); o_egrel = o.get("egrel", 0); o_l1src = o.get("l1src", 0); o_rpm = o.get("rpm", 0); o_rpgc = o.get("rpgc", 1); o_rpgi = o.get("rpgi", 3); o_rpd = o.get("rpd", 2);
+  hold_eg.assign(nj, -1);
+  if (w.has("egress")) {
+    if (DMAO == 0) fatal("workload: read-out descriptors need the read-out engine (DMAO)");
+    const Json& eg = w.at("egress");
+    for (size_t i = 0; i < eg.size(); i++) {
+      const Json& q = eg[i]; EO x{};
+      x.id = q.at("id").i(); x.base = q.at("base").i(); x.words = q.at("words").i(); x.last = q.geti("last_bytes", 0); x.glg = q.at("glg").i(); x.g0 = q.at("g0").i(); x.l1 = q.at("l1_address").i();
+      x.pre_tile = q.geti("after_tile", -1); x.pre_dma = q.geti("after_dma", -1); x.at = q.geti("not_before_cycle", 0); x.hold_tile = q.geti("hold_tile", -1);
+      if (x.hold_tile >= 0) hold_eg.at(x.hold_tile) = (int)i;
+      eob.push_back(x);
+    }
+    neo = (int)eob.size();
+  }
+  if (o_l1on && (INGQ == 0 || DMA == 0)) fatal("the L1 model needs the DMA with its ingress buffer");
+  if (neo > 0 && !o_l1on) fatal("read-out descriptors need the L1 model as their destination (option l1on)");
   sh_tag.assign(R * C, -1); rowtag.assign(R, -1); rowmacs.assign(R, 0); rows_live.assign(R, 0); rowptr[0].assign(R, 0); rowptr[1].assign(R, 0);
   for (int p = 0; p < 2; p++) { dstate[p] = D_NEXT; dact[p] = A_NONE; }
 }
@@ -1366,10 +1539,22 @@ int main(int argc, char** argv) {
     t->cfg_bf = b.o_resbf ? 3 : 0; t->cfg_resglg = b.o_resglg & 15; t->cfg_resg0 = b.o_resg0 & 255;
     t->cfg_prw = b.o_prw & 3; t->cfg_pdm = b.o_pdm & 3; t->cfg_pgc = b.o_pgc & 3; t->cfg_pgi = b.o_pgi & 3; t->cfg_wurg = b.o_wurg;
     t->cfg_pw = b.o_lkpw & ((1 << IGW) - 1); t->cfg_dmalanes = b.o_dmalanes; t->gcfg_vl = b.o_gvuvl; t->gcfg_gap = b.o_gvugap & 255;
+    // PE-1.3: read levels, epoch, the behavioural L1 model (inactive unless option l1on)
+    t->cfg_rpm = b.o_rpm & 3; t->cfg_rpgc = b.o_rpgc & 3; t->cfg_rpgi = b.o_rpgi & 3; t->cfg_rpd = b.o_rpd & 3; t->cfg_epoch = 0; t->oh_ready = 0; t->eg_take = 0; t->ok_valid = 0;
+    t->l1_on = b.o_l1on; t->l1_rlat = o.get("l1rlat", 1); t->l1_wlat = o.get("l1wlat", 1); t->l1_klat = o.get("l1klat", 1); t->l1_clat = o.get("l1clat", 1); t->l1_iw = o.get("l1iw", b.o_lkpw); t->l1_ew = o.get("l1ew", DONO);
+    t->l1_cw = o.get("l1cw", 4); t->l1_shared = o.get("l1shared", 0); t->l1_sw = o.get("l1sw", 4); t->l1_rmax = o.get("l1rmax", 4); t->l1_wmax = o.get("l1wmax", 4); t->l1_wfifo = o.get("l1wfifo", 64);
+    t->l1_credit = o.get("l1credit", 0); t->l1_cred = o.get("l1cred", INGQ); t->l1_ion = o.get("l1ion", 0); t->l1_iper = o.get("l1iper", 0); t->l1_ithr = o.get("l1ithr", 0); t->l1_iseed = o.get("l1iseed", 1);
+    t->l1_eon = o.get("l1eon", 0); t->l1_eper = o.get("l1eper", 0); t->l1_ethr = o.get("l1ethr", 0); t->l1_eseed = o.get("l1eseed", 1); t->l1_estall_at = o.get("l1estall_at", 0); t->l1_estall_len = o.get("l1estall_len", 0); t->l1_flush = 1;
+    t->l1_bd_we = 0; t->l1_bd_addr = 0; t->l1_rq_valid = 0;
     // reset, with the memory image written through the backdoor while the reset is held
     b.cur.rst_n = false; b.nx = b.cur; b.apply(); t->clk = 0; t->bd_we = 0; t->bd_addr = 0; b.eval();
     for (int a = 0; a < NWORDS; a++) { t->bd_we = 1; t->bd_addr = a; setw(t->bd_wdata, 0, L0WB, b.l0img[a]); t->clk = 1; b.eval(); t->clk = 0; b.eval(); }
     t->bd_we = 0;
+    if (b.o_l1on) {                                // the source stream of the DMA transfers lies in L1 from byte l1src on, in transfer order
+      for (int i = 0; i < b.dwtot; i++) { t->l1_bd_we = 1; t->l1_bd_addr = b.o_l1src + i * L0WB; setw(t->l1_bd_wdata, 0, L0WB, b.ddw[i]); t->clk = 1; b.eval(); t->clk = 0; b.eval(); }
+      t->l1_bd_we = 0;
+    }
+    if (b.o_cyc && DMAO != 0) { b.fbc = std::fopen((out + ".bcy").c_str(), "w"); std::fprintf(b.fbc, "cycle,rd_lane_valid,rd_lane_grant,rd_lane_response,egress_count,egress_take,stored,reserved,egress_fifo,flags,link_in_count,link_in_take,committed,bank_read_request,bank_read_grant,reader_stall,dma_in_busy,dma_out_busy,engine_busy\n"); }
     for (int i = 0; i < 4; i++) { t->clk = 1; b.eval(); t->clk = 0; b.eval(); }
     b.nx.rst_n = true; b.edge();
     b.seq_init(); b.running = true; b.nx = b.cur;
@@ -1384,6 +1569,8 @@ int main(int argc, char** argv) {
 #ifdef PE_PROTOCOL_MONITORS
     {   // contract monitors: reported, not part of pass / fail (the reference bench has none; docs/18 says which channels obey which rule)
       long pvt = proto_report(t->pm_viol, t->pm_cnt, stdout);
+      static const char* P2[6] = {"read_out_descriptor", "l1_write_request", "egress_stream_consumer", "egress_stream_producer", "read_out_lanes", "read_out_completion"};      // PE-1.3 channels (docs/25)
+      if (DMAO != 0) for (int i = 0; i < 6; i++) { unsigned v = (unsigned)G(t->pm2_viol, i * 16, 16); std::printf("PROTO2 %s count %llu violations %u\n", P2[i], (unsigned long long)G(t->pm2_cnt, i * 32, 32), v); pvt += v; }
       std::printf("PROTO total_violations %ld\n", pvt);
     }
 #endif

@@ -51,7 +51,7 @@ module dmao_unit_top #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64,
     .rq_valid(1'b0), .rq_ready(nc2), .rq_addr(32'd0), .rq_words(16'd0), .rq_last({LBW{1'b0}}), .ig_count(nc0), .ig_data(nc1), .ig_take(3'd0), .ds_take(3'd0),
     .wq_valid(oh_valid), .wq_ready(oh_ready), .wq_addr(oh_addr), .wq_words(oh_words), .wq_last(oh_last), .wq_id(oh_id), .wq_epoch(oh_epoch),
     .eg_count(eg_count), .eg_data(eg_data), .eg_take(eg_take), .k_valid(k_valid), .k_id(k_id), .k_epoch(k_epoch),
-    .bd_we(1'b0), .bd_addr(bd_addr), .bd_wdata(8'd0), .bd_rdata(bd_rdata), .cm_count(cm_count), .cm_addr(nc3), .cm_bytes(nc4), .es_unavail(es_unavail), .es_fifo(es_fifo), .es_nohdr(es_nohdr),
+    .bd_we(1'b0), .bd_addr(bd_addr), .bd_wdata({(WB*8){1'b0}}), .bd_rdata(bd_rdata), .cm_count(cm_count), .cm_addr(nc3), .cm_bytes(nc4), .es_unavail(es_unavail), .es_fifo(es_fifo), .es_nohdr(es_nohdr),
     .is_unavail(nc5), .is_credit(nc6), .o_wfifo(nc7), .o_wout(nc8), .o_rout(nc9));
   genvar gb;
   generate for (gb = 0; gb < NB; gb = gb + 1) begin : g_init

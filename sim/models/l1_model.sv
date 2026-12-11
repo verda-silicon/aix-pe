@@ -44,7 +44,7 @@ module l1_model #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramete
   input  wire wq_valid, output wire wq_ready, input wire [31:0] wq_addr, input wire [15:0] wq_words, input wire [LBW-1:0] wq_last, input wire [7:0] wq_id, input wire [1:0] wq_epoch,
   input  wire [OW-1:0] eg_count, input wire [NO*WB*8-1:0] eg_data, output reg [OW-1:0] eg_take,
   output wire k_valid, output wire [7:0] k_id, output wire [1:0] k_epoch,
-  input  wire bd_we, input wire [31:0] bd_addr, input wire [7:0] bd_wdata, output wire [7:0] bd_rdata,
+  input  wire bd_we, input wire [31:0] bd_addr, input wire [WB*8-1:0] bd_wdata, output wire [7:0] bd_rdata,      // backdoor: a write stores WB bytes from bd_addr on; a read returns one byte
   // observation: words committed in this cycle (address and valid bytes of each); why the model did not take / offer although it could have
   output reg  [3:0] cm_count, output reg [NCM*32-1:0] cm_addr, output reg [NCM*8-1:0] cm_bytes,
   output wire es_unavail, output wire es_fifo, output wire es_nohdr, output wire is_unavail, output wire is_credit, output wire [15:0] o_wfifo, output wire [7:0] o_wout, output wire [7:0] o_rout
@@ -122,11 +122,15 @@ module l1_model #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramete
   assign es_nohdr = (eg_count != 0) && e_win && (room > 0) && (ex == 0);
   assign k_valid = (kc > 0) && (tick >= kt[kh]) && (cfg_flush ? rst_n : 1'b1);
   assign k_id = ki[kh]; assign k_epoch = ke[kh];
+  // The clocked part. Every state variable is read here as it was before the edge and written with a non-blocking assignment, so that a
+  // reader in another process (the PE, a bench) never sees a value of the cycle after: the n_* variables are local scratch.
   integer x, y, z, nb, cmn; reg lastw;
+  integer n_rh, n_rtl, n_rc, n_roff, n_cred, n_wh, n_wt, n_wc, n_woff, n_wout, n_fh, n_ftl, n_fc, n_kh, n_ktl, n_kc, ci_;
   always @(posedge clk) begin
     tick <= tick + 32'd1;
-    if (bd_we) mem[bd_addr[AW-1:0]] <= bd_wdata;
+    if (bd_we) for (z = 0; z < WB; z = z + 1) mem[(bd_addr + z) & ((1 << AW) - 1)] <= bd_wdata[z*8 +: 8];
     cm_count <= 4'd0;
+    n_rh = rh; n_rtl = rtl_; n_rc = rc; n_roff = roff; n_cred = cred; n_wh = wh; n_wt = wt; n_wc = wc; n_woff = woff; n_wout = wout; n_fh = fh; n_ftl = ftl; n_fc = fc; n_kh = kh; n_ktl = ktl; n_kc = kc;
     // ---- commits and acknowledgments: also across a reset of the PE when cfg_flush = 0
     if (rst_n || !cfg_flush) begin
       cmn = 0;
@@ -134,39 +138,39 @@ module l1_model #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramete
         y = (fh + cmn) % FQ;
         for (z = 0; z < WB; z = z + 1) if (z < fb[y]) mem[(fa[y] + z) & ((1 << AW) - 1)] <= fd[y][z*8 +: 8];
         cm_addr[x*32 +: 32] <= fa[y]; cm_bytes[x*8 +: 8] <= fb[y];
-        if (ff[y]) begin ki[ktl] = fi[y]; ke[ktl] = fe[y]; kt[ktl] = tick + {24'd0, cfg_klat}; ktl = (ktl + 1) % RQ; kc = kc + 1; end
+        if (ff[y]) begin ki[n_ktl] <= fi[y]; ke[n_ktl] <= fe[y]; kt[n_ktl] <= tick + {24'd0, cfg_klat}; n_ktl = (n_ktl + 1) % RQ; n_kc = n_kc + 1; end
         cmn = cmn + 1;
       end
       cm_count <= cmn[3:0];
-      fh = (fh + cmn) % FQ; fc = fc - cmn;
-      if (k_valid) begin kh = (kh + 1) % RQ; kc = kc - 1; wout = wout - 1; end
+      n_fh = (n_fh + cmn) % FQ; n_fc = n_fc - cmn;
+      if (k_valid) begin n_kh = (n_kh + 1) % RQ; n_kc = n_kc - 1; n_wout = n_wout - 1; end
     end
     if (!rst_n) begin
-      cyc <= 32'd0; ilf <= cfg_iseed | 32'd1; elf <= cfg_eseed | 32'd1; turn <= 2'd0;
-      rh = 0; rtl_ = 0; rc = 0; roff = 0; held = 0; cred = cfg_cred;
-      for (x = 0; x < 256; x = x + 1) cq[x] = 8'd0;
-      wh = 0; wt = 0; wc = 0; woff = 0;
-      if (cfg_flush) begin fh = 0; ftl = 0; fc = 0; kh = 0; ktl = 0; kc = 0; wout = 0; end
+      cyc <= 32'd0; ilf <= cfg_iseed | 32'd1; elf <= cfg_eseed | 32'd1; turn <= 2'd0; held <= 0;
+      n_rh = 0; n_rtl = 0; n_rc = 0; n_roff = 0; n_cred = cfg_cred;
+      for (x = 0; x < 256; x = x + 1) cq[x] <= 8'd0;
+      n_wh = 0; n_wt = 0; n_wc = 0; n_woff = 0;
+      if (cfg_flush) begin n_fh = 0; n_ftl = 0; n_fc = 0; n_kh = 0; n_ktl = 0; n_kc = 0; n_wout = 0; end
     end else begin
       cyc <= cyc + 32'd1; ilf <= xs(ilf); elf <= xs(elf); turn <= turn + 2'd1;
       // ---- read side: a new request; the words taken; credits
-      if (rq_valid && rq_ready) begin ra[rtl_] = rq_addr; rn[rtl_] = rq_words; rl[rtl_] = rq_last; rt[rtl_] = tick + {24'd0, cfg_rlat}; rtl_ = (rtl_ + 1) % RQ; rc = rc + 1; end
-      held = ig_count - ig_take;
-      for (x = 0; x < NI; x = x + 1) if (x < ig_take) begin roff = roff + 1; if (roff == rn[rh]) begin roff = 0; rh = (rh + 1) % RQ; rc = rc - 1; end end
-      cred = cred - ig_take + cq[0];
-      for (x = 0; x < 255; x = x + 1) cq[x] = cq[x+1];
-      cq[255] = 8'd0;
-      if (ds_take != 0) cq[(cfg_clat == 0) ? 0 : cfg_clat - 1] = cq[(cfg_clat == 0) ? 0 : cfg_clat - 1] + {5'd0, ds_take};
+      if (rq_valid && rq_ready) begin ra[n_rtl] <= rq_addr; rn[n_rtl] <= rq_words; rl[n_rtl] <= rq_last; rt[n_rtl] <= tick + {24'd0, cfg_rlat}; n_rtl = (n_rtl + 1) % RQ; n_rc = n_rc + 1; end
+      held <= ig_count - ig_take;
+      for (x = 0; x < NI; x = x + 1) if (x < ig_take) begin n_roff = n_roff + 1; if (n_roff == rn[n_rh]) begin n_roff = 0; n_rh = (n_rh + 1) % RQ; n_rc = n_rc - 1; end end
+      n_cred = n_cred - ig_take + cq[0];
+      ci_ = (cfg_clat == 0) ? 0 : cfg_clat - 1;
+      for (x = 0; x < 256; x = x + 1) cq[x] <= ((x < 255) ? cq[x+1] : 8'd0) + ((ds_take != 0 && x == ci_) ? {5'd0, ds_take} : 8'd0);
       // ---- write side: a new request; the words taken go into the receive FIFO with their address
       for (x = 0; x < NO; x = x + 1) if (x < eg_take) begin
-        lastw = (woff == wn[wh] - 1);
-        fd[ftl] = eg_data[x*WB*8 +: WB*8]; fa[ftl] = wa[wh] + woff * WB; fb[ftl] = (lastw && wl[wh] != 0) ? {{(8-LBW){1'b0}}, wl[wh]} : WB; ff[ftl] = lastw; fi[ftl] = wi_[wh]; fe[ftl] = we_[wh];
-        ft[ftl] = tick + {24'd0, cfg_wlat};
-        ftl = (ftl + 1) % FQ; fc = fc + 1; woff = woff + 1;
-        if (lastw) begin woff = 0; wh = (wh + 1) % RQ; wc = wc - 1; end
+        lastw = (n_woff == wn[n_wh] - 1);
+        fd[n_ftl] <= eg_data[x*WB*8 +: WB*8]; fa[n_ftl] <= wa[n_wh] + n_woff * WB; fb[n_ftl] <= (lastw && wl[n_wh] != 0) ? {{(8-LBW){1'b0}}, wl[n_wh]} : WB; ff[n_ftl] <= lastw; fi[n_ftl] <= wi_[n_wh]; fe[n_ftl] <= we_[n_wh];
+        ft[n_ftl] <= tick + {24'd0, cfg_wlat};
+        n_ftl = (n_ftl + 1) % FQ; n_fc = n_fc + 1; n_woff = n_woff + 1;
+        if (lastw) begin n_woff = 0; n_wh = (n_wh + 1) % RQ; n_wc = n_wc - 1; end
       end
-      if (wq_valid && wq_ready) begin wa[wt] = wq_addr; wn[wt] = wq_words; wl[wt] = wq_last; wi_[wt] = wq_id; we_[wt] = wq_epoch; wt = (wt + 1) % RQ; wc = wc + 1; wout = wout + 1; end
+      if (wq_valid && wq_ready) begin wa[n_wt] <= wq_addr; wn[n_wt] <= wq_words; wl[n_wt] <= wq_last; wi_[n_wt] <= wq_id; we_[n_wt] <= wq_epoch; n_wt = (n_wt + 1) % RQ; n_wc = n_wc + 1; n_wout = n_wout + 1; end
     end
+    rh <= n_rh; rtl_ <= n_rtl; rc <= n_rc; roff <= n_roff; cred <= n_cred; wh <= n_wh; wt <= n_wt; wc <= n_wc; woff <= n_woff; wout <= n_wout; fh <= n_fh; ftl <= n_ftl; fc <= n_fc; kh <= n_kh; ktl <= n_ktl; kc <= n_kc;
   end
   initial begin rh = 0; rtl_ = 0; rc = 0; roff = 0; held = 0; cred = 0; wh = 0; wt = 0; wc = 0; woff = 0; wout = 0; fh = 0; ftl = 0; fc = 0; kh = 0; ktl = 0; kc = 0; cyc = 0; ilf = 1; elf = 1; turn = 0; cm_count = 0; cm_addr = 0; cm_bytes = 0; end
 endmodule

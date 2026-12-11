@@ -126,16 +126,19 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
         wire [LNW-1:0] lo = rl + go;
         assign s_data[go*WB*8 +: WB*8] = mem[lo*DP + ri[lo]];
       end
-      for (gl = 0; gl < NLO; gl = gl + 1) begin : g_lane
-        wire [LNW-1:0] ko = gl[LNW-1:0] - rl;
-        wire pop = ({{(OW){1'b0}}, ko} < {{(LNW){1'b0}}, s_take});
-        always @(posedge clk) if (rok[gl]) mem[gl*DP + wi[gl]] <= rs_data[gl*WB*8 +: WB*8];
-        always @(posedge clk or negedge rst_n) if (!rst_n) begin wi[gl] <= {DPW{1'b0}}; ri[gl] <= {DPW{1'b0}}; sc[gl] <= {DPC{1'b0}}; fl[gl] <= 3'd0; end
-        else begin
-          if (rok[gl]) wi[gl] <= (wi[gl] == DP - 1) ? {DPW{1'b0}} : wi[gl] + 1'b1;
-          if (pop) ri[gl] <= (ri[gl] == DP - 1) ? {DPW{1'b0}} : ri[gl] + 1'b1;
-          sc[gl] <= sc[gl] + (rok[gl] ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);
-          fl[gl] <= fl[gl] + ((lv[gl] && rq_grant[gl]) ? 1'b1 : 1'b0) - (rok[gl] ? 1'b1 : 1'b0);
+      // one process for all lanes (every lane writes its own entries only)
+      reg [NLO-1:0] pop; integer pl_, ql_;
+      always @* for (pl_ = 0; pl_ < NLO; pl_ = pl_ + 1) pop[pl_] = (((pl_ + NLO - rl) % NLO) < s_take);
+      always @(posedge clk) for (ql_ = 0; ql_ < NLO; ql_ = ql_ + 1) if (rok[ql_]) mem[ql_*DP + wi[ql_]] <= rs_data[ql_*WB*8 +: WB*8];
+      integer gq_;
+      always @(posedge clk or negedge rst_n) if (!rst_n) begin
+        for (gq_ = 0; gq_ < NLO; gq_ = gq_ + 1) begin wi[gq_] <= {DPW{1'b0}}; ri[gq_] <= {DPW{1'b0}}; sc[gq_] <= {DPC{1'b0}}; fl[gq_] <= 3'd0; end
+      end else begin
+        for (gq_ = 0; gq_ < NLO; gq_ = gq_ + 1) begin
+          if (rok[gq_]) wi[gq_] <= (wi[gq_] == DP - 1) ? {DPW{1'b0}} : wi[gq_] + 1'b1;
+          if (pop[gq_]) ri[gq_] <= (ri[gq_] == DP - 1) ? {DPW{1'b0}} : ri[gq_] + 1'b1;
+          sc[gq_] <= sc[gq_] + (rok[gq_] ? 1'b1 : 1'b0) - (pop[gq_] ? 1'b1 : 1'b0);
+          fl[gq_] <= fl[gq_] + ((lv[gq_] && rq_grant[gq_]) ? 1'b1 : 1'b0) - (rok[gq_] ? 1'b1 : 1'b0);
         end
       end
       always @(posedge clk or negedge rst_n) if (!rst_n) rl <= {LNW{1'b0}}; else if (NLO > 1) rl <= rl + s_take[LNW-1:0];
@@ -164,9 +167,8 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
       reg [SCW-1:0] oc; integer b;
       always @* begin oc = 0; for (b = 0; b < ORW; b = b + 1) oc = oc + rv[b]; end
       assign o_occ = oc; assign o_resv = ac - oc;
-      for (gl = 0; gl < NLO; gl = gl + 1) begin : g_lane
-        always @(posedge clk or negedge rst_n) if (!rst_n) begin sc[gl] <= {DPC{1'b0}}; fl[gl] <= 3'd0; end
-      end
+      integer gz_;
+      always @(posedge clk or negedge rst_n) if (!rst_n) for (gz_ = 0; gz_ < NLO; gz_ = gz_ + 1) begin sc[gz_] <= {DPC{1'b0}}; fl[gz_] <= 3'd0; end
     end
     // ---------------------------------------------------------------- ordered egress FIFO (candidate C, unchanged) or none
     if (EGQ != 0) begin : g_eg

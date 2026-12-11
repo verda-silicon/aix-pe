@@ -132,16 +132,16 @@ module l0_banked_rx #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, 
         (.clk(clk), .re(b_rd[gb]), .raddr(b_ridx[gb]), .rdata(b_q[gb]), .we(b_wsel[gb]), .waddr(idx_of(wr_addr[b_wx[gb]*AWD +: AWD])),
          .wdata(wr_data[b_wx[gb]*WB*8 +: WB*8]), .wmask(wr_mask[b_wx[gb]*MKW +: MKW]));
       if (RLAT > 2) begin : g_x
-        reg [WB*8-1:0] p [0:RLAT-3]; integer s;
-        always @(posedge clk) begin p[0] <= b_q[gb]; for (s = 1; s < RLAT - 2; s = s + 1) p[s] <= p[s-1]; end
+        reg [WB*8-1:0] p [0:RLAT-3]; integer sx;
+        always @(posedge clk) begin p[0] <= b_q[gb]; for (sx = 1; sx < RLAT - 2; sx = sx + 1) p[sx] <= p[sx-1]; end
         assign b_qx[gb] = p[RLAT-3];
       end else begin : g_nx assign b_qx[gb] = b_q[gb]; end
     end
     // a lane's response: its grant, tag and bank delayed by the read latency, then the bank's output
     for (gx_ = 0; gx_ < TL; gx_ = gx_ + 1) begin : g_lane
-      reg [RLAT-1:0] v; reg [TGW-1:0] t [0:RLAT-1]; reg [BW_-1:0] k [0:RLAT-1]; integer s;
-      always @(posedge clk or negedge rst_n) if (!rst_n) v <= {RLAT{1'b0}}; else begin v[0] <= rq_grant[gx_]; for (s = 1; s < RLAT; s = s + 1) v[s] <= v[s-1]; end
-      always @(posedge clk) begin t[0] <= rq_tag[gx_*TGW +: TGW]; k[0] <= bank_of(rq_addr[gx_*AWD +: AWD]); for (s = 1; s < RLAT; s = s + 1) begin t[s] <= t[s-1]; k[s] <= k[s-1]; end end
+      reg [RLAT-1:0] v; reg [TGW-1:0] t [0:RLAT-1]; reg [BW_-1:0] k [0:RLAT-1]; integer sv_, st_;      // one loop variable per process
+      always @(posedge clk or negedge rst_n) if (!rst_n) v <= {RLAT{1'b0}}; else begin v[0] <= rq_grant[gx_]; for (sv_ = 1; sv_ < RLAT; sv_ = sv_ + 1) v[sv_] <= v[sv_-1]; end
+      always @(posedge clk) begin t[0] <= rq_tag[gx_*TGW +: TGW]; k[0] <= bank_of(rq_addr[gx_*AWD +: AWD]); for (st_ = 1; st_ < RLAT; st_ = st_ + 1) begin t[st_] <= t[st_-1]; k[st_] <= k[st_-1]; end end
       assign rs_valid[gx_] = v[RLAT-1];
       assign rs_tag[gx_*TGW +: TGW] = t[RLAT-1];
       assign rs_data[gx_*WB*8 +: WB*8] = b_qx[k[RLAT-1]];
