@@ -1,0 +1,59 @@
+{
+ "evidence": "RTL-SIMULATED again with the tools and the committed records of the earlier phases; nothing written into their result directories",
+ "historical_runs": 186,
+ "historical_runs_not_as_recorded": 0,
+ "reproduce_suites_ok": true,
+ "pe1_2_unit": "340 unit runs (5 organisations, 6 geometries): 340 identical to the reference model with correct data, 0 not",
+ "pe1_2_unit_ok": true,
+ "pe1_2_reduced_ci_subset": "120 points, 0 differ from results/pe1_2/reduced.csv or fail []",
+ "pe1_2_reduced_ci_ok": true,
+ "pe1_2_protocol_runs": 160,
+ "pe1_2_protocol_ok": true,
+ "pe1_3_quick": [
+  "136 unit runs (8 hardware points): 136 identical to the cycle model with the reference L1 image, 0 not",
+  "40 protocol runs (2 hardware points, 20 scenarios): 40 pass, C++ and SV logs identical in 40",
+  "protocol logs identical to the record: True (40 runs)",
+  "extended interconnect against the imported one: 4 of 4 runs identical in every counter and raw file",
+  "reduced: 12 runs, 12 pass, in 7 s",
+  "   cycle counts identical to the record: True"
+ ],
+ "pe1_3_quick_ok": true,
+ "pe1_3_unit": "731 unit runs (43 hardware points): 731 identical to the cycle model with the reference L1 image, 0 not",
+ "pe1_3_unit_ok": true,
+ "formal_pe1_1_quick_ok": true,
+ "formal_pe1_1_quick": "2 of 2 checks pass, 8 of 8 seeded bugs detected",
+ "formal_pe1_2_quick_ok": true,
+ "formal_pe1_2_quick": "8 of 8 checks pass, 16 of 16 seeded bugs detected",
+ "formal_pe1_3_ci_groups": [
+  {
+   "group": "rarb",
+   "ok": true,
+   "last": "rarb_nobound_R0_middle         bmc FAIL     depth 46 (1.6 s)  induction - (k -, - s) Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert"
+  },
+  {
+   "group": "dmao_invariants",
+   "ok": true,
+   "last": "dmao_invariants_ordered_fifo   bmc PASS     depth 12 (0.7 s)  induction PASS (k 1, 0.2 s)"
+  },
+  {
+   "group": "miter_lemma_8_2",
+   "ok": true,
+   "last": "miter_lemma_8_2                bmc PASS     depth 3 (0.1 s)  induction PASS (k 1, 4.1 s)"
+  },
+  {
+   "group": "miter_outputs_8_2",
+   "ok": true,
+   "last": "miter_outputs_8_2              bmc PASS     depth 3 (0.1 s)  induction PASS (k 1, 1.0 s)"
+  }
+ ],
+ "formal_pe1_3_ci_ok": true,
+ "formal_pe0_quick_ok": true,
+ "formal_pe0_quick": "formal: all as expected, verdicts equal to the aix-arch records",
+ "pe1_1_protocol_tests": "117 passed in 56.01s",
+ "pe1_1_protocol_tests_ok": true,
+ "pe1_1_protocol_scenarios": "sender_exceeds_width                   PASS  C++ = SV: True  desc 1/1 words 40 link max 2/cycle hazards 0 resets 0",
+ "pe1_1_protocol_record": "32 scenario runs, 0 differ from results/pe1_1/protocol/protocol.json",
+ "pe1_1_protocol_scenarios_ok": true,
+ "differential_tests": "39 passed in 192.16s (0:03:12)",
+ "differential_tests_ok": true
+}

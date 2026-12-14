@@ -3,23 +3,23 @@
 Every number below is computed from the files of this directory. Interpretation, the three recommendations for review and the open items are in docs/33_pe1_4_dse.md and docs/34_pe1_4_acceptance.md. Nothing is selected or frozen.
 Evidence classes: RTL-SIMULATED (Verilator), FORMAL-BOUNDED / FORMAL-INDUCTIVE (yosys-smtbmc, z3; reduced size), SYNTHESIZED-GENERIC (Yosys, no technology), MODEL (behavioural L1 model of PE-1.3, in comparisons only), PROXY (a traffic pattern). Rows marked PROXY are traffic patterns that stand for a workload class; no hardware in this repository implements expert routing, a feed-forward network or attention.
 
-## Acceptance: 16 of 20 criteria met
+## Acceptance: 19 of 20 criteria met
 
 | # | criterion | evidence | status |
 |---|---|---|---|
-| 1 | The PE-1.3 baseline is preserved | tag pe1_3-baseline = 23bb7d2e5b71, not moved; historical result files changed: 0; imported files identical: True; historical configurations changed: 0; 0 of 0 historical runs identical to the PE-1.3 record; earlier phases again:  | **NOT met** |
+| 1 | The PE-1.3 baseline is preserved | tag pe1_3-baseline = 23bb7d2e5b71, not moved; historical result files changed: 0; imported files identical: True; historical configurations changed: 0; 186 of 186 historical runs identical to the PE-1.3 record; earlier phases again: reproduce_suites ok, pe1_2_unit ok, pe1_2_reduced_ci ok, pe1_2_protocol ok, pe1_3_quick ok, pe1_3_unit ok, formal_pe1_1_quick ok, formal_pe1_2_quick ok, formal_pe1_3_ci ok, formal_pe0_quick ok, pe1_1_protocol_tests ok, pe1_1_protocol_scenarios ok, differential_tests ok | met |
 | 2 | The plan is committed before any PE-1.4 RTL or experiment | docs/29 added in b33d82aa, rtl/l1 added in add267b8 | met |
 | 3 | The L1 subsystem exists as synthesizable RTL: banks, both channels, the interconnect, N ports | rtl/l1/ (five modules); 6 synthesis jobs of l1_top, 2 of the integrated subsystem; unit grid with 1, 2 and 3 ports | met |
 | 4 | Every item of requirement 1 is a parameter, and a declared grid over all of them builds and passes the unit bench | values built and run: NB [1, 2, 4, 8, 16]; DEPTH [16, 32, 64, 128, 256, 512, 1024]; WB [1, 8, 16, 32, 64]; MASKG [1, 8, 64]; TP [0, 1]; RLAT [1, 2]; NP [1, 2, 3]; NI [1, 2, 4, 8]; NO [1, 2, 4, 8]; NLR [1, 2, 4, 8]; NLW [1, 2, 4, 8]; RQ [1, 2, 4, 8, 16]; WQ [1, 2, 4, 8, 16]; RB [2, 4, 8, 16, 64, 256]; WF [2, 4, 8, 16, 64, 256]; POL [0, 1, 2, 3]; BND [4, 16]; 400 of 400 grid runs pass | met |
 | 5 | No assumption specific to one product, memory technology, interconnect or topology in the RTL or its interface | audit (results/pe1_4/audit.json): product words in code 0, in comments 1 (the sentence that says there are none); the traffic source of port 1 is a labelled behavioural model outside the RTL file list | met |
 | 6 | The 64 x 64 BF16 engine is the validation target only: the L1 RTL does not depend on it, reduced scales run the same RTL | engine parameters named by the L1 RTL: 0; from the PE it takes ['NI', 'NO', 'WB'] (the word size and the two link widths); arrays run: ['16x16', '64x64', '8x8'] | met |
-| 7 | The L1 obligations are stated, implemented and each observed by a named check | docs/31, spec/l1_port.yaml; 16 mutations, one per obligation: 16 detected by the bench, 0 of 0 by their formal check; link monitor violations in the integrated runs: 0 | **NOT met** |
+| 7 | The L1 obligations are stated, implemented and each observed by a named check | docs/31, spec/l1_port.yaml; 16 mutations, one per obligation: 16 detected by the bench, 16 of 16 by their formal check; link monitor violations in the integrated runs: 0 | met |
 | 8 | Unit verification: every S0 run passes the scoreboard | 400 of 400 grid runs on 50 hardware points; 20 of 20 directed tests | met |
 | 9 | Integrated verification: the PE-1.3 workloads pass with the RTL L1; the difference in cycles from the model is reported | 19 pairs on 8 bases, every RTL run with L0 and L1 images equal to the reference; total cycles against the model: -0.8 % to +4.8 %. One planned run could not be derived (t4_t64_split_post_b8_pe1_3_base_export_tiles_c): its workload does not fit the lower half of the centre L1; the same comparison was added on an L1 of twice the depth and passes (docs/34) | met |
 | 10 | C++ and SystemVerilog benches give identical logs on the protocol scenarios with the RTL L1 | 100 of 100 runs identical (5 hardware points, 20 scenarios); 100 pass the reference checker | met |
 | 11 | The small-M set (M = 1, 2, 4, 8, 16, 32) is run at target scale with the four measures | 64 x 64, centre: M and residency cases run and passing: [(1, False), (1, True), (2, False), (2, True), (4, False), (4, True), (8, False), (8, True), (16, False), (16, True), (32, False), (32, True), (64, False), (64, True)]; measures in results/pe1_4/target.csv | met |
 | 12 | The three proxies are run in both vehicles and are labelled as proxies everywhere | L1 bench: 3 proxy families, 195 points pass; harness: 3 proxies, 57 of 57 runs pass; every such row carries the word | met |
-| 13 | The formal requirements F1 to F12 are executed; bounded and inductive results are reported apart; every limitation is written down | 0 of 0 checks as planned: 0 inductive, 0 bounded, 0 counterexamples (expected); not as planned: none; seeded bugs refuted by formal 0 of 0; docs/32 | **NOT met** |
+| 13 | The formal requirements F1 to F12 are executed; bounded and inductive results are reported apart; every limitation is written down | 31 of 31 checks as planned: 19 inductive, 10 bounded, 2 counterexamples (expected); not as planned: none; seeded bugs refuted by formal 16 of 16; docs/32 | met |
 | 14 | Generic synthesis and path-depth reports exist for every new module and for the L1 at practical sizes | 52 synthesis jobs, 0 failed; results/pe1_4/synthesis.csv | met |
 | 15 | The system port is exercised (two-port runs) and its independence from any interconnect is documented | L1 bench: 224 of 224 points with traffic on port 1 pass; unit grid with 2 and 3 ports; harness: 28 runs with the traffic source on port 1, 106516 words read and compared, errors 0; docs/30 | met |
 | 16 | Three recommendations are given apart, with the evidence against each | docs/33: high-throughput GEMM, small-batch inference, memory-intensive workloads | met |
@@ -438,22 +438,22 @@ Evidence classes: RTL-SIMULATED (Verilator), FORMAL-BOUNDED / FORMAL-INDUCTIVE (
 
 | mutation | what it does | obligation | detected in simulation by | first message | formal check that fails on it | bounded result (step) |
 |---|---|---|---|---|---|---|
-| rd_window_ignored | a read is issued although its place in the reorder store is not free | O-1 (a), F1 | unit bench, point RB4, seed 12 | cycle 9: read op 0 word 4 differs from the expected data | - | - |
-| rd_one_word_too_many | a read request is answered with one word more than asked | E-1 (a) | unit bench, point centre, seed 12 | cycle 5 port 0: a word is offered that no read request owes | - | - |
-| rd_taken_word_stays | a word taken on the stream stays valid in the store (duplicate) | E-1 (a), E-2 | unit bench, point centre, seed 12 | cycle 11 port 0: 19 words stored or in flight in the reorder store | - | - |
-| rd_last_word_bytes | one byte too many of a partial last word is sent | O-1 (a) (data) | unit bench, point centre, seed 12 | cycle 45: read op 6 word 7 differs from the expected data | - | - |
-| rd_runtime_limit_ignored | the runtime limit of outstanding read requests is ignored | C-4 | directed test one_request_outstanding | cycle 4 port 0: 2 read requests outstanding | - | - |
-| rd_stale_after_reset | words stored before a reset are offered after it | R-1 | directed test reset_in_flight_mid_1r1w | cycle 64 port 0: a word is offered that no read request owes | - | - |
-| wr_ack_one_word_early | a write request is acknowledged while one word is not yet in the bank | T-1, T-2 | unit bench, point centre, seed 12 | cycle 136: write op 23 acknowledged, word 5 is not in the bank | - | - |
-| wr_ack_wrong_identifier | the acknowledgment carries the identifier of another request | I-1, O-3 (a) | unit bench, point centre, seed 12 | cycle 10: the acknowledgment of write op 1 carries another identifier or epoch | - | - |
-| wr_fifo_overflow | words are taken although the receive FIFO has no place | C-3 | unit bench, point WF4, seed 13 | cycle 51 port 0: 5 words in the receive FIFO | - | - |
-| wr_take_without_request | words are taken that no accepted request expects | C-3, O-2 | unit bench, point NP2_POL1, seed 14 | port 1: link monitor check 2 violated 12 times | - | - |
-| wr_partial_word_mask | a partial last word is written whole | C-2 | unit bench, point centre, seed 12 | cycle 116: read op 14 word 75 differs from the expected data | - | - |
-| wr_address_of_word | the words of one cycle are written to one address | C-2 | unit bench, point centre, seed 12 | cycle 12: write op 5 acknowledged, word 0 is not in the bank | - | - |
-| wr_runtime_limit_ignored | the runtime limit of outstanding write requests is ignored | C-4 | directed test one_request_outstanding | cycle 9 port 1: 2 write requests outstanding | - | - |
-| xbar_write_order | two words of one channel for one bank are written lowest lane first instead of oldest first | C-2 (stream order) | directed test same_address_writes_under_contention_1rw | cycle 376: write op 224 acknowledged, word 0 is not in the bank | - | - |
-| xbar_single_port_two_accesses | a single-port bank is read and written in one cycle | MO, F7 | unit bench, point TP0, seed 12 | cycle 10: read op 2 word 0 differs from the expected data | - | - |
-| xbar_response_tag_stage | with read latency 2 a response carries the tag of the following grant | O-1 (a) | unit bench, point RLAT2, seed 12 | cycle 6: read op 0 word 0 differs from the expected data | - | - |
+| rd_window_ignored | a read is issued although its place in the reorder store is not free | O-1 (a), F1 | unit bench, point RB4, seed 12 | cycle 9: read op 0 word 4 differs from the expected data | rd_invariant | FAIL (step 5) |
+| rd_one_word_too_many | a read request is answered with one word more than asked | E-1 (a) | unit bench, point centre, seed 12 | cycle 5 port 0: a word is offered that no read request owes | rd_stream | FAIL (step 4) |
+| rd_taken_word_stays | a word taken on the stream stays valid in the store (duplicate) | E-1 (a), E-2 | unit bench, point centre, seed 12 | cycle 11 port 0: 19 words stored or in flight in the reorder store | rd_invariant | FAIL (step 6) |
+| rd_last_word_bytes | one byte too many of a partial last word is sent | O-1 (a) (data) | unit bench, point centre, seed 12 | cycle 45: read op 6 word 7 differs from the expected data | rd_stream_two_byte_words | FAIL (step 5) |
+| rd_runtime_limit_ignored | the runtime limit of outstanding read requests is ignored | C-4 | directed test one_request_outstanding | cycle 4 port 0: 2 read requests outstanding | rd_stream | FAIL (step 1) |
+| rd_stale_after_reset | words stored before a reset are offered after it | R-1 | directed test reset_in_flight_mid_1r1w | cycle 64 port 0: a word is offered that no read request owes | rd_stream_latency_2_resets | FAIL (step 1) |
+| wr_ack_one_word_early | a write request is acknowledged while one word is not yet in the bank | T-1, T-2 | unit bench, point centre, seed 12 | cycle 136: write op 23 acknowledged, word 5 is not in the bank | wr_invariant | FAIL (step 3) |
+| wr_ack_wrong_identifier | the acknowledgment carries the identifier of another request | I-1, O-3 (a) | unit bench, point centre, seed 12 | cycle 10: the acknowledgment of write op 1 carries another identifier or epoch | wr_contract | FAIL (step 6) |
+| wr_fifo_overflow | words are taken although the receive FIFO has no place | C-3 | unit bench, point WF4, seed 13 | cycle 51 port 0: 5 words in the receive FIFO | wr_invariant | FAIL (step 6) |
+| wr_take_without_request | words are taken that no accepted request expects | C-3, O-2 | unit bench, point NP2_POL1, seed 14 | port 1: link monitor check 2 violated 12 times | wr_invariant | FAIL (step 2) |
+| wr_partial_word_mask | a partial last word is written whole | C-2 | unit bench, point centre, seed 12 | cycle 116: read op 14 word 75 differs from the expected data | wr_contract | FAIL (step 5) |
+| wr_address_of_word | the words of one cycle are written to one address | C-2 | unit bench, point centre, seed 12 | cycle 12: write op 5 acknowledged, word 0 is not in the bank | wr_contract | FAIL (step 6) |
+| wr_runtime_limit_ignored | the runtime limit of outstanding write requests is ignored | C-4 | directed test one_request_outstanding | cycle 9 port 1: 2 write requests outstanding | wr_contract | FAIL (step 2) |
+| xbar_write_order | two words of one channel for one bank are written lowest lane first instead of oldest first | C-2 (stream order) | directed test same_address_writes_under_contention_1rw | cycle 376: write op 224 acknowledged, word 0 is not in the bank | xbar_grants_1r1w | FAIL (step 1) |
+| xbar_single_port_two_accesses | a single-port bank is read and written in one cycle | MO, F7 | unit bench, point TP0, seed 12 | cycle 10: read op 2 word 0 differs from the expected data | xbar_grants_1rw_latency_2 | FAIL (step 1) |
+| xbar_response_tag_stage | with read latency 2 a response carries the tag of the following grant | O-1 (a) | unit bench, point RLAT2, seed 12 | cycle 6: read op 0 word 0 differs from the expected data | xbar_grants_1rw_latency_2 | FAIL (step 3) |
 
 ## Protocol pair on the RTL L1
 
@@ -467,23 +467,59 @@ Evidence classes: RTL-SIMULATED (Verilator), FORMAL-BOUNDED / FORMAL-INDUCTIVE (
 
 ## Formal: interconnect
 
-_no data: the step has not been run_
+| check | what is checked (reduced size) | parameters | bounded | induction | established | seconds (bounded / induction) |
+|---|---|---|---|---|---|---|
+| xbar_grants_1r1w | F7, INDUCTIVE. Two ports, two banks, 1R1W, two lanes per channel: a grant only to a lane that asks; per bank one read and one write at most; a bank somebody asks for is used; the write lane is the channel's oldest; a response exactly one cycle after its grant with the grant's tag; lane requests, pointers, levels and resets free | TP 1, DATA 0 | PASS to depth 8 | PASS (k = 3) | INDUCTIVE | 1.7 / 0.2 |
+| xbar_grants_1rw_latency_2 | F7, INDUCTIVE. The same with single-port banks (one access per bank and cycle, never a read and a write) and read latency 2 | TP 0, RLAT 2, DATA 0 | PASS to depth 8 | PASS (k = 4) | INDUCTIVE | 2.0 / 0.4 |
+| xbar_grants_3_ports_r1 | F7, INDUCTIVE. Three ports (six channels on one arbiter), single-port banks, policy R1 | TP 0, NP 3, POL 1, DATA 0 | PASS to depth 6 | PASS (k = 3) | INDUCTIVE | 5.7 / 0.7 |
+| xbar_grants_3_ports_r3 | F7, INDUCTIVE. Three ports, single-port banks, policy R3 with free levels. ASSUMED here and only here (by the formal block of the R3 arbiter rtl/memory/l0_warb.v, which every formal read of that file switches on): a channel that asked for a bank and was not granted keeps asking - what l1_rd and l1_wr do | TP 0, NP 3, POL 3, DATA 0 | PASS to depth 6 | PASS (k = 3) | INDUCTIVE | 5.4 / 0.6 |
+| xbar_grants_4_banks_4_lanes | F7, INDUCTIVE. One port, four banks, four lanes per channel, 1R1W | NB 4, NP 1, NLR 4, NLW 4, DATA 0 | PASS to depth 6 | PASS (k = 3) | INDUCTIVE | 1.5 / 0.4 |
+| xbar_data_1r1w | F7, BOUNDED. A symbolic word: the response of a read granted for it carries the word as the granted writes left it at the grant (a write of the same cycle is not seen) | TP 1, DATA 1 | PASS to depth 9 | - | BOUNDED | 29.2 / - |
+| xbar_data_1rw_latency_2 | F7, BOUNDED. The same with single-port banks and read latency 2 | TP 0, RLAT 2, DATA 1 | PASS to depth 9 | - | BOUNDED | 23.7 / - |
 
 ## Formal: read channel
 
-_no data: the step has not been run_
+| check | what is checked (reduced size) | parameters | bounded | induction | established | seconds (bounded / induction) |
+|---|---|---|---|---|---|---|
+| rd_invariant | F1, F3, INDUCTIVE. Two lanes, store of 4 words, 2 requests, every input free (requests up to 65,535 words, takes, grants, limits, resets): a response finds its place reserved and empty; a granted read's place is free; the places in use are exactly the positions issued and not taken; stored + in flight <= store; outstanding requests <= the limit. ASSUMED: a granted read returns after one cycle with its tag (xbar_grants) | defaults | PASS to depth 10 | PASS (k = 1) | INDUCTIVE | 37.6 / 76.6 |
+| rd_invariant_latency_2 | F1, F3, INDUCTIVE. The same with read latency 2 (two reads in flight per lane) | FRLAT 2 | PASS to depth 10 | PASS (k = 1) | INDUCTIVE | 40.5 / 72.4 |
+| rd_invariant_4_lanes | F1, F3, INDUCTIVE. Four lanes (lane j reads the words j, j + 4, ...), a link of two words, store of 4 words | NLR 4, NI 2, RB 4, RQ 2 | PASS to depth 6 | PASS (k = 1) | INDUCTIVE | 0.9 / 670.3 |
+| rd_stream | F2, F3, BOUNDED. Reference model of the stream over a symbolic memory of four words: every offered word is the next owed word of the oldest request; never more than owed, than the widths; nothing accepted at the limit; requests of 0 to 4 words free. Depth 10: a request is answered 4 cycles after its acceptance | AW 2, MAXW 4 | PASS to depth 10 | - | BOUNDED | 373.1 / - |
+| rd_stream_latency_2_resets | F2, F11, BOUNDED. The same with read latency 2 and a reset in any cycle: after a reset no word of the time before it is offered | AW 2, MAXW 3, RLAT 2, RESETS 1 | PASS to depth 9 | - | BOUNDED | 0.9 / - |
+| rd_stream_two_byte_words | F2, BOUNDED. Two-byte words and any count of valid last bytes: the bytes behind the valid ones of a last word are zero | AW 2, MAXW 3, WB 2 | PASS to depth 9 | - | BOUNDED | 159.1 / - |
 
 ## Formal: write channel
 
-_no data: the step has not been run_
+| check | what is checked (reduced size) | parameters | bounded | induction | established | seconds (bounded / induction) |
+|---|---|---|---|---|---|---|
+| wr_invariant | F3, F4, F5, INDUCTIVE. Two lanes, FIFO of 4 words, 2 requests, every input free: the FIFO never overflows; expected + stored words = words not yet on a lane; a request's count of unwritten words = its words not on a lane + the lanes that hold one: an acknowledgment only when every word was granted its bank write; outstanding requests <= the limit | defaults | PASS to depth 8 | PASS (k = 1) | INDUCTIVE | 105.0 / 228.8 |
+| wr_invariant_4_lanes | F3, F4, F5, INDUCTIVE. Four lanes, a link of four words, FIFO of 4 words | NLW 4, NO 4, WF 4, WQ 2 | PASS to depth 6 | PASS (k = 1) | INDUCTIVE | 18.2 / 254.5 |
+| wr_contract | F4, F5, F6, BOUNDED. The link monitor (take only what is offered and expected; acknowledgment for the oldest request, with its identifier and epoch, after its last word was taken; limits) and a symbolic word of the bank: at an acknowledgment the request's words are in the bank at address + index, a last word under its valid bytes, in stream order. Two-byte words. Depth 9: a request is acknowledged 4 cycles after its acceptance | defaults | PASS to depth 9 | - | BOUNDED | 1859.1 / - |
+| wr_contract_resets | F11, BOUNDED. The same with a reset in any cycle: nothing in a reset; what was in flight is dropped | RESETS 1, MAXW 3 | PASS to depth 8 | - | BOUNDED | 107.4 / - |
 
 ## Formal: bank arbiter at the L1's client counts
 
-_no data: the step has not been run_
+| check | what is checked (reduced size) | parameters | bounded | induction | established | seconds (bounded / induction) |
+|---|---|---|---|---|---|---|
+| arb_safety_4_R0 | F8, INDUCTIVE. Four channels (two ports on single-port banks), R0, a bank free to refuse: one channel selected at most, only one that asks, somebody whenever anybody asks | NC 4, POL 0, FFREE 1 | PASS to depth 16 | PASS (k = 1) | INDUCTIVE | 0.2 / 0.1 |
+| arb_safety_4_R1 | F8, INDUCTIVE. R1: the same safety | NC 4, POL 1, FFREE 1 | PASS to depth 16 | PASS (k = 1) | INDUCTIVE | 0.2 / 0.1 |
+| arb_safety_4_R2 | F8, INDUCTIVE. R2: the same safety | NC 4, POL 2, FFREE 1 | PASS to depth 16 | PASS (k = 1) | INDUCTIVE | 0.1 / 0.1 |
+| arb_safety_4_R3 | F8, INDUCTIVE. R3 (bound 4): the same safety | NC 4, POL 3, BND 4, AGW 4, FFREE 1 | PASS to depth 16 | PASS (k = 1) | INDUCTIVE | 0.7 / 0.1 |
+| arb_wait_2_R1 | F8, INDUCTIVE. R1, two channels (two ports on 1R1W banks: the two read channels, or the two write channels): no channel waits more than 1 cycle. ASSUMED: the bank is used in every cycle in which somebody asks, and a request persists until granted | NC 2, POL 1, FBND 1, FMASK 3 | PASS to depth 20 | PASS (k = 1) | INDUCTIVE | 0.1 / 0.1 |
+| arb_wait_4_R1 | F8, INDUCTIVE. R1, four channels: no channel waits more than 3 cycles (same assumptions) | NC 4, POL 1, FBND 3, FMASK 15 | PASS to depth 24 | PASS (k = 1) | INDUCTIVE | 0.7 / 0.1 |
+| arb_wait_6_R1 | F8, INDUCTIVE. R1, six channels (three ports on single-port banks): no channel waits more than 5 cycles | NC 6, POL 1, FBND 5, FMASK 63 | PASS to depth 24 | PASS (k = 1) | INDUCTIVE | 4.6 / 0.3 |
+| arb_wait_4_R3_bound_4 | F8, INDUCTIVE. R3 with bound 4, four channels, free levels: no channel waits more than 4 + 3 cycles | NC 4, POL 3, BND 4, AGW 4, FBND 7, FMASK 15 | PASS to depth 30 | PASS (k = 10) | INDUCTIVE | 2.8 / 0.1 |
+| arb_wait_4_R3_bound_16 | F8, INDUCTIVE. R3 with bound 16 (the centre's value), four channels: no channel waits more than 16 + 3 cycles | NC 4, POL 3, BND 16, AGW 8, FBND 19, FMASK 15 | PASS to depth 40 | PASS (k = 22) | INDUCTIVE | 8.3 / 0.2 |
+| arb_nobound_4_R2 | F8, COUNTEREXAMPLE (expect FAIL). R2 static order, four channels: a channel other than the first waits more than 40 cycles | NC 4, POL 2, FBND 40, FMASK 14 | FAIL to depth 46 | - | counterexample found (expected) | 1.5 / - |
+| arb_nobound_4_R0 | F8, COUNTEREXAMPLE (expect FAIL). R0, four channels: a middle channel waits more than 40 cycles | NC 4, POL 0, FBND 40, FMASK 6 | FAIL to depth 46 | - | counterexample found (expected) | 3.4 / - |
 
 ## Formal: the subsystem, small
 
-_no data: the step has not been run_
+| check | what is checked (reduced size) | parameters | bounded | induction | established | seconds (bounded / induction) |
+|---|---|---|---|---|---|---|
+| top_roundtrip_1r1w | F9, F10, BOUNDED. l1_top with two banks of two one-byte words, one port: the link monitor (the L1 obligations on the port), and a symbolic word: a read request accepted with no write request outstanding returns what the write stream last put there. Depth 12: a write is acknowledged 4 cycles after its acceptance, a read answered 4 cycles after its | defaults | PASS to depth 12 | - | BOUNDED | 1727.1 / - |
+| top_roundtrip_1rw_latency_2 | F9, F10, BOUNDED. The same with single-port banks and read latency 2 | TP 0, RLAT 2 | PASS to depth 13 | - | BOUNDED | 2789.4 / - |
+| top_roundtrip_resets | F11, BOUNDED. The same with a reset in any cycle: nothing in a reset; after it the word counts as unknown until written again | RESETS 1, MAXW 2 | PASS to depth 11 | - | BOUNDED | 125.6 / - |
 
 ## Synthesis (generic gates; not an area, a frequency or a power)
 
@@ -569,6 +605,40 @@ _no data: the step has not been run_
 
 ## Regression of the earlier phases
 
-_no data: the step has not been run_
+| suite | runs | identical to the PE-1.3 record (cycles of both harnesses, monitor counts) |
+|---|---|---|
+| baseline | 6 | 6 |
+| regress | 90 | 90 |
+| validate | 88 | 88 |
+| pe_point | 2 | 2 |
 
-_no data: the step has not been run_
+| earlier phase, run again with its own tools and records | result |
+|---|---|
+| historical_runs | 186 |
+| historical_runs_not_as_recorded | 0 |
+| reproduce_suites_ok | true |
+| pe1_2_unit | 340 unit runs (5 organisations, 6 geometries): 340 identical to the reference model with correct data, 0 not |
+| pe1_2_unit_ok | true |
+| pe1_2_reduced_ci_subset | 120 points, 0 differ from results/pe1_2/reduced.csv or fail [] |
+| pe1_2_reduced_ci_ok | true |
+| pe1_2_protocol_runs | 160 |
+| pe1_2_protocol_ok | true |
+| pe1_3_quick | ["136 unit runs (8 hardware points): 136 identical to the cycle model with the reference L1 image, 0 not", "40 protocol runs (2 hardware points, 20 scenarios): 40 pass, C++ and SV logs identical in 40", "protocol logs identical to the record: True (40 runs)", "extended interconnect against the imported one: 4 of 4 runs identical in every counter and raw file", "reduced: 12 runs, 12 pass, in 7 s", "   cycle counts identical to the record: True"] |
+| pe1_3_quick_ok | true |
+| pe1_3_unit | 731 unit runs (43 hardware points): 731 identical to the cycle model with the reference L1 image, 0 not |
+| pe1_3_unit_ok | true |
+| formal_pe1_1_quick_ok | true |
+| formal_pe1_1_quick | 2 of 2 checks pass, 8 of 8 seeded bugs detected |
+| formal_pe1_2_quick_ok | true |
+| formal_pe1_2_quick | 8 of 8 checks pass, 16 of 16 seeded bugs detected |
+| formal_pe1_3_ci_groups | [{"group": "rarb", "ok": true, "last": "rarb_nobound_R0_middle         bmc FAIL     depth 46 (1.6 s)  induction - (k -, - s) Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert"}, {"group": "dmao_invariants", "ok": true, "last": "dmao_invariants_ordered_fifo   bmc PASS     depth 12 (0.7 s)  induction PASS (k 1, 0.2 s)"}, {"group": "miter_lemma_8_2", "ok": true, "last": "miter_lemma_8_2                bmc PASS     depth 3 (0.1 s)  induction PASS (k 1, 4.1 s)"}, {"group": "miter_outputs_8_2", "ok": true, "last": "miter_outputs_8_2              bmc PASS     depth 3 (0.1 s)  induction PASS (k 1, 1.0 s)"}] |
+| formal_pe1_3_ci_ok | true |
+| formal_pe0_quick_ok | true |
+| formal_pe0_quick | formal: all as expected, verdicts equal to the aix-arch records |
+| pe1_1_protocol_tests | 117 passed in 56.01s |
+| pe1_1_protocol_tests_ok | true |
+| pe1_1_protocol_scenarios | sender_exceeds_width                   PASS  C++ = SV: True  desc 1/1 words 40 link max 2/cycle hazards 0 resets 0 |
+| pe1_1_protocol_record | 32 scenario runs, 0 differ from results/pe1_1/protocol/protocol.json |
+| pe1_1_protocol_scenarios_ok | true |
+| differential_tests | 39 passed in 192.16s (0:03:12) |
+| differential_tests_ok | true |

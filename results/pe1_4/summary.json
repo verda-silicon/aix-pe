@@ -122,8 +122,8 @@
  "seeded_bugs": {
   "bugs": 16,
   "detected_by_simulation": 16,
-  "detected_by_formal": 0,
-  "with_a_formal_check": 0
+  "detected_by_formal": 16,
+  "with_a_formal_check": 16
  },
  "protocol": {
   "runs": 100,
@@ -134,11 +134,11 @@
   "monitor_violations_in_legal_scenarios": 0
  },
  "formal": {
-  "checks": 0,
-  "as_planned": 0,
-  "inductive": 0,
-  "bounded": 0,
-  "counterexamples": 0,
+  "checks": 31,
+  "as_planned": 31,
+  "inductive": 19,
+  "bounded": 10,
+  "counterexamples": 2,
   "not_as_planned": []
  },
  "screening": {
@@ -217,17 +217,31 @@
   ]
  },
  "regression": {
-  "historical_runs": 0,
-  "identical": 0,
-  "earlier": {}
+  "historical_runs": 186,
+  "identical": 186,
+  "earlier": {
+   "reproduce_suites_ok": true,
+   "pe1_2_unit_ok": true,
+   "pe1_2_reduced_ci_ok": true,
+   "pe1_2_protocol_ok": true,
+   "pe1_3_quick_ok": true,
+   "pe1_3_unit_ok": true,
+   "formal_pe1_1_quick_ok": true,
+   "formal_pe1_2_quick_ok": true,
+   "formal_pe1_3_ci_ok": true,
+   "formal_pe0_quick_ok": true,
+   "pe1_1_protocol_tests_ok": true,
+   "pe1_1_protocol_scenarios_ok": true,
+   "differential_tests_ok": true
+  }
  },
  "ci": {},
  "acceptance": [
   {
    "n": 1,
    "criterion": "The PE-1.3 baseline is preserved",
-   "evidence": "tag pe1_3-baseline = 23bb7d2e5b71, not moved; historical result files changed: 0; imported files identical: True; historical configurations changed: 0; 0 of 0 historical runs identical to the PE-1.3 record; earlier phases again: ",
-   "met": false
+   "evidence": "tag pe1_3-baseline = 23bb7d2e5b71, not moved; historical result files changed: 0; imported files identical: True; historical configurations changed: 0; 186 of 186 historical runs identical to the PE-1.3 record; earlier phases again: reproduce_suites ok, pe1_2_unit ok, pe1_2_reduced_ci ok, pe1_2_protocol ok, pe1_3_quick ok, pe1_3_unit ok, formal_pe1_1_quick ok, formal_pe1_2_quick ok, formal_pe1_3_ci ok, formal_pe0_quick ok, pe1_1_protocol_tests ok, pe1_1_protocol_scenarios ok, differential_tests ok",
+   "met": true
   },
   {
    "n": 2,
@@ -262,8 +276,8 @@
   {
    "n": 7,
    "criterion": "The L1 obligations are stated, implemented and each observed by a named check",
-   "evidence": "docs/31, spec/l1_port.yaml; 16 mutations, one per obligation: 16 detected by the bench, 0 of 0 by their formal check; link monitor violations in the integrated runs: 0",
-   "met": false
+   "evidence": "docs/31, spec/l1_port.yaml; 16 mutations, one per obligation: 16 detected by the bench, 16 of 16 by their formal check; link monitor violations in the integrated runs: 0",
+   "met": true
   },
   {
    "n": 8,
@@ -298,8 +312,8 @@
   {
    "n": 13,
    "criterion": "The formal requirements F1 to F12 are executed; bounded and inductive results are reported apart; every limitation is written down",
-   "evidence": "0 of 0 checks as planned: 0 inductive, 0 bounded, 0 counterexamples (expected); not as planned: none; seeded bugs refuted by formal 0 of 0; docs/32",
-   "met": false
+   "evidence": "31 of 31 checks as planned: 19 inductive, 10 bounded, 2 counterexamples (expected); not as planned: none; seeded bugs refuted by formal 16 of 16; docs/32",
+   "met": true
   },
   {
    "n": 14,
@@ -344,7 +358,7 @@
    "met": true
   }
  ],
- "acceptance_met": 16,
+ "acceptance_met": 19,
  "model_pairs": [
   {
    "base": "r8_fresh_post_b4",

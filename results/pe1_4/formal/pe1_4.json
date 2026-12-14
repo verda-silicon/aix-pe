@@ -1,0 +1,901 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "quick": false,
+ "checks": 31,
+ "as_planned": 31,
+ "inductive": 19,
+ "bounded": 10,
+ "counterexamples": 2,
+ "rows": [
+  {
+   "name": "xbar_grants_1r1w",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 1,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, INDUCTIVE. Two ports, two banks, 1R1W, two lanes per channel: a grant only to a lane that asks; per bank one read and one write at most; a bank somebody asks for is used; the write lane is the channel's oldest; a response exactly one cycle after its grant with the grant's tag; lane requests, pointers, levels and resets free",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 2.1,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 1.7,
+   "induction": "PASS",
+   "induction_k": 3,
+   "induction_seconds": 0.2
+  },
+  {
+   "name": "xbar_grants_1rw_latency_2",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, INDUCTIVE. The same with single-port banks (one access per bank and cycle, never a read and a write) and read latency 2",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 2.7,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 2.0,
+   "induction": "PASS",
+   "induction_k": 4,
+   "induction_seconds": 0.4
+  },
+  {
+   "name": "xbar_grants_3_ports_r1",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 0,
+    "NP": 3,
+    "POL": 1,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, INDUCTIVE. Three ports (six channels on one arbiter), single-port banks, policy R1",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 6.8,
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 5.7,
+   "induction": "PASS",
+   "induction_k": 3,
+   "induction_seconds": 0.7
+  },
+  {
+   "name": "xbar_grants_3_ports_r3",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 0,
+    "NP": 3,
+    "POL": 3,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_FREE"
+   ],
+   "what": "F7, INDUCTIVE. Three ports, single-port banks, policy R3 with free levels. ASSUMED here and only here (by the formal block of the R3 arbiter rtl/memory/l0_warb.v, which every formal read of that file switches on): a channel that asked for a bank and was not granted keeps asking - what l1_rd and l1_wr do",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 6.5,
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 5.4,
+   "induction": "PASS",
+   "induction_k": 3,
+   "induction_seconds": 0.6
+  },
+  {
+   "name": "xbar_grants_4_banks_4_lanes",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "NB": 4,
+    "NP": 1,
+    "NLR": 4,
+    "NLW": 4,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, INDUCTIVE. One port, four banks, four lanes per channel, 1R1W",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 2.4,
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 1.5,
+   "induction": "PASS",
+   "induction_k": 3,
+   "induction_seconds": 0.4
+  },
+  {
+   "name": "xbar_data_1r1w",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 1,
+    "DATA": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, BOUNDED. A symbolic word: the response of a read granted for it carries the word as the granted writes left it at the grant (a write of the same cycle is not seen)",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 29.4,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 29.2
+  },
+  {
+   "name": "xbar_data_1rw_latency_2",
+   "group": "xbar",
+   "top": "l1_xbar_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2,
+    "DATA": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F7, BOUNDED. The same with single-port banks and read latency 2",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 24.0,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 23.7
+  },
+  {
+   "name": "rd_invariant",
+   "group": "rd",
+   "top": "l1_rd_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F1, F3, INDUCTIVE. Two lanes, store of 4 words, 2 requests, every input free (requests up to 65,535 words, takes, grants, limits, resets): a response finds its place reserved and empty; a granted read's place is free; the places in use are exactly the positions issued and not taken; stored + in flight <= store; outstanding requests <= the limit. ASSUMED: a granted read returns after one cycle with its tag (xbar_grants)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 114.5,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 37.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 76.6
+  },
+  {
+   "name": "rd_invariant_latency_2",
+   "group": "rd",
+   "top": "l1_rd_ind",
+   "parameters": {
+    "FRLAT": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F1, F3, INDUCTIVE. The same with read latency 2 (two reads in flight per lane)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 113.1,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 40.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 72.4
+  },
+  {
+   "name": "rd_invariant_4_lanes",
+   "group": "rd",
+   "top": "l1_rd_ind",
+   "parameters": {
+    "NLR": 4,
+    "NI": 2,
+    "RB": 4,
+    "RQ": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F1, F3, INDUCTIVE. Four lanes (lane j reads the words j, j + 4, ...), a link of two words, store of 4 words",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 671.5,
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 0.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 670.3
+  },
+  {
+   "name": "rd_stream",
+   "group": "rd",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 4
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F2, F3, BOUNDED. Reference model of the stream over a symbolic memory of four words: every offered word is the next owed word of the oldest request; never more than owed, than the widths; nothing accepted at the limit; requests of 0 to 4 words free. Depth 10: a request is answered 4 cycles after its acceptance",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 373.5,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 373.1
+  },
+  {
+   "name": "rd_stream_latency_2_resets",
+   "group": "rd",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "RLAT": 2,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F2, F11, BOUNDED. The same with read latency 2 and a reset in any cycle: after a reset no word of the time before it is offered",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1.3,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 0.9
+  },
+  {
+   "name": "rd_stream_two_byte_words",
+   "group": "rd",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "WB": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F2, BOUNDED. Two-byte words and any count of valid last bytes: the bytes behind the valid ones of a last word are zero",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 159.6,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 159.1
+  },
+  {
+   "name": "wr_invariant",
+   "group": "wr",
+   "top": "l1_wr_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F3, F4, F5, INDUCTIVE. Two lanes, FIFO of 4 words, 2 requests, every input free: the FIFO never overflows; expected + stored words = words not yet on a lane; a request's count of unwritten words = its words not on a lane + the lanes that hold one: an acknowledgment only when every word was granted its bank write; outstanding requests <= the limit",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 334.0,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 105.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 228.8
+  },
+  {
+   "name": "wr_invariant_4_lanes",
+   "group": "wr",
+   "top": "l1_wr_ind",
+   "parameters": {
+    "NLW": 4,
+    "NO": 4,
+    "WF": 4,
+    "WQ": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F3, F4, F5, INDUCTIVE. Four lanes, a link of four words, FIFO of 4 words",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 273.0,
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 18.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 254.5
+  },
+  {
+   "name": "wr_contract",
+   "group": "wr",
+   "top": "l1_wr_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F4, F5, F6, BOUNDED. The link monitor (take only what is offered and expected; acknowledgment for the oldest request, with its identifier and epoch, after its last word was taken; limits) and a symbolic word of the bank: at an acknowledgment the request's words are in the bank at address + index, a last word under its valid bytes, in stream order. Two-byte words. Depth 9: a request is acknowledged 4 cycles after its acceptance",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1859.6,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 1859.1
+  },
+  {
+   "name": "wr_contract_resets",
+   "group": "wr",
+   "top": "l1_wr_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 3
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "what": "F11, BOUNDED. The same with a reset in any cycle: nothing in a reset; what was in flight is dropped",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 108.0,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 107.4
+  },
+  {
+   "name": "arb_safety_4_R0",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 0,
+    "FFREE": 1
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. Four channels (two ports on single-port banks), R0, a bank free to refuse: one channel selected at most, only one that asks, somebody whenever anybody asks",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.4,
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_safety_4_R1",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 1,
+    "FFREE": 1
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R1: the same safety",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.4,
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_safety_4_R2",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 2,
+    "FFREE": 1
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R2: the same safety",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.2,
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_safety_4_R3",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 3,
+    "BND": 4,
+    "AGW": 4,
+    "FFREE": 1
+   },
+   "defines": [
+    "FORMAL_RARB",
+    "FORMAL_FREE"
+   ],
+   "what": "F8, INDUCTIVE. R3 (bound 4): the same safety",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.9,
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_wait_2_R1",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 2,
+    "POL": 1,
+    "FBND": 1,
+    "FMASK": 3
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R1, two channels (two ports on 1R1W banks: the two read channels, or the two write channels): no channel waits more than 1 cycle. ASSUMED: the bank is used in every cycle in which somebody asks, and a request persists until granted",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.3,
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_wait_4_R1",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 1,
+    "FBND": 3,
+    "FMASK": 15
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R1, four channels: no channel waits more than 3 cycles (same assumptions)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.8,
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_wait_6_R1",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 6,
+    "POL": 1,
+    "FBND": 5,
+    "FMASK": 63
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R1, six channels (three ports on single-port banks): no channel waits more than 5 cycles",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 5.0,
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 4.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3
+  },
+  {
+   "name": "arb_wait_4_R3_bound_4",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 3,
+    "BND": 4,
+    "AGW": 4,
+    "FBND": 7,
+    "FMASK": 15
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R3 with bound 4, four channels, free levels: no channel waits more than 4 + 3 cycles",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 3.1,
+   "bmc": "PASS",
+   "bmc_depth": 30,
+   "bmc_seconds": 2.8,
+   "induction": "PASS",
+   "induction_k": 10,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb_wait_4_R3_bound_16",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 3,
+    "BND": 16,
+    "AGW": 8,
+    "FBND": 19,
+    "FMASK": 15
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, INDUCTIVE. R3 with bound 16 (the centre's value), four channels: no channel waits more than 16 + 3 cycles",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 8.6,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 8.3,
+   "induction": "PASS",
+   "induction_k": 22,
+   "induction_seconds": 0.2
+  },
+  {
+   "name": "arb_nobound_4_R2",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 2,
+    "FBND": 40,
+    "FMASK": 14
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, COUNTEREXAMPLE (expect FAIL). R2 static order, four channels: a channel other than the first waits more than 40 cycles",
+   "expect": "FAIL",
+   "established": "counterexample",
+   "as_planned": true,
+   "seconds": 1.6,
+   "bmc": "FAIL",
+   "bmc_depth": 46,
+   "bmc_seconds": 1.5,
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$761)",
+   "failed_in_step": 42
+  },
+  {
+   "name": "arb_nobound_4_R0",
+   "group": "arb",
+   "top": "l0_rarb",
+   "parameters": {
+    "NC": 4,
+    "POL": 0,
+    "FBND": 40,
+    "FMASK": 6
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "F8, COUNTEREXAMPLE (expect FAIL). R0, four channels: a middle channel waits more than 40 cycles",
+   "expect": "FAIL",
+   "established": "counterexample",
+   "as_planned": true,
+   "seconds": 3.5,
+   "bmc": "FAIL",
+   "bmc_depth": 46,
+   "bmc_seconds": 3.4,
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$767)",
+   "failed_in_step": 42
+  },
+  {
+   "name": "top_roundtrip_1r1w",
+   "group": "top",
+   "top": "l1_top_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "F9, F10, BOUNDED. l1_top with two banks of two one-byte words, one port: the link monitor (the L1 obligations on the port), and a symbolic word: a read request accepted with no write request outstanding returns what the write stream last put there. Depth 12: a write is acknowledged 4 cycles after its acceptance, a read answered 4 cycles after its",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1727.8,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 1727.1
+  },
+  {
+   "name": "top_roundtrip_1rw_latency_2",
+   "group": "top",
+   "top": "l1_top_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "F9, F10, BOUNDED. The same with single-port banks and read latency 2",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 2790.1,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 2789.4
+  },
+  {
+   "name": "top_roundtrip_resets",
+   "group": "top",
+   "top": "l1_top_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "F11, BOUNDED. The same with a reset in any cycle: nothing in a reset; after it the word counts as unknown until written again",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 126.4,
+   "bmc": "PASS",
+   "bmc_depth": 11,
+   "bmc_seconds": 125.6
+  }
+ ],
+ "seeded_bugs": [
+  {
+   "bug": "rd_window_ignored",
+   "what": "a read is issued although its place in the reorder store is not free",
+   "obligation": "O-1 (a), F1",
+   "check": "rd_invariant",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 5,
+   "detail": "Assert failed in l1_rd_ind.dut: l1_rd.v:179.69-179.132 ($l1_rd.v:179$assert$2670)"
+  },
+  {
+   "bug": "rd_one_word_too_many",
+   "what": "a read request is answered with one word more than asked",
+   "obligation": "E-1 (a)",
+   "check": "rd_stream",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 4,
+   "detail": "Assert failed in l1_rd_fv.dut: l1_rd.v:177.7-177.44 ($l1_rd.v:177$assert$3395)"
+  },
+  {
+   "bug": "rd_taken_word_stays",
+   "what": "a word taken on the stream stays valid in the store (duplicate)",
+   "obligation": "E-1 (a), E-2",
+   "check": "rd_invariant",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 6,
+   "detail": "Assert failed in l1_rd_ind.dut: l1_rd.v:176.7-176.44 ($l1_rd.v:176$assert$2582)"
+  },
+  {
+   "bug": "rd_last_word_bytes",
+   "what": "one byte too many of a partial last word is sent",
+   "obligation": "O-1 (a) (data)",
+   "check": "rd_stream_two_byte_words",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 5,
+   "detail": "Assert failed in l1_rd_fv: l1_rd_fv.sv:47.19-47.57 ($l1_rd_fv.sv:47$assert$2872)"
+  },
+  {
+   "bug": "rd_runtime_limit_ignored",
+   "what": "the runtime limit of outstanding read requests is ignored",
+   "obligation": "C-4",
+   "check": "rd_stream",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 1,
+   "detail": "Assert failed in l1_rd_fv: l1_rd_fv.sv:53.45-53.63 ($l1_rd_fv.sv:53$assert$2666)"
+  },
+  {
+   "bug": "rd_stale_after_reset",
+   "what": "words stored before a reset are offered after it",
+   "obligation": "R-1",
+   "check": "rd_stream_latency_2_resets",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 1,
+   "detail": "Assert failed in l1_rd_fv.dut: l1_rd.v:177.7-177.44 ($l1_rd.v:177$assert$3895)"
+  },
+  {
+   "bug": "wr_ack_one_word_early",
+   "what": "a write request is acknowledged while one word is not yet in the bank",
+   "obligation": "T-1, T-2",
+   "check": "wr_invariant",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 3,
+   "detail": "Assert failed in l1_wr_ind.dut: l1_wr.v:129.5-129.140 ($l1_wr.v:129$assert$1586)"
+  },
+  {
+   "bug": "wr_ack_wrong_identifier",
+   "what": "the acknowledgment carries the identifier of another request",
+   "obligation": "I-1, O-3 (a)",
+   "check": "wr_contract",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 6,
+   "detail": "Assert failed in l1_wr_fv.mon: l1_link_monitor.sv:79.25-79.45 ($l1_link_monitor.sv:79$assert$3140)"
+  },
+  {
+   "bug": "wr_fifo_overflow",
+   "what": "words are taken although the receive FIFO has no place",
+   "obligation": "C-3",
+   "check": "wr_invariant",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 6,
+   "detail": "Assert failed in l1_wr_ind.dut: l1_wr.v:127.5-127.63 ($l1_wr.v:127$assert$1578)"
+  },
+  {
+   "bug": "wr_take_without_request",
+   "what": "words are taken that no accepted request expects",
+   "obligation": "C-3, O-2",
+   "check": "wr_invariant",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 2,
+   "detail": "Assert failed in l1_wr_ind.dut: l1_wr.v:133.5-133.47 ($l1_wr.v:133$assert$1635)"
+  },
+  {
+   "bug": "wr_partial_word_mask",
+   "what": "a partial last word is written whole",
+   "obligation": "C-2",
+   "check": "wr_contract",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 5,
+   "detail": "Assert failed in l1_wr_fv: l1_wr_fv.sv:77.50-77.67 ($l1_wr_fv.sv:77$assert$354)"
+  },
+  {
+   "bug": "wr_address_of_word",
+   "what": "the words of one cycle are written to one address",
+   "obligation": "C-2",
+   "check": "wr_contract",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 6,
+   "detail": "Assert failed in l1_wr_fv: l1_wr_fv.sv:77.50-77.67 ($l1_wr_fv.sv:77$assert$354)"
+  },
+  {
+   "bug": "wr_runtime_limit_ignored",
+   "what": "the runtime limit of outstanding write requests is ignored",
+   "obligation": "C-4",
+   "check": "wr_contract",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 2,
+   "detail": "Assert failed in l1_wr_fv.mon: l1_link_monitor.sv:79.25-79.45 ($l1_link_monitor.sv:79$assert$3138)"
+  },
+  {
+   "bug": "xbar_write_order",
+   "what": "two words of one channel for one bank are written lowest lane first instead of oldest first",
+   "obligation": "C-2 (stream order)",
+   "check": "xbar_grants_1r1w",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 1,
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:45.108-45.135 ($l1_xbar_fv.sv:45$assert$1963)"
+  },
+  {
+   "bug": "xbar_single_port_two_accesses",
+   "what": "a single-port bank is read and written in one cycle",
+   "obligation": "MO, F7",
+   "check": "xbar_grants_1rw_latency_2",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 1,
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:36.26-36.47 ($l1_xbar_fv.sv:36$assert$2527)"
+  },
+  {
+   "bug": "xbar_response_tag_stage",
+   "what": "with read latency 2 a response carries the tag of the following grant",
+   "obligation": "O-1 (a)",
+   "check": "xbar_grants_1rw_latency_2",
+   "detected": true,
+   "bmc": "FAIL",
+   "failed_in_step": 3,
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:72.7-72.56 ($l1_xbar_fv.sv:72$assert$2760)"
+  }
+ ],
+ "seeded_bugs_detected": 16
+}
