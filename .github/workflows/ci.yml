@@ -100,6 +100,9 @@ jobs:
         run: python3 synth/pe1_3.py --quick
       - name: PE-1.4 interconnect grant rules by induction, read-channel reservation invariant by induction, bank arbiter at the L1's client counts
         run: python3 formal/pe1_4.py --quick --out build/formal_pe1_4_ci
+
+      - name: PE-1.4 closure, quick formal set (guard, link, DMA-IN controller and read-out guard invariants)
+        run: python3 formal/pe1_4c.py --quick --out build/formal_pe1_4c_ci
       - name: PE-1.4 synthesis smoke (read channel, write channel, interconnect)
         run: python3 synth/pe1_4.py --quick
       - name: PE-1.1 feeder synthesis and critical-path attribution smoke
@@ -137,6 +140,17 @@ jobs:
           fetch-depth: 0        # the baseline step compares with the tag pe1_3-baseline
       - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
       - run: python3 tools/pe1_4.py quick --jobs 4
+  pe1_4c:
+    name: PE-1.4 closure (L1 under port contract version 2 in the unit bench, the stand-alone SystemVerilog harness of the L1, closed-path protocol pair in C++ and SV, the alternative channel organisations; quick sets)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y verilator cmake g++ zlib1g-dev && pip install --break-system-packages $PIP_PKGS
+      - run: python3 tools/l1_unit_v2.py --quick --jobs 4
+      - run: python3 tools/l1_sv.py --quick --jobs 2
+      - run: python3 tools/pe1_4c_protocol.py --quick --out build/pe1_4c_protocol_ci
+      - run: python3 tools/pe1_4c_org.py --quick --jobs 2
+      - run: python3 tools/pe1_4c_epoch.py --out build/pe1_4c_epoch_ci.json
   target-scale:
     name: baseline suite with the 64x64 runs (manual)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.target_scale }}

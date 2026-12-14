@@ -1,0 +1,114 @@
+{
+ "checks": {
+  "dma_write_side": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 53.3,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.1,
+   "what": "l0_dma: write lanes hold word, address and data until granted (RV2, RV3); the source stream is never over-taken (CT1, CT2); completion exactly with the last commit, in order (CP1 to CP4)",
+   "module": "rtl/dma/l0_dma.v",
+   "harness": "formal/contracts/dma_contract.sv"
+  },
+  "ingress_buffer": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 587.6,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.2,
+   "what": "A l0_ingress (generalized FIFO, the reference): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  }
+ },
+ "seeded_bugs": [
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in dma_contract.cm: completion_monitor.sv:24.36-24.49 ($completion_monitor.sv:24$assert$436)",
+   "check": "dma_write_side",
+   "what": "completion when the last word has entered a lane register, before it is committed",
+   "mutated": "rtl/dma/l0_dma.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in dma_contract.\\g_lane[0].m : rv_monitor.sv:20.18-20.37 ($rv_monitor.sv:20$assert$415)",
+   "check": "dma_write_side",
+   "what": "a write lane withdraws its request without a grant",
+   "mutated": "rtl/dma/l0_dma.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in dma_contract.\\g_lane[0].m : rv_monitor.sv:20.39-20.60 ($rv_monitor.sv:20$assert$421)",
+   "check": "dma_write_side",
+   "what": "the data of a waiting write lane changes",
+   "mutated": "rtl/dma/l0_dma.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in dma_contract.cm: completion_monitor.sv:24.36-24.49 ($completion_monitor.sv:24$assert$439)",
+   "check": "dma_write_side",
+   "what": "the DMA takes words beyond the end of its descriptor",
+   "mutated": "rtl/dma/l0_dma.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract.m_in: ct_monitor.sv:30.22-30.37 ($ct_monitor.sv:30$assert$809)",
+   "check": "ingress_buffer",
+   "what": "acceptance exceeding the physical interface width",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract.m_in: ct_monitor.sv:30.22-30.37 ($ct_monitor.sv:30$assert$809)",
+   "check": "ingress_buffer",
+   "what": "a full buffer accepts (data loss under backpressure)",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$761)",
+   "check": "ingress_buffer",
+   "what": "a word is skipped when the buffer is read while full (reordering / loss)",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:38.5-38.25 ($ingress_contract.sv:38$assert$733)",
+   "check": "ingress_buffer",
+   "what": "environment rule removed: the reader takes more words than are presented (underflow)",
+   "mutated": "harness (environment)",
+   "detected": true
+  }
+ ],
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "solver": "Z3 version 5.5.0 - 64 bit",
+ "meaning": "bmc PASS: no violation within the depth from reset. induction PASS: the assertions hold in every reachable state of the reduced-size module under the harness's assumptions. Neither is a statement about the memory subsystem or the PE.",
+ "all_as_expected": true,
+ "quick": false,
+ "set": "pe1_1"
+}

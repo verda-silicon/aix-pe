@@ -1,6 +1,6 @@
 {
- "what": "the 186 historical cases of PE-0 and PE-1.3 on rtl/matrix_subsystem_top.sv as changed by the closure (default parameters: L1 = 0, L1CV = 1, DMAC = 0), both harnesses, against the committed records",
- "command": "python3 tools/reproduce.py suites baseline regress validate pe_point --jobs 6 --out build/closure_regress",
+ "what": "the 186 historical cases of PE-0 and PE-1.3 on rtl/matrix_subsystem_top.sv as changed by the closure (default parameters: L1 = 0, L1CV = 1, DMAC = 0, L1ORG = 0), both harnesses, against the committed records",
+ "command": "/Users/kevinli/miniconda3/bin/python3 tools/reproduce.py suites baseline regress validate pe_point --jobs 6 --out build/closure_regress",
  "suites": {
   "baseline": {
    "runs": 6,
@@ -21,5 +21,5 @@
  },
  "runs": 186,
  "identical": 186,
- "note": "Run at closure checkpoint 2 on the top with the closed path wired in and off. `tools/pe1_4.py quick` (PE-1.4 unit bench, protocol pair and reduced subset against their records) and the unit and protocol tests passed on the same files. The suites are run again on the final commit of the closure."
+ "note": "final pass of the closure (tools/pe1_4c_final.py): run on the final files"
 }

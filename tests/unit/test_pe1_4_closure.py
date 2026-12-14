@@ -103,7 +103,7 @@ def test_the_synthesis_jobs_of_the_closure_name_existing_files_and_pair_every_al
     syn = _load(os.path.join(ROOT, "synth", "pe1_4c.py"), "synth_pe1_4c")
     J = syn.jobs()
     for n, j in J.items():
-        for f in j["sources"]:
+        for f in j.get("sources", []):      # the integrated subsystem is read from rtl/files.f
             assert os.path.exists(os.path.join(ROOT, f)), (n, f)
     for n in J:
         if n.startswith("l1_rd_lb_"):
@@ -112,3 +112,56 @@ def test_the_synthesis_jobs_of_the_closure_name_existing_files_and_pair_every_al
             assert "l1_wr_" + n[len("l1_wr_ll_"):] in J, n
         if n.startswith("l1_top_org") and not n.startswith("l1_top_org0"):
             assert "l1_top_org0" + n[len("l1_top_org0"):] in J, n
+
+
+# ---------------------------------------------------------------- Group E (docs/44) and the models (docs/45)
+def _dse():
+    sys.path[:0] = [os.path.join(ROOT, "tools"), ROOT]
+    return _load(os.path.join(ROOT, "tools", "pe1_4c_dse.py"), "pe1_4c_dse_t")
+
+
+def test_the_manifest_of_group_e_is_the_lists_of_the_tool():
+    import json
+    E = _dse()
+    man = json.load(open(os.path.join(ROOT, "results", "pe1_4_closure", "e_manifest.json")))
+    for st in E.STAGES:
+        assert [x["id"] for x in man["stages"][st]] == [x["id"] for x in E.experiments(st)], st
+    held = [n for n, s in E.CSPECS.items() if s["held_out"]]
+    assert man["held_out_set"] == held and len(held) >= 20 and all(E.CSPECS[n]["R"] == 64 for n in held)      # section 16 of the plan: at least twenty at the target scale
+
+
+def test_the_rings_of_the_capacity_plan_never_hold_two_live_blocks_in_one_place():
+    E = _dse()
+    w = dict(hardware=dict(L0WB=64), sim=dict(options={}), dma=dict(transfers=[dict(id=i, kind="AB"[i & 1], block=i // 2, initial=0, words=[16, 256][i & 1], data_offset=136 * i) for i in range(40)]),
+             egress=[dict(id=i, words=64, l1_address=100000 + 4096 * i) for i in range(20)])
+    w = E.capacity_plan(w, 1024, ("test", 4, 0, 0))
+    cp, ops = w["capacity_plan"], w["l1_system"]
+    assert cp["operand_ring_words"] + cp["result_ring_words"] == 1024
+    refills = [o for o in ops if o["kind"] == "W"]; drains = [o for o in ops if o["kind"] == "R"]
+    assert len(refills) == 40 and len(drains) == 20
+    for i, o in enumerate(refills):      # a refill lies in the operand ring and waits for every older transfer whose words it overwrites
+        a, b = o["address"] // 64, o["address"] // 64 + o["words"]
+        assert 0 <= a and b <= cp["operand_ring_words"]
+        over = [q["dma"] for q in refills[:i] if q["address"] // 64 < b and a < q["address"] // 64 + q["words"]]
+        # refills are presented in their order and transfers complete in theirs (the harness's `dcur`): when this refill is presented, every transfer that any
+        # refill up to it waits for is done, and with it every older one. So each block it overwrites must be no younger than the youngest such transfer
+        need = max([d for q in refills[:i + 1] for d in q["after_dma"]] or [-1])
+        assert set(o["after_dma"]) <= set(over) and all(d <= need for d in over)
+    for e in w["egress"]:
+        assert cp["operand_ring_words"] * 64 <= e["l1_phys"] < 1024 * 64 and all(ops[x]["kind"] == "R" for x in e["after_sys"])
+    assert all(t["after_sys"] == i for i, t in enumerate(w["dma"]["transfers"]))
+
+
+def test_the_cycle_model_of_the_l1_is_deterministic_and_keeps_its_limits():
+    sys.path[:0] = [ROOT]
+    from model.cycle import l1cyc as M
+    hw = dict(NB=8, TP=1, RLAT=1, NP=1, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1)
+    ops = [dict(idx=0, port=0, kind="R", addr=0, words=64), dict(idx=1, port=0, kind="W", addr=512, words=64, deps=[0]), dict(idx=2, port=0, kind="R", addr=512, words=8, deps=[1])]
+    a, b = M.L1(hw, cv=1).run([dict(o) for o in ops]), M.L1(hw, cv=1).run([dict(o) for o in ops])
+    assert a["finished"] and a["cycles"] == b["cycles"] and a["stats"]["read_words"][0] == 72 and a["stats"]["write_words"][0] == 64
+    assert a["stats"]["store_max"][0] <= 16 and a["stats"]["fifo_max"][0] <= 16 and a["stats"]["rout_max"][0] <= 4
+    assert a["ops"][1]["acc"] > a["ops"][0]["done"] and a["ops"][2]["acc"] > a["ops"][1]["done"]
+    slow = M.L1(dict(hw, NB=1), cv=1).run([dict(o) for o in ops])      # one bank: one read per cycle
+    assert slow["cycles"] > a["cycles"] * 3
+    arb = M.Arb(4, 4, 0)
+    assert arb.pick([1, 1, 1, 1], [3, 3, 0, 3]) == 2 and arb.pick([1, 1, 0, 1], [3, 3, 0, 3]) == 0      # R4: the urgent channel first; without one, round robin from the pointer

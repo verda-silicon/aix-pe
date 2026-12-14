@@ -21,12 +21,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 R = lambda *p: os.path.join(ROOT, *p)
 _s = importlib.util.spec_from_file_location("formal_pe1_3", R("formal", "pe1_3.py")); F3 = importlib.util.module_from_spec(_s); _s.loader.exec_module(F3)
 H = lambda f: R("formal", "pe1_4c", f)
-ARB = [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v")]
+ARB = [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v"), R("rtl", "l1", "l1_arb4.v")]
 L1 = [R("rtl", "l1", f) for f in ("l1_top.v", "l1_guard.v", "l1_rd.v", "l1_rd_lb.v", "l1_wr_ll.v", "l1_wr.v", "l1_xbar.v", "l1_bank.v")]
 MON = R("rtl", "interfaces", "l1_link_monitor.sv")
 FILES = dict(guard=[H("l1_guard_ind.sv"), R("rtl", "l1", "l1_guard.v")], link=[H("link_fv.sv"), R("rtl", "l1", "l1_guard.v"), R("rtl", "dma", "dma_link.v")],
              dmain=[H("l0_dma_in_ind.sv"), R("rtl", "dma", "l0_dma_in.v")], dmae=[H("l0_dma_in_fv.sv"), R("rtl", "dma", "l0_dma_in.v")], dmaog=[H("l0_dma_out_guard_ind.sv"), R("rtl", "dma", "l0_dma_out_guard.v")],
              top2=[H("l1_top_v2_fv.sv")] + L1 + ARB + [MON],
+             arb4=[R("rtl", "l1", "l1_arb4.v")],
              rdlb_ind=[R("formal", "pe1_4", "l1_rd_ind.sv"), R("rtl", "l1", "l1_rd_lb.v")], rdlb=[R("formal", "pe1_4", "l1_rd_fv.sv"), R("rtl", "l1", "l1_rd_lb.v")],
              wrll_ind=[R("formal", "pe1_4", "l1_wr_ind.sv"), R("rtl", "l1", "l1_wr_ll.v")], dmao=[H("dmao_release_fv.sv"), R("rtl", "dma", "l0_dma_out.v"), R("rtl", "dma", "l0_ingress_lanes.v")])
 C = lambda name, group, top, files, params, depth, k, what, **kw: dict(name=name, group=group, top=top, files=files, defines=kw.pop("defines", ["FORMAL", "FORMAL_L1", "FORMAL_DMAI"]), params=params, depth=depth, k=k, what=what, **kw)
@@ -55,7 +56,10 @@ CHECKS = [
     C("dma_out_source_release_tagged", "dmao", "dmao_release_fv", "dmao", dict(ISS=1), 12, 0, "BOUNDED. The same with tagged issue", defines=["FORMAL"], cover=12),
     C("top2_roundtrip_1r1w", "top2", "l1_top_v2_fv", "top2", dict(), 13, 0, "BOUNDED. l1_top with CV = 2, two 1R1W banks of two one-byte words, one port; requests, flushes, the window free: D1 to D3 of formal/pe1_4c/l1_top_v2_fv.sv "
       "(the link monitor, the round trip of a symbolic word across flushes, refusal exactly of what is illegal)", defines=["FORMAL"], budget=5400, cover=13),
-    C("top2_roundtrip_1rw_latency_2", "top2", "l1_top_v2_fv", "top2", dict(TP=0, RLAT=2), 16, 0, "BOUNDED. The same with single-port banks and read latency 2 (a flush of two cycles, responses in flight when it begins). Depth 16: with this latency a checked read delivers its word only from cycle 14 on (the cover says so)", defines=["FORMAL"], budget=14400, cover=16),
+    C("top2_roundtrip_1rw_latency_2", "top2", "l1_top_v2_fv", "top2", dict(TP=0, RLAT=2), 13, 0, "BOUNDED (13 cycles). The same with single-port banks and read latency 2 (a flush of two cycles, responses in flight when it begins). LIMIT: with this latency a checked read delivers its word only from cycle 14 on, "
+      "so within 13 cycles the round-trip property D2 is exercised on the flush, refusal and write side only; the next check goes deeper", defines=["FORMAL"], budget=5400),
+    C("top2_roundtrip_1rw_latency_2_deep", "top2deep", "l1_top_v2_fv", "top2", dict(TP=0, RLAT=2), 16, 0, "BOUNDED (16 cycles), EXTENDED: the same to the depth at which a checked read delivers its word (the covers must be reached). Hours of solver time; without a result within its budget it is NOT ESTABLISHED",
+      defines=["FORMAL"], budget=14400, cover=16),
     C("top2_roundtrip_resets", "top2", "l1_top_v2_fv", "top2", dict(RESETS=1, MAXW=2), 12, 0, "BOUNDED. The same with a reset of the L1 in any cycle", defines=["FORMAL"], budget=5400),
     # ---- expected counterexamples: an assumption of the contract removed (not a seeded bug of the RTL as it is; plan section 13.6)
     C("cex_flush_without_quiescence", "cex", "l1_top_v2_fv", "top2", dict(TP=0, RLAT=2), 16, 0, "COUNTEREXAMPLE (expect FAIL). The quiescence of the flush removed: the port goes from OPEN to CLOSED at once instead of waiting the read latency "
@@ -72,6 +76,12 @@ CHECKS = [
     C("org_top2_roundtrip_1r1w", "org", "l1_top_v2_fv", "top2", dict(), 13, 0, "BOUNDED. The round trip of top2_roundtrip_1r1w (D1 to D6, the same harness) on l1_top with ORG = 3: both alternative organisations", variant=[("l1_top_v2_fv.sv", ".BND(4), .CV(2)) dut", ".BND(4), .CV(2), .ORG(3)) dut")], defines=["FORMAL"], budget=5400, cover=13),
     C("org_top2_roundtrip_1rw_latency_2", "org", "l1_top_v2_fv", "top2", dict(TP=0, RLAT=2), 13, 0, "BOUNDED. The same with single-port banks and read latency 2", variant=[("l1_top_v2_fv.sv", ".BND(4), .CV(2)) dut", ".BND(4), .CV(2), .ORG(3)) dut")], defines=["FORMAL"], budget=7200),
     C("org_top2_roundtrip_resets", "org", "l1_top_v2_fv", "top2", dict(RESETS=1, MAXW=2), 12, 0, "BOUNDED. The same with a reset of the L1 in any cycle", variant=[("l1_top_v2_fv.sv", ".BND(4), .CV(2)) dut", ".BND(4), .CV(2), .ORG(3)) dut")], defines=["FORMAL"], budget=5400),
+    # ---- package E4: the fourth arbitration policy, R4 = urgent bit and round robin (rtl/l1/l1_arb4.v)
+    C("arb4_safety_4", "arb4", "l1_arb4", "arb4", dict(NC=4, FFREE=1), 16, 1, "INDUCTIVE. R4, four channels, levels free in every cycle, a bank free to refuse: one channel selected at most, only one that asks, somebody whenever anybody asks, and an urgent channel that asks is never passed by one that is not", defines=["FORMAL_RARB"]),
+    C("arb4_urgent_wait_2", "arb4", "l1_arb4", "arb4", dict(NC=2, FBND=1, FMASK=3), 20, 1, "INDUCTIVE. R4, two channels: a channel that asks and is urgent waits at most 1 cycle from becoming urgent. ASSUMED: the bank is used in every cycle in which somebody asks; a request persists until granted", defines=["FORMAL_RARB"]),
+    C("arb4_urgent_wait_4", "arb4", "l1_arb4", "arb4", dict(NC=4, FBND=3, FMASK=15), 24, 1, "INDUCTIVE. R4, four channels (two ports on single-port banks): at most 3 cycles", defines=["FORMAL_RARB"]),
+    C("arb4_urgent_wait_6", "arb4", "l1_arb4", "arb4", dict(NC=6, FBND=5, FMASK=63), 24, 1, "INDUCTIVE. R4, six channels: at most 5 cycles", defines=["FORMAL_RARB"]),
+    C("arb4_no_bound_for_a_channel_that_is_not_urgent", "arb4", "l1_arb4", "arb4", dict(NC=4, FBND=40, FMASK=15, FNU=1), 46, 0, "COUNTEREXAMPLE (expect FAIL). R4, four channels: a channel that is not urgent waits more than 40 cycles while urgent channels keep asking. R3 bounds that wait (BND + NC - 1); R4 does not", defines=["FORMAL_RARB"], expect="FAIL"),
 ]
 QUICK = ["guard_invariant", "link_safety_latency_2", "link_progress_latency_1", "dma_in_invariant", "dma_out_guard_invariant"]
 

@@ -1,0 +1,61 @@
+path,module,job,start,end,kind,depth_nand2
+request queue -> bank decode -> arbitration -> memory request,l1_xbar,l1_xbar_centre_wb8,read_request,read_grant,input to output (combinational through the module),26
+request queue -> bank decode -> arbitration -> memory request,l1_xbar,l1_xbar_centre_wb8,write_request,write_grant,input to output (combinational through the module),32
+request queue -> bank decode -> arbitration -> memory request,l1_xbar,l1_xbar_centre_wb8,levels,read_grant,input to output (combinational through the module),
+request queue -> bank decode -> arbitration -> memory request,l1_xbar,l1_xbar_centre_wb8,registers,read_grant,register to output,19
+request queue -> bank decode -> arbitration -> memory request,l1_rd_lb (the reference read channel is above the size bound at 64-byte words),l1_rd_lb_centre_wb64,registers,lane_request,register to output,31
+request queue -> bank decode -> arbitration -> memory request,l1_rd_lb (the reference read channel is above the size bound at 64-byte words),l1_rd_lb_centre_wb64,lane_grant,registers,input to register,24
+L1 response -> response routing -> ingress acceptance,l1_xbar,l1_xbar_centre_wb8,registers,response,register to output,7
+L1 response -> response routing -> ingress acceptance,l1_rd_lb,l1_rd_lb_centre_wb64,response,registers,input to register,15
+L1 response -> response routing -> ingress acceptance,l1_rd_lb,l1_rd_lb_centre_wb64,registers,link_offer,register to output,28
+L1 response -> response routing -> ingress acceptance,l1_rd_lb,l1_rd_lb_centre_wb64,link_take,registers,input to register,46
+L1 response -> response routing -> ingress acceptance,l0_ingress_lanes,e1_ingress_ni4_wb64,link_in,registers,input to register,37
+L1 response -> response routing -> ingress acceptance,l0_ingress_lanes,e1_ingress_ni4_wb64,registers,registers,register to register,34
+credit availability -> request issue,l1_rd_lb,l1_rd_lb_centre_wb64,limits,ready,input to output (combinational through the module),19
+credit availability -> request issue,l1_rd_lb,l1_rd_lb_centre_wb64,registers,ready,register to output,19
+credit availability -> request issue,l1_rd_lb,l1_rd_lb_centre_wb64,request,registers,input to register,30
+credit availability -> request issue,l0_dma_in,l0_dma_in_oq2_dq4_wb64,l1_ready,registers,input to register,63
+credit availability -> request issue,l0_dma_in,l0_dma_in_oq2_dq4_wb64,registers,l1_request,register to output,16
+credit availability -> request issue,l0_dma_in,l0_dma_in_oq2_dq4_wb64,descriptor,refusal,input to output (combinational through the module),48
+DMA-OUT egress -> L1 write arbitration,l1_wr_ll (the reference write channel is above the size bound at 64-byte words),l1_wr_ll_centre_wb64,link_offer,link_take,input to output (combinational through the module),25
+DMA-OUT egress -> L1 write arbitration,l1_wr_ll (the reference write channel is above the size bound at 64-byte words),l1_wr_ll_centre_wb64,link_offer,registers,input to register,64
+DMA-OUT egress -> L1 write arbitration,l1_wr_ll (the reference write channel is above the size bound at 64-byte words),l1_wr_ll_centre_wb64,registers,lane_request,register to output,22
+DMA-OUT egress -> L1 write arbitration,l1_xbar,l1_xbar_centre_wb8,write_request,write_grant,input to output (combinational through the module),32
+L1 write commit -> acknowledgment -> completion,l1_wr_ll,l1_wr_ll_centre_wb64,lane_grant,registers,input to register,36
+L1 write commit -> acknowledgment -> completion,l1_wr_ll,l1_wr_ll_centre_wb64,registers,acknowledgment,register to output,22
+external traffic arbitration,l1_xbar (two ports),l1_xbar_centre_wb8,read_request,read_grant,input to output (combinational through the module),26
+external traffic arbitration,l1_xbar (two ports),l1_xbar_centre_wb8,write_request,write_grant,input to output (combinational through the module),32
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,request,to_channel,input to output (combinational through the module),55
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,request,refusal,input to output (combinational through the module),54
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,flush,state,input to output (combinational through the module),
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,registers,ready,register to output,4
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,registers,registers,register to register,60
+reset and transaction identity checking,l1_guard,l1_guard_wq4_wb64,window,refusal,input to output (combinational through the module),
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,registers,registers,register to register,113
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,request,registers,input to register,146
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,link_in,registers,input to register,83
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,limits,registers,input to register,83
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,flush_and_window,registers,input to register,6
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,registers,link_out,register to output,32
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,registers,ready,register to output,21
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,registers,acknowledgment,register to output,17
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,request,ready,input to output (combinational through the module),
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,request,refusal,input to output (combinational through the module),85
+"the whole L1 (1R1W), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp1_wb8,link_in,link_out,input to output (combinational through the module),31
+"the whole L1 (1R1W), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp1_wb8,registers,registers,register to register,114
+"the whole L1 (1R1W), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp1_wb8,link_in,registers,input to register,73
+"the whole L1 (1R1W), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp1_wb8,registers,link_out,register to output,71
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,registers,registers,register to register,128
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,request,registers,input to register,141
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,link_in,registers,input to register,83
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,limits,registers,input to register,84
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,flush_and_window,registers,input to register,6
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,registers,link_out,register to output,32
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,registers,ready,register to output,21
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,registers,acknowledgment,register to output,17
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,request,ready,input to output (combinational through the module),
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,request,refusal,input to output (combinational through the module),85
+"the whole L1 (1RW), 8-byte words","l1_top, reference channels",e5_l1_top_org0_tp0_wb8,link_in,link_out,input to output (combinational through the module),31
+"the whole L1 (1RW), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp0_wb8,registers,registers,register to register,113
+"the whole L1 (1RW), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp0_wb8,link_in,registers,input to register,72
+"the whole L1 (1RW), 8-byte words","l1_top, alternative channels (docs/43)",e5_l1_top_org3_tp0_wb8,registers,link_out,register to output,71

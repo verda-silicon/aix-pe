@@ -2,9 +2,9 @@
  "tools": "yosys + yosys-smtbmc + z3",
  "quick": false,
  "checks": 31,
- "as_planned": 30,
+ "as_planned": 31,
  "inductive": 19,
- "bounded": 9,
+ "bounded": 10,
  "counterexamples": 2,
  "rows": [
   {
@@ -23,10 +23,10 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 1.6,
+   "seconds": 1.7,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 1.1,
+   "bmc_seconds": 1.2,
    "induction": "PASS",
    "induction_k": 3,
    "induction_seconds": 0.2
@@ -48,13 +48,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 2.7,
+   "seconds": 3.0,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 2.1,
+   "bmc_seconds": 2.3,
    "induction": "PASS",
    "induction_k": 4,
-   "induction_seconds": 0.3
+   "induction_seconds": 0.4
   },
   {
    "name": "xbar_grants_3_ports_r1",
@@ -74,13 +74,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 4.3,
+   "seconds": 5.1,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 3.4,
+   "bmc_seconds": 3.9,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.6
+   "induction_seconds": 0.8
   },
   {
    "name": "xbar_grants_3_ports_r3",
@@ -101,13 +101,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 4.8,
+   "seconds": 6.3,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 4.0,
+   "bmc_seconds": 5.0,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.5
+   "induction_seconds": 0.8
   },
   {
    "name": "xbar_grants_4_banks_4_lanes",
@@ -128,13 +128,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 2.2,
+   "seconds": 3.0,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 1.5,
+   "bmc_seconds": 2.0,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.4
+   "induction_seconds": 0.5
   },
   {
    "name": "xbar_data_1r1w",
@@ -152,10 +152,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 27.4,
+   "seconds": 28.7,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 27.2
+   "bmc_seconds": 28.5
   },
   {
    "name": "xbar_data_1rw_latency_2",
@@ -174,10 +174,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 17.3,
+   "seconds": 22.4,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 17.0
+   "bmc_seconds": 22.2
   },
   {
    "name": "rd_invariant",
@@ -192,13 +192,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 89.2,
+   "seconds": 92.9,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 34.8,
+   "bmc_seconds": 37.9,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 54.2
+   "induction_seconds": 54.6
   },
   {
    "name": "rd_invariant_latency_2",
@@ -215,13 +215,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 95.2,
+   "seconds": 93.1,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 34.6,
+   "bmc_seconds": 31.9,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 60.3
+   "induction_seconds": 60.9
   },
   {
    "name": "rd_invariant_4_lanes",
@@ -241,13 +241,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 349.1,
+   "seconds": 351.0,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 1.2,
+   "bmc_seconds": 1.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 347.6
+   "induction_seconds": 349.6
   },
   {
    "name": "rd_stream",
@@ -265,10 +265,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 311.0,
+   "seconds": 317.4,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 310.6
+   "bmc_seconds": 317.0
   },
   {
    "name": "rd_stream_latency_2_resets",
@@ -288,10 +288,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 0.6
+   "bmc_seconds": 0.4
   },
   {
    "name": "rd_stream_two_byte_words",
@@ -310,10 +310,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 154.9,
+   "seconds": 132.8,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 154.5
+   "bmc_seconds": 132.5
   },
   {
    "name": "wr_invariant",
@@ -328,13 +328,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 318.3,
+   "seconds": 321.6,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 96.6,
+   "bmc_seconds": 98.6,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 221.6
+   "induction_seconds": 222.8
   },
   {
    "name": "wr_invariant_4_lanes",
@@ -354,13 +354,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 474.6,
+   "seconds": 479.7,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 14.6,
+   "bmc_seconds": 14.0,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 459.7
+   "induction_seconds": 465.5
   },
   {
    "name": "wr_contract",
@@ -375,10 +375,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 1067.6,
+   "seconds": 933.6,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 1067.1
+   "bmc_seconds": 933.1
   },
   {
    "name": "wr_contract_resets",
@@ -396,10 +396,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 100.7,
+   "seconds": 111.5,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 100.2
+   "bmc_seconds": 111.0
   },
   {
    "name": "arb_safety_4_R0",
@@ -570,7 +570,7 @@
    "seconds": 3.3,
    "bmc": "PASS",
    "bmc_depth": 24,
-   "bmc_seconds": 3.0,
+   "bmc_seconds": 3.1,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 0.2
@@ -621,10 +621,10 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 6.2,
+   "seconds": 5.6,
    "bmc": "PASS",
    "bmc_depth": 40,
-   "bmc_seconds": 6.0,
+   "bmc_seconds": 5.3,
    "induction": "PASS",
    "induction_k": 22,
    "induction_seconds": 0.1
@@ -646,11 +646,11 @@
    "expect": "FAIL",
    "established": "counterexample",
    "as_planned": true,
-   "seconds": 1.4,
+   "seconds": 1.3,
    "bmc": "FAIL",
    "bmc_depth": 46,
    "bmc_seconds": 1.3,
-   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$761)",
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$999)",
    "failed_in_step": 42
   },
   {
@@ -670,11 +670,11 @@
    "expect": "FAIL",
    "established": "counterexample",
    "as_planned": true,
-   "seconds": 2.8,
+   "seconds": 2.9,
    "bmc": "FAIL",
    "bmc_depth": 46,
-   "bmc_seconds": 2.7,
-   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$767)",
+   "bmc_seconds": 2.8,
+   "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$1005)",
    "failed_in_step": 42
   },
   {
@@ -689,10 +689,17 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 1435.0,
+   "seconds": 1527.2,
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 1434.3
+   "bmc_seconds": 1526.4,
+   "rerun": "run again alone with a time budget of 7200 s: beside other jobs of the final pass it had run out of its 2400 s without a result (recorded then as not established)",
+   "first_run": {
+    "bmc": "TIMEOUT",
+    "bmc_depth": 12,
+    "seconds": 2400.9,
+    "as_planned": false
+   }
   },
   {
    "name": "top_roundtrip_1rw_latency_2",
@@ -707,12 +714,12 @@
    ],
    "what": "F9, F10, BOUNDED. The same with single-port banks and read latency 2",
    "expect": "PASS",
-   "established": "none",
-   "as_planned": false,
-   "seconds": 3000.8,
-   "bmc": "TIMEOUT",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 3436.0,
+   "bmc": "PASS",
    "bmc_depth": 13,
-   "bmc_seconds": 3000
+   "bmc_seconds": 3435.1
   },
   {
    "name": "top_roundtrip_resets",
@@ -729,10 +736,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 167.1,
+   "seconds": 208.5,
    "bmc": "PASS",
    "bmc_depth": 11,
-   "bmc_seconds": 166.3
+   "bmc_seconds": 207.6
   }
  ],
  "seeded_bugs": [
@@ -874,7 +881,7 @@
    "detected": true,
    "bmc": "FAIL",
    "failed_in_step": 1,
-   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:45.108-45.135 ($l1_xbar_fv.sv:45$assert$1997)"
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:45.108-45.135 ($l1_xbar_fv.sv:45$assert$2210)"
   },
   {
    "bug": "xbar_single_port_two_accesses",
@@ -884,7 +891,7 @@
    "detected": true,
    "bmc": "FAIL",
    "failed_in_step": 1,
-   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:36.26-36.47 ($l1_xbar_fv.sv:36$assert$2653)"
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:36.26-36.47 ($l1_xbar_fv.sv:36$assert$2742)"
   },
   {
    "bug": "xbar_response_tag_stage",
@@ -894,9 +901,9 @@
    "detected": true,
    "bmc": "FAIL",
    "failed_in_step": 3,
-   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:72.7-72.56 ($l1_xbar_fv.sv:72$assert$2755)"
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:72.7-72.56 ($l1_xbar_fv.sv:72$assert$2859)"
   }
  ],
  "seeded_bugs_detected": 16,
- "note": "INTERIM (closure checkpoint 3): the 31 checks of formal/pe1_4.py on the channel files as changed by the closure (flush input), run in six groups in parallel while other jobs used the machine. top_roundtrip_1rw_latency_2 reached its time budget of 3000 s without a result (it took 2790 s alone at the tag pe1_4-initial): NOT ESTABLISHED in this run, not a pass and not a failure. All checks are run again, one at a time, on the final commit of the closure."
+ "note": "final pass of the closure: the 31 checks of formal/pe1_4.py and its sixteen mutations on the files of the final commit (three solver jobs side by side at most). A check without a result within its budget is NOT ESTABLISHED."
 }

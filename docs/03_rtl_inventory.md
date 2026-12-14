@@ -63,6 +63,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/interfaces/mem_contract_pkg.sv` | 39 |
 | `rtl/interfaces/out_completion_monitor.sv` | 39 |
 | `rtl/interfaces/rv_monitor.sv` | 32 |
+| `rtl/l1/l1_arb4.v` | 60 |
 | `rtl/l1/l1_bank.v` | 24 |
 | `rtl/l1/l1_guard.v` | 157 |
 | `rtl/l1/l1_rd.v` | 192 |
@@ -70,7 +71,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/l1/l1_top.v` | 116 |
 | `rtl/l1/l1_wr.v` | 161 |
 | `rtl/l1/l1_wr_ll.v` | 194 |
-| `rtl/l1/l1_xbar.v` | 104 |
+| `rtl/l1/l1_xbar.v` | 114 |
 | `rtl/matrix/mx_cell.v` | 37 |
 | `rtl/matrix/mx_engine.v` | 180 |
 | `rtl/matrix/mx_feed.v` | 135 |
@@ -87,7 +88,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/pe_top.v` | 171 |
 | `rtl/vector/l0_vsyn.v` | 147 |
 
-Total: 5,006 lines of RTL.
+Total: 5,076 lines of RTL.
 <!-- /GEN -->
 
 ## External dependencies

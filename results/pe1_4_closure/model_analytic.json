@@ -1,0 +1,18 @@
+{
+ "evidence": "ANALYTICAL bounds against RTL-SIMULATED runs",
+ "bandwidth": {
+  "runs": 237,
+  "inside_the_bounds": 237,
+  "below_the_lower_bound": 0,
+  "above_the_upper_bound": 0,
+  "largest_excess_cycles": 0,
+  "mean_position_between_the_bounds": 0.171,
+  "note": "position 0: the run costs what the reference costs (the extra transfer time is hidden); 1: every extra cycle of every transfer is added"
+ },
+ "capacity": {
+  "runs": 96,
+  "mean_abs_percentage_error": 12.13,
+  "max_abs_percentage_error": 63.36,
+  "within_10_percent": 63
+ }
+}

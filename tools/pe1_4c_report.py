@@ -112,6 +112,10 @@ def build():
         A("")
         if f4.get("note"):
             A(f4["note"]); A("")
+        for r in f4["rows"]:
+            if r.get("rerun"):
+                fr = r.get("first_run") or {}
+                A(f"`{r['name']}`: {r['rerun']}. First run: {fr.get('bmc')} to depth {fr.get('bmc_depth')} after {fr.get('seconds')} s. The row of the table is the second run; the property, its depth and the files are those of the first."); A("")
         if f4.get("seeded_bugs"):
             A(f"The sixteen mutations of PE-1.4 against their formal checks, on the changed files: {f4['seeded_bugs_detected']} of {len(f4['seeded_bugs'])} refuted.")
             A("")
@@ -153,7 +157,41 @@ def build():
         A("")
         A(reg.get("note", ""))
         A("")
+    n = properties(fc, f4)
+    if n:
+        A("## 10. One row per formal property (section 13.10 of the plan)")
+        A("")
+        A(f"`results/pe1_4_closure/formal/properties.csv`: {n} rows with the fields section 13.10 asks for: property identifier, RTL module and harness, configuration, environment assumptions and limits")
+        A("(the text of the check), proof engine, bounded depth, induction depth, run time, outcome (INDUCTIVE, BOUNDED, EXPECTED COUNTEREXAMPLE, or NOT ESTABLISHED with the solver's answer), covers reached.")
+        A("A timeout or an unknown is NOT ESTABLISHED in that file and in every table of this document; it is never a pass.")
+        A("")
+        A("Address decoding and injectivity of the interleaved bank map (section 13.1; scope amendment SA-3 keeps this proof): property A5 of the interconnect harness (`formal/pe1_4/l1_xbar_fv.sv`, checks `xbar_data_*`")
+        A("of the PE-1.4 set) watches ONE symbolic word address over the whole legal space: a read granted for it returns the word as it was, and the word changes only by a granted write for it, under that write's mask. An")
+        A("address that aliased onto another would break it. The check is BOUNDED; the two decode mutations (bank select of writes, row address of reads) are refuted. An inductive injectivity lemma was not written.")
+        A("")
     return "\n".join(L) + "\n"
+
+
+def properties(fc, f4):
+    """-> results/pe1_4_closure/formal/properties.csv; the number of rows"""
+    import csv
+    rows = []
+    for name, d, drv in (("closure", fc, "formal/pe1_4c.py"), ("PE-1.4 on the final files", f4, "formal/pe1_4.py")):
+        for r in (d or {}).get("rows", []):
+            exp = r.get("expect", "PASS")
+            if not r.get("as_planned"):
+                out = f"NOT ESTABLISHED (bounded: {r.get('bmc')}" + (f"; induction: {r.get('induction')}" if r.get("induction") else "") + (f"; covers {r.get('covers_reached')} of {r.get('covers_total')}" if r.get("covers_total") else "") + ")"
+            else:
+                out = {"inductive": "INDUCTIVE (PASS)", "bounded": "BOUNDED (PASS to the depth)", "counterexample": "EXPECTED COUNTEREXAMPLE found"}.get(r.get("established"), str(r.get("established")))
+            rows.append(dict(property=r["name"], set=name, driver=drv, group=r.get("group"), rtl_module_and_harness=r.get("top"), configuration=json.dumps(r.get("parameters"), sort_keys=True), defines=" ".join(r.get("defines") or []),
+                             assumptions_and_limits=r.get("what", ""), proof_engine="yosys-smtbmc + z3: bounded model checking" + (", k-induction" if r.get("induction") else "") + (", cover search" if r.get("covers_total") else ""), bmc_depth=r.get("bmc_depth"),
+                             induction_depth=r.get("induction_k", ""), runtime_s=r.get("seconds"), expected=exp, outcome=out, covers_reached=r.get("covers_reached", ""), covers_total=r.get("covers_total", "")))
+    if not rows:
+        return 0
+    f = os.path.join(RES, "formal", "properties.csv")
+    with open(f, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+    return len(rows)
 
 
 def main():

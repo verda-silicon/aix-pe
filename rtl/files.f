@@ -30,4 +30,5 @@ rtl/l1/l1_wr_ll.v
 rtl/l1/l1_guard.v
 rtl/l1/l1_wr.v
 rtl/l1/l1_xbar.v
+rtl/l1/l1_arb4.v
 rtl/l1/l1_bank.v

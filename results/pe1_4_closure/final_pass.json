@@ -1,0 +1,302 @@
+{
+ "what": "the final pass of the PE-1.4 closure (tools/pe1_4c_final.py): every record of the closure produced again on the final files; three streams side by side",
+ "simulation": [
+  {
+   "step": "lint",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/lint.py",
+   "exit_code": 0,
+   "seconds": 188,
+   "last_line": "pe_top (phase 4)                          : clean",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "unit_tests",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -m pytest tests/unit -q",
+   "exit_code": 0,
+   "seconds": 6,
+   "last_line": "117 passed in 5.28s",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "generated_documents",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/report.py --check",
+   "exit_code": 0,
+   "seconds": 0,
+   "last_line": "51 documents, 0 updated",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "imported_files",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/migrate.py check",
+   "exit_code": 0,
+   "seconds": 0,
+   "last_line": "177 imported files, source commit 7d3cf502a591: all identical",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "regression",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/reproduce.py suites baseline regress validate pe_point --jobs 6 --out build/closure_regress",
+   "exit_code": 0,
+   "seconds": 2311,
+   "last_line": "pe_point: 2 of 2 reproduced (recorded cycles = SV bench = C++ harness, all outputs identical) in 103 s",
+   "runs": 186,
+   "identical": 186,
+   "as_planned": true,
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "pe1_4_quick",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4.py quick",
+   "exit_code": 0,
+   "seconds": 58,
+   "last_line": "   cycle counts identical to the record: True",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "unit_v1",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/l1_unit.py --out build/final/unit_v1.json --jobs 6",
+   "exit_code": 0,
+   "seconds": 2,
+   "last_line": "L1 unit bench: 400 of 400 runs pass on 50 hardware points (scoreboard, monitors, limits, final image = model = reference); directed: 20 of 20",
+   "grid_runs": 400,
+   "grid_passed": 400,
+   "grid_rows_identical_to_the_pe1_4_record": 400,
+   "directed": 20,
+   "directed_passed": 20,
+   "directed_identical_to_the_pe1_4_record": 20,
+   "as_planned": true,
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "unit_v2",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/l1_unit_v2.py --out results/pe1_4_closure/l1_unit_v2.json --jobs 6",
+   "exit_code": 0,
+   "seconds": 44,
+   "last_line": "L1 unit bench, port contract version 2: 84 of 84 point-seeds pass (legal = version 1 event for event; illegal requests refused; flushes; resets); directed 14 of 14; totals {'legal_runs_with_identical_events_under_both_versions': 84, 'refused': 1980, 'refused_by_code': {'ZERO': 426, 'ALIGN': 323, 'LAST': 323, 'RANGE': 744, 'DUPID': 54, 'EPOCH': 110}, 'flushes': 325, 'cancelled_reads': 356, 'cancell",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "l1_sv",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/l1_sv.py --out results/pe1_4_closure/l1_sv.json --jobs 4",
+   "exit_code": 0,
+   "seconds": 56,
+   "last_line": "L1, SystemVerilog harness against the C++ bench: 30 of 30 point-seeds with identical logs in all four runs (120 runs, 12809 log lines compared; 505 refusals, 100 flushes)",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "protocol",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_protocol.py --out results/pe1_4_closure/protocol",
+   "exit_code": 0,
+   "seconds": 54,
+   "last_line": "100 protocol runs of the closed path (5 hardware points, 20 scenarios): 100 pass, C++ and SV logs identical in 100; refused 110, outcomes OK 1798, ABORTED 192, resets PE / L1 / both 55 / 45 / 5, link aborts 40",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "epoch",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_epoch.py",
+   "exit_code": 0,
+   "seconds": 7,
+   "last_line": "epoch wraparound: A (3 resets) ignored acknowledgments 1, early completion False; B (4 resets, epoch shows 0) early completion True: ['epoch 4: descriptor 5 completed in cycle 123 before its last word was committed']; C {'case': 'C_closed_path_six_resets', 'runs': 5, 'passed': 5, 'resets': 30, 'findings': 0}; as expected: True",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "alternatives_unit",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_org.py --jobs 4",
+   "exit_code": 0,
+   "seconds": 298,
+   "last_line": "alternative organisations: version 1 bench (ORG = 1) 188 of 188; version 2 bench (ORG = 3) 84 of 84, cycles [0.9242, 1.0565]; directed 14 of 14; seeded bugs detected 11 of 11",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "alternatives_s1_org1",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_org.py --s1 --org 1 --jobs 4",
+   "exit_code": 0,
+   "seconds": 126,
+   "last_line": "S1 with ORG = 1 against the reference: 882 runs, passed 882 (reference 882); words per cycle 1.0 to 1.0, geometric mean 1.0; more than 2 % slower: 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "alternatives_s1_org2",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_org.py --s1 --org 2 --jobs 4",
+   "exit_code": 0,
+   "seconds": 75,
+   "last_line": "S1 with ORG = 2 against the reference: 882 runs, passed 882 (reference 882); words per cycle 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "alternatives_s1_org3",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_org.py --s1 --org 3 --jobs 4",
+   "exit_code": 0,
+   "seconds": 73,
+   "last_line": "S1 with ORG = 3 against the reference: 882 runs, passed 882 (reference 882); words per cycle 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "workloads",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_workloads.py reduced heldout target target_added --jobs 4",
+   "exit_code": 0,
+   "seconds": 517,
+   "last_line": "closed path, stages ['reduced', 'heldout', 'target', 'target_added']: 221 runs on 24 hardware points, 221 pass, in 517 s; total cycles against the original runs: 0.9719 to 1.0342",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "workloads_org1",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_workloads.py reduced heldout target target_added --org 1 --jobs 4",
+   "exit_code": 1,
+   "seconds": 592,
+   "last_line": "   FAIL t4_t64_m64_fresh_small_m_NLR2_NLW2_closed_org1 could not be derived",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "runs": 221,
+   "passed": 206,
+   "organisation_does_not_exist_for": 15,
+   "as_planned": true,
+   "note": "exit code 1 is the tool's count of the runs that are not derivable; every derivable run passes",
+   "ended_as_planned": true
+  },
+  {
+   "step": "workloads_org2",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_workloads.py reduced heldout target target_added --org 2 --jobs 4",
+   "exit_code": 1,
+   "seconds": 544,
+   "last_line": "   FAIL t4_t64_m64_fresh_small_m_NLR2_NLW2_closed_org2 could not be derived",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "runs": 221,
+   "passed": 206,
+   "organisation_does_not_exist_for": 15,
+   "as_planned": true,
+   "note": "exit code 1 is the tool's count of the runs that are not derivable; every derivable run passes",
+   "ended_as_planned": true
+  },
+  {
+   "step": "workloads_org3",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_workloads.py reduced heldout target target_added --org 3 --jobs 4",
+   "exit_code": 1,
+   "seconds": 590,
+   "last_line": "   FAIL t4_t64_m64_fresh_small_m_NLR2_NLW2_closed_org3 could not be derived",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "runs": 221,
+   "passed": 206,
+   "organisation_does_not_exist_for": 15,
+   "as_planned": true,
+   "note": "exit code 1 is the tool's count of the runs that are not derivable; every derivable run passes",
+   "ended_as_planned": true
+  },
+  {
+   "step": "group_e",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u tools/pe1_4c_dse.py run e1r e1t e2r e2t e4c e4h e4p --jobs 4",
+   "exit_code": 0,
+   "seconds": 1426,
+   "last_line": "e4p: 138 runs on 24 hardware points, 138 pass, 0 not passed, in 231 s",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "model_s1",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_model.py s1",
+   "exit_code": 0,
+   "seconds": 25,
+   "last_line": "held out by link behaviour {'always': (0.0, 0.0), 'gated 8 of 32': (1.313, 21.79), 'random 50%': (0.819, 14.77)}",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "model_workloads",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_model.py wl",
+   "exit_code": 0,
+   "seconds": 26,
+   "last_line": "e4h {'runs': 62, 'within_1_percent': 52, 'within_5_percent': 58, 'mean_abs_percentage_error': 1.166, 'max_abs_percentage_error': 17.92, 'mean_signed_percentage_error': 1.111, 'not_finished': 0, 'max_error_of_the_ratio_to_the_reference': 0.1827}",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "model_analytic",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_model.py analytic",
+   "exit_code": 0,
+   "seconds": 1,
+   "last_line": "{'evidence': 'ANALYTICAL bounds against RTL-SIMULATED runs', 'bandwidth': {'runs': 237, 'inside_the_bounds': 237, 'below_the_lower_bound': 0, 'above_the_upper_bound': 0, 'largest_excess_cycles': 0, 'mean_position_between_the_bounds': 0.171, 'note': 'position 0: the run costs what the reference costs (the extra transfer time is hidden); 1: every extra cycle of every transfer is added'}, 'capacity':",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "artifacts",
+   "command": "/Users/kevinli/miniconda3/bin/python3 tools/pe1_4c_artifacts.py",
+   "exit_code": 0,
+   "seconds": 79,
+   "last_line": "waveform /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/results/pe1_4_closure/artifacts/waves/pe_reset_l1_survives_at_23.fst 125877",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "seeded_bugs",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u tools/pe1_4c_bugs.py --out results/pe1_4_closure/seeded_bugs.json",
+   "exit_code": 0,
+   "seconds": 211,
+   "last_line": "seeded bugs (closure): 18 of 18 categories with every mutation detected in simulation and formally; 26 mutations, 26 detected in simulation, 26 formally",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  }
+ ],
+ "tools": {
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "python": "3.11.4"
+ },
+ "sources": {
+  "simulation": {
+   "sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "files": 274,
+   "what": "sha256 over the path and contents of every file under rtl, sim, model, formal, synth, tools, config, spec, legacy and CMakeLists.txt when the last step was recorded; each step carries the hash it ran on"
+  },
+  "formal": {
+   "sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "files": 274,
+   "what": "sha256 over the path and contents of every file under rtl, sim, model, formal, synth, tools, config, spec, legacy and CMakeLists.txt when the last step was recorded; each step carries the hash it ran on"
+  },
+  "synthesis": {
+   "sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "files": 274,
+   "what": "sha256 over the path and contents of every file under rtl, sim, model, formal, synth, tools, config, spec, legacy and CMakeLists.txt when the last step was recorded; each step carries the hash it ran on"
+  }
+ },
+ "formal": [
+  {
+   "step": "formal_retry_top_roundtrip_1r1w",
+   "command": "formal/pe1_4.py --only top_roundtrip_1r1w --no-bugs (time budget 2400 s x 3.0, set by tools/pe1_4c_final.py; the check unchanged)",
+   "exit_code": 0,
+   "seconds": 1527,
+   "last_line": "top_roundtrip_1r1w: bmc PASS to 12",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  }
+ ],
+ "synthesis": [
+  {
+   "step": "synthesis",
+   "command": "/Users/kevinli/miniconda3/bin/python3 synth/pe1_4c.py --again",
+   "exit_code": 0,
+   "seconds": 4311,
+   "last_line": "synthesis (closure): 90 jobs, 0 failed []",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  }
+ ],
+ "sources_identical_in_every_step": true,
+ "steps": 27,
+ "steps_as_planned": 27
+}

@@ -67,7 +67,7 @@ rtl:
   L1WQ:     {type: int, min: 1, max: 16, default: 4, doc: "write requests accepted and not acknowledged, per port, at most"}
   L1RB:     {type: int, choices: [2, 4, 8, 16, 32, 64, 128, 256], default: 16, doc: "reorder store of an L1 read channel in words (at least L1NLR and INGNI)"}
   L1WF:     {type: int, choices: [2, 4, 8, 16, 32, 64, 128, 256], default: 16, doc: "receive FIFO of an L1 write channel in words (at least L1NLW and DONO)"}
-  L1POL:    {type: int, choices: [0, 1, 2, 3], default: 1, doc: "L1 bank arbitration over the channels: 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND"}
+  L1POL:    {type: int, choices: [0, 1, 2, 3, 4], default: 1, doc: "L1 bank arbitration over the channels: 4 R4 urgent bit (level 0) and round robin (rtl/l1/l1_arb4.v; PE-1.4 closure, experimental); 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND"}
   L1BND:    {type: int, min: 1, max: 250, default: 16, doc: "bound of L1POL = 3 in cycles"}
   # PE-1.4 closure (docs/39); the defaults are the subsystem as it was at the tag pe1_4-initial
   L1CV:     {type: int, choices: [1, 2], default: 1, doc: "L1 port contract: 1 version 1 (docs/31); 2 version 2 (docs/39): refusal of illegal requests, a window, a flush handshake and an epoch per port, a reset of its own"}

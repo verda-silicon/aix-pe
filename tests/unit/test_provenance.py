@@ -18,7 +18,7 @@ def test_every_rtl_file_is_imported_or_declared_new():
                               "rtl/interfaces/mem_contract_pkg.sv",
                               "rtl/dma/l0_ingress_sel.v", "rtl/dma/l0_ingress_lanes.v", "rtl/dma/l0_ingress_framed.v",
                               "rtl/dma/l0_dma_out.v", "rtl/memory/l0_banked_rx.v", "rtl/memory/l0_rarb.v", "rtl/interfaces/out_completion_monitor.sv",      # PE-1.3: read-out engine, extended read interconnect, read arbiter, read-out completion monitor
-                              "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v", "rtl/interfaces/l1_link_monitor.sv",      # PE-1.4: the L1 memory subsystem and the monitor of its side of the link
+                              "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_arb4.v", "rtl/l1/l1_bank.v", "rtl/interfaces/l1_link_monitor.sv",      # PE-1.4: the L1 memory subsystem and the monitor of its side of the link
                               "rtl/dma/l0_dma_in.v", "rtl/dma/l0_dma_out_guard.v", "rtl/dma/dma_link.v"}      # PE-1.4 closure (docs/39): DMA-IN source controller, read-out guard, link controller
     #      # PE-1.2: the selector and the candidate ingress organisations
     hw = {l.strip() for fl in ("files.f", "files_p4.f") for l in open(os.path.join(ROOT, "rtl", fl)) if l.startswith("rtl/")}

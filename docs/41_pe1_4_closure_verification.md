@@ -9,10 +9,10 @@
 
 | what | result | file |
 |---|---|---|
-| L1 alone, port contract version 2 (C++ bench with scoreboard) | 84 of 84 point-seeds, four runs each; 12 of 12 directed tests | `l1_unit_v2.json` |
+| L1 alone, port contract version 2 (C++ bench with scoreboard) | 84 of 84 point-seeds, four runs each; 14 of 14 directed tests | `l1_unit_v2.json` |
 | L1 alone, stand-alone SystemVerilog harness against the C++ bench | 30 of 30 point-seeds with identical logs in all four runs (120 runs, 12809 log lines) | `l1_sv.json` |
-| closed path, protocol scenarios in two benches | 90 of 90 runs pass the reference checker; C++ and SystemVerilog logs identical in 90 | `protocol/protocol.json` |
-| formal, the checks of PE-1.4 again on the changed channel files | 30 of 31 as planned: 19 inductive, 9 bounded, 2 expected counterexamples | `formal/pe1_4.json` |
+| closed path, protocol scenarios in two benches | 100 of 100 runs pass the reference checker; C++ and SystemVerilog logs identical in 100 | `protocol/protocol.json` |
+| formal, the checks of PE-1.4 again on the changed channel files | 31 of 31 as planned: 19 inductive, 10 bounded, 2 expected counterexamples | `formal/pe1_4.json` |
 | seeded bugs, the eighteen required categories | 18 of 18 categories with every mutation detected; 26 mutations: 26 detected in simulation, 26 formally | `seeded_bugs.json` |
 | epoch wraparound without quiescence, demonstrated | as expected | `epoch_wraparound.json` |
 | historical cases on the changed top | 186 of 186 identical to the records of PE-0 and PE-1.3 | `regression.json` |
@@ -50,6 +50,8 @@ cancelled write old or new and whole, the epoch one more on reopening); a progra
 | flush_with_everything_in_flight_other_port_runs | {'0': {}, '1': {}} | 4 | 459 | yes |
 | flush_of_an_idle_port | {'0': {}} | 2 | 50 | yes |
 | wrong_epoch_after_a_flush | {'0': {'6': 1}} | 1 | 46 | yes |
+| requests_of_65535_words | {'0': {}} | 0 | 81936 | yes |
+| sixteen_requests_outstanding_in_both_directions | {'0': {}} | 0 | 6316 | yes |
 | partial_last_word_not_a_multiple_of_the_mask_granule | {'0': {'3': 2}} | 0 | 6 | yes |
 
 The version 1 unit bench of PE-1.4 (400 grid runs, 20 directed tests) was run again on the changed files: stimuli, cycle counts and results identical to
@@ -73,15 +75,17 @@ descriptors (refusal codes, outcomes, every L0 write and L1 commit, source relea
 
 | hardware point | scenarios | pass | C++ log = SV log | refused | outcomes OK | ABORTED | resets PE / L1 / both | link aborts | monitor violations |
 |---|---|---|---|---|---|---|---|---|---|
-| closed_dev_pipelined | 18 | 18 | 18 | 22 | 358 | 31 | 11 / 9 / 1 | 8 | 0 |
-| one_descriptor_at_a_time | 18 | 18 | 18 | 22 | 350 | 37 | 11 / 9 / 1 | 8 | 0 |
-| four_issued_1rw_latency_2 | 18 | 18 | 18 | 22 | 336 | 41 | 11 / 9 / 1 | 8 | 0 |
-| tagged_read_out_narrow_buffers | 18 | 18 | 18 | 22 | 341 | 43 | 11 / 9 / 1 | 8 | 0 |
-| two_lanes_one_port | 18 | 18 | 18 | 22 | 343 | 40 | 11 / 9 / 1 | 8 | 0 |
+| closed_dev_pipelined | 20 | 20 | 20 | 22 | 372 | 31 | 11 / 9 / 1 | 8 | 0 |
+| one_descriptor_at_a_time | 20 | 20 | 20 | 22 | 364 | 37 | 11 / 9 / 1 | 8 | 0 |
+| four_issued_1rw_latency_2 | 20 | 20 | 20 | 22 | 350 | 41 | 11 / 9 / 1 | 8 | 0 |
+| tagged_read_out_narrow_buffers | 20 | 20 | 20 | 22 | 355 | 43 | 11 / 9 / 1 | 8 | 0 |
+| two_lanes_one_port | 20 | 20 | 20 | 22 | 357 | 40 | 11 / 9 / 1 | 8 | 0 |
 
 | scenario | what it shows | cycles (first point) |
 |---|---|---|
 | transfers_in_and_out | legal transfers into L0, some back to back, and read-outs of what they brought (each after the outcome of its transfer) | 81 |
+| regions_of_one_bank | regions of a single L0 bank (bank group of one): the four lanes of a transfer all ask one bank, so lanes WAIT for their grants in both directions; completion and source release must still come with the last grant, not before | 113 |
+| the_whole_l0_in_one_descriptor | boundary (plan section 3.3): one direction-0 descriptor and one read-out descriptor of the maximum length this L0 allows (all its words); the tables and counters at their limits | 158 |
 | partial_last_words_into_nonzero_memory | every length of a partial last word in both directions; the bytes outside the transfer are nonzero before and must be unchanged after (clause PW-3) | 76 |
 | illegal_descriptors_into_l0 | one illegal direction-0 descriptor of every kind between legal ones: each refused with its code, nothing of it executed, the legal ones complete | 36 |
 | illegal_read_out_descriptors | one illegal read-out descriptor of every kind between legal ones | 36 |
@@ -106,23 +110,23 @@ Both L1 channels gained a flush input (tied low under version 1). The thirty-one
 
 | check | established | bounded | induction | seconds |
 |---|---|---|---|---|
-| xbar_grants_1r1w | inductive | PASS to 8 | k = 3: PASS | 1.6 |
-| xbar_grants_1rw_latency_2 | inductive | PASS to 8 | k = 4: PASS | 2.7 |
-| xbar_grants_3_ports_r1 | inductive | PASS to 6 | k = 3: PASS | 4.3 |
-| xbar_grants_3_ports_r3 | inductive | PASS to 6 | k = 3: PASS | 4.8 |
-| xbar_grants_4_banks_4_lanes | inductive | PASS to 6 | k = 3: PASS | 2.2 |
-| xbar_data_1r1w | bounded | PASS to 9 | - | 27.4 |
-| xbar_data_1rw_latency_2 | bounded | PASS to 9 | - | 17.3 |
-| rd_invariant | inductive | PASS to 10 | k = 1: PASS | 89.2 |
-| rd_invariant_latency_2 | inductive | PASS to 10 | k = 1: PASS | 95.2 |
-| rd_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 349.1 |
-| rd_stream | bounded | PASS to 10 | - | 311.0 |
-| rd_stream_latency_2_resets | bounded | PASS to 9 | - | 1.0 |
-| rd_stream_two_byte_words | bounded | PASS to 9 | - | 154.9 |
-| wr_invariant | inductive | PASS to 8 | k = 1: PASS | 318.3 |
-| wr_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 474.6 |
-| wr_contract | bounded | PASS to 9 | - | 1067.6 |
-| wr_contract_resets | bounded | PASS to 8 | - | 100.7 |
+| xbar_grants_1r1w | inductive | PASS to 8 | k = 3: PASS | 1.7 |
+| xbar_grants_1rw_latency_2 | inductive | PASS to 8 | k = 4: PASS | 3.0 |
+| xbar_grants_3_ports_r1 | inductive | PASS to 6 | k = 3: PASS | 5.1 |
+| xbar_grants_3_ports_r3 | inductive | PASS to 6 | k = 3: PASS | 6.3 |
+| xbar_grants_4_banks_4_lanes | inductive | PASS to 6 | k = 3: PASS | 3.0 |
+| xbar_data_1r1w | bounded | PASS to 9 | - | 28.7 |
+| xbar_data_1rw_latency_2 | bounded | PASS to 9 | - | 22.4 |
+| rd_invariant | inductive | PASS to 10 | k = 1: PASS | 92.9 |
+| rd_invariant_latency_2 | inductive | PASS to 10 | k = 1: PASS | 93.1 |
+| rd_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 351.0 |
+| rd_stream | bounded | PASS to 10 | - | 317.4 |
+| rd_stream_latency_2_resets | bounded | PASS to 9 | - | 0.8 |
+| rd_stream_two_byte_words | bounded | PASS to 9 | - | 132.8 |
+| wr_invariant | inductive | PASS to 8 | k = 1: PASS | 321.6 |
+| wr_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 479.7 |
+| wr_contract | bounded | PASS to 9 | - | 933.6 |
+| wr_contract_resets | bounded | PASS to 8 | - | 111.5 |
 | arb_safety_4_R0 | inductive | PASS to 16 | k = 1: PASS | 0.3 |
 | arb_safety_4_R1 | inductive | PASS to 16 | k = 1: PASS | 0.3 |
 | arb_safety_4_R2 | inductive | PASS to 16 | k = 1: PASS | 0.2 |
@@ -131,14 +135,16 @@ Both L1 channels gained a flush input (tied low under version 1). The thirty-one
 | arb_wait_4_R1 | inductive | PASS to 24 | k = 1: PASS | 0.7 |
 | arb_wait_6_R1 | inductive | PASS to 24 | k = 1: PASS | 3.3 |
 | arb_wait_4_R3_bound_4 | inductive | PASS to 30 | k = 10: PASS | 2.5 |
-| arb_wait_4_R3_bound_16 | inductive | PASS to 40 | k = 22: PASS | 6.2 |
-| arb_nobound_4_R2 | counterexample | FAIL to 46 | - | 1.4 |
-| arb_nobound_4_R0 | counterexample | FAIL to 46 | - | 2.8 |
-| top_roundtrip_1r1w | bounded | PASS to 12 | - | 1435.0 |
-| top_roundtrip_1rw_latency_2 | **NOT AS PLANNED** | TIMEOUT to 13 | - | 3000.8 |
-| top_roundtrip_resets | bounded | PASS to 11 | - | 167.1 |
+| arb_wait_4_R3_bound_16 | inductive | PASS to 40 | k = 22: PASS | 5.6 |
+| arb_nobound_4_R2 | counterexample | FAIL to 46 | - | 1.3 |
+| arb_nobound_4_R0 | counterexample | FAIL to 46 | - | 2.9 |
+| top_roundtrip_1r1w | bounded | PASS to 12 | - | 1527.2 |
+| top_roundtrip_1rw_latency_2 | bounded | PASS to 13 | - | 3436.0 |
+| top_roundtrip_resets | bounded | PASS to 11 | - | 208.5 |
 
-INTERIM (closure checkpoint 3): the 31 checks of formal/pe1_4.py on the channel files as changed by the closure (flush input), run in six groups in parallel while other jobs used the machine. top_roundtrip_1rw_latency_2 reached its time budget of 3000 s without a result (it took 2790 s alone at the tag pe1_4-initial): NOT ESTABLISHED in this run, not a pass and not a failure. All checks are run again, one at a time, on the final commit of the closure.
+final pass of the closure: the 31 checks of formal/pe1_4.py and its sixteen mutations on the files of the final commit (three solver jobs side by side at most). A check without a result within its budget is NOT ESTABLISHED.
+
+`top_roundtrip_1r1w`: run again alone with a time budget of 7200 s: beside other jobs of the final pass it had run out of its 2400 s without a result (recorded then as not established). First run: TIMEOUT to depth 12 after 2400.9 s. The row of the table is the second run; the property, its depth and the files are those of the first.
 
 The sixteen mutations of PE-1.4 against their formal checks, on the changed files: 16 of 16 refuted.
 
@@ -200,5 +206,15 @@ So an epoch of any width protects only until its value repeats, and the read str
 | validate | 88 | 88 |
 | pe_point | 2 | 2 |
 
-Run at closure checkpoint 2 on the top with the closed path wired in and off. `tools/pe1_4.py quick` (PE-1.4 unit bench, protocol pair and reduced subset against their records) and the unit and protocol tests passed on the same files. The suites are run again on the final commit of the closure.
+final pass of the closure (tools/pe1_4c_final.py): run on the final files
+
+## 10. One row per formal property (section 13.10 of the plan)
+
+`results/pe1_4_closure/formal/properties.csv`: 31 rows with the fields section 13.10 asks for: property identifier, RTL module and harness, configuration, environment assumptions and limits
+(the text of the check), proof engine, bounded depth, induction depth, run time, outcome (INDUCTIVE, BOUNDED, EXPECTED COUNTEREXAMPLE, or NOT ESTABLISHED with the solver's answer), covers reached.
+A timeout or an unknown is NOT ESTABLISHED in that file and in every table of this document; it is never a pass.
+
+Address decoding and injectivity of the interleaved bank map (section 13.1; scope amendment SA-3 keeps this proof): property A5 of the interconnect harness (`formal/pe1_4/l1_xbar_fv.sv`, checks `xbar_data_*`
+of the PE-1.4 set) watches ONE symbolic word address over the whole legal space: a read granted for it returns the word as it was, and the word changes only by a granted write for it, under that write's mask. An
+address that aliased onto another would break it. The check is BOUNDED; the two decode mutations (bank select of writes, row address of reads) are refuted. An inductive injectivity lemma was not written.
 

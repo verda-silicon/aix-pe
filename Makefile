@@ -5,7 +5,8 @@ CONFIG ?= config/baseline.yaml
 NAME   := $(shell $(PYTHON) -c "import yaml,sys; print(yaml.safe_load(open('$(CONFIG)'))['name'])" 2>/dev/null)
 JOBS   ?= 6
 PE11 := protocol pe1_1 pe1_1-quick pe1_2 pe1_2-quick pe1_3 pe1_3-quick pe1_4 pe1_4-quick
-.PHONY: $(PE11) help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
+PE14C := pe1_4c pe1_4c-regression pe1_4c-l1-unit pe1_4c-dma-in pe1_4c-bidir pe1_4c-protocol pe1_4c-formal pe1_4c-bugs pe1_4c-analytic pe1_4c-model pe1_4c-dse-reduced pe1_4c-dse-target pe1_4c-synth pe1_4c-paths pe1_4c-profile pe1_4c-reports
+.PHONY: $(PE11) $(PE14C) help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
 
 help:
 	@echo "make configure|build [CONFIG=config/x.yaml] [TRACE=1]   parameters and C++ simulator build/<name>/pe_sim"
@@ -22,6 +23,7 @@ help:
 	@echo "make pe1_2         PE-1.2: ingress organisation DSE, writes results/pe1_2/ (long);  pe1_2-quick: what CI runs"
 	@echo "make pe1_3         PE-1.3: bidirectional DMA and L0 read arbitration, writes results/pe1_3/ (long);  pe1_3-quick: what CI runs"
 	@echo "make pe1_4         PE-1.4: L1 memory subsystem (RTL), unit bench, protocol pair, design space, formal, synthesis; writes results/pe1_4/ (long);  pe1_4-quick: what CI runs"
+	@echo "make pe1_4c        PE-1.4 closure: the final pass and the reports; writes results/pe1_4_closure/ (hours). Separate steps: pe1_4c-regression -l1-unit -dma-in -bidir -protocol -formal -bugs -analytic -model -dse-reduced -dse-target -synth -paths -profile -reports"
 	@echo "make clean         build directories"
 
 configure:
@@ -78,6 +80,41 @@ pe1_4:
 	$(PYTHON) tools/pe1_4.py
 pe1_4-quick:
 	$(PYTHON) tools/pe1_4.py quick
+# ---- PE-1.4 closure (docs/37 to docs/49): results/pe1_4_closure/, beside results/pe1_4/ which no target here writes. The separate commands of section 19 of the plan
+pe1_4c:                 # the final pass: every record of the closure again, three streams (hours); then the reports
+	$(PYTHON) tools/pe1_4c_final.py sim & $(PYTHON) tools/pe1_4c_final.py formal & $(PYTHON) tools/pe1_4c_final.py synth & wait
+	$(PYTHON) tools/pe1_4c_final.py merge
+	$(MAKE) pe1_4c-reports
+pe1_4c-regression:      # historical regression: the 186 cases of PE-0 and PE-1.3 in both harnesses
+	$(PYTHON) tools/pe1_4c_final.py sim --only regression
+pe1_4c-l1-unit:         # L1 unit tests: version 1 against its record, version 2, the stand-alone SystemVerilog harness
+	$(PYTHON) tools/pe1_4c_final.py sim --only unit_v1 unit_v2 l1_sv
+pe1_4c-dma-in:          # DMA-IN controller: its invariants and the end-to-end check; its protocol scenarios are part of pe1_4c-protocol
+	$(PYTHON) formal/pe1_4c.py --only dmain --out build/pe1_4c_formal_dmain
+pe1_4c-bidir:           # bidirectional integration on the closed path: the experiment lists of PE-1.4 with DMAC = 1
+	$(PYTHON) tools/pe1_4c_workloads.py reduced heldout target target_added --jobs $(JOBS)
+pe1_4c-protocol:        # protocol differential tests: C++ and SystemVerilog benches, identical logs
+	$(PYTHON) tools/pe1_4c_protocol.py
+pe1_4c-formal:          # every formal set (earlier phases included; their records are restored)
+	$(PYTHON) tools/pe1_4c_final.py formal
+pe1_4c-bugs:            # the eighteen required seeded-bug categories, simulation and formal
+	$(PYTHON) tools/pe1_4c_bugs.py --out results/pe1_4_closure/seeded_bugs.json
+pe1_4c-analytic:        # analytical DSE: bounds and the staging estimate against the RTL
+	$(PYTHON) tools/pe1_4c_model.py analytic
+pe1_4c-model:           # cycle-model DSE: calibration and held-out validation
+	$(PYTHON) tools/pe1_4c_model.py s1 && $(PYTHON) tools/pe1_4c_model.py wl
+pe1_4c-dse-reduced:     # reduced-scale RTL DSE (16 x 16)
+	$(PYTHON) tools/pe1_4c_dse.py run e1r e2r --jobs $(JOBS)
+pe1_4c-dse-target:      # target-scale RTL DSE (64 x 64): widths, capacity, classes, held-out set, arbitration
+	$(PYTHON) tools/pe1_4c_dse.py run e1t e2t e4c e4h e4p --jobs $(JOBS)
+pe1_4c-synth:           # generic synthesis of the closure's modules, widths, organisations and policies
+	$(PYTHON) synth/pe1_4c.py
+pe1_4c-paths:           # critical-path table (from the synthesis record)
+	$(PYTHON) tools/pe1_4c_cost_report.py
+pe1_4c-profile:         # raw profiling: representative traces, timelines and a waveform
+	$(PYTHON) tools/pe1_4c_artifacts.py
+pe1_4c-reports:         # report generation: docs/41, 43 to 48 and the acceptance record
+	$(PYTHON) tools/pe1_4c_report.py && $(PYTHON) tools/pe1_4c_org_report.py && $(PYTHON) tools/pe1_4c_e_report.py && $(PYTHON) tools/pe1_4c_model_report.py && $(PYTHON) tools/pe1_4c_cost_report.py && $(PYTHON) tools/pe1_4c_pareto.py && $(PYTHON) tools/pe1_4c_acceptance.py
 docs:
 	$(PYTHON) tools/report.py
 clean:

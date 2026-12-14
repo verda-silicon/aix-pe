@@ -1,0 +1,97 @@
+id,stage,base,capacity,hardware,external,steady_cycles,mean_operand_words_per_cycle,operand_ring_words,predicted_stall_per_period,predicted_cycles,rtl_cycles,error
+e2r_kx16_stream_capacity_L1DEPTH256_4x256x512,e2r,kx16_stream,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 512 cycles",3150,2.601,1536,118.2,3878,4252,-0.0881
+e2r_kx16_stream_capacity_L1DEPTH256_L1TP0_4x256x512,e2r,kx16_stream,32 KiB (as 512 KiB at the target),candidate: 8 banks 1RW,"256, half of every 512 cycles",3200,2.56,1536,112.0,3900,5281,-0.2615
+e2r_kx16_stream_capacity_L1DEPTH256_4x1024x2048,e2r,kx16_stream,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3150,2.601,1536,473.0,3878,4493,-0.137
+e2r_kx16_stream_capacity_L1DEPTH256_4x256x1024,e2r,kx16_stream,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3150,2.601,1536,630.2,5089,8348,-0.3904
+e2r_kx16_stream_capacity_L1DEPTH512_4x256x512,e2r,kx16_stream,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3150,2.601,3072,118.2,3878,4252,-0.0881
+e2r_kx16_stream_capacity_L1DEPTH512_L1TP0_4x256x512,e2r,kx16_stream,64 KiB (as 1 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3200,2.56,3072,112.0,3900,5281,-0.2615
+e2r_kx16_stream_capacity_L1DEPTH512_4x1024x2048,e2r,kx16_stream,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3150,2.601,3072,473.0,3878,4301,-0.0985
+e2r_kx16_stream_capacity_L1DEPTH512_4x256x1024,e2r,kx16_stream,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3150,2.601,3072,630.2,5089,8348,-0.3904
+e2r_kx16_stream_capacity_L1DEPTH1024_4x256x512,e2r,kx16_stream,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3150,2.601,6144,118.2,3878,4252,-0.0881
+e2r_kx16_stream_capacity_L1DEPTH1024_L1TP0_4x256x512,e2r,kx16_stream,128 KiB (as 2 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3200,2.56,6144,112.0,3900,5281,-0.2615
+e2r_kx16_stream_capacity_L1DEPTH1024_4x1024x2048,e2r,kx16_stream,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3150,2.601,6144,473.0,3878,4301,-0.0985
+e2r_kx16_stream_capacity_L1DEPTH1024_4x256x1024,e2r,kx16_stream,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3150,2.601,6144,630.2,5089,8348,-0.3904
+e2r_kx16_small_m4_capacity_L1DEPTH256_4x256x512,e2r,kx16_small_m4,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 512 cycles",3101,1.651,1536,0.0,3101,3101,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH256_L1TP0_4x256x512,e2r,kx16_small_m4,32 KiB (as 512 KiB at the target),candidate: 8 banks 1RW,"256, half of every 512 cycles",3102,1.651,1536,0.0,3102,3102,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH256_4x1024x2048,e2r,kx16_small_m4,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3101,1.651,1536,93.7,3243,3209,0.0106
+e2r_kx16_small_m4_capacity_L1DEPTH256_4x256x1024,e2r,kx16_small_m4,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3101,1.651,1536,403.8,4324,5250,-0.1764
+e2r_kx16_small_m4_capacity_L1DEPTH512_4x256x512,e2r,kx16_small_m4,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3101,1.651,3072,0.0,3101,3101,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH512_L1TP0_4x256x512,e2r,kx16_small_m4,64 KiB (as 1 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3102,1.651,3072,0.0,3102,3102,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH512_4x1024x2048,e2r,kx16_small_m4,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3101,1.651,3072,0.0,3101,3101,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH512_4x256x1024,e2r,kx16_small_m4,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3101,1.651,3072,403.8,4324,5250,-0.1764
+e2r_kx16_small_m4_capacity_L1DEPTH1024_4x256x512,e2r,kx16_small_m4,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3101,1.651,6144,0.0,3101,3101,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH1024_L1TP0_4x256x512,e2r,kx16_small_m4,128 KiB (as 2 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3102,1.651,6144,0.0,3102,3102,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH1024_4x1024x2048,e2r,kx16_small_m4,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3101,1.651,6144,0.0,3101,3101,0.0
+e2r_kx16_small_m4_capacity_L1DEPTH1024_4x256x1024,e2r,kx16_small_m4,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3101,1.651,6144,403.8,4324,5250,-0.1764
+e2r_kx16_weights_capacity_L1DEPTH256_4x256x512,e2r,kx16_weights,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 512 cycles",3093,0.497,1536,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH256_L1TP0_4x256x512,e2r,kx16_weights,32 KiB (as 512 KiB at the target),candidate: 8 banks 1RW,"256, half of every 512 cycles",3094,0.496,1536,0.0,3094,3094,0.0
+e2r_kx16_weights_capacity_L1DEPTH256_4x1024x2048,e2r,kx16_weights,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3093,0.497,1536,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH256_4x256x1024,e2r,kx16_weights,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3093,0.497,1536,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH512_4x256x512,e2r,kx16_weights,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3093,0.497,3072,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH512_L1TP0_4x256x512,e2r,kx16_weights,64 KiB (as 1 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3094,0.496,3072,0.0,3094,3094,0.0
+e2r_kx16_weights_capacity_L1DEPTH512_4x1024x2048,e2r,kx16_weights,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3093,0.497,3072,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH512_4x256x1024,e2r,kx16_weights,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3093,0.497,3072,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH1024_4x256x512,e2r,kx16_weights,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",3093,0.497,6144,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH1024_L1TP0_4x256x512,e2r,kx16_weights,128 KiB (as 2 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",3094,0.496,6144,0.0,3094,3094,0.0
+e2r_kx16_weights_capacity_L1DEPTH1024_4x1024x2048,e2r,kx16_weights,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",3093,0.497,6144,0.0,3093,3093,0.0
+e2r_kx16_weights_capacity_L1DEPTH1024_4x256x1024,e2r,kx16_weights,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",3093,0.497,6144,0.0,3093,3093,0.0
+e2r_kx16_result_heavy_capacity_L1DEPTH256_4x256x512,e2r,kx16_result_heavy,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 512 cycles",1590,0.05,1536,0.0,1590,2122,-0.2507
+e2r_kx16_result_heavy_capacity_L1DEPTH256_L1TP0_4x256x512,e2r,kx16_result_heavy,32 KiB (as 512 KiB at the target),candidate: 8 banks 1RW,"256, half of every 512 cycles",1590,0.05,1536,0.0,1590,2171,-0.2676
+e2r_kx16_result_heavy_capacity_L1DEPTH256_4x1024x2048,e2r,kx16_result_heavy,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",1590,0.05,1536,0.0,1590,2474,-0.3573
+e2r_kx16_result_heavy_capacity_L1DEPTH256_4x256x1024,e2r,kx16_result_heavy,32 KiB (as 512 KiB at the target),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",1590,0.05,1536,0.0,1590,4170,-0.6187
+e2r_kx16_result_heavy_capacity_L1DEPTH512_4x256x512,e2r,kx16_result_heavy,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",1590,0.05,3072,0.0,1590,1805,-0.1191
+e2r_kx16_result_heavy_capacity_L1DEPTH512_L1TP0_4x256x512,e2r,kx16_result_heavy,64 KiB (as 1 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",1590,0.05,3072,0.0,1590,1836,-0.134
+e2r_kx16_result_heavy_capacity_L1DEPTH512_4x1024x2048,e2r,kx16_result_heavy,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",1590,0.05,3072,0.0,1590,2290,-0.3057
+e2r_kx16_result_heavy_capacity_L1DEPTH512_4x256x1024,e2r,kx16_result_heavy,64 KiB (as 1 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",1590,0.05,3072,0.0,1590,3341,-0.5241
+e2r_kx16_result_heavy_capacity_L1DEPTH1024_4x256x512,e2r,kx16_result_heavy,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 512 cycles",1590,0.05,6144,0.0,1590,1590,0.0
+e2r_kx16_result_heavy_capacity_L1DEPTH1024_L1TP0_4x256x512,e2r,kx16_result_heavy,128 KiB (as 2 MiB),candidate: 8 banks 1RW,"256, half of every 512 cycles",1590,0.05,6144,0.0,1590,1590,0.0
+e2r_kx16_result_heavy_capacity_L1DEPTH1024_4x1024x2048,e2r,kx16_result_heavy,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, half of every 2,048 cycles",1590,0.05,6144,0.0,1590,1590,0.0
+e2r_kx16_result_heavy_capacity_L1DEPTH1024_4x256x1024,e2r,kx16_result_heavy,128 KiB (as 2 MiB),reference: 8 banks 1R1W,"256, a quarter of every 1,024 cycles",1590,0.05,6144,0.0,1590,2317,-0.3138
+e2t_kx64_stream_capacity_L1DEPTH1024_4x2048x4096,e2t,kx64_stream,512 KiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18814,2.613,6144,960.3,23225,25152,-0.0766
+e2t_kx64_stream_capacity_L1DEPTH1024_L1TP0_4x2048x4096,e2t,kx64_stream,512 KiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18830,2.61,6144,957.7,23233,34131,-0.3193
+e2t_kx64_stream_capacity_L1DEPTH1024_4x8192x16384,e2t,kx64_stream,512 KiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18814,2.613,6144,5840.2,25520,25387,0.0053
+e2t_kx64_stream_capacity_L1DEPTH1024_4x2048x8192,e2t,kx64_stream,512 KiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18814,2.613,6144,5056.3,30427,49728,-0.3881
+e2t_kx64_stream_capacity_L1DEPTH2048_4x2048x4096,e2t,kx64_stream,1 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18814,2.613,12288,960.3,23225,25152,-0.0766
+e2t_kx64_stream_capacity_L1DEPTH2048_L1TP0_4x2048x4096,e2t,kx64_stream,1 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18830,2.61,12288,957.7,23233,34131,-0.3193
+e2t_kx64_stream_capacity_L1DEPTH2048_4x8192x16384,e2t,kx64_stream,1 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18814,2.613,12288,3841.3,23225,23859,-0.0266
+e2t_kx64_stream_capacity_L1DEPTH2048_4x2048x8192,e2t,kx64_stream,1 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18814,2.613,12288,5056.3,30427,49728,-0.3881
+e2t_kx64_stream_capacity_L1DEPTH4096_4x2048x4096,e2t,kx64_stream,2 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18814,2.613,24576,960.3,23225,25152,-0.0766
+e2t_kx64_stream_capacity_L1DEPTH4096_L1TP0_4x2048x4096,e2t,kx64_stream,2 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18830,2.61,24576,957.7,23233,34131,-0.3193
+e2t_kx64_stream_capacity_L1DEPTH4096_4x8192x16384,e2t,kx64_stream,2 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18814,2.613,24576,3841.3,23225,23074,0.0065
+e2t_kx64_stream_capacity_L1DEPTH4096_4x2048x8192,e2t,kx64_stream,2 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18814,2.613,24576,5056.3,30427,49728,-0.3881
+e2t_kx64_small_m4_capacity_L1DEPTH1024_4x2048x4096,e2t,kx64_small_m4,512 KiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18573,1.406,6144,0.0,18573,18573,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH1024_L1TP0_4x2048x4096,e2t,kx64_small_m4,512 KiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18574,1.406,6144,0.0,18574,18574,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH1024_4x8192x16384,e2t,kx64_small_m4,512 KiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18573,1.406,6144,3821.9,22906,22343,0.0252
+e2t_kx64_small_m4_capacity_L1DEPTH1024_4x2048x8192,e2t,kx64_small_m4,512 KiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18573,1.406,6144,2365.2,23935,26082,-0.0823
+e2t_kx64_small_m4_capacity_L1DEPTH2048_4x2048x4096,e2t,kx64_small_m4,1 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18573,1.406,12288,0.0,18573,18573,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH2048_L1TP0_4x2048x4096,e2t,kx64_small_m4,1 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18574,1.406,12288,0.0,18574,18574,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH2048_4x8192x16384,e2t,kx64_small_m4,1 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18573,1.406,12288,0.0,18573,18573,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH2048_4x2048x8192,e2t,kx64_small_m4,1 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18573,1.406,12288,2365.2,23935,26082,-0.0823
+e2t_kx64_small_m4_capacity_L1DEPTH4096_4x2048x4096,e2t,kx64_small_m4,2 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18573,1.406,24576,0.0,18573,18573,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH4096_L1TP0_4x2048x4096,e2t,kx64_small_m4,2 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18574,1.406,24576,0.0,18574,18574,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH4096_4x8192x16384,e2t,kx64_small_m4,2 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18573,1.406,24576,0.0,18573,18573,0.0
+e2t_kx64_small_m4_capacity_L1DEPTH4096_4x2048x8192,e2t,kx64_small_m4,2 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18573,1.406,24576,2365.2,23935,26082,-0.0823
+e2t_kx64_weights_capacity_L1DEPTH1024_4x2048x4096,e2t,kx64_weights,512 KiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18589,0.496,6144,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH1024_L1TP0_4x2048x4096,e2t,kx64_weights,512 KiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18590,0.496,6144,0.0,18590,18590,0.0
+e2t_kx64_weights_capacity_L1DEPTH1024_4x8192x16384,e2t,kx64_weights,512 KiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18589,0.496,6144,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH1024_4x2048x8192,e2t,kx64_weights,512 KiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18589,0.496,6144,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH2048_4x2048x4096,e2t,kx64_weights,1 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18589,0.496,12288,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH2048_L1TP0_4x2048x4096,e2t,kx64_weights,1 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18590,0.496,12288,0.0,18590,18590,0.0
+e2t_kx64_weights_capacity_L1DEPTH2048_4x8192x16384,e2t,kx64_weights,1 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18589,0.496,12288,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH2048_4x2048x8192,e2t,kx64_weights,1 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18589,0.496,12288,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH4096_4x2048x4096,e2t,kx64_weights,2 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",18589,0.496,24576,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH4096_L1TP0_4x2048x4096,e2t,kx64_weights,2 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",18590,0.496,24576,0.0,18590,18590,0.0
+e2t_kx64_weights_capacity_L1DEPTH4096_4x8192x16384,e2t,kx64_weights,2 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",18589,0.496,24576,0.0,18589,18589,0.0
+e2t_kx64_weights_capacity_L1DEPTH4096_4x2048x8192,e2t,kx64_weights,2 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",18589,0.496,24576,0.0,18589,18589,0.0
+e2t_kx64_result_heavy_capacity_L1DEPTH1024_4x2048x4096,e2t,kx64_result_heavy,512 KiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",9502,0.034,6144,0.0,9502,13642,-0.3035
+e2t_kx64_result_heavy_capacity_L1DEPTH1024_L1TP0_4x2048x4096,e2t,kx64_result_heavy,512 KiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",9502,0.034,6144,0.0,9502,13644,-0.3036
+e2t_kx64_result_heavy_capacity_L1DEPTH1024_4x8192x16384,e2t,kx64_result_heavy,512 KiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",9502,0.034,6144,0.0,9502,17026,-0.4419
+e2t_kx64_result_heavy_capacity_L1DEPTH1024_4x2048x8192,e2t,kx64_result_heavy,512 KiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",9502,0.034,6144,0.0,9502,25930,-0.6336
+e2t_kx64_result_heavy_capacity_L1DEPTH2048_4x2048x4096,e2t,kx64_result_heavy,1 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",9502,0.034,12288,0.0,9502,11178,-0.1499
+e2t_kx64_result_heavy_capacity_L1DEPTH2048_L1TP0_4x2048x4096,e2t,kx64_result_heavy,1 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",9502,0.034,12288,0.0,9502,11198,-0.1515
+e2t_kx64_result_heavy_capacity_L1DEPTH2048_4x8192x16384,e2t,kx64_result_heavy,1 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",9502,0.034,12288,0.0,9502,9502,0.0
+e2t_kx64_result_heavy_capacity_L1DEPTH2048_4x2048x8192,e2t,kx64_result_heavy,1 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",9502,0.034,12288,0.0,9502,19370,-0.5094
+e2t_kx64_result_heavy_capacity_L1DEPTH4096_4x2048x4096,e2t,kx64_result_heavy,2 MiB,reference: 8 banks 1R1W,"256, half of every 4,096 cycles",9502,0.034,24576,0.0,9502,9658,-0.0162
+e2t_kx64_result_heavy_capacity_L1DEPTH4096_L1TP0_4x2048x4096,e2t,kx64_result_heavy,2 MiB,candidate: 8 banks 1RW,"256, half of every 4,096 cycles",9502,0.034,24576,0.0,9502,9680,-0.0184
+e2t_kx64_result_heavy_capacity_L1DEPTH4096_4x8192x16384,e2t,kx64_result_heavy,2 MiB,reference: 8 banks 1R1W,"256, half of every 16,384 cycles",9502,0.034,24576,0.0,9502,9502,0.0
+e2t_kx64_result_heavy_capacity_L1DEPTH4096_4x2048x8192,e2t,kx64_result_heavy,2 MiB,reference: 8 banks 1R1W,"256, a quarter of every 8,192 cycles",9502,0.034,24576,0.0,9502,17850,-0.4677

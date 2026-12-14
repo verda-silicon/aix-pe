@@ -18,7 +18,7 @@ import run as SR  # noqa: E402
 import ingress as ING  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "pe1_4", "synthesis")
-ARB = ["rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v"]
+ARB = ["rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v", "rtl/l1/l1_arb4.v"]
 XB = ["rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v"] + ARB
 TOP = ["rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v"] + XB
 G_RD = (dict(request=("rq_valid", "rq_addr", "rq_words", "rq_last"), lane_grant=("lq_grant",), response=("ls_valid", "ls_tag", "ls_data"), link_take=("ig_take",), limits=("cfg_iw", "cfg_rmax")),

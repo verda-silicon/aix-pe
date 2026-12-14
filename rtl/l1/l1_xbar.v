@@ -8,6 +8,7 @@
 //     TP = 0 (1RW banks):  one arbiter over the 2 NP clients; a bank makes one access per cycle.
 //   The arbiter is rtl/memory/l0_rarb.v (PE-1.3), instantiated unchanged: POL 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels
 //   `cfg_pri` (two bits per client, 0 first) with the wait bound BND. With one client there is no arbiter.
+//   POL 4 R4 (PE-1.4 closure, experimental): rtl/l1/l1_arb4.v, an urgent bit (level 0) and round robin, no ages.
 //   Inside the selected client: a read is served on the lowest lane that asks for the bank; a write on the first lane in cyclic order
 //   from `wr_first` (the channel's oldest word), so that two words of one channel for one address are written in stream order.
 module l1_xbar #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, parameter MASKG = 1, parameter TP = 1, parameter RLAT = 1,
@@ -26,7 +27,7 @@ module l1_xbar #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, param
 );
   generate
     if (NB < 1 || (NB & (NB - 1)) != 0 || DEPTH < 1 || (DEPTH & (DEPTH - 1)) != 0 || (TP != 0 && TP != 1) || (RLAT != 1 && RLAT != 2) || NP < 1 || NLR < 1 || NLW < 1
-        || (NLW & (NLW - 1)) != 0 || (WB % MASKG) != 0 || POL < 0 || POL > 3) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_xbar u(); end
+        || (NLW & (NLW - 1)) != 0 || (WB % MASKG) != 0 || POL < 0 || POL > 4) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_xbar u(); end
   endgenerate
   wire [NB*TR-1:0] rg_all; wire [NB*TW-1:0] wg_all;            // per bank: the read lane and the write lane granted (one hot or none)
   wire [NB*WB*8-1:0] bq_all;
@@ -52,11 +53,20 @@ module l1_xbar #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, param
       // ---- the client that gets the bank
       if (TP != 0) begin : g_tp
         if (NP > 1) begin : g_arb
+          if (POL == 4) begin : g_r4      // R4, urgent bit and round robin (rtl/l1/l1_arb4.v; PE-1.4 closure, experimental)
+            l1_arb4 #(.NC(NP)) u_r (.clk(clk), .rst_n(rst_n), .req(rreq), .pri(cfg_pri[0 +: NP*2]), .fire(|rreq), .sel(rsel));
+            l1_arb4 #(.NC(NP)) u_w (.clk(clk), .rst_n(rst_n), .req(wreq), .pri(cfg_pri[NP*2 +: NP*2]), .fire(|wreq), .sel(wsel));
+          end else begin : g_r03
           l0_rarb #(.NC(NP), .POL(POL), .BND(BND)) u_r (.clk(clk), .rst_n(rst_n), .req(rreq), .pri(cfg_pri[0 +: NP*2]), .fire(|rreq), .sel(rsel));
           l0_rarb #(.NC(NP), .POL(POL), .BND(BND)) u_w (.clk(clk), .rst_n(rst_n), .req(wreq), .pri(cfg_pri[NP*2 +: NP*2]), .fire(|wreq), .sel(wsel));
+          end
         end else begin : g_one assign rsel = rreq; assign wsel = wreq; end
       end else begin : g_sp
+        if (POL == 4) begin : g_r4
+          l1_arb4 #(.NC(NCA)) u_a (.clk(clk), .rst_n(rst_n), .req({wreq, rreq}), .pri(cfg_pri), .sel({wsel, rsel}), .fire(|{wreq, rreq}));
+        end else begin : g_r03
         l0_rarb #(.NC(NCA), .POL(POL), .BND(BND)) u_a (.clk(clk), .rst_n(rst_n), .req({wreq, rreq}), .pri(cfg_pri), .fire(|{wreq, rreq}), .sel({wsel, rsel}));
+        end
       end
       // ---- the lane of that client
       for (gp = 0; gp < NP; gp = gp + 1) begin : g_ln

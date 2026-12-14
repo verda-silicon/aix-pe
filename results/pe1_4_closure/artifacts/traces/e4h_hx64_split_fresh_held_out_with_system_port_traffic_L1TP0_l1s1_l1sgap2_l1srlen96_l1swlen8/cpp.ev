@@ -1,0 +1,388 @@
+cycle,event,tile,part,mode,buf,res,reason,arg
+1,state,-1,0,     ,,0,IDLE,0
+1,state,-1,1,     ,,0,IDLE,0
+2,state,-1,0,     ,,0,WAIT_OPERAND,0
+2,state,-1,1,     ,,0,WAIT_OPERAND,0
+3,dma_start,-1,0,     ,A,0,,1024
+5,dma_start,-1,0,     ,B,0,,16384
+7,dma_start,-1,0,     ,A,8,,1024
+9,dma_start,-1,0,     ,B,8,,16384
+14,dma_end,-1,0,     ,A,0,,1024
+16,dma_start,-1,0,     ,A,1,,1024
+89,dma_end,-1,0,     ,B,0,,16384
+90,load_start,0,0,SPLIT,A,0,,0
+91,dma_start,-1,0,     ,B,1,,16384
+94,load_start,0,0,SPLIT,B0,0,,0
+94,dma_end,-1,0,     ,A,8,,1024
+96,load_end,0,0,SPLIT,A,0,,0
+96,dma_start,-1,0,     ,A,9,,1024
+160,load_end,0,0,SPLIT,B0,0,,0
+161,state,-1,0,     ,,0,MODE_SWITCH,0
+161,accept,0,0,SPLIT,,0,,0
+162,state,-1,0,     ,,0,WAIT_ACC_CONTEXT,0
+163,inject_first,0,0,SPLIT,,0,,0
+163,mac_first,0,0,SPLIT,,0,,0
+163,state,-1,0,     ,,0,COMPUTE,0
+168,dma_end,-1,0,     ,B,8,,16384
+169,load_start,1,1,SPLIT,A,0,,0
+170,dma_start,-1,0,     ,B,9,,16384
+173,load_start,1,1,SPLIT,B1,0,,0
+173,dma_end,-1,0,     ,A,1,,1024
+175,load_end,1,1,SPLIT,A,0,,0
+175,dma_start,-1,0,     ,A,2,,1024
+239,load_end,1,1,SPLIT,B1,0,,0
+240,state,-1,1,     ,,0,WAIT_ACC_CONTEXT,0
+240,accept,1,1,SPLIT,,0,,0
+242,inject_first,1,1,SPLIT,,0,,0
+242,mac_first,1,1,SPLIT,,0,,0
+242,state,-1,1,     ,,0,COMPUTE,0
+247,dma_end,-1,0,     ,B,1,,16384
+248,load_start,2,0,SPLIT,A,1,,0
+249,dma_start,-1,0,     ,B,2,,16384
+252,load_start,2,0,SPLIT,B0,1,,0
+252,dma_end,-1,0,     ,A,9,,1024
+254,load_end,2,0,SPLIT,A,1,,0
+254,dma_start,-1,0,     ,A,10,,1024
+293,inject_last,0,0,SPLIT,,0,,0
+318,load_end,2,0,SPLIT,B0,1,,0
+319,accept,2,0,SPLIT,,0,,0
+322,drain_row,0,0,SPLIT,,0,,0
+322,inject_first,2,0,SPLIT,,0,,0
+322,mac_first,2,0,SPLIT,,0,,0
+323,drain_row,0,0,SPLIT,,1,,0
+324,drain_row,0,0,SPLIT,,2,,0
+324,wb_row,0,0,SPLIT,,0,,0
+324,mac_last,0,0,SPLIT,,0,,16384
+325,drain_row,0,0,SPLIT,,3,,0
+325,wb_row,0,0,SPLIT,,1,,0
+326,done,0,0,SPLIT,,0,,0
+326,wb_row,0,0,SPLIT,,2,,0
+327,wb_row,0,0,SPLIT,,3,,0
+327,dma_end,-1,0,     ,B,9,,16384
+328,load_start,3,1,SPLIT,A,1,,0
+328,complete,0,0,SPLIT,,0,,16384
+329,dma_start,-1,0,     ,B,10,,16384
+332,load_start,3,1,SPLIT,B1,1,,0
+332,dma_end,-1,0,     ,A,2,,1024
+334,load_end,3,1,SPLIT,A,1,,0
+334,dma_start,-1,0,     ,A,3,,1024
+372,inject_last,1,1,SPLIT,,0,,0
+398,load_end,3,1,SPLIT,B1,1,,0
+399,accept,3,1,SPLIT,,0,,0
+401,drain_row,1,1,SPLIT,,0,,0
+401,inject_first,3,1,SPLIT,,0,,0
+401,mac_first,3,1,SPLIT,,0,,0
+402,drain_row,1,1,SPLIT,,1,,0
+403,drain_row,1,1,SPLIT,,2,,0
+403,wb_row,1,1,SPLIT,,0,,0
+403,mac_last,1,1,SPLIT,,0,,16384
+404,drain_row,1,1,SPLIT,,3,,0
+404,wb_row,1,1,SPLIT,,1,,0
+405,done,1,1,SPLIT,,0,,0
+405,wb_row,1,1,SPLIT,,2,,0
+406,wb_row,1,1,SPLIT,,3,,0
+407,complete,1,1,SPLIT,,0,,16384
+408,dma_end,-1,0,     ,B,2,,16384
+409,load_start,4,0,SPLIT,A,0,,0
+410,dma_start,-1,0,     ,B,3,,16384
+413,load_start,4,0,SPLIT,B0,0,,0
+413,dma_end,-1,0,     ,A,10,,1024
+415,load_end,4,0,SPLIT,A,0,,0
+415,dma_start,-1,0,     ,A,11,,1024
+452,inject_last,2,0,SPLIT,,0,,0
+479,load_end,4,0,SPLIT,B0,0,,0
+480,accept,4,0,SPLIT,,0,,0
+481,drain_row,2,0,SPLIT,,0,,0
+482,drain_row,2,0,SPLIT,,1,,0
+482,inject_first,4,0,SPLIT,,0,,0
+482,mac_first,4,0,SPLIT,,0,,0
+483,drain_row,2,0,SPLIT,,2,,0
+483,wb_row,2,0,SPLIT,,0,,0
+483,mac_last,2,0,SPLIT,,0,,16384
+484,drain_row,2,0,SPLIT,,3,,0
+484,wb_row,2,0,SPLIT,,1,,0
+485,done,2,0,SPLIT,,0,,0
+485,wb_row,2,0,SPLIT,,2,,0
+486,wb_row,2,0,SPLIT,,3,,0
+487,complete,2,0,SPLIT,,0,,16384
+488,dma_end,-1,0,     ,B,10,,16384
+489,load_start,5,1,SPLIT,A,0,,0
+490,dma_start,-1,0,     ,B,11,,16384
+493,load_start,5,1,SPLIT,B1,0,,0
+493,dma_end,-1,0,     ,A,3,,1024
+495,load_end,5,1,SPLIT,A,0,,0
+495,dma_start,-1,0,     ,A,4,,1024
+531,inject_last,3,1,SPLIT,,0,,0
+559,load_end,5,1,SPLIT,B1,0,,0
+560,drain_row,3,1,SPLIT,,0,,0
+560,accept,5,1,SPLIT,,0,,0
+561,drain_row,3,1,SPLIT,,1,,0
+562,drain_row,3,1,SPLIT,,2,,0
+562,wb_row,3,1,SPLIT,,0,,0
+562,inject_first,5,1,SPLIT,,0,,0
+562,mac_first,5,1,SPLIT,,0,,0
+562,mac_last,3,1,SPLIT,,0,,16384
+563,drain_row,3,1,SPLIT,,3,,0
+563,wb_row,3,1,SPLIT,,1,,0
+564,done,3,1,SPLIT,,0,,0
+564,wb_row,3,1,SPLIT,,2,,0
+565,wb_row,3,1,SPLIT,,3,,0
+566,complete,3,1,SPLIT,,0,,16384
+569,dma_end,-1,0,     ,B,3,,16384
+570,load_start,6,0,SPLIT,A,1,,0
+571,dma_start,-1,0,     ,B,4,,16384
+574,load_start,6,0,SPLIT,B0,1,,0
+574,dma_end,-1,0,     ,A,11,,1024
+576,load_end,6,0,SPLIT,A,1,,0
+576,dma_start,-1,0,     ,A,12,,1024
+612,inject_last,4,0,SPLIT,,0,,0
+640,load_end,6,0,SPLIT,B0,1,,0
+641,drain_row,4,0,SPLIT,,0,,0
+641,accept,6,0,SPLIT,,0,,0
+642,drain_row,4,0,SPLIT,,1,,0
+643,drain_row,4,0,SPLIT,,2,,0
+643,wb_row,4,0,SPLIT,,0,,0
+643,inject_first,6,0,SPLIT,,0,,0
+643,mac_first,6,0,SPLIT,,0,,0
+643,mac_last,4,0,SPLIT,,0,,16384
+644,drain_row,4,0,SPLIT,,3,,0
+644,wb_row,4,0,SPLIT,,1,,0
+645,done,4,0,SPLIT,,0,,0
+645,wb_row,4,0,SPLIT,,2,,0
+646,wb_row,4,0,SPLIT,,3,,0
+647,complete,4,0,SPLIT,,0,,16384
+649,dma_end,-1,0,     ,B,11,,16384
+650,load_start,7,1,SPLIT,A,1,,0
+651,dma_start,-1,0,     ,B,12,,16384
+654,load_start,7,1,SPLIT,B1,1,,0
+654,dma_end,-1,0,     ,A,4,,1024
+656,load_end,7,1,SPLIT,A,1,,0
+656,dma_start,-1,0,     ,A,5,,1024
+692,inject_last,5,1,SPLIT,,0,,0
+720,load_end,7,1,SPLIT,B1,1,,0
+721,drain_row,5,1,SPLIT,,0,,0
+721,accept,7,1,SPLIT,,0,,0
+722,drain_row,5,1,SPLIT,,1,,0
+723,drain_row,5,1,SPLIT,,2,,0
+723,wb_row,5,1,SPLIT,,0,,0
+723,inject_first,7,1,SPLIT,,0,,0
+723,mac_first,7,1,SPLIT,,0,,0
+723,mac_last,5,1,SPLIT,,0,,16384
+724,drain_row,5,1,SPLIT,,3,,0
+724,wb_row,5,1,SPLIT,,1,,0
+725,done,5,1,SPLIT,,0,,0
+725,wb_row,5,1,SPLIT,,2,,0
+726,wb_row,5,1,SPLIT,,3,,0
+727,complete,5,1,SPLIT,,0,,16384
+730,dma_end,-1,0,     ,B,4,,16384
+731,load_start,8,0,SPLIT,A,0,,0
+732,dma_start,-1,0,     ,B,5,,16384
+735,load_start,8,0,SPLIT,B0,0,,0
+735,dma_end,-1,0,     ,A,12,,1024
+737,load_end,8,0,SPLIT,A,0,,0
+737,dma_start,-1,0,     ,A,13,,1024
+773,inject_last,6,0,SPLIT,,0,,0
+801,load_end,8,0,SPLIT,B0,0,,0
+802,drain_row,6,0,SPLIT,,0,,0
+802,accept,8,0,SPLIT,,0,,0
+803,drain_row,6,0,SPLIT,,1,,0
+804,drain_row,6,0,SPLIT,,2,,0
+804,wb_row,6,0,SPLIT,,0,,0
+804,inject_first,8,0,SPLIT,,0,,0
+804,mac_first,8,0,SPLIT,,0,,0
+804,mac_last,6,0,SPLIT,,0,,16384
+805,drain_row,6,0,SPLIT,,3,,0
+805,wb_row,6,0,SPLIT,,1,,0
+806,done,6,0,SPLIT,,0,,0
+806,wb_row,6,0,SPLIT,,2,,0
+807,wb_row,6,0,SPLIT,,3,,0
+808,complete,6,0,SPLIT,,0,,16384
+812,dma_end,-1,0,     ,B,12,,16384
+813,load_start,9,1,SPLIT,A,0,,0
+814,dma_start,-1,0,     ,B,13,,16384
+817,load_start,9,1,SPLIT,B1,0,,0
+817,dma_end,-1,0,     ,A,5,,1024
+819,load_end,9,1,SPLIT,A,0,,0
+819,dma_start,-1,0,     ,A,6,,1024
+853,inject_last,7,1,SPLIT,,0,,0
+882,drain_row,7,1,SPLIT,,0,,0
+883,drain_row,7,1,SPLIT,,1,,0
+883,load_end,9,1,SPLIT,B1,0,,0
+884,drain_row,7,1,SPLIT,,2,,0
+884,wb_row,7,1,SPLIT,,0,,0
+884,mac_last,7,1,SPLIT,,0,,16384
+884,accept,9,1,SPLIT,,0,,0
+885,drain_row,7,1,SPLIT,,3,,0
+885,wb_row,7,1,SPLIT,,1,,0
+885,state,-1,1,     ,,0,WAIT_ACC_CONTEXT,0
+886,done,7,1,SPLIT,,0,,0
+886,wb_row,7,1,SPLIT,,2,,0
+886,inject_first,9,1,SPLIT,,0,,0
+886,mac_first,9,1,SPLIT,,0,,0
+886,state,-1,1,     ,,0,COMPUTE,0
+887,wb_row,7,1,SPLIT,,3,,0
+888,complete,7,1,SPLIT,,0,,16384
+894,dma_end,-1,0,     ,B,5,,16384
+895,load_start,10,0,SPLIT,A,1,,0
+896,dma_start,-1,0,     ,B,6,,16384
+899,load_start,10,0,SPLIT,B0,1,,0
+899,dma_end,-1,0,     ,A,13,,1024
+901,load_end,10,0,SPLIT,A,1,,0
+901,dma_start,-1,0,     ,A,14,,1024
+934,inject_last,8,0,SPLIT,,0,,0
+963,drain_row,8,0,SPLIT,,0,,0
+964,drain_row,8,0,SPLIT,,1,,0
+965,drain_row,8,0,SPLIT,,2,,0
+965,wb_row,8,0,SPLIT,,0,,0
+965,mac_last,8,0,SPLIT,,0,,16384
+965,load_end,10,0,SPLIT,B0,1,,0
+966,drain_row,8,0,SPLIT,,3,,0
+966,wb_row,8,0,SPLIT,,1,,0
+966,state,-1,0,     ,,0,WAIT_ACC_CONTEXT,0
+966,accept,10,0,SPLIT,,0,,0
+967,done,8,0,SPLIT,,0,,0
+967,wb_row,8,0,SPLIT,,2,,0
+968,wb_row,8,0,SPLIT,,3,,0
+968,inject_first,10,0,SPLIT,,0,,0
+968,mac_first,10,0,SPLIT,,0,,0
+968,state,-1,0,     ,,0,COMPUTE,0
+969,complete,8,0,SPLIT,,0,,16384
+974,dma_end,-1,0,     ,B,13,,16384
+975,load_start,11,1,SPLIT,A,1,,0
+976,dma_start,-1,0,     ,B,14,,16384
+979,load_start,11,1,SPLIT,B1,1,,0
+979,dma_end,-1,0,     ,A,6,,1024
+981,load_end,11,1,SPLIT,A,1,,0
+981,dma_start,-1,0,     ,A,7,,1024
+1016,inject_last,9,1,SPLIT,,0,,0
+1045,drain_row,9,1,SPLIT,,0,,0
+1045,load_end,11,1,SPLIT,B1,1,,0
+1046,drain_row,9,1,SPLIT,,1,,0
+1046,accept,11,1,SPLIT,,0,,0
+1047,drain_row,9,1,SPLIT,,2,,0
+1047,wb_row,9,1,SPLIT,,0,,0
+1047,mac_last,9,1,SPLIT,,0,,16384
+1048,drain_row,9,1,SPLIT,,3,,0
+1048,wb_row,9,1,SPLIT,,1,,0
+1048,inject_first,11,1,SPLIT,,0,,0
+1048,mac_first,11,1,SPLIT,,0,,0
+1049,done,9,1,SPLIT,,0,,0
+1049,wb_row,9,1,SPLIT,,2,,0
+1050,wb_row,9,1,SPLIT,,3,,0
+1051,complete,9,1,SPLIT,,0,,16384
+1054,dma_end,-1,0,     ,B,6,,16384
+1055,load_start,12,0,SPLIT,A,0,,0
+1056,dma_start,-1,0,     ,B,7,,16384
+1059,load_start,12,0,SPLIT,B0,0,,0
+1059,dma_end,-1,0,     ,A,14,,1024
+1061,load_end,12,0,SPLIT,A,0,,0
+1061,dma_start,-1,0,     ,A,15,,1024
+1098,inject_last,10,0,SPLIT,,0,,0
+1125,load_end,12,0,SPLIT,B0,0,,0
+1126,accept,12,0,SPLIT,,0,,0
+1127,drain_row,10,0,SPLIT,,0,,0
+1128,drain_row,10,0,SPLIT,,1,,0
+1128,inject_first,12,0,SPLIT,,0,,0
+1128,mac_first,12,0,SPLIT,,0,,0
+1129,drain_row,10,0,SPLIT,,2,,0
+1129,wb_row,10,0,SPLIT,,0,,0
+1129,mac_last,10,0,SPLIT,,0,,16384
+1130,drain_row,10,0,SPLIT,,3,,0
+1130,wb_row,10,0,SPLIT,,1,,0
+1131,done,10,0,SPLIT,,0,,0
+1131,wb_row,10,0,SPLIT,,2,,0
+1132,wb_row,10,0,SPLIT,,3,,0
+1133,complete,10,0,SPLIT,,0,,16384
+1136,dma_end,-1,0,     ,B,14,,16384
+1137,load_start,13,1,SPLIT,A,0,,0
+1138,dma_start,-1,0,     ,B,15,,16384
+1141,load_start,13,1,SPLIT,B1,0,,0
+1141,dma_end,-1,0,     ,A,7,,1024
+1143,load_end,13,1,SPLIT,A,0,,0
+1178,inject_last,11,1,SPLIT,,0,,0
+1207,drain_row,11,1,SPLIT,,0,,0
+1207,load_end,13,1,SPLIT,B1,0,,0
+1208,drain_row,11,1,SPLIT,,1,,0
+1208,accept,13,1,SPLIT,,0,,0
+1209,drain_row,11,1,SPLIT,,2,,0
+1209,wb_row,11,1,SPLIT,,0,,0
+1209,mac_last,11,1,SPLIT,,0,,16384
+1210,drain_row,11,1,SPLIT,,3,,0
+1210,wb_row,11,1,SPLIT,,1,,0
+1210,inject_first,13,1,SPLIT,,0,,0
+1210,mac_first,13,1,SPLIT,,0,,0
+1211,done,11,1,SPLIT,,0,,0
+1211,wb_row,11,1,SPLIT,,2,,0
+1212,wb_row,11,1,SPLIT,,3,,0
+1213,complete,11,1,SPLIT,,0,,16384
+1217,dma_end,-1,0,     ,B,7,,16384
+1218,load_start,14,0,SPLIT,A,1,,0
+1222,load_start,14,0,SPLIT,B0,1,,0
+1222,dma_end,-1,0,     ,A,15,,1024
+1224,load_end,14,0,SPLIT,A,1,,0
+1258,inject_last,12,0,SPLIT,,0,,0
+1287,drain_row,12,0,SPLIT,,0,,0
+1288,drain_row,12,0,SPLIT,,1,,0
+1288,load_end,14,0,SPLIT,B0,1,,0
+1289,drain_row,12,0,SPLIT,,2,,0
+1289,wb_row,12,0,SPLIT,,0,,0
+1289,mac_last,12,0,SPLIT,,0,,16384
+1289,accept,14,0,SPLIT,,0,,0
+1290,drain_row,12,0,SPLIT,,3,,0
+1290,wb_row,12,0,SPLIT,,1,,0
+1290,state,-1,0,     ,,0,WAIT_ACC_CONTEXT,0
+1291,done,12,0,SPLIT,,0,,0
+1291,wb_row,12,0,SPLIT,,2,,0
+1291,inject_first,14,0,SPLIT,,0,,0
+1291,mac_first,14,0,SPLIT,,0,,0
+1291,state,-1,0,     ,,0,COMPUTE,0
+1292,wb_row,12,0,SPLIT,,3,,0
+1293,complete,12,0,SPLIT,,0,,16384
+1298,dma_end,-1,0,     ,B,15,,16384
+1299,load_start,15,1,SPLIT,A,1,,0
+1303,load_start,15,1,SPLIT,B1,1,,0
+1305,load_end,15,1,SPLIT,A,1,,0
+1340,inject_last,13,1,SPLIT,,0,,0
+1369,drain_row,13,1,SPLIT,,0,,0
+1369,load_end,15,1,SPLIT,B1,1,,0
+1370,drain_row,13,1,SPLIT,,1,,0
+1370,accept,15,1,SPLIT,,0,,0
+1371,drain_row,13,1,SPLIT,,2,,0
+1371,wb_row,13,1,SPLIT,,0,,0
+1371,mac_last,13,1,SPLIT,,0,,16384
+1372,drain_row,13,1,SPLIT,,3,,0
+1372,wb_row,13,1,SPLIT,,1,,0
+1372,inject_first,15,1,SPLIT,,0,,0
+1372,mac_first,15,1,SPLIT,,0,,0
+1373,done,13,1,SPLIT,,0,,0
+1373,wb_row,13,1,SPLIT,,2,,0
+1374,wb_row,13,1,SPLIT,,3,,0
+1375,complete,13,1,SPLIT,,0,,16384
+1421,inject_last,14,0,SPLIT,,0,,0
+1450,drain_row,14,0,SPLIT,,0,,0
+1451,drain_row,14,0,SPLIT,,1,,0
+1452,drain_row,14,0,SPLIT,,2,,0
+1452,wb_row,14,0,SPLIT,,0,,0
+1452,mac_last,14,0,SPLIT,,0,,16384
+1453,drain_row,14,0,SPLIT,,3,,0
+1453,wb_row,14,0,SPLIT,,1,,0
+1453,state,-1,0,     ,,0,DRAIN_TAIL,0
+1454,done,14,0,SPLIT,,0,,0
+1454,wb_row,14,0,SPLIT,,2,,0
+1455,wb_row,14,0,SPLIT,,3,,0
+1455,state,-1,0,     ,,0,IDLE,0
+1456,complete,14,0,SPLIT,,0,,16384
+1502,inject_last,15,1,SPLIT,,0,,0
+1531,drain_row,15,1,SPLIT,,0,,0
+1532,drain_row,15,1,SPLIT,,1,,0
+1533,drain_row,15,1,SPLIT,,2,,0
+1533,wb_row,15,1,SPLIT,,0,,0
+1533,mac_last,15,1,SPLIT,,0,,16384
+1534,drain_row,15,1,SPLIT,,3,,0
+1534,wb_row,15,1,SPLIT,,1,,0
+1534,state,-1,1,     ,,0,DRAIN_TAIL,0
+1535,done,15,1,SPLIT,,0,,0
+1535,wb_row,15,1,SPLIT,,2,,0
+1536,wb_row,15,1,SPLIT,,3,,0
+1536,state,-1,1,     ,,0,IDLE,0
+1537,complete,15,1,SPLIT,,0,,16384

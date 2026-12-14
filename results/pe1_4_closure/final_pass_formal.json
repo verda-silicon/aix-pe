@@ -1,0 +1,23 @@
+{
+ "sources": {
+  "sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+  "files": 274,
+  "what": "sha256 over the path and contents of every file under rtl, sim, model, formal, synth, tools, config, spec, legacy and CMakeLists.txt when the last step was recorded; each step carries the hash it ran on"
+ },
+ "formal": [
+  {
+   "step": "formal_retry_top_roundtrip_1r1w",
+   "command": "formal/pe1_4.py --only top_roundtrip_1r1w --no-bugs (time budget 2400 s x 3.0, set by tools/pe1_4c_final.py; the check unchanged)",
+   "exit_code": 0,
+   "seconds": 1527,
+   "last_line": "top_roundtrip_1r1w: bmc PASS to 12",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6"
+  }
+ ],
+ "commit_note": "the commit that holds this file is the one these steps ran on (the working tree had no other change); see docs/48",
+ "tools": {
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "python": "3.11.4"
+ }
+}

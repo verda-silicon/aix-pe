@@ -1,0 +1,24 @@
+{
+ "note": "PROJECTION: arithmetic on generic-gate counts and capacities of one PE's memory-transfer side; 64 PEs per die and eight dies are the plan's assumptions, not results. No area, no power.",
+ "per_pe": {
+  "l1_sram_bits": 16777216,
+  "l0_sram_bits": 2097152,
+  "payload_buffer_bits": 55296,
+  "logic_ge_without_payload": 1376991,
+  "control_flip_flops": 7649
+ },
+ "per_die": {
+  "l1_sram_bits": 1073741824,
+  "l0_sram_bits": 134217728,
+  "payload_buffer_bits": 3538944,
+  "logic_ge_without_payload": 88127424,
+  "control_flip_flops": 489536
+ },
+ "system": {
+  "l1_sram_bits": 8589934592,
+  "l0_sram_bits": 1073741824,
+  "payload_buffer_bits": 28311552,
+  "logic_ge_without_payload": 705019392,
+  "control_flip_flops": 3916288
+ }
+}

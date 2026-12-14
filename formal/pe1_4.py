@@ -26,7 +26,7 @@ _s = importlib.util.spec_from_file_location("formal_pe1_3", os.path.join(ROOT, "
 R = lambda *p: os.path.join(ROOT, *p)
 H = lambda f: R("formal", "pe1_4", f)
 L1 = [R("rtl", "l1", f) for f in ("l1_top.v", "l1_guard.v", "l1_rd.v", "l1_rd_lb.v", "l1_wr_ll.v", "l1_wr.v", "l1_xbar.v", "l1_bank.v")]
-ARB = [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v")]
+ARB = [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v"), R("rtl", "l1", "l1_arb4.v")]
 MON = R("rtl", "interfaces", "l1_link_monitor.sv")
 FILES = dict(xbar=[H("l1_xbar_fv.sv"), R("rtl", "l1", "l1_xbar.v"), R("rtl", "l1", "l1_bank.v")] + ARB, rd_ind=[H("l1_rd_ind.sv"), R("rtl", "l1", "l1_rd.v")], rd=[H("l1_rd_fv.sv"), R("rtl", "l1", "l1_rd.v")],
              wr_ind=[H("l1_wr_ind.sv"), R("rtl", "l1", "l1_wr.v")], wr=[H("l1_wr_fv.sv"), R("rtl", "l1", "l1_wr.v"), MON], arb=ARB, top=[H("l1_top_fv.sv")] + L1 + ARB + [MON])
@@ -75,7 +75,7 @@ CHECKS = [
     # ---- the subsystem, small
     C("top_roundtrip_1r1w", "top", "l1_top_fv", "top", dict(), 12, 0, "F9, F10, BOUNDED. l1_top with two banks of two one-byte words, one port: the link monitor (the L1 obligations on the port), and a symbolic word: a read request accepted with "
       "no write request outstanding returns what the write stream last put there. Depth 12: a write is acknowledged 4 cycles after its acceptance, a read answered 4 cycles after its", defines=["FORMAL"], budget=2400),
-    C("top_roundtrip_1rw_latency_2", "top", "l1_top_fv", "top", dict(TP=0, RLAT=2), 13, 0, "F9, F10, BOUNDED. The same with single-port banks and read latency 2", defines=["FORMAL"], budget=3000),
+    C("top_roundtrip_1rw_latency_2", "top", "l1_top_fv", "top", dict(TP=0, RLAT=2), 13, 0, "F9, F10, BOUNDED. The same with single-port banks and read latency 2", defines=["FORMAL"], budget=7200),      # the time budget only (PE-1.4: 3000 s; the check took 2790 s alone and ran out of it beside other jobs during the closure)
     C("top_roundtrip_resets", "top", "l1_top_fv", "top", dict(RESETS=1, MAXW=2), 11, 0, "F11, BOUNDED. The same with a reset in any cycle: nothing in a reset; after it the word counts as unknown until written again", defines=["FORMAL"], budget=3000),
 ]
 QUICK = ["xbar_grants_1r1w", "xbar_grants_1rw_latency_2", "rd_invariant", "arb_safety_4_R1", "arb_wait_4_R1", "arb_wait_2_R1"]

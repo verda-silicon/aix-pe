@@ -47,8 +47,8 @@ def build():
     A("")
     A("## 1. What was asked and what was built")
     A("")
-    A("PE-1.4 found (docs/33) that the two channels of an L1 port cost far more logic than their function suggests, and that the longest path of the L1 runs")
-    A("through the write channel (grant, free lanes, how many words, which FIFO place, lane register). Both have one cause: every lane (or link position)")
+    A("PE-1.4 found (docs/33) that the two channels of an L1 port cost far more logic than their function suggests, and that the longest path of the write")
+    A("channel runs from its lane grants (grant, free lanes, how many words, which FIFO place, lane register). Both have one cause: every lane (or link position)")
     A("can take a word from, or give it to, ANY place of one shared store, in the cycle in which the grants are known. D7 named the directions in order:")
     A("(1) lane- or bank-local storage, (2) no multi-position payload multiplexers, (3) write refill decoupled from the grant, (4) registered or")
     A("precomputed lane allocation, (5) lightweight bounded arbitration.")
@@ -73,6 +73,8 @@ def build():
     A("## 2. The bound of the investigation")
     A("")
     A("The investigation was closed after the versions below; no further version was started. Each line is one synthesis and one run of the unit bench.")
+    A("Only the versions marked `kept` are in the repository: the numbers of the others were measured when they were written and cannot be reproduced from it;")
+    A("they are given to show where the saving and the depth came from, and no conclusion rests on them. The same holds for the 19 % of section 5.2.")
     A("")
     A(*table(["channel", "version", "what changed", "logic without payload (GE)", "depth (NAND2 levels)"], [
         ["read", "reference", "", "204,603", "67"],
@@ -146,7 +148,10 @@ def build():
         A("")
         A(*table(["check", "established", "result"], [[f"`{r['name']}`", r["established"].upper() if r.get("as_planned") else "NOT ESTABLISHED", f"bmc {r.get('bmc')} to {r.get('bmc_depth')}" + (f", induction (k = {r.get('induction_k')}) {r.get('induction')}" if r.get("induction") else "") +
                                                           (f", covers {r.get('covers_reached')} of {r.get('covers_total')}" if r.get("covers_total") else "") + f"; {r['what'][:230]}"] for r in frows]))
-    A("**Reading.** The lane-banked read store is cycle-identical to the reference in every run made (1,958 runs: unit bench, S1, workloads), its invariant is")
+    n1 = sum(1 for r in u1.get("rows", []) if r.get("passed") and r.get("reference_cycles") == r.get("alternative_cycles"))
+    n2 = (org.get("s1_org1") or {}).get("runs_with_identical_cycles") or 0
+    n3 = sum(1 for r in wl[1] if r.get("closed_passed") == "True" and r.get("alternative_over_reference") in ("1.0", "1", 1.0))
+    A(f"**Reading.** The lane-banked read store is cycle-identical to the reference in every run made ({n1 + n2 + n3:,} runs: {n1} of the unit bench, {n2} of S1, {n3} workloads), its invariant is")
     A("inductive and the stream model holds bounded; it removes more than half of the read channel's logic, which is 15 to 22 % of a two-port L1, and leaves")
     A("the depth where it was. It meets the functional, throughput and workload thresholds without exception and the reduction threshold on the channel, not")
     A("on the whole L1 by itself. The lane-local write stores meet the reduction threshold on either basis and the workload thresholds, and shorten the")
@@ -180,10 +185,21 @@ def build():
     A("The whole L1 under port contract version 2 (8 banks of 64-byte words, centre channel sizes, policy R1; the banks are a macro boundary):")
     A("")
     A(*table(["L1", "organisation", "logic without payload (GE)", "against the reference", "control and metadata flip-flops", "depth (NAND2 levels)", "against the reference"], trow))
-    A("The channels alone are not shallower (the write alternative equals the reference at the centre, the read alternative is a few levels deeper), but the")
-    A("longest path of the L1 is: in the reference it crosses from the bank arbiters' grants into the write channel's refill, and the lane-local stores end")
-    A("that path at a pointer. The control flip-flops rise with the write alternative: each stored word carries its address, mask and request number, which")
-    A("the reference computes when the word reaches a lane.")
+    A("The channels alone are not shallower (both alternatives are a few levels deeper at the centre), but the whole L1 is. Where the gain is, MEASURED at")
+    A("8-byte words, where the path walk gives depths between port groups (docs/46 section 3):")
+    A("")
+    jc = (J("synthesis", "pe1_4c_synth.json") or {}).get("jobs", {})
+    pr = []
+    for tp in (1, 0):
+        a, b = (jc.get(f"e5_l1_top_org0_tp{tp}_wb8") or {}).get("port_depths") or {}, (jc.get(f"e5_l1_top_org3_tp{tp}_wb8") or {}).get("port_depths") or {}
+        if a and b:
+            pr.append(["1R1W" if tp else "1RW", (a.get("request") or {}).get("registers"), (b.get("request") or {}).get("registers"), (a.get("registers") or {}).get("registers"), (b.get("registers") or {}).get("registers")])
+    if pr:
+        A(*table(["banks", "request inputs -> registers, reference", "the same, `L1ORG = 3`", "register -> register, reference", "the same, `L1ORG = 3`"], pr))
+    A("In the reference the longest path of the L1 starts at the REQUEST inputs: through the guard's validation into a channel's acceptance (which of the two")
+    A("channels is not attributed: the row with `L1ORG = 3` has both alternatives). The alternatives shorten that path, and on single-port banks also the longest")
+    A("register-to-register path (which includes the way from the bank grants to the write channel's refill); on 1R1W banks the register-to-register depth is unchanged. The control flip-flops rise with the write alternative: each stored word")
+    A("carries its address, mask and request number, which the reference computes when the word reaches a lane.")
     A("")
     cl = [[j.replace("_", " "), r["what"], f"{float(r['ge_high_without_payload']):,.0f}", r["control_and_metadata_flip_flops"], r["depth_nand2"]] for j, r in syn.items() if j.startswith(("l1_guard", "l0_dma_in", "l0_dma_ref", "l0_dma_out_guard", "dma_link")) and r.get("nand2")]
     if cl:

@@ -1,0 +1,260 @@
+{
+ "checks": {
+  "ingress_buffer": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 536.0,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.2,
+   "what": "A l0_ingress (generalized FIFO, the reference): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  },
+  "ingress_org_B": {
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 1336.3,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.7,
+   "what": "B l0_ingress_framed, frames of NI slots (QW 8, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress_framed.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  },
+  "ingress_org_C": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 408.4,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.3,
+   "what": "C l0_ingress_lanes, circular lanes (QW 4, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress_lanes.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  },
+  "ingress_org_D": {
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 518.4,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.1,
+   "what": "D l0_ingress_lanes, shift-register lanes (QW 4, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress_lanes.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  },
+  "ingress_org_E": {
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 1542.4,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 8,
+   "induction_seconds": 0.8,
+   "what": "E l0_ingress_framed, frames of NI / 2 slots (QW 4, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
+   "module": "rtl/dma/l0_ingress_framed.v",
+   "harness": "formal/contracts/ingress_contract.sv"
+  },
+  "ingress_lanes_inv_C": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 2.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.5,
+   "what": "C control state, 16 slots in 4 lanes, 4 words in and out: level never above the slots; lane pointers differ by the level; every lane holds exactly its share (lanes differ by at most one word, none overflows or underflows); never accepts beyond its room; never presents more than it holds",
+   "module": "rtl/dma/l0_ingress_lanes.v",
+   "harness": "invariants inside the module (`ifdef FORMAL_LANES)"
+  },
+  "ingress_lanes_inv_D": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 1.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3,
+   "what": "D control state, 16 slots in 4 lanes, 4 words in and out: level never above the slots; lane pointers differ by the level; every lane holds exactly its share (lanes differ by at most one word, none overflows or underflows); never accepts beyond its room; never presents more than it holds",
+   "module": "rtl/dma/l0_ingress_lanes.v",
+   "harness": "invariants inside the module (`ifdef FORMAL_LANES)"
+  },
+  "ingress_lanes_inv_D_native": {
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "what": "D control state, native minimal buffer (8 slots: a register and a skid entry per lane): level never above the slots; lane pointers differ by the level; every lane holds exactly its share (lanes differ by at most one word, none overflows or underflows); never accepts beyond its room; never presents more than it holds",
+   "module": "rtl/dma/l0_ingress_lanes.v",
+   "harness": "invariants inside the module (`ifdef FORMAL_LANES)"
+  }
+ },
+ "seeded_bugs": [
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract.m_in: ct_monitor.sv:30.22-30.37 ($ct_monitor.sv:30$assert$809)",
+   "check": "ingress_buffer",
+   "what": "acceptance exceeding the physical interface width",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract.m_in: ct_monitor.sv:30.22-30.37 ($ct_monitor.sv:30$assert$809)",
+   "check": "ingress_buffer",
+   "what": "a full buffer accepts (data loss under backpressure)",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$761)",
+   "check": "ingress_buffer",
+   "what": "a word is skipped when the buffer is read while full (reordering / loss)",
+   "mutated": "rtl/dma/l0_ingress.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:38.5-38.25 ($ingress_contract.sv:38$assert$733)",
+   "check": "ingress_buffer",
+   "what": "environment rule removed: the reader takes more words than are presented (underflow)",
+   "mutated": "harness (environment)",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$757)",
+   "check": "ingress_org_C",
+   "what": "C: the output lanes are presented in the wrong order (reordering)",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$768)",
+   "check": "ingress_org_C",
+   "what": "C: one lane does not advance when read (duplication)",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$757)",
+   "check": "ingress_org_D",
+   "what": "D: a lane does not shift when its head is taken (duplication / loss)",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract.m_in: ct_monitor.sv:30.22-30.37 ($ct_monitor.sv:30$assert$809)",
+   "check": "ingress_org_D",
+   "what": "D: a full buffer accepts (overflow)",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:39.17-39.60 ($ingress_contract.sv:39$assert$802)",
+   "check": "ingress_org_B",
+   "what": "B: a frame is dropped when only part of it was taken (loss)",
+   "mutated": "rtl/dma/l0_ingress_framed.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 6.5,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$820)",
+   "check": "ingress_org_B",
+   "what": "B: room counted in words although a beat needs a whole frame (overflow of the frame store)",
+   "mutated": "rtl/dma/l0_ingress_framed.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$764)",
+   "check": "ingress_org_E",
+   "what": "E: the words of the second presented frame are read from the head frame (duplicated data)",
+   "mutated": "rtl/dma/l0_ingress_framed.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:42.21-42.42 ($ingress_contract.sv:42$assert$741)",
+   "check": "ingress_org_E",
+   "what": "E: the count of the second frame of a beat is not recorded (loss / stuck words)",
+   "mutated": "rtl/dma/l0_ingress_framed.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_ingress_lanes: l0_ingress_lanes.v:107.11-107.59 ($l0_ingress_lanes.v:107$assert$1823)",
+   "check": "ingress_lanes_inv_C",
+   "what": "C invariants: one lane's read index does not advance",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_ingress_lanes: l0_ingress_lanes.v:116.5-116.32 ($l0_ingress_lanes.v:116$assert$1643)",
+   "check": "ingress_lanes_inv_C",
+   "what": "C invariants: the read lane advances by the presented count instead of the take",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_ingress_lanes: l0_ingress_lanes.v:110.34-110.83 ($l0_ingress_lanes.v:110$assert$1803)",
+   "check": "ingress_lanes_inv_D",
+   "what": "D invariants: one lane's count is not decremented when its head is taken",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  },
+  {
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_ingress_lanes: l0_ingress_lanes.v:117.5-117.56 ($l0_ingress_lanes.v:117$assert$1627)",
+   "check": "ingress_lanes_inv_D_native",
+   "what": "D invariants, native buffer: accepts without room",
+   "mutated": "rtl/dma/l0_ingress_lanes.v",
+   "detected": true
+  }
+ ],
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "solver": "Z3 version 5.5.0 - 64 bit",
+ "meaning": "bmc PASS: no violation within the depth from reset. induction PASS: the assertions hold in every reachable state of the reduced-size module under the harness's assumptions. Neither is a statement about the memory subsystem or the PE.",
+ "all_as_expected": true,
+ "quick": false,
+ "set": "pe1_2"
+}

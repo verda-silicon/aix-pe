@@ -56,6 +56,7 @@ constexpr int L0NWL = (C * 4 + L0WB - 1) / L0WB, L0NWC = 2 + ((DMA != 0) ? 1 : 0
 constexpr int BGX = (L0NWC - 1) * L0NWL, DMX = L0NWL, DCW = clog2c(L0NWL + 1), GVX = L0NWL * ((DMA != 0) ? 2 : 1);
 constexpr int GVW = clog2c(((L0NL > L0NWL) ? L0NL : L0NWL) + 1), IGW = clog2c(INGNI + 1);
 constexpr int RSW = 8, RNBW = clog2c(C * 4 + 1), WBITS = L0WB * 8, NWORDS = L0NB * L0DEPTH;
+constexpr int XOW = clog2c(DONO + 1), XLBW = clog2c(L0WB + 1);      // the widths of an egress count and of a count of valid last bytes (the xs_* pins of the capacity experiments)
 constexpr int L0NRC = NP + ((GVU != 0) ? 1 : 0), L0NCL = L0NRC + ((DMAO != 0) ? 1 : 0);      // PE-1.3: read clients of the extended interconnect (readers, vector client, read-out engine)
 }
 using namespace D;
@@ -69,6 +70,8 @@ struct In {
   int wd_valid = 0, wd_base[2] = {}, wd_stride[2] = {}, wd_nbytes[2] = {};
   bool dt_valid = false; int dt_base = 0, dt_words = 0, dt_glg = 0, dt_g0 = 0;
   bool it_valid = false; int it_l1 = 0, it_id = 0;      // PE-1.4 closure, contract version 3 (DMAC = 1): the direction-0 descriptor, whole (the L0 fields are dt_*); the harness issues no L1 read request
+  // PE-1.4 closure, capacity experiments (option l1cap; docs/44): the system-side agent on L1 port 1 (the xs_* pins): refill writes and drain reads
+  bool xw_valid = false, xr_valid = false; long long xw_addr = 0, xr_addr = 0; int xw_words = 0, xr_words = 0, xw_id = 0, xw_epoch = 0, xe_count = 0, xe_base = -1;
   int ds_count = 0, ds_base = 0, ig_count = 0, ig_base = 0;
   bool gt_valid = false, gt_crit = false; int gt_op = 0, gt_base[3] = {}, gt_words = 0, gt_glg[3] = {}, gt_g0[3] = {};
   int bg_valid = 0, bg_addr[16] = {}; Word bg_data[16]; uint64_t bg_mask[16] = {};
@@ -103,7 +106,7 @@ struct Bench {
   int o_lkmode = 1, o_lkpw = 4, o_lkper = 64, o_lkon = 16, o_lkburst = 4, o_lkuq = 64, o_lkcl = 0, o_lkover = 0;
   string outpfx;
   // ---------------- DMA schedule
-  struct DO { int kind, blk, slot, base, words, pre, glg, g0, init, off, pay, rem = 0, elig = -1, push = -1, first = -1, wait = 0, lim = 0; };
+  struct DO { int kind, blk, slot, base, words, pre, glg, g0, init, off, pay, rem = 0, elig = -1, push = -1, first = -1, wait = 0, lim = 0; long long l1p = -1; int sys = -1; };      // l1p, sys: capacity experiments: the L1 address of the source and the refill it waits for
   vector<DO> dob; int ndo = 0, dpush = 0, dcur = 0, dsp = 0, dend = 0, dwtot = 0; ll dcredit = 0; bool dt_prev = false;
   std::deque<int> v3_out_ids; int v3_out_n = 0, v3_in_n = 0;      // contract version 3: identifiers of the accepted read-out descriptors whose outcome is owed; outcomes seen
   vector<Word> ddw; std::unordered_map<int, Word> dexp;
@@ -172,7 +175,7 @@ struct Bench {
 
   // ---------------- PE-1.3: bidirectional DMA (docs/25, docs/26). C++ harness only: read-out descriptors of the workload's `egress` list, the behavioural L1 model on
   // both links (option l1on), statistics of the read arbitration and of the read-out path; printed as BD lines, not counters of the reference bench
-  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile, pre_vop; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; };
+  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile, pre_vop; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; vector<int> asys; };      // asys: capacity experiments: the drains that free its destination
   vector<EO> eob; int neo = 0, epush = 0, esr = 0, etk = 0, ecm = 0, edone = 0; vector<vector<int>> hold_eg;      // hold_eg[tile]: the read-out descriptors that must be released before the tile starts
   int o_l1on = 0, o_egrel = 0, o_l1src = 0, o_rpm = 0, o_rpgc = 1, o_rpgi = 3, o_rpd = 2;
   std::unordered_map<int, int> eg_src; std::map<int, int> l1exp; std::deque<int> eg_tkc; FILE *fbc = nullptr, *fbx = nullptr;
@@ -182,6 +185,20 @@ struct Bench {
   ll rd_req[4] = {}, rd_wait[4] = {}, rd_gnt[4] = {}, rd_hist[4][7] = {}; int rd_age[64][4] = {}, rd_max[4] = {};
   bool eg_released(int e) const { return o_egrel ? (eob[e].sr >= 0) : (eob[e].done >= 0); }
   void bd_observe(); void bd_drive(); void bd_finish();
+  // ---- PE-1.4 closure, capacity experiments: the system-side agent on L1 port 1 (docs/44). An operation is a refill (a write of operand words that a DMA-IN
+  // transfer reads afterwards) or a drain (a read of the words a read-out descriptor wrote). Regions are reused: an operation waits for what frees its region.
+  struct SO { int id = 0, kind = 0; long long addr = 0, virt = -1; int words = 0, off = 0, eg = -1, dma = -1; vector<int> adma, aops; int aeg = -1; int at = 0, acc = -1, done = -1, sent = 0, got = 0; vector<Word> data; };
+  vector<SO> sob; vector<int> sw_list, sr_list; int sw_acc = 0, sw_str = 0, sw_ack = 0, sr_acc = 0, sr_str = 0; bool sys_on = false; int o_xsw = 4, o_xson = 0, o_xsper = 0, o_xswmax = 2, o_xsrmax = 2;
+  ll xs_wwords = 0, xs_rwords = 0, xs_live_max = 0, xs_live_sum = 0, xs_mis = 0, xs_dm_wait = 0, xs_eg_wait = 0, xs_full_wait = 0, xs_live_cyc = 0; int xs_last = -1;
+  bool xs_avail(int c) const { return o_xsper == 0 || (c % o_xsper) < o_xson; }
+  bool sys_ready(const SO& o) const {
+    for (int d : o.adma) if (dcur <= d) return false;
+    for (int x : o.aops) if (sob[x].done < 0) return false;
+    if (o.aeg >= 0 && eob[o.aeg].done < 0) return false;
+    return cyc >= o.at;
+  }
+  bool sys_all_done() const { if (!sys_on) return true; for (auto& o : sob) if (o.done < 0) return false; return true; }
+  void sys_step();
 
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
                          "PARTITION_CONFLICT", "MODE_SWITCH", "MEMORY_PORT", "DEPENDENCY", "INJECTED_STALL", "OTHER"};
@@ -228,6 +245,12 @@ struct Bench {
     for (int s = 0; s < 3; s++) { S(t->gt_base, s * L0AWD, L0AWD, i.gt_base[s]); S(t->gt_glg, s * 4, 4, i.gt_glg[s]); S(t->gt_g0, s * 8, 8, i.gt_g0[s]); }
     t->ot_valid = i.ot_valid; t->ot_base = i.ot_base; t->ot_words = i.ot_words; t->ot_last = i.ot_last; t->ot_glg = i.ot_glg; t->ot_g0 = i.ot_g0; t->ot_l1 = i.ot_l1; t->ot_id = i.ot_id;
     t->l1_rq_valid = i.rq_valid; t->l1_rq_addr = i.rq_addr; t->l1_rq_words = i.rq_words; t->l1_rq_last = 0;
+    if (sys_on) {      // the system-side agent on port 1 (index 0 of the xs_* vectors); the take of the read stream is set in sys_step() from the count of its own cycle
+      S(t->xs_wq_valid, 0, 1, i.xw_valid); S(t->xs_wq_addr, 0, 32, (uint64_t)i.xw_addr); S(t->xs_wq_words, 0, 16, i.xw_words); S(t->xs_wq_last, 0, XLBW, 0); S(t->xs_wq_id, 0, 8, i.xw_id); S(t->xs_wq_epoch, 0, 2, i.xw_epoch);
+      S(t->xs_rq_valid, 0, 1, i.xr_valid); S(t->xs_rq_addr, 0, 32, (uint64_t)i.xr_addr); S(t->xs_rq_words, 0, 16, i.xr_words); S(t->xs_rq_last, 0, XLBW, 0);
+      S(t->xs_eg_count, 0, XOW, i.xe_count); S(t->xs_ig_take, 0, IGW, 0);
+      for (int x = 0; x < DONO; x++) setw(t->xs_eg_data, x * WBITS, L0WB, (x < i.xe_count && i.xe_base >= 0 && i.xe_base + x < dwtot) ? ddw[i.xe_base + x] : Word());
+    }
     for (int l = 0; l < L0NWL; l++) {
       S(t->bg_valid, l, 1, (i.bg_valid >> l) & 1); S(t->bg_addr, l * L0AWD, L0AWD, i.bg_addr[l]); S(t->bg_mask, l * L0MKW, L0MKW, i.bg_mask[l]);
       if ((i.bg_valid >> l) & 1) setw(t->bg_data, l * WBITS, L0WB, i.bg_data[l]);
@@ -611,8 +634,67 @@ void Bench::bd_drive() {
     if (nxt_e < neo) {
       EO& e = eob[nxt_e];
       bool elig = (e.pre_tile < 0 || complete[e.pre_tile]) && (e.pre_dma < 0 || dcur > e.pre_dma) && (e.pre_vop < 0 || gcur > e.pre_vop) && cyc >= e.at;
+      if (elig && sys_on) for (int x : e.asys) if (sob[x].done < 0) { elig = false; xs_eg_wait++; break; }      // its destination still holds words nobody has taken
       if (elig) { if (e.elig < 0) e.elig = cyc; nx.ot_valid = true; nx.ot_base = e.base & ((1 << L0AWD) - 1); nx.ot_words = e.words; nx.ot_last = e.last; nx.ot_glg = e.glg; nx.ot_g0 = e.g0; nx.ot_l1 = e.l1; nx.ot_id = e.id & 255; }
     }
+  }
+}
+
+void Bench::sys_step() {
+  if (!sys_on) return;
+  nx.xw_valid = false; nx.xr_valid = false; nx.xe_count = 0;
+  // ---- what happened in the cycle that ends
+  if (cur.xw_valid && G(t->xs_wq_ready, 0, 1)) {
+    SO& o = sob[sw_list[sw_acc]];
+    if (G(t->xs_wq_err, 0, 1)) err("cycle %d: refill %d was refused by the L1 (code %d)", cyc, o.id, (int)G(t->xs_wq_code, 0, 3)); else o.acc = cyc;
+    sw_acc++;
+  }
+  { int tk = (int)G(t->xs_eg_take, 0, XOW);
+    if (tk > cur.xe_count) err("cycle %d: the L1 took %d refill words, %d were offered", cyc, tk, cur.xe_count);
+    for (int i = 0; i < tk && sw_str < (int)sw_list.size(); i++) { SO& o = sob[sw_list[sw_str]]; o.sent++; xs_wwords++; if (o.sent == o.words) sw_str++; } }
+  if (G(t->xs_k_valid, 0, 1)) {
+    if (sw_ack >= sw_acc) err("cycle %d: an acknowledgment on port 1 that no refill expects", cyc);
+    else { SO& o = sob[sw_list[sw_ack]]; if ((int)G(t->xs_k_id, 0, 8) != (o.id & 255)) err("cycle %d: acknowledgment of refill %d with identifier %d", cyc, o.id, (int)G(t->xs_k_id, 0, 8)); o.done = cyc; xs_last = cyc; sw_ack++; }
+  }
+  if (cur.xr_valid && G(t->xs_rq_ready, 0, 1)) {
+    SO& o = sob[sr_list[sr_acc]];
+    if (G(t->xs_rq_err, 0, 1)) err("cycle %d: drain %d was refused by the L1 (code %d)", cyc, o.id, (int)G(t->xs_rq_code, 0, 3)); else o.acc = cyc;
+    sr_acc++;
+  }
+  // ---- the read stream of this cycle: take what is offered, at the width and pattern of the external interface; the words are those the read-out wrote
+  { int cnt = (int)G(t->xs_ig_count, 0, IGW), w = xs_avail(cyc) ? o_xsw : 0, tk = cnt < w ? cnt : w;
+    if (tk > INGNI) tk = INGNI;
+    for (int i = 0; i < tk && sr_str < sr_acc; i++) {
+      SO& o = sob[sr_list[sr_str]]; Word wd = getw(t->xs_ig_data, i * WBITS, L0WB);
+      for (int m = 0; m < L0WB; m++) { auto it = l1exp.find((int)(o.addr + (long long)o.got * L0WB + m)); if (it != l1exp.end() && it->second != wd.b[m]) xs_mis++; }
+      o.data.push_back(wd); o.got++; xs_rwords++;
+      if (o.got == o.words) { o.done = cyc; xs_last = cyc; sr_str++; }
+    }
+    S(t->xs_ig_take, 0, IGW, tk); t->eval();
+  }
+  // ---- the live working set: words in the L1 that somebody still needs (a refill accepted whose transfer is not done; a read-out accepted whose drain is not done)
+  { ll live = 0;
+    for (auto& o : sob) {
+      if (o.kind == 0) { if (o.acc >= 0 && (o.dma < 0 || dcur <= o.dma)) live += o.words; }
+      else if (o.eg >= 0 && eob[o.eg].acc >= 0 && o.done < 0) live += o.words;
+    }
+    if (live > xs_live_max) xs_live_max = live; xs_live_sum += live; xs_live_cyc++; }
+  // ---- the next cycle
+  bool open = G(t->l1_open, 1, 1);
+  if (cur.xw_valid && !G(t->xs_wq_ready, 0, 1)) { nx.xw_valid = true; nx.xw_addr = cur.xw_addr; nx.xw_words = cur.xw_words; nx.xw_id = cur.xw_id; nx.xw_epoch = cur.xw_epoch; }
+  else if (open && sw_acc < (int)sw_list.size() && sw_acc - sw_ack < o_xswmax) {
+    SO& o = sob[sw_list[sw_acc]];
+    if (sys_ready(o)) { nx.xw_valid = true; nx.xw_addr = o.addr; nx.xw_words = o.words; nx.xw_id = o.id & 255; nx.xw_epoch = (int)G(t->xs_epoch, 0, 2); }
+    else if (!o.adma.empty() || !o.aops.empty()) xs_full_wait++;      // the region it would overwrite is not free: the operand ring is full
+  }
+  if (cur.xr_valid && !G(t->xs_rq_ready, 0, 1)) { nx.xr_valid = true; nx.xr_addr = cur.xr_addr; nx.xr_words = cur.xr_words; }
+  else if (open && sr_acc < (int)sr_list.size() && sr_acc - sr_str < o_xsrmax) {
+    SO& o = sob[sr_list[sr_acc]];
+    if (sys_ready(o)) { nx.xr_valid = true; nx.xr_addr = o.addr; nx.xr_words = o.words; }
+  }
+  if (sw_str < sw_acc && xs_avail(cyc + 1)) {      // words of the oldest accepted refill that is not completely sent
+    SO& o = sob[sw_list[sw_str]]; int rem = o.words - o.sent, w = o_xsw < DONO ? o_xsw : DONO;
+    nx.xe_count = rem < w ? rem : w; nx.xe_base = o.off + o.sent;
   }
 }
 
@@ -636,9 +718,20 @@ void Bench::bd_finish() {
     if (!eg_src.empty()) { errors++; std::printf("ERROR: read-out: %zu source words never released\n", eg_src.size()); }
     for (auto& kv : l1exp) { t->l1_bd_addr = kv.first; t->eval(); if ((int)t->l1_bd_rdata != kv.second) bd_l1mis++; }
     if (bd_l1mis) { errors++; std::printf("ERROR: %lld L1 bytes differ from the expected contents\n", bd_l1mis); }
+    if (sys_on) {
+      int nd = 0; for (auto& o : sob) nd += (o.done >= 0);
+      std::printf("L1S xs_operations %zu\nL1S xs_operations_done %d\nL1S xs_words_written %lld\nL1S xs_words_read %lld\nL1S xs_live_words_max %lld\nL1S xs_live_words_mean_x1000 %lld\nL1S xs_drain_bytes_wrong %lld\n", sob.size(), nd, xs_wwords, xs_rwords,
+                  xs_live_max, xs_live_cyc ? xs_live_sum * 1000 / xs_live_cyc : 0, xs_mis);
+      std::printf("L1S xs_dma_in_wait_refill_cycles %lld\nL1S xs_read_out_wait_drain_cycles %lld\nL1S xs_refill_wait_ring_full_cycles %lld\nL1S xs_last_done_cycle %d\n", xs_dm_wait, xs_eg_wait, xs_full_wait, xs_last);
+      if (xs_mis) { errors++; std::printf("ERROR: %lld bytes read by the drains differ from what the read-out descriptors wrote\n", xs_mis); }
+      if (nd != (int)sob.size()) { errors++; std::printf("ERROR: %d of %zu operations of the system-side agent done\n", nd, sob.size()); }
+    }
     if (bd_drop || bd_kerr) { errors++; std::printf("ERROR: read-out: %lld responses dropped, %lld acknowledgments ignored in a legal run\n", bd_drop, bd_kerr); }
     if (!outpfx.empty()) {
       FILE* f = std::fopen((outpfx + ".l1final").c_str(), "w");                // every byte a read-out descriptor wrote, by address: for the functional reference
+      if (sys_on) {      // capacity experiments: regions are reused, so the bytes are those the DRAINS read, at the addresses the functional reference uses
+        for (auto& o : sob) if (o.kind == 1 && o.virt >= 0) for (int k = 0; k < (int)o.data.size(); k++) for (int m = 0; m < L0WB; m++) std::fprintf(f, "%lld %02x\n", o.virt + (long long)k * L0WB + m, (int)o.data[k].b[m]);
+      } else
       for (auto& kv : l1exp) { t->l1_bd_addr = kv.first; t->eval(); std::fprintf(f, "%d %02x\n", kv.first, (int)t->l1_bd_rdata); }
       std::fclose(f);
       f = std::fopen((outpfx + ".etx").c_str(), "w");
@@ -1132,6 +1225,7 @@ void Bench::step() {
   // ---------------- 4. the sequencer drives the next cycle
   nx = cur;
   bd_drive();
+  sys_step();
   nx.d_valid = 0; nx.wd_valid = 0; rq_kind[0] = rq_kind[1] = 0; rq_bytes[0] = rq_bytes[1] = 0; cyc_phys = 0;
   for (int h = 0; h < 2; h++) for (int c = 0; c < 2; c++) { grA[h][c] = false; grB[h][c] = false; }
   for (int q = 0; q < 2; q++) {
@@ -1172,11 +1266,12 @@ void Bench::step() {
     if (DMAC != 0 && t->ic_valid) { if ((int)t->ic_id != (v3_in_n & 255) || t->ic_status != 0) err("cycle %d: outcome of a DMA-IN descriptor (identifier %d, status %d) not as expected", cyc, (int)t->ic_id, (int)t->ic_status); v3_in_n++; }
     dt_prev = cur.dt_valid || cur.it_valid; nx.dt_valid = false; nx.it_valid = false;
     bool elig = (dpush < ndo) && (dob[dpush].pre < 0 || acc_t[dob[dpush].pre]);
+    if (elig && sys_on && dob[dpush].sys >= 0 && sob[dob[dpush].sys].done < 0) { elig = false; xs_dm_wait++; }      // its operand words are not in the L1 yet (the refill is not acknowledged)
     if (elig && dob[dpush].elig < 0) dob[dpush].elig = cyc;
     if (dpush < ndo && !elig && !t->dm_busy) n_dm_noreg++;
     if (elig && ((DMAC != 0) ? t->it_ready : t->dt_ready) && !dt_prev && (DMAC != 0 || !o_l1on || t->l1_rq_ready)) {
       DO& o = dob[dpush];
-      if (DMAC != 0) { nx.it_valid = true; nx.it_l1 = o_l1src + o.off * L0WB; nx.it_id = dpush & 255; }      // version 3: the descriptor names its L1 source; the controller issues the read request
+      if (DMAC != 0) { nx.it_valid = true; nx.it_l1 = (o.l1p >= 0) ? (int)o.l1p : o_l1src + o.off * L0WB; nx.it_id = dpush & 255; }      // version 3: the descriptor names its L1 source; the controller issues the read request
       else if (o_l1on) { nx.rq_valid = true; nx.rq_addr = o_l1src + o.off * L0WB; nx.rq_words = o.words; } int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
       if (sb >= 0) {
         for (int p = 0; p < 2; p++) if (dstate[p] == D_LOAD && ((sk == 0 && dlda[p] && j_a[dj[p]] == sb && (sst[p][0] != S_DONE || sst[p][1] != S_DONE || sout[p][0] + sout[p][1] != 0)) ||
@@ -1263,7 +1358,7 @@ void Bench::step() {
   rnd = nxt(nxt(nxt(rnd)));
   nx.stall = (o_stall != 0) ? (((((rnd >> 9) & (rnd >> 13)) & 1) << 1) | (((rnd >> 17) & (rnd >> 21)) & 1)) : 0;
   if (cyc > o_maxcyc) { std::printf("ERROR: timeout at cycle %d (%d of %d tiles complete)\n", cyc, ncomplete, nj); errors++; running = false; fin_req = true; }
-  else if (ncomplete == nj && edone == neo && !t->do_busy && !cur.ot_valid && busy == 0 && f_level == 0 && !t->l0_valid && !t->wk_busy && (GVU == 0 || (!t->gv_busy && !cur.gt_valid && gcur == gpush && (g_loop != 0 || gpush == ngo)))) { running = false; fin_req = true; }
+  else if (ncomplete == nj && edone == neo && sys_all_done() && !t->do_busy && !cur.ot_valid && busy == 0 && f_level == 0 && !t->l0_valid && !t->wk_busy && (GVU == 0 || (!t->gv_busy && !cur.gt_valid && gcur == gpush && (g_loop != 0 || gpush == ngo)))) { running = false; fin_req = true; }
 }
 
 void Bench::finish_run() {
@@ -1458,6 +1553,7 @@ void Bench::load(const Json& w, const Opts& o) {
       DO x{}; const Json& q = tr[i];
       x.kind = q.at("kind").s() == "A" ? 0 : 1; x.blk = q.at("block").i(); x.slot = q.at("slot").i(); x.base = q.at("base").i(); x.words = q.at("words").i(); x.pre = q.at("after_tile").i(); x.glg = q.at("glg").i(); x.g0 = q.at("g0").i();
       x.init = q.at("initial").i(); x.pay = q.at("payload_bytes").i(); x.off = q.at("data_offset").i(); x.elig = -1; x.push = -1; x.first = -1; (void)off;
+      x.l1p = q.geti("l1_phys", -1); x.sys = q.geti("after_sys", -1);
       if (x.init != 0) { (x.kind == 0 ? resA : resB)[x.blk] = 1; slot_kind[x.slot] = x.kind; slot_blk[x.slot] = x.blk; res_bytes += x.words * L0WB; res_init += x.words * L0WB; }
       dob.push_back(x);
     }
@@ -1477,9 +1573,22 @@ void Bench::load(const Json& w, const Opts& o) {
       x.id = q.at("id").i(); x.base = q.at("base").i(); x.words = q.at("words").i(); x.last = q.geti("last_bytes", 0); x.glg = q.at("glg").i(); x.g0 = q.at("g0").i(); x.l1 = q.at("l1_address").i();
       x.pre_tile = q.geti("after_tile", -1); x.pre_dma = q.geti("after_dma", -1); x.at = q.geti("not_before_cycle", 0); x.hold_tile = -1; x.pre_vop = q.geti("after_vector_operation", -1);
       if (q.has("hold_tiles")) for (size_t h = 0; h < q.at("hold_tiles").size(); h++) hold_eg.at(q.at("hold_tiles")[h].i()).push_back((int)i);
+      if (q.has("l1_phys")) x.l1 = q.at("l1_phys").i();      // capacity experiments: the destination in the result ring (l1_address stays the address the functional reference uses)
+      if (q.has("after_sys")) for (size_t h = 0; h < q.at("after_sys").size(); h++) x.asys.push_back(q.at("after_sys")[h].i());
       eob.push_back(x);
     }
     neo = (int)eob.size();
+    if (w.has("l1_system")) {      // capacity experiments: the operations of the system-side agent on L1 port 1, refills and drains each in their order
+      const Json& so = w.at("l1_system");
+      for (size_t i = 0; i < so.size(); i++) {
+        const Json& q = so[i]; SO x;
+        x.id = (int)i; x.kind = q.at("kind").s() == "W" ? 0 : 1; x.addr = q.at("address").i(); x.words = q.at("words").i(); x.off = q.geti("data_offset", 0); x.virt = q.geti("virtual", -1); x.eg = q.geti("egress", -1); x.dma = q.geti("dma", -1);
+        x.aeg = q.geti("after_egress", -1); x.at = q.geti("not_before_cycle", 0);
+        if (q.has("after_dma")) for (size_t h = 0; h < q.at("after_dma").size(); h++) x.adma.push_back(q.at("after_dma")[h].i());
+        if (q.has("after_ops")) for (size_t h = 0; h < q.at("after_ops").size(); h++) x.aops.push_back(q.at("after_ops")[h].i());
+        (x.kind == 0 ? sw_list : sr_list).push_back((int)i); sob.push_back(x);
+      }
+    }
   }
   if (o_l1on && (INGQ == 0 || DMA == 0)) fatal("the L1 model needs the DMA with its ingress buffer");
   if (L1 != 0 && !o_l1on) fatal("this hardware point has the L1 memory subsystem as RTL on the DMA links: the workload must use it (option l1on)");
@@ -1593,13 +1702,16 @@ int main(int argc, char** argv) {
       for (int p = 0; p < L1NP; p++) { S(t->cfg_l1wlo, p * AW1, AW1, p == 0 ? o.get("l1wlo", 0) : o.get("l1swlo", 0)); S(t->cfg_l1whi, p * AW1, AW1, p == 0 ? o.get("l1whi", capw) : o.get("l1swhi", capw)); }
       t->ic_ready = 1; t->oc_ready = 1; t->xs_fl_req = 0; t->l1_rst_n = 0;
     }
+    b.sys_on = (L1 != 0 && L1NP > 1 && DMAC != 0 && o.get("l1cap", 0) != 0 && !b.sob.empty());
+    b.o_xsw = o.get("xsw", 4); b.o_xson = o.get("xson", 0); b.o_xsper = o.get("xsper", 0); b.o_xswmax = o.get("xswmax", 2); b.o_xsrmax = o.get("xsrmax", 2);
+    if (b.sys_on && o.get("l1s", 0)) { std::printf("ERROR: l1cap and l1s both use L1 port 1\n"); return 2; }
     t->l1q_valid = 0; t->l1s_en = (L1 != 0 && L1NP > 1) ? o.get("l1s", 0) : 0; t->l1s_rlen = o.get("l1srlen", 64); t->l1s_wlen = o.get("l1swlen", 8); t->l1s_gap = o.get("l1sgap", 0);
     t->l1s_base = o.get("l1sbase", 0); t->l1s_span = o.get("l1sspan", 1024); t->l1s_w = o.get("l1sw", 4);
     // reset, with the memory image written through the backdoor while the reset is held
     b.cur.rst_n = false; b.nx = b.cur; b.apply(); t->clk = 0; t->bd_we = 0; t->bd_addr = 0; b.eval();
     for (int a = 0; a < NWORDS; a++) { t->bd_we = 1; t->bd_addr = a; setw(t->bd_wdata, 0, L0WB, b.l0img[a]); t->clk = 1; b.eval(); t->clk = 0; b.eval(); }
     t->bd_we = 0;
-    if (b.o_l1on) {                                // the source stream of the DMA transfers lies in L1 from byte l1src on, in transfer order
+    if (b.o_l1on && !b.sys_on) {                   // the source stream of the DMA transfers lies in L1 from byte l1src on, in transfer order (capacity experiments: nothing is preloaded, the agent refills)
       for (int i = 0; i < b.dwtot; i++) { t->l1_bd_we = 1; t->l1_bd_addr = b.o_l1src + i * L0WB; setw(t->l1_bd_wdata, 0, L0WB, b.ddw[i]); t->clk = 1; b.eval(); t->clk = 0; b.eval(); }
       t->l1_bd_we = 0;
     }

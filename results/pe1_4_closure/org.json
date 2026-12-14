@@ -2712,7 +2712,9 @@
  },
  "s1": {
   "evidence": "SIMULATED (unit bench, stage S1 of tools/pe1_4_dse.py under port contract version 2)",
+  "organisation": 3,
   "runs": 882,
+  "runs_with_identical_cycles": 105,
   "reference_passed": 882,
   "alternative_passed": 882,
   "build_errors": [],

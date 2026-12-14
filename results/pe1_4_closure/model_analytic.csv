@@ -1,0 +1,238 @@
+id,stage,base,hardware,width,kind,reference_cycles,lower_bound,upper_bound,rtl_cycles,inside,below_by,above_by,position
+e1r_r16_m16_fresh_physical_width_DONO2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/128,physical,875,875,1131,902,True,0,0,0.105
+e1r_r16_m16_fresh_physical_width_DONO2_L1NLW2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,875,875,1131,902,True,0,0,0.105
+e1r_r16_m16_fresh_physical_width_DONO1,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/64,physical,875,1024,1643,1179,True,0,0,0.25
+e1r_r16_m16_fresh_physical_width_DONO1_L1NLW1,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,875,1024,1643,1179,True,0,0,0.25
+e1r_r16_m16_fresh_physical_width_DONO2_INGNI2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,128/128,physical,875,1024,1643,1177,True,0,0,0.247
+e1r_r16_m16_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,875,1024,1643,1177,True,0,0,0.247
+e1r_r16_m16_fresh_throttle_c_l1ew2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/128,throttle,875,875,1131,902,True,0,0,0.105
+e1r_r16_m16_fresh_throttle_c_l1ew1,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/64,throttle,875,1024,1643,1179,True,0,0,0.25
+e1r_r16_m16_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,128/128,throttle,875,1024,1643,1177,True,0,0,0.247
+e1r_r16_b8_w3_physical_width_DONO2,e1r,r16_b8_w3,reference: 8 banks 1R1W,256/128,physical,1897,1897,2409,1905,True,0,0,0.016
+e1r_r16_b8_w3_physical_width_DONO2_L1NLW2,e1r,r16_b8_w3,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,1897,1897,2409,1905,True,0,0,0.016
+e1r_r16_b8_w3_physical_width_DONO1,e1r,r16_b8_w3,reference: 8 banks 1R1W,256/64,physical,1897,2048,3433,2186,True,0,0,0.1
+e1r_r16_b8_w3_physical_width_DONO1_L1NLW1,e1r,r16_b8_w3,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,1897,2048,3433,2186,True,0,0,0.1
+e1r_r16_b8_w3_physical_width_DONO2_INGNI2,e1r,r16_b8_w3,reference: 8 banks 1R1W,128/128,physical,1897,3072,3945,3194,True,0,0,0.14
+e1r_r16_b8_w3_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,r16_b8_w3,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,1897,3072,3945,3194,True,0,0,0.14
+e1r_r16_b8_w3_throttle_c_l1ew2,e1r,r16_b8_w3,reference: 8 banks 1R1W,256/128,throttle,1897,1897,2409,1905,True,0,0,0.016
+e1r_r16_b8_w3_throttle_c_l1ew1,e1r,r16_b8_w3,reference: 8 banks 1R1W,256/64,throttle,1897,2048,3433,2186,True,0,0,0.1
+e1r_r16_b8_w3_throttle_c_l1ew2_l1iw2_lkpw2,e1r,r16_b8_w3,reference: 8 banks 1R1W,128/128,throttle,1897,3072,3945,3194,True,0,0,0.14
+e1r_r16_m1_fresh_physical_width_DONO2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,256/128,physical,815,815,831,816,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_DONO2_L1NLW2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,815,815,831,816,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_DONO1,e1r,r16_m1_fresh,reference: 8 banks 1R1W,256/64,physical,815,815,863,818,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_DONO1_L1NLW1,e1r,r16_m1_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,815,815,863,818,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_DONO2_INGNI2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,128/128,physical,815,815,1103,832,True,0,0,0.059
+e1r_r16_m1_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,815,815,1103,832,True,0,0,0.059
+e1r_r16_m1_fresh_throttle_c_l1ew2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,256/128,throttle,815,815,831,816,True,0,0,0.062
+e1r_r16_m1_fresh_throttle_c_l1ew1,e1r,r16_m1_fresh,reference: 8 banks 1R1W,256/64,throttle,815,815,863,818,True,0,0,0.062
+e1r_r16_m1_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1r,r16_m1_fresh,reference: 8 banks 1R1W,128/128,throttle,815,815,1103,832,True,0,0,0.059
+e1r_r16_m4_fresh_physical_width_DONO2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,256/128,physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_DONO2_L1NLW2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_DONO1,e1r,r16_m4_fresh,reference: 8 banks 1R1W,256/64,physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_DONO1_L1NLW1,e1r,r16_m4_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_DONO2_INGNI2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,128/128,physical,827,827,1211,850,True,0,0,0.06
+e1r_r16_m4_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,827,827,1211,850,True,0,0,0.06
+e1r_r16_m4_fresh_throttle_c_l1ew2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,256/128,throttle,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_fresh_throttle_c_l1ew1,e1r,r16_m4_fresh,reference: 8 banks 1R1W,256/64,throttle,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1r,r16_m4_fresh,reference: 8 banks 1R1W,128/128,throttle,827,827,1211,850,True,0,0,0.06
+e1r_r16_m4_resident_physical_width_DONO2,e1r,r16_m4_resident,reference: 8 banks 1R1W,256/128,physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_DONO2_L1NLW2,e1r,r16_m4_resident,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_DONO1,e1r,r16_m4_resident,reference: 8 banks 1R1W,256/64,physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_DONO1_L1NLW1,e1r,r16_m4_resident,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_DONO2_INGNI2,e1r,r16_m4_resident,reference: 8 banks 1R1W,128/128,physical,827,827,971,850,True,0,0,0.16
+e1r_r16_m4_resident_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,r16_m4_resident,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,827,827,971,850,True,0,0,0.16
+e1r_r16_m4_resident_throttle_c_l1ew2,e1r,r16_m4_resident,reference: 8 banks 1R1W,256/128,throttle,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_resident_throttle_c_l1ew1,e1r,r16_m4_resident,reference: 8 banks 1R1W,256/64,throttle,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_resident_throttle_c_l1ew2_l1iw2_lkpw2,e1r,r16_m4_resident,reference: 8 banks 1R1W,128/128,throttle,827,827,971,850,True,0,0,0.16
+e1r_cx16_result_heavy_physical_width_DONO2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,256/128,physical,375,384,567,490,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_DONO2_L1NLW2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,375,384,567,490,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_DONO1,e1r,cx16_result_heavy,reference: 8 banks 1R1W,256/64,physical,375,768,951,874,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_DONO1_L1NLW1,e1r,cx16_result_heavy,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,375,768,951,874,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_DONO2_INGNI2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,128/128,physical,375,384,587,509,True,0,0,0.616
+e1r_cx16_result_heavy_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,375,384,587,509,True,0,0,0.616
+e1r_cx16_result_heavy_throttle_c_l1ew2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,256/128,throttle,375,384,567,490,True,0,0,0.579
+e1r_cx16_result_heavy_throttle_c_l1ew1,e1r,cx16_result_heavy,reference: 8 banks 1R1W,256/64,throttle,375,768,951,874,True,0,0,0.579
+e1r_cx16_result_heavy_throttle_c_l1ew2_l1iw2_lkpw2,e1r,cx16_result_heavy,reference: 8 banks 1R1W,128/128,throttle,375,384,587,509,True,0,0,0.616
+e1r_cx16_vector_heavy_map_physical_width_DONO2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,256/128,physical,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_map_physical_width_DONO2_L1NLW2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_map_physical_width_DONO1,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,256/64,physical,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_map_physical_width_DONO1_L1NLW1,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_map_physical_width_DONO2_INGNI2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,128/128,physical,639,639,751,662,True,0,0,0.205
+e1r_cx16_vector_heavy_map_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,639,639,751,662,True,0,0,0.205
+e1r_cx16_vector_heavy_map_throttle_c_l1ew2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,256/128,throttle,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_map_throttle_c_l1ew1,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,256/64,throttle,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_map_throttle_c_l1ew2_l1iw2_lkpw2,e1r,cx16_vector_heavy_map,reference: 8 banks 1R1W,128/128,throttle,639,639,751,662,True,0,0,0.205
+e1r_cx16_vector_heavy_mix_physical_width_DONO2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,256/128,physical,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_physical_width_DONO2_L1NLW2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_physical_width_DONO1,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,256/64,physical,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_physical_width_DONO1_L1NLW1,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_physical_width_DONO2_INGNI2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,128/128,physical,639,639,927,662,True,0,0,0.08
+e1r_cx16_vector_heavy_mix_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,639,639,927,662,True,0,0,0.08
+e1r_cx16_vector_heavy_mix_throttle_c_l1ew2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,256/128,throttle,639,639,687,643,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_throttle_c_l1ew1,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,256/64,throttle,639,639,783,651,True,0,0,0.083
+e1r_cx16_vector_heavy_mix_throttle_c_l1ew2_l1iw2_lkpw2,e1r,cx16_vector_heavy_mix,reference: 8 banks 1R1W,128/128,throttle,639,639,927,662,True,0,0,0.08
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,256/128,physical,782,782,842,786,True,0,0,0.067
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO2_L1NLW2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,782,782,842,786,True,0,0,0.067
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,256/64,physical,782,782,962,793,True,0,0,0.061
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO1_L1NLW1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,782,782,962,793,True,0,0,0.061
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO2_INGNI2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,128/128,physical,782,782,982,803,True,0,0,0.105
+e1r_r16_proxy_grouped_expert_physical_width_sys2_DONO2_INGNI2_L1NLR2_L1NLW2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,782,782,982,805,True,0,0,0.115
+e1r_r16_proxy_grouped_expert_throttle_sys2_c_l1ew2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,256/128,throttle,782,782,842,786,True,0,0,0.067
+e1r_r16_proxy_grouped_expert_throttle_sys2_c_l1ew1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,256/64,throttle,782,782,962,795,True,0,0,0.072
+e1r_r16_proxy_grouped_expert_throttle_sys2_c_l1ew2_l1iw2_l1s1_l1sgap2_l1srlen96_l1swlen8_lkpw2,e1r,r16_proxy_grouped_expert,reference: 8 banks 1R1W,128/128,throttle,782,782,982,803,True,0,0,0.105
+e1r_r16_m16_fresh_physical_width_sys0_DONO2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/128,physical,880,880,1136,914,True,0,0,0.133
+e1r_r16_m16_fresh_physical_width_sys0_DONO2_L1NLW2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,880,880,1136,916,True,0,0,0.141
+e1r_r16_m16_fresh_physical_width_sys0_DONO1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/64,physical,880,1024,1648,1182,True,0,0,0.253
+e1r_r16_m16_fresh_physical_width_sys0_DONO1_L1NLW1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,880,1024,1648,1198,True,0,0,0.279
+e1r_r16_m16_fresh_physical_width_sys0_DONO2_INGNI2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,128/128,physical,880,1024,1648,1178,True,0,0,0.247
+e1r_r16_m16_fresh_physical_width_sys0_DONO2_INGNI2_L1NLR2_L1NLW2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,880,1024,1648,1199,True,0,0,0.28
+e1r_r16_m16_fresh_throttle_sys0_c_l1ew2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/128,throttle,880,880,1136,909,True,0,0,0.113
+e1r_r16_m16_fresh_throttle_sys0_c_l1ew1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1r,r16_m16_fresh,reference: 8 banks 1R1W,256/64,throttle,880,1024,1648,1182,True,0,0,0.253
+e1r_r16_m16_fresh_throttle_sys0_c_l1ew2_l1iw2_l1s1_l1sgap0_l1srlen96_l1swlen8_lkpw2,e1r,r16_m16_fresh,reference: 8 banks 1R1W,128/128,throttle,880,1024,1648,1177,True,0,0,0.245
+e1r_r16_m16_fresh_physical_width_1rw_L1TP0,e1r,r16_m16_fresh,candidate: 8 banks 1RW,256/256,physical,875,875,875,875,True,0,0,
+e1r_r16_m16_fresh_physical_width_1rw_DONO2_L1TP0,e1r,r16_m16_fresh,candidate: 8 banks 1RW,256/128,physical,875,875,1131,904,True,0,0,0.113
+e1r_r16_m16_fresh_physical_width_1rw_DONO1_L1TP0,e1r,r16_m16_fresh,candidate: 8 banks 1RW,256/64,physical,875,1024,1643,1179,True,0,0,0.25
+e1r_r16_m16_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,r16_m16_fresh,candidate: 8 banks 1RW,128/128,physical,875,1024,1643,1177,True,0,0,0.247
+e1r_r16_b8_w3_physical_width_1rw_L1TP0,e1r,r16_b8_w3,candidate: 8 banks 1RW,256/256,physical,1897,1897,1897,1897,True,0,0,
+e1r_r16_b8_w3_physical_width_1rw_DONO2_L1TP0,e1r,r16_b8_w3,candidate: 8 banks 1RW,256/128,physical,1897,1897,2409,2147,True,0,0,0.488
+e1r_r16_b8_w3_physical_width_1rw_DONO1_L1TP0,e1r,r16_b8_w3,candidate: 8 banks 1RW,256/64,physical,1897,2048,3433,2186,True,0,0,0.1
+e1r_r16_b8_w3_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,r16_b8_w3,candidate: 8 banks 1RW,128/128,physical,1897,3072,3945,3194,True,0,0,0.14
+e1r_r16_m1_fresh_physical_width_1rw_L1TP0,e1r,r16_m1_fresh,candidate: 8 banks 1RW,256/256,physical,815,815,815,815,True,0,0,
+e1r_r16_m1_fresh_physical_width_1rw_DONO2_L1TP0,e1r,r16_m1_fresh,candidate: 8 banks 1RW,256/128,physical,815,815,831,816,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_1rw_DONO1_L1TP0,e1r,r16_m1_fresh,candidate: 8 banks 1RW,256/64,physical,815,815,863,818,True,0,0,0.062
+e1r_r16_m1_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,r16_m1_fresh,candidate: 8 banks 1RW,128/128,physical,815,815,1103,832,True,0,0,0.059
+e1r_r16_m4_fresh_physical_width_1rw_L1TP0,e1r,r16_m4_fresh,candidate: 8 banks 1RW,256/256,physical,827,827,827,827,True,0,0,
+e1r_r16_m4_fresh_physical_width_1rw_DONO2_L1TP0,e1r,r16_m4_fresh,candidate: 8 banks 1RW,256/128,physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_1rw_DONO1_L1TP0,e1r,r16_m4_fresh,candidate: 8 banks 1RW,256/64,physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,r16_m4_fresh,candidate: 8 banks 1RW,128/128,physical,827,827,1211,850,True,0,0,0.06
+e1r_r16_m4_resident_physical_width_1rw_L1TP0,e1r,r16_m4_resident,candidate: 8 banks 1RW,256/256,physical,827,827,827,827,True,0,0,
+e1r_r16_m4_resident_physical_width_1rw_DONO2_L1TP0,e1r,r16_m4_resident,candidate: 8 banks 1RW,256/128,physical,827,827,891,831,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_1rw_DONO1_L1TP0,e1r,r16_m4_resident,candidate: 8 banks 1RW,256/64,physical,827,827,1019,839,True,0,0,0.062
+e1r_r16_m4_resident_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,r16_m4_resident,candidate: 8 banks 1RW,128/128,physical,827,827,971,850,True,0,0,0.16
+e1r_cx16_result_heavy_physical_width_1rw_L1TP0,e1r,cx16_result_heavy,candidate: 8 banks 1RW,256/256,physical,375,375,375,375,True,0,0,
+e1r_cx16_result_heavy_physical_width_1rw_DONO2_L1TP0,e1r,cx16_result_heavy,candidate: 8 banks 1RW,256/128,physical,375,384,567,490,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_1rw_DONO1_L1TP0,e1r,cx16_result_heavy,candidate: 8 banks 1RW,256/64,physical,375,768,951,874,True,0,0,0.579
+e1r_cx16_result_heavy_physical_width_1rw_DONO2_INGNI2_L1TP0,e1r,cx16_result_heavy,candidate: 8 banks 1RW,128/128,physical,375,384,587,509,True,0,0,0.616
+e1t_t64_m64_fresh_physical_width_DONO2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,256/128,physical,2703,2703,3471,2767,True,0,0,0.083
+e1t_t64_m64_fresh_physical_width_DONO2_L1NLW2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2703,2703,3471,2767,True,0,0,0.083
+e1t_t64_m64_fresh_physical_width_DONO1,e1t,t64_m64_fresh,reference: 8 banks 1R1W,256/64,physical,2703,3072,5007,3611,True,0,0,0.279
+e1t_t64_m64_fresh_physical_width_DONO1_L1NLW1,e1t,t64_m64_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2703,3072,5007,3611,True,0,0,0.279
+e1t_t64_m64_fresh_physical_width_DONO2_INGNI2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,128/128,physical,2703,3072,5007,3609,True,0,0,0.278
+e1t_t64_m64_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2703,3072,5007,3609,True,0,0,0.278
+e1t_t64_m64_fresh_throttle_c_l1ew2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,256/128,throttle,2703,2703,3471,2767,True,0,0,0.083
+e1t_t64_m64_fresh_throttle_c_l1ew1,e1t,t64_m64_fresh,reference: 8 banks 1R1W,256/64,throttle,2703,3072,5007,3611,True,0,0,0.279
+e1t_t64_m64_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_m64_fresh,reference: 8 banks 1R1W,128/128,throttle,2703,3072,5007,3609,True,0,0,0.278
+e1t_t64_m16_fresh_physical_width_DONO2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/128,physical,2511,2511,2703,2527,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_DONO2_L1NLW2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2511,2511,2703,2527,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_DONO1,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/64,physical,2511,2511,3087,2559,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_DONO1_L1NLW1,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2511,2511,3087,2559,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_DONO2_INGNI2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,128/128,physical,2511,2511,3663,2606,True,0,0,0.082
+e1t_t64_m16_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2511,2511,3663,2606,True,0,0,0.082
+e1t_t64_m16_fresh_throttle_c_l1ew2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/128,throttle,2511,2511,2703,2527,True,0,0,0.083
+e1t_t64_m16_fresh_throttle_c_l1ew1,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/64,throttle,2511,2511,3087,2559,True,0,0,0.083
+e1t_t64_m16_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,128/128,throttle,2511,2511,3663,2606,True,0,0,0.082
+e1t_t64_fresh_post2_b8_physical_width_DONO2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,256/128,physical,3569,3569,4593,3601,True,0,0,0.031
+e1t_t64_fresh_post2_b8_physical_width_DONO2_L1NLW2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,3569,3569,4593,3601,True,0,0,0.031
+e1t_t64_fresh_post2_b8_physical_width_DONO1,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,256/64,physical,3569,4096,6641,4568,True,0,0,0.185
+e1t_t64_fresh_post2_b8_physical_width_DONO1_L1NLW1,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,3569,4096,6641,4568,True,0,0,0.185
+e1t_t64_fresh_post2_b8_physical_width_DONO2_INGNI2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,128/128,physical,3569,6144,7665,6554,True,0,0,0.27
+e1t_t64_fresh_post2_b8_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,3569,6144,7665,6554,True,0,0,0.27
+e1t_t64_fresh_post2_b8_throttle_c_l1ew2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,256/128,throttle,3569,3569,4593,3601,True,0,0,0.031
+e1t_t64_fresh_post2_b8_throttle_c_l1ew1,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,256/64,throttle,3569,4096,6641,4568,True,0,0,0.185
+e1t_t64_fresh_post2_b8_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_fresh_post2_b8,reference: 8 banks 1R1W,128/128,throttle,3569,6144,7665,6554,True,0,0,0.27
+e1t_t64_m1_fresh_physical_width_DONO2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,256/128,physical,2451,2451,2463,2452,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_DONO2_L1NLW2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2451,2451,2463,2452,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_DONO1,e1t,t64_m1_fresh,reference: 8 banks 1R1W,256/64,physical,2451,2451,2487,2454,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_DONO1_L1NLW1,e1t,t64_m1_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2451,2451,2487,2454,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_DONO2_INGNI2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,128/128,physical,2451,2451,3243,2516,True,0,0,0.082
+e1t_t64_m1_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2451,2451,3243,2516,True,0,0,0.082
+e1t_t64_m1_fresh_throttle_c_l1ew2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,256/128,throttle,2451,2451,2463,2452,True,0,0,0.083
+e1t_t64_m1_fresh_throttle_c_l1ew1,e1t,t64_m1_fresh,reference: 8 banks 1R1W,256/64,throttle,2451,2451,2487,2454,True,0,0,0.083
+e1t_t64_m1_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_m1_fresh,reference: 8 banks 1R1W,128/128,throttle,2451,2451,3243,2516,True,0,0,0.082
+e1t_t64_m4_fresh_physical_width_DONO2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,256/128,physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_DONO2_L1NLW2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_DONO1,e1t,t64_m4_fresh,reference: 8 banks 1R1W,256/64,physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_DONO1_L1NLW1,e1t,t64_m4_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_DONO2_INGNI2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,128/128,physical,2463,2463,3327,2534,True,0,0,0.082
+e1t_t64_m4_fresh_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2463,2463,3327,2534,True,0,0,0.082
+e1t_t64_m4_fresh_throttle_c_l1ew2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,256/128,throttle,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_fresh_throttle_c_l1ew1,e1t,t64_m4_fresh,reference: 8 banks 1R1W,256/64,throttle,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_fresh_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_m4_fresh,reference: 8 banks 1R1W,128/128,throttle,2463,2463,3327,2534,True,0,0,0.082
+e1t_t64_m4_resident_physical_width_DONO2,e1t,t64_m4_resident,reference: 8 banks 1R1W,256/128,physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_DONO2_L1NLW2,e1t,t64_m4_resident,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_DONO1,e1t,t64_m4_resident,reference: 8 banks 1R1W,256/64,physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_DONO1_L1NLW1,e1t,t64_m4_resident,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_DONO2_INGNI2,e1t,t64_m4_resident,reference: 8 banks 1R1W,128/128,physical,2463,2463,2623,2534,True,0,0,0.444
+e1t_t64_m4_resident_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,t64_m4_resident,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2463,2463,2623,2534,True,0,0,0.444
+e1t_t64_m4_resident_throttle_c_l1ew2,e1t,t64_m4_resident,reference: 8 banks 1R1W,256/128,throttle,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_resident_throttle_c_l1ew1,e1t,t64_m4_resident,reference: 8 banks 1R1W,256/64,throttle,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_resident_throttle_c_l1ew2_l1iw2_lkpw2,e1t,t64_m4_resident,reference: 8 banks 1R1W,128/128,throttle,2463,2463,2623,2534,True,0,0,0.444
+e1t_cx64_result_heavy_physical_width_DONO2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,256/128,physical,1075,1075,1587,1370,True,0,0,0.576
+e1t_cx64_result_heavy_physical_width_DONO2_L1NLW2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,1075,1075,1587,1370,True,0,0,0.576
+e1t_cx64_result_heavy_physical_width_DONO1,e1t,cx64_result_heavy,reference: 8 banks 1R1W,256/64,physical,1075,2048,2611,2394,True,0,0,0.615
+e1t_cx64_result_heavy_physical_width_DONO1_L1NLW1,e1t,cx64_result_heavy,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,1075,2048,2611,2394,True,0,0,0.615
+e1t_cx64_result_heavy_physical_width_DONO2_INGNI2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,128/128,physical,1075,1075,1667,1449,True,0,0,0.632
+e1t_cx64_result_heavy_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,1075,1075,1667,1449,True,0,0,0.632
+e1t_cx64_result_heavy_throttle_c_l1ew2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,256/128,throttle,1075,1075,1587,1370,True,0,0,0.576
+e1t_cx64_result_heavy_throttle_c_l1ew1,e1t,cx64_result_heavy,reference: 8 banks 1R1W,256/64,throttle,1075,2048,2611,2394,True,0,0,0.615
+e1t_cx64_result_heavy_throttle_c_l1ew2_l1iw2_lkpw2,e1t,cx64_result_heavy,reference: 8 banks 1R1W,128/128,throttle,1075,1075,1667,1449,True,0,0,0.632
+e1t_cx64_vector_heavy_map_physical_width_DONO2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,256/128,physical,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_map_physical_width_DONO2_L1NLW2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_map_physical_width_DONO1,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,256/64,physical,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_map_physical_width_DONO1_L1NLW1,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_map_physical_width_DONO2_INGNI2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,128/128,physical,1747,1747,2067,1842,True,0,0,0.297
+e1t_cx64_vector_heavy_map_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,1747,1747,2067,1842,True,0,0,0.297
+e1t_cx64_vector_heavy_map_throttle_c_l1ew2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,256/128,throttle,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_map_throttle_c_l1ew1,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,256/64,throttle,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_map_throttle_c_l1ew2_l1iw2_lkpw2,e1t,cx64_vector_heavy_map,reference: 8 banks 1R1W,128/128,throttle,1747,1747,2067,1842,True,0,0,0.297
+e1t_cx64_vector_heavy_mix_physical_width_DONO2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,256/128,physical,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_physical_width_DONO2_L1NLW2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_physical_width_DONO1,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,256/64,physical,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_physical_width_DONO1_L1NLW1,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_physical_width_DONO2_INGNI2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,128/128,physical,1747,1747,2515,1842,True,0,0,0.124
+e1t_cx64_vector_heavy_mix_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,1747,1747,2515,1842,True,0,0,0.124
+e1t_cx64_vector_heavy_mix_throttle_c_l1ew2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,256/128,throttle,1747,1747,1875,1763,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_throttle_c_l1ew1,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,256/64,throttle,1747,1747,2131,1795,True,0,0,0.125
+e1t_cx64_vector_heavy_mix_throttle_c_l1ew2_l1iw2_lkpw2,e1t,cx64_vector_heavy_mix,reference: 8 banks 1R1W,128/128,throttle,1747,1747,2515,1842,True,0,0,0.124
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,256/128,physical,3043,3043,3103,3046,True,0,0,0.05
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO2_L1NLW2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,3043,3043,3103,3046,True,0,0,0.05
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,256/64,physical,3043,3043,3223,3054,True,0,0,0.061
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO1_L1NLW1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,3043,3043,3223,3054,True,0,0,0.061
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO2_INGNI2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,128/128,physical,3043,3043,3483,3107,True,0,0,0.145
+e1t_t64_proxy_grouped_expert_physical_width_sys2_DONO2_INGNI2_L1NLR2_L1NLW2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,3043,3043,3483,3112,True,0,0,0.157
+e1t_t64_proxy_grouped_expert_throttle_sys2_c_l1ew2_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,256/128,throttle,3043,3043,3103,3046,True,0,0,0.05
+e1t_t64_proxy_grouped_expert_throttle_sys2_c_l1ew1_l1s1_l1sgap2_l1srlen96_l1swlen8,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,256/64,throttle,3043,3043,3223,3054,True,0,0,0.061
+e1t_t64_proxy_grouped_expert_throttle_sys2_c_l1ew2_l1iw2_l1s1_l1sgap2_l1srlen96_l1swlen8_lkpw2,e1t,t64_proxy_grouped_expert,reference: 8 banks 1R1W,128/128,throttle,3043,3043,3483,3107,True,0,0,0.145
+e1t_t64_m16_fresh_physical_width_sys0_DONO2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/128,physical,2519,2519,2711,2533,True,0,0,0.073
+e1t_t64_m16_fresh_physical_width_sys0_DONO2_L1NLW2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"256/128, 2 write lanes",physical,2519,2519,2711,2536,True,0,0,0.089
+e1t_t64_m16_fresh_physical_width_sys0_DONO1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/64,physical,2519,2519,3095,2566,True,0,0,0.082
+e1t_t64_m16_fresh_physical_width_sys0_DONO1_L1NLW1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"256/64, 1 write lane",physical,2519,2519,3095,2567,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_sys0_DONO2_INGNI2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,128/128,physical,2519,2519,3671,2606,True,0,0,0.076
+e1t_t64_m16_fresh_physical_width_sys0_DONO2_INGNI2_L1NLR2_L1NLW2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,"128/128, 2 lanes",physical,2519,2519,3671,2612,True,0,0,0.081
+e1t_t64_m16_fresh_throttle_sys0_c_l1ew2_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/128,throttle,2519,2519,2711,2533,True,0,0,0.073
+e1t_t64_m16_fresh_throttle_sys0_c_l1ew1_l1s1_l1sgap0_l1srlen96_l1swlen8,e1t,t64_m16_fresh,reference: 8 banks 1R1W,256/64,throttle,2519,2519,3095,2565,True,0,0,0.08
+e1t_t64_m16_fresh_throttle_sys0_c_l1ew2_l1iw2_l1s1_l1sgap0_l1srlen96_l1swlen8_lkpw2,e1t,t64_m16_fresh,reference: 8 banks 1R1W,128/128,throttle,2519,2519,3671,2606,True,0,0,0.076
+e1t_t64_m64_fresh_physical_width_1rw_L1TP0,e1t,t64_m64_fresh,candidate: 8 banks 1RW,256/256,physical,2703,2703,2703,2703,True,0,0,
+e1t_t64_m64_fresh_physical_width_1rw_DONO2_L1TP0,e1t,t64_m64_fresh,candidate: 8 banks 1RW,256/128,physical,2703,2703,3471,2767,True,0,0,0.083
+e1t_t64_m64_fresh_physical_width_1rw_DONO1_L1TP0,e1t,t64_m64_fresh,candidate: 8 banks 1RW,256/64,physical,2703,3072,5007,3611,True,0,0,0.279
+e1t_t64_m64_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_m64_fresh,candidate: 8 banks 1RW,128/128,physical,2703,3072,5007,3609,True,0,0,0.278
+e1t_t64_m16_fresh_physical_width_1rw_L1TP0,e1t,t64_m16_fresh,candidate: 8 banks 1RW,256/256,physical,2511,2511,2511,2511,True,0,0,
+e1t_t64_m16_fresh_physical_width_1rw_DONO2_L1TP0,e1t,t64_m16_fresh,candidate: 8 banks 1RW,256/128,physical,2511,2511,2703,2527,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_1rw_DONO1_L1TP0,e1t,t64_m16_fresh,candidate: 8 banks 1RW,256/64,physical,2511,2511,3087,2559,True,0,0,0.083
+e1t_t64_m16_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_m16_fresh,candidate: 8 banks 1RW,128/128,physical,2511,2511,3663,2606,True,0,0,0.082
+e1t_t64_fresh_post2_b8_physical_width_1rw_L1TP0,e1t,t64_fresh_post2_b8,candidate: 8 banks 1RW,256/256,physical,3569,3569,3569,3569,True,0,0,
+e1t_t64_fresh_post2_b8_physical_width_1rw_DONO2_L1TP0,e1t,t64_fresh_post2_b8,candidate: 8 banks 1RW,256/128,physical,3569,3569,4593,4403,True,0,0,0.814
+e1t_t64_fresh_post2_b8_physical_width_1rw_DONO1_L1TP0,e1t,t64_fresh_post2_b8,candidate: 8 banks 1RW,256/64,physical,3569,4096,6641,4556,True,0,0,0.181
+e1t_t64_fresh_post2_b8_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_fresh_post2_b8,candidate: 8 banks 1RW,128/128,physical,3569,6144,7665,6554,True,0,0,0.27
+e1t_t64_m1_fresh_physical_width_1rw_L1TP0,e1t,t64_m1_fresh,candidate: 8 banks 1RW,256/256,physical,2451,2451,2451,2451,True,0,0,
+e1t_t64_m1_fresh_physical_width_1rw_DONO2_L1TP0,e1t,t64_m1_fresh,candidate: 8 banks 1RW,256/128,physical,2451,2451,2463,2452,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_1rw_DONO1_L1TP0,e1t,t64_m1_fresh,candidate: 8 banks 1RW,256/64,physical,2451,2451,2487,2454,True,0,0,0.083
+e1t_t64_m1_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_m1_fresh,candidate: 8 banks 1RW,128/128,physical,2451,2451,3243,2516,True,0,0,0.082
+e1t_t64_m4_fresh_physical_width_1rw_L1TP0,e1t,t64_m4_fresh,candidate: 8 banks 1RW,256/256,physical,2463,2463,2463,2463,True,0,0,
+e1t_t64_m4_fresh_physical_width_1rw_DONO2_L1TP0,e1t,t64_m4_fresh,candidate: 8 banks 1RW,256/128,physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_1rw_DONO1_L1TP0,e1t,t64_m4_fresh,candidate: 8 banks 1RW,256/64,physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_fresh_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_m4_fresh,candidate: 8 banks 1RW,128/128,physical,2463,2463,3327,2534,True,0,0,0.082
+e1t_t64_m4_resident_physical_width_1rw_L1TP0,e1t,t64_m4_resident,candidate: 8 banks 1RW,256/256,physical,2463,2463,2463,2463,True,0,0,
+e1t_t64_m4_resident_physical_width_1rw_DONO2_L1TP0,e1t,t64_m4_resident,candidate: 8 banks 1RW,256/128,physical,2463,2463,2511,2467,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_1rw_DONO1_L1TP0,e1t,t64_m4_resident,candidate: 8 banks 1RW,256/64,physical,2463,2463,2607,2475,True,0,0,0.083
+e1t_t64_m4_resident_physical_width_1rw_DONO2_INGNI2_L1TP0,e1t,t64_m4_resident,candidate: 8 banks 1RW,128/128,physical,2463,2463,2623,2534,True,0,0,0.444

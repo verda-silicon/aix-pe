@@ -10,6 +10,7 @@ SYNTHETIC vector client of the imported bench (`gkind`: rtl/l0/l0_vsyn.v, a traf
 
   H   held out, 64 x 64: twenty workloads of different traffic and dependency patterns, defined here before any candidate of the closure was compared
       and run once per candidate; never used to choose a parameter, a policy, a width or a capacity (section 16 of the plan)
+  K   capacity-sensitive (package E2): long runs whose data is several times the L1, for the refill and drain experiments of stage e2
   C   the workload classes of section 11 that PE-1.4 did not run as workloads: result-heavy, vector-heavy (synthetic), matrix-vector dependency
       chains, double-buffered execution, mode transitions. Reduced scale (16 x 16) and target scale
 A PROXY is a traffic pattern; its name and its rows say so. Nothing here implements persistent K-blocking, a vector unit or a NoC.
@@ -76,6 +77,14 @@ def specs():
            ["double-buffered matrix execution", "split matrix mode"])
         Cw("mode_transitions", dict(seed=9806 + R, kind="gauss", segs=[dict(full=1, parts={"0": [_g(3, M, K, N)]}), dict(full=0, parts={"0": [_g(3, M // 2, K, N // 2)], "1": [_g(3, M // 2, K, N // 2)]}), dict(full=1, parts={"0": [_g(3, M, K, N, "weight")]})]),
            "FULL, SPLIT, FULL (three tiles each)", ["full and split matrix modes"])
+    # ---------------------------------------------------------------- K: capacity-sensitive (package E2): the data of a run is several times any L1 tested, so the L1 is a staging
+    # store that the system side refills and drains while the matrix works (tools/pe1_4c_dse.py stage e2 adds the rings and the agent of port 1). Not held out.
+    for R, K, N, cnt, tag in ((64, 128, 64, 96, "64"), (16, 32, 16, 64, "16")):
+        Kw = lambda name, spec, what, classes, **kw: add(f"kx{tag}_" + name, R, spec, "K", f"{R}x{R}: " + what, classes, **kw)
+        Kw("stream", full([_g(cnt, R, K, N)], 9900 + R), f"{cnt} FULL tiles of {R} x {K} x {N}, every operand new: the largest operand and result volume per tile", ["working sets larger than L1", "L1 capacity pressure", "fresh operand refill"])
+        Kw("small_m4", full([_g(cnt, 4, K, N)], 9901 + R), f"{cnt} FULL tiles of 4 x {K} x {N}, every operand new: a large K x N block and a small result per tile", ["working sets larger than L1", "small M"])
+        Kw("weights", full([_g(4, R // 8, K, N, "weight") for _ in range(cnt // 4)], 9902 + R), f"{cnt // 4} K x N operand blocks in turn, four tiles of {R // 8} x {K} x {N} on each (tile residency in the L0, a new block every four tiles)", ["working sets larger than L1", "reused weights"])
+        Kw("result_heavy", full([_g(cnt, R, K // 4, N, "resident")], 9903 + R), f"{cnt} FULL tiles of {R} x {K // 4} x {N}, both operands resident: the result volume alone", ["L1 capacity pressure", "result-heavy writeback"])
     return S
 
 

@@ -8,8 +8,8 @@
 
 ## 1. What was asked and what was built
 
-PE-1.4 found (docs/33) that the two channels of an L1 port cost far more logic than their function suggests, and that the longest path of the L1 runs
-through the write channel (grant, free lanes, how many words, which FIFO place, lane register). Both have one cause: every lane (or link position)
+PE-1.4 found (docs/33) that the two channels of an L1 port cost far more logic than their function suggests, and that the longest path of the write
+channel runs from its lane grants (grant, free lanes, how many words, which FIFO place, lane register). Both have one cause: every lane (or link position)
 can take a word from, or give it to, ANY place of one shared store, in the cycle in which the grants are known. D7 named the directions in order:
 (1) lane- or bank-local storage, (2) no multi-position payload multiplexers, (3) write refill decoupled from the grant, (4) registered or
 precomputed lane allocation, (5) lightweight bounded arbitration.
@@ -36,6 +36,8 @@ condition of the order.
 ## 2. The bound of the investigation
 
 The investigation was closed after the versions below; no further version was started. Each line is one synthesis and one run of the unit bench.
+Only the versions marked `kept` are in the repository: the numbers of the others were measured when they were written and cannot be reproduced from it;
+they are given to show where the saving and the depth came from, and no conclusion rests on them. The same holds for the 19 % of section 5.2.
 
 | channel | version | what changed | logic without payload (GE) | depth (NAND2 levels) |
 |---|---|---|---|---|
@@ -60,8 +62,8 @@ higher and no workload more than 3 % higher; and at least 25 % less logic or 20 
 | alternative | functional (SIMULATED) | sustained words per cycle, alternative / reference (S1 design space; threshold >= 0.98) | workload cycles, alternative / reference (threshold: geometric mean <= 1.01, each <= 1.03) | the changed channel(s) alone, centre sizes (SYNTHESIZED; threshold: logic -25 % or depth -20 %) | the whole L1, two ports, 1R1W and 1RW (SYNTHESIZED; the same threshold) |
 |---|---|---|---|---|---|
 | `L1ORG = 1` read alternative alone | 882 of 882 S1 runs pass; 206 of 206 workloads pass (15 runs on a point the organisation does not exist for) | 1.0 to 1.0, geometric mean 1.0; more than 2 % slower: 0 of 882 -- **MET** | 1.0 to 1.0, geometric mean 1.0 -- **MET** | read channel: logic -58.9 %, depth +9.0 % -- **MET** (logic) | logic -15 to -22 %, depth +2 to -1 % -- **NOT MET** |
-| `L1ORG = 2` write alternative alone | 882 of 882 S1 runs pass; 206 of 206 workloads pass (15 runs on a point the organisation does not exist for) | 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8 of 882 -- **NOT MET** | 0.9829 to 1.0136, geometric mean 0.9989 -- **MET** | write channel: logic -63.7 %, depth +5.2 % -- **MET** (logic) | logic -28 to -30 %, depth -14 to -24 % -- **MET** |
-| `L1ORG = 3` both | 882 of 882 S1 runs pass; 206 of 206 workloads pass (15 runs on a point the organisation does not exist for) | 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8 of 882 -- **NOT MET** | 0.9829 to 1.0136, geometric mean 0.9989 -- **MET** | read channel: logic -58.9 %, depth +9.0 %; write channel: logic -63.7 %, depth +5.2 % -- **MET** (logic) | logic -51 to -52 %, depth -18 to -20 % -- **MET** |
+| `L1ORG = 2` write alternative alone | 882 of 882 S1 runs pass; 206 of 206 workloads pass (15 runs on a point the organisation does not exist for) | 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8 of 882 -- **NOT MET** | 0.9829 to 1.0136, geometric mean 0.9989 -- **MET** | write channel: logic -63.7 %, depth +5.2 % -- **MET** (logic) | logic -28 to -30 %, depth -17 to -24 % -- **MET** |
+| `L1ORG = 3` both | 882 of 882 S1 runs pass; 206 of 206 workloads pass (15 runs on a point the organisation does not exist for) | 0.9451 to 1.1798, geometric mean 1.0024; more than 2 % slower: 8 of 882 -- **NOT MET** | 0.9829 to 1.0136, geometric mean 0.9989 -- **MET** | read channel: logic -58.9 %, depth +9.0 %; write channel: logic -63.7 %, depth +5.2 % -- **MET** (logic) | logic -51 to -52 %, depth -17 to -20 % -- **MET** |
 
 D7 does not say whether the 25 % and the 20 % are meant of the block that is changed or of the L1 as a whole; both are given, and the reading is the
 owner's. A percentage of the whole L1 depends on how many ports it has and on what else is in it.
@@ -85,7 +87,7 @@ Formal (`formal/pe1_4c.py`, group `org`; the harnesses are those of the referenc
 | `org_top2_roundtrip_1rw_latency_2` | BOUNDED | bmc PASS to 13; BOUNDED. The same with single-port banks and read latency 2 |
 | `org_top2_roundtrip_resets` | BOUNDED | bmc PASS to 12; BOUNDED. The same with a reset of the L1 in any cycle |
 
-**Reading.** The lane-banked read store is cycle-identical to the reference in every run made (1,958 runs: unit bench, S1, workloads), its invariant is
+**Reading.** The lane-banked read store is cycle-identical to the reference in every run made (1,276 runs: 188 of the unit bench, 882 of S1, 206 workloads), its invariant is
 inductive and the stream model holds bounded; it removes more than half of the read channel's logic, which is 15 to 22 % of a two-port L1, and leaves
 the depth where it was. It meets the functional, throughput and workload thresholds without exception and the reduction threshold on the channel, not
 on the whole L1 by itself. The lane-local write stores meet the reduction threshold on either basis and the workload thresholds, and shorten the
@@ -123,17 +125,25 @@ The whole L1 under port contract version 2 (8 banks of 64-byte words, centre cha
 | 1 port(s), 1R1W | `L1ORG = 3` | 345,424 | -50.0 % | 5996 | 115 | -12.9 % |
 | 2 port(s), 1R1W | `L1ORG = 0` | 1,201,813 |  | 6233 | 138 |  |
 | 2 port(s), 1R1W | `L1ORG = 1` | 1,018,637 | -15.2 % | 6207 | 136 | -1.4 % |
-| 2 port(s), 1R1W | `L1ORG = 2` | 869,879 | -27.6 % | 7937 | 119 | -13.8 % |
-| 2 port(s), 1R1W | `L1ORG = 3` | 592,185 | -50.7 % | 7911 | 113 | -18.1 % |
+| 2 port(s), 1R1W | `L1ORG = 2` | 870,137 | -27.6 % | 7937 | 114 | -17.4 % |
+| 2 port(s), 1R1W | `L1ORG = 3` | 592,195 | -50.7 % | 7911 | 115 | -16.7 % |
 | 2 port(s), 1RW | `L1ORG = 0` | 1,242,270 |  | 6233 | 148 |  |
 | 2 port(s), 1RW | `L1ORG = 1` | 970,821 | -21.9 % | 6207 | 151 | +2.0 % |
 | 2 port(s), 1RW | `L1ORG = 2` | 873,492 | -29.7 % | 7937 | 113 | -23.6 % |
 | 2 port(s), 1RW | `L1ORG = 3` | 595,914 | -52.0 % | 7911 | 118 | -20.3 % |
 
-The channels alone are not shallower (the write alternative equals the reference at the centre, the read alternative is a few levels deeper), but the
-longest path of the L1 is: in the reference it crosses from the bank arbiters' grants into the write channel's refill, and the lane-local stores end
-that path at a pointer. The control flip-flops rise with the write alternative: each stored word carries its address, mask and request number, which
-the reference computes when the word reaches a lane.
+The channels alone are not shallower (both alternatives are a few levels deeper at the centre), but the whole L1 is. Where the gain is, MEASURED at
+8-byte words, where the path walk gives depths between port groups (docs/46 section 3):
+
+| banks | request inputs -> registers, reference | the same, `L1ORG = 3` | register -> register, reference | the same, `L1ORG = 3` |
+|---|---|---|---|---|
+| 1R1W | 146 | 107 | 113 | 114 |
+| 1RW | 141 | 107 | 128 | 113 |
+
+In the reference the longest path of the L1 starts at the REQUEST inputs: through the guard's validation into a channel's acceptance (which of the two
+channels is not attributed: the row with `L1ORG = 3` has both alternatives). The alternatives shorten that path, and on single-port banks also the longest
+register-to-register path (which includes the way from the bank grants to the write channel's refill); on 1R1W banks the register-to-register depth is unchanged. The control flip-flops rise with the write alternative: each stored word
+carries its address, mask and request number, which the reference computes when the word reaches a lane.
 
 The closure's own modules, for the cost accounting of package E5 (the same flow):
 

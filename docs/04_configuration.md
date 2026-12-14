@@ -94,7 +94,7 @@ hardware sections into `build/auto/<hash>/config.yaml`; they are test points, no
 | `L1WQ` | write requests accepted and not acknowledged, per port, at most | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
 | `L1RB` | reorder store of an L1 read channel in words (at least L1NLR and INGNI) | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
 | `L1WF` | receive FIFO of an L1 write channel in words (at least L1NLW and DONO) | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
-| `L1POL` | L1 bank arbitration over the channels: 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| `L1POL` | L1 bank arbitration over the channels: 4 R4 urgent bit (level 0) and round robin (rtl/l1/l1_arb4.v; PE-1.4 closure, experimental); 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `L1BND` | bound of L1POL = 3 in cycles | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
 | `L1CV` | L1 port contract: 1 version 1 (docs/31); 2 version 2 (docs/39): refusal of illegal requests, a window, a flush handshake and an epoch per port, a reset of its own | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 |
 | `L1ORG` | organisation of the L1 channels' stores (docs/43; experimental alternatives, the reference is 0): bit 0 lane-banked read store, bit 1 lane-local write stores (needs L1CV = 2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

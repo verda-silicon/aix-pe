@@ -1,0 +1,84 @@
+{
+ "note": "representative raw artifacts of the PE-1.4 closure (tools/pe1_4c_artifacts.py); not exhaustive (docs/38 scope amendment SA-4)",
+ "traces": [
+  {
+   "run": "e1t_t64_m16_fresh_physical_width_c",
+   "stage": "e1t",
+   "what": "GEMM at 64 x 64 on the reference, 256 / 256 bytes per cycle",
+   "passed": true,
+   "total_cycles": 2511,
+   "same_cycles_as_the_stage_table": true,
+   "files": [
+    "cpp.bcy.gz",
+    "cpp.dtx",
+    "cpp.etx",
+    "cpp.ev",
+    "cpp.gtx",
+    "cpp.txn.gz",
+    "cpp.wtx",
+    "timeline.json"
+   ]
+  },
+  {
+   "run": "e1t_cx64_result_heavy_physical_width_DONO1",
+   "stage": "e1t",
+   "what": "result-heavy at 64 x 64 with a DMA-OUT link built for 64 bytes per cycle: the read-out is the limit",
+   "passed": true,
+   "total_cycles": 2394,
+   "same_cycles_as_the_stage_table": true,
+   "files": [
+    "cpp.bcy.gz",
+    "cpp.dtx",
+    "cpp.etx",
+    "cpp.ev.gz",
+    "cpp.gtx",
+    "cpp.txn",
+    "cpp.wtx",
+    "timeline.json"
+   ]
+  },
+  {
+   "run": "e2t_kx64_stream_capacity_L1DEPTH1024_4x8192x16384",
+   "stage": "e2t",
+   "what": "capacity pressure: 512 KiB of L1, the external interface available half of every 16,384 cycles",
+   "passed": true,
+   "total_cycles": 25387,
+   "same_cycles_as_the_stage_table": true,
+   "files": [
+    "cpp.bcy.gz",
+    "cpp.dtx",
+    "cpp.etx",
+    "cpp.ev.gz",
+    "cpp.gtx",
+    "cpp.txn.gz",
+    "cpp.wtx",
+    "timeline.json"
+   ]
+  },
+  {
+   "run": "e4h_hx64_split_fresh_held_out_with_system_port_traffic_L1TP0_l1s1_l1sgap2_l1srlen96_l1swlen8",
+   "stage": "e4h",
+   "what": "a held-out SPLIT workload on single-port banks with traffic on the second port",
+   "passed": true,
+   "total_cycles": 1549,
+   "same_cycles_as_the_stage_table": true,
+   "files": [
+    "cpp.bcy.gz",
+    "cpp.dtx",
+    "cpp.etx",
+    "cpp.ev",
+    "cpp.gtx",
+    "cpp.txn.gz",
+    "cpp.wtx",
+    "timeline.json"
+   ]
+  }
+ ],
+ "waveform": {
+  "scenario": "pe_reset_l1_survives_at_23",
+  "file": "waves/pe_reset_l1_survives_at_23.fst",
+  "bytes": 125877,
+  "bench": "sim/cpp/v3_sim.cpp (closed-path protocol bench), first quick hardware point",
+  "what": "a reset of the PE while descriptors of both directions are in flight; the L1 keeps running; the link controller flushes the port and reopens it; committed words stay"
+ }
+}

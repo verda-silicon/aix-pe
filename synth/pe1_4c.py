@@ -26,6 +26,11 @@ G_DI = (dict(descriptor=("t_valid", "t_base", "t_words", "t_last", "t_glg", "t_g
 ORGS = {0: 'reference channels', 3: 'ORG = 3 (lane-banked read store, lane-local write stores)', 1: 'ORG = 1 (lane-banked read store, reference write channel)', 2: 'ORG = 2 (reference read channel, lane-local write stores)'}
 
 
+G_TOP2 = (dict(request=("rq_valid", "rq_addr", "rq_words", "rq_last", "wq_valid", "wq_addr", "wq_words", "wq_last", "wq_id", "wq_epoch"), link_in=("ig_take", "eg_count", "eg_data"), limits=("cfg_iw", "cfg_ew", "cfg_rmax", "cfg_wmax", "cfg_pri"),
+               flush_and_window=("fl_req", "cfg_wlo", "cfg_whi")),
+          dict(link_out=("ig_count", "ig_data", "eg_take"), acknowledgment=("k_valid", "k_id", "k_epoch"), ready=("rq_ready", "wq_ready"), refusal=("rq_err", "rq_code", "wq_err", "wq_code"), port_state=("fl_done", "p_epoch", "o_open")))
+
+
 def jobs():
     J = {}
 
@@ -57,6 +62,51 @@ def jobs():
                                                              params_in_top_only=True, storage=dict(sram=8 * 4 * 64 * 8, regfile=np_ * (16 + 16 + (0 if org & 2 else 4)) * 64 * 8), group=["pe1_4c"], groups=S4.G_TOP,
                                                              block="L1 subsystem, version 2, " + ({3: "both alternative organisations (ORG = 3)", 1: "lane-banked read store only (ORG = 1)", 2: "lane-local write stores only (ORG = 2)"}[org] if org else "reference organisation"), lanes=4, buffer_words=16, word_bytes=64,
                                                              what=f"L1 subsystem under port contract version 2, {ORGS[org]}: {np_} port(s), 8 banks ({'1R1W' if tp else '1RW'}), centre channel sizes, policy R1")
+    # ---- package E1: PHYSICAL link widths (a word is 64 bytes: 4 words = 256, 2 = 128, 1 = 64 bytes per cycle). Each row is built at that width; none is a throttle
+    def wd(tag, ni, no, nlr, nlw):
+        return f"{ni * 64}/{no * 64} bytes per cycle, {nlr} read and {nlw} write lanes"
+    for ni, nlr in ((4, 4), (2, 4), (2, 2)):
+        J[f"e1_l1_rd_ni{ni}_nlr{nlr}_wb64"] = dict(top="l1_rd", sources=["rtl/l1/l1_rd.v"], params=dict(WB=64, NI=ni, NLR=nlr, RQ=4, RB=16, AW=15), params_in_top_only=True, storage=dict(regfile=16 * 512), group=["pe1_4c"], groups=S4.G_RD,
+                                                  block="E1: L1 read channel at a physical link width", lanes=nlr, buffer_words=16, outstanding=4, link_words=ni, word_bytes=64, what=f"L1 read channel built for a DMA-IN link of {ni * 64} bytes per cycle, {nlr} lanes, store 16 words")
+        J[f"e1_ingress_ni{ni}_wb64"] = dict(top="l0_ingress_lanes", sources=["rtl/dma/l0_ingress_lanes.v"], params=dict(WB=64, QW=16, NI=ni, NO=4, STYLE=0, NL=4), storage=dict(regfile=16 * 512), group=["pe1_4c"], groups=(ING.GROUPS, ING.ENDS),
+                                             block="E1: DMA-IN ingress buffer at a physical link width", lanes=4, buffer_words=16, link_words=ni, word_bytes=64, what=f"ingress buffer (candidate C) built for a link of {ni * 64} bytes per cycle, 16 words, 4 write lanes to the L0")
+    for no, nlw in ((4, 4), (2, 4), (2, 2), (1, 4), (1, 1)):
+        J[f"e1_l1_wr_no{no}_nlw{nlw}_wb64"] = dict(top="l1_wr", sources=["rtl/l1/l1_wr.v"], params=dict(WB=64, NO=no, NLW=nlw, WQ=4, WF=16, AW=15, MASKG=1), params_in_top_only=True, storage=dict(regfile=(16 + nlw) * 512), group=["pe1_4c"], groups=S4.G_WR,
+                                                  block="E1: L1 write channel at a physical link width", lanes=nlw, buffer_words=16, outstanding=4, link_words=no, word_bytes=64, what=f"L1 write channel built for a DMA-OUT link of {no * 64} bytes per cycle, {nlw} lanes, FIFO 16 words")
+    for no in (4, 2, 1):
+        J[f"e1_dmao_no{no}_wb64"] = dict(top="l0_dma_out", sources=["rtl/dma/l0_dma_out.v", "rtl/dma/l0_ingress_lanes.v"], params=dict(NB=8, WB=64, DEPTH=512, AWD=12, NLO=4, ISS=0, ORW=16, EGQ=0, NO=no, TGW=4, DQ=2, CQ=4), params_in_top_only=True,
+                                         storage=dict(regfile=16 * 512), group=["pe1_4c"], block="E1: read-out engine at a physical egress width", lanes=4, buffer_words=16, link_words=no, word_bytes=64,
+                                         what=f"read-out engine (ordered issue, 4 read lanes, response store 16 words) built with an egress port of {no * 64} bytes per cycle")
+    for tag, (ni, no, nlr, nlw) in (("256_256", (4, 4, 4, 4)), ("256_128", (4, 2, 4, 4)), ("256_128_2wl", (4, 2, 4, 2)), ("256_64", (4, 1, 4, 4)), ("256_64_1wl", (4, 1, 4, 1)), ("128_128", (2, 2, 4, 4)), ("128_128_2l", (2, 2, 2, 2))):
+        J[f"e1_l1_top_{tag}_wb64"] = dict(top="l1_top", sources=S4.TOP, params=dict(NB=8, DEPTH=4, WB=64, MASKG=1, TP=1, RLAT=1, NP=2, NI=ni, NO=no, NLR=nlr, NLW=nlw, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=2, ORG=0), params_in_top_only=True,
+                                          storage=dict(sram=8 * 4 * 512, regfile=2 * (16 + 16 + nlw) * 512), group=["pe1_4c"], groups=S4.G_TOP, block="E1: L1 subsystem at physical link widths", lanes=nlr, buffer_words=16, link_words=f"{ni}/{no}", word_bytes=64,
+                                          what="L1 subsystem (two ports, eight 1R1W banks, version 2) built for " + wd(tag, ni, no, nlr, nlw) + " on every port")
+    base = dict(SR.JOBS["matrix_subsystem_8x8"])
+    p13 = dict(base["params"], INGORG=2, L0RX=1, L0RPOL=3, L0RBND=16, DMAO=1, DOISS=0, DONL=4, DORW=16, DOEGQ=0, DONO=4)
+    for tag, (ni, no) in (("256_256", (4, 4)), ("256_128", (4, 2)), ("256_64", (4, 1)), ("128_128", (2, 2))):
+        J[f"e1_subsystem_8x8_closed_{tag}"] = dict(base, params=dict(p13, L1=1, L1NB=8, L1DEPTH=4, L1NP=2, L1TP=1, L1CV=2, DMAC=1, DIDQ=4, DIOQ=2, INGNI=ni, DONO=no), storage=dict(sram=base["storage"].get("sram", 0) + 8 * 4 * 64, regfile=base["storage"]["regfile"] + 16 * 64 + 2 * 36 * 64),
+                                                   group=["pe1_4c"], groups=None, block="E1: integrated subsystem at 8x8, closed DMA path, at physical link widths", link_words=f"{ni}/{no}", word_bytes=8,
+                                                   what=f"the integrated matrix / L0 / L1 subsystem at 8x8 (8-byte words) with the closed DMA path, built with links of {ni} / {no} words per cycle (the proportions of {ni * 64}/{no * 64} bytes at the target)")
+    # ---- package E5: path attribution. The netlists of l1_top at 64-byte words are above the size the path walk handles; the control paths do not depend on the
+    # word size, so the same L1 is synthesized at 8-byte words, where the walk gives the depth between named port groups and the registers
+    for org in (0, 3):
+        for tp in (1, 0):
+            J[f"e5_l1_top_org{org}_tp{tp}_wb8"] = dict(top="l1_top", sources=S4.TOP, params=dict(NB=8, DEPTH=4, WB=8, MASKG=1, TP=tp, RLAT=1, NP=2, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=2, ORG=org), params_in_top_only=True,
+                                                      storage=dict(sram=8 * 4 * 64, regfile=2 * (16 + 16 + (0 if org & 2 else 4)) * 64), group=["pe1_4c"], groups=G_TOP2, block="E5: L1 subsystem at 8-byte words (path attribution)", lanes=4, buffer_words=16, word_bytes=8,
+                                                      what=f"L1 subsystem under version 2, two ports, eight {'1R1W' if tp else '1RW'} banks, 8-byte words, {ORGS[org]}: for the depth between port groups")
+    J["e5_l1_top_4banks_1r1w_wb64"] = dict(top="l1_top", sources=S4.TOP, params=dict(NB=4, DEPTH=4, WB=64, MASKG=1, TP=1, RLAT=1, NP=2, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=2, ORG=0), params_in_top_only=True,
+                                           storage=dict(sram=4 * 4 * 512, regfile=2 * 36 * 512), group=["pe1_4c"], groups=S4.G_TOP, block="E5: L1 subsystem with four banks", lanes=4, buffer_words=16, word_bytes=64,
+                                           what="L1 subsystem under version 2, two ports, FOUR 1R1W banks, 64-byte words, reference channels (the candidate of the held-out stage)")
+    # ---- package E4: the bank arbiter policies side by side (R3 is rtl/memory/l0_rarb.v; R4 is rtl/l1/l1_arb4.v)
+    for nc in (2, 4, 6):
+        for pol, n in ((1, "R1"), (2, "R2"), (3, "R3")):
+            J[f"e4_arb_{n}_c{nc}"] = dict(top="l0_rarb", sources=S4.ARB, params=dict(NC=nc, POL=pol, BND=16, PW=2, AGW=8), params_in_top_only=True, group=["pe1_4c"], groups=S4.G_ARB, storage={}, block="E4: bank arbiter of one L1 bank", policy=n, clients=nc,
+                                          what=f"arbiter of one L1 bank, policy {n}, {nc} channels" + (", bound 16" if pol == 3 else ""))
+        J[f"e4_arb_R4_c{nc}"] = dict(top="l1_arb4", sources=["rtl/l1/l1_arb4.v"], params=dict(NC=nc, PW=2), params_in_top_only=True, group=["pe1_4c"], groups=S4.G_ARB, storage={}, block="E4: bank arbiter of one L1 bank", policy="R4", clients=nc,
+                                     what=f"arbiter of one L1 bank, policy R4 (urgent bit and round robin), {nc} channels")
+    for pol, n in ((1, "R1"), (3, "R3"), (4, "R4")):
+        J[f"e4_xbar_{n}_1rw_wb64"] = dict(top="l1_xbar", sources=S4.XB, params=dict(NB=8, WB=64, DEPTH=4, MASKG=1, TP=0, RLAT=1, NP=2, NLR=4, NLW=4, TGW=4, POL=pol, BND=16), params_in_top_only=True, storage=dict(sram=8 * 4 * 512), group=["pe1_4c"],
+                                          groups=S4.G_XB, block="E4: bank interconnect with a policy", policy=n, lanes=4, word_bytes=64, what=f"interconnect of eight 1RW banks, two ports, policy {n}")
     # the closure's own modules (cost accounting, package E5)
     J["l1_guard_wq4_wb64"] = dict(top="l1_guard", sources=["rtl/l1/l1_guard.v"], params=dict(WB=64, AW=15, CAPW=32768, MASKG=1, RLAT=1, WQ=4), params_in_top_only=True, storage={}, group=["pe1_4c"], groups=G_GD, block="port guard (closure)",
                                   outstanding=4, word_bytes=64, what="port guard of one L1 port: validation, window, flush state, epoch, 4 outstanding write identifiers; 64-byte words")
@@ -96,6 +146,7 @@ def main():
         st = j.get("storage", {}); pd = r.get("port_depths") or {}
         worst = sorted(((v, a, b) for a, d in pd.items() for b, v in d.items() if v is not None), reverse=True)
         rows.append(dict(job=n, block=j["block"], what=j["what"], word_bytes=j.get("word_bytes", ""), lanes=j.get("lanes", ""), buffer_words=j.get("buffer_words", ""), outstanding=j.get("outstanding", ""), link_words=j.get("link_words", ""),
+                         policy=j.get("policy", ""), clients=j.get("clients", ""), payload_bits_memory=st.get("sram", 0),
                          payload_bits_register=st.get("regfile", 0), flip_flops=r.get("ff"), control_and_metadata_flip_flops=r.get("ff_logic"), nand2=r.get("nand2"), ge_high_with_payload_as_flip_flops=r.get("ge_high"),
                          ge_high_without_payload=r.get("ge_high_logic"), ge_low_without_payload=r.get("ge_low_logic"), depth_nand2=r.get("depth_nand2"), depth_register_to_register=(pd.get("registers") or {}).get("registers"),
                          longest_1=f"{worst[0][1]} -> {worst[0][2]}: {worst[0][0]}" if worst else "", longest_2=f"{worst[1][1]} -> {worst[1][2]}: {worst[1][0]}" if len(worst) > 1 else "",
