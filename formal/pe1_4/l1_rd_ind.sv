@@ -12,7 +12,7 @@ module l1_rd_ind #(parameter WB = 1, parameter NI = 2, parameter NLR = 2, parame
   wire rq_ready; wire [IW-1:0] ig_count; wire [NI*WB*8-1:0] ig_data; wire [NLR-1:0] lq_valid; wire [NLR*AW-1:0] lq_addr; wire [NLR*TGW-1:0] lq_tag;
   wire [7:0] o_rout; wire [TGW:0] o_occ, o_infl; wire o_wwin, o_warb, o_wlink, st_illegal;
   always @* assume (take_a <= ig_count);
-  l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW), .FRLAT(FRLAT)) dut (.clk(clk), .rst_n(rst_n), .cfg_iw(cfg_iw), .cfg_rmax(cfg_rmax), .rq_valid(rq_valid), .rq_ready(rq_ready), .rq_addr(rq_addr), .rq_words(rq_words), .rq_last(rq_last),
+  l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW), .FRLAT(FRLAT)) dut (.clk(clk), .rst_n(rst_n), .flush(1'b0), .cfg_iw(cfg_iw), .cfg_rmax(cfg_rmax), .rq_valid(rq_valid), .rq_ready(rq_ready), .rq_addr(rq_addr), .rq_words(rq_words), .rq_last(rq_last),
     .ig_count(ig_count), .ig_data(ig_data), .ig_take(take_a), .lq_valid(lq_valid), .lq_addr(lq_addr), .lq_tag(lq_tag), .lq_grant(g_a & lq_valid), .ls_valid(ls_valid), .ls_tag(ls_tag), .ls_data(ls_data),
     .o_rout(o_rout), .o_occ(o_occ), .o_infl(o_infl), .o_wwin(o_wwin), .o_warb(o_warb), .o_wlink(o_wlink), .st_illegal(st_illegal));
 endmodule

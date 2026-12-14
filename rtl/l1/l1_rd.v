@@ -12,10 +12,14 @@
 //   back-pressured (check F1). The store is drained in position order.
 //   A request with no words is accepted and ignored; it and a request whose address is not a multiple of WB raise `st_illegal`
 //   (sticky). Addresses wrap at the capacity (the range check is the top's, which knows the capacity).
+//   Port contract version 2 (docs/39; l1_top with CV = 2): requests reach this module only through rtl/l1/l1_guard.v, which refuses the illegal ones, and
+//   `flush` (synchronous, level) empties the channel: no request is accepted, no bank read is asked for, no word is offered, every response is ignored,
+//   and the state is that after a reset. The guard holds it until no response of a read granted before can still return (clauses FL-2, FL-3).
+//   With `flush` low for ever the channel is exactly that of version 1.
 module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter RQ = 4, parameter RB = 16, parameter AW = 10,
                parameter TGW = (RB > 1) ? $clog2(RB) : 1, parameter IW = $clog2(NI + 1), parameter LBW = $clog2(WB + 1),
                parameter SQ = TGW + 2, parameter QPW = (RQ > 1) ? $clog2(RQ) : 1, parameter SBW = (WB > 1) ? $clog2(WB) : 1) (
-  input  wire clk, input wire rst_n,
+  input  wire clk, input wire rst_n, input wire flush,
   input  wire [IW-1:0] cfg_iw, input wire [7:0] cfg_rmax,
   input  wire rq_valid, output wire rq_ready, input wire [31:0] rq_addr, input wire [15:0] rq_words, input wire [LBW-1:0] rq_last,
   output reg  [IW-1:0] ig_count, output reg [NI*WB*8-1:0] ig_data, input wire [IW-1:0] ig_take,
@@ -31,7 +35,7 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
   reg [AW-1:0] qa [0:RQ-1]; reg [15:0] qn [0:RQ-1]; reg [LBW-1:0] ql [0:RQ-1];
   reg [QPW-1:0] qh, qt; reg [QPW:0] qc;
   reg [7:0] rc;                                       // accepted and not sent completely
-  assign rq_ready = rst_n && (rc < RQ) && (rc < cfg_rmax);
+  assign rq_ready = rst_n && !flush && (rc < RQ) && (rc < cfg_rmax);
   assign o_rout = rc;
   wire acc = rq_valid && rq_ready;
   wire acc_q = acc && (rq_words != 16'd0);
@@ -48,7 +52,7 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
       l_seq[j] = c_s + l_w[j][SQ-1:0];
       l_d = l_seq[j] - hs;
       l_win[j] = (l_d < RB);
-      lq_valid[j] = l_act[j] && l_win[j];
+      lq_valid[j] = l_act[j] && l_win[j] && !flush;
       lq_addr[j*AW +: AW] = c_base + l_w[j];
       lq_tag[j*TGW +: TGW] = l_seq[j][TGW-1:0];
     end
@@ -72,7 +76,7 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
       hx = hs[TGW-1:0] + i;
       if (run && sv[hx] && (i < lim)) begin n_off = n_off + 1'b1; ig_data[i*WB*8 +: WB*8] = sd[hx]; end else run = 1'b0;
     end
-    ig_count = rst_n ? n_off : {IW{1'b0}};
+    ig_count = (rst_n && !flush) ? n_off : {IW{1'b0}};
   end
   wire [IW-1:0] tk = (ig_take < ig_count) ? ig_take : ig_count;
   assign o_wlink = (ig_count > tk);
@@ -117,6 +121,11 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     end
     hs <= hs + tk;
     rc <= rc + (acc_q ? 8'd1 : 8'd0) - nlast;
+    if (flush) begin      // version 2: the state after a reset, whatever arrived in this cycle (st_illegal stays: it is a diagnostic)
+      qh <= {QPW{1'b0}}; qt <= {QPW{1'b0}}; qc <= {(QPW+1){1'b0}}; rc <= 8'd0; c_valid <= 1'b0; c_base <= {AW{1'b0}}; c_words <= 16'd0; c_last <= {LBW{1'b0}}; c_s <= {SQ{1'b0}};
+      hs <= {SQ{1'b0}}; sv <= {RB{1'b0}}; sl <= {RB{1'b0}}; sr <= {RB{1'b0}};
+      for (k = 0; k < NLR; k = k + 1) l_w[k] <= k[16:0];
+    end
   end
 `ifdef FORMAL_L1
   // Requirement F1 (formal/pe1_4.py). ASSUMED of the memory: a granted read returns after FRLAT cycles on its lane with its tag, and nothing else returns

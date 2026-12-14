@@ -341,9 +341,32 @@ Committed and pushed: the implementation `8e431be` (unchanged), and these three 
 |---|---|---|
 | 1 decisions and scope amendments recorded | done | docs/38 |
 | 2 initial checkpoint preserved | done | tag `pe1_4-initial` on `8e431be` |
-| 3 contracts | not started | - |
-| 4 M1, M2, M3 | not started | - |
-| 5 M4 | not started | - |
+| 3 contracts | done (specification; implemented clause by clause below) | docs/39, `spec/l1_port_v2.yaml`, `spec/memory_contract_v3.yaml` |
+| 4 M1, M2, M3: RTL | **in progress.** Written and integrated behind parameters whose defaults are the subsystem of `pe1_4-initial`: `rtl/l1/l1_guard.v` and the flush input of both channels (`L1CV = 2`); `rtl/dma/l0_dma_in.v`, `rtl/dma/l0_dma_out_guard.v`, `rtl/dma/dma_link.v` (`DMAC = 1`); configurations `config/pe14c_dev.yaml`, `config/pe14c_candidate.yaml` | this commit |
+| 4 M1, M2, M3: first evidence | L1 alone, version 2: 84 of 84 point-seeds and 12 of 12 directed tests (`results/pe1_4_closure/l1_unit_v2.json`): legal traffic event for event as version 1; 1,980 illegal requests refused, none served; 325 flushes within RLAT + 1 cycles with the other ports running, every cancelled word old or new and whole; 168 L1 resets. Version 1 unchanged: 400 of 400 and 20 of 20 identical to the record of `pe1_4-initial`. Closed path, first integrated workloads pass (table below). | `tools/l1_unit_v2.py` |
+| 4 M1, M2, M3: protocol evidence on the closed path | 90 of 90 runs (5 hardware points, 18 scenarios) pass the reference checker `model/reference/v3_contract.py`, and the C++ bench `sim/cpp/v3_sim.cpp` and the SystemVerilog bench `sim/sv/protocol/tb_v3.sv` give byte-identical logs in all 90 (`results/pe1_4_closure/protocol/`): 110 illegal descriptors refused with their codes; partial last words of every length into nonzero memory in both directions; 55 resets of the PE alone with the L1 running, 45 of the L1 alone with the PE running, 5 of both; six PE resets in a row with the same identifiers (the 2-bit epoch wraps); 192 ABORTED and 1,728 OK outcomes; 40 link aborts. **Not yet shown:** formal properties of the new logic, the seeded bugs, cover properties, target-scale runs on the closed path | `tools/pe1_4c_protocol.py` |
+| Defects found by the closure's own tests and corrected before any result was recorded | (1) the flush handshake deadlocked when an L1 reset outlasted the client's request (the port waited for a request the client had already dropped): docs/39 clause FL-5 and `l1_guard.v` corrected. (2) A descriptor offered in the cycle of a link abort was accepted and neither stored nor reported: `t_ready` / `g_ready` are now low in that cycle. Both were found by the protocol scenarios, the second only on one of five hardware points | `results/pe1_4_closure/protocol/protocol.json` |
+| 5 M4 | started: the formal drivers end only their own solver on a timeout (`formal/solver.py`, `tests/unit/test_pe1_4_closure.py`). Everything else open | - |
 | 6 O1 / O2 | not started | - |
 | 7 Group E | not started | - |
 | 8 final acceptance, CI | not started; CI blocked by account billing | - |
+
+### First integrated runs on the closed path (reduced scale, centre L1; RTL-SIMULATED; total cycles)
+
+"Original": the path of `pe1_4-initial` (the harness issues the L1 read request; `l0_dma.v` writes). "Closed": `DMAC = 1`, `L1CV = 2`:
+the harness submits descriptors only. Every run passes the L0 and L1 image checks, the monitors and the outcome checks. These are the
+first runs, not the closure's experiment set; they are reported beside the original results and replace none.
+
+| Workload | Original | Closed, one descriptor at a time (`DIOQ = 1`) | Closed, pipelined (`DIOQ = 2`) | `DIOQ = 4` |
+|---|---|---|---|---|
+| `r8_fresh_post_b4`, export per tile | 576 | 711 | 579 | 579 |
+| `r16_b8_w3`, export per tile | 1,894 | 2,412 | 1,897 | 1,897 |
+| `r8_irregular_red_b4`, export per tile | 262 | 311 | 268 | 268 |
+| `r16_m4_fresh` (small M) | 824 | 832 | 827 | 827 |
+| `r16_m16_resident` (small M) | 872 | 880 | 875 | 875 |
+
+Reading (plan section 6: single-descriptor execution against pipelined request generation): with one descriptor at a time the next
+read request waits for the last L0 commit of the one before, which costs 19 to 27 % on the workloads whose transfers follow each
+other and under 1 % on the small-M ones. With two descriptors issued the closed path is 3 to 6 cycles behind the original, of which
+3 are the flush handshake that opens the port after the reset. More than two changes nothing here.
+

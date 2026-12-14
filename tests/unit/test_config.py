@@ -33,7 +33,7 @@ def test_generated_definitions_agree(path):
 
 
 PE13 = ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ",      # PE-1.3 parameters: not parameters of the imported bench
-        "L1", "L1NB", "L1DEPTH", "L1MASKG", "L1TP", "L1RLAT", "L1NP", "L1NLR", "L1NLW", "L1RQ", "L1WQ", "L1RB", "L1WF", "L1POL", "L1BND")      # nor are those of PE-1.4 (the L1 memory subsystem)
+        "L1", "L1NB", "L1DEPTH", "L1MASKG", "L1TP", "L1RLAT", "L1NP", "L1NLR", "L1NLW", "L1RQ", "L1WQ", "L1RB", "L1WF", "L1POL", "L1BND", "L1CV", "DMAC", "DIDQ", "DIOQ")      # nor are those of PE-1.4 (the L1 memory subsystem)
 PE13_DEFAULT = {k: GP.SCHEMA["rtl"][k]["default"] for k in PE13}      # a historical configuration is the subsystem without them
 
 

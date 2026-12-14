@@ -9,6 +9,8 @@ Seeded bugs: the same harness on a mutated copy of the RTL (or with a rule of th
 assertions can fail. Nothing is weakened to make a proof pass: a check that does not pass is reported as it is.
 """
 import json, os, re, subprocess, sys, tempfile, time
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("formal_solver", __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "solver.py")); SOLVER = _ilu.module_from_spec(_sp); _sp.loader.exec_module(SOLVER)      # a timeout ends this job's own solver only (formal/solver.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MON = [os.path.join(ROOT, "rtl", "interfaces", f) for f in ("rv_monitor.sv", "ct_monitor.sv", "completion_monitor.sv")]
@@ -81,9 +83,8 @@ def check(name, top, harness, rtl, depth, k, budget=600):
         return dict(bmc="YOSYS_ERROR", detail=err)
     out, t0 = {}, time.time()
     try:
-        r = subprocess.run(["yosys-smtbmc", "-s", "z3", "-t", str(depth)] + ([] if name in ORGP_INV else ["--presat"]) + [s], capture_output=True, text=True, timeout=budget)
+        r = SOLVER.run(["yosys-smtbmc", "-s", "z3", "-t", str(depth)] + ([] if name in ORGP_INV else ["--presat"]) + [s], budget)
     except subprocess.TimeoutExpired:
-        subprocess.run("pkill z3", shell=True)
         return dict(bmc="TIMEOUT", bmc_depth=depth, bmc_seconds=budget)
     out.update(bmc="PASS" if "Status: PASSED" in r.stdout else "FAIL" if "Status: FAILED" in r.stdout else "UNKNOWN", bmc_depth=depth, bmc_seconds=round(time.time() - t0, 1))
     m = re.search(r"Assert failed in .*", r.stdout)
@@ -92,7 +93,7 @@ def check(name, top, harness, rtl, depth, k, budget=600):
     if k and out["bmc"] == "PASS":
         t0 = time.time()
         try:
-            r = subprocess.run(["yosys-smtbmc", "-s", "z3", "-i", "-t", str(k), s], capture_output=True, text=True, timeout=budget)
+            r = SOLVER.run(["yosys-smtbmc", "-s", "z3", "-i", "-t", str(k), s], budget)
             # a failing induction step is not a counterexample from reset: it starts from an arbitrary state, and these harnesses carry no invariants that tie
             # the monitors' ghost state to the module's internal state (the RTL is unchanged and Yosys has no hierarchical references to state them)
             out.update(induction="PASS" if "Status: PASSED" in r.stdout else "NOT ESTABLISHED" if "Status: FAILED" in r.stdout else "UNKNOWN", induction_k=k, induction_seconds=round(time.time() - t0, 1))

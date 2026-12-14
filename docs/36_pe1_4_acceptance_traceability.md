@@ -263,3 +263,5 @@ Updated at every closure checkpoint. A row changes status only with committed ev
 | Checkpoint | Criteria whose status changed | Evidence |
 |---|---|---|
 | `8e431be` (initial, tag `pe1_4-initial`) | the matrix of section 3 | as cited there |
+| closure checkpoint 1 (contracts, RTL of M1 to M3 integrated, first evidence) | **none yet.** AC-08, AC-11, AC-12, AC-13, AC-14 have an implementation and first simulation evidence (docs/37 closure log); none is moved to "fully satisfied" before the reset scenarios on the integrated path, the formal properties and the seeded bugs of M4 exist | docs/37 section 10; `results/pe1_4_closure/l1_unit_v2.json` |
+| closure checkpoint 2 (closed path integrated; protocol evidence in two benches) | **still none moved to "fully satisfied"**: AC-08, AC-11, AC-13, AC-14 now have RTL, unit evidence and 90 protocol runs with single-side resets and illegal descriptors (docs/37 closure log); they wait for M4 (formal properties, the eighteen seeded-bug categories, covers) and for target-scale runs on the closed path | `results/pe1_4_closure/protocol/protocol.json`, `results/pe1_4_closure/l1_unit_v2.json` |

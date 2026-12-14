@@ -15,9 +15,9 @@ sys.path[:0] = [os.path.dirname(__file__), ROOT]
 from fwd_stimulus import SplitMix64  # noqa: E402
 
 BUILD = os.environ.get("PE_BUILD") or os.path.join(ROOT, "build")
-SRC = ["sim/top/l1_unit_top.sv", "rtl/l1/l1_top.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v", "rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v",
+SRC = ["sim/top/l1_unit_top.sv", "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v", "rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v",
        "rtl/interfaces/l1_link_monitor.sv", "rtl/interfaces/ct_monitor.sv"]
-HW = dict(NB=4, DEPTH=64, WB=8, MASKG=1, TP=1, RLAT=1, NP=1, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16)      # the centre of the unit grid (a point, not a recommendation)
+HW = dict(NB=4, DEPTH=64, WB=8, MASKG=1, TP=1, RLAT=1, NP=1, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=1)      # the centre of the unit grid (a point, not a recommendation)
 LINK = dict(rw=4, ron=0, rper=0, rthr=0, rseed=1, ww=4, won=0, wper=0, wthr=0, wseed=1, eager=0)
 PORT = dict(iw=None, ew=None, rmax=255, wmax=255, pr=0, pw=0)
 
@@ -81,7 +81,7 @@ def final_image(ops, hw):
     return x
 
 
-def write_stimulus(path, hw, ops, ports=None, links=None, maxc=400000, resets=()):
+def write_stimulus(path, hw, ops, ports=None, links=None, maxc=400000, resets=(), windows=None, flushes=()):
     h = dict(HW, **hw)
     L = [f"Z {maxc}"]
     for p in range(h["NP"]):
@@ -89,6 +89,7 @@ def write_stimulus(path, hw, ops, ports=None, links=None, maxc=400000, resets=()
         L.append(f"C {p} {c['iw'] if c['iw'] is not None else h['NI']} {c['ew'] if c['ew'] is not None else h['NO']} {c['rmax']} {c['wmax']} {c['pr']} {c['pw']}")
         L.append(f"B {p} {l['rw']} {l['ron']} {l['rper']} {l['rthr']} {l['rseed']} {l['ww']} {l['won']} {l['wper']} {l['wthr']} {l['wseed']} {l['eager']}")
     L += [f"X {a} {b}" for a, b in resets]
+    L += [f"W {p} {lo} {hi}" for p, (lo, hi) in sorted((windows or {}).items())] + [f"F {p} {at} {hold}" for p, at, hold in flushes]      # port contract version 2 only (docs/39)
     for o in ops:
         L.append(f"O {o['idx']} {o['port']} {o['kind']} {o['addr'] * h['WB'] + o.get('byte_offset', 0)} {o['words']} {o.get('last', 0)} {o.get('id', o['idx'] & 255)} {o.get('epoch', 0)} {o.get('nb', 0)} {o.get('gap', 0)} {o.get('chk', 0)} {len(o.get('deps', []))} " + " ".join(map(str, o.get("deps", []))))
     open(path, "w").write("\n".join(L) + "\n")
@@ -97,12 +98,12 @@ def write_stimulus(path, hw, ops, ports=None, links=None, maxc=400000, resets=()
 
 def run(exe, hw, stim, log=False):
     h = dict(HW, **hw)
-    r = subprocess.run([exe, stim] + [f"{k}={h[k]}" for k in ("NP", "NB", "DEPTH", "WB", "NI", "NO", "NLR", "NLW", "RQ", "WQ", "RB", "WF")] + (["log=1"] if log else []), capture_output=True, text=True)
+    r = subprocess.run([exe, stim] + [f"{k}={h[k]}" for k in ("NP", "NB", "DEPTH", "WB", "NI", "NO", "NLR", "NLW", "RQ", "WQ", "RB", "WF", "CV", "MASKG", "RLAT")] + (["log=1"] if log else []), capture_output=True, text=True)
     L = r.stdout.splitlines()
     st = {l.split()[1]: int(l.split()[2]) for l in L if l.startswith("R ")}
     E = next(([int(x) for x in l.split()[1:]] for l in L if l.startswith("E ")), [0, 0, 1])
     return dict(rc=r.returncode, stats=st, cycles=E[0], finished=bool(E[1]), errors=E[2], messages=[l[2:] for l in L if l.startswith("X ")][:6], image=next((int(l.split()[1], 16) for l in L if l.startswith("L ")), None),
-                events=[l.split() for l in L if l[:2] in ("a ", "d ", "k ")] if log else None, stderr=r.stderr[-300:])
+                events=[l.split() for l in L if l[:2] in ("a ", "d ", "k ", "f ", "r ")] if log else None, stderr=r.stderr[-300:])
 
 
 def program(seed, hw, n=60, style="mixed"):

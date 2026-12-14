@@ -13,12 +13,21 @@
 //        word was taken; a write: acknowledged), the cycle is at least `not before`, and `gap` cycles have passed since the previous
 //        acceptance on that channel. The data of write op i, word w, byte b is wbyte(i, w, b); the memory starts as ibyte(a, b) of word a.
 //   X <cycle> <length>      the reset is active from that cycle for that many cycles (everything in flight is dropped; see docs/32)
+// Port contract version 2 (build with CV=2, docs/39):
+//   W <port> <lo> <hi>      the port's address window in words (default: the whole capacity)
+//   F <port> <cycle> <hold> a flush of that port from that cycle: the client side of the port goes quiet (as a client in reset does) and holds fl_req until
+//                            `hold` cycles after fl_done; the other ports go on. Checked: fl_done within RLAT + 1 cycles; the port silent while not open; every
+//                            word of a cancelled write holds its old or its new contents, whole; the epoch is one more when the port opens again
+//   every port is opened by the handshake before the first request and after every reset. A request the bench's own model finds illegal (no words,
+//   alignment, last bytes, outside the window, an identifier that is outstanding, an epoch that is not the port's: an op's epoch field is added to the
+//   port's) must be REFUSED with that code and must change nothing; a legal one must not be refused.
 // Scoreboard: a read's expected words are the model memory at its acceptance (the generator orders conflicting requests by dependencies);
 // a write changes the model at its acceptance. Checked: every word of every read stream (data, order, count); every acknowledgment (order,
 // identifier, epoch; with `check at ack`: the bank contents of the request's words at that cycle); the monitors; every limit and
 // capacity; the sticky illegal flag; the complete final image.
 #include <cstdio>
 #include <cstdlib>
+#include <algorithm>
 #include <cstring>
 #include <deque>
 #include <fstream>
@@ -32,7 +41,8 @@
 
 static inline uint8_t ibyte(long a, int b) { return (uint8_t)(((a * 131 + b * 17 + 7) ^ (a >> 3)) & 0xFF); }
 static inline uint8_t wbyte(long op, long w, int b) { return (uint8_t)((((op + 1) * 151 + w * 31 + b * 13 + 5) ^ ((w >> 2) + (op >> 1))) & 0xFF); }
-struct Op { int idx, port, kind; long addr, words, last, id, epoch, nb, gap; int chk; std::vector<int> deps; long acc = -1, first = -1, done = -1, lasttk = -1; long got = 0; std::vector<uint8_t> exp; };
+struct Op { int idx, port, kind; long addr, words, last, id, epoch, nb, gap; int chk; std::vector<int> deps; long acc = -1, first = -1, done = -1, lasttk = -1; long got = 0; std::vector<uint8_t> exp; int xc = 0; long sent = 0; };
+struct Fl { int port; long at, hold; long lo = -1, hi = -1; int cfg_only = 0; };
 struct Lk { int w = 4, on = 0, per = 0, thr = 0; uint32_t s = 1; };
 static inline uint32_t xs(uint32_t x) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; return x; }
 struct St { long sum = 0, mx = 0, mn = -1, n = 0; void add(long v) { sum += v; n++; if (v > mx) mx = v; if (mn < 0 || v < mn) mn = v; } };
@@ -47,6 +57,8 @@ int main(int argc, char** argv) {
   const int IW = clog2(NI + 1), OW = clog2(NO + 1), LBW = clog2(WB + 1), TGW = RB > 1 ? clog2(RB) : 1, FPW = WF > 1 ? clog2(WF) : 1, NCA = 2 * NP;
   const long CAP = (long)NB * DEPTH;
   const bool logev = I("log", 0);
+  const int CV = I("CV", 1), MASKG = I("MASKG", 1), RLAT = I("RLAT", 1), AW1 = (CAP > 1 ? clog2(CAP) : 1) + 1;
+  std::vector<long> wlo(NP, 0), whi(NP, CAP), wraw(NP, CAP); std::vector<Fl> fls;
   long maxc = 200000; std::vector<Op> ops; std::vector<Lk> lr(NP), lw(NP); std::vector<int> eager(NP, 0);
   std::vector<int> c_iw(NP, NI), c_ew(NP, NO), c_rmax(NP, 255), c_wmax(NP, 255), c_pr(NP, 0), c_pw(NP, 0);
   std::vector<std::pair<long, long>> resets;
@@ -56,6 +68,9 @@ int main(int argc, char** argv) {
       else if (c == "C") { int p; s >> p; s >> c_iw[p] >> c_ew[p] >> c_rmax[p] >> c_wmax[p] >> c_pr[p] >> c_pw[p]; }
       else if (c == "B") { int p; s >> p; s >> lr[p].w >> lr[p].on >> lr[p].per >> lr[p].thr >> lr[p].s >> lw[p].w >> lw[p].on >> lw[p].per >> lw[p].thr >> lw[p].s >> eager[p]; lr[p].s |= 1; lw[p].s |= 1; }
       else if (c == "X") { long a, b; s >> a >> b; resets.push_back({a, b}); }
+      else if (c == "W") { int p; s >> p; s >> wlo[p] >> wraw[p]; whi[p] = wraw[p] > CAP ? CAP : wraw[p]; }      // the model: a limit beyond the capacity is the capacity (clause VA-3); the input keeps the value given
+      else if (c == "F") { Fl f; s >> f.port >> f.at >> f.hold; if (!(s >> f.lo >> f.hi)) { f.lo = f.hi = -1; } fls.push_back(f); }      // optionally a new window, latched when the port opens again
+      else if (c == "G") { Fl f; f.cfg_only = 1; s >> f.port >> f.at >> f.lo >> f.hi; f.hold = 0; fls.push_back(f); }      // the window inputs change while the port is open: must have no effect
       else if (c == "O") { Op o; std::string k; int nd; s >> o.idx >> o.port >> k >> o.addr >> o.words >> o.last >> o.id >> o.epoch >> o.nb >> o.gap >> o.chk >> nd; o.kind = (k == "W"); for (int i = 0; i < nd; i++) { int d; s >> d; o.deps.push_back(d); } ops.push_back(o); }
     } }
   std::vector<uint8_t> M(CAP * WB);
@@ -68,6 +83,15 @@ int main(int argc, char** argv) {
   for (long a = 0; a < CAP; a++) { t.bd_we = 1; t.bd_addr = a; Word w; for (int b = 0; b < WB; b++) w.b[b] = M[a * WB + b]; setw(t.bd_wdata, 0, WB, w); tick(); }
   t.bd_we = 0; tick(); t.rst_n = 1;
   long errors = 0; auto err = [&](const char* f, long a = 0, long b = 0, long c = 0) { if (errors < 20) { std::printf("X "); std::printf(f, a, b, c); std::printf("\n"); } errors++; };
+  // version 2: the handshake that opens every port (before the first request and after a reset of the L1): fl_req, fl_done, fl_req low, fl_done low
+  auto open_all = [&]() { if (CV != 2) return;
+    for (int p = 0; p < NP; p++) { S(t.cfg_wlo, p * AW1, AW1, wlo[p]); S(t.cfg_whi, p * AW1, AW1, wraw[p]); S(t.fl_req, p, 1, 1); S(t.rq_valid, p, 1, 0); S(t.wq_valid, p, 1, 0); S(t.ig_take, p * IW, IW, 0); S(t.eg_count, p * OW, OW, 0); }
+    t.eval(); int g = 0; auto all = [&](int v) { for (int p = 0; p < NP; p++) if ((int)G(t.fl_done, p, 1) != v) return false; return true; };
+    for (int p = 0; p < NP; p++) if (!G(t.fl_done, p, 1)) err("port %ld: fl_done is not high after the reset of the L1", p);
+    tick(); tick(); tick(); if (!all(1)) err("a port opened although fl_req is high");
+    for (int p = 0; p < NP; p++) S(t.fl_req, p, 1, 0); t.eval();
+    while (!all(0) && g++ < 20) tick(); if (!all(0)) err("a port did not open after fl_req was dropped"); };
+  open_all();
   // per port and kind: the ops in index order
   std::vector<std::vector<int>> chan(2 * NP); for (size_t i = 0; i < ops.size(); i++) chan[ops[i].port * 2 + ops[i].kind].push_back((int)i);
   std::vector<size_t> nxt(2 * NP, 0); std::vector<long> lastacc(2 * NP, -1000000);
@@ -81,6 +105,19 @@ int main(int argc, char** argv) {
   size_t ndone = 0; long c = 0; bool fin = false; int rst_left = 0; size_t ri = 0; long nreset = 0;
   auto complete = [&](int oi) { return ops[oi].done >= 0; };
   auto fill = [&](int p, int oi) { Op& o = ops[oi]; for (long w = 0; w < o.words; w++) { Word x; for (int b = 0; b < WB; b++) x.b[b] = wbyte(o.idx, w, b); wpend[p].push_back(x); } };
+  std::vector<std::deque<int>> rst_wk(NP);
+  std::vector<int> fst(NP, 0); std::vector<long> fat(NP, 0), fhold(NP, 0), fep(NP, 0), refused(NP * 8, 0), n_flush(NP, 0), canc_r(NP, 0), canc_w(NP, 0), fl_max(NP, 0); size_t fi = 0;
+  std::sort(fls.begin(), fls.end(), [](const Fl& a, const Fl& b) { return a.at < b.at; });
+  // a write that a flush or a reset cancelled: every word of it holds its old contents or the contents after one of the cancelled writes of the port, whole (clauses OR-5, OR-6); then the model takes what the bank holds
+  auto cancelled_writes = [&](int p, long cyc) { std::map<long, std::vector<Word>> cand;
+    for (int oi : wkq[p]) { Op& o = ops[oi]; long wa = o.addr / WB;
+      for (long w = 0; w < o.words; w++) { long a = (wa + w) % CAP; auto& v = cand[a];
+        if (v.empty()) { Word x; for (int b = 0; b < WB; b++) x.b[b] = o.exp[w * WB + b]; v.push_back(x); }
+        Word n = v.back(); for (int b = 0; b < WB; b++) if (!(w == o.words - 1 && o.last != 0 && b >= o.last)) n.b[b] = wbyte(o.idx, w, b); v.push_back(n); } }
+    for (auto& kv : cand) { t.bd_addr = kv.first; t.eval(); Word x = getw(t.bd_rdata, 0, WB); bool ok = false;
+      for (auto& v : kv.second) if (!std::memcmp(v.b.data(), x.b.data(), WB)) ok = true;
+      if (!ok) err("cycle %ld port %ld: after a cancelled write, word %ld holds neither its old nor its new contents", cyc, p, kv.first);
+      for (int b = 0; b < WB; b++) M[kv.first * WB + b] = x.b[b]; } };
   for (; c < maxc && !fin; c++) {
     // ---- a reset: everything in flight is dropped; the bench forgets its unfinished requests (they count as complete, and are not checked)
     if (ri < resets.size() && c == resets[ri].first) { rst_left = (int)resets[ri].second; ri++; nreset++;
@@ -88,23 +125,40 @@ int main(int argc, char** argv) {
         for (int oi : rdq[p]) { ops[oi].done = c; ndone++; }
         // a write dropped by the reset may have committed some of its words: the model keeps what the bank holds (read back after the reset)
         for (int oi : wkq[p]) { ops[oi].done = c; ndone++; }
+        canc_r[p] += (long)rdq[p].size(); canc_w[p] += (long)wkq[p].size(); rst_wk[p] = wkq[p]; fst[p] = 0;
         rdq[p].clear(); wkq[p].clear(); wtq[p].clear(); wpend[p].clear(); held[p] = 0; wfeed[p] = nxt[p * 2 + 1];
       } }
     if (rst_left > 0) { t.rst_n = 0; for (int p = 0; p < NP; p++) { S(t.rq_valid, p, 1, 0); S(t.wq_valid, p, 1, 0); S(t.ig_take, p * IW, IW, 0); S(t.eg_count, p * OW, OW, 0); } t.eval(); tick(); rst_left--;
-      if (rst_left == 0) { t.rst_n = 1; t.eval(); for (long a = 0; a < CAP; a++) { t.bd_addr = a; t.eval(); Word w = getw(t.bd_rdata, 0, WB); for (int b = 0; b < WB; b++) M[a * WB + b] = w.b[b]; } }
+      if (rst_left == 0) { t.rst_n = 1; t.eval();
+        if (CV == 2) { for (int p = 0; p < NP; p++) { std::swap(wkq[p], rst_wk[p]); cancelled_writes(p, c); wkq[p].clear(); rst_wk[p].clear(); } }
+        for (long a = 0; a < CAP; a++) { t.bd_addr = a; t.eval(); Word w = getw(t.bd_rdata, 0, WB); for (int b = 0; b < WB; b++) M[a * WB + b] = w.b[b]; }
+        open_all(); }
       continue; }
+    // ---- version 2: flushes of single ports
+    while (CV == 2 && fi < fls.size() && fls[fi].at <= c) { int p = fls[fi].port;
+      if (fls[fi].cfg_only) { S(t.cfg_wlo, p * AW1, AW1, fls[fi].lo); S(t.cfg_whi, p * AW1, AW1, fls[fi].hi); fi++; continue; }
+      if (fst[p] == 0) { if (fls[fi].lo >= 0) { wlo[p] = fls[fi].lo; wraw[p] = fls[fi].hi; whi[p] = wraw[p] > CAP ? CAP : wraw[p]; } S(t.cfg_wlo, p * AW1, AW1, wlo[p]); S(t.cfg_whi, p * AW1, AW1, wraw[p]); fst[p] = 1; fat[p] = c; fhold[p] = fls[fi].hold; fep[p] = G(t.p_epoch, p * 2, 2); n_flush[p]++;
+        for (int oi : rdq[p]) { ops[oi].done = c; ndone++; }      // a cancelled write counts as complete only when the flush is done and the model has taken what the bank holds: until then nothing that depends on it is issued on another port
+        canc_r[p] += (long)rdq[p].size(); canc_w[p] += (long)wkq[p].size(); rst_wk[p] = wkq[p];
+        rdq[p].clear(); wkq[p].clear(); wtq[p].clear(); wpend[p].clear(); held[p] = 0; wfeed[p] = nxt[p * 2 + 1];
+        if (logev) std::printf("f %ld %d\n", c, p); } fi++; }
+    for (int p = 0; p < NP; p++) if (fst[p]) { S(t.rq_valid, p, 1, 0); S(t.wq_valid, p, 1, 0); S(t.ig_take, p * IW, IW, 0); S(t.eg_count, p * OW, OW, 0); S(t.fl_req, p, 1, fst[p] != 3); }
     // ---- requests
     std::vector<int> pr(NP, -1), pw(NP, -1);
     for (int p = 0; p < NP; p++) for (int k = 0; k < 2; k++) {
+      if (fst[p]) continue;
       int ch = p * 2 + k; int oi = (nxt[ch] < chan[ch].size()) ? chan[ch][nxt[ch]] : -1; bool el = false;
       if (oi >= 0) { Op& o = ops[oi]; el = (c >= o.nb) && (c - lastacc[ch] >= o.gap + 1 || lastacc[ch] < 0); for (int d : o.deps) if (!complete(byidx[d])) el = false; }
+      if (el && CV == 2) { Op& o = ops[oi]; long wa = o.addr / WB; bool dup = false; if (k) for (int x : wkq[p]) if (ops[x].id == o.id) dup = true;
+        o.xc = (o.words == 0) ? 1 : (o.addr % WB) ? 2 : (o.last > WB || (k && MASKG > 1 && (o.last % MASKG))) ? 3 : (wa < wlo[p] || wa + o.words > whi[p]) ? 4 : (k && dup) ? 5 : (k && (o.epoch & 3)) ? 6 : 0; }
       if (k == 0) { S(t.rq_valid, p, 1, el); if (el) { Op& o = ops[oi]; S(t.rq_addr, p * 32, 32, o.addr); S(t.rq_words, p * 16, 16, o.words); S(t.rq_last, p * LBW, LBW, o.last); pr[p] = oi; } }
-      else { S(t.wq_valid, p, 1, el); if (el) { Op& o = ops[oi]; S(t.wq_addr, p * 32, 32, o.addr); S(t.wq_words, p * 16, 16, o.words); S(t.wq_last, p * LBW, LBW, o.last); S(t.wq_id, p * 8, 8, o.id); S(t.wq_epoch, p * 2, 2, o.epoch); pw[p] = oi;
-          if (eager[p] && wfeed[p] == nxt[ch]) { fill(p, oi); wfeed[p]++; } } }
+      else { S(t.wq_valid, p, 1, el); if (el) { Op& o = ops[oi]; S(t.wq_addr, p * 32, 32, o.addr); S(t.wq_words, p * 16, 16, o.words); S(t.wq_last, p * LBW, LBW, o.last); S(t.wq_id, p * 8, 8, o.id); o.sent = (CV == 2) ? ((G(t.p_epoch, p * 2, 2) + o.epoch) & 3) : o.epoch; S(t.wq_epoch, p * 2, 2, o.sent); pw[p] = oi;
+          if (eager[p] && wfeed[p] == nxt[ch] && !o.xc) { fill(p, oi); wfeed[p]++; } } }
     }
     // ---- the write streams: what the producer offers (never less than what it offered and was not taken)
     std::vector<int> off(NP, 0);
     for (int p = 0; p < NP; p++) {
+      if (fst[p]) { off[p] = 0; continue; }
       Lk& l = lw[p]; bool av = (l.per == 0 || (c % l.per) < l.on) && !(l.thr && ((l.s >> 8) & 0xFF) < (uint32_t)l.thr); l.s = xs(l.s);
       int n = av ? l.w : 0; if (n > NO) n = NO; if (n > (int)wpend[p].size()) n = (int)wpend[p].size(); if (n < held[p]) n = held[p];
       off[p] = n; S(t.eg_count, p * OW, OW, n);
@@ -113,6 +167,7 @@ int main(int argc, char** argv) {
     t.eval();
     // ---- the read streams: what the consumer takes
     for (int p = 0; p < NP; p++) {
+      if (fst[p]) continue;
       Lk& l = lr[p]; bool av = (l.per == 0 || (c % l.per) < l.on) && !(l.thr && ((l.s >> 8) & 0xFF) < (uint32_t)l.thr); l.s = xs(l.s);
       int cnt = (int)G(t.ig_count, p * IW, IW), n = av ? l.w : 0; if (n > cnt) n = cnt;
       S(t.ig_take, p * IW, IW, n);
@@ -130,6 +185,22 @@ int main(int argc, char** argv) {
     t.eval();
     // ---- handshakes of this cycle
     for (int p = 0; p < NP; p++) {
+      if (fst[p]) {      // the flush of this port: silent from the cycle after the request; done within RLAT + 1 cycles; old or new contents; reopened with the next epoch
+        bool dn = G(t.fl_done, p, 1);
+        if (c > fat[p] && (fst[p] != 3 || dn) && (G(t.rq_ready, p, 1) || G(t.wq_ready, p, 1) || G(t.ig_count, p * IW, IW) || G(t.eg_take, p * OW, OW) || G(t.k_valid, p, 1) || G(t.o_open, p, 1))) err("cycle %ld port %ld: the port is not silent during its flush", c, p);
+        if (fst[p] == 1) { if (dn) { if (c - fat[p] > RLAT + 1) err("cycle %ld port %ld: fl_done %ld cycles after fl_req", c, p, c - fat[p]); if (c - fat[p] > fl_max[p]) fl_max[p] = c - fat[p];
+            std::swap(wkq[p], rst_wk[p]); cancelled_writes(p, c); for (int oi : wkq[p]) { ops[oi].done = c; ndone++; } wkq[p].clear(); rst_wk[p].clear(); fst[p] = 2; fat[p] = c; }
+          else if (c - fat[p] > RLAT + 1) { err("cycle %ld port %ld: no fl_done %ld cycles after fl_req", c, p, c - fat[p]); for (int oi : rst_wk[p]) { ops[oi].done = c; ndone++; } rst_wk[p].clear(); fst[p] = 2; fat[p] = c; } }
+        else if (fst[p] == 2) { if (!dn) err("cycle %ld port %ld: fl_done fell while fl_req is high", c, p); if (c - fat[p] >= fhold[p]) fst[p] = 3; }
+        else if (!dn) { if ((long)G(t.p_epoch, p * 2, 2) != ((fep[p] + 1) & 3)) err("cycle %ld port %ld: the epoch after the flush is not one more", c, p); fst[p] = 0; lastacc[p * 2] = lastacc[p * 2 + 1] = -1000000; }
+        continue; }
+      for (int k = 0; k < 2 && CV == 2; k++) { int oi = k ? pw[p] : pr[p]; if (oi < 0) continue; Op& o = ops[oi];      // version 2: refusal exactly when the model says so, with its code
+        bool rdy = k ? G(t.wq_ready, p, 1) : G(t.rq_ready, p, 1), e = k ? G(t.wq_err, p, 1) : G(t.rq_err, p, 1); long cd = k ? G(t.wq_code, p * 3, 3) : G(t.rq_code, p * 3, 3);
+        if (!rdy) { if (e) err("cycle %ld port %ld: a refusal without ready", c, p); continue; }
+        if (o.xc) { if (!e || cd != o.xc) err("cycle %ld: op %ld should be refused with code %ld", c, o.idx, o.xc); refused[p * 8 + o.xc]++;
+          o.acc = c; o.done = c; ndone++; lastacc[p * 2 + k] = c; nxt[p * 2 + k]++; if (k && wfeed[p] < nxt[p * 2 + 1]) wfeed[p] = nxt[p * 2 + 1]; if (logev) std::printf("r %ld %d %d %d\n", c, p, o.idx, o.xc);
+          if (k) pw[p] = -1; else pr[p] = -1; }
+        else if (e) err("cycle %ld: op %ld is legal and was refused with code %ld", c, o.idx, cd); }
       if (pr[p] >= 0 && G(t.rq_ready, p, 1)) { Op& o = ops[pr[p]]; o.acc = c; lastacc[p * 2] = c; nxt[p * 2]++;
         if (logev) std::printf("a %ld %d R %d\n", c, p, o.idx);
         if (o.words == 0) { o.done = c; ndone++; }
@@ -139,6 +210,7 @@ int main(int argc, char** argv) {
       if (pw[p] >= 0 && G(t.wq_ready, p, 1)) { Op& o = ops[pw[p]]; o.acc = c; lastacc[p * 2 + 1] = c; nxt[p * 2 + 1]++;
         if (logev) std::printf("a %ld %d W %d\n", c, p, o.idx);
         long wa = o.addr / WB;
+        if (CV == 2) { o.exp.resize(o.words * WB); for (long w = 0; w < o.words; w++) for (int b = 0; b < WB; b++) o.exp[w * WB + b] = M[((wa + w) % CAP) * WB + b]; }
         for (long w = 0; w < o.words; w++) for (int b = 0; b < WB; b++) if (!(w == o.words - 1 && o.last != 0 && b >= o.last)) M[((wa + w) % CAP) * WB + b] = wbyte(o.idx, w, b);
         wkq[p].push_back(pw[p]); if (o.words) wtq[p].push_back(pw[p]);
         if (wfeed[p] < nxt[p * 2 + 1]) { fill(p, pw[p]); wfeed[p]++; } }
@@ -151,7 +223,7 @@ int main(int argc, char** argv) {
       if (G(t.k_valid, p, 1)) {
         if (wkq[p].empty()) err("cycle %ld port %ld: an acknowledgment with no write request outstanding", c, p);
         else { Op& o = ops[wkq[p].front()]; wkq[p].pop_front();
-          if ((long)G(t.k_id, p * 8, 8) != o.id || (long)G(t.k_epoch, p * 2, 2) != o.epoch) err("cycle %ld: the acknowledgment of write op %ld carries another identifier or epoch", c, o.idx);
+          if ((long)G(t.k_id, p * 8, 8) != o.id || (long)G(t.k_epoch, p * 2, 2) != o.sent) err("cycle %ld: the acknowledgment of write op %ld carries another identifier or epoch", c, o.idx);
           if (o.got != o.words) err("cycle %ld: write op %ld acknowledged before its last word was taken", c, o.idx);
           if (o.chk) { long wa = o.addr / WB;      // committed means readable: the bank contents now
             for (long w = 0; w < o.words; w++) { t.bd_addr = (wa + w) % CAP; t.eval(); Word x = getw(t.bd_rdata, 0, WB);
@@ -172,7 +244,8 @@ int main(int argc, char** argv) {
     tick();
     bool idle = (ndone == ops.size());
     for (int p = 0; p < NP; p++) if (held[p] || !wpend[p].empty()) idle = false;
-    if (idle && ri >= resets.size()) fin = true;
+    for (int p = 0; p < NP; p++) if (fst[p]) idle = false;
+    if (idle && ri >= resets.size() && fi >= fls.size()) fin = true;
   }
   for (int k = 0; k < 4; k++) tick();
   // ---- the final image against the model; the monitors
@@ -189,6 +262,8 @@ int main(int argc, char** argv) {
     pst("read_first_word_latency", s_first[p]); pst("read_complete_latency", s_rdone[p]); pst("write_ack_latency", s_wack[p]); pst("write_last_word_to_ack", s_wtail[p]);
     std::printf("R p%d_read_window_wait_cycles %ld\nR p%d_read_bank_wait_cycles %ld\nR p%d_read_link_wait_cycles %ld\nR p%d_write_bank_wait_cycles %ld\nR p%d_write_fifo_full_cycles %ld\nR p%d_write_no_request_cycles %ld\n", p, c_rwwin[p], p, c_rwarb[p], p, c_rwlink[p], p, c_wwarb[p], p, c_fifo[p], p, c_nohdr[p]);
     std::printf("R p%d_read_store_max %ld\nR p%d_write_fifo_max %ld\nR p%d_read_outstanding_max %ld\nR p%d_write_outstanding_max %ld\nR p%d_illegal %ld\n", p, mx_rstore[p], p, mx_wfifo[p], p, mx_rout[p], p, mx_wout[p], p, ill[p]);
+    if (CV == 2) { std::printf("R p%d_flushes %ld\nR p%d_cancelled_reads %ld\nR p%d_cancelled_writes %ld\nR p%d_flush_done_cycles_max %ld\n", p, n_flush[p], p, canc_r[p], p, canc_w[p], p, fl_max[p]);
+      for (int k = 1; k < 7; k++) std::printf("R p%d_refused_code%d %ld\n", p, k, refused[p * 8 + k]); }
     std::printf("R p%d_read_arbitration_wait_bank_cycles %ld\nR p%d_write_arbitration_wait_bank_cycles %ld\n", p, arbw[p], p, arbw[NP + p]);
   }
   std::printf("R bank_reads %ld\nR bank_writes %ld\nR bank_read_and_write_cycles %ld\nR resets %ld\nR monitor_violations %ld\nR final_image_wrong_bytes %ld\n", bank_rd, bank_wr, bank_both, nreset, lmv + ctv, wrong);

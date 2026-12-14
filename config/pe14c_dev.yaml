@@ -1,0 +1,13 @@
+# PE-1.4 closure (docs/38, docs/39): pe14_dev.yaml with the L1 port contract version 2 (refusal of illegal requests, a window, a flush handshake and an
+# epoch per port, an L1 reset of its own) and the DMA contract version 3 (the DMA-IN source controller issues the L1 read request and writes under a
+# byte mask; the read-out guard validates; the link controller does the flush handshake). DIOQ = 2: pipelined request generation.
+# NOT a frozen design, not a historical baseline, and no capacity, organisation or width in it is a decision. The file it derives from is unchanged.
+schema: aix-pe-config/1
+name: pe14c_dev
+purpose: PE-1.4 closure, reduced-scale development point (closed path of DMA contract version 3 on the L1 of port contract version 2)
+rtl: {R: 8, C: 8, KMAX: 16, NC: 2, F: 4, NP: 1, BW: 16, PF: 2, BWR: 2, TOPO: 0, DENSE: 0, L0NB: 4, L0WB: 8, L0DEPTH: 64, L0RLAT: 1, L0TP: 1, L0MAP: 0, L0RB: 6, L0ARB: 0, L0ACC: 1, L0FIX: 0, L0MASKG: 1, L0RDW: 0,
+      L0RARB: 0, L0RBND: 8, L0WARB: 4, L0WBND: 4, L0WFIX: 0, NCB: 1, CARB: 0, DMA: 1, GVU: 1, INGQ: 16, INGNI: 4, INGORG: 2,
+      L0RX: 1, L0RPOL: 3, DMAO: 1, DOISS: 0, DONL: 4, DORW: 16, DOEGQ: 0, DONO: 4,
+      L1: 1, L1NB: 8, L1DEPTH: 2048, L1MASKG: 1, L1TP: 1, L1RLAT: 1, L1NP: 2, L1NLR: 4, L1NLW: 4, L1RQ: 4, L1WQ: 4, L1RB: 16, L1WF: 16, L1POL: 1, L1BND: 16,
+      L1CV: 2, DMAC: 1, DIDQ: 4, DIOQ: 2}
+architecture: {}

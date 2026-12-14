@@ -68,6 +68,7 @@ struct In {
   bool mode_req = false, shared_b1 = false; int start = 0, m[2] = {}, k[2] = {}, n[2] = {}, a_ctx = 0, b_ctx = 0, tag[2] = {}, stall = 0;
   int wd_valid = 0, wd_base[2] = {}, wd_stride[2] = {}, wd_nbytes[2] = {};
   bool dt_valid = false; int dt_base = 0, dt_words = 0, dt_glg = 0, dt_g0 = 0;
+  bool it_valid = false; int it_l1 = 0, it_id = 0;      // PE-1.4 closure, contract version 3 (DMAC = 1): the direction-0 descriptor, whole (the L0 fields are dt_*); the harness issues no L1 read request
   int ds_count = 0, ds_base = 0, ig_count = 0, ig_base = 0;
   bool gt_valid = false, gt_crit = false; int gt_op = 0, gt_base[3] = {}, gt_words = 0, gt_glg[3] = {}, gt_g0[3] = {};
   int bg_valid = 0, bg_addr[16] = {}; Word bg_data[16]; uint64_t bg_mask[16] = {};
@@ -104,6 +105,7 @@ struct Bench {
   // ---------------- DMA schedule
   struct DO { int kind, blk, slot, base, words, pre, glg, g0, init, off, pay, rem = 0, elig = -1, push = -1, first = -1, wait = 0, lim = 0; };
   vector<DO> dob; int ndo = 0, dpush = 0, dcur = 0, dsp = 0, dend = 0, dwtot = 0; ll dcredit = 0; bool dt_prev = false;
+  std::deque<int> v3_out_ids; int v3_out_n = 0, v3_in_n = 0;      // contract version 3: identifiers of the accepted read-out descriptors whose outcome is owed; outcomes seen
   vector<Word> ddw; std::unordered_map<int, Word> dexp;
   vector<char> resA, resB, acc_t; int slot_kind[256], slot_blk[256];
   ll n_dm_words = 0, n_dm_wait = 0, n_dm_lim = 0, n_dm_noreg = 0, n_dm_busy = 0, n_dm_pay = 0, n_dm_ops = 0, n_wdma[2] = {}, res_bytes = 0, res_sum = 0, res_max = 0, res_init = 0, n_dm_take = 0;
@@ -216,6 +218,8 @@ struct Bench {
     t->wd_valid = i.wd_valid;
     for (int p = 0; p < 2; p++) { S(t->wd_base, p * L0AWD, L0AWD, i.wd_base[p]); S(t->wd_stride, p * RSW, RSW, i.wd_stride[p]); S(t->wd_nbytes, p * RNBW, RNBW, i.wd_nbytes[p]); }
     t->dt_valid = i.dt_valid; t->dt_base = i.dt_base; t->dt_words = i.dt_words; t->dt_glg = i.dt_glg; t->dt_g0 = i.dt_g0;
+    t->it_valid = i.it_valid; t->it_base = i.dt_base; t->it_words = i.dt_words; t->it_last = 0; t->it_glg = i.dt_glg; t->it_g0 = i.dt_g0; t->it_l1 = i.it_l1; t->it_id = i.it_id;
+    t->l1_rst_n = i.rst_n;      // the workload harness resets the PE and the L1 together; the two resets apart are exercised by the protocol benches
     t->ds_count = i.ds_count;
     if (DMA != 0 && i.ds_base != last_ds_base) { for (int x = 0; x < L0NWL; x++) setw(t->ds_data, x * WBITS, L0WB, (i.ds_base + x < dwtot) ? ddw[i.ds_base + x] : Word()); last_ds_base = i.ds_base; }
     t->ig_count = i.ig_count;
@@ -533,6 +537,7 @@ void Bench::bd_observe() {
   if (!eg_src.empty()) for (int x = 0; x < L0NWX; x++) if (G(t->wr_valid, x, 1) && G(t->wr_ready, x, 1) && eg_src.count((int)G(t->wr_addr, x * L0AWD, L0AWD))) { bd_src_written++; err("cycle %d: word %d is written while a read-out descriptor reads it", cyc, (int)G(t->wr_addr, x * L0AWD, L0AWD)); }
   if (cur.ot_valid && t->ot_ready) {
     EO& e = eob[epush];
+    if (DMAC != 0 && !t->ot_err) v3_out_ids.push_back(e.id & 255);
     if (t->ot_err) { bd_refused++; err("cycle %d: read-out descriptor %d was refused", cyc, e.id); e.acc = e.sr = e.done = cyc; }
     else {
       e.acc = cyc; bd_ewait_sum += cyc - e.elig;
@@ -571,6 +576,9 @@ void Bench::bd_observe() {
     EO& e = eob[ecm]; e.committed++;
     if (e.committed == e.words) { e.cm = cyc - 1; ecm++; }
   }
+  if (DMAC != 0 && t->oc_valid) {      // contract version 3: one outcome per accepted read-out descriptor, in order, status OK
+    if (v3_out_ids.empty() || v3_out_ids.front() != (int)t->oc_id || t->oc_status != 0) err("cycle %d: outcome of a read-out descriptor (identifier %d, status %d) not as expected", cyc, (int)t->oc_id, (int)t->oc_status);
+    if (!v3_out_ids.empty()) v3_out_ids.pop_front(); v3_out_n++; }
   if (t->od_done) {
     while (edone < neo && eob[edone].done >= 0) edone++;
     if (edone >= epush || eob[edone].id != (int)t->od_id) err("cycle %d: completion of read-out descriptor %d out of order", cyc, (int)t->od_id);
@@ -1160,13 +1168,16 @@ void Bench::step() {
     if (dcredit > (ll)1000 * o_dmacap) dcredit = (ll)1000 * o_dmacap;
     if (ncomplete < nj || cyc <= last_cyc) { if (dcredit > dq_max) dq_max = dcredit; dq_sum += dcredit; }
     if (cur.dt_valid && !t->dt_ready) err("cycle %d: DMA descriptor driven into a full queue", cyc);
-    dt_prev = cur.dt_valid; nx.dt_valid = false;
+    if (cur.it_valid && (!t->it_ready || t->it_err)) err("cycle %d: DMA-IN descriptor not accepted (ready %d, refusal code %d)", cyc, (int)t->it_ready, (int)t->it_code);
+    if (DMAC != 0 && t->ic_valid) { if ((int)t->ic_id != (v3_in_n & 255) || t->ic_status != 0) err("cycle %d: outcome of a DMA-IN descriptor (identifier %d, status %d) not as expected", cyc, (int)t->ic_id, (int)t->ic_status); v3_in_n++; }
+    dt_prev = cur.dt_valid || cur.it_valid; nx.dt_valid = false; nx.it_valid = false;
     bool elig = (dpush < ndo) && (dob[dpush].pre < 0 || acc_t[dob[dpush].pre]);
     if (elig && dob[dpush].elig < 0) dob[dpush].elig = cyc;
     if (dpush < ndo && !elig && !t->dm_busy) n_dm_noreg++;
-    if (elig && t->dt_ready && !dt_prev && (!o_l1on || t->l1_rq_ready)) {
+    if (elig && ((DMAC != 0) ? t->it_ready : t->dt_ready) && !dt_prev && (DMAC != 0 || !o_l1on || t->l1_rq_ready)) {
       DO& o = dob[dpush];
-      if (o_l1on) { nx.rq_valid = true; nx.rq_addr = o_l1src + o.off * L0WB; nx.rq_words = o.words; } int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
+      if (DMAC != 0) { nx.it_valid = true; nx.it_l1 = o_l1src + o.off * L0WB; nx.it_id = dpush & 255; }      // version 3: the descriptor names its L1 source; the controller issues the read request
+      else if (o_l1on) { nx.rq_valid = true; nx.rq_addr = o_l1src + o.off * L0WB; nx.rq_words = o.words; } int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
       if (sb >= 0) {
         for (int p = 0; p < 2; p++) if (dstate[p] == D_LOAD && ((sk == 0 && dlda[p] && j_a[dj[p]] == sb && (sst[p][0] != S_DONE || sst[p][1] != S_DONE || sout[p][0] + sout[p][1] != 0)) ||
                                                                  (sk == 1 && dldb[p] && j_b[dj[p]] == sb && (sst[p][2] != S_DONE || sout[p][2] != 0))))
@@ -1175,7 +1186,7 @@ void Bench::step() {
         res_bytes -= o.words * L0WB;
       }
       slot_kind[o.slot] = o.kind; slot_blk[o.slot] = o.blk;
-      nx.dt_valid = true; nx.dt_base = o.base & ((1 << L0AWD) - 1); nx.dt_words = o.words; nx.dt_glg = o.glg; nx.dt_g0 = o.g0;
+      nx.dt_valid = (DMAC == 0); nx.dt_base = o.base & ((1 << L0AWD) - 1); nx.dt_words = o.words; nx.dt_glg = o.glg; nx.dt_g0 = o.g0;
       for (int i = 0; i < o.words; i++) {
         int a = gphys(o.base + i, o.glg, o.g0);
         if (dexp.count(a)) err("cycle %d: DMA transfer %d overlaps a transfer in progress at word %d", cyc, dpush, a);
@@ -1346,6 +1357,12 @@ void Bench::finish_run() {
   }
   bd_finish();
   std::printf("pe_sim: config %s R=%d C=%d KMAX=%d: %d tiles, %d cycles, %d errors\n", P::CONFIG_NAME, R, C, KMAX, ncomplete, last_cyc, errors);
+  if (DMAC != 0) {      // contract version 3: every accepted descriptor had its outcome; the link never aborted in a workload run
+    if (v3_in_n != dcur) err("contract version 3: %d DMA-IN outcomes for %d completed descriptors", v3_in_n, dcur);
+    if (!v3_out_ids.empty()) err("contract version 3: %d read-out descriptors without an outcome", (int)v3_out_ids.size());
+    if (t->lk_error || t->lk_aborts) err("contract version 3: link error %d, aborts %d", (int)t->lk_error, (int)t->lk_aborts);
+    std::printf("V3 dma_in_outcomes %d\nV3 dma_out_outcomes %d\nV3 link_aborts %d\nV3 link_error %d\n", v3_in_n, v3_out_n, (int)t->lk_aborts, (int)t->lk_error);
+  }
   std::printf("RESULT: %s\n", (errors == 0 && ncomplete == nj && nj > 0) ? "PASS" : "FAIL");
   std::fclose(fev); if (fcy) std::fclose(fcy);
 }
@@ -1359,7 +1376,7 @@ void Bench::load(const Json& w, const Opts& o) {
     {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX},
     {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
     {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
-    {"L1POL", L1POL}, {"L1BND", L1BND}};
+    {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ}};
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1570,6 +1587,11 @@ int main(int argc, char** argv) {
       S(t->cfg_l1iw, p * IGW, IGW, p == 0 ? o.get("l1iw", b.o_lkpw) : o.get("l1siw", INGNI)); S(t->cfg_l1ew, p * OWd, OWd, p == 0 ? o.get("l1ew", DONO) : o.get("l1sew", DONO));
       S(t->cfg_l1rmax, p * 8, 8, p == 0 ? o.get("l1rmax", 4) : o.get("l1srmax", 4)); S(t->cfg_l1wmax, p * 8, 8, p == 0 ? o.get("l1wmax", 4) : o.get("l1swmax", 4));
       S(t->cfg_l1pri, p * 2, 2, p == 0 ? o.get("l1pr", 0) : o.get("l1spr", 0)); S(t->cfg_l1pri, (L1NP + p) * 2, 2, p == 0 ? o.get("l1pw", 0) : o.get("l1spw", 0));
+    }
+    {   // PE-1.4 closure (docs/39): the window of every L1 port in word addresses (default: the whole capacity; windows may overlap); the outcomes are always taken
+      const int AW1 = ((L1NB * L1DEPTH > 1) ? clog2c((ll)L1NB * L1DEPTH) : 1) + 1; const ll capw = (ll)L1NB * L1DEPTH;
+      for (int p = 0; p < L1NP; p++) { S(t->cfg_l1wlo, p * AW1, AW1, p == 0 ? o.get("l1wlo", 0) : o.get("l1swlo", 0)); S(t->cfg_l1whi, p * AW1, AW1, p == 0 ? o.get("l1whi", capw) : o.get("l1swhi", capw)); }
+      t->ic_ready = 1; t->oc_ready = 1; t->xs_fl_req = 0; t->l1_rst_n = 0;
     }
     t->l1q_valid = 0; t->l1s_en = (L1 != 0 && L1NP > 1) ? o.get("l1s", 0) : 0; t->l1s_rlen = o.get("l1srlen", 64); t->l1s_wlen = o.get("l1swlen", 8); t->l1s_gap = o.get("l1sgap", 0);
     t->l1s_base = o.get("l1sbase", 0); t->l1s_span = o.get("l1sspan", 1024); t->l1s_w = o.get("l1sw", 4);

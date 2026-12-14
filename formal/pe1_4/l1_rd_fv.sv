@@ -27,7 +27,7 @@ module l1_rd_fv #(parameter WB = 1, parameter NI = 2, parameter NLR = 2, paramet
   wire [NLR-1:0] ls_valid = (RLAT == 1) ? v1 : v2; wire [NLR*TGW-1:0] ls_tag = (RLAT == 1) ? t1 : t2; wire [NLR*AW-1:0] ls_a = (RLAT == 1) ? a1 : a2;
   reg [NLR*WB*8-1:0] ls_data; integer j;
   always @* for (j = 0; j < NLR; j = j + 1) ls_data[j*WB*8 +: WB*8] = rom[ls_a[j*AW +: AW]*WB*8 +: WB*8];
-  l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW)) dut (.clk(clk), .rst_n(rst_n), .cfg_iw(cfg_iw), .cfg_rmax(cfg_rmax), .rq_valid(rq_valid), .rq_ready(rq_ready), .rq_addr({{(32-AW-SH){1'b0}}, rq_wa} << SH),
+  l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW)) dut (.clk(clk), .rst_n(rst_n), .flush(1'b0), .cfg_iw(cfg_iw), .cfg_rmax(cfg_rmax), .rq_valid(rq_valid), .rq_ready(rq_ready), .rq_addr({{(32-AW-SH){1'b0}}, rq_wa} << SH),
     .rq_words(rq_words), .rq_last(rq_last), .ig_count(ig_count), .ig_data(ig_data), .ig_take(ig_take), .lq_valid(lq_valid), .lq_addr(lq_addr), .lq_tag(lq_tag), .lq_grant(lq_grant), .ls_valid(ls_valid), .ls_tag(ls_tag), .ls_data(ls_data),
     .o_rout(o_rout), .o_occ(o_occ), .o_infl(o_infl), .o_wwin(o_wwin), .o_warb(o_warb), .o_wlink(o_wlink), .st_illegal(st_illegal));
   // ---- B1: stated inside l1_rd.v (FORMAL_L1), where the store is

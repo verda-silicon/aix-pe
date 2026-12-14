@@ -14,6 +14,9 @@ rtl/memory/l0_reader.v
 rtl/memory/l0_wback.v
 rtl/dma/l0_dma.v
 rtl/dma/l0_dma_out.v
+rtl/dma/l0_dma_in.v
+rtl/dma/l0_dma_out_guard.v
+rtl/dma/dma_link.v
 rtl/dma/l0_ingress.v
 rtl/dma/l0_ingress_sel.v
 rtl/dma/l0_ingress_lanes.v
@@ -22,6 +25,7 @@ rtl/vector/l0_vsyn.v
 rtl/epilogue/drain_fwd.v
 rtl/l1/l1_top.v
 rtl/l1/l1_rd.v
+rtl/l1/l1_guard.v
 rtl/l1/l1_wr.v
 rtl/l1/l1_xbar.v
 rtl/l1/l1_bank.v

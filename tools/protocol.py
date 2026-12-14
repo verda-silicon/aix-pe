@@ -91,7 +91,7 @@ def build_sv(cfg):
     stamp = os.path.join(d, "stamp")
     newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.relpath(cfg, ROOT)])
     if not (os.path.exists(exe) and os.path.exists(stamp) and os.path.getmtime(stamp) >= newest):
-        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS"] + [f"-G{k}={v}" for k, v in GP.generics(c).items() if not k.startswith("L1")] + ["--Mdir", d, "--top-module", "tb_proto"] + srcs + ["-o", "sim"]
+        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS"] + [f"-G{k}={v}" for k, v in GP.generics(c).items() if not k.startswith("L1") and k not in GP.CLOSURE] + ["--Mdir", d, "--top-module", "tb_proto"] + srcs + ["-o", "sim"]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError("verilator (tb_proto) failed:\n" + r.stdout[-2500:] + r.stderr[-2500:])

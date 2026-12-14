@@ -17,6 +17,8 @@ classes of the PE-1.3 brief, each as a mutation of the RTL that a named formal c
 the cycle model and the functional reference, tools/dmao_unit.py) must detect.
 """
 import json, os, re, subprocess, sys, tempfile, time
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("formal_solver", __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "solver.py")); SOLVER = _ilu.module_from_spec(_sp); _sp.loader.exec_module(SOLVER)      # a timeout ends this job's own solver only (formal/solver.py)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.join(ROOT, "tools"), ROOT]
@@ -54,9 +56,8 @@ def smt(top, files, defines, params, tmp, tag):
 def solve(s, depth, k, budget=900, presat=True):
     out, t0 = {}, time.time()
     try:
-        r = subprocess.run(["yosys-smtbmc", "-s", "z3", "-t", str(depth)] + (["--presat"] if presat else []) + [s], capture_output=True, text=True, timeout=budget)
+        r = SOLVER.run(["yosys-smtbmc", "-s", "z3", "-t", str(depth)] + (["--presat"] if presat else []) + [s], budget)
     except subprocess.TimeoutExpired:
-        subprocess.run("pkill -f 'z3 -smt2 -in'", shell=True)
         return dict(bmc="TIMEOUT", bmc_depth=depth, bmc_seconds=budget)
     out.update(bmc="PASS" if "Status: PASSED" in r.stdout else "FAIL" if "Status: FAILED" in r.stdout else "UNKNOWN", bmc_depth=depth, bmc_seconds=round(time.time() - t0, 1))
     m = re.search(r"Assert failed in .*", r.stdout)
@@ -69,14 +70,13 @@ def solve(s, depth, k, budget=900, presat=True):
     if k and out["bmc"] == "PASS":
         t0 = time.time()
         try:
-            r = subprocess.run(["yosys-smtbmc", "-s", "z3", "-i", "-t", str(k), s], capture_output=True, text=True, timeout=budget)
+            r = SOLVER.run(["yosys-smtbmc", "-s", "z3", "-i", "-t", str(k), s], budget)
             out.update(induction="PASS" if "Status: PASSED" in r.stdout else "NOT ESTABLISHED" if "Status: FAILED" in r.stdout else "UNKNOWN", induction_k=k, induction_seconds=round(time.time() - t0, 1))
             m = re.search(r"Assert failed in .*", r.stdout)
             if m and out["induction"] != "PASS":
                 out["induction_detail"] = re.sub(r"/\S*/", "", m.group(0))[:160]
         except subprocess.TimeoutExpired:
-            subprocess.run("pkill -f 'z3 -smt2 -in'", shell=True)
-            out.update(induction="TIMEOUT", induction_k=k)
+                out.update(induction="TIMEOUT", induction_k=k)
     return out
 
 

@@ -124,5 +124,7 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [36 PE-1.4 acceptance traceability](docs/36_pe1_4_acceptance_traceability.md) | the forty criteria and eighteen seeded-bug categories of the original plan against implementation and evidence; the twenty criteria of docs/29 mapped onto them; proposed waivers |
 | [37 PE-1.4 closure plan](docs/37_pe1_4_closure_plan.md) | owner decisions, mandatory correctness and interface work, evidence the original criteria require, optional optimisation; not approved, not started |
 | [38 PE-1.4 closure decisions](docs/38_pe1_4_closure_decisions.md) | the owner's approval of 2026-12-14: classification FAIL - correctness closure required, decisions D1 to D8 with their conditions, scope amendments SA-1 to SA-4, execution order |
+| [39 L1 port contract v2 and DMA contract v3](docs/39_l1_dma_contract_v3.md) | the closure's contract: reset domains and the per-port flush handshake, identity and epoch, validation and refusal, address windows, ordering and visibility, partial final words, terminal outcomes |
+| [40 The closed DMA path](docs/40_dma_source_controller.md) | DMA-IN source controller, read-out guard, link controller: what was behavioural and is now hardware; issue disciplines; the link |
 
 This repository is private.

@@ -119,10 +119,10 @@ def build_sv(cfg):
     c = GP.load(cfg)
     d = os.path.join(P.BUILD, c["name"] + "_bidir", "sv")
     exe, stamp = os.path.join(d, "sim"), os.path.join(d, "stamp")
-    srcs = ["sim/sv/protocol/tb_bidir.sv", "sim/models/l1_model.sv", "sim/models/l1_sys_traffic.sv", "sim/models/l1_rtl_obs.sv"] + P.rtl_files() + [l.strip() for l in open(os.path.join(ROOT, "rtl", "interfaces", "files_sim.f")) if l.startswith("rtl/")]
+    srcs = ["sim/sv/protocol/tb_bidir.sv", "sim/models/l1_model.sv", "sim/models/l1_sys_traffic.sv", "sim/models/l1_rtl_obs.sv", "sim/models/l1_client_open.sv"] + P.rtl_files() + [l.strip() for l in open(os.path.join(ROOT, "rtl", "interfaces", "files_sim.f")) if l.startswith("rtl/")]
     newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.relpath(cfg, ROOT)])
     if not (os.path.exists(exe) and os.path.exists(stamp) and os.path.getmtime(stamp) >= newest):
-        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "-DPE_L1_MODEL"] + [f"-G{k}={v}" for k, v in GP.generics(c).items()] + \
+        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "-DPE_L1_MODEL"] + [f"-G{k}={v}" for k, v in GP.generics(c).items() if k not in GP.CLOSURE] + \
               ["--Mdir", d, "--top-module", "tb_bidir"] + [os.path.join(ROOT, s) for s in srcs] + ["-o", "sim"]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:

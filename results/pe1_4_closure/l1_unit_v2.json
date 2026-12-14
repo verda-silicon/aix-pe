@@ -1,0 +1,6676 @@
+{
+ "contract": "L1 port version 2 (docs/39)",
+ "points": [
+  {
+   "point": "centre",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NB1",
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NB16",
+   "NB": 16,
+   "DEPTH": 16,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "WB64_MASKG64",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "WB8_MASKG8",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 8,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "WB1",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 1,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "TP0",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "TP0_RLAT2",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "RLAT2",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NI1_NO1",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NI8_NO8",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 8,
+   "NO": 8,
+   "NLR": 8,
+   "NLW": 8,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "RQ1_WQ1",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "RQ16_WQ16",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 16,
+   "WQ": 16,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "RB4",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "WF4",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NP2_POL1",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "CV": 2
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "NP2_TP0_RLAT2_NB2",
+   "NB": 2,
+   "DEPTH": 128,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "min",
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  },
+  {
+   "point": "target_like",
+   "NB": 8,
+   "DEPTH": 512,
+   "WB": 64,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "CV": 2
+  }
+ ],
+ "seeds": [
+  21,
+  22,
+  23,
+  24
+ ],
+ "runs": 84,
+ "passed": 84,
+ "totals": {
+  "legal_runs_with_identical_events_under_both_versions": 84,
+  "refused": 1980,
+  "refused_by_code": {
+   "ZERO": 426,
+   "ALIGN": 323,
+   "LAST": 323,
+   "RANGE": 744,
+   "DUPID": 54,
+   "EPOCH": 110
+  },
+  "flushes": 325,
+  "cancelled_reads": 356,
+  "cancelled_writes": 287,
+  "resets": 168
+ },
+ "rows": [
+  {
+   "point": "centre",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 597,
+    "cycles_v2": 597,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 384,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 8,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 577,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "e39a38a1343fcac1",
+    "resets": 2,
+    "cycles": 530,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "centre",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 325,
+    "cycles_v2": 325,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 9,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 389,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ac7e0cbdf07a1257",
+    "resets": 2,
+    "cycles": 265,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "centre",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f3c4aa09dc3a621e",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "centre",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 343,
+    "cycles_v2": 343,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 364,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 455,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9a519169888fe70a",
+    "resets": 2,
+    "cycles": 302,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 21,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 1204,
+    "cycles_v2": 1204,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 796,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 4,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 975,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "fd4194fee64f2b12",
+    "resets": 2,
+    "cycles": 1127,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 22,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 1078,
+    "cycles_v2": 1078,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 964,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 4,
+    "cancelled_writes": 6,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 1098,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "974f46e139949eff",
+    "resets": 2,
+    "cycles": 912,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 23,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 1169,
+    "cycles_v2": 1169,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 992,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 7,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 2,
+    "cycles": 1058,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "cc5bf7c11c325001",
+    "resets": 2,
+    "cycles": 1090,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 24,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 924,
+    "cycles_v2": 924,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 957,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 1237,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d76500b4178fe849",
+    "resets": 2,
+    "cycles": 823,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB16",
+   "seed": 21,
+   "NB": 16,
+   "DEPTH": 16,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 597,
+    "cycles_v2": 597,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 384,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 8,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 577,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "e39a38a1343fcac1",
+    "resets": 2,
+    "cycles": 530,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB16",
+   "seed": 22,
+   "NB": 16,
+   "DEPTH": 16,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 325,
+    "cycles_v2": 325,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 9,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 389,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ac7e0cbdf07a1257",
+    "resets": 2,
+    "cycles": 265,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB16",
+   "seed": 23,
+   "NB": 16,
+   "DEPTH": 16,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f3c4aa09dc3a621e",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NB16",
+   "seed": 24,
+   "NB": 16,
+   "DEPTH": 16,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 343,
+    "cycles_v2": 343,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 364,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 455,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9a519169888fe70a",
+    "resets": 2,
+    "cycles": 302,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "0d6a5e91a80801c1",
+    "cycles_v1": 597,
+    "cycles_v2": 597,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "76c3e1a13c9c06c7",
+    "requests": 90,
+    "refused": 18,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 2,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 382,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "a88e120ced8c62bd",
+    "flushes": 5,
+    "cancelled_reads": 8,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 577,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d50337f6dc92e9f0",
+    "resets": 2,
+    "cycles": 530,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "6e91a14d47a6a5e1",
+    "cycles_v1": 325,
+    "cycles_v2": 325,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "f8109d29437cb60a",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1a3112484fe15ee5",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 9,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 389,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "26c097175214b5ec",
+    "resets": 2,
+    "cycles": 265,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "0a2d8056deb039bb",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "66c2aa5a3c963651",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "60039c3852933aa4",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "22a73af343418cd8",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "87465d0d01ee90d3",
+    "cycles_v1": 343,
+    "cycles_v2": 343,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "e03853f088385df7",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 347,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "8a17ae10b20cb847",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 455,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "1ea1c0dbda1a7ab6",
+    "resets": 2,
+    "cycles": 302,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB8_MASKG8",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 8,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "31b3ecc570821e8a",
+    "cycles_v1": 597,
+    "cycles_v2": 597,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "068fec6c569ee427",
+    "requests": 90,
+    "refused": 18,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 2,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 382,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "a613c5eb87c8d1d3",
+    "flushes": 5,
+    "cancelled_reads": 8,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 577,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "728ebca52dba99aa",
+    "resets": 2,
+    "cycles": 530,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB8_MASKG8",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 8,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "65fbea53a71c826b",
+    "cycles_v1": 325,
+    "cycles_v2": 325,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "6f644ec60c46baaf",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1f4d54f7fe850890",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 9,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 389,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "83cba247ed8087d5",
+    "resets": 2,
+    "cycles": 265,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB8_MASKG8",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 8,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "796863d462e6339f",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "6afca479902a0955",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "9c1a23ca79211ef7",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ea2014691a8467a2",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB8_MASKG8",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 8,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "b0b522338500b4fe",
+    "cycles_v1": 343,
+    "cycles_v2": 343,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "eb7c4a3e92a76f6d",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 347,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "f177a2530bfeaf20",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 455,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "c30a4d2c74962feb",
+    "resets": 2,
+    "cycles": 302,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB1",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 1,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "56e7d483c2cc3b4a",
+    "cycles_v1": 399,
+    "cycles_v2": 399,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "e581ce1c46804702",
+    "requests": 90,
+    "refused": 20,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 0,
+     "LAST": 0,
+     "RANGE": 6,
+     "DUPID": 2,
+     "EPOCH": 4
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 557,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "df8752c688266ccc",
+    "flushes": 5,
+    "cancelled_reads": 7,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 564,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "71dbb22952a1c2ab",
+    "resets": 2,
+    "cycles": 574,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB1",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 1,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "7794c425efd643c1",
+    "cycles_v1": 330,
+    "cycles_v2": 330,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b442788eb6e0b18e",
+    "requests": 90,
+    "refused": 17,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 0,
+     "LAST": 0,
+     "RANGE": 11,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 391,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "a16b2fea5b988048",
+    "flushes": 3,
+    "cancelled_reads": 2,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 346,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9dcb4501c821df16",
+    "resets": 2,
+    "cycles": 325,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB1",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 1,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "7da0e3bc3a6e6d65",
+    "cycles_v1": 676,
+    "cycles_v2": 676,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "ff31a4c8f39724f0",
+    "requests": 90,
+    "refused": 21,
+    "refused_by_code": {
+     "ZERO": 10,
+     "ALIGN": 0,
+     "LAST": 0,
+     "RANGE": 8,
+     "DUPID": 1,
+     "EPOCH": 2
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1284,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "b28d1c489fad2ef2",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 2,
+    "cycles": 936,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "394a599883629b67",
+    "resets": 2,
+    "cycles": 1351,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WB1",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 1,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "db0f5d2d9c8a2411",
+    "cycles_v1": 413,
+    "cycles_v2": 413,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "1865d6508e5465a6",
+    "requests": 90,
+    "refused": 13,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 0,
+     "LAST": 0,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 472,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "44483c2dc21eeaf9",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 414,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "225ada5871a1c3e2",
+    "resets": 2,
+    "cycles": 248,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 598,
+    "cycles_v2": 598,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 395,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 6,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 607,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "37fe2772c8b085cc",
+    "resets": 2,
+    "cycles": 509,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 347,
+    "cycles_v2": 347,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 351,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 4,
+    "cancelled_writes": 7,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 383,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "fe71a7bc1da65b71",
+    "resets": 2,
+    "cycles": 297,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f3c4aa09dc3a621e",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 351,
+    "cycles_v2": 351,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 406,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 8,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 472,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "46674dd298bf04bb",
+    "resets": 2,
+    "cycles": 295,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 600,
+    "cycles_v2": 600,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 398,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 5,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 1,
+    "cycles": 545,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "3cd39116631f03df",
+    "resets": 2,
+    "cycles": 520,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 353,
+    "cycles_v2": 353,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 357,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 8,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 405,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "95d079c6da043762",
+    "resets": 2,
+    "cycles": 313,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 872,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 3,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 715,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f3c4aa09dc3a621e",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 355,
+    "cycles_v2": 355,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 408,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 3,
+    "cancelled_reads": 7,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 514,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "de129ed99b143dba",
+    "resets": 2,
+    "cycles": 298,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RLAT2",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 598,
+    "cycles_v2": 598,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 394,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 6,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 1,
+    "cycles": 608,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "37fe2772c8b085cc",
+    "resets": 2,
+    "cycles": 519,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RLAT2",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 331,
+    "cycles_v2": 331,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 314,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 9,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 410,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "1bf6b39dc7bcd15a",
+    "resets": 2,
+    "cycles": 305,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RLAT2",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 872,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 3,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 715,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f3c4aa09dc3a621e",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RLAT2",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 347,
+    "cycles_v2": 347,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 367,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 10,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 482,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "f339bfd353090f9d",
+    "resets": 2,
+    "cycles": 271,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "990b3242881b47dc",
+    "cycles_v1": 1982,
+    "cycles_v2": 1982,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8c701dfc54c2b472",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1288,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "a54c0c865c5e9ee2",
+    "flushes": 5,
+    "cancelled_reads": 6,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 1652,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "37c9c87c0b86ca35",
+    "resets": 2,
+    "cycles": 1614,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "37429383c6608188",
+    "cycles_v1": 1078,
+    "cycles_v2": 1078,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8c858e98f1420cf3",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 964,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "673984db6d7fdbf5",
+    "flushes": 3,
+    "cancelled_reads": 4,
+    "cancelled_writes": 6,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 1098,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "02d01ce0b696d129",
+    "resets": 2,
+    "cycles": 912,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "af8c6c6d94153575",
+    "cycles_v1": 3675,
+    "cycles_v2": 3675,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "639ccb19fdb08f03",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 3314,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "623fe188520fb758",
+    "flushes": 3,
+    "cancelled_reads": 6,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 3327,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "0b7b7e5366633689",
+    "resets": 2,
+    "cycles": 3238,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "0eda36c68ce495dc",
+    "cycles_v1": 924,
+    "cycles_v2": 924,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "e67cc10b6a18e8dd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 957,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "5008d3a1cf4bda1f",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 1237,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9b622a57f9099bca",
+    "resets": 2,
+    "cycles": 823,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI8_NO8",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 8,
+   "NO": 8,
+   "NLR": 8,
+   "NLW": 8,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "5083b568d6aac097",
+    "cycles_v1": 648,
+    "cycles_v2": 648,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a7d7558ce6223d40",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 384,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "27a215d1c307b499",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 653,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "8ba79f40868e6135",
+    "resets": 2,
+    "cycles": 598,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI8_NO8",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 8,
+   "NO": 8,
+   "NLR": 8,
+   "NLW": 8,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "c58f4299f295bd77",
+    "cycles_v1": 345,
+    "cycles_v2": 345,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8cb64cd422055ae2",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 314,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "33760c5d2665194f",
+    "flushes": 3,
+    "cancelled_reads": 5,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 456,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "2cde63df5213d574",
+    "resets": 2,
+    "cycles": 342,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI8_NO8",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 8,
+   "NO": 8,
+   "NLR": 8,
+   "NLW": 8,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "44ac4bcc806965c7",
+    "cycles_v1": 1081,
+    "cycles_v2": 1081,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "65199782220b8a84",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1b01c83d97dc634b",
+    "flushes": 4,
+    "cancelled_reads": 9,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 857,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "48918fa95f7cc52d",
+    "resets": 2,
+    "cycles": 937,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NI8_NO8",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 8,
+   "NO": 8,
+   "NLR": 8,
+   "NLW": 8,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "4d243fcfd86ebd51",
+    "cycles_v1": 411,
+    "cycles_v2": 411,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "2a15250737332a53",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 367,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "9db777ab44376d76",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 529,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "6624a6a7c96e21d0",
+    "resets": 2,
+    "cycles": 398,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "c491ffa9092935a1",
+    "cycles_v1": 670,
+    "cycles_v2": 670,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "534ad10856bb234e",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 542,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "f7835612ec662103",
+    "flushes": 5,
+    "cancelled_reads": 2,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 710,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "e8a3f7d6cd380387",
+    "resets": 2,
+    "cycles": 644,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 438,
+    "cycles_v2": 438,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 24,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 0,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 437,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 3,
+    "cancelled_writes": 0,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 594,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9d639c322da32a31",
+    "resets": 2,
+    "cycles": 414,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "20024eb48c3280e7",
+    "cycles_v1": 1180,
+    "cycles_v2": 1180,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "f18e1b4309db314f",
+    "requests": 90,
+    "refused": 24,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1079,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "7cc0f470277f9658",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 2,
+    "cycles": 1103,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "7b41fe122ddcd6ef",
+    "resets": 2,
+    "cycles": 1098,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 387,
+    "cycles_v2": 387,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 386,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 3,
+    "cancelled_reads": 2,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 627,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d2f9ac3640db79b0",
+    "resets": 2,
+    "cycles": 370,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ16_WQ16",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 16,
+   "WQ": 16,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "e953993fd68223a5",
+    "cycles_v1": 590,
+    "cycles_v2": 590,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "7e1411aac40b1791",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 327,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "a0d3745e919cb2b5",
+    "flushes": 5,
+    "cancelled_reads": 7,
+    "cancelled_writes": 12,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 564,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "13e81837fe258cb3",
+    "resets": 2,
+    "cycles": 434,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ16_WQ16",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 16,
+   "WQ": 16,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 325,
+    "cycles_v2": 325,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 1,
+    "cancelled_writes": 17,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 376,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ac7e0cbdf07a1257",
+    "resets": 2,
+    "cycles": 265,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ16_WQ16",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 16,
+   "WQ": 16,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "985048eaea8156b8",
+    "cycles_v1": 926,
+    "cycles_v2": 926,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "27a4e3ae5b045eff",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 871,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "3fe0f65a94d85dfb",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 714,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "cd7db47609754a01",
+    "resets": 2,
+    "cycles": 776,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ16_WQ16",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 16,
+   "WQ": 16,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "5dd2f36e7e2ab7a6",
+    "cycles_v1": 279,
+    "cycles_v2": 279,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a5386bd1aa975844",
+    "requests": 90,
+    "refused": 28,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 2,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 252,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "b7387c6c42b00ac2",
+    "flushes": 4,
+    "cancelled_reads": 11,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 424,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "357bf7aad703f43e",
+    "resets": 2,
+    "cycles": 222,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 784,
+    "cycles_v2": 784,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 516,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 5,
+    "cancelled_reads": 8,
+    "cancelled_writes": 4,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 699,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "07312db31520997b",
+    "resets": 2,
+    "cycles": 684,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 547,
+    "cycles_v2": 547,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 507,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 3,
+    "cancelled_reads": 8,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 611,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "79d125d4a78f05c5",
+    "resets": 2,
+    "cycles": 460,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 1695,
+    "cycles_v2": 1695,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 24,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 2322,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 7,
+    "cancelled_writes": 4,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 2,
+    "cycles": 1107,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "7ee598017c42151f",
+    "resets": 2,
+    "cycles": 1512,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 534,
+    "cycles_v2": 534,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 499,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 7,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 847,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "21a672bb5ad564f4",
+    "resets": 2,
+    "cycles": 460,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WF4",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "63412e74661a315d",
+    "cycles_v1": 696,
+    "cycles_v2": 696,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b423b750854a31b3",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 455,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "779e143ec1a7c9a2",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 617,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "df85154df18bcb36",
+    "resets": 2,
+    "cycles": 628,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WF4",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "beaadfdb56df65e5",
+    "cycles_v1": 455,
+    "cycles_v2": 455,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "dd62a64be8b6733c",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 432,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "e398df9f71340f5f",
+    "flushes": 2,
+    "cancelled_reads": 0,
+    "cancelled_writes": 6,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 565,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d768690ab9af5541",
+    "resets": 2,
+    "cycles": 359,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WF4",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2a84659cda911e68",
+    "cycles_v1": 1344,
+    "cycles_v2": 1344,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "4e57ca28af330622",
+    "requests": 90,
+    "refused": 24,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 960,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2dac9260621ccd37",
+    "flushes": 4,
+    "cancelled_reads": 1,
+    "cancelled_writes": 8,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 2,
+    "cycles": 1066,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d3cd4fe8366e2d4e",
+    "resets": 2,
+    "cycles": 938,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "WF4",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "38929481078338ec",
+    "cycles_v1": 434,
+    "cycles_v2": 434,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a64dd42adb51f3bd",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 493,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1274fe87f0ae2bbc",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 599,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "fd5b7d22a37a2982",
+    "resets": 2,
+    "cycles": 372,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_POL1",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "1674ab597d5e0011",
+    "cycles_v1": 4998,
+    "cycles_v2": 4998,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8678ee052eecc380",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 8,
+     "LAST": 3,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1350,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "0711b84464d3aadd",
+    "flushes": 5,
+    "cancelled_reads": 0,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 4733,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "fd61eea8eb327b12",
+    "resets": 2,
+    "cycles": 4543,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_POL1",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "aab5af6f0c610bc8",
+    "cycles_v1": 372,
+    "cycles_v2": 372,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a9a54274a1a4574b",
+    "requests": 90,
+    "refused": 27,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 2,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 307,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2ab36d647a12ac59",
+    "flushes": 3,
+    "cancelled_reads": 5,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 505,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "a8719e26b81d7151",
+    "resets": 2,
+    "cycles": 293,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_POL1",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "e4c76e890395d15c",
+    "cycles_v1": 893,
+    "cycles_v2": 893,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "007efdde9772a291",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 4,
+     "LAST": 6,
+     "RANGE": 10,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 628,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "ae061bea51237197",
+    "flushes": 4,
+    "cancelled_reads": 1,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 770,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "4ed4f2432e20ef1e",
+    "resets": 2,
+    "cycles": 830,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_POL1",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "f38f12f385f7c21e",
+    "cycles_v1": 290,
+    "cycles_v2": 290,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "6095c45bc987a8d1",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 4,
+     "ALIGN": 6,
+     "LAST": 6,
+     "RANGE": 8,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 389,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "4bd1893615be34ff",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 397,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "649e629d9e447594",
+    "resets": 2,
+    "cycles": 261,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "1674ab597d5e0011",
+    "cycles_v1": 4998,
+    "cycles_v2": 4998,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8678ee052eecc380",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 8,
+     "LAST": 3,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1350,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "0711b84464d3aadd",
+    "flushes": 5,
+    "cancelled_reads": 0,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 4733,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "fd61eea8eb327b12",
+    "resets": 2,
+    "cycles": 4543,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "aab5af6f0c610bc8",
+    "cycles_v1": 401,
+    "cycles_v2": 401,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a9a54274a1a4574b",
+    "requests": 90,
+    "refused": 27,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 2,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 320,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2ab36d647a12ac59",
+    "flushes": 3,
+    "cancelled_reads": 4,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 519,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "feb13bcba30c2ac0",
+    "resets": 2,
+    "cycles": 322,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "e4c76e890395d15c",
+    "cycles_v1": 893,
+    "cycles_v2": 893,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "007efdde9772a291",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 4,
+     "LAST": 6,
+     "RANGE": 10,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 628,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "ae061bea51237197",
+    "flushes": 4,
+    "cancelled_reads": 3,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 770,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "4ed4f2432e20ef1e",
+    "resets": 2,
+    "cycles": 830,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "f38f12f385f7c21e",
+    "cycles_v1": 305,
+    "cycles_v2": 305,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "6095c45bc987a8d1",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 4,
+     "ALIGN": 6,
+     "LAST": 6,
+     "RANGE": 8,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 427,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "4bd1893615be34ff",
+    "flushes": 4,
+    "cancelled_reads": 3,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 493,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "e2f6cf322dd53aa2",
+    "resets": 2,
+    "cycles": 282,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 21,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2b5cb42ccafc590e",
+    "cycles_v1": 1189,
+    "cycles_v2": 1189,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "267d6048fb4facfc",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 6,
+     "LAST": 5,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 935,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "04ffa77926f4e9ea",
+    "flushes": 5,
+    "cancelled_reads": 3,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 1163,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "a2b54b9783806c81",
+    "resets": 2,
+    "cycles": 3130,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 22,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "ae888b554b58dcbd",
+    "cycles_v1": 476,
+    "cycles_v2": 476,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "255cfad6edea5237",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 6,
+     "ALIGN": 3,
+     "LAST": 2,
+     "RANGE": 14,
+     "DUPID": 1,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 488,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1e6893e4922acbd9",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 0,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 855,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "2bc9b9f741174bb1",
+    "resets": 2,
+    "cycles": 592,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 23,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "84f48de6fd2a3123",
+    "cycles_v1": 728,
+    "cycles_v2": 728,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "9b7a4504c7c2116d",
+    "requests": 90,
+    "refused": 23,
+    "refused_by_code": {
+     "ZERO": 4,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 738,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "1d7d9a002c662a65",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 618,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ff9bc6c427b63488",
+    "resets": 2,
+    "cycles": 709,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 24,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "9bde26e5db174516",
+    "cycles_v1": 295,
+    "cycles_v2": 295,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b69c59ed1234ac19",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 6,
+     "LAST": 5,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 344,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "41d4d34d3b6e59d1",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 0,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 490,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "1195832f51c0a7d2",
+    "resets": 2,
+    "cycles": 284,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_RLAT2_NB2",
+   "seed": 21,
+   "NB": 2,
+   "DEPTH": 128,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "1674ab597d5e0011",
+    "cycles_v1": 5001,
+    "cycles_v2": 5001,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "8678ee052eecc380",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 8,
+     "LAST": 3,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1432,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "0711b84464d3aadd",
+    "flushes": 5,
+    "cancelled_reads": 0,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 4276,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "eec3c2e0944d101e",
+    "resets": 2,
+    "cycles": 3859,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_RLAT2_NB2",
+   "seed": 22,
+   "NB": 2,
+   "DEPTH": 128,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "aab5af6f0c610bc8",
+    "cycles_v1": 646,
+    "cycles_v2": 646,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a9a54274a1a4574b",
+    "requests": 90,
+    "refused": 27,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 2,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 567,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "2ab36d647a12ac59",
+    "flushes": 3,
+    "cancelled_reads": 0,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 764,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "8883361d0846d842",
+    "resets": 2,
+    "cycles": 533,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_RLAT2_NB2",
+   "seed": 23,
+   "NB": 2,
+   "DEPTH": 128,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "e4c76e890395d15c",
+    "cycles_v1": 959,
+    "cycles_v2": 959,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "007efdde9772a291",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 4,
+     "LAST": 6,
+     "RANGE": 10,
+     "DUPID": 1,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 652,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "ae061bea51237197",
+    "flushes": 4,
+    "cancelled_reads": 5,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 881,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "94560ecbe5b29dea",
+    "resets": 2,
+    "cycles": 813,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_RLAT2_NB2",
+   "seed": 24,
+   "NB": 2,
+   "DEPTH": 128,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "f38f12f385f7c21e",
+    "cycles_v1": 533,
+    "cycles_v2": 533,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "6095c45bc987a8d1",
+    "requests": 90,
+    "refused": 25,
+    "refused_by_code": {
+     "ZERO": 4,
+     "ALIGN": 6,
+     "LAST": 6,
+     "RANGE": 8,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 755,
+    "messages": [],
+    "sticky_flags": [
+     1,
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "4bd1893615be34ff",
+    "flushes": 4,
+    "cancelled_reads": 4,
+    "cancelled_writes": 5,
+    "flush_done_cycles_max": 3,
+    "bound": 3,
+    "refused": 0,
+    "cycles": 737,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "bddc0bfbcc8319de",
+    "resets": 2,
+    "cycles": 490,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 21,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "340691aa9f1fec98",
+    "cycles_v1": 450,
+    "cycles_v2": 450,
+    "events": 72,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "9d6d6b58f3dafaf1",
+    "requests": 66,
+    "refused": 15,
+    "refused_by_code": {
+     "ZERO": 2,
+     "ALIGN": 2,
+     "LAST": 3,
+     "RANGE": 5,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1328,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "65bbdd875b18e682",
+    "flushes": 5,
+    "cancelled_reads": 4,
+    "cancelled_writes": 0,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 734,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "d9f21c290ed30345",
+    "resets": 2,
+    "cycles": 528,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 22,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "0ecf3fe8681abd77",
+    "cycles_v1": 349,
+    "cycles_v2": 349,
+    "events": 72,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "b0b21fc3b6a1f648",
+    "requests": 66,
+    "refused": 16,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 2,
+     "LAST": 3,
+     "RANGE": 8,
+     "DUPID": 0,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1237,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "cbf853ec7657b89e",
+    "flushes": 3,
+    "cancelled_reads": 1,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 580,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "2a592511a1822778",
+    "resets": 2,
+    "cycles": 350,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 23,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "39a3ccd41fcee5ec",
+    "cycles_v1": 649,
+    "cycles_v2": 649,
+    "events": 72,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "d2d17b4ca85c5966",
+    "requests": 66,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 4,
+     "ALIGN": 4,
+     "LAST": 5,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 3445,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "87cafc65ebf5a9bd",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 2,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 1,
+    "cycles": 1221,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ac58e15a8b1b7606",
+    "resets": 2,
+    "cycles": 1096,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 24,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "023fd7d2911d2c61",
+    "cycles_v1": 251,
+    "cycles_v2": 251,
+    "events": 72,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "a181e250c26a9ab2",
+    "requests": 66,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 7,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 6,
+     "DUPID": 0,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 1065,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "307ad5ec5d614ae4",
+    "flushes": 4,
+    "cancelled_reads": 4,
+    "cancelled_writes": 1,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 660,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "665149f6fdb01a85",
+    "resets": 2,
+    "cycles": 298,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "target_like",
+   "seed": 21,
+   "NB": 8,
+   "DEPTH": 512,
+   "WB": 64,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "26938b54284a8b26",
+    "cycles_v1": 588,
+    "cycles_v2": 588,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "95c3400416c60022",
+    "requests": 90,
+    "refused": 19,
+    "refused_by_code": {
+     "ZERO": 3,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 3
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 306,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "56998b8f59199df8",
+    "flushes": 3,
+    "cancelled_reads": 6,
+    "cancelled_writes": 4,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 629,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "ed4571146d39b414",
+    "resets": 2,
+    "cycles": 400,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "target_like",
+   "seed": 22,
+   "NB": 8,
+   "DEPTH": 512,
+   "WB": 64,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "a891ec6ff33c3123",
+    "cycles_v1": 347,
+    "cycles_v2": 347,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "1315afed117cabd1",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 3,
+     "LAST": 3,
+     "RANGE": 13,
+     "DUPID": 2,
+     "EPOCH": 0
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 193,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "213d2d1853812ece",
+    "flushes": 3,
+    "cancelled_reads": 4,
+    "cancelled_writes": 6,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 298,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "9ecb597941c0ae57",
+    "resets": 2,
+    "cycles": 299,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "target_like",
+   "seed": 23,
+   "NB": 8,
+   "DEPTH": 512,
+   "WB": 64,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "470d33d77a590737",
+    "cycles_v1": 804,
+    "cycles_v2": 804,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "e53bc1c2d207dabb",
+    "requests": 90,
+    "refused": 24,
+    "refused_by_code": {
+     "ZERO": 5,
+     "ALIGN": 5,
+     "LAST": 6,
+     "RANGE": 7,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 776,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "665b3ca414ddf1fe",
+    "flushes": 4,
+    "cancelled_reads": 2,
+    "cancelled_writes": 4,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 813,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "e903df5efdb33ed7",
+    "resets": 2,
+    "cycles": 613,
+    "messages": []
+   },
+   "passed": true
+  },
+  {
+   "point": "target_like",
+   "seed": 24,
+   "NB": 8,
+   "DEPTH": 512,
+   "WB": 64,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal": {
+    "passed": true,
+    "stimulus_sha256": "2106135f95155acf",
+    "cycles_v1": 314,
+    "cycles_v2": 314,
+    "events": 120,
+    "same_events": true,
+    "messages": []
+   },
+   "illegal": {
+    "passed": true,
+    "stimulus_sha256": "bd781f05f0669755",
+    "requests": 90,
+    "refused": 26,
+    "refused_by_code": {
+     "ZERO": 8,
+     "ALIGN": 4,
+     "LAST": 4,
+     "RANGE": 9,
+     "DUPID": 0,
+     "EPOCH": 1
+    },
+    "not_as_the_request_alone_says": [],
+    "image_is_reference": true,
+    "cycles": 336,
+    "messages": [],
+    "sticky_flags": [
+     1
+    ]
+   },
+   "flush": {
+    "passed": true,
+    "stimulus_sha256": "c154fee8de366bf7",
+    "flushes": 4,
+    "cancelled_reads": 7,
+    "cancelled_writes": 3,
+    "flush_done_cycles_max": 2,
+    "bound": 2,
+    "refused": 0,
+    "cycles": 432,
+    "messages": []
+   },
+   "reset": {
+    "passed": true,
+    "stimulus_sha256": "5cf1bc34f273c603",
+    "resets": 2,
+    "cycles": 311,
+    "messages": []
+   },
+   "passed": true
+  }
+ ],
+ "directed": [
+  {
+   "test": "duplicate_identifier_while_outstanding",
+   "passed": true,
+   "stimulus_sha256": "9c2bf0e6f0ce48b2",
+   "refused": {
+    "0": {
+     "5": 1
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "5": 1
+    }
+   },
+   "flushes": 0,
+   "cycles": 28,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "same_identifier_after_the_acknowledgment",
+   "passed": true,
+   "stimulus_sha256": "dca5999b8f7bd792",
+   "refused": {
+    "0": {}
+   },
+   "refused_expected": {
+    "0": {}
+   },
+   "flushes": 0,
+   "cycles": 15,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "run_whose_end_overflows_32_bits",
+   "passed": true,
+   "stimulus_sha256": "b0578e6c6ab620e6",
+   "refused": {
+    "0": {
+     "4": 2
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "4": 2
+    }
+   },
+   "flushes": 0,
+   "cycles": 69,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "one_word_beyond_the_capacity",
+   "passed": true,
+   "stimulus_sha256": "37fe8386c00e0a26",
+   "refused": {
+    "0": {
+     "4": 2
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "4": 2
+    }
+   },
+   "flushes": 0,
+   "cycles": 75,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "empty_window_refuses_everything",
+   "passed": true,
+   "stimulus_sha256": "9ba124385566eaa4",
+   "refused": {
+    "0": {
+     "4": 6
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "4": 6
+    }
+   },
+   "flushes": 0,
+   "cycles": 3,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "overlapping_windows_of_two_ports",
+   "passed": true,
+   "stimulus_sha256": "cdc2f767ea1dc75d",
+   "refused": {
+    "0": {
+     "4": 1
+    },
+    "1": {
+     "4": 1
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "4": 1
+    },
+    "1": {
+     "4": 1
+    }
+   },
+   "flushes": 0,
+   "cycles": 34,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "window_inputs_change_while_open_no_effect",
+   "passed": true,
+   "stimulus_sha256": "520b653493ff22d2",
+   "refused": {
+    "0": {}
+   },
+   "refused_expected": {
+    "0": {}
+   },
+   "flushes": 0,
+   "cycles": 120,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "new_window_latched_at_the_flush",
+   "passed": true,
+   "stimulus_sha256": "3ecc9b772cef8ec2",
+   "refused": {
+    "0": {
+     "4": 1
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "4": 1
+    }
+   },
+   "flushes": 1,
+   "cycles": 67,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "flush_with_everything_in_flight_other_port_runs",
+   "passed": true,
+   "stimulus_sha256": "66b8f17c2c1a2103",
+   "refused": {
+    "0": {},
+    "1": {}
+   },
+   "refused_expected": null,
+   "flushes": 4,
+   "cycles": 459,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "flush_of_an_idle_port",
+   "passed": true,
+   "stimulus_sha256": "b28e1efae1567894",
+   "refused": {
+    "0": {}
+   },
+   "refused_expected": {
+    "0": {}
+   },
+   "flushes": 2,
+   "cycles": 50,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "wrong_epoch_after_a_flush",
+   "passed": true,
+   "stimulus_sha256": "6200c6d1f9c6b4f7",
+   "refused": {
+    "0": {
+     "6": 1
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "6": 1
+    }
+   },
+   "flushes": 1,
+   "cycles": 46,
+   "errors": 0,
+   "messages": []
+  },
+  {
+   "test": "partial_last_word_not_a_multiple_of_the_mask_granule",
+   "passed": true,
+   "stimulus_sha256": "2db8e51a53a9042b",
+   "refused": {
+    "0": {
+     "3": 2
+    }
+   },
+   "refused_expected": {
+    "0": {
+     "3": 2
+    }
+   },
+   "flushes": 0,
+   "cycles": 6,
+   "errors": 0,
+   "messages": []
+  }
+ ],
+ "directed_passed": 12
+}

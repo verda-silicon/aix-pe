@@ -1,0 +1,80 @@
+# L1 port contract version 2 (PE-1.4 closure), machine-readable mirror of docs/39. Version 1 (spec/l1_port.yaml) stays valid and selectable.
+port: aix-pe-l1-port
+version: 2
+status: experimental
+document: docs/39_l1_dma_contract_v3.md
+selected_by: 'l1_top parameter CV = 2 (default 1: version 1, spec/l1_port.yaml, unchanged)'
+added_signals:
+- name: flush_handshake
+  signals: fl_req, fl_done
+  direction: client -> L1, L1 -> client
+  clauses:
+  - FL-1
+  - FL-2
+  - FL-3
+  - FL-4
+  - FL-5
+  - FL-6
+  - FL-7
+  - FL-8
+- name: epoch
+  signals: p_epoch[1:0]
+  direction: L1 -> client
+  clauses:
+  - EP-1
+  - EP-2
+  - EP-3
+- name: window
+  signals: cfg_wlo, cfg_whi (word addresses, AW + 1 bits)
+  direction: configuration
+  clauses:
+  - VA-3
+  - FL-9
+- name: refusal
+  signals: rq_err, rq_code[2:0], wq_err, wq_code[2:0]
+  direction: L1 -> client, in the cycle of valid && ready
+  clauses:
+  - VA-1
+  - VA-2
+  - VA-4
+  - VA-5
+  - VA-6
+refusal_codes:
+  1: ZERO
+  2: ALIGN
+  3: LAST
+  4: RANGE
+  5: DUPID
+  6: EPOCH
+  7: REGION (DMA controllers only)
+port_states:
+- HELD
+- OPEN
+- FLUSHING
+- CLOSED
+flush_bound_cycles: RLAT + 1 from fl_req sampled to fl_done; unconditional
+ordering:
+- OR-1
+- OR-2
+- OR-3
+- OR-4
+- OR-5
+- OR-6
+- OR-7
+- OR-8
+- OR-9
+identity:
+- ID-1
+- ID-2
+- ID-3
+- ID-4
+rtl:
+- rtl/l1/l1_guard.v
+- rtl/l1/l1_rd.v (flush)
+- rtl/l1/l1_wr.v (flush)
+- rtl/l1/l1_top.v (CV)
+not_in_scope:
+- latency bound of a request
+- order between ports beyond bank grants
+- region ownership and release events (PE-1.5)
+- data integrity errors

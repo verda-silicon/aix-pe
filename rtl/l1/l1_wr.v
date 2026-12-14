@@ -13,10 +13,14 @@
 //   read request returns them); identifier and epoch are the request's (clauses O-3 (a), E-3, T-1, T-2, I-1, I-3).
 //   A request with no words is acknowledged in its turn and writes nothing; it, an address that is not a multiple of WB and a count
 //   of valid bytes that is not a multiple of MASKG (rounded up to one) raise `st_illegal` (sticky). Addresses wrap at the capacity.
+//   Port contract version 2 (docs/39; l1_top with CV = 2): requests reach this module only through rtl/l1/l1_guard.v, which refuses the illegal ones, and
+//   `flush` (synchronous, level) empties the channel: no request is accepted, no word is taken, nothing is acknowledged, the receive FIFO and the request
+//   queue are emptied and every lane that is not granted in the first cycle of the flush is withdrawn (a lane granted in that cycle is written: its word
+//   is committed and stays). With `flush` low for ever the channel is exactly that of version 1.
 module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter WQ = 4, parameter WF = 16, parameter AW = 10, parameter MASKG = 1,
                parameter OW = $clog2(NO + 1), parameter LBW = $clog2(WB + 1), parameter MKW = WB / MASKG, parameter FWW = (NLW > 1) ? $clog2(NLW) : 1,
                parameter QPW = (WQ > 1) ? $clog2(WQ) : 1, parameter FPW = (WF > 1) ? $clog2(WF) : 1, parameter SBW = (WB > 1) ? $clog2(WB) : 1) (
-  input  wire clk, input wire rst_n,
+  input  wire clk, input wire rst_n, input wire flush,
   input  wire [OW-1:0] cfg_ew, input wire [7:0] cfg_wmax,
   input  wire wq_valid, output wire wq_ready, input wire [31:0] wq_addr, input wire [15:0] wq_words, input wire [LBW-1:0] wq_last, input wire [7:0] wq_id, input wire [1:0] wq_epoch,
   input  wire [OW-1:0] eg_count, input wire [NO*WB*8-1:0] eg_data, output wire [OW-1:0] eg_take,
@@ -37,7 +41,7 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
   reg [7:0] wc; reg [QPW:0] dn;                       // accepted and not acknowledged; accepted and not completely on the lanes
   reg [15:0] d_off;                                   // words of request `de` already given to lanes
   reg [20:0] exw;                                     // words the accepted requests still expect from the stream
-  assign wq_ready = rst_n && (wc < WQ) && (wc < cfg_wmax);
+  assign wq_ready = rst_n && !flush && (wc < WQ) && (wc < cfg_wmax);
   assign o_wout = wc;
   wire acc = wq_valid && wq_ready;
   wire [31:0] wq_w = wq_addr >> $clog2(WB);
@@ -51,7 +55,7 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
     if (et > NO) et = NO;
     if ({{(FPW+1){1'b0}}, et} > {{(OW){1'b0}}, room}) et = room[OW-1:0];
     if ({{21{1'b0}}, et} > {{(OW){1'b0}}, exw}) et = exw[OW-1:0];
-    if (!rst_n) et = {OW{1'b0}};
+    if (!rst_n || flush) et = {OW{1'b0}};
   end
   assign eg_take = et;
   assign o_fifo = fc;
@@ -76,7 +80,7 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
   end
   wire d_end = (dn != 0) && ({1'b0, d_off} + kd == {1'b0, qn[de]});      // the request is completely on the lanes after this cycle
   // ---- acknowledgment of the oldest request
-  assign k_valid = rst_n && (wc != 8'd0) && (q_rem[qh] == 17'd0);
+  assign k_valid = rst_n && !flush && (wc != 8'd0) && (q_rem[qh] == 17'd0);
   assign k_id = qi[qh]; assign k_epoch = qe[qh];
   // ---- state
   integer k, e, x; reg [FWW-1:0] ix; reg [FWW:0] pos; reg [16:0] woff; reg [16:0] dec; reg [LBW-1:0] lb; reg [MKW-1:0] mk;
@@ -117,6 +121,11 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
     end
     if (k_valid) qh <= (qh == WQ - 1) ? {QPW{1'b0}} : qh + 1'b1;
     wc <= wc + (acc ? 8'd1 : 8'd0) - (k_valid ? 8'd1 : 8'd0);
+    if (flush) begin      // version 2: the state after a reset (st_illegal stays: it is a diagnostic)
+      qh <= {QPW{1'b0}}; qt <= {QPW{1'b0}}; de <= {QPW{1'b0}}; wc <= 8'd0; dn <= {(QPW+1){1'b0}}; d_off <= 16'd0; exw <= 21'd0;
+      fh <= {FPW{1'b0}}; ft <= {FPW{1'b0}}; fc <= {(FPW+1){1'b0}}; l_v <= {NLW{1'b0}}; dl <= {FWW{1'b0}};
+      for (e = 0; e < WQ; e = e + 1) q_rem[e] <= 17'd0;
+    end
   end
 `ifdef FORMAL_L1
   // Requirements F3 to F5 (formal/pe1_4.py), as an inductive invariant of this module with every input free (requests, the stream, the grants):

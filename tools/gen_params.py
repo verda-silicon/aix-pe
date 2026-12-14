@@ -69,6 +69,10 @@ def validate(cfg, name="configuration"):
         assert rtl["L0WB"] % rtl["L1MASKG"] == 0, f"{name}: L1MASKG must divide the word size"
         assert rtl["L1RB"] >= max(rtl["L1NLR"], rtl["INGNI"]) and pow2(rtl["INGNI"]), f"{name}: the reorder store is smaller than the read lanes or the link port"
         assert rtl["L1WF"] >= max(rtl["L1NLW"], rtl["DONO"]), f"{name}: the receive FIFO is smaller than the write lanes or the egress port"
+    # PE-1.4 closure (docs/39)
+    assert rtl["L1CV"] == 1 or rtl["L1"], f"{name}: L1CV = 2 needs the L1"
+    assert not rtl["DMAC"] or (rtl["L1"] and rtl["L1CV"] == 2 and rtl["DMAO"]), f"{name}: DMAC = 1 needs L1 = 1, L1CV = 2 and DMAO = 1"
+    assert rtl["DIOQ"] <= rtl["DIDQ"], f"{name}: DIOQ cannot exceed DIDQ"
     return cfg
 
 
@@ -83,14 +87,17 @@ def generics(cfg):
     return g
 
 
+CLOSURE = ("L1CV", "DMAC", "DIDQ", "DIOQ")      # PE-1.4 closure: parameters of the top that the benches of the earlier contract versions do not have
+
+
 def bench_generics(cfg):
     """the same hardware point as parameters of the SV bench tb_mxs (OVL = operand contexts, result writeback on)"""
     g = generics(cfg)
     nc = g.pop("NC"); g.pop("TW")
     for k in ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ"):      # PE-1.3: not parameters of the imported bench
         g.pop(k, None)
-    for k in [k for k in g if k == "L1" or k.startswith("L1")]:      # PE-1.4: not parameters of the imported bench
-        g.pop(k)
+    for k in [k for k in g if k == "L1" or k.startswith("L1")] + ["DMAC", "DIDQ", "DIOQ"]:      # PE-1.4 and its closure: not parameters of the imported bench
+        g.pop(k, None)
     g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)
     return g

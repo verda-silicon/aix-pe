@@ -69,6 +69,11 @@ rtl:
   L1WF:     {type: int, choices: [2, 4, 8, 16, 32, 64, 128, 256], default: 16, doc: "receive FIFO of an L1 write channel in words (at least L1NLW and DONO)"}
   L1POL:    {type: int, choices: [0, 1, 2, 3], default: 1, doc: "L1 bank arbitration over the channels: 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND"}
   L1BND:    {type: int, min: 1, max: 250, default: 16, doc: "bound of L1POL = 3 in cycles"}
+  # PE-1.4 closure (docs/39); the defaults are the subsystem as it was at the tag pe1_4-initial
+  L1CV:     {type: int, choices: [1, 2], default: 1, doc: "L1 port contract: 1 version 1 (docs/31); 2 version 2 (docs/39): refusal of illegal requests, a window, a flush handshake and an epoch per port, a reset of its own"}
+  DMAC:     {type: int, choices: [0, 1], default: 0, doc: "DMA contract: 0 versions 1 / 2; 1 version 3 (docs/39): the DMA-IN source controller, the read-out guard and the link controller (needs L1 = 1, L1CV = 2, DMAO = 1)"}
+  DIDQ:     {type: int, min: 1, max: 16, default: 4, doc: "version 3, DMA-IN: descriptors accepted and not reported, at most"}
+  DIOQ:     {type: int, min: 1, max: 16, default: 1, doc: "version 3, DMA-IN: descriptors issued to the L1 and not written completely, at most (1: one at a time; more: pipelined request generation)"}
 architecture:
   target_clock_ghz:        {type: number}
   l1_capacity_bytes:       {type: int}

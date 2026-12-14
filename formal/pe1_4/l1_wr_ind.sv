@@ -10,7 +10,7 @@ module l1_wr_ind #(parameter WB = 1, parameter NO = 2, parameter NLW = 2, parame
   wire wq_ready, k_valid, es_fifo, es_nohdr, o_warb, st_illegal; wire [OW-1:0] eg_take; wire [7:0] k_id, o_wout; wire [1:0] k_epoch; wire [NLW-1:0] lw_valid; wire [NLW*AW-1:0] lw_addr; wire [NLW*WB*8-1:0] lw_data;
   wire [NLW*MKW-1:0] lw_mask; wire [FWW-1:0] lw_first; wire [FPW:0] o_fifo;
   always @* assume (eg_count <= NO);
-  l1_wr #(.WB(WB), .NO(NO), .NLW(NLW), .WQ(WQ), .WF(WF), .AW(AW), .MASKG(MASKG)) dut (.clk(clk), .rst_n(rst_n), .cfg_ew(cfg_ew), .cfg_wmax(cfg_wmax), .wq_valid(wq_valid), .wq_ready(wq_ready), .wq_addr(wq_addr), .wq_words(wq_words),
+  l1_wr #(.WB(WB), .NO(NO), .NLW(NLW), .WQ(WQ), .WF(WF), .AW(AW), .MASKG(MASKG)) dut (.clk(clk), .rst_n(rst_n), .flush(1'b0), .cfg_ew(cfg_ew), .cfg_wmax(cfg_wmax), .wq_valid(wq_valid), .wq_ready(wq_ready), .wq_addr(wq_addr), .wq_words(wq_words),
     .wq_last(wq_last), .wq_id(wq_id), .wq_epoch(wq_epoch), .eg_count(eg_count), .eg_data(eg_data), .eg_take(eg_take), .k_valid(k_valid), .k_id(k_id), .k_epoch(k_epoch), .lw_valid(lw_valid), .lw_addr(lw_addr), .lw_data(lw_data),
     .lw_mask(lw_mask), .lw_first(lw_first), .lw_grant(g_a & lw_valid), .o_wout(o_wout), .o_fifo(o_fifo), .es_fifo(es_fifo), .es_nohdr(es_nohdr), .o_warb(o_warb), .st_illegal(st_illegal));
   // what the invariant gives at the ports (F4): the level never exceeds the FIFO; never more words taken than offered or than the width

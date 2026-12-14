@@ -1,0 +1,74 @@
+# DMA / memory contract version 3 (PE-1.4 closure), machine-readable mirror of docs/39. Versions 1 and 2 stay valid and selectable.
+contract: aix-pe-memory-contract
+version: 3
+status: experimental
+document: docs/39_l1_dma_contract_v3.md
+selected_by: 'matrix_subsystem_top parameters DMAC = 1 and L1CV = 2 (defaults 0 and 1: contract versions 1 and 2, spec/memory_contract.yaml and spec/memory_contract_v2.yaml,
+  unchanged)'
+descriptor:
+  direction_0: 'whole record on one port it_*: L0 region (base, words, bank group), valid bytes of the last word, L1 source byte address, identifier; refusal it_err with it_code
+    in the cycle of acceptance'
+  direction_1: 'ot_* as in version 2, through rtl/dma/l0_dma_out_guard.v: also the L1 destination (alignment, window), the mask granule of the last word and duplicate identifiers
+    are checked; refusal ot_err with ot_code'
+outcome:
+  channel: ready / valid, identifier, status; one per accepted descriptor, in acceptance order
+  status:
+    0: OK
+    1: ABORTED
+    2: REFUSED-LATE
+  ports: ic_* (direction 0), oc_* (direction 1)
+refusal_codes:
+  1: ZERO
+  2: ALIGN
+  3: LAST
+  4: RANGE
+  5: DUPID
+  7: REGION
+clauses:
+  dma_in:
+  - IN-1
+  - IN-2
+  - IN-3
+  - IN-4
+  - IN-5
+  identity:
+  - ID-1
+  - ID-2
+  partial_words:
+  - PW-1
+  - PW-2
+  - PW-3
+  - PW-4
+  link:
+  - FL-6
+  - AB-1
+  - AB-2
+  - AB-3
+  - AB-4
+  - EP-3
+  validation:
+  - VA-1
+  - VA-2
+  - VA-4
+  - VA-7
+  ordering:
+  - OR-4
+  - OR-5
+  - OR-6
+  - OR-7
+resets:
+  pe: rst_n
+  l1: l1_rst_n
+  port_0_flush: 'rtl/dma/dma_link.v: fl_req / fl_done with rtl/l1/l1_guard.v'
+rtl:
+- rtl/dma/l0_dma_in.v
+- rtl/dma/l0_dma_out_guard.v
+- rtl/dma/dma_link.v
+- rtl/dma/l0_dma_out.v (PE-1.3, unchanged)
+- rtl/dma/l0_ingress_lanes.v (PE-1.2 candidate C, unchanged)
+parameters:
+  DIDQ: direction-0 descriptors accepted and not reported
+  DIOQ: 'direction-0 descriptors issued to the L1 and not written completely (1: one at a time; more: pipelined request generation)'
+behavioural_in_this_repository:
+- 'the issuer of descriptors (which descriptor is eligible and when): the harness'
+- whatever drives L1 ports 1 and above
