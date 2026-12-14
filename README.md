@@ -3,7 +3,7 @@
 Implementation, simulation, verification, profiling and synthesis of the AIX v2 Processing Element (PE).
 Architecture research stays in `verda-silicon/aix-arch`; this repository starts from its validated RTL.
 
-**Status: phase PE-1.4** - a parameterized L1 memory subsystem as RTL behind the bidirectional DMA ([docs/29](docs/29_pe1_4_plan.md) to
+**Status: phase PE-1.4, implemented and under architecture review; NOT accepted** (review of `8e431be`: [docs/35](docs/35_pe1_4_architecture_review.md) the engineering gaps, [docs/36](docs/36_pe1_4_acceptance_traceability.md) the original forty acceptance criteria against the evidence - 12 fully satisfied, 18 partially, 10 not implemented -, [docs/37](docs/37_pe1_4_closure_plan.md) the closure plan, not approved and not started; PE-1.5 is not started). The phase built a parameterized L1 memory subsystem as RTL behind the bidirectional DMA ([docs/29](docs/29_pe1_4_plan.md) to
 [docs/34](docs/34_pe1_4_acceptance.md), `results/pe1_4/report.html`): banked storage behind a macro boundary, a read and a write channel per
 port, N identical ports (port 0 is the PE's two DMA links; nothing is assumed behind the others), every size a parameter; the L1 side of the
 link stated as obligations with a monitor, inductive invariants for both channels and the interconnect; small-M GEMM (M = 1 to 32) and three
@@ -120,5 +120,8 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [32 PE-1.4 verification](docs/32_pe1_4_verification.md) | unit bench with scoreboard, protocol pair on the RTL L1, formal checks (inductive and bounded apart), seeded bugs, audit, regression |
 | [33 PE-1.4 design-space results](docs/33_pe1_4_dse.md) | small-M GEMM, workload proxies, L1 points at two scales, the L1 alone, synthesis, three recommendations for review |
 | [34 PE-1.4 acceptance](docs/34_pe1_4_acceptance.md) | the twenty criteria, the nine requirements, differences from the plan, open items |
+| [35 PE-1.4 architecture review](docs/35_pe1_4_architecture_review.md) | the gaps found by the review of `8e431be`: DMA-IN source controller, transaction and reset safety, memory ordering, channel cost, critical path, physical bandwidth, capacity; the small-M finding; CI status |
+| [36 PE-1.4 acceptance traceability](docs/36_pe1_4_acceptance_traceability.md) | the forty criteria and eighteen seeded-bug categories of the original plan against implementation and evidence; the twenty criteria of docs/29 mapped onto them; proposed waivers |
+| [37 PE-1.4 closure plan](docs/37_pe1_4_closure_plan.md) | owner decisions, mandatory correctness and interface work, evidence the original criteria require, optional optimisation; not approved, not started |
 
 This repository is private.
