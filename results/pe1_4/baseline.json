@@ -1,0 +1,47 @@
+{
+ "tag": "pe1_3-baseline",
+ "baseline_commit": "23bb7d2e5b71578e06ee0361644e1a6efaf0b597",
+ "head": "442f0b650299458dfdc39f222c6b3fa7c2e72e3e",
+ "tags": {
+  "pe0-baseline": "0ef323f9bb40dfaa3c26fea5b1be406af7a636c7",
+  "pe1_1-baseline": "07f34d173175c0389b2055d03cad5f6adfa17518",
+  "pe1_2-baseline": "f5c925f90a55b2917434f6d7b28d44fff5641666",
+  "pe1_3-baseline": "23bb7d2e5b71578e06ee0361644e1a6efaf0b597"
+ },
+ "historical_result_files_changed": [],
+ "imported_files_unchanged": true,
+ "historical_configurations_changed": [],
+ "pe1_3_acceptance": "17 of 17",
+ "files_added": [
+  "config/pe14_candidate.yaml",
+  "config/pe14_dev.yaml",
+  "docs/29_pe1_4_plan.md",
+  "rtl/interfaces/l1_link_monitor.sv",
+  "rtl/l1/l1_bank.v",
+  "rtl/l1/l1_rd.v",
+  "rtl/l1/l1_top.v",
+  "rtl/l1/l1_wr.v",
+  "rtl/l1/l1_xbar.v",
+  "sim/cpp/l1_sim.cpp",
+  "sim/models/l1_sys_traffic.sv",
+  "sim/top/l1_unit_top.sv",
+  "tools/l1_unit.py",
+  "tools/pe1_4_bugs.py",
+  "tools/pe1_4_protocol.py"
+ ],
+ "files_modified": [
+  "CMakeLists.txt",
+  "config/schema.yaml",
+  "model/reference/bidir_contract.py",
+  "rtl/files.f",
+  "rtl/interfaces/files_sim.f",
+  "rtl/matrix_subsystem_top.sv",
+  "sim/cpp/bidir_sim.cpp",
+  "sim/cpp/pe_sim.cpp",
+  "sim/sv/protocol/tb_bidir.sv",
+  "tools/bidir.py",
+  "tools/gen_params.py",
+  "tools/lint.py"
+ ],
+ "preserved": true
+}

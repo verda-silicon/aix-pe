@@ -1,0 +1,5226 @@
+{
+ "note": "the fixed lists of the PE-1.4 experiment stages, written before the stages run (docs/29 section 6). A PROXY is a traffic pattern, not an implemented capability",
+ "planned_upper_bounds": {
+  "S0_unit_grid_runs": 400,
+  "S1_points": 1500,
+  "S2_reduced_runs": 400,
+  "S3_target_runs": 60,
+  "held_out_runs": 40
+ },
+ "S0_unit": {
+  "runs": 400,
+  "grid": [
+   {
+    "point": "centre",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NB1",
+    "NB": 1,
+    "DEPTH": 256,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NB2",
+    "NB": 2,
+    "DEPTH": 128,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NB8",
+    "NB": 8,
+    "DEPTH": 32,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NB16",
+    "NB": 16,
+    "DEPTH": 16,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 1,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB16",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 16,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB32",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 32,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB64",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB8_MASKG8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 8,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WB64_MASKG64",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 64,
+    "MASKG": 64,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "TP0",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "TP0_RLAT2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 2,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RLAT2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 2,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NI1_NO1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 1,
+    "NO": 1,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NI2_NO2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 2,
+    "NO": 2,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NI8_NO8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 8,
+    "NO": 8,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLR1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 1,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLR2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 2,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLR8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 8,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLW1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 1,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLW2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 2,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLW8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 8,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RQ1_WQ1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 1,
+    "WQ": 1,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RQ2_WQ2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 2,
+    "WQ": 2,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RQ8_WQ8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 8,
+    "WQ": 8,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RQ16_WQ16",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 16,
+    "WQ": 16,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RB4",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 4,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RB8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 8,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RB64",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 64,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "RB256",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 256,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WF4",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 4,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WF8",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 8,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WF64",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 64,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "WF256",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 256,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NP2_POL0",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 0,
+    "BND": 16
+   },
+   {
+    "point": "NP2_POL1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NP2_POL2",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 2,
+    "BND": 16
+   },
+   {
+    "point": "NP2_POL3",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 3,
+    "BND": 16
+   },
+   {
+    "point": "NP2_TP0_POL1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 3,
+    "BND": 4
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 3,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NP3_POL3",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 3,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 3,
+    "BND": 16
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "NB": 2,
+    "DEPTH": 128,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 2,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "small_NB2_lanes4",
+    "NB": 2,
+    "DEPTH": 128,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NB1_TP0_lanes4",
+    "NB": 1,
+    "DEPTH": 256,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "NLR8_NLW8_NB4",
+    "NB": 4,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 8,
+    "NO": 8,
+    "NLR": 8,
+    "NLW": 8,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "min",
+    "NB": 1,
+    "DEPTH": 64,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 1,
+    "NO": 1,
+    "NLR": 1,
+    "NLW": 1,
+    "RQ": 1,
+    "WQ": 1,
+    "RB": 2,
+    "WF": 2,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "deep",
+    "NB": 8,
+    "DEPTH": 1024,
+    "WB": 8,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   },
+   {
+    "point": "target_like",
+    "NB": 8,
+    "DEPTH": 512,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16
+   }
+  ],
+  "seeds": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "directed": [
+   "consumer_stalls_500_cycles",
+   "illegal_misaligned_address",
+   "illegal_zero_words_and_range",
+   "legal_twin_of_the_illegal_program",
+   "long_requests",
+   "narrow_runtime_width",
+   "one_request_outstanding",
+   "reset_in_flight_early_1r1w",
+   "reset_in_flight_early_1rw_2ports_lat2",
+   "reset_in_flight_late_1r1w",
+   "reset_in_flight_late_1rw_2ports_lat2",
+   "reset_in_flight_mid_1r1w",
+   "reset_in_flight_mid_1rw_2ports_lat2",
+   "reset_in_flight_twice_1r1w",
+   "reset_in_flight_twice_1rw_2ports_lat2",
+   "same_address_writes_under_contention_1r1w",
+   "same_address_writes_under_contention_1rw",
+   "same_address_writes_under_contention_1rw_2banks",
+   "same_address_writes_under_contention_1rw_3ports",
+   "same_address_writes_under_contention_1rw_static"
+  ],
+  "generator": "SplitMix64, tools/l1_unit.py"
+ },
+ "seeded_bugs": {
+  "rd_window_ignored": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a read is issued although its place in the reorder store is not free",
+   "obligation": "O-1 (a), F1",
+   "grid_points": [
+    "RB4",
+    "NLR8"
+   ],
+   "directed_tests": []
+  },
+  "rd_one_word_too_many": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a read request is answered with one word more than asked",
+   "obligation": "E-1 (a)",
+   "grid_points": [
+    "centre"
+   ],
+   "directed_tests": []
+  },
+  "rd_taken_word_stays": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a word taken on the stream stays valid in the store (duplicate)",
+   "obligation": "E-1 (a), E-2",
+   "grid_points": [
+    "centre"
+   ],
+   "directed_tests": []
+  },
+  "rd_last_word_bytes": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "one byte too many of a partial last word is sent",
+   "obligation": "O-1 (a) (data)",
+   "grid_points": [
+    "centre",
+    "WB64_MASKG64"
+   ],
+   "directed_tests": []
+  },
+  "rd_runtime_limit_ignored": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "the runtime limit of outstanding read requests is ignored",
+   "obligation": "C-4",
+   "grid_points": [],
+   "directed_tests": [
+    "one_request_outstanding"
+   ]
+  },
+  "rd_stale_after_reset": {
+   "file": "rtl/l1/l1_rd.v",
+   "what": "words stored before a reset are offered after it",
+   "obligation": "R-1",
+   "grid_points": [],
+   "directed_tests": [
+    "reset_in_flight_mid_1r1w",
+    "reset_in_flight_twice_1r1w",
+    "reset_in_flight_early_1r1w",
+    "reset_in_flight_late_1r1w"
+   ]
+  },
+  "wr_ack_one_word_early": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "a write request is acknowledged while one word is not yet in the bank",
+   "obligation": "T-1, T-2",
+   "grid_points": [
+    "centre",
+    "TP0"
+   ],
+   "directed_tests": []
+  },
+  "wr_ack_wrong_identifier": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the acknowledgment carries the identifier of another request",
+   "obligation": "I-1, O-3 (a)",
+   "grid_points": [
+    "centre",
+    "RQ8_WQ8"
+   ],
+   "directed_tests": []
+  },
+  "wr_fifo_overflow": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "words are taken although the receive FIFO has no place",
+   "obligation": "C-3",
+   "grid_points": [
+    "WF4",
+    "NLW1"
+   ],
+   "directed_tests": []
+  },
+  "wr_take_without_request": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "words are taken that no accepted request expects",
+   "obligation": "C-3, O-2",
+   "grid_points": [
+    "centre",
+    "NP2_POL1"
+   ],
+   "directed_tests": []
+  },
+  "wr_partial_word_mask": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "a partial last word is written whole",
+   "obligation": "C-2",
+   "grid_points": [
+    "centre",
+    "WB16"
+   ],
+   "directed_tests": []
+  },
+  "wr_address_of_word": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the words of one cycle are written to one address",
+   "obligation": "C-2",
+   "grid_points": [
+    "centre"
+   ],
+   "directed_tests": []
+  },
+  "wr_runtime_limit_ignored": {
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the runtime limit of outstanding write requests is ignored",
+   "obligation": "C-4",
+   "grid_points": [],
+   "directed_tests": [
+    "one_request_outstanding"
+   ]
+  },
+  "xbar_write_order": {
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "two words of one channel for one bank are written lowest lane first instead of oldest first",
+   "obligation": "C-2 (stream order)",
+   "grid_points": [],
+   "directed_tests": [
+    "same_address_writes_under_contention_1rw",
+    "same_address_writes_under_contention_1rw_2banks",
+    "same_address_writes_under_contention_1rw_static",
+    "same_address_writes_under_contention_1rw_3ports"
+   ]
+  },
+  "xbar_single_port_two_accesses": {
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "a single-port bank is read and written in one cycle",
+   "obligation": "MO, F7",
+   "grid_points": [
+    "TP0",
+    "NP2_TP0_POL1"
+   ],
+   "directed_tests": []
+  },
+  "xbar_response_tag_stage": {
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "with read latency 2 a response carries the tag of the following grant",
+   "obligation": "O-1 (a)",
+   "grid_points": [
+    "RLAT2",
+    "TP0_RLAT2"
+   ],
+   "directed_tests": []
+  }
+ },
+ "protocol": {
+  "points": {
+   "l1_8_banks_1r1w": {
+    "L1": 1,
+    "L1NB": 8,
+    "L1DEPTH": 1024,
+    "L1NP": 1
+   },
+   "l1_4_banks_1rw_latency_2": {
+    "L1": 1,
+    "L1NB": 4,
+    "L1DEPTH": 2048,
+    "L1NP": 1,
+    "L1TP": 0,
+    "L1RLAT": 2
+   },
+   "l1_2_banks_1rw_two_ports_r3": {
+    "L1": 1,
+    "L1NB": 2,
+    "L1DEPTH": 4096,
+    "L1NP": 2,
+    "L1TP": 0,
+    "L1POL": 3,
+    "L1BND": 8
+   },
+   "l1_16_banks_narrow_buffers_tagged_read_out": {
+    "L1": 1,
+    "L1NB": 16,
+    "L1DEPTH": 512,
+    "L1NP": 1,
+    "L1RB": 4,
+    "L1WF": 4,
+    "L1RQ": 2,
+    "L1WQ": 2,
+    "DOISS": 1,
+    "DOEGQ": 8
+   },
+   "l1_2_lanes": {
+    "L1": 1,
+    "L1NB": 8,
+    "L1DEPTH": 1024,
+    "L1NP": 1,
+    "L1NLR": 2,
+    "L1NLW": 2,
+    "L1RB": 8,
+    "L1WF": 8
+   }
+  },
+  "scenarios": "the 20 scenarios of tools/bidir.py (PE-1.3), unchanged stimuli"
+ },
+ "S1_screen": {
+  "points": 910,
+  "centre": {
+   "NB": 8,
+   "DEPTH": 1024,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16
+  },
+  "families": [
+   "gemm_stream",
+   "small_m1_fresh",
+   "small_m4_fresh",
+   "small_m16_fresh",
+   "small_m1_resident",
+   "small_m4_resident",
+   "small_m16_resident",
+   "small_m4_fresh@140",
+   "small_m4_resident@140",
+   "proxy_grouped_expert",
+   "proxy_weight_resident_ffn",
+   "proxy_attention_like",
+   "short_descriptors",
+   "one_bank"
+  ],
+  "hardware_points": [
+   {
+    "factor": "centre",
+    "point": "centre",
+    "hardware": {},
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "banks",
+    "point": "1 banks",
+    "hardware": {
+     "NB": 1,
+     "DEPTH": 8192
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "banks",
+    "point": "2 banks",
+    "hardware": {
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "banks",
+    "point": "4 banks",
+    "hardware": {
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "banks",
+    "point": "16 banks",
+    "hardware": {
+     "NB": 16,
+     "DEPTH": 512
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "hardware": {
+     "TP": 0
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "read latency",
+    "point": "latency 2",
+    "hardware": {
+     "RLAT": 2
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes",
+    "point": "1 lanes",
+    "hardware": {
+     "NLR": 1,
+     "NLW": 1
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes",
+    "point": "2 lanes",
+    "hardware": {
+     "NLR": 2,
+     "NLW": 2
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes",
+    "point": "8 lanes",
+    "hardware": {
+     "NLR": 8,
+     "NLW": 8
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "link width",
+    "point": "1 word(s) per cycle",
+    "hardware": {},
+    "port0": {
+     "iw": 1,
+     "ew": 1
+    },
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "link width",
+    "point": "2 word(s) per cycle",
+    "hardware": {},
+    "port0": {
+     "iw": 2,
+     "ew": 2
+    },
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "link width",
+    "point": "8 words per cycle, 8 lanes",
+    "hardware": {
+     "NI": 8,
+     "NO": 8,
+     "NLR": 8,
+     "NLW": 8
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store",
+    "point": "4 words",
+    "hardware": {
+     "RB": 4
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store",
+    "point": "8 words",
+    "hardware": {
+     "RB": 8
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store",
+    "point": "32 words",
+    "hardware": {
+     "RB": 32
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store",
+    "point": "64 words",
+    "hardware": {
+     "RB": 64
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO",
+    "point": "4 words",
+    "hardware": {
+     "WF": 4
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO",
+    "point": "8 words",
+    "hardware": {
+     "WF": 8
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO",
+    "point": "32 words",
+    "hardware": {
+     "WF": 32
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO",
+    "point": "64 words",
+    "hardware": {
+     "WF": 64
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "outstanding requests",
+    "point": "1 per direction",
+    "hardware": {
+     "RQ": 1,
+     "WQ": 1
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "outstanding requests",
+    "point": "2 per direction",
+    "hardware": {
+     "RQ": 2,
+     "WQ": 2
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "outstanding requests",
+    "point": "8 per direction",
+    "hardware": {
+     "RQ": 8,
+     "WQ": 8
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "ports",
+    "point": "one port",
+    "hardware": {
+     "NP": 1
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "link behaviour",
+    "point": "gated 8 of 32",
+    "hardware": {},
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "link behaviour",
+    "point": "random 50%",
+    "hardware": {},
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "system port traffic",
+    "point": "long reads, short writes",
+    "hardware": {},
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "system port traffic",
+    "point": "one bank",
+    "hardware": {},
+    "port0": {},
+    "link": "always",
+    "system_traffic": "one_bank"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R1 round robin",
+    "hardware": {
+     "POL": 1,
+     "TP": 1
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R2 static, PE first",
+    "hardware": {
+     "POL": 2,
+     "TP": 1
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R3 PE first, bound 4",
+    "hardware": {
+     "POL": 3,
+     "BND": 4,
+     "TP": 1
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R3 PE first, bound 16",
+    "hardware": {
+     "POL": 3,
+     "BND": 16,
+     "TP": 1
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R1 round robin",
+    "hardware": {
+     "POL": 1,
+     "TP": 0
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R2 static, PE first",
+    "hardware": {
+     "POL": 2,
+     "TP": 0
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R3 PE first, bound 4",
+    "hardware": {
+     "POL": 3,
+     "BND": 4,
+     "TP": 0
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "arbitration x system traffic",
+    "point": "R3 PE first, bound 16",
+    "hardware": {
+     "POL": 3,
+     "BND": 16,
+     "TP": 0
+    },
+    "port0": {
+     "pr": 0,
+     "pw": 0
+    },
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 1 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 1,
+     "DEPTH": 8192
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 2 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 4 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 16,
+     "DEPTH": 512
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1R1W, 1 banks",
+    "hardware": {
+     "TP": 1,
+     "NB": 1,
+     "DEPTH": 8192
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1R1W, 2 banks",
+    "hardware": {
+     "TP": 1,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1RW, 2 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1RW, 4 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1RW, 8 banks",
+    "hardware": {
+     "TP": 0,
+     "NB": 8,
+     "DEPTH": 1024
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1R1W, 2 banks",
+    "hardware": {
+     "TP": 1,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1R1W, 4 banks",
+    "hardware": {
+     "TP": 1,
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "port organisation x system traffic",
+    "point": "1R1W, 8 banks",
+    "hardware": {
+     "TP": 1,
+     "NB": 8,
+     "DEPTH": 1024
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": "long"
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "4 words, gated 8 of 32",
+    "hardware": {
+     "RB": 4
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "4 words, random 50%",
+    "hardware": {
+     "RB": 4
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "8 words, gated 8 of 32",
+    "hardware": {
+     "RB": 8
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "8 words, random 50%",
+    "hardware": {
+     "RB": 8
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "32 words, gated 8 of 32",
+    "hardware": {
+     "RB": 32
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "reorder store x link behaviour",
+    "point": "32 words, random 50%",
+    "hardware": {
+     "RB": 32
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "4 words, gated 8 of 32",
+    "hardware": {
+     "WF": 4
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "4 words, random 50%",
+    "hardware": {
+     "WF": 4
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "8 words, gated 8 of 32",
+    "hardware": {
+     "WF": 8
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "8 words, random 50%",
+    "hardware": {
+     "WF": 8
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "32 words, gated 8 of 32",
+    "hardware": {
+     "WF": 32
+    },
+    "port0": {},
+    "link": "gated 8 of 32",
+    "system_traffic": null
+   },
+   {
+    "factor": "receive FIFO x link behaviour",
+    "point": "32 words, random 50%",
+    "hardware": {
+     "WF": 32
+    },
+    "port0": {},
+    "link": "random 50%",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes x banks",
+    "point": "4 lanes, 2 banks",
+    "hardware": {
+     "NLR": 4,
+     "NLW": 4,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes x banks",
+    "point": "4 lanes, 4 banks",
+    "hardware": {
+     "NLR": 4,
+     "NLW": 4,
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes x banks",
+    "point": "8 lanes, 2 banks",
+    "hardware": {
+     "NLR": 8,
+     "NLW": 8,
+     "NB": 2,
+     "DEPTH": 4096
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   },
+   {
+    "factor": "lanes x banks",
+    "point": "8 lanes, 4 banks",
+    "hardware": {
+     "NLR": 8,
+     "NLW": 8,
+     "NB": 4,
+     "DEPTH": 2048
+    },
+    "port0": {},
+    "link": "always",
+    "system_traffic": null
+   }
+  ]
+ },
+ "workloads": {
+  "t64_m1_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 1,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 1 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1400,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 1,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m1_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 1,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 1 x 128 x 64, the 128 x 64 operand resident, a new 1 x 128 operand per tile",
+   "specification": {
+    "seed": 1420,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 1,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m2_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 2,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 2 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1401,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 2,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m2_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 2,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 2 x 128 x 64, the 128 x 64 operand resident, a new 2 x 128 operand per tile",
+   "specification": {
+    "seed": 1421,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 2,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m4_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 4,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 4 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1402,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m4_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 4,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 4 x 128 x 64, the 128 x 64 operand resident, a new 4 x 128 operand per tile",
+   "specification": {
+    "seed": 1422,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m8_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 8,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 8 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1403,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 8,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m8_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 8,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 8 x 128 x 64, the 128 x 64 operand resident, a new 8 x 128 operand per tile",
+   "specification": {
+    "seed": 1423,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 8,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m16_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 16,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 16 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1404,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 16,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m16_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 16,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 16 x 128 x 64, the 128 x 64 operand resident, a new 16 x 128 operand per tile",
+   "specification": {
+    "seed": 1424,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 16,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m32_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 32,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 32 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1405,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 32,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m32_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 32,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 32 x 128 x 64, the 128 x 64 operand resident, a new 32 x 128 operand per tile",
+   "specification": {
+    "seed": 1425,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 32,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m64_fresh": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 64,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 64 x 128 x 64, every operand new per tile",
+   "specification": {
+    "seed": 1406,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 64,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m64_resident": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 64,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64: 12 FULL tiles of 64 x 128 x 64, the 128 x 64 operand resident, a new 64 x 128 operand per tile",
+   "specification": {
+    "seed": 1426,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 64,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_proxy_grouped_expert": {
+   "set": "W-P",
+   "scale": "t64",
+   "proxy": "grouped expert GEMM",
+   "m": 4,
+   "residency": "one K x N block per group",
+   "held_out": false,
+   "what": "64x64 PROXY grouped expert GEMM: five 128 x 64 operand blocks in turn, three tiles of 4 x 128 x 64 with a new 4 x 128 operand on each block",
+   "specification": {
+    "seed": 1440,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 3,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_proxy_weight_resident_ffn": {
+   "set": "W-P",
+   "scale": "t64",
+   "proxy": "weight-resident FFN",
+   "m": 4,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "64x64 PROXY weight-resident FFN: two 128 x 64 operand blocks, each loaded once and used by eight tiles of 4 x 128 x 64 with a new 4 x 128 operand per tile",
+   "specification": {
+    "seed": 1441,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 8,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 8,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_proxy_attention_like": {
+   "set": "W-P",
+   "scale": "t64",
+   "proxy": "attention-like",
+   "m": 4,
+   "residency": "resident M x K operand",
+   "held_out": false,
+   "what": "64x64 PROXY attention-like: the 4 x 128 operand resident, a new 128 x 64 operand per tile from L1 (12 tiles)",
+   "specification": {
+    "seed": 1442,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 12,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "act",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m1_fresh": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 1,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 1 x 32 x 16, every operand new per tile",
+   "specification": {
+    "seed": 1400,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 1,
+         "k": 32,
+         "n": 16,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m1_resident": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 1,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 1 x 32 x 16, the 32 x 16 operand resident, a new 1 x 32 operand per tile",
+   "specification": {
+    "seed": 1420,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 1,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m2_fresh": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 2,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 2 x 32 x 16, every operand new per tile",
+   "specification": {
+    "seed": 1401,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m2_resident": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 2,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 2 x 32 x 16, the 32 x 16 operand resident, a new 2 x 32 operand per tile",
+   "specification": {
+    "seed": 1421,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m4_fresh": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 4,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 4 x 32 x 16, every operand new per tile",
+   "specification": {
+    "seed": 1402,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m4_resident": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 4,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 4 x 32 x 16, the 32 x 16 operand resident, a new 4 x 32 operand per tile",
+   "specification": {
+    "seed": 1422,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m8_fresh": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 8,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 8 x 32 x 16, every operand new per tile",
+   "specification": {
+    "seed": 1403,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 8,
+         "k": 32,
+         "n": 16,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m8_resident": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 8,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 8 x 32 x 16, the 32 x 16 operand resident, a new 8 x 32 operand per tile",
+   "specification": {
+    "seed": 1423,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 8,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m16_fresh": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 16,
+   "residency": "fresh",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 16 x 32 x 16, every operand new per tile",
+   "specification": {
+    "seed": 1404,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 16,
+         "k": 32,
+         "n": 16,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m16_resident": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 16,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16: 16 FULL tiles of 16 x 32 x 16, the 32 x 16 operand resident, a new 16 x 32 operand per tile",
+   "specification": {
+    "seed": 1424,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 16,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_proxy_grouped_expert": {
+   "set": "W-P",
+   "scale": "r16",
+   "proxy": "grouped expert GEMM",
+   "m": 4,
+   "residency": "one K x N block per group",
+   "held_out": false,
+   "what": "16x16 PROXY grouped expert GEMM: five 32 x 16 operand blocks in turn, three tiles of 4 x 32 x 16 with a new 4 x 32 operand on each block",
+   "specification": {
+    "seed": 1440,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 3,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 3,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_proxy_weight_resident_ffn": {
+   "set": "W-P",
+   "scale": "r16",
+   "proxy": "weight-resident FFN",
+   "m": 4,
+   "residency": "resident K x N operand",
+   "held_out": false,
+   "what": "16x16 PROXY weight-resident FFN: two 32 x 16 operand blocks, each loaded once and used by eight tiles of 4 x 32 x 16 with a new 4 x 32 operand per tile",
+   "specification": {
+    "seed": 1441,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 8,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 8,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_proxy_attention_like": {
+   "set": "W-P",
+   "scale": "r16",
+   "proxy": "attention-like",
+   "m": 4,
+   "residency": "resident M x K operand",
+   "held_out": false,
+   "what": "16x16 PROXY attention-like: the 4 x 32 operand resident, a new 32 x 16 operand per tile from L1 (16 tiles)",
+   "specification": {
+    "seed": 1442,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 16,
+         "m": 4,
+         "k": 32,
+         "n": 16,
+         "res": "act",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m4_fresh_heldout": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 4,
+   "residency": "fresh",
+   "held_out": true,
+   "what": "64x64 held out: ten FULL tiles of 4 x 128 x 64, fresh, another seed",
+   "specification": {
+    "seed": 9401,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 10,
+         "m": 4,
+         "k": 128,
+         "n": 64,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_m24_resident_heldout": {
+   "set": "W-M",
+   "scale": "t64",
+   "proxy": null,
+   "m": 24,
+   "residency": "resident K x N operand",
+   "held_out": true,
+   "what": "64x64 held out: ten FULL tiles of 24 x 96 x 48, resident K x N operand",
+   "specification": {
+    "seed": 9402,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 10,
+         "m": 24,
+         "k": 96,
+         "n": 48,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m3_fresh_heldout": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 3,
+   "residency": "fresh",
+   "held_out": true,
+   "what": "16x16 held out: fourteen FULL tiles of 3 x 24 x 12, fresh",
+   "specification": {
+    "seed": 9403,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 14,
+         "m": 3,
+         "k": 24,
+         "n": 12,
+         "res": "fresh",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_m6_resident_heldout": {
+   "set": "W-M",
+   "scale": "r16",
+   "proxy": null,
+   "m": 6,
+   "residency": "resident K x N operand",
+   "held_out": true,
+   "what": "16x16 held out: fourteen FULL tiles of 6 x 32 x 16, resident K x N operand",
+   "specification": {
+    "seed": 9404,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 14,
+         "m": 6,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "r16_proxy_grouped_expert_heldout": {
+   "set": "W-P",
+   "scale": "r16",
+   "proxy": "grouped expert GEMM",
+   "m": 2,
+   "residency": "one K x N block per group",
+   "held_out": true,
+   "what": "16x16 held out PROXY grouped expert GEMM: seven operand blocks, two tiles of 2 x 32 x 16 each",
+   "specification": {
+    "seed": 9405,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        },
+        {
+         "count": 2,
+         "m": 2,
+         "k": 32,
+         "n": 16,
+         "res": "weight",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "t64_proxy_attention_like_heldout": {
+   "set": "W-P",
+   "scale": "t64",
+   "proxy": "attention-like",
+   "m": 2,
+   "residency": "resident M x K operand",
+   "held_out": true,
+   "what": "64x64 held out PROXY attention-like: the 2 x 128 operand resident, a new 128 x 64 operand per tile",
+   "specification": {
+    "seed": 9406,
+    "kind": "gauss",
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "count": 10,
+         "m": 2,
+         "k": 128,
+         "n": 64,
+         "res": "act",
+         "arr": 0
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "l1_centre": {
+  "L1": 1,
+  "L1NB": 8,
+  "L1DEPTH": 4096,
+  "L1MASKG": 1,
+  "L1TP": 1,
+  "L1RLAT": 1,
+  "L1NP": 2,
+  "L1NLR": 4,
+  "L1NLW": 4,
+  "L1RQ": 4,
+  "L1WQ": 4,
+  "L1RB": 16,
+  "L1WF": 16,
+  "L1POL": 1,
+  "L1BND": 16
+ },
+ "l1_hardware_points": {
+  "8 banks 1R1W (centre)": {},
+  "8 banks 1RW": {
+   "L1TP": 0
+  },
+  "4 banks 1RW": {
+   "L1TP": 0,
+   "L1NB": 4,
+   "L1DEPTH": 8192
+  },
+  "2 banks 1R1W": {
+   "L1NB": 2,
+   "L1DEPTH": 16384
+  },
+  "8 banks 1R1W, read latency 2": {
+   "L1RLAT": 2
+  },
+  "8 banks 1R1W, 2 lanes": {
+   "L1NLR": 2,
+   "L1NLW": 2
+  },
+  "8 banks 1R1W, 4-word buffers, 1 outstanding": {
+   "L1RB": 4,
+   "L1WF": 4,
+   "L1RQ": 1,
+   "L1WQ": 1
+  },
+  "8 banks 1RW, R3 bound 8": {
+   "L1TP": 0,
+   "L1POL": 3,
+   "L1BND": 8
+  }
+ },
+ "stages": {
+  "reduced": [
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_fresh_post_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_fresh_post_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_fresh_post_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_split_post2_b4_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_split_post2_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_split_post2_b4_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_split_post2_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_split_post2_b4_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_split_post2_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_irregular_red_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_irregular_red_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_irregular_red_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_chain_b4_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_chain_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_chain_b4_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_chain_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_chain_b4_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r8_chain_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b8_w3_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b8_w3",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b8_w3_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b8_w3",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b8_w3_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b8_w3",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b4_w3_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b4_w3",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b4_w3_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b4_w3",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_b4_w3_pe1_3_base_export_tiles_TP0",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "r16_b4_w3",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_rows_partial_model",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_fresh_post_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {
+     "export": "rows",
+     "partial": 3
+    }
+   },
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_rows_partial_c",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_fresh_post_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows",
+     "partial": 3
+    }
+   },
+   {
+    "id": "r4_r8_fresh_post_b4_pe1_3_base_export_rows_partial_TP0",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_fresh_post_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "export": "rows",
+     "partial": 3
+    }
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_rows_partial_model",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_irregular_red_b4",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {
+     "export": "rows",
+     "partial": 5
+    }
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_rows_partial_c",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_irregular_red_b4",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows",
+     "partial": 5
+    }
+   },
+   {
+    "id": "r4_r8_irregular_red_b4_pe1_3_base_export_rows_partial_TP0",
+    "experiment": "pe1_3_base_export_rows_partial",
+    "base": "r8_irregular_red_b4",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "export": "rows",
+     "partial": 5
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m1_resident_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m1_resident",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_fresh_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_fresh",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m2_resident_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m2_resident",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_fresh_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_fresh",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m8_resident_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m8_resident",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_DEPTH16384_NB2",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_RLAT2",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_RB4_RQ1_WF4_WQ1",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_m16_resident_small_m_BND8_POL3_TP0",
+    "experiment": "small_m",
+    "base": "r16_m16_resident",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_c",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_DEPTH8192_NB4_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_DEPTH16384_NB2",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_RLAT2",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_NLR2_NLW2",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_RB4_RQ1_WF4_WQ1",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_BND8_POL3_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_system_port_traffic_DEPTH8192_NB4_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "4 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_system_port_traffic_BND8_POL3_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_c",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_DEPTH8192_NB4_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_DEPTH16384_NB2",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_RLAT2",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_NLR2_NLW2",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_RB4_RQ1_WF4_WQ1",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_BND8_POL3_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_with_system_port_traffic_DEPTH8192_NB4_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "4 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_weight_resident_ffn_proxy_with_system_port_traffic_BND8_POL3_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_c",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_DEPTH8192_NB4_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_DEPTH16384_NB2",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "2 banks 1R1W",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_RLAT2",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1R1W, read latency 2",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_NLR2_NLW2",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_RB4_RQ1_WF4_WQ1",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1R1W, 4-word buffers, 1 outstanding",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_BND8_POL3_TP0",
+    "experiment": "proxy",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {}
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_with_system_port_traffic_DEPTH8192_NB4_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_attention_like",
+    "hardware": "4 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_attention_like_proxy_with_system_port_traffic_BND8_POL3_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "r16_proxy_attention_like",
+    "hardware": "8 banks 1RW, R3 bound 8",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_export_rows_c",
+    "experiment": "export_rows",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows"
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_with_system_port_traffic_c",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m1_fresh_small_m_with_system_port_traffic_TP0",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m1_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_fresh_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_fresh_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_fresh_export_rows_c",
+    "experiment": "export_rows",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows"
+    }
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_with_system_port_traffic_c",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_fresh_small_m_with_system_port_traffic_TP0",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m4_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m16_fresh_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m16_fresh_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m16_fresh_export_rows_c",
+    "experiment": "export_rows",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows"
+    }
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_with_system_port_traffic_c",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m16_fresh_small_m_with_system_port_traffic_TP0",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m16_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_resident_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_resident_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_resident_export_rows_c",
+    "experiment": "export_rows",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows"
+    }
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_with_system_port_traffic_c",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_m4_resident_small_m_with_system_port_traffic_TP0",
+    "experiment": "small_m_with_system_port_traffic",
+    "base": "r16_m4_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_export_rows_c",
+    "experiment": "export_rows",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "export": "rows"
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_heavy_system_port_traffic_c",
+    "experiment": "proxy_with_heavy_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   },
+   {
+    "id": "r4_r16_proxy_grouped_expert_proxy_with_heavy_system_port_traffic_TP0",
+    "experiment": "proxy_with_heavy_system_port_traffic",
+    "base": "r16_proxy_grouped_expert",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 0
+     }
+    }
+   }
+  ],
+  "target": [
+   {
+    "id": "t4_t64_m1_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m1_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m1_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m1_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m1_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m1_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m1_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m1_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m2_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m2_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m2_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m2_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m2_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m2_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m2_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m2_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m4_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m4_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m4_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m8_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m8_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m8_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m8_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m8_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m8_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m8_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m8_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m16_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m16_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m16_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m16_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m16_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m16_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m16_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m16_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m32_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m32_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m32_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m32_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m32_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m32_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m32_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m32_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_fresh_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m64_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_fresh_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m64_fresh",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_resident_small_m_c",
+    "experiment": "small_m",
+    "base": "t64_m64_resident",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_resident_small_m_TP0",
+    "experiment": "small_m",
+    "base": "t64_m64_resident",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_grouped_expert_proxy_c",
+    "experiment": "proxy",
+    "base": "t64_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_grouped_expert_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_grouped_expert",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_proxy_grouped_expert_proxy_TP0",
+    "experiment": "proxy",
+    "base": "t64_proxy_grouped_expert",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_grouped_expert_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_grouped_expert",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_proxy_weight_resident_ffn_proxy_c",
+    "experiment": "proxy",
+    "base": "t64_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_weight_resident_ffn_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_proxy_weight_resident_ffn_proxy_TP0",
+    "experiment": "proxy",
+    "base": "t64_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_weight_resident_ffn_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_weight_resident_ffn",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_proxy_attention_like_proxy_c",
+    "experiment": "proxy",
+    "base": "t64_proxy_attention_like",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_attention_like_proxy_with_system_port_traffic_c",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_attention_like",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_proxy_attention_like_proxy_TP0",
+    "experiment": "proxy",
+    "base": "t64_proxy_attention_like",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_proxy_attention_like_proxy_with_system_port_traffic_TP0",
+    "experiment": "proxy_with_system_port_traffic",
+    "base": "t64_proxy_attention_like",
+    "hardware": "8 banks 1RW",
+    "kw": {
+     "opts": {
+      "l1s": 1,
+      "l1srlen": 96,
+      "l1swlen": 8,
+      "l1sgap": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_fresh_post2_b8_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "t64_fresh_post2_b8",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_fresh_post2_b8_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "t64_fresh_post2_b8",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_split_post_b8_pe1_3_base_export_tiles_model",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "t64_split_post_b8",
+    "hardware": "behavioural L1 model (PE-1.3)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_split_post_b8_pe1_3_base_export_tiles_c",
+    "experiment": "pe1_3_base_export_tiles",
+    "base": "t64_split_post_b8",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "t64_m4_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "t64_m4_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m4_fresh_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "t64_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "t4_t64_m4_fresh_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "t64_m4_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   },
+   {
+    "id": "t4_t64_m64_fresh_small_m_DEPTH8192_NB4_TP0",
+    "experiment": "small_m",
+    "base": "t64_m64_fresh",
+    "hardware": "4 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_fresh_small_m_NLR2_NLW2",
+    "experiment": "small_m",
+    "base": "t64_m64_fresh",
+    "hardware": "8 banks 1R1W, 2 lanes",
+    "kw": {}
+   },
+   {
+    "id": "t4_t64_m64_fresh_link_width_1_c",
+    "experiment": "link_width_1",
+    "base": "t64_m64_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 1,
+      "l1iw": 1,
+      "l1ew": 1
+     }
+    }
+   },
+   {
+    "id": "t4_t64_m64_fresh_link_width_2_c",
+    "experiment": "link_width_2",
+    "base": "t64_m64_fresh",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {
+     "opts": {
+      "lkpw": 2,
+      "l1iw": 2,
+      "l1ew": 2
+     }
+    }
+   }
+  ],
+  "heldout": [
+   {
+    "id": "h4_t64_m4_fresh_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "t64_m4_fresh_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_t64_m4_fresh_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "t64_m4_fresh_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "h4_t64_m24_resident_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "t64_m24_resident_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_t64_m24_resident_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "t64_m24_resident_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_m3_fresh_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "r16_m3_fresh_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_m3_fresh_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "r16_m3_fresh_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_m6_resident_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "r16_m6_resident_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_m6_resident_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "r16_m6_resident_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_proxy_grouped_expert_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "r16_proxy_grouped_expert_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_r16_proxy_grouped_expert_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "r16_proxy_grouped_expert_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   },
+   {
+    "id": "h4_t64_proxy_attention_like_heldout_held_out_c",
+    "experiment": "held_out",
+    "base": "t64_proxy_attention_like_heldout",
+    "hardware": "8 banks 1R1W (centre)",
+    "kw": {}
+   },
+   {
+    "id": "h4_t64_proxy_attention_like_heldout_held_out_TP0",
+    "experiment": "held_out",
+    "base": "t64_proxy_attention_like_heldout",
+    "hardware": "8 banks 1RW",
+    "kw": {}
+   }
+  ]
+ },
+ "sources": {
+  "tools/pe1_4_dse.py": "bfcb064a2f2503e9",
+  "tools/pe1_4_wl.py": "760b857e02d8f378",
+  "tools/l1_unit.py": "42815bd4e83c7d5b",
+  "tools/pe1_4_bugs.py": "e68b0d867efb9332",
+  "tools/pe1_4_protocol.py": "915b37b7919c6bbb",
+  "sim/cpp/l1_sim.cpp": "d45402a0b437f5fc",
+  "rtl/l1/l1_top.v": "fb8123092c3fb97f",
+  "rtl/l1/l1_rd.v": "78fd90e40cd6dcc0",
+  "rtl/l1/l1_wr.v": "1215f4385cfe709c",
+  "rtl/l1/l1_xbar.v": "3a11d2a94639c080",
+  "rtl/l1/l1_bank.v": "dbdef516ad1edd98"
+ },
+ "counts": {
+  "S0": 400,
+  "S0_directed": 20,
+  "S1": 910,
+  "reduced": 165,
+  "target": 52,
+  "heldout": 12
+ }
+}
