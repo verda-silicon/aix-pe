@@ -553,6 +553,45 @@ GEN.update({"pe13_" + k: _pe13(k) for k in ("acceptance", "pareto", "miter", "un
                                              "heldout_runs", "synth_engine", "synth_fifo", "synth_arbiter", "synth_interconnect", "synth_integrated", "paths", "formal_miter", "formal_dmao", "formal_rarb", "bugs", "regression", "pe1_2_again", "traces", "findings")})      # PE-1.3: tables of docs/24 to docs/28
 
 
+_PE14 = {}
+
+
+def _pe14(key):
+    def f():
+        if not _PE14:
+            import pe1_4_report as RP
+            _PE14.update(RP.sections())
+        return _PE14[key]
+    return f
+
+
+GEN.update({"pe14_" + k: _pe14(k) for k in ("acceptance", "counts", "findings", "unit_grid", "unit_values", "unit_directed", "bugs", "protocol", "formal_xbar", "formal_rd", "formal_wr", "formal_arb", "formal_top", "model_rtl", "screen_centre",
+                                             "screen_factors", "screen_latency", "reduced_hw", "reduced_factors", "target_small_m", "target_proxy", "target_hw", "target_failed", "heldout", "synth_rd", "synth_wr", "synth_xbar", "synth_top",
+                                             "synth_arb", "synth_integrated", "audit", "regression", "earlier")})
+
+
+def _l1port():
+    return yaml.safe_load(open(os.path.join(ROOT, "spec", "l1_port.yaml")))
+
+
+def pe14_channels():
+    return table(["channel", "class", "direction", "signals (per port)", "rules of contract version 1", "meaning"], [(f"`{c['name']}`", c["class"], c["direction"], f"`{c['signals']}`", ", ".join(c["rules"]) or "-", c["doc"]) for c in _l1port()["channels"]])
+
+
+def pe14_parameters():
+    return table(["parameter of `l1_top`", "parameter of the subsystem top", "meaning", "runtime limit"], [(f"`{c['name']}`", f"`{c['top']}`", c["doc"], f"`{c['runtime']}`" if c["runtime"] != "-" else "-") for c in _l1port()["parameters"]])
+
+
+def pe14_obligations():
+    d = _l1port()
+    out = table(["id", "proposed clause (PE-R0)", "obligation on the L1", "how the RTL meets it", "observed by"], [(c["id"], c["clause"], c["text"] + (" **Difference from the proposal:** " + c["difference_from_the_proposal"] if c.get("difference_from_the_proposal") else ""),
+                                                                                                                c["how"], c["observed_by"]) for c in d["obligations"]])
+    return out + "\n\nOpen (not decided; what the RTL does today):\n\n" + table(["id", "proposed clause", "subject", "today"], [(c["id"], c["clause"], c["text"], c["today"]) for c in d["open_items"]])
+
+
+GEN.update(pe14_channels=pe14_channels, pe14_parameters=pe14_parameters, pe14_obligations=pe14_obligations)
+
+
 def pe13_descriptor():
     d = yaml.safe_load(open(os.path.join(ROOT, "spec", "dma_descriptor_v2.yaml")))
     out = table(["field", "bits", "status", "RTL port (direction 0 | 1)", "meaning"], [(f"`{f['name']}`", f"{f['lsb'] + f['width'] - 1}:{f['lsb']}", f["status"], f"`{f['port']}`" if "port" in f else "-", f["doc"]) for f in d["fields"]])

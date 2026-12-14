@@ -1,0 +1,13 @@
+{
+ "verified": true,
+ "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+ "output": [
+  "L1 unit bench: 24 of 24 runs pass on 8 hardware points (scoreboard, monitors, limits, final image = model = reference); directed: 0 of 0",
+  "   stimuli and cycle counts identical to the record: True (24 runs)",
+  "40 protocol runs (2 hardware points, 20 scenarios): 40 pass, C++ and SV logs identical in 40",
+  "   protocol logs identical to the record: True (40 runs)",
+  "reduced: 12 runs on 2 hardware points, 12 pass, in 84 s",
+  "   cycle counts identical to the record: True"
+ ],
+ "note": "tools/pe1_4.py quick: the L1 unit bench with its stimuli and cycle counts compared with the committed record, the protocol pair on the RTL L1 with its logs compared with the committed record, and a subset of the reduced-scale stage with its cycle counts compared with the committed record"
+}

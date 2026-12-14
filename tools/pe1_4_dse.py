@@ -30,6 +30,8 @@ HPOINTS = {
     "8 banks 1RW, R3 bound 8": dict(L1TP=0, L1POL=3, L1BND=8),
 }
 CENTRE, SP = "8 banks 1R1W (centre)", "8 banks 1RW"
+BIG = "8 banks 1R1W, 8,192 words per bank"      # added after the first results (see experiments("target_added")); not one of the eight planned L1 points
+ADDED_HP = {BIG: dict(L1DEPTH=8192)}
 TARGET_HP = [CENTRE, SP, "4 banks 1RW", "8 banks 1R1W, 2 lanes"]
 MODEL = "behavioural L1 model (PE-1.3)"      # not an L1 hardware point: the reference the PE-1.3 results were obtained with
 PE13_REDUCED = ["r8_fresh_post_b4", "r8_split_post2_b4", "r8_irregular_red_b4", "r8_chain_b4", "r16_b8_w3", "r16_b4_w3"]
@@ -94,12 +96,18 @@ def experiments(stage):
                 L.append(X(stage, "small_m", b, hp, "small-M GEMM at the validation target, one read-out per tile"))
             L.append(X(stage, "link_width_1", b, CENTRE, "both links 1 word (64 bytes) per cycle", opts=dict(lkpw=1, l1iw=1, l1ew=1)))
             L.append(X(stage, "link_width_2", b, CENTRE, "both links 2 words (128 bytes) per cycle", opts=dict(lkpw=2, l1iw=2, l1ew=2)))
+    elif stage == "target_added":
+        # ADDED AFTER THE FIRST RESULTS (not in the manifest written before the stages): the PE-1.3 base t64_split_post_b8 uses 1,179,648 bytes of L1; the centre's lower
+        # half is 1,048,576, so the planned run on the centre could not be derived (it stays in target.csv as it came out). The same comparison on an L1 of twice the depth:
+        for b in PE13_TARGET:
+            for hp in (MODEL, BIG):
+                L.append(X(stage, "pe1_3_base_export_tiles", b, hp, "a PE-1.3 target base, one read-out per tile; L1 of 8,192 words per bank (4 MiB)"))
     elif stage == "heldout":
         for b in [n for n, s in SPECS.items() if s["held_out"]]:
             for hp in (CENTRE, SP):
                 L.append(X(stage, "held_out", b, hp, "held out: another seed or shape, run once"))
     for x in L:
-        hw = {} if x["hardware"] == MODEL else HPOINTS[x["hardware"]]
+        hw = {} if x["hardware"] == MODEL else {**HPOINTS, **ADDED_HP}[x["hardware"]]
         tag = "model" if x["hardware"] == MODEL else ("c" if not hw else "_".join(f"{a[2:]}{v}" for a, v in sorted(hw.items())))
         x["id"] = f"{x['stage'][0]}4_{x['base']}_{x['experiment']}_{tag}"
     assert len({x["id"] for x in L}) == len(L)
@@ -117,7 +125,7 @@ def footprint(w):
 
 def derive(x):
     k = dict(x["kw"])
-    hw = {} if x["hardware"] == MODEL else dict(L1C, **HPOINTS[x["hardware"]])
+    hw = {} if x["hardware"] == MODEL else dict(L1C, **{**HPOINTS, **ADDED_HP}[x["hardware"]])
     hw.update(k.pop("hw", {}))
     opts = dict(k.pop("opts", {}))
     base = WL.load(ID.base_path(x["base"]))
@@ -173,7 +181,10 @@ def one(x, path=None):
     T, cyc = w["tiles"], r["total_cycles"] or r["cycles"] or 0
     c, bd, l1s = r.pop("_cnt"), r.pop("_bd"), r.pop("_l1s")
     macs = sum(t["m"] * t["k"] * t["n"] for t in T)
-    used = sum(len(s["words"]) for s in w["operand_schedule"])                # operand words the engine's feeder read from L0
+    bw = {}                                                                   # words of every operand block (its beats in the operand schedule)
+    for s_ in w["operand_schedule"]:
+        bw[(s_["kind"], s_["block"])] = bw.get((s_["kind"], s_["block"]), 0) + len(s_["words"])
+    used = sum(bw.get(("A", t["a"]), 0) + bw.get(("B", t["b"]), 0) for t in T)      # operand words the tiles use: every tile reads its two blocks from L0
     tr = w.get("dma", {}).get("transfers", [])
     dwords, ewords = c.get("dma_words", 0), bd.get("egress_words", 0)
     lkpw = o.get("lkpw", h["INGNI"])
@@ -184,7 +195,7 @@ def one(x, path=None):
                l1_outstanding=h.get("L1RQ") if h.get("L1") else o.get("l1rmax", 4), l1_policy=h.get("L1POL") if h.get("L1") else None, link_words_per_cycle=lkpw, system_port_traffic=o.get("l1s", 0), export=json.loads(json.dumps(x["kw"])).get("export", "tiles"),
                **{k: v for k, v in r.items() if not k.startswith("_")},
                tiles=len(T), useful_macs=macs, matrix_utilisation=div(macs, h["R"] * h["C"] * cyc, 5),
-               operand_words_read_by_the_engine=used, operand_words_from_l1=dwords, operand_reuse=div(used, dwords, 3),
+               operand_words_used_by_the_tiles=used, operand_words_from_l1=dwords, operand_reuse=div(used, dwords, 3),
                l1_words_read_per_tile=div(dwords, len(T), 2), l1_words_written_per_tile=div(ewords, len(T), 2), l1_bytes_per_kilo_mac=div((dwords + ewords) * h["L0WB"] * 1000, macs, 2),
                dma_in_descriptors=len(tr), dma_in_words_per_descriptor=div(dwords, len(tr), 2), dma_out_descriptors=len(w.get("egress", [])), dma_out_words_per_descriptor=div(ewords, len(w.get("egress", [])), 2),
                dma_in_words_per_cycle=div(dwords, cyc), dma_out_words_per_cycle=div(ewords, cyc), link_in_utilisation=div(dwords, cyc * lkpw), dma_in_busy_fraction=div(c.get("dma_busy_cycles", 0), cyc),
@@ -324,13 +335,14 @@ def screen_one(a):
     except Exception as e:
         return dict(factor=factor, point=label, traffic=fam, passed=False, errors=str(e)[-300:])
     os.remove(sp)
-    st, n = r["stats"], r["cycles"]
+    st = r["stats"]
+    n = st.get("p0_last_complete_cycle", -1) + 1      # the cycles port 0 needs for its requests (with traffic on port 1 the bench runs until that is finished too: `cycles_all_ports`)
     rw, ww = st.get("p0_read_words", 0), st.get("p0_write_words", 0)
     div = lambda x, y, d=4: round(x / y, d) if y else None
     width = min(cfgx.get("iw", hw["NI"]), hw["NI"])
     row = dict(factor=factor, point=label, traffic=fam, proxy="PROXY" if fam.startswith("proxy") else "", what=what, **{k: hw[k] for k in ("NB", "TP", "RLAT", "NP", "NI", "NLR", "NLW", "RQ", "WQ", "RB", "WF", "POL", "BND")}, link_words_per_cycle=width,
                link_behaviour=lk, system_traffic=sy or "none", passed=r["rc"] == 0 and r["finished"] and r["errors"] == 0 and r["image"] == U.final_image(ops, hw), finished=r["finished"], errors=r["errors"], messages=" | ".join(r["messages"][:2]),
-               cycles=n, requests=len(ops), read_words=rw, write_words=ww, read_words_per_cycle=div(rw, n), write_words_per_cycle=div(ww, n), words_per_cycle=div(rw + ww, n), link_utilisation=div(rw + ww, n * 2 * width),
+               cycles=n, cycles_all_ports=r["cycles"], requests=len(ops), read_words=rw, write_words=ww, read_words_per_cycle=div(rw, n), write_words_per_cycle=div(ww, n), words_per_cycle=div(rw + ww, n), link_utilisation=div(rw + ww, n * 2 * width),
                read_first_word_latency_min=st.get("p0_read_first_word_latency_min"), read_first_word_latency_mean=div(st.get("p0_read_first_word_latency_sum", 0), st.get("p0_read_first_word_latency_n", 0), 2), read_first_word_latency_max=st.get("p0_read_first_word_latency_max"),
                read_complete_latency_mean=div(st.get("p0_read_complete_latency_sum", 0), st.get("p0_read_complete_latency_n", 0), 2), read_complete_latency_max=st.get("p0_read_complete_latency_max"),
                write_ack_latency_mean=div(st.get("p0_write_ack_latency_sum", 0), st.get("p0_write_ack_latency_n", 0), 2), write_ack_latency_max=st.get("p0_write_ack_latency_max"),

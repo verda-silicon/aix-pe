@@ -238,6 +238,7 @@ module matrix_subsystem_top #(
     end else begin : g_l1r
       // The RTL L1 in the place of the behavioural model: the same simulation ports. Backdoor (byte address; a write stores one L0 word at a word-aligned address),
       // the commit observation (words written to the banks for port 0 at the edge before), the wait flags; the model's latency and availability inputs have no meaning here.
+      // As everywhere in this file: wiring only (the backdoor is the one clocked statement, as for L0 below).
       assign m_ig_count = r_ig_count; assign m_ig_data = r_ig_data; assign m_eg_take = r_eg_take; assign m_oh_ready = r_oh_ready; assign m_k_valid = r_k_valid; assign m_k_id = r_k_id; assign m_k_epoch = r_k_epoch;
       assign l1_rq_ready = r_rq_ready;
       wire [31:0] bdw = l1_bd_addr >> $clog2(L0WB);
@@ -250,41 +251,14 @@ module matrix_subsystem_top #(
       end
       wire [L0WB*8-1:0] bdword = bdq[(L1NB == 1) ? 0 : bdw[L1BWD-1:0]];
       assign l1_bd_rdata = (L0WB == 1) ? bdword[7:0] : bdword[l1_bd_addr[((L0WB > 1) ? $clog2(L0WB) : 1)-1:0]*8 +: 8];
-      reg [3:0] cmc; reg [4*32-1:0] cma; reg [4*8-1:0] cmb; integer ci, cj; reg [3:0] cmn; reg [7:0] cnb;
-      always @(posedge clk) begin      // per granted write lane of port 0, in lane order: byte address and valid bytes (the first four; the count is of all)
-        cmn = 4'd0;
-        for (ci = 0; ci < L1NLW; ci = ci + 1) if (g_l1.ob_wvalid[ci] && g_l1.ob_wgrant[ci]) begin
-          cnb = 8'd0; for (cj = 0; cj < L0WB / L1MASKG; cj = cj + 1) if (g_l1.ob_wmask[ci*(L0WB/L1MASKG) + cj]) cnb = cnb + 8'(L1MASKG);
-          if (cmn < 4'd4) begin cma[cmn[1:0]*32 +: 32] <= 32'(g_l1.ob_waddr[ci*g_l1.AW1 +: g_l1.AW1]) << $clog2(L0WB); cmb[cmn[1:0]*8 +: 8] <= cnb; end
-          cmn = cmn + 4'd1;
-        end
-        cmc <= rst_n ? cmn : 4'd0;
-      end
-      assign l1_cm_count = cmc; assign l1_cm_addr = cma; assign l1_cm_bytes = cmb;
+      // the commit observation and the statistics are counted outside this file (simulation only): sim/models/l1_rtl_obs.sv
+      l1_rtl_obs #(.NP(L1NP), .NB(L1NB), .NLW(L1NLW), .AW((L1NB * L1DEPTH > 1) ? $clog2(L1NB * L1DEPTH) : 1), .MKW(L0WB / L1MASKG), .MASKG(L1MASKG), .WB(L0WB), .IW(IGW), .OW(DOOW), .TGW((L1RB > 1) ? $clog2(L1RB) : 1), .FPW((L1WF > 1) ? $clog2(L1WF) : 1)) u_obs (.clk(clk), .rst_n(rst_n),
+        .wvalid(g_l1.ob_wvalid[L1NLW-1:0]), .wgrant(g_l1.ob_wgrant[L1NLW-1:0]), .waddr(g_l1.ob_waddr[L1NLW*g_l1.AW1-1:0]), .wmask(g_l1.ob_wmask[L1NLW*(L0WB/L1MASKG)-1:0]),
+        .ig_take(g_l1.a_ig_take), .eg_take(g_l1.a_eg_take), .rq_fire(g_l1.a_rq_valid & g_l1.a_rq_ready), .wq_fire(g_l1.a_wq_valid & g_l1.a_wq_ready), .k_valid(g_l1.a_k_valid),
+        .rwwin(g_l1.o_rwwin), .rwarb(g_l1.o_rwarb), .rwlink(g_l1.o_rwlink), .wwarb(g_l1.o_wwarb), .es_fifo(g_l1.es_fifo), .es_nohdr(g_l1.es_nohdr), .rocc(g_l1.o_rocc), .rinfl(g_l1.o_rinfl), .wfifo(g_l1.o_wfifo),
+        .rout(g_l1.o_rout), .wout(g_l1.o_wout), .illegal(l1_illegal), .b_rd(g_l1.lb_rd), .b_wr(g_l1.lb_wr), .cm_count(l1_cm_count), .cm_addr(l1_cm_addr), .cm_bytes(l1_cm_bytes), .cnt(l1x_cnt));
       assign l1_es_unavail = 1'b0; assign l1_es_fifo = g_l1.es_fifo[0]; assign l1_es_nohdr = g_l1.es_nohdr[0]; assign l1_is_unavail = 1'b0; assign l1_is_credit = 1'b0;
       assign l1_wfifo_o = 16'(g_l1.o_wfifo[0 +: g_l1.FPW1 + 1]); assign l1_wout = g_l1.o_wout[7:0]; assign l1_rout = g_l1.o_rout[7:0];
-      // statistics per port: 0 words read, 1 words written, 2 read requests, 3 write requests, 4 acknowledgments, 5 cycles a read lane waited for the window of the
-      // reorder store, 6 for its bank, 7 the read stream waited for the link, 8 a write lane waited for its bank, 9 words offered and the FIFO full, 10 words offered
-      // and no request, 11 maximum of stored + in-flight words of the reorder store, 12 maximum FIFO level, 13 / 14 maximum outstanding read / write requests, 15 illegal flag
-      reg [31:0] sc [0:L1NP*16-1]; reg [31:0] sbr, sbw; integer sp_, sk_, sb_; reg [31:0] v_;
-      always @(posedge clk) if (!rst_n) begin for (sk_ = 0; sk_ < L1NP*16; sk_ = sk_ + 1) sc[sk_] <= 32'd0; sbr <= 32'd0; sbw <= 32'd0; end else begin
-        for (sp_ = 0; sp_ < L1NP; sp_ = sp_ + 1) begin
-          sc[sp_*16 + 0] <= sc[sp_*16 + 0] + 32'(g_l1.a_ig_take[sp_*IGW +: IGW]); sc[sp_*16 + 1] <= sc[sp_*16 + 1] + 32'(g_l1.a_eg_take[sp_*DOOW +: DOOW]);
-          sc[sp_*16 + 2] <= sc[sp_*16 + 2] + 32'(g_l1.a_rq_valid[sp_] && g_l1.a_rq_ready[sp_]); sc[sp_*16 + 3] <= sc[sp_*16 + 3] + 32'(g_l1.a_wq_valid[sp_] && g_l1.a_wq_ready[sp_]); sc[sp_*16 + 4] <= sc[sp_*16 + 4] + 32'(g_l1.a_k_valid[sp_]);
-          sc[sp_*16 + 5] <= sc[sp_*16 + 5] + 32'(g_l1.o_rwwin[sp_]); sc[sp_*16 + 6] <= sc[sp_*16 + 6] + 32'(g_l1.o_rwarb[sp_]); sc[sp_*16 + 7] <= sc[sp_*16 + 7] + 32'(g_l1.o_rwlink[sp_]); sc[sp_*16 + 8] <= sc[sp_*16 + 8] + 32'(g_l1.o_wwarb[sp_]);
-          sc[sp_*16 + 9] <= sc[sp_*16 + 9] + 32'(g_l1.es_fifo[sp_]); sc[sp_*16 + 10] <= sc[sp_*16 + 10] + 32'(g_l1.es_nohdr[sp_]);
-          v_ = 32'(g_l1.o_rocc[sp_*(g_l1.TGW1+1) +: g_l1.TGW1+1]) + 32'(g_l1.o_rinfl[sp_*(g_l1.TGW1+1) +: g_l1.TGW1+1]); if (v_ > sc[sp_*16 + 11]) sc[sp_*16 + 11] <= v_;
-          v_ = 32'(g_l1.o_wfifo[sp_*(g_l1.FPW1+1) +: g_l1.FPW1+1]); if (v_ > sc[sp_*16 + 12]) sc[sp_*16 + 12] <= v_;
-          v_ = 32'(g_l1.o_rout[sp_*8 +: 8]); if (v_ > sc[sp_*16 + 13]) sc[sp_*16 + 13] <= v_;
-          v_ = 32'(g_l1.o_wout[sp_*8 +: 8]); if (v_ > sc[sp_*16 + 14]) sc[sp_*16 + 14] <= v_;
-          sc[sp_*16 + 15] <= 32'(l1_illegal[sp_]);
-        end
-        v_ = 32'd0; for (sb_ = 0; sb_ < L1NB; sb_ = sb_ + 1) v_ = v_ + 32'(g_l1.lb_rd[sb_]); sbr <= sbr + v_;
-        v_ = 32'd0; for (sb_ = 0; sb_ < L1NB; sb_ = sb_ + 1) v_ = v_ + 32'(g_l1.lb_wr[sb_]); sbw <= sbw + v_;
-      end
-      genvar gs;
-      for (gs = 0; gs < L1NP*16; gs = gs + 1) begin : g_sc assign l1x_cnt[gs*32 +: 32] = sc[gs]; end
-      assign l1x_cnt[L1NP*16*32 +: 32] = sbr; assign l1x_cnt[L1NP*16*32 + 32 +: 32] = sbw;
       // the behavioural traffic source on port 1 (index 0 of the xs_* vectors), if there is a port 1 and it is enabled
       if (L1NP > 1) begin : g_sys
         wire t_rq_valid, t_wq_valid; wire [31:0] t_rq_addr, t_wq_addr; wire [15:0] t_rq_words, t_wq_words; wire [DOLB-1:0] t_rq_last, t_wq_last; wire [7:0] t_wq_id; wire [1:0] t_wq_epoch;

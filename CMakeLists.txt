@@ -40,6 +40,8 @@ endforeach()
 list(APPEND PE_SOURCES "${CMAKE_SOURCE_DIR}/sim/models/l1_model.sv")
 # the behavioural traffic source for a second L1 port (PE-1.4; simulation only; inactive unless the harness sets l1s_en)
 list(APPEND PE_SOURCES "${CMAKE_SOURCE_DIR}/sim/models/l1_sys_traffic.sv")
+# the observation of the L1 RTL for the harness (PE-1.4; simulation only: commit observation, statistics)
+list(APPEND PE_SOURCES "${CMAKE_SOURCE_DIR}/sim/models/l1_rtl_obs.sv")
 # PE_TOOL: which harness this build directory holds. pe_sim: the workload harness (default). proto_sim: the protocol-level driver (docs/18).
 set(PE_TOOL "pe_sim" CACHE STRING "pe_sim, proto_sim or bidir_sim")
 add_executable(pe_sim sim/cpp/${PE_TOOL}.cpp)

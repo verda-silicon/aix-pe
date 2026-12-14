@@ -1,7 +1,7 @@
 {
  "tag": "pe1_3-baseline",
  "baseline_commit": "23bb7d2e5b71578e06ee0361644e1a6efaf0b597",
- "head": "442f0b650299458dfdc39f222c6b3fa7c2e72e3e",
+ "head": "0dcc97471c2f2f6f12df2512be7783f6cc3f264b",
  "tags": {
   "pe0-baseline": "0ef323f9bb40dfaa3c26fea5b1be406af7a636c7",
   "pe1_1-baseline": "07f34d173175c0389b2055d03cad5f6adfa17518",
@@ -16,6 +16,8 @@
   "config/pe14_candidate.yaml",
   "config/pe14_dev.yaml",
   "docs/29_pe1_4_plan.md",
+  "results/pe1_4/baseline.json",
+  "results/pe1_4/manifest.json",
   "rtl/interfaces/l1_link_monitor.sv",
   "rtl/l1/l1_bank.v",
   "rtl/l1/l1_rd.v",
@@ -26,12 +28,23 @@
   "sim/models/l1_sys_traffic.sv",
   "sim/top/l1_unit_top.sv",
   "tools/l1_unit.py",
+  "tools/pe1_4.py",
   "tools/pe1_4_bugs.py",
-  "tools/pe1_4_protocol.py"
+  "tools/pe1_4_dse.py",
+  "tools/pe1_4_protocol.py",
+  "tools/pe1_4_wl.py"
  ],
  "files_modified": [
+  ".github/workflows/ci.yml",
   "CMakeLists.txt",
+  "Makefile",
+  "README.md",
   "config/schema.yaml",
+  "docs/03_rtl_inventory.md",
+  "docs/04_configuration.md",
+  "docs/05_simulation_framework.md",
+  "docs/11_known_limitations.md",
+  "docs/12_development_roadmap.md",
   "model/reference/bidir_contract.py",
   "rtl/files.f",
   "rtl/interfaces/files_sim.f",
@@ -39,9 +52,12 @@
   "sim/cpp/bidir_sim.cpp",
   "sim/cpp/pe_sim.cpp",
   "sim/sv/protocol/tb_bidir.sv",
+  "tests/unit/test_config.py",
+  "tests/unit/test_provenance.py",
   "tools/bidir.py",
   "tools/gen_params.py",
-  "tools/lint.py"
+  "tools/lint.py",
+  "tools/report.py"
  ],
  "preserved": true
 }

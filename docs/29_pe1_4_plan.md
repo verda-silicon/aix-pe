@@ -1,8 +1,9 @@
 # 29. PE-1.4 plan: a parameterized L1 memory subsystem behind the bidirectional DMA
 
-> Status: **plan, written before any PE-1.4 implementation or experiment.** Nothing here freezes a microarchitecture, a capacity, a
-> port organisation, an arbitration policy or a contract clause. Where the implementation differs from this plan is listed in the
-> acceptance document of the phase.
+> Status: executed in PE-1.4. Results: docs/30 to docs/34, `results/pe1_4/`. Where the implementation differs from the plan below is
+> listed in docs/34 ("Differences from the plan"). **The text below is the plan as written before any PE-1.4 implementation or
+> experiment** (commit `b33d82a`); only this note was added. Nothing here freezes a microarchitecture, a capacity, a port
+> organisation, an arbitration policy or a contract clause.
 
 ## 0. Where this plan comes from, and what it is not
 

@@ -30,7 +30,7 @@ def main():
         c = GP.load(p)
         for d, lab in (((), "hardware"), (("-DPE_SIM_PROBES",), "probes"), (("-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv", "rtl/interfaces/out_completion_monitor.sv", "rtl/interfaces/l1_link_monitor.sv"), "monitors"),
                        (("-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "-DPE_L1_MODEL", "rtl/interfaces/rv_monitor.sv", "rtl/interfaces/ct_monitor.sv", "rtl/interfaces/completion_monitor.sv", "rtl/interfaces/out_completion_monitor.sv",
-                         "rtl/interfaces/l1_link_monitor.sv", "sim/models/l1_model.sv", "sim/models/l1_sys_traffic.sv"), "sim")):
+                         "rtl/interfaces/l1_link_monitor.sv", "sim/models/l1_model.sv", "sim/models/l1_sys_traffic.sv", "sim/models/l1_rtl_obs.sv"), "sim")):
             if lab == "sim" and not c["rtl"]["L1"]:      # the simulation glue of the L1 RTL (PE-1.4); without the L1 RTL that build holds the behavioural model, which is not linted
                 continue
             rc, msgs = lint("matrix_subsystem_top", "rtl/files.f", GP.generics(c), d)

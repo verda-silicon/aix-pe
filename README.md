@@ -3,16 +3,20 @@
 Implementation, simulation, verification, profiling and synthesis of the AIX v2 Processing Element (PE).
 Architecture research stays in `verda-silicon/aix-arch`; this repository starts from its validated RTL.
 
-**Status: phase PE-1.3** - bidirectional DMA and L0 read arbitration ([docs/27](docs/27_pe1_3_dse.md), [docs/28](docs/28_pe1_3_acceptance.md),
-`results/pe1_3/report.html`): a DMA read-out engine (L0 to L1) with two issue organisations, an extended read interconnect with four
-arbitration policies, both DMA directions running together against a **behavioural** L1 model, contract version 2; a recommendation for
-architecture review, nothing selected or frozen. On top of PE-1.2 (DMA ingress organisation DSE, [docs/22](docs/22_pe1_2_ingress_dse.md),
-`results/pe1_2/report.html`, tag `pe1_2-baseline`), PE-1.1 (memory interface contract and engineering closure,
-[docs/20](docs/20_pe1_1_engineering_closure.md), `results/pe1_1/report.html`, tag `pe1_1-baseline`) and PE-0 (repository bootstrap and
-baseline reproduction, tag `pe0-baseline`). No imported RTL module has been changed. There is no complete PE
-here: there is the matrix / L0 subsystem of aix-arch phase 5.2.4e.1 (`rtl/matrix_subsystem_top.sv`) and the phase-4 minimum PE
-(`rtl/pe_top.v`), each validated in simulation, not integrated with each other. L1, a vector unit, a programmable epilogue, a command
-processor and a NoC port do not exist ([docs/11](docs/11_known_limitations.md)).
+**Status: phase PE-1.4** - a parameterized L1 memory subsystem as RTL behind the bidirectional DMA ([docs/29](docs/29_pe1_4_plan.md) to
+[docs/34](docs/34_pe1_4_acceptance.md), `results/pe1_4/report.html`): banked storage behind a macro boundary, a read and a write channel per
+port, N identical ports (port 0 is the PE's two DMA links; nothing is assumed behind the others), every size a parameter; the L1 side of the
+link stated as obligations with a monitor, inductive invariants for both channels and the interconnect; small-M GEMM (M = 1 to 32) and three
+workload **proxies** (traffic patterns, not implemented capabilities) on the 64 x 64 validation target; three separate recommendations for
+architecture review, nothing selected or frozen. The default subsystem (`L1 = 0`) and every earlier result are unchanged. On top of PE-1.3
+(bidirectional DMA and L0 read arbitration against a **behavioural** L1 model, [docs/27](docs/27_pe1_3_dse.md),
+[docs/28](docs/28_pe1_3_acceptance.md), `results/pe1_3/report.html`, tag `pe1_3-baseline`), PE-1.2 (DMA ingress organisation DSE,
+[docs/22](docs/22_pe1_2_ingress_dse.md), tag `pe1_2-baseline`), PE-1.1 (memory interface contract and engineering closure,
+[docs/20](docs/20_pe1_1_engineering_closure.md), tag `pe1_1-baseline`) and PE-0 (repository bootstrap and baseline reproduction, tag
+`pe0-baseline`). No imported RTL module has been changed. There is no complete PE here: there is the matrix / L0 subsystem of aix-arch
+phase 5.2.4e.1 (`rtl/matrix_subsystem_top.sv`), now with an optional L1, and the phase-4 minimum PE (`rtl/pe_top.v`), each validated in
+simulation, not integrated with each other. An RTL scheduler, a vector unit, a programmable epilogue, a command processor and a NoC
+port do not exist ([docs/11](docs/11_known_limitations.md)).
 
 Imported from <!-- GEN:source_commit -->
 `7d3cf502a5919f8ba50bd1537a9d93cef6b45113` (2026-12-09T14:12:21-08:00) of https://github.com/verda-silicon/aix-arch
@@ -110,5 +114,11 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [26 L0 read arbitration](docs/26_l0_read_arbitration.md) | policies R0 to R3 with three read clients, what is proved about waiting, measured comparison |
 | [27 PE-1.3 design-space exploration](docs/27_pe1_3_dse.md) | screening, reduced- and target-scale RTL, held-out workloads, synthesis, Pareto recommendation for review |
 | [28 PE-1.3 acceptance report](docs/28_pe1_3_acceptance.md) | the seventeen criteria, verification evidence by class, open items, limitations, reproduction |
+| [29 PE-1.4 plan](docs/29_pe1_4_plan.md) | scope, the nine requirements, formal requirements and acceptance criteria as proposed by the phase (written before implementation; the record held no earlier PE-1.4 plan) |
+| [30 L1 memory subsystem](docs/30_l1_memory_subsystem.md) | architecture, the port, parameters, read and write channel, arbitration, integration in the top |
+| [31 L1 link obligations](docs/31_l1_link_obligations.md) | what the L1 guarantees its clients, how each point is met and observed, the monitor, open items (`spec/l1_port.yaml`) |
+| [32 PE-1.4 verification](docs/32_pe1_4_verification.md) | unit bench with scoreboard, protocol pair on the RTL L1, formal checks (inductive and bounded apart), seeded bugs, audit, regression |
+| [33 PE-1.4 design-space results](docs/33_pe1_4_dse.md) | small-M GEMM, workload proxies, L1 points at two scales, the L1 alone, synthesis, three recommendations for review |
+| [34 PE-1.4 acceptance](docs/34_pe1_4_acceptance.md) | the twenty criteria, the nine requirements, differences from the plan, open items |
 
 This repository is private.

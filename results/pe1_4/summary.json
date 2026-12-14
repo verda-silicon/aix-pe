@@ -1,0 +1,502 @@
+{
+ "phase": "PE-1.4",
+ "evidence_classes": "RTL-SIMULATED (Verilator), FORMAL-BOUNDED / FORMAL-INDUCTIVE (yosys-smtbmc, z3; reduced size), SYNTHESIZED-GENERIC (Yosys, no technology), MODEL (behavioural L1 model of PE-1.3, in comparisons only), PROXY (a traffic pattern)",
+ "nothing_frozen": true,
+ "unit": {
+  "runs": 400,
+  "passed": 400,
+  "hardware_points": 50,
+  "directed": 20,
+  "directed_passed": 20,
+  "read_words": 253316,
+  "write_words": 226688,
+  "cycles": 283608,
+  "parameter_values": {
+   "NB": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "DEPTH": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+   ],
+   "WB": [
+    1,
+    8,
+    16,
+    32,
+    64
+   ],
+   "MASKG": [
+    1,
+    8,
+    64
+   ],
+   "TP": [
+    0,
+    1
+   ],
+   "RLAT": [
+    1,
+    2
+   ],
+   "NP": [
+    1,
+    2,
+    3
+   ],
+   "NI": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "NO": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "NLR": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "NLW": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "RQ": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "WQ": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "RB": [
+    2,
+    4,
+    8,
+    16,
+    64,
+    256
+   ],
+   "WF": [
+    2,
+    4,
+    8,
+    16,
+    64,
+    256
+   ],
+   "POL": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "BND": [
+    4,
+    16
+   ]
+  }
+ },
+ "seeded_bugs": {
+  "bugs": 16,
+  "detected_by_simulation": 16,
+  "detected_by_formal": 0,
+  "with_a_formal_check": 0
+ },
+ "protocol": {
+  "runs": 100,
+  "passed": 100,
+  "cpp_equals_sv": 100,
+  "hardware_points": 5,
+  "scenarios": 20,
+  "monitor_violations_in_legal_scenarios": 0
+ },
+ "formal": {
+  "checks": 0,
+  "as_planned": 0,
+  "inductive": 0,
+  "bounded": 0,
+  "counterexamples": 0,
+  "not_as_planned": []
+ },
+ "screening": {
+  "points": 910,
+  "passed": 910,
+  "hardware_points": 35,
+  "families": 14,
+  "monitor_violations": 0
+ },
+ "reduced": {
+  "runs": 165,
+  "passed": 165,
+  "failed": [],
+  "hardware_points": 9,
+  "proto_violations": 0,
+  "system_port_errors": 0
+ },
+ "target": {
+  "runs": 52,
+  "passed": 51,
+  "failed": [
+   {
+    "id": "t4_t64_split_post_b8_pe1_3_base_export_tiles_c",
+    "errors": "t4_t64_split_post_b8_pe1_3_base_export_tiles_c: the workload uses 1179648 bytes of L1; the lower half of this L1 is 1048576"
+   }
+  ],
+  "hardware_points": 5,
+  "proto_violations": 0,
+  "system_port_errors": 0
+ },
+ "target_added": {
+  "runs": 4,
+  "passed": 4,
+  "failed": [],
+  "hardware_points": 2,
+  "proto_violations": 0,
+  "system_port_errors": 0
+ },
+ "heldout": {
+  "runs": 12,
+  "passed": 12,
+  "failed": [],
+  "hardware_points": 2,
+  "proto_violations": 0,
+  "system_port_errors": 0
+ },
+ "model_against_rtl": {
+  "pairs": 19,
+  "least": -0.008460236886632777,
+  "greatest": 0.04800000000000004,
+  "bases": [
+   "r16_b4_w3",
+   "r16_b8_w3",
+   "r8_chain_b4",
+   "r8_fresh_post_b4",
+   "r8_irregular_red_b4",
+   "r8_split_post2_b4",
+   "t64_fresh_post2_b8",
+   "t64_split_post_b8"
+  ],
+  "bases_without_an_rtl_run": []
+ },
+ "synthesis": {
+  "jobs": 52,
+  "failed": []
+ },
+ "audit": {
+  "passed": true,
+  "product_words_in_code": 0,
+  "product_words_in_comments": 1,
+  "engine_parameters_named": 0,
+  "parameters_taken_from_the_pe": [
+   "NI",
+   "NO",
+   "WB"
+  ]
+ },
+ "regression": {
+  "historical_runs": 0,
+  "identical": 0,
+  "earlier": {}
+ },
+ "ci": {},
+ "acceptance": [
+  {
+   "n": 1,
+   "criterion": "The PE-1.3 baseline is preserved",
+   "evidence": "tag pe1_3-baseline = 23bb7d2e5b71, not moved; historical result files changed: 0; imported files identical: True; historical configurations changed: 0; 0 of 0 historical runs identical to the PE-1.3 record; earlier phases again: ",
+   "met": false
+  },
+  {
+   "n": 2,
+   "criterion": "The plan is committed before any PE-1.4 RTL or experiment",
+   "evidence": "docs/29 added in b33d82aa, rtl/l1 added in add267b8",
+   "met": true
+  },
+  {
+   "n": 3,
+   "criterion": "The L1 subsystem exists as synthesizable RTL: banks, both channels, the interconnect, N ports",
+   "evidence": "rtl/l1/ (five modules); 6 synthesis jobs of l1_top, 2 of the integrated subsystem; unit grid with 1, 2 and 3 ports",
+   "met": true
+  },
+  {
+   "n": 4,
+   "criterion": "Every item of requirement 1 is a parameter, and a declared grid over all of them builds and passes the unit bench",
+   "evidence": "values built and run: NB [1, 2, 4, 8, 16]; DEPTH [16, 32, 64, 128, 256, 512, 1024]; WB [1, 8, 16, 32, 64]; MASKG [1, 8, 64]; TP [0, 1]; RLAT [1, 2]; NP [1, 2, 3]; NI [1, 2, 4, 8]; NO [1, 2, 4, 8]; NLR [1, 2, 4, 8]; NLW [1, 2, 4, 8]; RQ [1, 2, 4, 8, 16]; WQ [1, 2, 4, 8, 16]; RB [2, 4, 8, 16, 64, 256]; WF [2, 4, 8, 16, 64, 256]; POL [0, 1, 2, 3]; BND [4, 16]; 400 of 400 grid runs pass",
+   "met": true
+  },
+  {
+   "n": 5,
+   "criterion": "No assumption specific to one product, memory technology, interconnect or topology in the RTL or its interface",
+   "evidence": "audit (results/pe1_4/audit.json): product words in code 0, in comments 1 (the sentence that says there are none); the traffic source of port 1 is a labelled behavioural model outside the RTL file list",
+   "met": true
+  },
+  {
+   "n": 6,
+   "criterion": "The 64 x 64 BF16 engine is the validation target only: the L1 RTL does not depend on it, reduced scales run the same RTL",
+   "evidence": "engine parameters named by the L1 RTL: 0; from the PE it takes ['NI', 'NO', 'WB'] (the word size and the two link widths); arrays run: ['16x16', '64x64', '8x8']",
+   "met": true
+  },
+  {
+   "n": 7,
+   "criterion": "The L1 obligations are stated, implemented and each observed by a named check",
+   "evidence": "docs/31, spec/l1_port.yaml; 16 mutations, one per obligation: 16 detected by the bench, 0 of 0 by their formal check; link monitor violations in the integrated runs: 0",
+   "met": false
+  },
+  {
+   "n": 8,
+   "criterion": "Unit verification: every S0 run passes the scoreboard",
+   "evidence": "400 of 400 grid runs on 50 hardware points; 20 of 20 directed tests",
+   "met": true
+  },
+  {
+   "n": 9,
+   "criterion": "Integrated verification: the PE-1.3 workloads pass with the RTL L1; the difference in cycles from the model is reported",
+   "evidence": "19 pairs on 8 bases, every RTL run with L0 and L1 images equal to the reference; total cycles against the model: -0.8 % to +4.8 %. One planned run could not be derived (t4_t64_split_post_b8_pe1_3_base_export_tiles_c): its workload does not fit the lower half of the centre L1; the same comparison was added on an L1 of twice the depth and passes (docs/34)",
+   "met": true
+  },
+  {
+   "n": 10,
+   "criterion": "C++ and SystemVerilog benches give identical logs on the protocol scenarios with the RTL L1",
+   "evidence": "100 of 100 runs identical (5 hardware points, 20 scenarios); 100 pass the reference checker",
+   "met": true
+  },
+  {
+   "n": 11,
+   "criterion": "The small-M set (M = 1, 2, 4, 8, 16, 32) is run at target scale with the four measures",
+   "evidence": "64 x 64, centre: M and residency cases run and passing: [(1, False), (1, True), (2, False), (2, True), (4, False), (4, True), (8, False), (8, True), (16, False), (16, True), (32, False), (32, True), (64, False), (64, True)]; measures in results/pe1_4/target.csv",
+   "met": true
+  },
+  {
+   "n": 12,
+   "criterion": "The three proxies are run in both vehicles and are labelled as proxies everywhere",
+   "evidence": "L1 bench: 3 proxy families, 195 points pass; harness: 3 proxies, 57 of 57 runs pass; every such row carries the word",
+   "met": true
+  },
+  {
+   "n": 13,
+   "criterion": "The formal requirements F1 to F12 are executed; bounded and inductive results are reported apart; every limitation is written down",
+   "evidence": "0 of 0 checks as planned: 0 inductive, 0 bounded, 0 counterexamples (expected); not as planned: none; seeded bugs refuted by formal 0 of 0; docs/32",
+   "met": false
+  },
+  {
+   "n": 14,
+   "criterion": "Generic synthesis and path-depth reports exist for every new module and for the L1 at practical sizes",
+   "evidence": "52 synthesis jobs, 0 failed; results/pe1_4/synthesis.csv",
+   "met": true
+  },
+  {
+   "n": 15,
+   "criterion": "The system port is exercised (two-port runs) and its independence from any interconnect is documented",
+   "evidence": "L1 bench: 224 of 224 points with traffic on port 1 pass; unit grid with 2 and 3 ports; harness: 28 runs with the traffic source on port 1, 106516 words read and compared, errors 0; docs/30",
+   "met": true
+  },
+  {
+   "n": 16,
+   "criterion": "Three recommendations are given apart, with the evidence against each",
+   "evidence": "docs/33: high-throughput GEMM, small-batch inference, memory-intensive workloads",
+   "met": true
+  },
+  {
+   "n": 17,
+   "criterion": "Raw data, manifests and reproduction commands are committed; tables in documents are generated",
+   "evidence": "results/pe1_4/: manifest.json, unit.json, seeded_bugs.json, protocol/, screening.csv, reduced.csv, target.csv, target_added.csv, heldout.csv, *_counters.json.gz, formal/, synthesis/, regression.csv, audit.json, reproduce.sh",
+   "met": true
+  },
+  {
+   "n": 18,
+   "criterion": "No scope expansion: no FFN engine, attention engine, quantization datapath or NoC; MOE-A2 not reopened; PE-1.5 not started",
+   "evidence": "RTL files added since the tag: ['rtl/interfaces/l1_link_monitor.sv', 'rtl/l1/l1_bank.v', 'rtl/l1/l1_rd.v', 'rtl/l1/l1_top.v', 'rtl/l1/l1_wr.v', 'rtl/l1/l1_xbar.v']; no document or file of a later phase",
+   "met": true
+  },
+  {
+   "n": 19,
+   "criterion": "The required CI jobs pass on the implementation commit and the result is recorded",
+   "evidence": "not recorded yet: results/pe1_4/ci_status.json is written after the push",
+   "met": false
+  },
+  {
+   "n": 20,
+   "criterion": "Nothing is frozen: every recommendation is marked for architecture review",
+   "evidence": "docs/33 and docs/34 say so; config/pe14_candidate.yaml is headed NOT a frozen design",
+   "met": true
+  }
+ ],
+ "acceptance_met": 16,
+ "model_pairs": [
+  {
+   "base": "r8_fresh_post_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 572,
+   "rtl": 576,
+   "rel": 0.006993006993007089
+  },
+  {
+   "base": "r8_fresh_post_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 572,
+   "rtl": 576,
+   "rel": 0.006993006993007089
+  },
+  {
+   "base": "r8_split_post2_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 625,
+   "rtl": 629,
+   "rel": 0.006399999999999961
+  },
+  {
+   "base": "r8_split_post2_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 625,
+   "rtl": 629,
+   "rel": 0.006399999999999961
+  },
+  {
+   "base": "r8_irregular_red_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 250,
+   "rtl": 262,
+   "rel": 0.04800000000000004
+  },
+  {
+   "base": "r8_irregular_red_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 250,
+   "rtl": 262,
+   "rel": 0.04800000000000004
+  },
+  {
+   "base": "r8_chain_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 716,
+   "rtl": 720,
+   "rel": 0.005586592178770999
+  },
+  {
+   "base": "r8_chain_b4",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 716,
+   "rtl": 720,
+   "rel": 0.005586592178770999
+  },
+  {
+   "base": "r16_b8_w3",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 1890,
+   "rtl": 1894,
+   "rel": 0.002116402116402183
+  },
+  {
+   "base": "r16_b8_w3",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 1890,
+   "rtl": 1894,
+   "rel": 0.002116402116402183
+  },
+  {
+   "base": "r16_b4_w3",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 2637,
+   "rtl": 2684,
+   "rel": 0.017823284034888198
+  },
+  {
+   "base": "r16_b4_w3",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1RW",
+   "model": 2637,
+   "rtl": 2685,
+   "rel": 0.018202502844141044
+  },
+  {
+   "base": "r8_fresh_post_b4",
+   "experiment": "pe1_3_base_export_rows_partial",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 591,
+   "rtl": 586,
+   "rel": -0.008460236886632777
+  },
+  {
+   "base": "r8_fresh_post_b4",
+   "experiment": "pe1_3_base_export_rows_partial",
+   "hardware": "8 banks 1RW",
+   "model": 591,
+   "rtl": 586,
+   "rel": -0.008460236886632777
+  },
+  {
+   "base": "r8_irregular_red_b4",
+   "experiment": "pe1_3_base_export_rows_partial",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 252,
+   "rtl": 263,
+   "rel": 0.04365079365079372
+  },
+  {
+   "base": "r8_irregular_red_b4",
+   "experiment": "pe1_3_base_export_rows_partial",
+   "hardware": "8 banks 1RW",
+   "model": 252,
+   "rtl": 263,
+   "rel": 0.04365079365079372
+  },
+  {
+   "base": "t64_fresh_post2_b8",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W (centre)",
+   "model": 3562,
+   "rtl": 3566,
+   "rel": 0.001122964626614209
+  },
+  {
+   "base": "t64_fresh_post2_b8",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W, 8,192 words per bank",
+   "model": 3562,
+   "rtl": 3566,
+   "rel": 0.001122964626614209
+  },
+  {
+   "base": "t64_split_post_b8",
+   "experiment": "pe1_3_base_export_tiles",
+   "hardware": "8 banks 1R1W, 8,192 words per bank",
+   "model": 5053,
+   "rtl": 5057,
+   "rel": 0.0007916089451811548
+  }
+ ]
+}

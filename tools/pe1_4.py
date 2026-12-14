@@ -2,7 +2,7 @@
 """PE-1.4, every step: `make pe1_4` (docs/29 to docs/34).
 
     python3 tools/pe1_4.py [step ...] [--jobs N]
-        steps: baseline manifest unit bugs protocol screen reduced target heldout formal synth regression audit summary
+        steps: baseline manifest unit bugs protocol screen reduced target target_added heldout formal synth regression audit versions summary
         quick  = baseline unit(quick) protocol(quick) reduced(subset, against the record)      what CI runs
 Results in results/pe1_4/. Every step writes its own files and can be run alone; `summary` evaluates the acceptance criteria from them.
 `manifest` writes the fixed list of every experiment stage; it is committed before the stages run.
@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__), ROOT]
 RES = os.path.join(ROOT, "results", "pe1_4")
 PY = sys.executable
-STEPS = ["baseline", "manifest", "unit", "bugs", "protocol", "screen", "reduced", "target", "heldout", "formal", "synth", "regression", "audit", "summary"]
+STEPS = ["baseline", "manifest", "unit", "bugs", "protocol", "screen", "reduced", "target", "target_added", "heldout", "formal", "synth", "regression", "ci_equivalents", "audit", "versions", "summary"]
 TAG = "pe1_3-baseline"
 QUICK_BASES = ("r16_m1_fresh", "r16_m4_resident", "r16_proxy_grouped_expert", "r16_proxy_attention_like")
 
@@ -190,7 +190,7 @@ def main():
         elif s == "bugs": ok &= bugs()
         elif s == "protocol": ok &= protocol()
         elif s == "screen": ok &= screen(jobs)
-        elif s in ("reduced", "target", "heldout"): ok &= stage(s, jobs if s != "target" else min(jobs, 4))
+        elif s in ("reduced", "target", "target_added", "heldout"): ok &= stage(s, jobs if not s.startswith("target") else min(jobs, 4))
         else:
             import pe1_4_more as MORE
             ok &= bool(getattr(MORE, s)(jobs))

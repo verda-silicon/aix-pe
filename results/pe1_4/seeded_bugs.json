@@ -1,0 +1,282 @@
+{
+ "bugs": 16,
+ "detected": 16,
+ "rows": [
+  {
+   "bug": "rd_window_ignored",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a read is issued although its place in the reorder store is not free",
+   "obligation": "O-1 (a), F1",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point RB4, seed 12",
+     "first_message": "cycle 9: read op 0 word 4 differs from the expected data"
+    },
+    {
+     "vehicle": "unit bench, point NLR8, seed 12",
+     "first_message": "cycle 25: read op 2 word 8 differs from the expected data"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "rd_one_word_too_many",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a read request is answered with one word more than asked",
+   "obligation": "E-1 (a)",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 5 port 0: a word is offered that no read request owes"
+    }
+   ],
+   "vehicles": 3
+  },
+  {
+   "bug": "rd_taken_word_stays",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "a word taken on the stream stays valid in the store (duplicate)",
+   "obligation": "E-1 (a), E-2",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 11 port 0: 19 words stored or in flight in the reorder store"
+    }
+   ],
+   "vehicles": 3
+  },
+  {
+   "bug": "rd_last_word_bytes",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "one byte too many of a partial last word is sent",
+   "obligation": "O-1 (a) (data)",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 45: read op 6 word 7 differs from the expected data"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "rd_runtime_limit_ignored",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "the runtime limit of outstanding read requests is ignored",
+   "obligation": "C-4",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "directed test one_request_outstanding",
+     "first_message": "cycle 4 port 0: 2 read requests outstanding"
+    }
+   ],
+   "vehicles": 1
+  },
+  {
+   "bug": "rd_stale_after_reset",
+   "file": "rtl/l1/l1_rd.v",
+   "what": "words stored before a reset are offered after it",
+   "obligation": "R-1",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "directed test reset_in_flight_mid_1r1w",
+     "first_message": "cycle 64 port 0: a word is offered that no read request owes"
+    }
+   ],
+   "vehicles": 4
+  },
+  {
+   "bug": "wr_ack_one_word_early",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "a write request is acknowledged while one word is not yet in the bank",
+   "obligation": "T-1, T-2",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 136: write op 23 acknowledged, word 5 is not in the bank"
+    },
+    {
+     "vehicle": "unit bench, point TP0, seed 12",
+     "first_message": "cycle 139: write op 23 acknowledged, word 5 is not in the bank"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "wr_ack_wrong_identifier",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the acknowledgment carries the identifier of another request",
+   "obligation": "I-1, O-3 (a)",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 10: the acknowledgment of write op 1 carries another identifier or epoch"
+    },
+    {
+     "vehicle": "unit bench, point RQ8_WQ8, seed 12",
+     "first_message": "cycle 10: the acknowledgment of write op 1 carries another identifier or epoch"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "wr_fifo_overflow",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "words are taken although the receive FIFO has no place",
+   "obligation": "C-3",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point WF4, seed 13",
+     "first_message": "cycle 51 port 0: 5 words in the receive FIFO"
+    },
+    {
+     "vehicle": "unit bench, point NLW1, seed 12",
+     "first_message": "cycle 70 port 0: 17 words in the receive FIFO"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "wr_take_without_request",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "words are taken that no accepted request expects",
+   "obligation": "C-3, O-2",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point NP2_POL1, seed 14",
+     "first_message": "port 1: link monitor check 2 violated 12 times"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "wr_partial_word_mask",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "a partial last word is written whole",
+   "obligation": "C-2",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 116: read op 14 word 75 differs from the expected data"
+    },
+    {
+     "vehicle": "unit bench, point WB16, seed 12",
+     "first_message": "cycle 116: read op 14 word 75 differs from the expected data"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "wr_address_of_word",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the words of one cycle are written to one address",
+   "obligation": "C-2",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point centre, seed 12",
+     "first_message": "cycle 12: write op 5 acknowledged, word 0 is not in the bank"
+    }
+   ],
+   "vehicles": 3
+  },
+  {
+   "bug": "wr_runtime_limit_ignored",
+   "file": "rtl/l1/l1_wr.v",
+   "what": "the runtime limit of outstanding write requests is ignored",
+   "obligation": "C-4",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "directed test one_request_outstanding",
+     "first_message": "cycle 9 port 1: 2 write requests outstanding"
+    }
+   ],
+   "vehicles": 1
+  },
+  {
+   "bug": "xbar_write_order",
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "two words of one channel for one bank are written lowest lane first instead of oldest first",
+   "obligation": "C-2 (stream order)",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "directed test same_address_writes_under_contention_1rw",
+     "first_message": "cycle 376: write op 224 acknowledged, word 0 is not in the bank"
+    },
+    {
+     "vehicle": "directed test same_address_writes_under_contention_1rw_2banks",
+     "first_message": "cycle 318: write op 200 acknowledged, word 0 is not in the bank"
+    },
+    {
+     "vehicle": "directed test same_address_writes_under_contention_1rw_3ports",
+     "first_message": "cycle 376: write op 224 acknowledged, word 0 is not in the bank"
+    }
+   ],
+   "vehicles": 4
+  },
+  {
+   "bug": "xbar_single_port_two_accesses",
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "a single-port bank is read and written in one cycle",
+   "obligation": "MO, F7",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point TP0, seed 12",
+     "first_message": "cycle 10: read op 2 word 0 differs from the expected data"
+    },
+    {
+     "vehicle": "unit bench, point NP2_TP0_POL1, seed 12",
+     "first_message": "cycle 51: read op 7 word 5 differs from the expected data"
+    }
+   ],
+   "vehicles": 6
+  },
+  {
+   "bug": "xbar_response_tag_stage",
+   "file": "rtl/l1/l1_xbar.v",
+   "what": "with read latency 2 a response carries the tag of the following grant",
+   "obligation": "O-1 (a)",
+   "original_passes": true,
+   "detected": true,
+   "detected_by": [
+    {
+     "vehicle": "unit bench, point RLAT2, seed 12",
+     "first_message": "cycle 6: read op 0 word 0 differs from the expected data"
+    },
+    {
+     "vehicle": "unit bench, point TP0_RLAT2, seed 12",
+     "first_message": "cycle 6: read op 0 word 0 differs from the expected data"
+    }
+   ],
+   "vehicles": 6
+  }
+ ]
+}

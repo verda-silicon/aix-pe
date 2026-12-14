@@ -99,3 +99,26 @@ engine. They are not integrated with each other, deliberately (PE-2, PE-7).
 - The version-2 descriptor record is packed and unpacked in Python only.
 - Ordered issue relies on one read latency for all banks (docs/25).
 - The lane-address path of `l0_dma` (imported) has the depth the read-out engine had before its restructuring (docs/19); `l0_dma` is unchanged.
+
+## PE-1.4
+
+- **The L1 exists as RTL with generic bank models, not as a memory.** `rtl/l1/l1_bank.v` stands where a compiled macro would; no macro, technology,
+  timing, area or power result exists. Capacity is an assumption. The PE-1.3 statement "L1 is a behavioural model" still holds for every
+  PE-1.3 result, and the model stays in the repository as their reference.
+- The issuer of DMA descriptors and of L1 read requests is still the behavioural harness: no RTL scheduler exists, and request timing is the
+  harness's.
+- A second L1 port is driven only by simulation sources (the unit bench's programs; `sim/models/l1_sys_traffic.sv`, a labelled PROXY). No
+  interconnect adapter exists, and nothing is known about what a real client of that port would send.
+- A channel serves one request at a time on its lanes: a request costs at least one cycle of its own, which is visible on short transfers
+  (docs/33). The reorder store and the receive FIFO are flip-flops with several read and write positions; their multiplexers grow with words
+  times width.
+- Words of one write request for different banks can be written in either order (stream order holds per bank only); nothing is promised
+  about a request before its acknowledgment (docs/31).
+- The L1 flags illegal requests (no words, misaligned, out of range) and serves them with the address wrapped; it has no error answer.
+  There is no ordering between ports, no integrity check and no latency bound.
+- Not built: bank rows wider than a link word, true dual-port banks, a blocked address map, a second clock.
+- The workload proxies (grouped expert GEMM, weight-resident FFN, attention-like) are memory-traffic patterns. No hardware here implements
+  expert routing, a feed-forward network, attention, a softmax or a key / value cache.
+- Formal results are at reduced sizes; the read stream's data, the write address and mask and the write-then-read round trip are bounded
+  checks, and no liveness is proved (docs/32).
+

@@ -56,15 +56,21 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/epilogue/drain_fwd.v` | 83 |
 | `rtl/interfaces/completion_monitor.sv` | 43 |
 | `rtl/interfaces/ct_monitor.sv` | 42 |
+| `rtl/interfaces/l1_link_monitor.sv` | 89 |
 | `rtl/interfaces/mem_contract_pkg.sv` | 39 |
 | `rtl/interfaces/out_completion_monitor.sv` | 39 |
 | `rtl/interfaces/rv_monitor.sv` | 32 |
+| `rtl/l1/l1_bank.v` | 24 |
+| `rtl/l1/l1_rd.v` | 183 |
+| `rtl/l1/l1_top.v` | 70 |
+| `rtl/l1/l1_wr.v` | 150 |
+| `rtl/l1/l1_xbar.v` | 104 |
 | `rtl/matrix/mx_cell.v` | 37 |
 | `rtl/matrix/mx_engine.v` | 180 |
 | `rtl/matrix/mx_feed.v` | 135 |
 | `rtl/matrix/mx_stream.v` | 381 |
 | `rtl/matrix/win2f32.v` | 46 |
-| `rtl/matrix_subsystem_top.sv` | 395 |
+| `rtl/matrix_subsystem_top.sv` | 523 |
 | `rtl/memory/l0_bank.v` | 26 |
 | `rtl/memory/l0_banked.v` | 165 |
 | `rtl/memory/l0_banked_rx.v` | 150 |
@@ -75,7 +81,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/pe_top.v` | 171 |
 | `rtl/vector/l0_vsyn.v` | 147 |
 
-Total: 3,214 lines of RTL.
+Total: 3,962 lines of RTL.
 <!-- /GEN -->
 
 ## External dependencies

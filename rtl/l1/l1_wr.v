@@ -118,4 +118,33 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
     if (k_valid) qh <= (qh == WQ - 1) ? {QPW{1'b0}} : qh + 1'b1;
     wc <= wc + (acc ? 8'd1 : 8'd0) - (k_valid ? 8'd1 : 8'd0);
   end
+`ifdef FORMAL_L1
+  // Requirements F3 to F5 (formal/pe1_4.py), as an inductive invariant of this module with every input free (requests, the stream, the grants):
+  //   the FIFO never overflows and its pointers agree with its level; the words the requests still expect plus the words in the FIFO are the words not yet
+  //   given to a lane; a request's count of unwritten words is its words not yet on a lane plus the lanes that hold one of its words. An acknowledgment
+  //   (count zero, oldest request) is therefore given only when every word of the request has been granted its bank write, and one per request.
+  integer f, g; reg [23:0] f_sum; reg [QPW-1:0] f_e; reg [QPW:0] f_nd; reg [23:0] f_un; reg [7:0] f_ln; reg [QPW:0] f_ix;
+  always @* if (rst_n) begin
+    assert (fc <= WF && ((fh + fc[FPW-1:0]) & (WF - 1)) == ft);
+    assert (qh < WQ && qt < WQ && de < WQ && wc <= WQ && {{(8-QPW-1){1'b0}}, dn} <= wc && ((qh + wc) % WQ) == qt && ((de + dn) % WQ) == qt);
+    assert (NLW == 1 ? dl == 0 : 1'b1);
+    if (dn != 0) assert (d_off <= qn[de] && (d_off < qn[de] || qn[de] == 16'd0)); else assert (d_off == 16'd0);
+    f_sum = 24'd0;
+    for (f = 0; f < WQ; f = f + 1) if (f < dn) f_sum = f_sum + qn[(de + f) % WQ];
+    assert ({3'd0, exw} + fc + d_off == f_sum);
+    f_nd = wc - dn;                                                   // requests completely on the lanes or written, from the oldest on
+    for (f = 0; f < WQ; f = f + 1) if (f < wc) begin
+      f_e = (qh + f) % WQ;
+      f_un = (f < f_nd) ? 24'd0 : (f == f_nd) ? {8'd0, qn[f_e]} - {8'd0, d_off} : {8'd0, qn[f_e]};
+      f_ln = 8'd0;
+      for (g = 0; g < NLW; g = g + 1) if (l_v[g] && l_e[g] == f_e) f_ln = f_ln + 8'd1;
+      assert ({7'd0, q_rem[f_e]} == f_un + f_ln);
+    end
+    for (g = 0; g < NLW; g = g + 1) if (l_v[g]) begin                  // a lane holds a word of a request that is outstanding and has given words to lanes
+      assert (l_e[g] < WQ);
+      f_ix = (l_e[g] + WQ - qh) % WQ;
+      assert (f_ix < f_nd || (f_ix == f_nd && dn != 0 && d_off != 16'd0));
+    end
+  end
+`endif
 endmodule

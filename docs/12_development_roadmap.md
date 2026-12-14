@@ -35,3 +35,10 @@ PE-1.1 (memory interface contract), PE-1.2 (DMA ingress organisation) and PE-1.3
 arbitration with three clients) are done; each ends with a recommendation for architecture review (docs/20, docs/22, docs/27). PE-1.4, an L1
 implementation and PE-2 are not started.
 
+## Status after PE-1.4
+
+PE-1.4 (a parameterized L1 memory subsystem as RTL on the two DMA links, docs/29 to docs/34) is done and ends with three recommendations
+for architecture review (docs/33); nothing is frozen. It was written against a plan the phase itself proposed (docs/29 section 0). Part
+of what this roadmap lists under PE-8 (the L1 memory subsystem) now exists as RTL with generic bank models; the "complete PE workload
+simulation" of PE-8 does not. PE-1.5 and PE-2 are not started.
+

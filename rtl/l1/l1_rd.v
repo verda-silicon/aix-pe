@@ -118,4 +118,66 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     hs <= hs + tk;
     rc <= rc + (acc_q ? 8'd1 : 8'd0) - nlast;
   end
+`ifdef FORMAL_L1
+  // Requirement F1 (formal/pe1_4.py). ASSUMED of the memory: a granted read returns after FRLAT cycles on its lane with its tag, and nothing else returns
+  // (what rtl/l1/l1_xbar.v is shown to do: formal/pe1_4/l1_xbar_fv.sv, A4). SHOWN, as an inductive invariant of this module: a response finds its
+  // place reserved and empty; a granted read's place is free; the places in use are exactly the stream positions that were issued and not yet
+  // taken, all less than RB ahead of the oldest; so stored + in flight never exceeds the store and the memory is never back-pressured.
+  parameter FRLAT = 1;
+  reg [NLR-1:0] f_v1, f_v2; reg [NLR*TGW-1:0] f_t1, f_t2;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_v1 <= {NLR{1'b0}}; f_v2 <= {NLR{1'b0}}; end else begin f_v1 <= lq_valid & lq_grant; f_v2 <= f_v1; end
+  always @(posedge clk) begin f_t1 <= lq_tag; f_t2 <= f_t1; end
+  wire [NLR-1:0] f_vl = (FRLAT == 1) ? f_v1 : f_v2; wire [NLR*TGW-1:0] f_tl = (FRLAT == 1) ? f_t1 : f_t2;
+  // f_d: the stream position of word 0 of the request on the lanes (or, with none there, of the next request) minus the position of the oldest word not
+  // taken, as a number (the design keeps both positions modulo 4 RB only; negative while words of the request on the lanes are being taken)
+  reg signed [20:0] f_d;
+  always @(posedge clk or negedge rst_n) if (!rst_n) f_d <= 21'sd0;
+    else f_d <= f_d - $signed({17'd0, tk}) + ((c_done) ? $signed({5'd0, c_words}) : 21'sd0);
+  integer f, fk; reg [RB-1:0] f_in; reg [7:0] f_n, f_p; reg signed [20:0] f_w; reg f_iss; reg [TGW-1:0] f_s; reg [SQ-1:0] f_x;
+  always @* if (rst_n) begin
+    assume (ls_valid == f_vl);
+    for (f = 0; f < NLR; f = f + 1) if (f_vl[f]) assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);
+    // the reads in flight hold distinct places, and those are exactly the reserved ones
+    f_in = {RB{1'b0}}; f_n = 8'd0; f_p = 8'd0;
+    for (f = 0; f < NLR; f = f + 1) begin
+      if (f_v1[f]) begin f_in[f_t1[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
+      if (FRLAT != 1 && f_v2[f]) begin f_in[f_t2[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
+    end
+    for (f = 0; f < RB; f = f + 1) f_p = f_p + f_in[f];
+    assert (f_p == f_n);
+    assert (f_in == sr);
+    assert ((sv & sr) == {RB{1'b0}});
+    assert (o_occ + rsv_n <= RB);
+    // the request on the lanes: lane j reads the words j, j + NLR, ...; a granted word was inside the window
+    f_x = c_s - hs;
+    assert (f_d[SQ-1:0] == f_x);
+    assert (f_d <= RB && f_d >= -21'sd65535);
+    assert (!c_valid || c_words != 16'd0);
+    assert (c_valid || f_d >= 0);
+    assert (!c_valid || f_d + $signed({5'd0, c_words}) >= 0);      // no more words of the request on the lanes are taken than it has
+    // the queue: pointers and count agree; no queued request is empty
+    assert (qh < RQ && qt < RQ && qc <= RQ && ((qh + qc) % RQ) == qt);
+    // requests accepted and not sent completely: those queued, the one on the lanes while its last word is not issued, and one per last word in the store or in flight
+    f_n = 8'd0;
+    for (f = 0; f < RB; f = f + 1) f_n = f_n + (sl[f] && (sv[f] || sr[f]));
+    assert ({24'd0, rc} == {28'd0, qc} + ((c_valid && !({3'd0, l_w[(c_words - 16'd1) % NLR]} > {4'd0, c_words} - 20'd1)) ? 32'd1 : 32'd0) + {24'd0, f_n});
+    assert (rc <= RQ);
+    for (f = 0; f < RQ; f = f + 1) if (f < qc) assert (qn[(qh + f) % RQ] != 16'd0);
+    for (f = 0; f < NLR; f = f + 1) begin
+      assert (l_w[f] >= f && ((l_w[f] - f) % NLR) == 0 && l_w[f] < 17'd65536 + NLR);
+      if (c_valid && l_w[f] >= NLR + f) assert ($signed({4'd0, l_w[f]}) - NLR + f_d < RB);
+      if (c_valid) assert ($signed({4'd0, l_w[f]}) + f_d >= 0);      // every word older than the oldest one not taken was issued
+    end
+    // a place is in use exactly if its position in the window was issued
+    for (fk = 0; fk < RB; fk = fk + 1) begin
+      f_w = fk - f_d;
+      if (f_w < 0) f_iss = 1'b1;
+      else f_iss = c_valid && (f_w < $signed({5'd0, c_words})) && ($signed({4'd0, l_w[f_w % NLR]}) > f_w);
+      f_s = hs[TGW-1:0] + fk;
+      assert ((sv[f_s] | sr[f_s]) == f_iss);
+    end
+    for (f = 0; f < NLR; f = f + 1) if (lq_valid[f] && lq_grant[f]) assert (!sr[lq_tag[f*TGW +: TGW]] && !sv[lq_tag[f*TGW +: TGW]]);
+    for (f = 0; f < NLR; f = f + 1) if (ls_valid[f]) assert (sr[ls_tag[f*TGW +: TGW]] && !sv[ls_tag[f*TGW +: TGW]]);
+  end
+`endif
 endmodule

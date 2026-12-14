@@ -77,7 +77,7 @@ int main(int argc, char** argv) {
   std::vector<size_t> wfeed(NP, 0);
   std::vector<St> s_first(NP), s_rdone(NP), s_wack(NP), s_wtail(NP);
   std::vector<long> rwords(NP, 0), wwords(NP, 0), c_rwwin(NP, 0), c_rwarb(NP, 0), c_rwlink(NP, 0), c_wwarb(NP, 0), c_fifo(NP, 0), c_nohdr(NP, 0), mx_rstore(NP, 0), mx_wfifo(NP, 0), mx_rout(NP, 0), mx_wout(NP, 0), ill(NP, 0);
-  std::vector<long> arbw(NCA, 0); long bank_rd = 0, bank_wr = 0, bank_both = 0;
+  std::vector<long> arbw(NCA, 0), lastdone(NP, -1); long bank_rd = 0, bank_wr = 0, bank_both = 0;
   size_t ndone = 0; long c = 0; bool fin = false; int rst_left = 0; size_t ri = 0; long nreset = 0;
   auto complete = [&](int oi) { return ops[oi].done >= 0; };
   auto fill = [&](int p, int oi) { Op& o = ops[oi]; for (long w = 0; w < o.words; w++) { Word x; for (int b = 0; b < WB; b++) x.b[b] = wbyte(o.idx, w, b); wpend[p].push_back(x); } };
@@ -125,7 +125,7 @@ int main(int argc, char** argv) {
         if (std::memcmp(w.b.data(), ops[oi].exp.data() + pos * WB, WB)) err("cycle %ld: read op %ld word %ld differs from the expected data", c, ops[oi].idx, pos);
       }
       for (int i = 0; i < n; i++) { Op& o = ops[rdq[p].front()]; if (o.got == 0) { o.first = c; s_first[p].add(c - o.acc); } o.got++; rwords[p]++;
-        if (o.got == o.words) { o.done = c; ndone++; s_rdone[p].add(c - o.acc); if (logev) std::printf("d %ld %d %d\n", c, p, o.idx); rdq[p].pop_front(); } }
+        if (o.got == o.words) { o.done = c; ndone++; lastdone[p] = c; s_rdone[p].add(c - o.acc); if (logev) std::printf("d %ld %d %d\n", c, p, o.idx); rdq[p].pop_front(); } }
     }
     t.eval();
     // ---- handshakes of this cycle
@@ -156,7 +156,7 @@ int main(int argc, char** argv) {
           if (o.chk) { long wa = o.addr / WB;      // committed means readable: the bank contents now
             for (long w = 0; w < o.words; w++) { t.bd_addr = (wa + w) % CAP; t.eval(); Word x = getw(t.bd_rdata, 0, WB);
               for (int b = 0; b < WB; b++) if (!(w == o.words - 1 && o.last != 0 && b >= o.last) && x.b[b] != wbyte(o.idx, w, b)) { err("cycle %ld: write op %ld acknowledged, word %ld is not in the bank", c, o.idx, w); break; } } }
-          o.done = c; ndone++; s_wack[p].add(c - o.acc); if (o.words) s_wtail[p].add(c - o.lasttk); if (logev) std::printf("k %ld %d %d\n", c, p, o.idx); } }
+          o.done = c; ndone++; lastdone[p] = c; s_wack[p].add(c - o.acc); if (o.words) s_wtail[p].add(c - o.lasttk); if (logev) std::printf("k %ld %d %d\n", c, p, o.idx); } }
       // ---- statistics and limits
       long ro = G(t.o_rout, p * 8, 8), wo = G(t.o_wout, p * 8, 8), st = G(t.o_rocc, p * (TGW + 1), TGW + 1) + G(t.o_rinfl, p * (TGW + 1), TGW + 1), ff = G(t.o_wfifo, p * (FPW + 1), FPW + 1);
       if (ro > mx_rout[p]) mx_rout[p] = ro; if (wo > mx_wout[p]) mx_wout[p] = wo; if (st > mx_rstore[p]) mx_rstore[p] = st; if (ff > mx_wfifo[p]) mx_wfifo[p] = ff;
@@ -185,7 +185,7 @@ int main(int argc, char** argv) {
   if (!fin) err("not finished after %ld cycles (%ld of %ld requests complete)", c, (long)ndone, (long)ops.size());
   for (int p = 0; p < NP; p++) {
     auto pst = [&](const char* n, St& s) { std::printf("R p%d_%s_n %ld\nR p%d_%s_min %ld\nR p%d_%s_sum %ld\nR p%d_%s_max %ld\n", p, n, s.n, p, n, s.mn < 0 ? 0 : s.mn, p, n, s.sum, p, n, s.mx); };
-    std::printf("R p%d_read_words %ld\nR p%d_write_words %ld\n", p, rwords[p], p, wwords[p]);
+    std::printf("R p%d_read_words %ld\nR p%d_write_words %ld\nR p%d_last_complete_cycle %ld\n", p, rwords[p], p, wwords[p], p, lastdone[p]);
     pst("read_first_word_latency", s_first[p]); pst("read_complete_latency", s_rdone[p]); pst("write_ack_latency", s_wack[p]); pst("write_last_word_to_ack", s_wtail[p]);
     std::printf("R p%d_read_window_wait_cycles %ld\nR p%d_read_bank_wait_cycles %ld\nR p%d_read_link_wait_cycles %ld\nR p%d_write_bank_wait_cycles %ld\nR p%d_write_fifo_full_cycles %ld\nR p%d_write_no_request_cycles %ld\n", p, c_rwwin[p], p, c_rwarb[p], p, c_rwlink[p], p, c_wwarb[p], p, c_fifo[p], p, c_nohdr[p]);
     std::printf("R p%d_read_store_max %ld\nR p%d_write_fifo_max %ld\nR p%d_read_outstanding_max %ld\nR p%d_write_outstanding_max %ld\nR p%d_illegal %ld\n", p, mx_rstore[p], p, mx_wfifo[p], p, mx_rout[p], p, mx_wout[p], p, ill[p]);
