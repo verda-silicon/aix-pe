@@ -1,6 +1,8 @@
 # 37. PE-1.4 closure plan
 
-> Status: PLAN, **not approved and not started.** Nothing in this document is implemented. It is written for the architecture owner's
+> Status: PLAN, **approved for implementation by the architecture owner on 2026-12-14 with modifications** (docs/38, which governs
+> where it differs: the semantics of D3, the thresholds of D7, the conditions of D8, the execution order with O before E). The text
+> below is the plan as submitted. Progress: the closure log at the end. Original status line: not approved and not started. Nothing in this document is implemented. It is written for the architecture owner's
 > approval after the review of commit `8e431be` (docs/35) and the reconciliation of the acceptance scope (docs/36). No RTL, test,
 > experiment, synthesis job or formal run is made under this plan before that approval. PE-1.5 and PE-2 are not started and are not
 > part of it.
@@ -332,3 +334,16 @@ not begin.
 
 Committed and pushed: the implementation `8e431be` (unchanged), and these three review documents. Not done: everything in sections
 4 to 6. Waiting for: the decisions of section 3 and the approval of this plan; the account's billing for M5.
+
+## 10. Closure log
+
+| Step (docs/38 section 11) | State | Commit / evidence |
+|---|---|---|
+| 1 decisions and scope amendments recorded | done | docs/38 |
+| 2 initial checkpoint preserved | done | tag `pe1_4-initial` on `8e431be` |
+| 3 contracts | not started | - |
+| 4 M1, M2, M3 | not started | - |
+| 5 M4 | not started | - |
+| 6 O1 / O2 | not started | - |
+| 7 Group E | not started | - |
+| 8 final acceptance, CI | not started; CI blocked by account billing | - |

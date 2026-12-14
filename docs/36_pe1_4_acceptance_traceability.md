@@ -133,7 +133,11 @@ resource-overflow condition":
   "must not silently corrupt memory";
 - reset safety outside the common reset is not demonstrated either way: nothing shows a failure and nothing shows safety.
 
-This review does not assign the status. Its recommendation is that PE-1.4 be treated as **not accepted, closure required**, and that
+**Owner's classification (2026-12-14, docs/38): FAIL - Correctness Closure Required**, because an illegal request can access and
+modify memory outside its permitted range. The closure is approved; the matrix above is the state at `8e431be` and is maintained
+through the closure (section 9).
+
+This review did not assign the status. Its recommendation is that PE-1.4 be treated as **not accepted, closure required**, and that
 not even a conditional pass be recorded before AC-08, AC-11, AC-13 and AC-14 are closed, because all four are correctness or
 interface criteria and the plan's own rule is "do not downgrade a known correctness failure into a performance limitation".
 
@@ -238,7 +242,24 @@ Each is a proposal. None is in effect, and none concerns a correctness or interf
 | W4 | Perfetto timelines and FST waveforms (section 20) | one representative run of each kind instead of a set | artifacts, no decision rests on them | named runs in E6 |
 | W5 | Cycle model, stage B (section 8, AC-33) | **not proposed.** Listed here because docs/34 treated it as dispensable. This review does not recommend waiving it: the original plan makes it the instrument for capacity and bandwidth screening, and AC-33 has no content without it | - | E3 |
 
+## 7a. Owner-approved scope amendments (2026-12-14)
+
+Recorded in docs/38 section 9 as SA-1 to SA-4: 128-byte bank words, eight-cycle read latency, blocked and XOR bank maps, and
+exhaustive waveform and timeline generation are **deferred by the owner**. They are unimplemented and unevaluated and are not counted
+as satisfied in any row. W2's read latency 4 and W1's 32-byte words were not amended and remain required. The cycle model (W5) is
+not waived.
+
 ## 8. What the owner is asked to decide
 
 Listed once in docs/37 (decisions D1 to D8). Until then every row above stands as written, and no status in docs/34 is to be read as
 an acceptance.
+
+Decided on 2026-12-14: docs/38.
+
+## 9. Closure progress against the matrix
+
+Updated at every closure checkpoint. A row changes status only with committed evidence.
+
+| Checkpoint | Criteria whose status changed | Evidence |
+|---|---|---|
+| `8e431be` (initial, tag `pe1_4-initial`) | the matrix of section 3 | as cited there |
