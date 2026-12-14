@@ -1,0 +1,121 @@
+// Read channel of one L1 port (PE-1.4, docs/30): read requests in, a word stream out. EXPERIMENTAL.
+//
+//   read request (rq_*, ready / valid; ready depends on registered state only): byte address (a multiple of WB), words, valid bytes of
+//   the last word (0 = all; the rest of the last word is sent as zero). At most min(RQ, cfg_rmax) requests are accepted and not yet
+//   sent completely (the outstanding-request limit).
+//   stream (ig_*, count / take, docs/15 CT1 to CT4): the words of the requests in acceptance order, each request's words in address
+//   order, without a gap and without a foreign word (the proposed clauses O-1 (a) and E-1 (a)); at most min(NI, cfg_iw) per cycle.
+//
+//   One request at a time is on the NLR read lanes: lane j reads the words j, j + NLR, ... of the request. Every word has a position
+//   in the stream; its place in the reorder store is that position modulo RB, and a lane asks for a word only while the position is
+//   less than RB ahead of the oldest word not yet taken. A response therefore always finds its place free, and the memory is never
+//   back-pressured (check F1). The store is drained in position order.
+//   A request with no words is accepted and ignored; it and a request whose address is not a multiple of WB raise `st_illegal`
+//   (sticky). Addresses wrap at the capacity (the range check is the top's, which knows the capacity).
+module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter RQ = 4, parameter RB = 16, parameter AW = 10,
+               parameter TGW = (RB > 1) ? $clog2(RB) : 1, parameter IW = $clog2(NI + 1), parameter LBW = $clog2(WB + 1),
+               parameter SQ = TGW + 2, parameter QPW = (RQ > 1) ? $clog2(RQ) : 1, parameter SBW = (WB > 1) ? $clog2(WB) : 1) (
+  input  wire clk, input wire rst_n,
+  input  wire [IW-1:0] cfg_iw, input wire [7:0] cfg_rmax,
+  input  wire rq_valid, output wire rq_ready, input wire [31:0] rq_addr, input wire [15:0] rq_words, input wire [LBW-1:0] rq_last,
+  output reg  [IW-1:0] ig_count, output reg [NI*WB*8-1:0] ig_data, input wire [IW-1:0] ig_take,
+  output reg  [NLR-1:0] lq_valid, output reg [NLR*AW-1:0] lq_addr, output reg [NLR*TGW-1:0] lq_tag, input wire [NLR-1:0] lq_grant,
+  input  wire [NLR-1:0] ls_valid, input wire [NLR*TGW-1:0] ls_tag, input wire [NLR*WB*8-1:0] ls_data,
+  // observation: requests outstanding, words stored, words in flight; why a lane or the link waits; sticky illegal-request flag
+  output wire [7:0] o_rout, output reg [TGW:0] o_occ, output wire [TGW:0] o_infl, output wire o_wwin, output wire o_warb, output wire o_wlink, output reg st_illegal
+);
+  generate
+    if (RB < 2 || RB < NLR || RB < NI || (RB & (RB - 1)) != 0 || RQ < 1 || RQ > 128 || NLR < 1 || NI < 1 || (WB & (WB - 1)) != 0) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_rd u(); end
+  endgenerate
+  // ---- requests accepted and not yet on the lanes
+  reg [AW-1:0] qa [0:RQ-1]; reg [15:0] qn [0:RQ-1]; reg [LBW-1:0] ql [0:RQ-1];
+  reg [QPW-1:0] qh, qt; reg [QPW:0] qc;
+  reg [7:0] rc;                                       // accepted and not sent completely
+  assign rq_ready = rst_n && (rc < RQ) && (rc < cfg_rmax);
+  assign o_rout = rc;
+  wire acc = rq_valid && rq_ready;
+  wire acc_q = acc && (rq_words != 16'd0);
+  wire [31:0] rq_w = rq_addr >> $clog2(WB);
+  // ---- the request on the lanes
+  reg c_valid; reg [AW-1:0] c_base; reg [15:0] c_words; reg [LBW-1:0] c_last; reg [SQ-1:0] c_s;      // c_s: stream position of its word 0 (modulo 4 RB)
+  reg [16:0] l_w [0:NLR-1];                           // per lane: the next word of the request it reads
+  reg [SQ-1:0] hs;                                    // stream position of the oldest word not yet taken
+  reg [NLR-1:0] l_act, l_win; reg [SQ-1:0] l_seq [0:NLR-1]; reg [SQ-1:0] l_d;
+  integer j;
+  always @* begin
+    for (j = 0; j < NLR; j = j + 1) begin
+      l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});
+      l_seq[j] = c_s + l_w[j][SQ-1:0];
+      l_d = l_seq[j] - hs;
+      l_win[j] = (l_d < RB);
+      lq_valid[j] = l_act[j] && l_win[j];
+      lq_addr[j*AW +: AW] = c_base + l_w[j];
+      lq_tag[j*TGW +: TGW] = l_seq[j][TGW-1:0];
+    end
+  end
+  reg c_done; integer jd;
+  always @* begin
+    c_done = c_valid;
+    for (jd = 0; jd < NLR; jd = jd + 1) if (l_act[jd] && !(lq_grant[jd] && (l_w[jd] + NLR >= {1'b0, c_words}))) c_done = 1'b0;
+  end
+  wire load = (c_done || !c_valid) && (qc != 0);
+  assign o_wwin = |(l_act & ~l_win); assign o_warb = |(lq_valid & ~lq_grant);
+  // ---- the reorder store: one place per stream position modulo RB
+  reg [WB*8-1:0] sd [0:RB-1]; reg [RB-1:0] sv, sl, sr;      // valid; the word is the last of its request; reserved (granted, response not yet in)
+  reg [LBW-1:0] sb [0:RB-1];                                 // valid bytes of that last word
+  // ---- the stream: the valid places from the oldest position on
+  reg run; integer i, bb; reg [TGW-1:0] hx; reg [IW-1:0] lim, n_off;
+  always @* begin
+    lim = (cfg_iw < NI) ? cfg_iw : NI;
+    run = 1'b1; n_off = {IW{1'b0}}; ig_data = {(NI*WB*8){1'b0}};
+    for (i = 0; i < NI; i = i + 1) begin
+      hx = hs[TGW-1:0] + i;
+      if (run && sv[hx] && (i < lim)) begin n_off = n_off + 1'b1; ig_data[i*WB*8 +: WB*8] = sd[hx]; end else run = 1'b0;
+    end
+    ig_count = rst_n ? n_off : {IW{1'b0}};
+  end
+  wire [IW-1:0] tk = (ig_take < ig_count) ? ig_take : ig_count;
+  assign o_wlink = (ig_count > tk);
+  integer oc; reg [TGW:0] rsv_n;
+  always @* begin o_occ = 0; rsv_n = 0; for (oc = 0; oc < RB; oc = oc + 1) begin o_occ = o_occ + sv[oc]; rsv_n = rsv_n + sr[oc]; end end
+  assign o_infl = rsv_n;
+  // ---- state
+  integer k, x; reg [7:0] nlast; reg [TGW-1:0] tx, gx_; reg [WB*8-1:0] md;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin
+    qh <= {QPW{1'b0}}; qt <= {QPW{1'b0}}; qc <= {(QPW+1){1'b0}}; rc <= 8'd0; c_valid <= 1'b0; c_base <= {AW{1'b0}}; c_words <= 16'd0; c_last <= {LBW{1'b0}}; c_s <= {SQ{1'b0}};
+    hs <= {SQ{1'b0}}; sv <= {RB{1'b0}}; sl <= {RB{1'b0}}; sr <= {RB{1'b0}}; st_illegal <= 1'b0;
+    for (k = 0; k < NLR; k = k + 1) l_w[k] <= k[16:0];
+  end else begin
+    // a new request
+    if (acc && (rq_words == 16'd0 || (WB > 1 && rq_addr[SBW-1:0] != {SBW{1'b0}}))) st_illegal <= 1'b1;
+    if (acc_q) begin qa[qt] <= rq_w[AW-1:0]; qn[qt] <= rq_words; ql[qt] <= rq_last; qt <= (qt == RQ - 1) ? {QPW{1'b0}} : qt + 1'b1; end
+    // the lanes: a granted lane goes to its next word; when all words of the request are granted the next request is loaded
+    for (k = 0; k < NLR; k = k + 1) if (lq_valid[k] && lq_grant[k]) begin
+      l_w[k] <= l_w[k] + NLR;
+      gx_ = l_seq[k][TGW-1:0];
+      sr[gx_] <= 1'b1; sl[gx_] <= (l_w[k] == {1'b0, c_words} - 17'd1); sb[gx_] <= c_last;
+    end
+    if (load) begin
+      c_valid <= 1'b1; c_base <= qa[qh]; c_words <= qn[qh]; c_last <= ql[qh]; c_s <= c_valid ? c_s + c_words[SQ-1:0] : c_s;
+      qh <= (qh == RQ - 1) ? {QPW{1'b0}} : qh + 1'b1;
+      for (k = 0; k < NLR; k = k + 1) l_w[k] <= k[16:0];
+    end else if (c_done) begin c_valid <= 1'b0; c_s <= c_s + c_words[SQ-1:0]; end
+    qc <= qc + (acc_q ? 1'b1 : 1'b0) - (load ? 1'b1 : 1'b0);
+    // responses: into the place reserved at the grant; of a last word only the valid bytes
+    for (k = 0; k < NLR; k = k + 1) if (ls_valid[k]) begin
+      tx = ls_tag[k*TGW +: TGW];
+      md = ls_data[k*WB*8 +: WB*8];
+      for (x = 0; x < WB; x = x + 1) if (sl[tx] && sb[tx] != {LBW{1'b0}} && x >= sb[tx]) md[x*8 +: 8] = 8'h00;
+      sd[tx] <= md; sv[tx] <= 1'b1; sr[tx] <= 1'b0;
+    end
+    // the words taken
+    nlast = 8'd0;
+    for (k = 0; k < NI; k = k + 1) if (k < tk) begin
+      tx = hs[TGW-1:0] + k;
+      sv[tx] <= 1'b0;
+      if (sl[tx]) nlast = nlast + 8'd1;
+    end
+    hs <= hs + tk;
+    rc <= rc + (acc_q ? 8'd1 : 8'd0) - nlast;
+  end
+endmodule
