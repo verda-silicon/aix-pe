@@ -120,7 +120,7 @@ def ci_equivalents(jobs=6, write=True):
 # ---------------------------------------------------------------- audit (acceptance criteria 5 and 6): what the L1 RTL names and depends on
 PRODUCT_WORDS = ["nvlink", "pcie", "pci express", "rdma", "infiniband", "ethernet", "cxl", "hbm", "lpddr", "ddr5", "b300", "gb300", "dgx", "nvl72", "ffn", "feed-forward", "expert", "attention", "moe", "softmax", "transformer", "token", "die", "chiplet", "interposer", "noc ", "mesh"]
 ENGINE_PARAMETERS = ["R", "C", "KMAX", "NC", "BW", "PF", "BWR", "TOPO", "DENSE", "L0NB", "L0DEPTH", "DMAO", "INGQ", "GVU"]
-L1_RTL = ["rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v"]
+L1_RTL = ["rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v"]
 
 
 def audit(jobs=None):

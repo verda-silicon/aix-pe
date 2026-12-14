@@ -73,6 +73,13 @@ def validate(cfg, name="configuration"):
     assert rtl["L1CV"] == 1 or rtl["L1"], f"{name}: L1CV = 2 needs the L1"
     assert not rtl["DMAC"] or (rtl["L1"] and rtl["L1CV"] == 2 and rtl["DMAO"]), f"{name}: DMAC = 1 needs L1 = 1, L1CV = 2 and DMAO = 1"
     assert rtl["DIOQ"] <= rtl["DIDQ"], f"{name}: DIOQ cannot exceed DIDQ"
+    if rtl["L1ORG"] & 1:
+        assert rtl["L1"] and pow2(rtl["L1NLR"]) and rtl["L1RB"] % rtl["L1NLR"] == 0 and rtl["INGNI"] <= rtl["L1NLR"], f"{name}: L1ORG bit 0 needs L1NLR a power of two, L1RB a multiple of it and INGNI <= L1NLR"
+    if rtl["L1ORG"] & 2:
+        assert rtl["L1"] and rtl["L1CV"] == 2 and rtl["L1WF"] % rtl["L1NLW"] == 0 and rtl["DONO"] <= rtl["L1NLW"], f"{name}: L1ORG bit 1 needs L1CV = 2, L1WF a multiple of L1NLW and DONO <= L1NLW"
+    # parameter safety (plan section 3.3; the modules refuse the same at elaboration)
+    assert not rtl["DMAO"] or rtl["DOCQ"] <= 9, f"{name}: the read-out engine's stream position covers at most 9 started descriptors of full length (DOCQ)"
+    assert not rtl["L1"] or rtl["L1WQ"] <= 32, f"{name}: the L1 write channel's count of expected words covers at most 32 requests of full length (L1WQ)"
     return cfg
 
 
@@ -87,7 +94,7 @@ def generics(cfg):
     return g
 
 
-CLOSURE = ("L1CV", "DMAC", "DIDQ", "DIOQ")      # PE-1.4 closure: parameters of the top that the benches of the earlier contract versions do not have
+CLOSURE = ("L1CV", "L1ORG", "DMAC", "DIDQ", "DIOQ")      # PE-1.4 closure: parameters of the top that the benches of the earlier contract versions do not have
 
 
 def bench_generics(cfg):

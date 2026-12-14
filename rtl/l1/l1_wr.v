@@ -32,7 +32,9 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
   output wire [7:0] o_wout, output wire [FPW:0] o_fifo, output wire es_fifo, output wire es_nohdr, output wire o_warb, output reg st_illegal
 );
   generate
-    if (WF < 2 || WF < NO || WF < NLW || (WF & (WF - 1)) != 0 || WQ < 1 || WQ > 128 || NLW < 1 || (NLW & (NLW - 1)) != 0 || NO < 1 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0)
+    // WQ at most 32: `exw`, the words the accepted requests still expect, has 21 bits, and 32 requests of 65,535 words are the most it holds (parameter-safety
+    // review of the closure, plan section 3.3; before it the limit here was 128, which the counter did not cover)
+    if (WF < 2 || WF < NO || WF < NLW || (WF & (WF - 1)) != 0 || WQ < 1 || WQ > 32 || NLW < 1 || (NLW & (NLW - 1)) != 0 || NO < 1 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0)
       begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_wr u(); end
   endgenerate
   // ---- requests accepted and not acknowledged; q_rem: words of the request not yet written to a bank

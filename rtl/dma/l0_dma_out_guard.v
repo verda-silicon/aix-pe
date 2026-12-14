@@ -74,4 +74,35 @@ module l0_dma_out_guard #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 
       n_fin <= n_fin + (fin ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);
     end
   end
+`ifdef FORMAL_DMAI
+  // PE-1.4 closure (formal/pe1_4c.py, group dmaog). An inductive invariant with every input free (descriptors, the engine's ready, refusal and completion,
+  // the link, the issuer). ASSUMED of the engine behind it (rtl/dma/l0_dma_out.v, shown in PE-1.3: CP5, completions in descriptor order): it completes only
+  // a descriptor it was given and has not completed.
+  //   O1  the table: [hd, fn) finished, [fn, tl) live, consistent with the counts; never more than NT accepted and not reported
+  //   O2  the identifiers of the descriptors accepted and not reported are pairwise distinct (clause ID-2)
+  //   O4  a descriptor ends OK only in a cycle in which the engine completes one (the outcome is never earlier than the completion)
+  //   O3  what reaches the engine is legal, including its L1 destination: aligned and inside the window (so the L1 never receives an illegal write request from here)
+  integer f, g; reg [NTW-1:0] fx, fy;
+  always @* if (rst_n) begin
+    assume (!d_valid || n_tot != n_fin);
+    assert (hd < NT && fn < NT && tl < NT && n_tot <= NT && n_fin <= n_tot);                                                              // O1
+    assert ((({4'd0, hd} + {4'd0, n_fin}) % NT) == {4'd0, fn} && (({4'd0, hd} + {4'd0, n_tot}) % NT) == {4'd0, tl});
+    fx = hd;                                                                                                                             // O2
+    for (f = 0; f < NT; f = f + 1) begin
+      fy = nxt(fx);
+      for (g = f + 1; g < NT; g = g + 1) begin if (g < n_tot) assert (qi[fx] != qi[fy]); fy = nxt(fy); end
+      fx = nxt(fx);
+    end
+    if (t_valid) begin                                                                                                                   // O3
+      assert (link_up && g_words != {LW{1'b0}} && (WB == 1 || g_l1[SBW-1:0] == {SBW{1'b0}}) && {{(32-LBW){1'b0}}, g_last} <= WB && (MASKG == 1 || (g_last % MASKG) == 0));
+      assert ({1'b0, g_w} >= {{(32-WAW){1'b0}}, cfg_wlo} && g_lend <= {{(32-WAW){1'b0}}, cfg_whi});
+      fx = hd; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot) assert (qi[fx] != g_id); fx = nxt(fx); end
+    end
+    assert (!(g_err && t_valid));
+    assert (!c_valid || n_fin != 0);
+    assert (!fin || d_valid);                                                                                                            // O4: a descriptor is finished as OK only by the engine's completion
+    cover (n_tot == NT); cover (lkab && n_tot != n_fin); cover (lkab && fin); cover (g_err && g_code == 3'd2); cover (g_err && g_code == 3'd4); cover (g_err && g_code == 3'd5); cover (g_err && g_code == 3'd7);
+    cover (c_valid && c_ready && c_status == 2'd1); cover (push && fin && pop);
+  end
+`endif
 endmodule

@@ -59,6 +59,10 @@ module l0_dma_out #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, pa
         (ISS == 0 && (ORW % NLO != 0 || NO > NLO)) || (ISS == 1 && ((1 << TGW) < ORW || NO > ORW)) || (ISS != 0 && ISS != 1) ||
         (EGQ != 0 && (EGQ % NO != 0 || (NO & (NO - 1)) != 0))) begin : g_illegal PE_ILLEGAL_PARAMETERS_l0_dma_out u(); end
   endgenerate
+  // Parameter safety (review of the PE-1.4 closure, plan section 3.3; no behaviour changes): the test "all words of the oldest descriptor have left" is the sign of
+  // a difference of stream positions (hd, below) and is right only while the words of the later started descriptors that may have left stay below 2^(SW-1).
+  // With CQ started descriptors of up to 2^LW - 1 words that needs (CQ - 1) * (2^LW - 1) < 2^(SW-1): CQ at most 9 with SW = LW + 4. More is refused here.
+  generate if ((CQ - 1) * ((1 << LW) - 1) >= (1 << (SW - 1))) begin : g_illegal_cq PE_ILLEGAL_PARAMETERS_l0_dma_out_CQ_too_large_for_the_stream_position u(); end endgenerate
   // ---------------------------------------------------------------- descriptor queue
   reg [AWD-1:0] qb [0:DQ-1]; reg [LW-1:0] qn [0:DQ-1]; reg [LBW-1:0] ql [0:DQ-1]; reg [3:0] qg [0:DQ-1]; reg [7:0] qo [0:DQ-1]; reg [L1AW-1:0] qa [0:DQ-1]; reg [IDW-1:0] qi [0:DQ-1];
   reg [DQW:0] qc; reg [DQW-1:0] qr, qw;

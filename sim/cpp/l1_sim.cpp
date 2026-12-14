@@ -101,7 +101,7 @@ int main(int argc, char** argv) {
   std::vector<size_t> wfeed(NP, 0);
   std::vector<St> s_first(NP), s_rdone(NP), s_wack(NP), s_wtail(NP);
   std::vector<long> rwords(NP, 0), wwords(NP, 0), c_rwwin(NP, 0), c_rwarb(NP, 0), c_rwlink(NP, 0), c_wwarb(NP, 0), c_fifo(NP, 0), c_nohdr(NP, 0), mx_rstore(NP, 0), mx_wfifo(NP, 0), mx_rout(NP, 0), mx_wout(NP, 0), ill(NP, 0);
-  std::vector<long> arbw(NCA, 0), lastdone(NP, -1); long bank_rd = 0, bank_wr = 0, bank_both = 0;
+  std::vector<long> arbw(NCA, 0), lastdone(NP, -1), arbrun(NB * NCA, 0), arbmax(NCA, 0); long bank_rd = 0, bank_wr = 0, bank_both = 0;
   size_t ndone = 0; long c = 0; bool fin = false; int rst_left = 0; size_t ri = 0; long nreset = 0;
   auto complete = [&](int oi) { return ops[oi].done >= 0; };
   auto fill = [&](int p, int oi) { Op& o = ops[oi]; for (long w = 0; w < o.words; w++) { Word x; for (int b = 0; b < WB; b++) x.b[b] = wbyte(o.idx, w, b); wpend[p].push_back(x); } };
@@ -240,7 +240,7 @@ int main(int argc, char** argv) {
       ill[p] = G(t.st_illegal, p, 1);
     }
     for (int b = 0; b < NB; b++) { int r = G(t.b_rd, b, 1), w = G(t.b_wr, b, 1); bank_rd += r; bank_wr += w; bank_both += (r && w);
-      for (int x = 0; x < NCA; x++) if (G(t.b_req, b * NCA + x, 1) && !G(t.b_gnt, b * NCA + x, 1)) arbw[x]++; }
+      for (int x = 0; x < NCA; x++) { bool w = G(t.b_req, b * NCA + x, 1) && !G(t.b_gnt, b * NCA + x, 1); if (w) { arbw[x]++; if (++arbrun[b * NCA + x] > arbmax[x]) arbmax[x] = arbrun[b * NCA + x]; } else arbrun[b * NCA + x] = 0; } }
     tick();
     bool idle = (ndone == ops.size());
     for (int p = 0; p < NP; p++) if (held[p] || !wpend[p].empty()) idle = false;
@@ -264,6 +264,7 @@ int main(int argc, char** argv) {
     std::printf("R p%d_read_store_max %ld\nR p%d_write_fifo_max %ld\nR p%d_read_outstanding_max %ld\nR p%d_write_outstanding_max %ld\nR p%d_illegal %ld\n", p, mx_rstore[p], p, mx_wfifo[p], p, mx_rout[p], p, mx_wout[p], p, ill[p]);
     if (CV == 2) { std::printf("R p%d_flushes %ld\nR p%d_cancelled_reads %ld\nR p%d_cancelled_writes %ld\nR p%d_flush_done_cycles_max %ld\n", p, n_flush[p], p, canc_r[p], p, canc_w[p], p, fl_max[p]);
       for (int k = 1; k < 7; k++) std::printf("R p%d_refused_code%d %ld\n", p, k, refused[p * 8 + k]); }
+    std::printf("R p%d_read_arbitration_wait_max %ld\nR p%d_write_arbitration_wait_max %ld\n", p, arbmax[p], p, arbmax[NP + p]);      // the longest run of cycles a channel asked one bank without being granted
     std::printf("R p%d_read_arbitration_wait_bank_cycles %ld\nR p%d_write_arbitration_wait_bank_cycles %ld\n", p, arbw[p], p, arbw[NP + p]);
   }
   std::printf("R bank_reads %ld\nR bank_writes %ld\nR bank_read_and_write_cycles %ld\nR resets %ld\nR monitor_violations %ld\nR final_image_wrong_bytes %ld\n", bank_rd, bank_wr, bank_both, nreset, lmv + ctv, wrong);

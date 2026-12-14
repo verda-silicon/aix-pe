@@ -3,7 +3,7 @@
 //   simulation only:      one l1_link_monitor and two count / take monitors per port; a backdoor to the bank contents (word address)
 module l1_unit_top #(parameter NB = 4, parameter DEPTH = 64, parameter WB = 8, parameter MASKG = 1, parameter TP = 1, parameter RLAT = 1, parameter NP = 1,
                      parameter NI = 4, parameter NO = 4, parameter NLR = 4, parameter NLW = 4, parameter RQ = 4, parameter WQ = 4, parameter RB = 16, parameter WF = 16,
-                     parameter POL = 1, parameter BND = 16, parameter CV = 1,
+                     parameter POL = 1, parameter BND = 16, parameter CV = 1, parameter ORG = 0,
                      parameter AW = (NB * DEPTH > 1) ? $clog2(NB * DEPTH) : 1, parameter TGW = (RB > 1) ? $clog2(RB) : 1, parameter IW = $clog2(NI + 1), parameter OW = $clog2(NO + 1),
                      parameter LBW = $clog2(WB + 1), parameter MKW = WB / MASKG, parameter FPW = (WF > 1) ? $clog2(WF) : 1,
                      parameter BWD = (NB > 1) ? $clog2(NB) : 1, parameter DW = (DEPTH > 1) ? $clog2(DEPTH) : 1) (
@@ -27,7 +27,7 @@ module l1_unit_top #(parameter NB = 4, parameter DEPTH = 64, parameter WB = 8, p
   output wire [NP-1:0] rq_err, output wire [NP*3-1:0] rq_code, output wire [NP-1:0] wq_err, output wire [NP*3-1:0] wq_code, output wire [NP-1:0] o_open
 );
   wire [NP*NLW*AW-1:0] ob_waddr; wire [NP*NLW*MKW-1:0] ob_wmask;
-  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(MASKG), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(POL), .BND(BND), .CV(CV)) u_l1 (.*);
+  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(MASKG), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(POL), .BND(BND), .CV(CV), .ORG(ORG)) u_l1 (.*);
   genvar gp, gb;
   generate
     for (gp = 0; gp < NP; gp = gp + 1) begin : g_mon

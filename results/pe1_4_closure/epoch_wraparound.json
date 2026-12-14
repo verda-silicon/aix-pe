@@ -1,0 +1,87 @@
+{
+ "what": "epoch wraparound without quiescence (plan section 13.6): A the epoch protects while it does not repeat; B it repeats after four resets and a stale acknowledgment completes a new descriptor; C with the flush of contract version 3 nothing stale exists",
+ "evidence": "RTL-SIMULATED (A, B: contract version 2 path with the behavioural L1 model, not flushing: a MODEL of a link without quiescence; C: closed path on the RTL L1)",
+ "as_expected": true,
+ "A": {
+  "case": "A_three_resets_epoch_3",
+  "resets": 3,
+  "epoch_of_the_new_descriptor": 3,
+  "epoch_as_the_link_shows_it": 3,
+  "acknowledgment_latency": 105,
+  "completions": [
+   [
+    204,
+    5
+   ]
+  ],
+  "acknowledgments": [
+   [
+    123,
+    5,
+    0
+   ],
+   [
+    204,
+    5,
+    3
+   ]
+  ],
+  "reset_cycles": [
+   25,
+   50,
+   75
+  ],
+  "ignored_acknowledgments": 1,
+  "findings": [
+   "epoch 1: 0 acknowledgments ignored, expected some",
+   "epoch 2: 0 acknowledgments ignored, expected some"
+  ],
+  "completed_before_its_last_commit": false
+ },
+ "B": {
+  "case": "B_four_resets_epoch_wraps_to_0",
+  "resets": 4,
+  "epoch_of_the_new_descriptor": 4,
+  "epoch_as_the_link_shows_it": 0,
+  "acknowledgment_latency": 105,
+  "completions": [
+   [
+    123,
+    5
+   ]
+  ],
+  "acknowledgments": [
+   [
+    123,
+    5,
+    0
+   ],
+   [
+    229,
+    5,
+    0
+   ]
+  ],
+  "reset_cycles": [
+   25,
+   50,
+   75,
+   100
+  ],
+  "ignored_acknowledgments": 1,
+  "findings": [
+   "epoch 1: 0 acknowledgments ignored, expected some",
+   "epoch 2: 0 acknowledgments ignored, expected some",
+   "epoch 3: 0 acknowledgments ignored, expected some",
+   "epoch 4: descriptor 5 completed in cycle 123 before its last word was committed"
+  ],
+  "completed_before_its_last_commit": true
+ },
+ "C": {
+  "case": "C_closed_path_six_resets",
+  "runs": 5,
+  "passed": 5,
+  "resets": 30,
+  "findings": 0
+ }
+}

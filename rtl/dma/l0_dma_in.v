@@ -46,7 +46,8 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
   output wire [DQW:0] o_out, output wire [DQW:0] o_iss, output reg [23:0] o_owed
 );
   generate
-    if (DQ < 1 || OQ < 1 || OQ > DQ || NWL < 1 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0 || (NB & (NB - 1)) != 0 || (1 << AWD) < NB * DEPTH || AWD > LW || LW > 16) begin : g_illegal PE_ILLEGAL_PARAMETERS_l0_dma_in u(); end
+    if (DQ < 1 || DQ > 64 || OQ < 1 || OQ > DQ ||      // DQ at most 64: `o_owed` (24 bits) then covers 64 descriptors of 65,535 words
+        NWL < 1 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0 || (NB & (NB - 1)) != 0 || (1 << AWD) < NB * DEPTH || AWD > LW || LW > 16) begin : g_illegal PE_ILLEGAL_PARAMETERS_l0_dma_in u(); end
   endgenerate
   // ---------------------------------------------------------------- the table: [hd, wr) finished, [wr, is) issued, [is, tl) queued
   reg [AWD-1:0] qb [0:DQ-1]; reg [LW-1:0] qn [0:DQ-1]; reg [LBW-1:0] ql [0:DQ-1]; reg [3:0] qg [0:DQ-1]; reg [7:0] qo [0:DQ-1]; reg [31:0] qa [0:DQ-1]; reg [IDW-1:0] qi [0:DQ-1]; reg [1:0] qs [0:DQ-1];
@@ -146,6 +147,53 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
       end else if (w_grant[i]) lv[i] <= 1'b0;
     end
   end
+`ifdef FORMAL_DMAI
+  // PE-1.4 closure (formal/pe1_4c.py, group dmain). An inductive invariant of this module with every input free (descriptors, the L1's ready and refusal,
+  // the source stream, the bank grants, the link state and aborts, the issuer taking outcomes or not).
+  //   I1  the table: the three regions [hd, wr) finished, [wr, is) issued, [is, tl) queued are consistent with their counts; never more than DQ descriptors
+  //       accepted and not reported, never more than OQ issued and not written
+  //   I2  the identifiers of the descriptors accepted and not reported are pairwise distinct (live transaction identity uniqueness, clause ID-2)
+  //   I3  conservation (clause IN-4): the words asked of the L1 and not yet taken from the stream are exactly the words left of the descriptor being written
+  //       plus the words of the descriptors issued after it; an abort leaves none
+  //   I4  a descriptor is being written only if it is the oldest issued one and was not refused; without one no lane holds a word; every stored
+  //       descriptor has words; completion (d_valid) only with nothing left of the descriptor and no lane ungranted
+  integer f, g; reg [DQW-1:0] fx, fy; reg [23:0] f_sum; reg [DQW:0] f_k;
+  always @* if (rst_n) begin
+    assert (hd < DQ && wr < DQ && is < DQ && tl < DQ);                                                                              // I1
+    assert (n_tot <= DQ);                                                                                                           // (the sums below in 8 bits: the counters have just the bits they need)
+    assert ({4'd0, n_fin} + {4'd0, n_iss} <= {4'd0, n_tot});
+    assert (n_iss <= OQ);
+    assert ((({4'd0, hd} + {4'd0, n_fin}) % DQ) == {4'd0, wr});
+    assert ((({4'd0, wr} + {4'd0, n_iss}) % DQ) == {4'd0, is});
+    assert ((({4'd0, hd} + {4'd0, n_tot}) % DQ) == {4'd0, tl});
+    fx = hd;                                                                                                                         // I2
+    for (f = 0; f < DQ; f = f + 1) begin
+      fy = nxt(fx);
+      for (g = f + 1; g < DQ; g = g + 1) begin if (g < n_tot) assert (qi[fx] != qi[fy]); fy = nxt(fy); end
+      if (f < n_tot) assert (qn[fx] != {LW{1'b0}});
+      fx = nxt(fx);
+    end
+    f_sum = act ? {{(24-LW){1'b0}}, left} : 24'd0; fx = act ? nxt(wr) : wr; f_k = n_iss - (act ? 1'b1 : 1'b0);                         // I3
+    for (f = 0; f < DQ; f = f + 1) begin if (f < f_k && qs[fx] == 2'd0) f_sum = f_sum + {{(24-LW){1'b0}}, qn[fx]}; fx = nxt(fx); end
+    assert (o_owed == f_sum);
+    assert (!act || (n_iss != 0 && qs[wr] == 2'd0 && left <= qn[wr]));                                                               // I4
+    assert (act || lv == {NWL{1'b0}});
+    fx = hd;
+    for (f = 0; f < DQ; f = f + 1) begin if (f >= {4'd0, n_fin} + {4'd0, n_iss} && f < n_tot) assert (qs[fx] == 2'd0); fx = nxt(fx); end          // a queued descriptor has no status yet
+    assert (!d_valid || (act && left == {LW{1'b0}}));
+    assert (!c_valid || n_fin != 0);
+    // reachability (cover runs): the table full; the issue limit reached; an abort with a descriptor being written and others issued; a descriptor that
+    // completes in the cycle of an abort; one that completes while the next starts; a late refusal; a partial last word; outcomes of each status
+    cover (n_tot == DQ);
+    if (OQ > 1) begin cover (n_iss == OQ); cover (lkab && act && n_iss > 1); cover (done_now && start && !skip); end      // need two descriptors issued
+    cover (lkab && done_now);
+    cover (skip);
+    cover (|fill && lastb != {LBW{1'b0}} && left == {{(LW-1){1'b0}}, 1'b1});
+    cover (c_valid && c_ready && c_status == 2'd0); cover (c_valid && c_ready && c_status == 2'd1); cover (c_valid && c_ready && c_status == 2'd2);
+    cover (t_err && t_code == 3'd5); cover (t_err && t_code == 3'd7); cover (t_err && t_code == 3'd4);
+    cover (n_fin == DQ && !c_ready);
+  end
+`endif
   genvar gl;
   generate
     for (gl = 0; gl < NWL; gl = gl + 1) begin : g_lane

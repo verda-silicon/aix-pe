@@ -54,6 +54,7 @@ module matrix_subsystem_top #(
   parameter L1CV = 1,                      // port contract of the L1: 1 version 1 (docs/31); 2 version 2: refusal of illegal requests, a window, a flush handshake and an epoch per port; the L1 has its own reset l1_rst_n
   parameter DMAC = 0,                      // DMA contract: 0 versions 1 / 2 (the harness issues the L1 read request; rtl/dma/l0_dma.v writes); 1 version 3: rtl/dma/l0_dma_in.v issues the read request and writes under a byte mask,
                                            // rtl/dma/l0_dma_out_guard.v validates read-out descriptors, rtl/dma/dma_link.v does the flush handshake of port 0 (needs L1 = 1, L1CV = 2, DMAO = 1)
+  parameter L1ORG = 0,                     // organisation of the L1 channels' stores (docs/43; experimental): bit 0 lane-banked read store (rtl/l1/l1_rd_lb.v), bit 1 lane-local write stores (rtl/l1/l1_wr_ll.v, needs L1CV = 2); 0 the reference
   parameter DIDQ = 4, parameter DIOQ = 1,  // version 3, DMA-IN: descriptors accepted and not reported; issued to the L1 and not written completely (1: one descriptor at a time; more: pipelined request generation)
   // derived (do not override)
   parameter LD = (KMAX > C) ? KMAX : C,
@@ -240,7 +241,7 @@ module matrix_subsystem_top #(
         assign xs_rq_ready = '0; assign xs_ig_count = '0; assign xs_ig_data = '0; assign xs_wq_ready = '0; assign xs_eg_take = '0; assign xs_k_valid = '0; assign xs_k_id = '0; assign xs_k_epoch = '0;
         assign xs_fl_done = '0; assign xs_epoch = '0; assign s_epoch_o = '0; assign xs_rq_err = '0; assign xs_rq_code = '0; assign xs_wq_err = '0; assign xs_wq_code = '0;
       end
-      l1_top #(.NB(L1NB), .DEPTH(L1DEPTH), .WB(L0WB), .MASKG(L1MASKG), .TP(L1TP), .RLAT(L1RLAT), .NP(L1NP), .NI(INGNI), .NO(DONO), .NLR(L1NLR), .NLW(L1NLW), .RQ(L1RQ), .WQ(L1WQ), .RB(L1RB), .WF(L1WF), .POL(L1POL), .BND(L1BND), .CV(L1CV)) u_l1
+      l1_top #(.NB(L1NB), .DEPTH(L1DEPTH), .WB(L0WB), .MASKG(L1MASKG), .TP(L1TP), .RLAT(L1RLAT), .NP(L1NP), .NI(INGNI), .NO(DONO), .NLR(L1NLR), .NLW(L1NLW), .RQ(L1RQ), .WQ(L1WQ), .RB(L1RB), .WF(L1WF), .POL(L1POL), .BND(L1BND), .CV(L1CV), .ORG(L1ORG)) u_l1
         (.clk(clk), .rst_n(l1r_n), .fl_req(a_fl_req), .fl_done(a_fl_done), .p_epoch(a_epoch), .cfg_wlo(cfg_l1wlo), .cfg_whi(cfg_l1whi), .rq_err(a_rq_err), .rq_code(a_rq_code), .wq_err(a_wq_err), .wq_code(a_wq_code), .o_open(l1_open),
          .cfg_iw(cfg_l1iw), .cfg_ew(cfg_l1ew), .cfg_rmax(cfg_l1rmax), .cfg_wmax(cfg_l1wmax), .cfg_pri(cfg_l1pri),
          .rq_valid(a_rq_valid), .rq_ready(a_rq_ready), .rq_addr(a_rq_addr), .rq_words(a_rq_words), .rq_last(a_rq_last), .ig_count(a_ig_count), .ig_data(a_ig_data), .ig_take(a_ig_take),
@@ -358,6 +359,8 @@ module matrix_subsystem_top #(
   wire [DONL*L0TGX-1:0] oq_tag, os_tag; wire [DONL*L0WB*8-1:0] os_data;
   generate
     if (DMAO != 0 && L0RX == 0) begin : g_illegal PE_ILLEGAL_PARAMETERS_DMAO_needs_L0RX u(); end
+    // parameter safety (PE-1.4 closure, plan section 3.3): the read-out engine counts the reads in flight per lane in 3 bits; one grant per lane and cycle, so the L0 read latency bounds it
+    if (DMAO != 0 && L0RLAT > 7) begin : g_illegal_fl PE_ILLEGAL_PARAMETERS_DMAO_needs_L0RLAT_at_most_7 u(); end
     if (L0RX == 0) begin : g_l0
     l0_banked #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .RLAT(L0RLAT), .TP(L0TP), .MAP(L0MAP), .NRC(L0NRC), .NL(L0NL), .TGW(L0TGW), .MASKG(L0MASKG), .RDW(L0RDW),
                   .ARB(L0ARB), .ACC(L0ACC), .FIXED(L0FIX), .NWC(L0NWC), .NWL(L0NWL), .WARB(L0WARB), .WFIX(L0WFIX), .RARB(L0RARB), .RBND(L0RBND), .WBND(L0WBND)) u_l0 (.clk(clk), .rst_n(rst_n), .wr_urg(wr_urg), .wr_pri(wr_pri), .w_age(w_age),

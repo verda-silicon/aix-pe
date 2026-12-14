@@ -1376,7 +1376,7 @@ void Bench::load(const Json& w, const Opts& o) {
     {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX},
     {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
     {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
-    {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ}};
+    {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"L1ORG", L1ORG}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ}};
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};

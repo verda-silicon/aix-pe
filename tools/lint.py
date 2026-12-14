@@ -38,6 +38,13 @@ def main():
             bad += bool(rc or msgs)
             for m in msgs[:8]:
                 print("   ", m)
+    for p in sorted(glob.glob(os.path.join(ROOT, "config", "pe14c_*.yaml"))):      # PE-1.4 closure, package O1: the alternative organisations of the L1 channels (docs/43) on the closed-path configurations
+        c = GP.load(p)
+        rc, msgs = lint("matrix_subsystem_top", "rtl/files.f", dict(GP.generics(c), L1ORG=3))
+        print(f"matrix_subsystem_top {c['name']:16s} L1ORG=3 : {'clean' if not rc and not msgs else 'FAIL'}")
+        bad += bool(rc or msgs)
+        for m in msgs[:8]:
+            print("   ", m)
     rc, msgs = lint("pe_top", "rtl/files_p4.f", {})
     print(f"pe_top (phase 4)                          : {'clean' if not rc and not msgs else 'FAIL'}")
     bad += bool(rc or msgs)

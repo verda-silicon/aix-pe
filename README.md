@@ -126,5 +126,8 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [38 PE-1.4 closure decisions](docs/38_pe1_4_closure_decisions.md) | the owner's approval of 2026-12-14: classification FAIL - correctness closure required, decisions D1 to D8 with their conditions, scope amendments SA-1 to SA-4, execution order |
 | [39 L1 port contract v2 and DMA contract v3](docs/39_l1_dma_contract_v3.md) | the closure's contract: reset domains and the per-port flush handshake, identity and epoch, validation and refusal, address windows, ordering and visibility, partial final words, terminal outcomes |
 | [40 The closed DMA path](docs/40_dma_source_controller.md) | DMA-IN source controller, read-out guard, link controller: what was behavioural and is now hardware; issue disciplines; the link |
+| [41 PE-1.4 closure verification](docs/41_pe1_4_closure_verification.md) | GENERATED: what was run on the closed subsystem and what came out (unit bench under contract version 2, the stand-alone SystemVerilog harness, protocol scenarios in two benches, the eighteen seeded-bug categories, formal results with bounded and inductive kept apart) |
+| [42 PE-1.4 closure reviews](docs/42_pe1_4_closure_reviews.md) | parameter safety of the PE-1.3 engines, source release against read capture, the resource-dependency graph and forward progress |
+| [43 PE-1.4 optimisation investigation](docs/43_pe1_4_optimisation.md) | GENERATED: the bounded investigation of decision D7: a lane-banked read store and lane-local write stores as EXPERIMENTAL alternatives (`L1ORG`), measured against the reference and the thresholds; negative results; nothing adopted |
 
 This repository is private.

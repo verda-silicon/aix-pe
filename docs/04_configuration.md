@@ -97,6 +97,7 @@ hardware sections into `build/auto/<hash>/config.yaml`; they are test points, no
 | `L1POL` | L1 bank arbitration over the channels: 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `L1BND` | bound of L1POL = 3 in cycles | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | 16 |
 | `L1CV` | L1 port contract: 1 version 1 (docs/31); 2 version 2 (docs/39): refusal of illegal requests, a window, a flush handshake and an epoch per port, a reset of its own | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 |
+| `L1ORG` | organisation of the L1 channels' stores (docs/43; experimental alternatives, the reference is 0): bit 0 lane-banked read store, bit 1 lane-local write stores (needs L1CV = 2) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `DMAC` | DMA contract: 0 versions 1 / 2; 1 version 3 (docs/39): the DMA-IN source controller, the read-out guard and the link controller (needs L1 = 1, L1CV = 2, DMAO = 1) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
 | `DIDQ` | version 3, DMA-IN: descriptors accepted and not reported, at most | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
 | `DIOQ` | version 3, DMA-IN: descriptors issued to the L1 and not written completely, at most (1: one at a time; more: pipelined request generation) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 |

@@ -20,7 +20,7 @@ import ingress as ING  # noqa: E402
 OUT = os.path.join(ROOT, "results", "pe1_4", "synthesis")
 ARB = ["rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v"]
 XB = ["rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v"] + ARB
-TOP = ["rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_wr.v"] + XB
+TOP = ["rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v"] + XB
 G_RD = (dict(request=("rq_valid", "rq_addr", "rq_words", "rq_last"), lane_grant=("lq_grant",), response=("ls_valid", "ls_tag", "ls_data"), link_take=("ig_take",), limits=("cfg_iw", "cfg_rmax")),
         dict(lane_request=("lq_valid", "lq_addr", "lq_tag"), link_offer=("ig_count", "ig_data"), ready=("rq_ready",)))
 G_WR = (dict(request=("wq_valid", "wq_addr", "wq_words", "wq_last", "wq_id", "wq_epoch"), link_offer=("eg_count", "eg_data"), lane_grant=("lw_grant",), limits=("cfg_ew", "cfg_wmax")),

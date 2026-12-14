@@ -1,0 +1,203 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "quick": false,
+ "checks": 9,
+ "as_planned": 9,
+ "inductive": 3,
+ "bounded": 6,
+ "counterexamples": 0,
+ "covers_reached": 10,
+ "covers_total": 10,
+ "rows": [
+  {
+   "name": "org_rd_invariant",
+   "group": "org",
+   "top": "l1_rd_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd_lb.v (lane-banked read store), two lanes, store of 4 words, 2 requests, every input free: the invariant stated in the module (per store: taken <= filled <= reserved <= taken + depth; responses in flight = reserved and not filled)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 6.8,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 5.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.4
+  },
+  {
+   "name": "org_rd_invariant_latency_2",
+   "group": "org",
+   "top": "l1_rd_ind",
+   "parameters": {
+    "FRLAT": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. The same with read latency 2",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 23.7,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 21.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.6
+  },
+  {
+   "name": "org_rd_stream",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The reference model of the read stream (formal/pe1_4/l1_rd_fv.sv, unchanged) on rtl/l1/l1_rd_lb.v: every offered word is the next owed word of the oldest request",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 80.1,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 79.9
+  },
+  {
+   "name": "org_rd_stream_latency_2_resets",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "RLAT": 2,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with read latency 2 and a reset in any cycle",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 3.9,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 3.7
+  },
+  {
+   "name": "org_rd_stream_two_byte_words",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "WB": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. Two-byte words and any count of valid last bytes",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 50.3,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 50.0
+  },
+  {
+   "name": "org_wr_no_overflow",
+   "group": "org",
+   "top": "l1_wr_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr_ll.v (lane-local write stores), two lanes, stores of 2 words, 2 requests, every input free: no lane store overflows, no more taken than offered and allowed. (The counting invariant of the reference is NOT shown for this organisation.)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.6,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "org_top2_roundtrip_1r1w",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The round trip of top2_roundtrip_1r1w (D1 to D6, the same harness) on l1_top with ORG = 3: both alternative organisations",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1210.3,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 1206.2,
+   "cover_depth": 13,
+   "covers_reached": 10,
+   "covers_total": 10,
+   "covers_unreached": []
+  },
+  {
+   "name": "org_top2_roundtrip_1rw_latency_2",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with single-port banks and read latency 2",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 886.7,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 885.8
+  },
+  {
+   "name": "org_top2_roundtrip_resets",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with a reset of the L1 in any cycle",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 145.5,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 144.5
+  }
+ ]
+}

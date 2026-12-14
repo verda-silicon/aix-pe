@@ -1,0 +1,3017 @@
+{
+ "evidence": "SIMULATED (unit bench of the L1; C++ harness)",
+ "quick": false,
+ "unit_v1": {
+  "organisation": 1,
+  "runs": 188,
+  "passed": 188,
+  "points_without_the_organisation": [
+   "NI8_NO8",
+   "NLR1",
+   "NLR2"
+  ],
+  "cycles_alternative_over_reference": [
+   1.0,
+   1.0
+  ],
+  "rows": [
+   {
+    "point": "centre",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 948,
+    "alternative_cycles": 948,
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1146,
+    "alternative_cycles": 1146,
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1121,
+    "alternative_cycles": 1121,
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1355,
+    "alternative_cycles": 1355,
+    "message": null
+   },
+   {
+    "point": "NB2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 490,
+    "alternative_cycles": 490,
+    "message": null
+   },
+   {
+    "point": "NB2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 656,
+    "alternative_cycles": 656,
+    "message": null
+   },
+   {
+    "point": "NB2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 591,
+    "alternative_cycles": 591,
+    "message": null
+   },
+   {
+    "point": "NB2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1212,
+    "alternative_cycles": 1212,
+    "message": null
+   },
+   {
+    "point": "NB8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "NB8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "NB8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "NB8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 371,
+    "alternative_cycles": 371,
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 601,
+    "alternative_cycles": 601,
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 445,
+    "alternative_cycles": 445,
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1378,
+    "alternative_cycles": 1378,
+    "message": null
+   },
+   {
+    "point": "WB16",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WB16",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WB16",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WB16",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WB32",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WB32",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WB32",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WB32",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WB64",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WB64",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WB64",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WB64",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 469,
+    "alternative_cycles": 469,
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 388,
+    "alternative_cycles": 388,
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 495,
+    "alternative_cycles": 495,
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 389,
+    "alternative_cycles": 389,
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1179,
+    "alternative_cycles": 1179,
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 490,
+    "alternative_cycles": 490,
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 340,
+    "alternative_cycles": 340,
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1179,
+    "alternative_cycles": 1179,
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 948,
+    "alternative_cycles": 948,
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1146,
+    "alternative_cycles": 1146,
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1121,
+    "alternative_cycles": 1121,
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 4082,
+    "alternative_cycles": 4082,
+    "message": null
+   },
+   {
+    "point": "NI2_NO2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 486,
+    "alternative_cycles": 486,
+    "message": null
+   },
+   {
+    "point": "NI2_NO2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 652,
+    "alternative_cycles": 652,
+    "message": null
+   },
+   {
+    "point": "NI2_NO2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 584,
+    "alternative_cycles": 584,
+    "message": null
+   },
+   {
+    "point": "NI2_NO2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 2719,
+    "alternative_cycles": 2719,
+    "message": null
+   },
+   {
+    "point": "NLR8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 353,
+    "alternative_cycles": 353,
+    "message": null
+   },
+   {
+    "point": "NLR8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 519,
+    "alternative_cycles": 519,
+    "message": null
+   },
+   {
+    "point": "NLR8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 404,
+    "alternative_cycles": 404,
+    "message": null
+   },
+   {
+    "point": "NLR8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1268,
+    "alternative_cycles": 1268,
+    "message": null
+   },
+   {
+    "point": "NLW1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 948,
+    "alternative_cycles": 948,
+    "message": null
+   },
+   {
+    "point": "NLW1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 576,
+    "alternative_cycles": 576,
+    "message": null
+   },
+   {
+    "point": "NLW1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 567,
+    "alternative_cycles": 567,
+    "message": null
+   },
+   {
+    "point": "NLW1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1411,
+    "alternative_cycles": 1411,
+    "message": null
+   },
+   {
+    "point": "NLW2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 497,
+    "alternative_cycles": 497,
+    "message": null
+   },
+   {
+    "point": "NLW2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 467,
+    "alternative_cycles": 467,
+    "message": null
+   },
+   {
+    "point": "NLW2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 398,
+    "alternative_cycles": 398,
+    "message": null
+   },
+   {
+    "point": "NLW2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1213,
+    "alternative_cycles": 1213,
+    "message": null
+   },
+   {
+    "point": "NLW8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 285,
+    "alternative_cycles": 285,
+    "message": null
+   },
+   {
+    "point": "NLW8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "NLW8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "NLW8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 544,
+    "alternative_cycles": 544,
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 531,
+    "alternative_cycles": 531,
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 464,
+    "alternative_cycles": 464,
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1455,
+    "alternative_cycles": 1455,
+    "message": null
+   },
+   {
+    "point": "RQ2_WQ2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 366,
+    "alternative_cycles": 366,
+    "message": null
+   },
+   {
+    "point": "RQ2_WQ2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 475,
+    "alternative_cycles": 475,
+    "message": null
+   },
+   {
+    "point": "RQ2_WQ2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 347,
+    "alternative_cycles": 347,
+    "message": null
+   },
+   {
+    "point": "RQ2_WQ2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1213,
+    "alternative_cycles": 1213,
+    "message": null
+   },
+   {
+    "point": "RQ8_WQ8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 270,
+    "alternative_cycles": 270,
+    "message": null
+   },
+   {
+    "point": "RQ8_WQ8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 392,
+    "alternative_cycles": 392,
+    "message": null
+   },
+   {
+    "point": "RQ8_WQ8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 329,
+    "alternative_cycles": 329,
+    "message": null
+   },
+   {
+    "point": "RQ8_WQ8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 270,
+    "alternative_cycles": 270,
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 392,
+    "alternative_cycles": 392,
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 329,
+    "alternative_cycles": 329,
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 809,
+    "alternative_cycles": 809,
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 754,
+    "alternative_cycles": 754,
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1772,
+    "alternative_cycles": 1772,
+    "message": null
+   },
+   {
+    "point": "RB8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "RB8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 544,
+    "alternative_cycles": 544,
+    "message": null
+   },
+   {
+    "point": "RB8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 429,
+    "alternative_cycles": 429,
+    "message": null
+   },
+   {
+    "point": "RB8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1222,
+    "alternative_cycles": 1222,
+    "message": null
+   },
+   {
+    "point": "RB64",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "RB64",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "RB64",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "RB64",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "RB256",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "RB256",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "RB256",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "RB256",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 491,
+    "alternative_cycles": 491,
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 466,
+    "alternative_cycles": 466,
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 395,
+    "alternative_cycles": 395,
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1554,
+    "alternative_cycles": 1554,
+    "message": null
+   },
+   {
+    "point": "WF8",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WF8",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WF8",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WF8",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WF64",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WF64",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WF64",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WF64",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "WF256",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 286,
+    "alternative_cycles": 286,
+    "message": null
+   },
+   {
+    "point": "WF256",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "WF256",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 335,
+    "alternative_cycles": 335,
+    "message": null
+   },
+   {
+    "point": "WF256",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1178,
+    "alternative_cycles": 1178,
+    "message": null
+   },
+   {
+    "point": "NP2_POL0",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 322,
+    "alternative_cycles": 322,
+    "message": null
+   },
+   {
+    "point": "NP2_POL0",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 486,
+    "alternative_cycles": 486,
+    "message": null
+   },
+   {
+    "point": "NP2_POL0",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 600,
+    "alternative_cycles": 600,
+    "message": null
+   },
+   {
+    "point": "NP2_POL0",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 794,
+    "alternative_cycles": 794,
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 324,
+    "alternative_cycles": 324,
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 486,
+    "alternative_cycles": 486,
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 600,
+    "alternative_cycles": 600,
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 794,
+    "alternative_cycles": 794,
+    "message": null
+   },
+   {
+    "point": "NP2_POL2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 321,
+    "alternative_cycles": 321,
+    "message": null
+   },
+   {
+    "point": "NP2_POL2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 518,
+    "alternative_cycles": 518,
+    "message": null
+   },
+   {
+    "point": "NP2_POL2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 696,
+    "alternative_cycles": 696,
+    "message": null
+   },
+   {
+    "point": "NP2_POL2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 817,
+    "alternative_cycles": 817,
+    "message": null
+   },
+   {
+    "point": "NP2_POL3",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 321,
+    "alternative_cycles": 321,
+    "message": null
+   },
+   {
+    "point": "NP2_POL3",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 490,
+    "alternative_cycles": 490,
+    "message": null
+   },
+   {
+    "point": "NP2_POL3",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 696,
+    "alternative_cycles": 696,
+    "message": null
+   },
+   {
+    "point": "NP2_POL3",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 794,
+    "alternative_cycles": 794,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 324,
+    "alternative_cycles": 324,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 486,
+    "alternative_cycles": 486,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 633,
+    "alternative_cycles": 633,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 794,
+    "alternative_cycles": 794,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 320,
+    "alternative_cycles": 320,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 486,
+    "alternative_cycles": 486,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 683,
+    "alternative_cycles": 683,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 794,
+    "alternative_cycles": 794,
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 624,
+    "alternative_cycles": 624,
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 517,
+    "alternative_cycles": 517,
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 491,
+    "alternative_cycles": 491,
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 718,
+    "alternative_cycles": 718,
+    "message": null
+   },
+   {
+    "point": "NP3_POL3",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 621,
+    "alternative_cycles": 621,
+    "message": null
+   },
+   {
+    "point": "NP3_POL3",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 517,
+    "alternative_cycles": 517,
+    "message": null
+   },
+   {
+    "point": "NP3_POL3",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 491,
+    "alternative_cycles": 491,
+    "message": null
+   },
+   {
+    "point": "NP3_POL3",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 687,
+    "alternative_cycles": 687,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 501,
+    "alternative_cycles": 501,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 714,
+    "alternative_cycles": 714,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 841,
+    "alternative_cycles": 841,
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 892,
+    "alternative_cycles": 892,
+    "message": null
+   },
+   {
+    "point": "small_NB2_lanes4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 490,
+    "alternative_cycles": 490,
+    "message": null
+   },
+   {
+    "point": "small_NB2_lanes4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 656,
+    "alternative_cycles": 656,
+    "message": null
+   },
+   {
+    "point": "small_NB2_lanes4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 591,
+    "alternative_cycles": 591,
+    "message": null
+   },
+   {
+    "point": "small_NB2_lanes4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1212,
+    "alternative_cycles": 1212,
+    "message": null
+   },
+   {
+    "point": "NB1_TP0_lanes4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 948,
+    "alternative_cycles": 948,
+    "message": null
+   },
+   {
+    "point": "NB1_TP0_lanes4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1210,
+    "alternative_cycles": 1210,
+    "message": null
+   },
+   {
+    "point": "NB1_TP0_lanes4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1364,
+    "alternative_cycles": 1364,
+    "message": null
+   },
+   {
+    "point": "NB1_TP0_lanes4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1432,
+    "alternative_cycles": 1432,
+    "message": null
+   },
+   {
+    "point": "NLR8_NLW8_NB4",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 348,
+    "alternative_cycles": 348,
+    "message": null
+   },
+   {
+    "point": "NLR8_NLW8_NB4",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 463,
+    "alternative_cycles": 463,
+    "message": null
+   },
+   {
+    "point": "NLR8_NLW8_NB4",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 404,
+    "alternative_cycles": 404,
+    "message": null
+   },
+   {
+    "point": "NLR8_NLW8_NB4",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1157,
+    "alternative_cycles": 1157,
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 332,
+    "alternative_cycles": 332,
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 329,
+    "alternative_cycles": 329,
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 367,
+    "alternative_cycles": 367,
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1258,
+    "alternative_cycles": 1258,
+    "message": null
+   },
+   {
+    "point": "deep",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 259,
+    "alternative_cycles": 259,
+    "message": null
+   },
+   {
+    "point": "deep",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 404,
+    "alternative_cycles": 404,
+    "message": null
+   },
+   {
+    "point": "deep",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 315,
+    "alternative_cycles": 315,
+    "message": null
+   },
+   {
+    "point": "deep",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1332,
+    "alternative_cycles": 1332,
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 11,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 259,
+    "alternative_cycles": 259,
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 12,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 404,
+    "alternative_cycles": 404,
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 13,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 352,
+    "alternative_cycles": 352,
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 14,
+    "passed": true,
+    "reference_passed": true,
+    "reference_cycles": 1332,
+    "alternative_cycles": 1332,
+    "message": null
+   }
+  ]
+ },
+ "unit_v2": {
+  "organisation": 3,
+  "runs": 84,
+  "passed": 84,
+  "points_without_the_organisation": [],
+  "cycles_alternative_over_reference": [
+   0.9242,
+   1.0565
+  ],
+  "rows": [
+   {
+    "point": "centre",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 597,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 325,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "centre",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 343,
+    "alternative_cycles": 317,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 1204,
+    "alternative_cycles": 1192,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 1078,
+    "alternative_cycles": 1074,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 1169,
+    "alternative_cycles": 1235,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 924,
+    "alternative_cycles": 904,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 597,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 325,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NB16",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 343,
+    "alternative_cycles": 317,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 597,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 325,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB64_MASKG64",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 343,
+    "alternative_cycles": 317,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 597,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 325,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB8_MASKG8",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 343,
+    "alternative_cycles": 317,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 399,
+    "alternative_cycles": 382,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 330,
+    "alternative_cycles": 325,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 676,
+    "alternative_cycles": 675,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WB1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 413,
+    "alternative_cycles": 388,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 598,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 347,
+    "alternative_cycles": 343,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 351,
+    "alternative_cycles": 331,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 600,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 353,
+    "alternative_cycles": 349,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "TP0_RLAT2",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 355,
+    "alternative_cycles": 335,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 598,
+    "alternative_cycles": 597,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 331,
+    "alternative_cycles": 327,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RLAT2",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 347,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 1982,
+    "alternative_cycles": 1978,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 1078,
+    "alternative_cycles": 1074,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 3675,
+    "alternative_cycles": 3675,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI1_NO1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 924,
+    "alternative_cycles": 904,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI8_NO8",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 648,
+    "alternative_cycles": 642,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI8_NO8",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 345,
+    "alternative_cycles": 342,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI8_NO8",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 1081,
+    "alternative_cycles": 1080,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NI8_NO8",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 411,
+    "alternative_cycles": 385,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 670,
+    "alternative_cycles": 643,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 438,
+    "alternative_cycles": 420,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 1180,
+    "alternative_cycles": 1146,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ1_WQ1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 387,
+    "alternative_cycles": 373,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 590,
+    "alternative_cycles": 589,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 325,
+    "alternative_cycles": 321,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 926,
+    "alternative_cycles": 926,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RQ16_WQ16",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 279,
+    "alternative_cycles": 273,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 784,
+    "alternative_cycles": 772,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 547,
+    "alternative_cycles": 543,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 1695,
+    "alternative_cycles": 1695,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "RB4",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 534,
+    "alternative_cycles": 520,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 696,
+    "alternative_cycles": 680,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 455,
+    "alternative_cycles": 451,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 1344,
+    "alternative_cycles": 1344,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "WF4",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 434,
+    "alternative_cycles": 408,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 4998,
+    "alternative_cycles": 4997,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 372,
+    "alternative_cycles": 366,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 893,
+    "alternative_cycles": 893,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_POL1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 290,
+    "alternative_cycles": 278,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 4998,
+    "alternative_cycles": 4997,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 401,
+    "alternative_cycles": 400,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 893,
+    "alternative_cycles": 893,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_POL3_BND4",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 305,
+    "alternative_cycles": 299,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 1189,
+    "alternative_cycles": 1185,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 476,
+    "alternative_cycles": 475,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 728,
+    "alternative_cycles": 728,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP3_TP0_POL1",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 295,
+    "alternative_cycles": 288,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 5001,
+    "alternative_cycles": 5001,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 646,
+    "alternative_cycles": 646,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 959,
+    "alternative_cycles": 1003,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "NP2_TP0_RLAT2_NB2",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 533,
+    "alternative_cycles": 525,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 450,
+    "alternative_cycles": 435,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 349,
+    "alternative_cycles": 342,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 649,
+    "alternative_cycles": 611,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "min",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 251,
+    "alternative_cycles": 239,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 21,
+    "passed": true,
+    "reference_cycles": 588,
+    "alternative_cycles": 588,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 22,
+    "passed": true,
+    "reference_cycles": 347,
+    "alternative_cycles": 343,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 23,
+    "passed": true,
+    "reference_cycles": 804,
+    "alternative_cycles": 795,
+    "failed_runs": [],
+    "message": null
+   },
+   {
+    "point": "target_like",
+    "seed": 24,
+    "passed": true,
+    "reference_cycles": 314,
+    "alternative_cycles": 303,
+    "failed_runs": [],
+    "message": null
+   }
+  ]
+ },
+ "directed_v2": {
+  "organisation": 3,
+  "tests": 14,
+  "passed": 14,
+  "rows": [
+   {
+    "test": "duplicate_identifier_while_outstanding",
+    "passed": true,
+    "cycles": 27,
+    "refused": {
+     "0": {
+      "5": 1
+     }
+    }
+   },
+   {
+    "test": "same_identifier_after_the_acknowledgment",
+    "passed": true,
+    "cycles": 13,
+    "refused": {
+     "0": {}
+    }
+   },
+   {
+    "test": "run_whose_end_overflows_32_bits",
+    "passed": true,
+    "cycles": 69,
+    "refused": {
+     "0": {
+      "4": 2
+     }
+    }
+   },
+   {
+    "test": "one_word_beyond_the_capacity",
+    "passed": true,
+    "cycles": 74,
+    "refused": {
+     "0": {
+      "4": 2
+     }
+    }
+   },
+   {
+    "test": "empty_window_refuses_everything",
+    "passed": true,
+    "cycles": 3,
+    "refused": {
+     "0": {
+      "4": 6
+     }
+    }
+   },
+   {
+    "test": "overlapping_windows_of_two_ports",
+    "passed": true,
+    "cycles": 32,
+    "refused": {
+     "0": {
+      "4": 1
+     },
+     "1": {
+      "4": 1
+     }
+    }
+   },
+   {
+    "test": "window_inputs_change_while_open_no_effect",
+    "passed": true,
+    "cycles": 110,
+    "refused": {
+     "0": {}
+    }
+   },
+   {
+    "test": "new_window_latched_at_the_flush",
+    "passed": true,
+    "cycles": 67,
+    "refused": {
+     "0": {
+      "4": 1
+     }
+    }
+   },
+   {
+    "test": "flush_with_everything_in_flight_other_port_runs",
+    "passed": true,
+    "cycles": 454,
+    "refused": {
+     "0": {},
+     "1": {}
+    }
+   },
+   {
+    "test": "flush_of_an_idle_port",
+    "passed": true,
+    "cycles": 49,
+    "refused": {
+     "0": {}
+    }
+   },
+   {
+    "test": "wrong_epoch_after_a_flush",
+    "passed": true,
+    "cycles": 45,
+    "refused": {
+     "0": {
+      "6": 1
+     }
+    }
+   },
+   {
+    "test": "requests_of_65535_words",
+    "passed": true,
+    "cycles": 81934,
+    "refused": {
+     "0": {}
+    }
+   },
+   {
+    "test": "sixteen_requests_outstanding_in_both_directions",
+    "passed": true,
+    "cycles": 6284,
+    "refused": {
+     "0": {}
+    }
+   },
+   {
+    "test": "partial_last_word_not_a_multiple_of_the_mask_granule",
+    "passed": true,
+    "cycles": 5,
+    "refused": {
+     "0": {
+      "3": 2
+     }
+    }
+   }
+  ]
+ },
+ "mutations": {
+  "total": 11,
+  "detected": 11,
+  "rows": [
+   {
+    "name": "lb_reservation_ignored",
+    "file": "rtl/l1/l1_rd_lb.v",
+    "what": "a lane reads although its store has no place to reserve",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 100 port 0: 18 words stored or in flight in the reorder store"
+   },
+   {
+    "name": "lb_residue_not_advanced",
+    "file": "rtl/l1/l1_rd_lb.v",
+    "what": "the next request starts at the residue of the one before it",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 85: read op 10 word 0 differs from the expected data"
+   },
+   {
+    "name": "lb_head_not_advanced",
+    "file": "rtl/l1/l1_rd_lb.v",
+    "what": "the stream's head residue stays after words were taken",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 10: read op 6 word 0 differs from the expected data"
+   },
+   {
+    "name": "lb_last_word_bytes",
+    "file": "rtl/l1/l1_rd_lb.v",
+    "what": "the bytes behind the valid ones of a last word are not zero",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 84: read op 9 word 5 differs from the expected data"
+   },
+   {
+    "name": "lb_last_flag_one_early",
+    "file": "rtl/l1/l1_rd_lb.v",
+    "what": "the word before the last is marked last too (the outstanding count drops early)",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 8 port 0: 255 read requests outstanding"
+   },
+   {
+    "name": "ll_request_barrier_removed",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "lanes write words of a later request while an earlier one has unwritten words (order across requests)",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "not finished after 400000 cycles (3 of 60 requests complete)"
+   },
+   {
+    "name": "ll_partial_word_mask",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "a partial last word is written with a full mask",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 269: read op 38 word 3 differs from the expected data"
+   },
+   {
+    "name": "ll_address_of_next_request",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "a word of the next request taken in the same cycle gets the wrong address",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "cycle 93: read op 13 word 0 differs from the expected data"
+   },
+   {
+    "name": "ll_ack_one_word_early",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "the acknowledgment one word before the last commit",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "port 0: link monitor check 4 violated 2 times"
+   },
+   {
+    "name": "ll_store_overflow",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "a word is taken into a full lane store",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point TP0_RLAT2, seed 21, illegal run",
+    "message": "final image: 80 bytes differ from the model"
+   },
+   {
+    "name": "ll_span_two_requests_ignored",
+    "file": "rtl/l1/l1_wr_ll.v",
+    "what": "a cycle takes words beyond the request after the current one",
+    "detected": true,
+    "test": "unit bench under port contract version 2, ORG = 3, point centre, seed 21, legal run",
+    "message": "final image: 1066 bytes differ from the model"
+   }
+  ]
+ },
+ "s1": {
+  "evidence": "SIMULATED (unit bench, stage S1 of tools/pe1_4_dse.py under port contract version 2)",
+  "runs": 882,
+  "reference_passed": 882,
+  "alternative_passed": 882,
+  "build_errors": [],
+  "points_without_the_organisation": [
+   "1 lanes",
+   "2 lanes"
+  ],
+  "words_per_cycle_alternative_over_reference": {
+   "minimum": 0.9451,
+   "maximum": 1.1798,
+   "geometric_mean": 1.0024,
+   "runs_more_than_2_percent_slower": 8,
+   "runs_more_than_2_percent_faster": 11
+  },
+  "slowest": [
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "small_m4_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.9535,
+    "alternative_words_per_cycle": 5.6264,
+    "alternative_over_reference": 0.9451
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "small_m4_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.9535,
+    "alternative_words_per_cycle": 5.6264,
+    "alternative_over_reference": 0.9451
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "small_m16_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 7.0508,
+    "alternative_words_per_cycle": 6.7368,
+    "alternative_over_reference": 0.9555
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "small_m16_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 7.0508,
+    "alternative_words_per_cycle": 6.7368,
+    "alternative_over_reference": 0.9555
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "proxy_weight_resident_ffn",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.2364,
+    "alternative_words_per_cycle": 5.0526,
+    "alternative_over_reference": 0.9649
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "proxy_weight_resident_ffn",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.2364,
+    "alternative_words_per_cycle": 5.0526,
+    "alternative_over_reference": 0.9649
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "proxy_grouped_expert",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.5128,
+    "alternative_words_per_cycle": 4.4184,
+    "alternative_over_reference": 0.9791
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "proxy_grouped_expert",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.5128,
+    "alternative_words_per_cycle": 4.4184,
+    "alternative_over_reference": 0.9791
+   }
+  ]
+ },
+ "s1_org1": {
+  "evidence": "SIMULATED (unit bench, stage S1 of tools/pe1_4_dse.py under port contract version 2)",
+  "organisation": 1,
+  "runs": 882,
+  "runs_with_identical_cycles": 882,
+  "reference_passed": 882,
+  "alternative_passed": 882,
+  "build_errors": [],
+  "points_without_the_organisation": [
+   "1 lanes",
+   "2 lanes"
+  ],
+  "words_per_cycle_alternative_over_reference": {
+   "minimum": 1.0,
+   "maximum": 1.0,
+   "geometric_mean": 1.0,
+   "runs_more_than_2_percent_slower": 0,
+   "runs_more_than_2_percent_faster": 0
+  },
+  "slowest": [
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "gemm_stream",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.6805,
+    "alternative_words_per_cycle": 5.6805,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m1_fresh",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.0152,
+    "alternative_words_per_cycle": 4.0152,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m4_fresh",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.1739,
+    "alternative_words_per_cycle": 4.1739,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m16_fresh",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.6829,
+    "alternative_words_per_cycle": 4.6829,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m1_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.3495,
+    "alternative_words_per_cycle": 4.3495,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m4_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.9535,
+    "alternative_words_per_cycle": 5.9535,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m16_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 7.0508,
+    "alternative_words_per_cycle": 7.0508,
+    "alternative_over_reference": 1.0
+   },
+   {
+    "factor": "centre",
+    "point": "centre",
+    "traffic": "small_m4_fresh@140",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 2.1048,
+    "alternative_words_per_cycle": 2.1048,
+    "alternative_over_reference": 1.0
+   }
+  ]
+ },
+ "s1_org2": {
+  "evidence": "SIMULATED (unit bench, stage S1 of tools/pe1_4_dse.py under port contract version 2)",
+  "organisation": 2,
+  "runs": 882,
+  "runs_with_identical_cycles": 105,
+  "reference_passed": 882,
+  "alternative_passed": 882,
+  "build_errors": [],
+  "points_without_the_organisation": [
+   "1 lanes",
+   "2 lanes"
+  ],
+  "words_per_cycle_alternative_over_reference": {
+   "minimum": 0.9451,
+   "maximum": 1.1798,
+   "geometric_mean": 1.0024,
+   "runs_more_than_2_percent_slower": 8,
+   "runs_more_than_2_percent_faster": 11
+  },
+  "slowest": [
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "small_m4_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.9535,
+    "alternative_words_per_cycle": 5.6264,
+    "alternative_over_reference": 0.9451
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "small_m4_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.9535,
+    "alternative_words_per_cycle": 5.6264,
+    "alternative_over_reference": 0.9451
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "small_m16_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 7.0508,
+    "alternative_words_per_cycle": 6.7368,
+    "alternative_over_reference": 0.9555
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "small_m16_resident",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 7.0508,
+    "alternative_words_per_cycle": 6.7368,
+    "alternative_over_reference": 0.9555
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "proxy_weight_resident_ffn",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.2364,
+    "alternative_words_per_cycle": 5.0526,
+    "alternative_over_reference": 0.9649
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "proxy_weight_resident_ffn",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 5.2364,
+    "alternative_words_per_cycle": 5.0526,
+    "alternative_over_reference": 0.9649
+   },
+   {
+    "factor": "port organisation",
+    "point": "1RW",
+    "traffic": "proxy_grouped_expert",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.5128,
+    "alternative_words_per_cycle": 4.4184,
+    "alternative_over_reference": 0.9791
+   },
+   {
+    "factor": "port organisation x banks",
+    "point": "1RW, 16 banks",
+    "traffic": "proxy_grouped_expert",
+    "link_behaviour": "always",
+    "system_traffic": "none",
+    "reference_words_per_cycle": 4.5128,
+    "alternative_words_per_cycle": 4.4184,
+    "alternative_over_reference": 0.9791
+   }
+  ]
+ }
+}

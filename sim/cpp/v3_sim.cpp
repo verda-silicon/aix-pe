@@ -18,7 +18,7 @@
 //   offered; the issuer is reset with the PE: it goes on with the next descriptor of its list and expects no outcome of the ones before.
 // Log, one line per event, at the cycle of the clock edge that ended it:
 //   iacc c i | ierr c i code | iout c id status | oacc c i | oerr c i code | oout c id status | ltake c n | wr c client addr data mask | ddone c |
-//   cm c addr bytes | kack c id epoch | odone c id | osr c id | ab c | up c v | open c v | reset c len who | M addr data | L addr byte | LK aborts error |
+//   cm c addr bytes | kack c id epoch | odone c id | ord c lane addr | osr c id | ab c | up c v | open c v | reset c len who | M addr data | L addr byte | LK aborts error |
 //   PROTO .. | PROTO2 .. | PROTO3 .. | end c
 #include <cstdio>
 #include <cstdlib>
@@ -136,6 +136,7 @@ int main(int argc, char** argv) {
       if (t->dm_done) std::fprintf(lg, "ddone %d\n", cyc);
       if (t->l1_k_valid) std::fprintf(lg, "kack %d %d %d\n", cyc, (int)t->l1_k_id, (int)t->l1_k_epoch);
       if (t->od_done) std::fprintf(lg, "odone %d %d\n", cyc, (int)t->od_id);
+      for (int l = 0; l < DONL; l++) if (G(t->oq_valid, l, 1) && G(t->oq_grant, l, 1)) std::fprintf(lg, "ord %d %d %d\n", cyc, l, (int)G(t->oq_addr, l * L0AWD, L0AWD));
       if (t->osr_valid) std::fprintf(lg, "osr %d %d\n", cyc, (int)t->osr_id);
     }
     if ((int)G(t->l1_open, 0, 1) != open_q) { open_q = (int)G(t->l1_open, 0, 1); std::fprintf(lg, "open %d %d\n", cyc, open_q); }

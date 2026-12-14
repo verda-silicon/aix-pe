@@ -15,9 +15,9 @@ sys.path[:0] = [os.path.dirname(__file__), ROOT]
 from fwd_stimulus import SplitMix64  # noqa: E402
 
 BUILD = os.environ.get("PE_BUILD") or os.path.join(ROOT, "build")
-SRC = ["sim/top/l1_unit_top.sv", "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v", "rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v",
+SRC = ["sim/top/l1_unit_top.sv", "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_bank.v", "rtl/memory/l0_rarb.v", "rtl/memory/l0_warb.v",
        "rtl/interfaces/l1_link_monitor.sv", "rtl/interfaces/ct_monitor.sv"]
-HW = dict(NB=4, DEPTH=64, WB=8, MASKG=1, TP=1, RLAT=1, NP=1, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=1)      # the centre of the unit grid (a point, not a recommendation)
+HW = dict(NB=4, DEPTH=64, WB=8, MASKG=1, TP=1, RLAT=1, NP=1, NI=4, NO=4, NLR=4, NLW=4, RQ=4, WQ=4, RB=16, WF=16, POL=1, BND=16, CV=1, ORG=0)      # the centre of the unit grid (a point, not a recommendation)
 LINK = dict(rw=4, ron=0, rper=0, rthr=0, rseed=1, ww=4, won=0, wper=0, wthr=0, wseed=1, eager=0)
 PORT = dict(iw=None, ew=None, rmax=255, wmax=255, pr=0, pw=0)
 

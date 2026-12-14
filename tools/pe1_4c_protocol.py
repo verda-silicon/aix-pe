@@ -40,8 +40,8 @@ def scenarios(hw):
     rw = lambda: bytes((g.u32() & 0xFF) | 1 for _ in range(WB))                      # no zero byte: a byte that was wrongly zeroed or kept shows
     S = {}
     pre = {a: rw() for a in range(0, 256)}                                           # all of L0 nonzero before the run: destinations and read-out sources
-    src = {i: rw() for i in range(0, 160)}                                           # L1 words 0 .. 159: sources of the transfers into L0
-    dst0 = {i: rw() for i in range(512, 640)}                                        # L1 words 512 .. 639: destinations of read-outs, nonzero before the run
+    src = {i: rw() for i in range(0, 260)}                                           # L1 words 0 .. 259: sources of the transfers into L0
+    dst0 = {i: rw() for i in range(300, 640)}                                        # L1 words 300 .. 639: destinations of read-outs, nonzero before the run
     L1TOP = 640 * WB
 
     def add(name, what, I=(), O=(), R=(), W=None, Y=(0, 0, 0, 0), maxcyc=20000, settle=12, legal=True):
@@ -57,6 +57,12 @@ def scenarios(hw):
     add("transfers_in_and_out", "legal transfers into L0, some back to back, and read-outs of what they brought (each after the outcome of its transfer)",
         I=[I_(0, 0, 24, 0, 1), I_(0, 32, 40, 24, 2), I_(0, 80, 3, 64, 3), I_(40, 96, 17, 70, 4), I_(40, 128, 1, 90, 5)],
         O=[O_(0, 0, 24, 512, 11, dep=0), O_(0, 32, 40, 540, 12, dep=1), O_(0, 96, 17, 590, 13, dep=3), O_(0, 200, 9, 610, 14)])
+    add("regions_of_one_bank", "regions of a single L0 bank (bank group of one): the four lanes of a transfer all ask one bank, so lanes WAIT for their grants in both directions; "
+        "completion and source release must still come with the last grant, not before",
+        I=[I_(0, 4 * k, 9 + k, 10 * k, 60 + k, glg=0, g0=k % NB, last=(k % 3) * 2) for k in range(4)],
+        O=[O_(0, 20 + 4 * k, 9 + k, 512 + 12 * k, 70 + k, glg=0, g0=(k + 1) % NB) for k in range(4)] + [O_(0, 4 * k, 9 + k, 580 + 12 * k, 80 + k, dep=k, glg=0, g0=k % NB) for k in range(4)])
+    add("the_whole_l0_in_one_descriptor", "boundary (plan section 3.3): one direction-0 descriptor and one read-out descriptor of the maximum length this L0 allows (all its words); the tables and counters at their limits",
+        I=[I_(0, 0, N, 0, 1)], O=[O_(0, 0, N, 300, 2, dep=0)], maxcyc=40000)
     add("partial_last_words_into_nonzero_memory", "every length of a partial last word in both directions; the bytes outside the transfer are nonzero before and must be unchanged after (clause PW-3)",
         I=[I_(0, 8 * k, 3, 4 * k, 20 + k, last=1 + k % (WB - 1)) for k in range(0, 14)] + [I_(0, 150, 1, 100, 60, last=WB - 1)],
         O=[O_(0, 8 * k, 3, 512 + 4 * k, 40 + k, dep=k, last=1 + (k * 3) % (WB - 1)) for k in range(0, 14)])
@@ -100,9 +106,10 @@ def scenarios(hw):
     return S
 
 
-def build_cpp(cfg, trace=False):
-    d = os.path.join(P.BUILD, GP.load(cfg)["name"] + "_v3" + ("_trace" if trace else ""))
-    r = subprocess.run(["cmake", "-S", ROOT, "-B", d, f"-DPE_CONFIG={os.path.abspath(cfg)}", "-DPE_TOOL=v3_sim", f"-DPE_TRACE={'ON' if trace else 'OFF'}"], capture_output=True, text=True)
+def build_cpp(cfg, trace=False, overlay=None):
+    """overlay: a directory whose files replace the RTL files of the same name (a seeded bug); built in a directory of its own"""
+    d = os.path.join(P.BUILD, GP.load(cfg)["name"] + "_v3" + ("_trace" if trace else "") + ("_" + os.path.basename(overlay) if overlay else ""))
+    r = subprocess.run(["cmake", "-S", ROOT, "-B", d, f"-DPE_CONFIG={os.path.abspath(cfg)}", "-DPE_TOOL=v3_sim", f"-DPE_TRACE={'ON' if trace else 'OFF'}", f"-DPE_OVERLAY={overlay or ''}"], capture_output=True, text=True)
     if r.returncode == 0:
         r = subprocess.run(["cmake", "--build", d, "-j", "8"], capture_output=True, text=True)
     if r.returncode:

@@ -67,3 +67,48 @@ def test_refusal_codes_agree_between_the_reference_and_the_contract_document():
     assert V.code(dict(d, words=0, l1=65), hw, win, {1}, 0) == 1      # the lowest code that applies
     doc = open(os.path.join(ROOT, "docs", "39_l1_dma_contract_v3.md")).read()
     assert "1 ZERO, 2 ALIGN, 3 LAST, 4 RANGE, 5 DUPID, 6 EPOCH, 7 REGION" in doc
+
+
+# ---------------------------------------------------------------- package O1: the alternative organisations of the L1 channels (docs/43)
+def test_the_alternative_organisations_are_off_by_default_everywhere():
+    sys.path[:0] = [os.path.join(ROOT, "tools")]
+    import glob
+    import gen_params as GP
+    for p in sorted(glob.glob(os.path.join(ROOT, "config", "*.yaml"))):
+        if not p.endswith("schema.yaml"):
+            assert GP.load(p)["rtl"]["L1ORG"] == 0, p
+    top = open(os.path.join(ROOT, "rtl", "l1", "l1_top.v")).read()
+    assert "parameter ORG = 0" in top and "PE_ILLEGAL_PARAMETERS_l1_top_ORG_bit_1_needs_CV_2" in top
+
+
+def test_every_seeded_bug_of_the_alternatives_names_text_that_occurs_once():
+    org = _load(os.path.join(ROOT, "tools", "pe1_4c_org.py"), "pe1_4c_org")
+    assert len(org.MUTATIONS) >= 10 and len({m["name"] for m in org.MUTATIONS}) == len(org.MUTATIONS)
+    for m in org.MUTATIONS:
+        s = open(os.path.join(ROOT, m["file"])).read()
+        for old, new in m["pairs"]:
+            assert s.count(old) == 1 and old != new, m["name"]
+
+
+def test_where_the_alternative_organisations_exist():
+    org = _load(os.path.join(ROOT, "tools", "pe1_4c_org.py"), "pe1_4c_org2")
+    assert org.exists({}, 3)
+    assert not org.exists(dict(NLR=2, NLW=2), 1) and not org.exists(dict(NLR=2, NLW=2), 2)      # a link of four words on two lanes
+    assert org.exists(dict(NLR=8, NLW=8, NI=8, NO=8), 3) and not org.exists(dict(NLR=3), 1)
+    assert org.exists(dict(NLR=2, NLW=2), 0)
+
+
+def test_the_synthesis_jobs_of_the_closure_name_existing_files_and_pair_every_alternative_with_a_reference():
+    sys.path[:0] = [os.path.join(ROOT, "synth")]
+    syn = _load(os.path.join(ROOT, "synth", "pe1_4c.py"), "synth_pe1_4c")
+    J = syn.jobs()
+    for n, j in J.items():
+        for f in j["sources"]:
+            assert os.path.exists(os.path.join(ROOT, f)), (n, f)
+    for n in J:
+        if n.startswith("l1_rd_lb_"):
+            assert "l1_rd_" + n[len("l1_rd_lb_"):] in J, n
+        if n.startswith("l1_wr_ll_"):
+            assert "l1_wr_" + n[len("l1_wr_ll_"):] in J, n
+        if n.startswith("l1_top_org") and not n.startswith("l1_top_org0"):
+            assert "l1_top_org0" + n[len("l1_top_org0"):] in J, n

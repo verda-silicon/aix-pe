@@ -1,0 +1,78 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "quick": false,
+ "checks": 3,
+ "as_planned": 1,
+ "inductive": 0,
+ "bounded": 3,
+ "covers_reached": 20,
+ "covers_total": 22,
+ "rows": [
+  {
+   "name": "top2_roundtrip_1r1w",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. l1_top with CV = 2, two 1R1W banks of two one-byte words, one port; requests, flushes, the window free: D1 to D3 of formal/pe1_4c/l1_top_v2_fv.sv (the link monitor, the round trip of a symbolic word across flushes, refusal exactly of what is illegal)",
+   "established": "bounded",
+   "as_planned": false,
+   "seconds": 293.4,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 281.3,
+   "cover_depth": 13,
+   "covers_reached": 10,
+   "covers_total": 11,
+   "covers_unreached": [
+    "l1_top_v2_fv.sv:57.5-57.20"
+   ]
+  },
+  {
+   "name": "top2_roundtrip_1rw_latency_2",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with single-port banks and read latency 2 (a flush of two cycles, responses in flight when it begins)",
+   "established": "bounded",
+   "as_planned": false,
+   "seconds": 241.7,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 234.6,
+   "cover_depth": 13,
+   "covers_reached": 10,
+   "covers_total": 11,
+   "covers_unreached": [
+    "l1_top_v2_fv.sv:51.5-51.57"
+   ]
+  },
+  {
+   "name": "top2_roundtrip_resets",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with a reset of the L1 in any cycle",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 39.0,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 38.3
+  }
+ ]
+}

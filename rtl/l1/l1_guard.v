@@ -92,4 +92,66 @@ module l1_guard #(parameter WB = 8, parameter AW = 10, parameter CAPW = 1024, pa
       if (k_valid) begin ov[oh] <= 1'b0; oh <= (oh == WQ - 1) ? {QPW{1'b0}} : oh + 1'b1; end
     end
   end
+`ifdef FORMAL_L1
+  // PE-1.4 closure (formal/pe1_4c.py, group guard). An inductive invariant of this module with every input free (requests, the flush request, the window
+  // inputs, the channels' readies). ASSUMED of the channel behind it, and shown there (rtl/l1/l1_wr.v, its counting invariant): it accepts a write request
+  // only while fewer than WQ are outstanding, and it acknowledges only a request that is outstanding, oldest first.
+  //   G1  what reaches a channel is legal: words, alignment, valid bytes, and the whole run inside the latched window, which lies inside the capacity
+  //       (so no address beyond the capacity can reach a channel, and none is ever wrapped: clauses VA-1, VA-3, VA-4)
+  //   G2  a write request that reaches the channel carries the port's epoch and an identifier that no outstanding write request has (EP-1, ID-3)
+  //   G3  the identifiers of the outstanding write requests are pairwise distinct (live transaction identity uniqueness)
+  //   G4  the port is flushed exactly while it is not open; a flush lasts RLAT cycles; fl_done exactly in HELD and CLOSED (FL-1 to FL-3)
+  //   G5  the epoch changes only when the port opens, by one; the window changes only then (FL-4, FL-9)
+  integer f, g; reg [QPW:0] f_n; reg [WQ-1:0] f_in; reg [QPW-1:0] f_x;
+  reg f_pv; reg [1:0] f_st; reg [EPW-1:0] f_ep; reg [AW:0] f_lo, f_hi; reg f_flreq; reg [1:0] f_fl;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_pv <= 1'b0; f_fl <= 2'd0; end else begin
+    f_pv <= 1'b1; f_st <= st; f_ep <= ep; f_lo <= wlo; f_hi <= whi; f_flreq <= fl_req;
+    f_fl <= (st == S_OPEN && fl_req) ? 2'd0 : (st == S_FLUSH) ? f_fl + 2'd1 : 2'd0;
+  end
+  always @* if (rst_n) begin
+    f_n = {(QPW+1){1'b0}}; for (f = 0; f < WQ; f = f + 1) f_n = f_n + ov[f];
+    assume (!c_wq_ready || f_n < WQ);
+    assume (!k_valid || (open && f_n != 0));
+    // the table: the valid entries are the f_n entries from oh on, and ot is behind them
+    f_in = {WQ{1'b0}}; f_x = oh;
+    for (f = 0; f < WQ; f = f + 1) begin if (f < f_n) f_in[f_x] = 1'b1; f_x = (f_x == WQ - 1) ? {QPW{1'b0}} : f_x + 1'b1; end
+    assert (oh < WQ && ot < WQ && f_in == ov && ((oh + f_n) % WQ) == ot);
+    assert (open || f_n == 0 || st == S_FLUSH);
+    for (f = 0; f < WQ; f = f + 1) for (g = 0; g < WQ; g = g + 1) if (f < g) assert (!(ov[f] && ov[g] && oi[f] == oi[g]));                       // G3
+    assert (whi <= capw);
+    if (c_rq_valid) begin                                                                                                                         // G1
+      assert (open && rq_words != 16'd0 && (WB == 1 || rq_addr[SBW-1:0] == {SBW{1'b0}}) && {{(32-LBW){1'b0}}, rq_last} <= WB);
+      assert ({1'b0, r_w} >= {{(32-AW){1'b0}}, wlo} && r_end <= {{(32-AW){1'b0}}, whi} && r_end <= {{(32-AW){1'b0}}, capw});
+    end
+    if (c_wq_valid) begin                                                                                                                         // G1, G2
+      assert (open && wq_words != 16'd0 && (WB == 1 || wq_addr[SBW-1:0] == {SBW{1'b0}}) && {{(32-LBW){1'b0}}, wq_last} <= WB && (MASKG == 1 || (wq_last % MASKG) == 0));
+      assert ({1'b0, w_w} >= {{(32-AW){1'b0}}, wlo} && w_end <= {{(32-AW){1'b0}}, whi} && w_end <= {{(32-AW){1'b0}}, capw});
+      assert (wq_epoch == ep);
+      for (f = 0; f < WQ; f = f + 1) assert (!(ov[f] && oi[f] == wq_id));
+    end
+    assert (!(rq_err && c_rq_valid) && !(wq_err && c_wq_valid));
+    assert (flush == !open && fl_done == (st == S_HELD || st == S_CLOSED));                                                                       // G4
+    assert (st != S_FLUSH || ({1'b0, f_fl} + {1'b0, dr} == RLAT - 1));
+    if (f_pv) begin
+      if (f_st == S_OPEN && f_flreq) assert (st == S_FLUSH);
+      if (f_st == S_FLUSH) assert (st == S_CLOSED || (st == S_FLUSH && f_fl != 2'd0));      // with the relation above: a flush lasts RLAT cycles, never more
+      if (f_st == S_CLOSED && st == S_OPEN) assert (ep == f_ep + 1'b1);                                                                           // G5
+      else assert (ep == f_ep && wlo == f_lo && whi == f_hi);
+    end
+  end
+  // reachability (formal/pe1_4c.py, cover runs): the table full; a flush that finds write requests outstanding; the epoch wrapped; every refusal code; a
+  // refusal and an acceptance side by side; the window latched as the capacity
+  reg f_wrapped; always @(posedge clk or negedge rst_n) if (!rst_n) f_wrapped <= 1'b0; else if (f_pv && f_ep == {EPW{1'b1}} && ep == {EPW{1'b0}}) f_wrapped <= 1'b1;
+  always @* if (rst_n) begin
+    cover (f_n == WQ);
+    cover (st == S_FLUSH && f_n != 0);
+    cover (f_wrapped && open);
+    cover (rq_err && rq_code == 3'd1); cover (rq_err && rq_code == 3'd4);
+    if (WB > 1) begin cover (rq_err && rq_code == 3'd2); cover (rq_err && rq_code == 3'd3); end      // with one-byte words no address is misaligned and no count of valid bytes too large
+    cover (wq_err && wq_code == 3'd1); cover (wq_err && wq_code == 3'd4); cover (wq_err && wq_code == 3'd5); cover (wq_err && wq_code == 3'd6);
+    cover (rq_err && c_wq_valid && c_wq_ready);
+    cover (open && whi == capw && cfg_whi > capw);
+    cover (open && k_valid && c_wq_valid && c_wq_ready);
+  end
+`endif
 endmodule

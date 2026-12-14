@@ -11,7 +11,7 @@ module tb_v3;
   parameter L0RX = 0, L0RPOL = 0, DMAO = 0, DOISS = 0, DONL = 4, DORW = 16, DOEGQ = 0, DONO = 4, DMADQ = 2, DODQ = 2, DOCQ = 4;
   // PE-1.4: with L1 = 1 the L1 memory subsystem (RTL) is on the two links in the place of the behavioural model; of the L line only the widths and the outstanding limits apply
   parameter L1 = 0, L1NB = 8, L1DEPTH = 512, L1MASKG = 1, L1TP = 1, L1RLAT = 1, L1NP = 1, L1NLR = 4, L1NLW = 4, L1RQ = 4, L1WQ = 4, L1RB = 16, L1WF = 16, L1POL = 1, L1BND = 16;
-  parameter L1CV = 2, DMAC = 1, DIDQ = 4, DIOQ = 2;      // PE-1.4 closure: this bench is for the closed path only
+  parameter L1CV = 2, DMAC = 1, DIDQ = 4, DIOQ = 2, L1ORG = 0;      // PE-1.4 closure: this bench is for the closed path only
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
   localparam L0NWC = 2 + ((DMA != 0) ? 1 : 0) + ((GVU != 0) ? 1 : 0), L0NWX = L0NWC * L0NWL, L0MKW = L0WB / L0MASKG, BGX = (L0NWC - 1) * L0NWL, NWORDS = L0NB * L0DEPTH;
@@ -31,6 +31,7 @@ module tb_v3;
   logic [L1NP*L1AW1-1:0] cfg_l1wlo = 0, cfg_l1whi = 0;
   logic l1_bd_we = 0; logic [31:0] l1_bd_addr = 0; logic [L0WB*8-1:0] l1_bd_wdata = 0; wire [7:0] l1_bd_rdata;
   wire dm_done, dm_busy, od_done, osr_valid, do_busy, l1_k_valid, lk_up, lk_abort, lk_error; wire [7:0] od_id, osr_id, l1_k_id, lk_aborts; wire [1:0] l1_k_epoch; wire [L1NP-1:0] l1_open;
+  wire [DONL-1:0] oq_valid, oq_grant; wire [DONL*L0AWD-1:0] oq_addr;
   wire [3:0] l1_cm_count; wire [4*32-1:0] l1_cm_addr; wire [4*8-1:0] l1_cm_bytes;
   wire [L0NWX-1:0] wr_valid, wr_ready; wire [L0NWX*L0AWD-1:0] wr_addr; wire [L0NWX*L0WB*8-1:0] wr_data; wire [L0NWX*L0MKW-1:0] wr_mask;
   wire [16*18-1:0] pm_viol; wire [32*18-1:0] pm_cnt; wire [16*6-1:0] pm2_viol; wire [32*6-1:0] pm2_cnt; wire [16*8-1:0] pm3_viol;
@@ -40,13 +41,13 @@ module tb_v3;
     .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX),
     .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ),
     .L1(L1), .L1NB(L1NB), .L1DEPTH(L1DEPTH), .L1MASKG(L1MASKG), .L1TP(L1TP), .L1RLAT(L1RLAT), .L1NP(L1NP), .L1NLR(L1NLR), .L1NLW(L1NLW), .L1RQ(L1RQ), .L1WQ(L1WQ), .L1RB(L1RB), .L1WF(L1WF), .L1POL(L1POL), .L1BND(L1BND),
-    .L1CV(L1CV), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
+    .L1CV(L1CV), .L1ORG(L1ORG), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
     .d_valid('0), .d_nw('0), .d_addr('0), .d_shift('0), .d_nbytes('0), .d_meta('0), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(1'b0), .dt_base('0), .dt_words('0), .dt_glg('0), .dt_g0('0), .ds_count('0), .ds_data('0),
     .ig_count('0), .ig_data('0), .cfg_pw(cfg_pw), .cfg_dmalanes(DCW'(L0NWL)), .ig_take(ig_take), .ig_free(ig_free), .ig_level(ig_level), .dm_done(dm_done), .dm_busy(dm_busy),
     .cfg_rpm(cfg_rpm), .cfg_rpgc(cfg_rpgc), .cfg_rpgi(cfg_rpgi), .cfg_rpd(cfg_rpd), .cfg_epoch(2'd0), .ot_valid(ot_valid), .ot_base(ot_base), .ot_words(ot_words), .ot_last(ot_last), .ot_glg(ot_glg), .ot_g0(ot_g0), .ot_l1(ot_l1), .ot_id(ot_id),
-    .ot_ready(ot_ready), .ot_err(ot_err), .ot_code(ot_code), .oh_ready(1'b0), .eg_take('0), .ok_valid(1'b0), .ok_id('0), .ok_epoch('0), .od_done(od_done), .od_id(od_id), .osr_valid(osr_valid), .osr_id(osr_id), .do_busy(do_busy),
+    .ot_ready(ot_ready), .ot_err(ot_err), .ot_code(ot_code), .oh_ready(1'b0), .eg_take('0), .ok_valid(1'b0), .ok_id('0), .ok_epoch('0), .od_done(od_done), .od_id(od_id), .osr_valid(osr_valid), .osr_id(osr_id), .do_busy(do_busy), .oq_valid(oq_valid), .oq_grant(oq_grant), .oq_addr(oq_addr),
     .gt_valid(1'b0), .gt_op('0), .gt_base('0), .gt_words('0), .gt_glg('0), .gt_g0('0), .gt_crit(1'b0), .gcfg_vl(gcfg_vl), .gcfg_gap(8'd0),
     .bg_valid('0), .bg_addr('0), .bg_data('0), .bg_mask('0),
     .wr_valid(wr_valid), .wr_ready(wr_ready), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask),
@@ -129,6 +130,7 @@ module tb_v3;
         if (dm_done) $fdisplay(lg, "ddone %0d", cyc);
         if (l1_k_valid) $fdisplay(lg, "kack %0d %0d %0d", cyc, l1_k_id, l1_k_epoch);
         if (od_done) $fdisplay(lg, "odone %0d %0d", cyc, od_id);
+        for (int l = 0; l < DONL; l++) if (oq_valid[l] && oq_grant[l]) $fdisplay(lg, "ord %0d %0d %0d", cyc, l, oq_addr[l*L0AWD +: L0AWD]);
         if (osr_valid) $fdisplay(lg, "osr %0d %0d", cyc, osr_id);
       end
       if (int'(l1_open[0]) != open_q) begin open_q = int'(l1_open[0]); $fdisplay(lg, "open %0d %0d", cyc, open_q); end

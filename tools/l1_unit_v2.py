@@ -26,6 +26,7 @@ POINTS = [("centre", {}), ("NB1", dict(NB=1, DEPTH=256)), ("NB16", dict(NB=16, D
 QUICK = ["centre", "TP0_RLAT2", "NP2_TP0_POL3_BND4", "min", "WB64_MASKG64"]
 SEEDS = [21, 22, 23, 24]
 CODES = {1: "ZERO", 2: "ALIGN", 3: "LAST", 4: "RANGE", 5: "DUPID", 6: "EPOCH"}
+OV = [None, ""]      # (overlay directory, build tag): a seeded bug replaces RTL files of the version 2 build (tools/pe1_4c_bugs.py); the version 1 build is never mutated
 
 
 def legal(seed, hw, n):
@@ -95,7 +96,7 @@ def one(a):
     h = dict(U.HW, **hw); n = 60 if h["NB"] * h["DEPTH"] >= 256 else 36
     res = dict(point=name, seed=seed, **{k: h[k] for k in U.HW if k != "CV"})
     try:
-        e1, e2 = U.build(dict(hw, CV=1)), U.build(dict(hw, CV=2))
+        e1, e2 = U.build(dict(hw, CV=1, ORG=0)), U.build(dict(hw, CV=2), OV[0], OV[1])            # the version 1 build is always the reference organisation
     except Exception as e:
         return dict(res, passed=False, error="build: " + str(e)[-400:])
     d = os.path.join(U.BUILD, "l1_unit", "stim_v2"); os.makedirs(d, exist_ok=True)
@@ -105,9 +106,10 @@ def one(a):
     # ---- legal: version 1 and version 2 give the same events in the same cycles
     ops = legal(seed * 7919 + 5, hw, n)
     sp = os.path.join(d, f"{name}_{seed}_legal.txt"); sha = U.write_stimulus(sp, hw, ops, ports, links)
-    r1, r2 = U.run(e1, dict(hw, CV=1), sp, log=True), U.run(e2, dict(hw, CV=2), sp, log=True)
+    r1, r2 = U.run(e1, dict(hw, CV=1, ORG=0), sp, log=True), U.run(e2, dict(hw, CV=2), sp, log=True)
     ref = U.final_image(ops, hw)
-    ok_legal = all(r["rc"] == 0 and r["finished"] and r["errors"] == 0 and r["image"] == ref for r in (r1, r2)) and events(r1) == events(r2) and r1["cycles"] == r2["cycles"] and not any(e[0] == "r" for e in r2["events"])
+    exact = not h.get("ORG")            # an alternative organisation of the stores (package O1) keeps the contract, not the cycle: its cycle count is reported beside the reference's
+    ok_legal = all(r["rc"] == 0 and r["finished"] and r["errors"] == 0 and r["image"] == ref for r in (r1, r2)) and (not exact or (events(r1) == events(r2) and r1["cycles"] == r2["cycles"])) and not any(e[0] == "r" for e in r2["events"])
     res.update(legal=dict(passed=ok_legal, stimulus_sha256=sha, cycles_v1=r1["cycles"], cycles_v2=r2["cycles"], events=len(events(r2)), same_events=events(r1) == events(r2), messages=(r1["messages"] + r2["messages"])[:4]))
     # ---- illegal requests and windows
     ops, win = with_illegal(seed * 31 + 7, hw, n + 30)
@@ -165,6 +167,11 @@ def directed():
     D["flush_with_everything_in_flight_other_port_runs"] = (dict(NP=2, TP=0, RLAT=2), legal(5151, dict(NP=2, TP=0, RLAT=2), 90), None, ["F 0 12 0", "F 0 40 3", "F 0 41 0", "F 1 90 1", "F 0 130 5"], None)
     D["flush_of_an_idle_port"] = (dict(), [dict(idx=0, port=0, kind="W", addr=8, words=4, id=0, nb=40), dict(idx=1, port=0, kind="R", addr=8, words=4, deps=[0])], None, ["F 0 5 0", "F 0 20 9"], {0: {}})
     D["wrong_epoch_after_a_flush"] = (dict(), [dict(idx=0, port=0, kind="W", addr=8, words=4, id=0, nb=40, epoch=3), dict(idx=1, port=0, kind="W", addr=8, words=4, id=1, nb=40)], None, ["F 0 5 0"], {0: {6: 1}})
+    # boundary tests of the parameter-safety review (plan section 3.3): requests of the maximum length the 16-bit field holds; the outstanding limits reached
+    big = dict(NB=8, DEPTH=8192, WB=1)
+    D["requests_of_65535_words"] = (big, [dict(idx=0, port=0, kind="W", addr=0, words=65535, id=0), dict(idx=1, port=0, kind="R", addr=0, words=65535, deps=[0]), dict(idx=2, port=0, kind="W", addr=1, words=65535, id=2, deps=[1]),
+                                          dict(idx=3, port=0, kind="R", addr=1, words=65535, deps=[2]), dict(idx=4, port=0, kind="R", addr=0, words=65535, deps=[2])], None, [], {0: {}})
+    D["sixteen_requests_outstanding_in_both_directions"] = (dict(RQ=16, WQ=16, NB=8, DEPTH=1024), U.order([dict(idx=i, port=0, kind="RW"[i & 1], addr=(37 * i) % 7000, words=300 + (i % 5) * 40, id=i) for i in range(64)]), None, [], {0: {}})
     D["partial_last_word_not_a_multiple_of_the_mask_granule"] = (dict(WB=8, MASKG=4), [dict(idx=0, port=0, kind="W", addr=8, words=3, last=2), dict(idx=1, port=0, kind="W", addr=8, words=3, last=4, id=1), dict(idx=2, port=0, kind="R", addr=8, words=3, last=9)], None, [], {0: {3: 2}})
     return D
 
@@ -173,7 +180,7 @@ def run_directed(name, spec):
     hw, ops, win, extra, exp = spec
     for o in ops:
         o.setdefault("id", o["idx"] & 255); o.setdefault("epoch", 0)
-    exe = U.build(dict(hw, CV=2)); h = dict(U.HW, **hw)
+    exe = U.build(dict(hw, CV=2), OV[0], OV[1]); h = dict(U.HW, **hw)
     d = os.path.join(U.BUILD, "l1_unit", "stim_v2"); os.makedirs(d, exist_ok=True)
     sp = os.path.join(d, f"directed_{name}.txt"); sha = U.write_stimulus(sp, hw, ops, windows=win)
     open(sp, "a").write("".join(x + "\n" for x in extra))

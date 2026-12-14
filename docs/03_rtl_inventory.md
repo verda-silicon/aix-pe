@@ -49,9 +49,9 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/control/sem_engine.v` | 136 |
 | `rtl/dma/dma_link.v` | 37 |
 | `rtl/dma/l0_dma.v` | 79 |
-| `rtl/dma/l0_dma_in.v` | 158 |
-| `rtl/dma/l0_dma_out.v` | 306 |
-| `rtl/dma/l0_dma_out_guard.v` | 77 |
+| `rtl/dma/l0_dma_in.v` | 206 |
+| `rtl/dma/l0_dma_out.v` | 310 |
+| `rtl/dma/l0_dma_out_guard.v` | 108 |
 | `rtl/dma/l0_ingress.v` | 37 |
 | `rtl/dma/l0_ingress_framed.v` | 70 |
 | `rtl/dma/l0_ingress_lanes.v` | 121 |
@@ -64,17 +64,19 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/interfaces/out_completion_monitor.sv` | 39 |
 | `rtl/interfaces/rv_monitor.sv` | 32 |
 | `rtl/l1/l1_bank.v` | 24 |
-| `rtl/l1/l1_guard.v` | 95 |
+| `rtl/l1/l1_guard.v` | 157 |
 | `rtl/l1/l1_rd.v` | 192 |
-| `rtl/l1/l1_top.v` | 93 |
-| `rtl/l1/l1_wr.v` | 159 |
+| `rtl/l1/l1_rd_lb.v` | 197 |
+| `rtl/l1/l1_top.v` | 116 |
+| `rtl/l1/l1_wr.v` | 161 |
+| `rtl/l1/l1_wr_ll.v` | 194 |
 | `rtl/l1/l1_xbar.v` | 104 |
 | `rtl/matrix/mx_cell.v` | 37 |
 | `rtl/matrix/mx_engine.v` | 180 |
 | `rtl/matrix/mx_feed.v` | 135 |
 | `rtl/matrix/mx_stream.v` | 381 |
 | `rtl/matrix/win2f32.v` | 46 |
-| `rtl/matrix_subsystem_top.sv` | 595 |
+| `rtl/matrix_subsystem_top.sv` | 598 |
 | `rtl/memory/l0_bank.v` | 26 |
 | `rtl/memory/l0_banked.v` | 165 |
 | `rtl/memory/l0_banked_rx.v` | 150 |
@@ -85,7 +87,7 @@ bugs in aix-arch and re-run here (docs/10). It does not mean timing-clean, synth
 | `rtl/pe_top.v` | 171 |
 | `rtl/vector/l0_vsyn.v` | 147 |
 
-Total: 4,442 lines of RTL.
+Total: 5,006 lines of RTL.
 <!-- /GEN -->
 
 ## External dependencies

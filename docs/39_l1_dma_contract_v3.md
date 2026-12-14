@@ -143,6 +143,25 @@ The issuer's obligations remain; the hardware no longer relies on them for memor
 | VA-7 | The PE's controllers validate with the same rules and the same window, so port 0 never receives an illegal request from them; if it does, section 2.4 applies |
 | VA-8 | Not in scope: execution-time errors that are not properties of a request (data integrity on the links or in the banks, a failing memory). They are not detected (docs/31, L1-ERR, unchanged) |
 
+### 4.3 Credits and reservations
+
+Every resource that an accepted request or descriptor occupies has one event that takes it and one that returns it. "Premature credit
+return" means the return before its event; a refusal takes none (clause VA-1).
+
+| Resource | Capacity | Taken | Returned |
+|---|---|---|---|
+| read request of an L1 port | `RQ`, runtime `cfg_rmax` | the request is accepted | its last word is taken from the read stream |
+| place in the reorder store of a read channel | `RB` | the bank grants the word's read | the word is taken from the stream |
+| write request of an L1 port | `WQ`, runtime `cfg_wmax` | the request is accepted | its acknowledgment |
+| place in the receive FIFO of a write channel | `WF` | a word is taken from the write stream | the word goes to a write lane |
+| identifier entry of a port guard | `WQ` | a write request is accepted | its acknowledgment |
+| table entry of the DMA-IN controller | `DIDQ` | the descriptor is accepted | its outcome is taken |
+| issue slot of the DMA-IN controller | `DIOQ` | its L1 read request is accepted | its last L0 word is granted |
+| table entry of the read-out guard | `DODQ + DOCQ` | the descriptor is accepted | its outcome is taken |
+
+A flush returns every resource of its port at once (clause FL-2); a link abort returns the issue slots, and the table entries when
+the ABORTED outcomes are taken.
+
 ## 5. Ordering and visibility (D3)
 
 | Clause | Rule |

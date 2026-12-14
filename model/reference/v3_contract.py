@@ -108,7 +108,7 @@ def check(text, log, hw):
             else:
                 if exp: bad(f"cycle {c}: read-out descriptor {i} accepted, the contract refuses it with code {exp}")
                 nbytes = (d["words"] - 1) * WB + (d["last"] or WB)
-                out_o.append(dict(i=i, d=d, nbytes=nbytes, done=set()))
+                out_o.append(dict(i=i, d=d, nbytes=nbytes, done=set(), src={phys(d["base"] + n, d["glg"], d["g0"], NB) for n in range(d["words"])}, rd=set(), rdlast=None))
         elif k == "wr":
             c, client, a = int(p[1]), int(p[2]), int(p[3]); data = bytes.fromhex(p[4])[::-1]; mask = int(p[5], 16)
             if client != 1: bad(f"cycle {c}: an L0 write of client {client} (only the DMA writes in these scenarios)"); continue
@@ -140,6 +140,19 @@ def check(text, log, hw):
                 if n != (d["last"] if (nw == d["words"] - 1 and d["last"]) else WB): bad(f"cycle {c}: {n} bytes committed for word {nw} of read-out descriptor {hit['i']}")
                 src = l0w(phys(d["base"] + nw, d["glg"], d["g0"], NB))
                 for b in range(n): L1[a + b] = src[b]
+        elif k == "ord":                       # an L0 read grant of the read-out engine: a word of an outstanding read-out descriptor, each once
+            c, a = int(p[1]), int(p[3])
+            y = next((y for y in out_o if a in y["src"] and a not in y["rd"]), None)
+            if y is None: bad(f"cycle {c}: L0 word {a} read out; it is not an unread word of an outstanding read-out descriptor")
+            else: y["rd"].add(a); y["rdlast"] = c
+        elif k == "osr":                       # source release: in the cycle of the descriptor's last read grant, never earlier (rule MO6; plan section 3.4)
+            c, ident = int(p[1]), int(p[2])
+            y = next((y for y in out_o if y["d"]["id"] == ident and not y.get("released")), None)
+            if y is None: bad(f"cycle {c}: source release for identifier {ident} with no such descriptor outstanding")
+            else:
+                y["released"] = True
+                if y["rd"] != y["src"]: bad(f"cycle {c}: source of identifier {ident} released with {len(y['rd'])} of {len(y['src'])} words read")
+                elif y["rdlast"] != c: bad(f"cycle {c}: source of identifier {ident} released, its last read grant was in cycle {y['rdlast']}")
         elif k == "iout" or k == "oout":
             c, ident, st = int(p[1]), int(p[2]), int(p[3])
             q = out_i if k == "iout" else out_o
@@ -148,6 +161,7 @@ def check(text, log, hw):
             if y["d"]["id"] != ident: bad(f"cycle {c}: outcome for identifier {ident}, the oldest outstanding descriptor has {y['d']['id']}")
             total = len(y["need"]) if k == "iout" else y["d"]["words"]
             if st == 0 and len(y["done"]) != total: bad(f"cycle {c}: {k} OK for identifier {ident} with {len(y['done'])} of {total} words written")
+            if k == "oout" and st == 0 and not y.get("released"): bad(f"cycle {c}: read-out descriptor {ident} completed before its source was released")
             if st == 1 and not y.get("ab"): bad(f"cycle {c}: {k} ABORTED for identifier {ident} without a link abort")
             if st == 0 and y.get("ab") and len(y["done"]) != total: bad(f"cycle {c}: {k} OK after an abort with words missing")
             if st not in (0, 1): bad(f"cycle {c}: {k} status {st} (a link error was not expected)")

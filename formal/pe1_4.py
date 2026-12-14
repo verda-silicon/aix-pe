@@ -25,7 +25,7 @@ sys.path[:0] = [os.path.join(ROOT, "tools"), ROOT]
 _s = importlib.util.spec_from_file_location("formal_pe1_3", os.path.join(ROOT, "formal", "pe1_3.py")); F3 = importlib.util.module_from_spec(_s); _s.loader.exec_module(F3)      # smt() and solve() of PE-1.3, unchanged
 R = lambda *p: os.path.join(ROOT, *p)
 H = lambda f: R("formal", "pe1_4", f)
-L1 = [R("rtl", "l1", f) for f in ("l1_top.v", "l1_guard.v", "l1_rd.v", "l1_wr.v", "l1_xbar.v", "l1_bank.v")]
+L1 = [R("rtl", "l1", f) for f in ("l1_top.v", "l1_guard.v", "l1_rd.v", "l1_rd_lb.v", "l1_wr_ll.v", "l1_wr.v", "l1_xbar.v", "l1_bank.v")]
 ARB = [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v")]
 MON = R("rtl", "interfaces", "l1_link_monitor.sv")
 FILES = dict(xbar=[H("l1_xbar_fv.sv"), R("rtl", "l1", "l1_xbar.v"), R("rtl", "l1", "l1_bank.v")] + ARB, rd_ind=[H("l1_rd_ind.sv"), R("rtl", "l1", "l1_rd.v")], rd=[H("l1_rd_fv.sv"), R("rtl", "l1", "l1_rd.v")],

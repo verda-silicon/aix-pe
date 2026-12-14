@@ -1,0 +1,2785 @@
+{
+ "jobs": {
+  "l1_rd_centre_wb64": {
+   "job": "l1_rd_centre_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 4 lanes, store 16 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 156843,
+   "inv": 67655,
+   "ff": 8634,
+   "other": 0,
+   "depth_nand2": 67,
+   "ge_high": 249659,
+   "ge_low": 165210,
+   "runtime_s": 37.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 442,
+   "ge_high_logic": 204603,
+   "ge_low_logic": 128346,
+   "input_bits": 2145,
+   "output_bits": 2154,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_rd_lb_centre_wb64": {
+   "job": "l1_rd_lb_centre_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 4 lanes, store 16 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 58861,
+   "inv": 34096,
+   "ff": 8630,
+   "other": 0,
+   "depth_nand2": 73,
+   "ge_high": 129170,
+   "ge_low": 89901,
+   "runtime_s": 14.0,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 438,
+   "ge_high_logic": 84114,
+   "ge_low_logic": 53037,
+   "input_bits": 2145,
+   "output_bits": 2154,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 15
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 15,
+     "ready": 19,
+     "registers": 60
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 28,
+     "ready": 19,
+     "registers": 73
+    }
+   }
+  },
+  "l1_wr_centre_wb64": {
+   "job": "l1_wr_centre_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 4 lanes, receive store 16 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 165436,
+   "inv": 73919,
+   "ff": 10897,
+   "other": 0,
+   "depth_nand2": 97,
+   "ge_high": 274895,
+   "ge_low": 183388,
+   "runtime_s": 26.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 10240
+   },
+   "ff_logic": 657,
+   "ge_high_logic": 218575,
+   "ge_low_logic": 137308,
+   "input_bits": 2135,
+   "output_bits": 2402,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_wr_ll_centre_wb64": {
+   "job": "l1_wr_ll_centre_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 4 lanes, receive store 16 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 48240,
+   "inv": 33057,
+   "ff": 9831,
+   "other": 0,
+   "depth_nand2": 102,
+   "ge_high": 124459,
+   "ge_low": 88232,
+   "runtime_s": 13.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 1639,
+   "ge_high_logic": 79403,
+   "ge_low_logic": 51368,
+   "input_bits": 2135,
+   "output_bits": 2402,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 25,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 64
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 36
+    },
+    "limits": {
+     "link_take": 26,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 65
+    },
+    "registers": {
+     "link_take": 63,
+     "lane_request": 22,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 102
+    }
+   }
+  },
+  "l1_rd_centre_wb8": {
+   "job": "l1_rd_centre_wb8",
+   "top": "l1_rd",
+   "what": "read channel, reference: 4 lanes, store 16 words, 4 requests, link 4 words, 8-byte words",
+   "params": {
+    "WB": 8,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 26198,
+   "inv": 9947,
+   "ff": 1403,
+   "other": 0,
+   "depth_nand2": 67,
+   "ge_high": 40579,
+   "ge_low": 26853,
+   "runtime_s": 3.8,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 379,
+   "ge_high_logic": 34947,
+   "ge_low_logic": 22245,
+   "input_bits": 350,
+   "output_bits": 362,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 38
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 15,
+     "ready": 19,
+     "registers": 60
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 33,
+     "ready": 19,
+     "registers": 67
+    }
+   }
+  },
+  "l1_wr_centre_wb8": {
+   "job": "l1_wr_centre_wb8",
+   "top": "l1_wr",
+   "what": "write channel, reference: 4 lanes, receive store 16 words, 4 requests, link 4 words, 8-byte words",
+   "params": {
+    "WB": 8,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 23552,
+   "inv": 10062,
+   "ff": 1701,
+   "other": 0,
+   "depth_nand2": 101,
+   "ge_high": 39649,
+   "ge_low": 26588,
+   "runtime_s": 3.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1280
+   },
+   "ff_logic": 421,
+   "ge_high_logic": 32609,
+   "ge_low_logic": 20828,
+   "input_bits": 340,
+   "output_bits": 386,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 56
+    },
+    "link_offer": {
+     "link_take": 26,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 75
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 64
+    },
+    "limits": {
+     "link_take": 26,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 75
+    },
+    "registers": {
+     "link_take": 25,
+     "lane_request": 0,
+     "acknowledgment": 16,
+     "ready": 19,
+     "registers": 101
+    }
+   }
+  },
+  "l1_rd_store4_wb64": {
+   "job": "l1_rd_store4_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 4 lanes, store 4 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 4,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 47844,
+   "inv": 14248,
+   "ff": 2366,
+   "other": 0,
+   "depth_nand2": 62,
+   "ge_high": 70403,
+   "ge_low": 46516,
+   "runtime_s": 10.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 318,
+   "ge_high_logic": 59139,
+   "ge_low_logic": 37300,
+   "input_bits": 2137,
+   "output_bits": 2142,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 22
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 15,
+     "ready": 19,
+     "registers": 60
+    },
+    "registers": {
+     "lane_request": 39,
+     "link_offer": 17,
+     "ready": 19,
+     "registers": 62
+    }
+   }
+  },
+  "l1_wr_fifo4_wb64": {
+   "job": "l1_wr_fifo4_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 4 lanes, receive store 4 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 4,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 40356,
+   "inv": 14019,
+   "ff": 4747,
+   "other": 0,
+   "depth_nand2": 100,
+   "ge_high": 75857,
+   "ge_low": 52454,
+   "runtime_s": 7.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 651,
+   "ge_high_logic": 53329,
+   "ge_low_logic": 34022,
+   "input_bits": 2135,
+   "output_bits": 2400,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 53
+    },
+    "link_offer": {
+     "link_take": 30,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 79
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 65
+    },
+    "limits": {
+     "link_take": 29,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 78
+    },
+    "registers": {
+     "link_take": 22,
+     "lane_request": 0,
+     "acknowledgment": 17,
+     "ready": 19,
+     "registers": 100
+    }
+   }
+  },
+  "l1_rd_store8_wb64": {
+   "job": "l1_rd_store8_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 4 lanes, store 8 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 8,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 87758,
+   "inv": 26652,
+   "ff": 4456,
+   "other": 0,
+   "depth_nand2": 65,
+   "ge_high": 130123,
+   "ge_low": 86061,
+   "runtime_s": 17.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 360,
+   "ge_high_logic": 107595,
+   "ge_low_logic": 67629,
+   "input_bits": 2141,
+   "output_bits": 2148,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 34
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 48
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 13,
+     "ready": 19,
+     "registers": 58
+    },
+    "registers": {
+     "lane_request": 41,
+     "link_offer": 26,
+     "ready": 19,
+     "registers": 65
+    }
+   }
+  },
+  "l1_wr_fifo8_wb64": {
+   "job": "l1_wr_fifo8_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 4 lanes, receive store 8 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 8,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 83954,
+   "inv": 57647,
+   "ff": 6798,
+   "other": 0,
+   "depth_nand2": 95,
+   "ge_high": 159966,
+   "ge_low": 107202,
+   "runtime_s": 14.9,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 6144
+   },
+   "ff_logic": 654,
+   "ge_high_logic": 126174,
+   "ge_low_logic": 79554,
+   "input_bits": 2135,
+   "output_bits": 2401,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 53
+    },
+    "link_offer": {
+     "link_take": 25,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 77
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 58
+    },
+    "limits": {
+     "link_take": 25,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 77
+    },
+    "registers": {
+     "link_take": 24,
+     "lane_request": 0,
+     "acknowledgment": 17,
+     "ready": 19,
+     "registers": 95
+    }
+   }
+  },
+  "l1_rd_store32_wb64": {
+   "job": "l1_rd_store32_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 4 lanes, store 32 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 32,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 342646,
+   "inv": 104205,
+   "ff": 16988,
+   "other": 0,
+   "depth_nand2": 71,
+   "ge_high": 505897,
+   "ge_low": 334236,
+   "runtime_s": 87.8,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 16384
+   },
+   "ff_logic": 604,
+   "ge_high_logic": 415785,
+   "ge_low_logic": 260508,
+   "input_bits": 2149,
+   "output_bits": 2160,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_wr_fifo32_wb64": {
+   "job": "l1_wr_fifo32_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 4 lanes, receive store 32 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 32,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 323667,
+   "inv": 115790,
+   "ff": 19092,
+   "other": 0,
+   "depth_nand2": 110,
+   "ge_high": 506252,
+   "ge_low": 336693,
+   "runtime_s": 59.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 18432
+   },
+   "ff_logic": 660,
+   "ge_high_logic": 404876,
+   "ge_low_logic": 253749,
+   "input_bits": 2135,
+   "output_bits": 2403,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_rd_8lanes_link8_wb64": {
+   "job": "l1_rd_8lanes_link8_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 8 lanes, store 16 words, 4 requests, link 8 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 8,
+    "NLR": 8,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 330902,
+   "inv": 128371,
+   "ff": 8690,
+   "other": 0,
+   "depth_nand2": 92,
+   "ge_high": 464706,
+   "ge_low": 299674,
+   "runtime_s": 71.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 498,
+   "ge_high_logic": 419650,
+   "ge_low_logic": 262810,
+   "input_bits": 4219,
+   "output_bits": 4283,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_wr_8lanes_link8_wb64": {
+   "job": "l1_wr_8lanes_link8_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 8 lanes, receive store 16 words, 4 requests, link 8 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 8,
+    "NLW": 8,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 331091,
+   "inv": 135442,
+   "ff": 13274,
+   "other": 0,
+   "depth_nand2": 116,
+   "ge_high": 494844,
+   "ge_low": 323381,
+   "runtime_s": 65.4,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 12288
+   },
+   "ff_logic": 986,
+   "ge_high_logic": 427260,
+   "ge_low_logic": 268085,
+   "input_bits": 4189,
+   "output_bits": 4772,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_rd_2lanes_link2_wb64": {
+   "job": "l1_rd_2lanes_link2_wb64",
+   "top": "l1_rd",
+   "what": "read channel, reference: 2 lanes, store 8 words, 4 requests, link 2 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 2,
+    "NLR": 2,
+    "RQ": 4,
+    "RB": 8,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 44288,
+   "inv": 17370,
+   "ff": 4426,
+   "other": 0,
+   "depth_nand2": 58,
+   "ge_high": 80269,
+   "ge_low": 54871,
+   "runtime_s": 7.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 330,
+   "ge_high_logic": 57741,
+   "ge_low_logic": 36439,
+   "input_bits": 1105,
+   "output_bits": 1085,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 20
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 42
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 32
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 8,
+     "ready": 19,
+     "registers": 43
+    },
+    "registers": {
+     "lane_request": 37,
+     "link_offer": 21,
+     "ready": 19,
+     "registers": 58
+    }
+   }
+  },
+  "l1_wr_2lanes_link2_wb64": {
+   "job": "l1_wr_2lanes_link2_wb64",
+   "top": "l1_wr",
+   "what": "write channel, reference: 2 lanes, receive store 8 words, 4 requests, link 2 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 2,
+    "NLW": 2,
+    "WQ": 4,
+    "WF": 8,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 35448,
+   "inv": 25463,
+   "ff": 5609,
+   "other": 0,
+   "depth_nand2": 94,
+   "ge_high": 83358,
+   "ge_low": 58058,
+   "runtime_s": 5.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 5120
+   },
+   "ff_logic": 489,
+   "ge_high_logic": 55198,
+   "ge_low_logic": 35018,
+   "input_bits": 1107,
+   "output_bits": 1215,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 57
+    },
+    "link_offer": {
+     "link_take": 17,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 66
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 54
+    },
+    "limits": {
+     "link_take": 17,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 76
+    },
+    "registers": {
+     "link_take": 21,
+     "lane_request": 0,
+     "acknowledgment": 17,
+     "ready": 19,
+     "registers": 94
+    }
+   }
+  },
+  "l1_rd_lb_centre_wb8": {
+   "job": "l1_rd_lb_centre_wb8",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 4 lanes, store 16 words, 4 requests, link 4 words, 8-byte words",
+   "params": {
+    "WB": 8,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 11751,
+   "inv": 6555,
+   "ff": 1399,
+   "other": 0,
+   "depth_nand2": 75,
+   "ge_high": 23837,
+   "ge_low": 16385,
+   "runtime_s": 2.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 375,
+   "ge_high_logic": 18205,
+   "ge_low_logic": 11777,
+   "input_bits": 350,
+   "output_bits": 362,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 15
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 17,
+     "ready": 19,
+     "registers": 62
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 30,
+     "ready": 19,
+     "registers": 75
+    }
+   }
+  },
+  "l1_wr_ll_centre_wb8": {
+   "job": "l1_wr_ll_centre_wb8",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 4 lanes, receive store 16 words, 4 requests, link 4 words, 8-byte words",
+   "params": {
+    "WB": 8,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 11612,
+   "inv": 7496,
+   "ff": 1755,
+   "other": 0,
+   "depth_nand2": 92,
+   "ge_high": 26287,
+   "ge_low": 18294,
+   "runtime_s": 2.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 1024
+   },
+   "ff_logic": 731,
+   "ge_high_logic": 20655,
+   "ge_low_logic": 13686,
+   "input_bits": 340,
+   "output_bits": 386,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 28,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 63
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 39
+    },
+    "limits": {
+     "link_take": 27,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 62
+    },
+    "registers": {
+     "link_take": 57,
+     "lane_request": 22,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 92
+    }
+   }
+  },
+  "l1_rd_lb_store4_wb64": {
+   "job": "l1_rd_lb_store4_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 4 lanes, store 4 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 4,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 37925,
+   "inv": 28052,
+   "ff": 2378,
+   "other": 0,
+   "depth_nand2": 68,
+   "ge_high": 69799,
+   "ge_low": 46151,
+   "runtime_s": 8.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 330,
+   "ge_high_logic": 58535,
+   "ge_low_logic": 36935,
+   "input_bits": 2137,
+   "output_bits": 2142,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 13
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 17,
+     "ready": 19,
+     "registers": 62
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 23,
+     "ready": 19,
+     "registers": 68
+    }
+   }
+  },
+  "l1_wr_ll_fifo4_wb64": {
+   "job": "l1_wr_ll_fifo4_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 4 lanes, receive store 4 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 4,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 25837,
+   "inv": 10994,
+   "ff": 2707,
+   "other": 0,
+   "depth_nand2": 95,
+   "ge_high": 48091,
+   "ge_low": 32933,
+   "runtime_s": 6.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 659,
+   "ge_high_logic": 36827,
+   "ge_low_logic": 23717,
+   "input_bits": 2135,
+   "output_bits": 2400,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 28,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 66
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 39
+    },
+    "limits": {
+     "link_take": 27,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 65
+    },
+    "registers": {
+     "link_take": 57,
+     "lane_request": 12,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 95
+    }
+   }
+  },
+  "l1_rd_lb_store8_wb64": {
+   "job": "l1_rd_lb_store8_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 4 lanes, store 8 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 8,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 43893,
+   "inv": 17758,
+   "ff": 4458,
+   "other": 0,
+   "depth_nand2": 68,
+   "ge_high": 80310,
+   "ge_low": 54930,
+   "runtime_s": 9.0,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 362,
+   "ge_high_logic": 57782,
+   "ge_low_logic": 36498,
+   "input_bits": 2141,
+   "output_bits": 2148,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 15
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 46
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 17,
+     "ready": 19,
+     "registers": 62
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 23,
+     "ready": 19,
+     "registers": 68
+    }
+   }
+  },
+  "l1_wr_ll_fifo8_wb64": {
+   "job": "l1_wr_ll_fifo8_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 4 lanes, receive store 8 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 8,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 33763,
+   "inv": 14792,
+   "ff": 5079,
+   "other": 0,
+   "depth_nand2": 97,
+   "ge_high": 71608,
+   "ge_low": 50152,
+   "runtime_s": 9.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 983,
+   "ge_high_logic": 49080,
+   "ge_low_logic": 31720,
+   "input_bits": 2135,
+   "output_bits": 2401,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 31,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 68
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 39
+    },
+    "limits": {
+     "link_take": 30,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 67
+    },
+    "registers": {
+     "link_take": 60,
+     "lane_request": 15,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 97
+    }
+   }
+  },
+  "l1_rd_lb_store32_wb64": {
+   "job": "l1_rd_lb_store32_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 4 lanes, store 32 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 4,
+    "NLR": 4,
+    "RQ": 4,
+    "RB": 32,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 79150,
+   "inv": 59686,
+   "ff": 16962,
+   "other": 0,
+   "depth_nand2": 77,
+   "ge_high": 212431,
+   "ge_low": 150791,
+   "runtime_s": 21.4,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 16384
+   },
+   "ff_logic": 578,
+   "ge_high_logic": 122319,
+   "ge_low_logic": 77063,
+   "input_bits": 2149,
+   "output_bits": 2160,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 24
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 17
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 48
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 17,
+     "ready": 19,
+     "registers": 62
+    },
+    "registers": {
+     "lane_request": 31,
+     "link_offer": 32,
+     "ready": 19,
+     "registers": 77
+    }
+   }
+  },
+  "l1_wr_ll_fifo32_wb64": {
+   "job": "l1_wr_ll_fifo32_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 4 lanes, receive store 32 words, 4 requests, link 4 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 4,
+    "NLW": 4,
+    "WQ": 4,
+    "WF": 32,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 68700,
+   "inv": 57933,
+   "ff": 19327,
+   "other": 0,
+   "depth_nand2": 99,
+   "ge_high": 213814,
+   "ge_low": 154168,
+   "runtime_s": 20.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 16384
+   },
+   "ff_logic": 2943,
+   "ge_high_logic": 123702,
+   "ge_low_logic": 80440,
+   "input_bits": 2135,
+   "output_bits": 2403,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 27,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 68
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 39
+    },
+    "limits": {
+     "link_take": 28,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 69
+    },
+    "registers": {
+     "link_take": 58,
+     "lane_request": 25,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 99
+    }
+   }
+  },
+  "l1_rd_lb_8lanes_link8_wb64": {
+   "job": "l1_rd_lb_8lanes_link8_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 8 lanes, store 16 words, 4 requests, link 8 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 8,
+    "NLR": 8,
+    "RQ": 4,
+    "RB": 16,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 154044,
+   "inv": 69608,
+   "ff": 8700,
+   "other": 0,
+   "depth_nand2": 90,
+   "ge_high": 248531,
+   "ge_low": 164576,
+   "runtime_s": 37.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 508,
+   "ge_high_logic": 203475,
+   "ge_low_logic": 127712,
+   "input_bits": 4219,
+   "output_bits": 4283,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_wr_ll_8lanes_link8_wb64": {
+   "job": "l1_wr_ll_8lanes_link8_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 8 lanes, receive store 16 words, 4 requests, link 8 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 8,
+    "NLW": 8,
+    "WQ": 4,
+    "WF": 16,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 121474,
+   "inv": 44864,
+   "ff": 9841,
+   "other": 0,
+   "depth_nand2": 126,
+   "ge_high": 205658,
+   "ge_low": 138993,
+   "runtime_s": 39.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 8192
+   },
+   "ff_logic": 1649,
+   "ge_high_logic": 160602,
+   "ge_low_logic": 102129,
+   "input_bits": 4189,
+   "output_bits": 4772,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 49,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 93
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 56
+    },
+    "limits": {
+     "link_take": 49,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 93
+    },
+    "registers": {
+     "link_take": 82,
+     "lane_request": 15,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 126
+    }
+   }
+  },
+  "l1_rd_lb_2lanes_link2_wb64": {
+   "job": "l1_rd_lb_2lanes_link2_wb64",
+   "top": "l1_rd_lb",
+   "what": "read channel, LANE-BANKED store: 2 lanes, store 8 words, 4 requests, link 2 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NI": 2,
+    "NLR": 2,
+    "RQ": 4,
+    "RB": 8,
+    "AW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 20313,
+   "inv": 12341,
+   "ff": 4420,
+   "other": 0,
+   "depth_nand2": 58,
+   "ge_high": 52891,
+   "ge_low": 37753,
+   "runtime_s": 3.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 324,
+   "ge_high_logic": 30363,
+   "ge_low_logic": 19321,
+   "input_bits": 1105,
+   "output_bits": 1085,
+   "ports": 27,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 30
+    },
+    "lane_grant": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 20
+    },
+    "response": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 7
+    },
+    "link_take": {
+     "lane_request": null,
+     "link_offer": null,
+     "ready": null,
+     "registers": 36
+    },
+    "limits": {
+     "lane_request": null,
+     "link_offer": 8,
+     "ready": 19,
+     "registers": 43
+    },
+    "registers": {
+     "lane_request": 33,
+     "link_offer": 21,
+     "ready": 19,
+     "registers": 58
+    }
+   }
+  },
+  "l1_wr_ll_2lanes_link2_wb64": {
+   "job": "l1_wr_ll_2lanes_link2_wb64",
+   "top": "l1_wr_ll",
+   "what": "write channel, LANE-LOCAL stores: 2 lanes, receive store 8 words, 4 requests, link 2 words, 64-byte words",
+   "params": {
+    "WB": 64,
+    "NO": 2,
+    "NLW": 2,
+    "WQ": 4,
+    "WF": 8,
+    "AW": 15,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 23232,
+   "inv": 14566,
+   "ff": 5073,
+   "other": 0,
+   "depth_nand2": 83,
+   "ge_high": 60893,
+   "ge_low": 43448,
+   "runtime_s": 4.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 4096
+   },
+   "ff_logic": 977,
+   "ge_high_logic": 38365,
+   "ge_low_logic": 25016,
+   "input_bits": 1107,
+   "output_bits": 1215,
+   "ports": 30,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 22
+    },
+    "link_offer": {
+     "link_take": 15,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 48
+    },
+    "lane_grant": {
+     "link_take": null,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": null,
+     "registers": 28
+    },
+    "limits": {
+     "link_take": 15,
+     "lane_request": null,
+     "acknowledgment": null,
+     "ready": 19,
+     "registers": 48
+    },
+    "registers": {
+     "link_take": 50,
+     "lane_request": 22,
+     "acknowledgment": 22,
+     "ready": 19,
+     "registers": 83
+    }
+   }
+  },
+  "l1_guard_wq4_wb64": {
+   "job": "l1_guard_wq4_wb64",
+   "top": "l1_guard",
+   "what": "port guard of one L1 port: validation, window, flush state, epoch, 4 outstanding write identifiers; 64-byte words",
+   "params": {
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "MASKG": 1,
+    "RLAT": 1,
+    "WQ": 4
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 905,
+   "inv": 650,
+   "ff": 81,
+   "other": 0,
+   "depth_nand2": 65,
+   "ge_high": 1786,
+   "ge_low": 1202,
+   "runtime_s": 0.4,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 0
+   },
+   "ff_logic": 81,
+   "ge_high_logic": 1786,
+   "ge_low_logic": 1202,
+   "input_bits": 160,
+   "output_bits": 50,
+   "ports": 33,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "to_channel": 55,
+     "refusal": 54,
+     "ready": null,
+     "state": null,
+     "registers": 65
+    },
+    "flush": {
+     "to_channel": null,
+     "refusal": null,
+     "ready": null,
+     "state": null,
+     "registers": 6
+    },
+    "window": {
+     "to_channel": null,
+     "refusal": null,
+     "ready": null,
+     "state": null,
+     "registers": 11
+    },
+    "channel_ready": {
+     "to_channel": null,
+     "refusal": 6,
+     "ready": 2,
+     "state": null,
+     "registers": 10
+    },
+    "registers": {
+     "to_channel": 50,
+     "refusal": 49,
+     "ready": 4,
+     "state": 2,
+     "registers": 60
+    }
+   }
+  },
+  "l1_guard_wq16_wb64": {
+   "job": "l1_guard_wq16_wb64",
+   "top": "l1_guard",
+   "what": "port guard: 16 outstanding write identifiers, read latency 2; 64-byte words",
+   "params": {
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "MASKG": 1,
+    "RLAT": 2,
+    "WQ": 16
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 1451,
+   "inv": 1180,
+   "ff": 193,
+   "other": 0,
+   "depth_nand2": 65,
+   "ge_high": 3303,
+   "ge_low": 2270,
+   "runtime_s": 0.5,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 0
+   },
+   "ff_logic": 193,
+   "ge_high_logic": 3303,
+   "ge_low_logic": 2270,
+   "input_bits": 160,
+   "output_bits": 50,
+   "ports": 33,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "request": {
+     "to_channel": 55,
+     "refusal": 54,
+     "ready": null,
+     "state": null,
+     "registers": 65
+    },
+    "flush": {
+     "to_channel": null,
+     "refusal": null,
+     "ready": null,
+     "state": null,
+     "registers": 6
+    },
+    "window": {
+     "to_channel": null,
+     "refusal": null,
+     "ready": null,
+     "state": null,
+     "registers": 11
+    },
+    "channel_ready": {
+     "to_channel": null,
+     "refusal": 6,
+     "ready": 2,
+     "state": null,
+     "registers": 10
+    },
+    "registers": {
+     "to_channel": 52,
+     "refusal": 51,
+     "ready": 4,
+     "state": 2,
+     "registers": 62
+    }
+   }
+  },
+  "l0_dma_in_oq1_dq4_wb64": {
+   "job": "l0_dma_in_oq1_dq4_wb64",
+   "top": "l0_dma_in",
+   "what": "DMA-IN controller: table of 4, 1 issued, 4 write lanes of 64-byte words (the lanes are the payload)",
+   "params": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 4,
+    "OQ": 1,
+    "LW": 16,
+    "MASKG": 1,
+    "IDW": 8,
+    "WAW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 15270,
+   "inv": 3422,
+   "ff": 2801,
+   "other": 0,
+   "depth_nand2": 125,
+   "ge_high": 32968,
+   "ge_low": 23581,
+   "runtime_s": 4.2,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 753,
+   "ge_high_logic": 21704,
+   "ge_low_logic": 14365,
+   "input_bits": 2182,
+   "output_bits": 2464,
+   "ports": 41,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "descriptor": {
+     "refusal": 48,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 57
+    },
+    "l1_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 63
+    },
+    "stream": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 20,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 113
+    },
+    "lane_grant": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 31,
+     "lane_request": null,
+     "outcome": 12,
+     "registers": 124
+    },
+    "link": {
+     "refusal": 11,
+     "l1_request": 11,
+     "stream_take": 7,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 100
+    },
+    "window": {
+     "refusal": 45,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 54
+    },
+    "outcome_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 15
+    },
+    "registers": {
+     "refusal": 48,
+     "l1_request": 11,
+     "stream_take": 32,
+     "lane_request": 0,
+     "outcome": 15,
+     "registers": 125
+    }
+   }
+  },
+  "l0_dma_in_oq2_dq4_wb64": {
+   "job": "l0_dma_in_oq2_dq4_wb64",
+   "top": "l0_dma_in",
+   "what": "DMA-IN controller: table of 4, 2 issued, 4 write lanes of 64-byte words (the lanes are the payload)",
+   "params": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 4,
+    "OQ": 2,
+    "LW": 16,
+    "MASKG": 1,
+    "IDW": 8,
+    "WAW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 15297,
+   "inv": 3418,
+   "ff": 2801,
+   "other": 0,
+   "depth_nand2": 123,
+   "ge_high": 32993,
+   "ge_low": 23596,
+   "runtime_s": 4.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 753,
+   "ge_high_logic": 21729,
+   "ge_low_logic": 14380,
+   "input_bits": 2182,
+   "output_bits": 2464,
+   "ports": 41,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "descriptor": {
+     "refusal": 48,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 57
+    },
+    "l1_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 63
+    },
+    "stream": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 18,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 109
+    },
+    "lane_grant": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 31,
+     "lane_request": null,
+     "outcome": 12,
+     "registers": 122
+    },
+    "link": {
+     "refusal": 11,
+     "l1_request": 9,
+     "stream_take": 7,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 98
+    },
+    "window": {
+     "refusal": 45,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 54
+    },
+    "outcome_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 15
+    },
+    "registers": {
+     "refusal": 48,
+     "l1_request": 16,
+     "stream_take": 32,
+     "lane_request": 0,
+     "outcome": 15,
+     "registers": 123
+    }
+   }
+  },
+  "l0_dma_in_oq4_dq8_wb64": {
+   "job": "l0_dma_in_oq4_dq8_wb64",
+   "top": "l0_dma_in",
+   "what": "DMA-IN controller: table of 8, 4 issued, 4 write lanes of 64-byte words (the lanes are the payload)",
+   "params": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 8,
+    "OQ": 4,
+    "LW": 16,
+    "MASKG": 1,
+    "IDW": 8,
+    "WAW": 15
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 17611,
+   "inv": 6188,
+   "ff": 3164,
+   "other": 0,
+   "depth_nand2": 121,
+   "ge_high": 39159,
+   "ge_low": 27836,
+   "runtime_s": 4.6,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 1116,
+   "ge_high_logic": 27895,
+   "ge_low_logic": 18620,
+   "input_bits": 2182,
+   "output_bits": 2466,
+   "ports": 41,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0,
+   "port_depths": {
+    "descriptor": {
+     "refusal": 50,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 62
+    },
+    "l1_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 60
+    },
+    "stream": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 20,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 109
+    },
+    "lane_grant": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": 31,
+     "lane_request": null,
+     "outcome": 12,
+     "registers": 120
+    },
+    "link": {
+     "refusal": 11,
+     "l1_request": 9,
+     "stream_take": 7,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 96
+    },
+    "window": {
+     "refusal": 45,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 57
+    },
+    "outcome_ready": {
+     "refusal": null,
+     "l1_request": null,
+     "stream_take": null,
+     "lane_request": null,
+     "outcome": null,
+     "registers": 16
+    },
+    "registers": {
+     "refusal": 98,
+     "l1_request": 20,
+     "stream_take": 32,
+     "lane_request": 0,
+     "outcome": 20,
+     "registers": 121
+    }
+   }
+  },
+  "l0_dma_reference_wb64": {
+   "job": "l0_dma_reference_wb64",
+   "top": "l0_dma",
+   "what": "l0_dma.v (imported, unchanged): 4 write lanes of 64-byte words, queue of 2; no identifier, no mask, no L1 request",
+   "params": {
+    "NB": 8,
+    "WB": 64,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 2,
+    "LW": 16,
+    "MASKG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 12825,
+   "inv": 1296,
+   "ff": 2225,
+   "other": 0,
+   "depth_nand2": 120,
+   "ge_high": 25931,
+   "ge_low": 18571,
+   "runtime_s": 3.3,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 2048
+   },
+   "ff_logic": 177,
+   "ge_high_logic": 14667,
+   "ge_low_logic": 9355,
+   "input_bits": 2098,
+   "output_bits": 2362,
+   "ports": 18,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l0_dma_out_guard_nt6": {
+   "job": "l0_dma_out_guard_nt6",
+   "top": "l0_dma_out_guard",
+   "what": "read-out guard: validation, 6 outstanding identifiers, outcomes",
+   "params": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "LW": 16,
+    "MASKG": 1,
+    "IDW": 8,
+    "WAW": 15,
+    "NT": 6
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 1925,
+   "inv": 1737,
+   "ff": 78,
+   "other": 0,
+   "depth_nand2": 87,
+   "ge_high": 3518,
+   "ge_low": 2281,
+   "runtime_s": 0.7,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 0
+   },
+   "ff_logic": 78,
+   "ge_high_logic": 3518,
+   "ge_low_logic": 2281,
+   "input_bits": 136,
+   "output_bits": 22,
+   "ports": 28,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "dma_link": {
+   "job": "dma_link",
+   "top": "dma_link",
+   "what": "link controller of the PE's L1 port",
+   "params": {},
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 34,
+   "inv": 35,
+   "ff": 14,
+   "other": 0,
+   "depth_nand2": 15,
+   "ge_high": 134,
+   "ge_low": 99,
+   "runtime_s": 0.1,
+   "storage_bits": {
+    "sram": 0,
+    "register_file": 0
+   },
+   "ff_logic": 14,
+   "ge_high_logic": 134,
+   "ge_low_logic": 99,
+   "input_bits": 4,
+   "output_bits": 13,
+   "ports": 10,
+   "inferred_memories": 0,
+   "inferred_memory_bits": 0
+  },
+  "l1_top_org0_np1_tp1_wb64": {
+   "job": "l1_top_org0_np1_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, reference channels: 1 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 0
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 533595,
+   "inv": 193250,
+   "ff": 39973,
+   "other": 0,
+   "depth_nand2": 132,
+   "ge_high": 882924,
+   "ge_low": 594299,
+   "runtime_s": 69.0,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 18432
+   },
+   "ff_logic": 5157,
+   "ge_high_logic": 691436,
+   "ge_low_logic": 437627,
+   "input_bits": 2217,
+   "output_bits": 2457,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org0_np2_tp1_wb64": {
+   "job": "l1_top_org0_np2_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, reference channels: 2 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 0
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 985476,
+   "inv": 271725,
+   "ff": 59481,
+   "other": 0,
+   "depth_nand2": 138,
+   "ge_high": 1494677,
+   "ge_low": 997372,
+   "runtime_s": 132.7,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 36864
+   },
+   "ff_logic": 6233,
+   "ge_high_logic": 1201813,
+   "ge_low_logic": 757756,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org0_np2_tp0_wb64": {
+   "job": "l1_top_org0_np2_tp0_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, reference channels: 2 port(s), 8 banks (1RW), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 0
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 985092,
+   "inv": 332681,
+   "ff": 59481,
+   "other": 0,
+   "depth_nand2": 148,
+   "ge_high": 1535134,
+   "ge_low": 1022657,
+   "runtime_s": 136.1,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 36864
+   },
+   "ff_logic": 6233,
+   "ge_high_logic": 1242270,
+   "ge_low_logic": 783041,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org3_np1_tp1_wb64": {
+   "job": "l1_top_org3_np1_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 3 (lane-banked read store, lane-local write stores): 1 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 1,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 3
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 262142,
+   "inv": 75081,
+   "ff": 38764,
+   "other": 0,
+   "depth_nand2": 115,
+   "ge_high": 525648,
+   "ge_low": 369717,
+   "runtime_s": 45.1,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 16384
+   },
+   "ff_logic": 5996,
+   "ge_high_logic": 345424,
+   "ge_low_logic": 222261,
+   "input_bits": 2217,
+   "output_bits": 2457,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org3_np2_tp1_wb64": {
+   "job": "l1_top_org3_np2_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 3 (lane-banked read store, lane-local write stores): 2 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 3
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 442447,
+   "inv": 158548,
+   "ff": 57063,
+   "other": 0,
+   "depth_nand2": 113,
+   "ge_high": 862521,
+   "ge_low": 599705,
+   "runtime_s": 80.3,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 32768
+   },
+   "ff_logic": 7911,
+   "ge_high_logic": 592185,
+   "ge_low_logic": 378521,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org3_np2_tp0_wb64": {
+   "job": "l1_top_org3_np2_tp0_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 3 (lane-banked read store, lane-local write stores): 2 port(s), 8 banks (1RW), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 3
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 441803,
+   "inv": 165075,
+   "ff": 57063,
+   "other": 0,
+   "depth_nand2": 118,
+   "ge_high": 866250,
+   "ge_low": 602036,
+   "runtime_s": 81.2,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 32768
+   },
+   "ff_logic": 7911,
+   "ge_high_logic": 595914,
+   "ge_low_logic": 380852,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org1_np2_tp1_wb64": {
+   "job": "l1_top_org1_np2_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 1 (lane-banked read store, reference write channel): 2 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 748252,
+   "inv": 352606,
+   "ff": 59455,
+   "other": 0,
+   "depth_nand2": 136,
+   "ge_high": 1311501,
+   "ge_low": 882859,
+   "runtime_s": 100.2,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 36864
+   },
+   "ff_logic": 6207,
+   "ge_high_logic": 1018637,
+   "ge_low_logic": 643243,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org1_np2_tp0_wb64": {
+   "job": "l1_top_org1_np2_tp0_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 1 (lane-banked read store, reference write channel): 2 port(s), 8 banks (1RW), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 1
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 745704,
+   "inv": 285042,
+   "ff": 59455,
+   "other": 0,
+   "depth_nand2": 151,
+   "ge_high": 1263685,
+   "ge_low": 852974,
+   "runtime_s": 100.5,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 36864
+   },
+   "ff_logic": 6207,
+   "ge_high_logic": 970821,
+   "ge_low_logic": 613358,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org2_np2_tp1_wb64": {
+   "job": "l1_top_org2_np2_tp1_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 2 (reference read channel, lane-local write stores): 2 port(s), 8 banks (1R1W), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 1,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 2
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 681749,
+   "inv": 215636,
+   "ff": 57089,
+   "other": 0,
+   "depth_nand2": 119,
+   "ge_high": 1140215,
+   "ge_low": 773291,
+   "runtime_s": 104.8,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 32768
+   },
+   "ff_logic": 7937,
+   "ge_high_logic": 869879,
+   "ge_low_logic": 552107,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  },
+  "l1_top_org2_np2_tp0_wb64": {
+   "job": "l1_top_org2_np2_tp0_wb64",
+   "top": "l1_top",
+   "what": "L1 subsystem under port contract version 2, ORG = 2 (reference read channel, lane-local write stores): 2 port(s), 8 banks (1RW), centre channel sizes, policy R1",
+   "params": {
+    "NB": 8,
+    "DEPTH": 4,
+    "WB": 64,
+    "MASKG": 1,
+    "TP": 0,
+    "RLAT": 1,
+    "NP": 2,
+    "NI": 4,
+    "NO": 4,
+    "NLR": 4,
+    "NLW": 4,
+    "RQ": 4,
+    "WQ": 4,
+    "RB": 16,
+    "WF": 16,
+    "POL": 1,
+    "BND": 16,
+    "CV": 2,
+    "ORG": 2
+   },
+   "evidence": "SYNTHESIZED (generic gates: no cell library, no SRAM macro, no wires, no timing)",
+   "nand2": 685583,
+   "inv": 215306,
+   "ff": 57089,
+   "other": 0,
+   "depth_nand2": 113,
+   "ge_high": 1143828,
+   "ge_low": 775549,
+   "runtime_s": 108.8,
+   "storage_bits": {
+    "sram": 16384,
+    "register_file": 32768
+   },
+   "ff_logic": 7937,
+   "ge_high_logic": 873492,
+   "ge_low_logic": 554365,
+   "input_bits": 4432,
+   "output_bits": 4898,
+   "ports": 60,
+   "inferred_memories": 8,
+   "inferred_memory_bits": 16384
+  }
+ },
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "evidence": "SYNTHESIZED (generic gates: no cell library, no memory macro, no wires, no timing); port-group depths MEASURED on the mapped netlist"
+}

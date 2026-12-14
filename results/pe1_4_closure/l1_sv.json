@@ -1,0 +1,1463 @@
+{
+ "what": "stand-alone SystemVerilog harness of the L1 (sim/sv/l1/tb_l1.sv) against the C++ unit bench: identical event logs and final images",
+ "points": [
+  "centre",
+  "TP0_RLAT2",
+  "NP2_TP0_POL3_BND4",
+  "NP3_TP0_POL1",
+  "WB64_MASKG64",
+  "NI1_NO1",
+  "RQ1_WQ1",
+  "RB4_WF4",
+  "NB1",
+  "min"
+ ],
+ "runs": 120,
+ "point_seeds": 30,
+ "passed": 30,
+ "lines_compared": 12809,
+ "refusals": 505,
+ "flushes": 100,
+ "rows": [
+  {
+   "point": "centre",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 115,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "centre",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 125,
+    "refusals": 16,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "centre",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 115,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 125,
+    "refusals": 16,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 111,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "TP0_RLAT2",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 2,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 118,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 129,
+    "refusals": 12,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 124,
+    "refusals": 17,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 120,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP2_TP0_POL3_BND4",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 2,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 3,
+   "BND": 4,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 117,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 126,
+    "refusals": 15,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 121,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 126,
+    "refusals": 15,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NP3_TP0_POL1",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 0,
+   "RLAT": 1,
+   "NP": 3,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 115,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 126,
+    "refusals": 15,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "WB64_MASKG64",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 64,
+   "MASKG": 64,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 121,
+    "refusals": 20,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 114,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 125,
+    "refusals": 16,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NI1_NO1",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 116,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 120,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 126,
+    "refusals": 15,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 121,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RQ1_WQ1",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 119,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4_WF4",
+   "seed": 31,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 115,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4_WF4",
+   "seed": 32,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 125,
+    "refusals": 16,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 114,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "RB4_WF4",
+   "seed": 33,
+   "NB": 4,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 4,
+   "WF": 4,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 116,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 31,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 122,
+    "refusals": 19,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 114,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 32,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 125,
+    "refusals": 16,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 113,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "NB1",
+   "seed": 33,
+   "NB": 1,
+   "DEPTH": 256,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 4,
+   "NO": 4,
+   "NLR": 4,
+   "NLW": 4,
+   "RQ": 4,
+   "WQ": 4,
+   "RB": 16,
+   "WF": 16,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 101,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 123,
+    "refusals": 18,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 116,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 31,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 89,
+    "refusals": 12,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 80,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 32,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 87,
+    "refusals": 14,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 81,
+    "flushes": 3,
+    "first_difference": null
+   },
+   "passed": true
+  },
+  {
+   "point": "min",
+   "seed": 33,
+   "NB": 1,
+   "DEPTH": 64,
+   "WB": 8,
+   "MASKG": 1,
+   "TP": 1,
+   "RLAT": 1,
+   "NP": 1,
+   "NI": 1,
+   "NO": 1,
+   "NLR": 1,
+   "NLW": 1,
+   "RQ": 1,
+   "WQ": 1,
+   "RB": 2,
+   "WF": 2,
+   "POL": 1,
+   "BND": 16,
+   "legal_v1": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "legal_v2": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 61,
+    "first_difference": null
+   },
+   "illegal": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 90,
+    "refusals": 11,
+    "first_difference": null
+   },
+   "flush": {
+    "same": true,
+    "cpp_passes": true,
+    "lines": 82,
+    "flushes": 4,
+    "first_difference": null
+   },
+   "passed": true
+  }
+ ]
+}

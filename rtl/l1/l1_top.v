@@ -15,9 +15,12 @@
 //   (rq_err / wq_err with a code; no bank access, no wrap), an address window per port (cfg_wlo, cfg_whi: word addresses, latched when the port opens),
 //   a flush handshake per port (fl_req, fl_done) that empties the port's channels without disturbing the other ports, and an epoch per port (p_epoch)
 //   that the port owns. With CV = 1 these ports are ignored (inputs) or zero (outputs; fl_done = 0).
+//   ORG: organisation of the channels' stores (PE-1.4 closure, optimisation package O1, docs/43; EXPERIMENTAL alternatives, none selected). 0 (default):
+//   the reference channels rtl/l1/l1_rd.v and rtl/l1/l1_wr.v. Bit 0: the read channel with a lane-banked store, rtl/l1/l1_rd_lb.v. Bit 1: the write
+//   channel with lane-local receive stores, rtl/l1/l1_wr_ll.v. The ports, the contract and the interconnect are the same.
 module l1_top #(parameter NB = 4, parameter DEPTH = 64, parameter WB = 8, parameter MASKG = 1, parameter TP = 1, parameter RLAT = 1, parameter NP = 1,
                 parameter NI = 4, parameter NO = 4, parameter NLR = 4, parameter NLW = 4, parameter RQ = 4, parameter WQ = 4, parameter RB = 16, parameter WF = 16,
-                parameter POL = 1, parameter BND = 16, parameter CV = 1,
+                parameter POL = 1, parameter BND = 16, parameter CV = 1, parameter ORG = 0,
                 parameter AW = (NB * DEPTH > 1) ? $clog2(NB * DEPTH) : 1, parameter TGW = (RB > 1) ? $clog2(RB) : 1, parameter IW = $clog2(NI + 1), parameter OW = $clog2(NO + 1),
                 parameter LBW = $clog2(WB + 1), parameter MKW = WB / MASKG, parameter FWW = (NLW > 1) ? $clog2(NLW) : 1, parameter FPW = (WF > 1) ? $clog2(WF) : 1,
                 parameter SBW = (WB > 1) ? $clog2(WB) : 1) (
@@ -64,19 +67,39 @@ module l1_top #(parameter NB = 4, parameter DEPTH = 64, parameter WB = 8, parame
         assign fl_done[gp] = 1'b0; assign p_epoch[gp*2 +: 2] = 2'd0; assign rq_err[gp] = 1'b0; assign rq_code[gp*3 +: 3] = 3'd0; assign wq_err[gp] = 1'b0; assign wq_code[gp*3 +: 3] = 3'd0;
         assign o_open[gp] = 1'b1; assign ill_g[gp] = 1'b0;
       end
-      l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW)) u_rd (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_iw(cfg_iw[gp*IW +: IW]), .cfg_rmax(cfg_rmax[gp*8 +: 8]),
-        .rq_valid(c_rq_valid), .rq_ready(c_rq_ready), .rq_addr(rq_addr[gp*32 +: 32]), .rq_words(rq_words[gp*16 +: 16]), .rq_last(rq_last[gp*LBW +: LBW]),
-        .ig_count(ig_count[gp*IW +: IW]), .ig_data(ig_data[gp*NI*WB*8 +: NI*WB*8]), .ig_take(ig_take[gp*IW +: IW]),
-        .lq_valid(lq_valid[gp*NLR +: NLR]), .lq_addr(lq_addr[gp*NLR*AW +: NLR*AW]), .lq_tag(lq_tag[gp*NLR*TGW +: NLR*TGW]), .lq_grant(lq_grant[gp*NLR +: NLR]),
-        .ls_valid(ls_valid[gp*NLR +: NLR]), .ls_tag(ls_tag[gp*NLR*TGW +: NLR*TGW]), .ls_data(ls_data[gp*NLR*WB*8 +: NLR*WB*8]),
-        .o_rout(o_rout[gp*8 +: 8]), .o_occ(o_rocc[gp*(TGW+1) +: TGW+1]), .o_infl(o_rinfl[gp*(TGW+1) +: TGW+1]), .o_wwin(o_rwwin[gp]), .o_warb(o_rwarb[gp]), .o_wlink(o_rwlink[gp]), .st_illegal(ill_r[gp]));
-      l1_wr #(.WB(WB), .NO(NO), .NLW(NLW), .WQ(WQ), .WF(WF), .AW(AW), .MASKG(MASKG)) u_wr (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_ew(cfg_ew[gp*OW +: OW]), .cfg_wmax(cfg_wmax[gp*8 +: 8]),
-        .wq_valid(c_wq_valid), .wq_ready(c_wq_ready), .wq_addr(wq_addr[gp*32 +: 32]), .wq_words(wq_words[gp*16 +: 16]), .wq_last(wq_last[gp*LBW +: LBW]), .wq_id(wq_id[gp*8 +: 8]), .wq_epoch(wq_epoch[gp*2 +: 2]),
-        .eg_count(eg_count[gp*OW +: OW]), .eg_data(eg_data[gp*NO*WB*8 +: NO*WB*8]), .eg_take(eg_take[gp*OW +: OW]),
-        .k_valid(k_valid[gp]), .k_id(k_id[gp*8 +: 8]), .k_epoch(k_epoch[gp*2 +: 2]),
-        .lw_valid(lw_valid[gp*NLW +: NLW]), .lw_addr(lw_addr[gp*NLW*AW +: NLW*AW]), .lw_data(lw_data[gp*NLW*WB*8 +: NLW*WB*8]), .lw_mask(lw_mask[gp*NLW*MKW +: NLW*MKW]), .lw_first(lw_first[gp*FWW +: FWW]),
-        .lw_grant(lw_grant[gp*NLW +: NLW]),
-        .o_wout(o_wout[gp*8 +: 8]), .o_fifo(o_wfifo[gp*(FPW+1) +: FPW+1]), .es_fifo(es_fifo[gp]), .es_nohdr(es_nohdr[gp]), .o_warb(o_wwarb[gp]), .st_illegal(ill_w[gp]));
+      if ((ORG & 1) != 0) begin : g_rd_lb
+        l1_rd_lb #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW)) u_rd (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_iw(cfg_iw[gp*IW +: IW]), .cfg_rmax(cfg_rmax[gp*8 +: 8]),
+          .rq_valid(c_rq_valid), .rq_ready(c_rq_ready), .rq_addr(rq_addr[gp*32 +: 32]), .rq_words(rq_words[gp*16 +: 16]), .rq_last(rq_last[gp*LBW +: LBW]),
+          .ig_count(ig_count[gp*IW +: IW]), .ig_data(ig_data[gp*NI*WB*8 +: NI*WB*8]), .ig_take(ig_take[gp*IW +: IW]),
+          .lq_valid(lq_valid[gp*NLR +: NLR]), .lq_addr(lq_addr[gp*NLR*AW +: NLR*AW]), .lq_tag(lq_tag[gp*NLR*TGW +: NLR*TGW]), .lq_grant(lq_grant[gp*NLR +: NLR]),
+          .ls_valid(ls_valid[gp*NLR +: NLR]), .ls_tag(ls_tag[gp*NLR*TGW +: NLR*TGW]), .ls_data(ls_data[gp*NLR*WB*8 +: NLR*WB*8]),
+          .o_rout(o_rout[gp*8 +: 8]), .o_occ(o_rocc[gp*(TGW+1) +: TGW+1]), .o_infl(o_rinfl[gp*(TGW+1) +: TGW+1]), .o_wwin(o_rwwin[gp]), .o_warb(o_rwarb[gp]), .o_wlink(o_rwlink[gp]), .st_illegal(ill_r[gp]));
+      end else begin : g_rd_ref
+        l1_rd #(.WB(WB), .NI(NI), .NLR(NLR), .RQ(RQ), .RB(RB), .AW(AW)) u_rd (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_iw(cfg_iw[gp*IW +: IW]), .cfg_rmax(cfg_rmax[gp*8 +: 8]),
+          .rq_valid(c_rq_valid), .rq_ready(c_rq_ready), .rq_addr(rq_addr[gp*32 +: 32]), .rq_words(rq_words[gp*16 +: 16]), .rq_last(rq_last[gp*LBW +: LBW]),
+          .ig_count(ig_count[gp*IW +: IW]), .ig_data(ig_data[gp*NI*WB*8 +: NI*WB*8]), .ig_take(ig_take[gp*IW +: IW]),
+          .lq_valid(lq_valid[gp*NLR +: NLR]), .lq_addr(lq_addr[gp*NLR*AW +: NLR*AW]), .lq_tag(lq_tag[gp*NLR*TGW +: NLR*TGW]), .lq_grant(lq_grant[gp*NLR +: NLR]),
+          .ls_valid(ls_valid[gp*NLR +: NLR]), .ls_tag(ls_tag[gp*NLR*TGW +: NLR*TGW]), .ls_data(ls_data[gp*NLR*WB*8 +: NLR*WB*8]),
+          .o_rout(o_rout[gp*8 +: 8]), .o_occ(o_rocc[gp*(TGW+1) +: TGW+1]), .o_infl(o_rinfl[gp*(TGW+1) +: TGW+1]), .o_wwin(o_rwwin[gp]), .o_warb(o_rwarb[gp]), .o_wlink(o_rwlink[gp]), .st_illegal(ill_r[gp]));
+      end
+      if ((ORG & 2) != 0) begin : g_wr_ll
+        if (CV != 2) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_top_ORG_bit_1_needs_CV_2 u(); end
+        l1_wr_ll #(.WB(WB), .NO(NO), .NLW(NLW), .WQ(WQ), .WF(WF), .AW(AW), .MASKG(MASKG)) u_wr (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_ew(cfg_ew[gp*OW +: OW]), .cfg_wmax(cfg_wmax[gp*8 +: 8]),
+          .wq_valid(c_wq_valid), .wq_ready(c_wq_ready), .wq_addr(wq_addr[gp*32 +: 32]), .wq_words(wq_words[gp*16 +: 16]), .wq_last(wq_last[gp*LBW +: LBW]), .wq_id(wq_id[gp*8 +: 8]), .wq_epoch(wq_epoch[gp*2 +: 2]),
+          .eg_count(eg_count[gp*OW +: OW]), .eg_data(eg_data[gp*NO*WB*8 +: NO*WB*8]), .eg_take(eg_take[gp*OW +: OW]),
+          .k_valid(k_valid[gp]), .k_id(k_id[gp*8 +: 8]), .k_epoch(k_epoch[gp*2 +: 2]),
+          .lw_valid(lw_valid[gp*NLW +: NLW]), .lw_addr(lw_addr[gp*NLW*AW +: NLW*AW]), .lw_data(lw_data[gp*NLW*WB*8 +: NLW*WB*8]), .lw_mask(lw_mask[gp*NLW*MKW +: NLW*MKW]), .lw_first(lw_first[gp*FWW +: FWW]),
+          .lw_grant(lw_grant[gp*NLW +: NLW]),
+          .o_wout(o_wout[gp*8 +: 8]), .o_fifo(o_wfifo[gp*(FPW+1) +: FPW+1]), .es_fifo(es_fifo[gp]), .es_nohdr(es_nohdr[gp]), .o_warb(o_wwarb[gp]), .st_illegal(ill_w[gp]));
+      end else begin : g_wr_ref
+        l1_wr #(.WB(WB), .NO(NO), .NLW(NLW), .WQ(WQ), .WF(WF), .AW(AW), .MASKG(MASKG)) u_wr (.clk(clk), .rst_n(rst_n), .flush(flush), .cfg_ew(cfg_ew[gp*OW +: OW]), .cfg_wmax(cfg_wmax[gp*8 +: 8]),
+          .wq_valid(c_wq_valid), .wq_ready(c_wq_ready), .wq_addr(wq_addr[gp*32 +: 32]), .wq_words(wq_words[gp*16 +: 16]), .wq_last(wq_last[gp*LBW +: LBW]), .wq_id(wq_id[gp*8 +: 8]), .wq_epoch(wq_epoch[gp*2 +: 2]),
+          .eg_count(eg_count[gp*OW +: OW]), .eg_data(eg_data[gp*NO*WB*8 +: NO*WB*8]), .eg_take(eg_take[gp*OW +: OW]),
+          .k_valid(k_valid[gp]), .k_id(k_id[gp*8 +: 8]), .k_epoch(k_epoch[gp*2 +: 2]),
+          .lw_valid(lw_valid[gp*NLW +: NLW]), .lw_addr(lw_addr[gp*NLW*AW +: NLW*AW]), .lw_data(lw_data[gp*NLW*WB*8 +: NLW*WB*8]), .lw_mask(lw_mask[gp*NLW*MKW +: NLW*MKW]), .lw_first(lw_first[gp*FWW +: FWW]),
+          .lw_grant(lw_grant[gp*NLW +: NLW]),
+          .o_wout(o_wout[gp*8 +: 8]), .o_fifo(o_wfifo[gp*(FPW+1) +: FPW+1]), .es_fifo(es_fifo[gp]), .es_nohdr(es_nohdr[gp]), .o_warb(o_wwarb[gp]), .st_illegal(ill_w[gp]));
+      end
       // the range check: the channels wrap addresses at the capacity; a request that leaves it is reported here
       wire [32:0] r_end = {1'b0, rq_addr[gp*32 +: 32] >> $clog2(WB)} + {17'd0, rq_words[gp*16 +: 16]};
       wire [32:0] w_end = {1'b0, wq_addr[gp*32 +: 32] >> $clog2(WB)} + {17'd0, wq_words[gp*16 +: 16]};
