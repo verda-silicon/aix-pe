@@ -609,6 +609,20 @@ void Bench::bd_drive() {
 }
 
 void Bench::bd_finish() {
+  if (L1 != 0) {      // PE-1.4: the L1 RTL. Its link monitor, its sticky illegal-request flag and the traffic source's own check are part of pass / fail
+    static const char* SN[16] = {"read_words", "write_words", "read_requests", "write_requests", "acknowledgments", "read_window_wait_cycles", "read_bank_wait_cycles", "read_link_wait_cycles", "write_bank_wait_cycles",
+                                 "write_fifo_full_cycles", "write_no_request_cycles", "read_store_max", "write_fifo_max", "read_outstanding_max", "write_outstanding_max", "illegal_request_flag"};
+    for (int p = 0; p < L1NP; p++) for (int k = 0; k < 16; k++) std::printf("L1S p%d_%s %llu\n", p, SN[k], (unsigned long long)G(t->l1x_cnt, (p * 16 + k) * 32, 32));
+    std::printf("L1S bank_reads %llu\nL1S bank_writes %llu\n", (unsigned long long)G(t->l1x_cnt, L1NP * 16 * 32, 32), (unsigned long long)G(t->l1x_cnt, L1NP * 16 * 32 + 32, 32));
+    std::printf("L1S sys_enabled %d\nL1S sys_errors %u\nL1S sys_reads %u\nL1S sys_writes %u\nL1S sys_words_read %u\nL1S sys_words_written %u\n", (int)t->l1s_en, (unsigned)t->l1s_errors, (unsigned)t->l1s_reads, (unsigned)t->l1s_writes, (unsigned)t->l1s_wread, (unsigned)t->l1s_wwritten);
+    if (t->l1s_errors) { errors++; std::printf("ERROR: L1 port 1: the traffic source saw %u errors\n", (unsigned)t->l1s_errors); }
+    if ((int)t->l1_illegal != 0) { errors++; std::printf("ERROR: L1: an illegal request was accepted (ports %d)\n", (int)t->l1_illegal); }
+#ifdef PE_PROTOCOL_MONITORS
+    static const char* P3[8] = {"read_stream_owed", "read_outstanding_limit", "write_stream_take", "acknowledgment_order_identity", "acknowledgment_not_early", "write_outstanding_limit", "active_in_reset", "accept_at_limit"};
+    long v3 = 0; for (int i = 0; i < 8; i++) { unsigned v = (unsigned)G(t->pm3_viol, i * 16, 16); std::printf("PROTO3 %s violations %u\n", P3[i], v); v3 += v; }
+    if (v3) { errors++; std::printf("ERROR: L1 link monitor: %ld violations of the L1 obligations\n", v3); }
+#endif
+  }
   if (DMAO != 0 || o_l1on) {
     if (edone != neo || t->do_busy) { errors++; std::printf("ERROR: read-out: %d of %d descriptors complete\n", edone, neo); }
     if (!eg_src.empty()) { errors++; std::printf("ERROR: read-out: %zu source words never released\n", eg_src.size()); }
@@ -1343,7 +1357,9 @@ void Bench::load(const Json& w, const Opts& o) {
   const std::pair<const char*, int> chk[] = {{"R", R}, {"C", C}, {"KMAX", KMAX}, {"F", F}, {"NC", NC}, {"NP", NP}, {"BW", P::BW}, {"PF", PF}, {"BWR", BWR}, {"TOPO", TOPO}, {"DENSE", DENSE}, {"L0NB", L0NB}, {"L0WB", L0WB},
     {"L0DEPTH", L0DEPTH}, {"L0RLAT", L0RLAT}, {"L0TP", L0TP}, {"L0MAP", L0MAP}, {"L0RB", L0RB}, {"L0ARB", L0ARB}, {"L0ACC", L0ACC}, {"L0FIX", L0FIX}, {"L0MASKG", L0MASKG}, {"L0RDW", L0RDW}, {"NCB", NCB}, {"CARB", CARB},
     {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX},
-    {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ}};
+    {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
+    {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
+    {"L1POL", L1POL}, {"L1BND", L1BND}};
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1449,6 +1465,7 @@ void Bench::load(const Json& w, const Opts& o) {
     neo = (int)eob.size();
   }
   if (o_l1on && (INGQ == 0 || DMA == 0)) fatal("the L1 model needs the DMA with its ingress buffer");
+  if (L1 != 0 && !o_l1on) fatal("this hardware point has the L1 memory subsystem as RTL on the DMA links: the workload must use it (option l1on)");
   if (neo > 0 && !o_l1on) fatal("read-out descriptors need the L1 model as their destination (option l1on)");
   sh_tag.assign(R * C, -1); rowtag.assign(R, -1); rowmacs.assign(R, 0); rows_live.assign(R, 0); rowptr[0].assign(R, 0); rowptr[1].assign(R, 0);
   for (int p = 0; p < 2; p++) { dstate[p] = D_NEXT; dact[p] = A_NONE; }
@@ -1546,6 +1563,16 @@ int main(int argc, char** argv) {
     t->l1_credit = o.get("l1credit", 0); t->l1_cred = o.get("l1cred", INGQ); t->l1_ion = o.get("l1ion", 0); t->l1_iper = o.get("l1iper", 0); t->l1_ithr = o.get("l1ithr", 0); t->l1_iseed = o.get("l1iseed", 1);
     t->l1_eon = o.get("l1eon", 0); t->l1_eper = o.get("l1eper", 0); t->l1_ethr = o.get("l1ethr", 0); t->l1_eseed = o.get("l1eseed", 1); t->l1_estall_at = o.get("l1estall_at", 0); t->l1_estall_len = o.get("l1estall_len", 0); t->l1_flush = 1;
     t->l1_bd_we = 0; t->l1_bd_addr = 0; t->l1_rq_valid = 0;
+    // PE-1.4: the L1 memory subsystem as RTL (parameter L1): runtime limits and levels of its ports (port 0: the PE; the same option names as the model's where they
+    // mean the same); the BEHAVIOURAL traffic source on port 1 (options l1s*: a proxy, sim/models/l1_sys_traffic.sv)
+    for (int p = 0; p < L1NP; p++) {
+      const int OWd = clog2c(DONO + 1);
+      S(t->cfg_l1iw, p * IGW, IGW, p == 0 ? o.get("l1iw", b.o_lkpw) : o.get("l1siw", INGNI)); S(t->cfg_l1ew, p * OWd, OWd, p == 0 ? o.get("l1ew", DONO) : o.get("l1sew", DONO));
+      S(t->cfg_l1rmax, p * 8, 8, p == 0 ? o.get("l1rmax", 4) : o.get("l1srmax", 4)); S(t->cfg_l1wmax, p * 8, 8, p == 0 ? o.get("l1wmax", 4) : o.get("l1swmax", 4));
+      S(t->cfg_l1pri, p * 2, 2, p == 0 ? o.get("l1pr", 0) : o.get("l1spr", 0)); S(t->cfg_l1pri, (L1NP + p) * 2, 2, p == 0 ? o.get("l1pw", 0) : o.get("l1spw", 0));
+    }
+    t->l1q_valid = 0; t->l1s_en = (L1 != 0 && L1NP > 1) ? o.get("l1s", 0) : 0; t->l1s_rlen = o.get("l1srlen", 64); t->l1s_wlen = o.get("l1swlen", 8); t->l1s_gap = o.get("l1sgap", 0);
+    t->l1s_base = o.get("l1sbase", 0); t->l1s_span = o.get("l1sspan", 1024); t->l1s_w = o.get("l1sw", 4);
     // reset, with the memory image written through the backdoor while the reset is held
     b.cur.rst_n = false; b.nx = b.cur; b.apply(); t->clk = 0; t->bd_we = 0; t->bd_addr = 0; b.eval();
     for (int a = 0; a < NWORDS; a++) { t->bd_we = 1; t->bd_addr = a; setw(t->bd_wdata, 0, L0WB, b.l0img[a]); t->clk = 1; b.eval(); t->clk = 0; b.eval(); }

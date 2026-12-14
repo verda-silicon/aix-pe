@@ -53,6 +53,22 @@ rtl:
   DMADQ:    {type: int, min: 1, max: 16, default: 2, doc: "descriptor queue of the DMA write engine (2: the historical value)"}
   DODQ:     {type: int, min: 1, max: 16, default: 2, doc: "descriptor queue of the read-out engine"}
   DOCQ:     {type: int, min: 1, max: 16, default: 4, doc: "read-out descriptors started and not complete, at most"}
+  # PE-1.4 (docs/29 to docs/33). Optional: a configuration without them has no L1 RTL (the two DMA links are ports, as before).
+  L1:       {type: int, choices: [0, 1], default: 0, doc: "L1 memory subsystem l1_top present; its port 0 is wired to the two DMA links (needs DMA = 1 and INGQ > 0)"}
+  L1NB:     {type: int, choices: [1, 2, 4, 8, 16, 32, 64], default: 8, doc: "L1 banks (a power of two)"}
+  L1DEPTH:  {type: int, min: 2, default: 512, doc: "words per L1 bank, a power of two (capacity = L1NB * L1DEPTH * L0WB bytes; an L1 word is an L0 word)"}
+  L1MASKG:  {type: int, min: 1, default: 1, doc: "bytes per write-mask bit of an L1 bank"}
+  L1TP:     {type: int, choices: [0, 1], default: 1, doc: "L1 bank ports: 0 = 1RW (one access per cycle), 1 = 1R1W"}
+  L1RLAT:   {type: int, choices: [1, 2], default: 1, doc: "L1 bank read latency in cycles"}
+  L1NP:     {type: int, min: 1, max: 4, default: 1, doc: "ports of the L1 (port 0: this PE; the others are the xs_* ports of the top)"}
+  L1NLR:    {type: int, choices: [1, 2, 4, 8], default: 4, doc: "read lanes of an L1 read channel (bank reads per cycle)"}
+  L1NLW:    {type: int, choices: [1, 2, 4, 8], default: 4, doc: "write lanes of an L1 write channel (bank writes per cycle)"}
+  L1RQ:     {type: int, min: 1, max: 16, default: 4, doc: "read requests accepted and not completely sent, per port, at most"}
+  L1WQ:     {type: int, min: 1, max: 16, default: 4, doc: "write requests accepted and not acknowledged, per port, at most"}
+  L1RB:     {type: int, choices: [2, 4, 8, 16, 32, 64, 128, 256], default: 16, doc: "reorder store of an L1 read channel in words (at least L1NLR and INGNI)"}
+  L1WF:     {type: int, choices: [2, 4, 8, 16, 32, 64, 128, 256], default: 16, doc: "receive FIFO of an L1 write channel in words (at least L1NLW and DONO)"}
+  L1POL:    {type: int, choices: [0, 1, 2, 3], default: 1, doc: "L1 bank arbitration over the channels: 0 R0, 1 R1 round robin, 2 R2 static order, 3 R3 levels with the bound L1BND"}
+  L1BND:    {type: int, min: 1, max: 250, default: 16, doc: "bound of L1POL = 3 in cycles"}
 architecture:
   target_clock_ghz:        {type: number}
   l1_capacity_bytes:       {type: int}

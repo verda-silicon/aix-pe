@@ -62,6 +62,13 @@ def validate(cfg, name="configuration"):
         assert rtl["DONO"] <= (rtl["DONL"] if rtl["DOISS"] == 0 else rtl["DORW"]), f"{name}: the egress port is wider than the response store can present"
         assert rtl["DOISS"] == 1 or rtl["DORW"] % rtl["DONL"] == 0, f"{name}: with ordered issue DORW must be a multiple of the lanes"
         assert not rtl["DOEGQ"] or rtl["DOEGQ"] % rtl["DONO"] == 0, f"{name}: DOEGQ must be a multiple of the egress port"
+    # PE-1.4: the L1 memory subsystem (the modules refuse the same at elaboration)
+    if rtl["L1"]:
+        assert rtl["DMA"] and rtl["INGQ"], f"{name}: the L1 needs the DMA with its ingress buffer"
+        assert pow2(rtl["L1DEPTH"]), f"{name}: L1DEPTH must be a power of two"
+        assert rtl["L0WB"] % rtl["L1MASKG"] == 0, f"{name}: L1MASKG must divide the word size"
+        assert rtl["L1RB"] >= max(rtl["L1NLR"], rtl["INGNI"]) and pow2(rtl["INGNI"]), f"{name}: the reorder store is smaller than the read lanes or the link port"
+        assert rtl["L1WF"] >= max(rtl["L1NLW"], rtl["DONO"]), f"{name}: the receive FIFO is smaller than the write lanes or the egress port"
     return cfg
 
 
@@ -82,6 +89,8 @@ def bench_generics(cfg):
     nc = g.pop("NC"); g.pop("TW")
     for k in ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ"):      # PE-1.3: not parameters of the imported bench
         g.pop(k, None)
+    for k in [k for k in g if k == "L1" or k.startswith("L1")]:      # PE-1.4: not parameters of the imported bench
+        g.pop(k)
     g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)
     return g

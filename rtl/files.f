@@ -20,3 +20,8 @@ rtl/dma/l0_ingress_lanes.v
 rtl/dma/l0_ingress_framed.v
 rtl/vector/l0_vsyn.v
 rtl/epilogue/drain_fwd.v
+rtl/l1/l1_top.v
+rtl/l1/l1_rd.v
+rtl/l1/l1_wr.v
+rtl/l1/l1_xbar.v
+rtl/l1/l1_bank.v

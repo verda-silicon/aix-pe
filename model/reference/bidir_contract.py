@@ -66,7 +66,7 @@ def check(text, log, hw, expect=None):
     tail = []
     for l in log:
         t = l.split()
-        if t[0] in ("M", "L", "RSV", "PROTO", "PROTO2", "end"):
+        if t[0] in ("M", "L", "RSV", "PROTO", "PROTO2", "PROTO3", "end"):
             tail.append(t)
         elif t[0] == "reset":
             ep_log.append([]); rst_at = int(t[1])
@@ -123,11 +123,26 @@ def check(text, log, hw, expect=None):
                 for b in range(n):
                     l1[a + b] = w[b]
             cms = cms[old:]
-        if [(a, n) for _, a, n in cms] != want_cm[:len(cms)] or (lastep and len(cms) != len(want_cm)):
-            F.append(f"epoch {ei}: L1 commits differ from the reference ({len(cms)} commits, {len(want_cm)} expected)")
-        for (c, a, n), w in zip(cms, want_w):
-            for b in range(n):
-                l1[a + b] = w[b]
+        cyc_of = None
+        if hw.get("L1"):      # PE-1.4, the L1 as RTL: it writes the words of a request oldest first per bank, not in one order over all banks. Commits are matched by address and byte count to the words the L1 took
+            cyc_of, used, badc = {}, [False] * len(want_cm), False
+            for c, a, n in cms:
+                k = next((i for i in range(min(len(want_cm), len(got_w))) if not used[i] and want_cm[i] == (a, n)), None)
+                if k is None:
+                    badc = True; break
+                used[k] = True; cyc_of[k] = c
+            if badc or (lastep and len(cms) != len(want_cm)):
+                F.append(f"epoch {ei}: L1 commits differ from the reference ({len(cms)} commits, {len(want_cm)} expected)")
+            for k in sorted(cyc_of):      # two words for one address are written in stream order (the same bank): the later one remains
+                a, n = want_cm[k]
+                for b in range(n):
+                    l1[a + b] = want_w[k][b]
+        else:
+            if [(a, n) for _, a, n in cms] != want_cm[:len(cms)] or (lastep and len(cms) != len(want_cm)):
+                F.append(f"epoch {ei}: L1 commits differ from the reference ({len(cms)} commits, {len(want_cm)} expected)")
+            for (c, a, n), w in zip(cms, want_w):
+                for b in range(n):
+                    l1[a + b] = w[b]
         carry = [(a, n, w) for (a, n), w in zip(want_cm, want_w)][len(cms):len(got_w)] if expect.get("ignored_acks") else []      # taken by L1 and not yet committed at the reset
         # completion
         dn = [(int(t[1]), int(t[2])) for t in ev("odone")]
@@ -137,7 +152,10 @@ def check(text, log, hw, expect=None):
         for n, (c, i) in enumerate(dn):
             if (c, i, ei & 3) not in acks:
                 F.append(f"epoch {ei}: descriptor {i} completed in cycle {c} without an acknowledgment of the current epoch")
-            if n < len(bounds) and (len(cms) < bounds[n] or cms[bounds[n] - 1][0] > c):
+            if cyc_of is not None:
+                if n < len(bounds) and any(k not in cyc_of or cyc_of[k] > c for k in range(bounds[n - 1] if n else 0, bounds[n])):
+                    F.append(f"epoch {ei}: descriptor {i} completed in cycle {c} before its last word was committed")
+            elif n < len(bounds) and (len(cms) < bounds[n] or cms[bounds[n] - 1][0] > c):
                 F.append(f"epoch {ei}: descriptor {i} completed in cycle {c} before its last word was committed")
         # source release and read grants
         sr = [(int(t[1]), int(t[2])) for t in ev("osr")]
@@ -180,7 +198,7 @@ def check(text, log, hw, expect=None):
     rsv = next((int(t[1]) for t in tail if t[0] == "RSV"), None)
     if rsv is None or rsv > hw["DORW"]:
         F.append(f"stored + reserved reached {rsv}, the response capacity is {hw['DORW']}")
-    viol = sum(int(t[3]) for t in tail if t[0] in ("PROTO", "PROTO2"))
+    viol = sum(int(t[3]) for t in tail if t[0] in ("PROTO", "PROTO2", "PROTO3"))
     if bool(viol) != bool(expect.get("monitor_violations", False)):
         F.append(f"{viol} violations reported by the RTL contract monitors")
     return F

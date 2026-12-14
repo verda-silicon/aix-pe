@@ -9,6 +9,8 @@ module tb_bidir;
   parameter L0NB = 4, L0WB = 8, L0DEPTH = 64, L0RLAT = 1, L0TP = 1, L0MAP = 0, L0RB = 6, L0ARB = 0, L0ACC = 1, L0FIX = 0, L0MASKG = 1, L0RDW = 0, NCB = 1, CARB = 0, DMA = 0, GVU = 0;
   parameter L0RARB = 0, L0RBND = 8, INGQ = 0, INGNI = 16, INGORG = 0, L0WBND = 0, L0WARB = 0, L0WFIX = 0;
   parameter L0RX = 0, L0RPOL = 0, DMAO = 0, DOISS = 0, DONL = 4, DORW = 16, DOEGQ = 0, DONO = 4, DMADQ = 2, DODQ = 2, DOCQ = 4;
+  // PE-1.4: with L1 = 1 the L1 memory subsystem (RTL) is on the two links in the place of the behavioural model; of the L line only the widths and the outstanding limits apply
+  parameter L1 = 0, L1NB = 8, L1DEPTH = 512, L1MASKG = 1, L1TP = 1, L1RLAT = 1, L1NP = 1, L1NLR = 4, L1NLW = 4, L1RQ = 4, L1WQ = 4, L1RB = 16, L1WF = 16, L1POL = 1, L1BND = 16;
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
   localparam L0NWC = 2 + ((DMA != 0) ? 1 : 0) + ((GVU != 0) ? 1 : 0), L0NWX = L0NWC * L0NWL, L0MKW = L0WB / L0MASKG, BGX = (L0NWC - 1) * L0NWL, NWORDS = L0NB * L0DEPTH;
@@ -35,12 +37,13 @@ module tb_bidir;
   wire [L0NWX-1:0] wr_valid, wr_ready; wire [L0NWX*L0AWD-1:0] wr_addr; wire [L0NWX*L0WB*8-1:0] wr_data; wire [L0NWX*L0MKW-1:0] wr_mask;
   wire [L0NL-1:0] gq_valid, gq_grant, gs_valid; wire [L0NL*L0AWD-1:0] gq_addr; wire [L0NL*L0WB*8-1:0] gs_data;
   wire [NP*L0NL-1:0] rq_valid, rq_grant; wire [NP*L0NL*L0AWD-1:0] mq_addr; wire [NP*(L0TGW+1)-1:0] rd_slots;
-  wire [16*18-1:0] pm_viol; wire [32*18-1:0] pm_cnt; wire [16*6-1:0] pm2_viol; wire [32*6-1:0] pm2_cnt;
+  wire [16*18-1:0] pm_viol; wire [32*18-1:0] pm_cnt; wire [16*6-1:0] pm2_viol; wire [32*6-1:0] pm2_cnt; wire [16*8-1:0] pm3_viol;
   logic bd_we = 0; logic [L0AWD-1:0] bd_addr = 0; logic [L0WB*8-1:0] bd_wdata = 0; wire [L0WB*8-1:0] bd_rdata;
   matrix_subsystem_top #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .CW(CW), .KW(KW), .NC(NC), .F(F), .FW(FW), .TW(TW), .NP(NP), .BW(BW), .PF(PF), .BWR(BWR), .TOPO(TOPO), .DENSE(DENSE), .L0NB(L0NB), .L0WB(L0WB), .L0DEPTH(L0DEPTH),
     .L0RLAT(L0RLAT), .L0TP(L0TP), .L0MAP(L0MAP), .L0RB(L0RB), .L0ARB(L0ARB), .L0ACC(L0ACC), .L0FIX(L0FIX), .L0MASKG(L0MASKG), .L0RDW(L0RDW), .NCB(NCB), .CARB(CARB), .DMA(DMA), .GVU(GVU), .L0RARB(L0RARB), .L0RBND(L0RBND),
     .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX),
-    .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ)) dut (.clk(clk), .rst_n(rst_n),
+    .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ),
+    .L1(L1), .L1NB(L1NB), .L1DEPTH(L1DEPTH), .L1MASKG(L1MASKG), .L1TP(L1TP), .L1RLAT(L1RLAT), .L1NP(L1NP), .L1NLR(L1NLR), .L1NLW(L1NLW), .L1RQ(L1RQ), .L1WQ(L1WQ), .L1RB(L1RB), .L1WF(L1WF), .L1POL(L1POL), .L1BND(L1BND)) dut (.clk(clk), .rst_n(rst_n),
     .d_valid(d_valid), .d_nw(d_nw), .d_addr(d_addr), .d_shift('0), .d_nbytes(d_nbytes), .d_meta('0), .d_ready(d_ready), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(dt_valid), .dt_base(dt_base), .dt_words(dt_words), .dt_glg(dt_glg), .dt_g0(dt_g0), .dt_ready(dt_ready), .ds_count('0), .ds_data('0), .ds_take(ds_take),
@@ -51,7 +54,10 @@ module tb_bidir;
     .gt_valid(gt_valid), .gt_op(gt_op), .gt_base(gt_base), .gt_words(gt_words), .gt_glg(gt_glg), .gt_g0(gt_g0), .gt_crit(gt_crit), .gcfg_vl(gcfg_vl), .gcfg_gap(8'd0), .gt_ready(gt_ready), .gv_done(gv_done), .gv_busy(gv_busy),
     .bg_valid(bg_valid), .bg_addr(bg_addr), .bg_data(bg_data), .bg_mask(bg_mask), .rq_valid(rq_valid), .rq_grant(rq_grant), .mq_addr(mq_addr), .rd_slots(rd_slots),
     .wr_valid(wr_valid), .wr_ready(wr_ready), .wr_addr(wr_addr), .wr_data(wr_data), .wr_mask(wr_mask), .gq_valid(gq_valid), .gq_grant(gq_grant), .gs_valid(gs_valid), .gq_addr(gq_addr), .gs_data(gs_data),
-    .pm_viol(pm_viol), .pm_cnt(pm_cnt), .pm2_viol(pm2_viol), .pm2_cnt(pm2_cnt),
+    .pm_viol(pm_viol), .pm_cnt(pm_cnt), .pm2_viol(pm2_viol), .pm2_cnt(pm2_cnt), .pm3_viol(pm3_viol),
+    .l1q_valid(1'b0), .l1q_addr('0), .l1q_words('0), .l1q_last('0), .cfg_l1iw({L1NP{l1_iw}}), .cfg_l1ew({L1NP{l1_ew}}), .cfg_l1rmax({L1NP{l1_rmax}}), .cfg_l1wmax({L1NP{l1_wmax}}), .cfg_l1pri('0),
+    .xs_rq_valid('0), .xs_rq_addr('0), .xs_rq_words('0), .xs_rq_last('0), .xs_ig_take('0), .xs_wq_valid('0), .xs_wq_addr('0), .xs_wq_words('0), .xs_wq_last('0), .xs_wq_id('0), .xs_wq_epoch('0), .xs_eg_count('0), .xs_eg_data('0),
+    .l1s_en(1'b0), .l1s_rlen('0), .l1s_wlen('0), .l1s_gap('0), .l1s_base('0), .l1s_span('0), .l1s_w('0),
     .l1_on(1'b1), .l1_rlat(l1_rlat), .l1_wlat(l1_wlat), .l1_klat(l1_klat), .l1_clat(l1_clat), .l1_iw(l1_iw), .l1_ew(l1_ew), .l1_cw(l1_cw), .l1_shared(l1_shared), .l1_sw(l1_sw), .l1_rmax(l1_rmax), .l1_wmax(l1_wmax), .l1_wfifo(l1_wfifo),
     .l1_credit(l1_credit), .l1_cred(l1_cred), .l1_ion(l1_ion), .l1_iper(l1_iper), .l1_ithr(l1_ithr), .l1_iseed(l1_iseed), .l1_eon(l1_eon), .l1_eper(l1_eper), .l1_ethr(l1_ethr), .l1_eseed(l1_eseed),
     .l1_estall_at(l1_estall_at), .l1_estall_len(l1_estall_len), .l1_flush(l1_flush), .l1_rq_valid(l1_rq_valid), .l1_rq_ready(l1_rq_ready), .l1_rq_addr(l1_rq_addr), .l1_rq_words(l1_rq_words), .l1_rq_last('0),
@@ -176,6 +182,7 @@ module tb_bidir;
     $fdisplay(lg, "RSV %0d", rsvmax);
     for (int i = 0; i < 18; i++) $fdisplay(lg, "PROTO %0d %0d %0d", i, pm_cnt[i*32 +: 32], pm_viol[i*16 +: 16]);
     for (int i = 0; i < 6; i++) $fdisplay(lg, "PROTO2 %0d %0d %0d", i, pm2_cnt[i*32 +: 32], pm2_viol[i*16 +: 16]);
+    if (L1 != 0) for (int i = 0; i < 8; i++) $fdisplay(lg, "PROTO3 %0d 0 %0d", i, pm3_viol[i*16 +: 16]);      // PE-1.4: the L1 link monitor (docs/31)
     $fdisplay(lg, "end %0d", cyc);
     $fclose(lg);
     $display("tb_bidir: %0d cycles, log %s", cyc, outfile);

@@ -84,6 +84,8 @@ int main(int argc, char** argv) {
   t->cfg_pw = cf[0]; t->cfg_prw = cf[1]; t->cfg_pdm = cf[2]; t->cfg_pgc = cf[3]; t->cfg_pgi = cf[4]; t->gcfg_vl = cf[5]; t->cfg_rpm = cf[6]; t->cfg_rpgc = cf[7]; t->cfg_rpgi = cf[8]; t->cfg_rpd = cf[9];
   t->cfg_wurg = (F + 1) / 2; t->cfg_dmalanes = L0NWL; t->gcfg_gap = 0; t->cfg_resglg = clog2c(L0NB); t->cfg_epoch = 0;
   t->l1_on = 1; t->l1_rlat = L[0]; t->l1_wlat = L[1]; t->l1_klat = L[2]; t->l1_clat = L[3]; t->l1_iw = L[4]; t->l1_ew = L[5]; t->l1_cw = L[6]; t->l1_shared = L[7]; t->l1_sw = L[8]; t->l1_rmax = L[9]; t->l1_wmax = L[10];
+  // PE-1.4: with the L1 memory subsystem as RTL (parameter L1) only the widths and the outstanding limits of the L line apply
+  { const int IGWd = clog2c(INGNI + 1), OWd = clog2c(DONO + 1); for (int p = 0; p < L1NP; p++) { S(t->cfg_l1iw, p * IGWd, IGWd, L[4]); S(t->cfg_l1ew, p * OWd, OWd, L[5]); S(t->cfg_l1rmax, p * 8, 8, L[9]); S(t->cfg_l1wmax, p * 8, 8, L[10]); } t->cfg_l1pri = 0; t->l1q_valid = 0; t->l1s_en = 0; }
   t->l1_wfifo = L[11]; t->l1_credit = L[12]; t->l1_cred = L[13]; t->l1_ion = L[14]; t->l1_iper = L[15]; t->l1_ithr = L[16]; t->l1_iseed = L[17]; t->l1_eon = L[18]; t->l1_eper = L[19]; t->l1_ethr = L[20]; t->l1_eseed = L[21];
   t->l1_estall_at = L[22]; t->l1_estall_len = L[23]; t->l1_flush = L[24];
   const long l1top = L[25], settle = L[26];
@@ -177,6 +179,7 @@ int main(int argc, char** argv) {
   std::fprintf(lg, "RSV %d\n", rsvmax);
   for (int i = 0; i < 18; i++) std::fprintf(lg, "PROTO %d %llu %u\n", i, (unsigned long long)G(t->pm_cnt, i * 32, 32), (unsigned)G(t->pm_viol, i * 16, 16));
   for (int i = 0; i < 6; i++) std::fprintf(lg, "PROTO2 %d %llu %u\n", i, (unsigned long long)G(t->pm2_cnt, i * 32, 32), (unsigned)G(t->pm2_viol, i * 16, 16));
+  if (L1 != 0) for (int i = 0; i < 8; i++) std::fprintf(lg, "PROTO3 %d 0 %u\n", i, (unsigned)G(t->pm3_viol, i * 16, 16));      // PE-1.4: the L1 link monitor (docs/31)
   std::fprintf(lg, "end %d\n", cyc);
   std::fclose(lg);
 #if VM_TRACE_FST
