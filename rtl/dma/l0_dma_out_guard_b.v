@@ -101,4 +101,51 @@ module l0_dma_out_guard_b #(parameter NB = 4, parameter WB = 8, parameter DEPTH 
       n_rdy <= n_rdy + ((step || fast) ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);
     end
   end
+`ifdef FORMAL_OGB
+  // PE-1.5d (formal/pe1_5d.py, group guardb). An inductive invariant with every input free (descriptors with any token and seal flag, the engine's ready, refusal,
+  // completion and denial, the link, the control channel's answers, the issuer). ASSUMED of the engine behind it (rtl/dma/l0_dma_out_b.v): it completes only a
+  // descriptor it was given and has not completed (PE-1.3, CP5).
+  //   Q1  the table: [hd, sp) reportable, [sp, fn) finished, [fn, tl) live, consistent with the three counts; never more than NT accepted and not reported
+  //   Q2  the identifiers of the descriptors accepted and not reported are pairwise distinct (clause ID-2)
+  //   Q3  what reaches the engine is legal, including its L1 destination (as O3 of the original guard)
+  //   Q4  a descriptor ends OK only in a cycle in which the engine completes one, and DENIED only if the engine reported its refusal for ownership
+  //   Q5  a seal is asked only for a descriptor that ended OK with the seal flag, once, before its outcome; `sealed` is reported only with OK and the flag (AQ-3)
+  integer f, g; reg [NTW-1:0] fx, fy; reg [NT-1:0] f_xq;       // f_xq: the engine reported this live descriptor as refused for ownership (a record of the denial events)
+  // written from the engine's report alone (identifier against identifier), not from the logic above that marks the table
+  integer fq; reg [NTW-1:0] fqx;
+  always @(posedge clk or negedge rst_n) if (!rst_n) f_xq <= {NT{1'b0}}; else if (lkab) f_xq <= {NT{1'b0}}; else begin
+    fqx = fn; for (fq = 0; fq < NT; fq = fq + 1) begin if (fq < n_tot - n_fin && x_valid && qi[fqx] == x_id) f_xq[fqx] <= 1'b1; fqx = nxt(fqx); end
+    if (push) f_xq[tl] <= 1'b0;
+  end
+  always @* if (rst_n) begin
+    assume (!d_valid || n_tot != n_fin);
+    assert (hd < NT && sp < NT && fn < NT && tl < NT && n_tot <= NT && n_fin <= n_tot && n_rdy <= n_fin);                                    // Q1
+    assert ((({4'd0, hd} + {4'd0, n_rdy}) % NT) == {4'd0, sp} && (({4'd0, hd} + {4'd0, n_fin}) % NT) == {4'd0, fn} && (({4'd0, hd} + {4'd0, n_tot}) % NT) == {4'd0, tl});
+    fx = hd;                                                                                                                               // Q2
+    for (f = 0; f < NT; f = f + 1) begin
+      fy = nxt(fx);
+      for (g = f + 1; g < NT; g = g + 1) begin if (g < n_tot) assert (qi[fx] != qi[fy]); fy = nxt(fy); end
+      fx = nxt(fx);
+    end
+    if (t_valid) begin                                                                                                                     // Q3
+      assert (link_up && g_words != {LW{1'b0}} && (WB == 1 || g_l1[SBW-1:0] == {SBW{1'b0}}) && {{(32-LBW){1'b0}}, g_last} <= WB && (MASKG == 1 || (g_last % MASKG) == 0));
+      assert ({1'b0, g_w} >= {{(32-WAW){1'b0}}, cfg_wlo} && g_lend <= {{(32-WAW){1'b0}}, cfg_whi});
+      fx = hd; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot) assert (qi[fx] != g_id); fx = nxt(fx); end
+    end
+    assert (!(g_err && t_valid));
+    assert (!c_valid || n_rdy != 0);
+    assert (!fin_ok || d_valid);                                                                                                           // Q4
+    fx = fn; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot - n_fin) assert (qd[fx] == f_xq[fx]); fx = nxt(fx); end                     //     a live descriptor is marked denied exactly if the engine said so
+    if (den_fin) assert (f_xq[fn]);
+    if (rc_valid) assert (pend && qf[sp] && qs[sp] == 2'd0 && link_up && !lkab);                                                           // Q5
+    fx = hd; for (f = 0; f < NT; f = f + 1) begin if (f < n_rdy && qz[fx]) assert (qs[fx] == 2'd0 && qf[fx]); fx = nxt(fx); end
+    fx = sp; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot - n_rdy) assert (!qz[fx]); fx = nxt(fx); end                                //     nothing is sealed before its seal step
+    if (c_valid && c_sealed) assert (c_status == 2'd0);
+    cover (n_tot == NT); cover (lkab && n_tot != n_fin); cover (lkab && pend);                    // an abort with live descriptors; with a seal not yet issued
+    cover (c_valid && c_ready && c_status == 2'd3); cover (c_valid && c_ready && c_sealed); cover (rc_valid && rc_ready && rc_err);
+    cover (x_valid && x_hit && !xm[fn]);                                                           // a descriptor is denied while an OLDER one is still live: its outcome waits its turn
+    cover (den_fin && pend);                                                                       // a DENIED outcome behind a seal that is still being issued
+    cover (fast && fin_ok); cover (step && !need); cover (c_valid && c_ready && c_status == 2'd1);
+  end
+`endif
 endmodule

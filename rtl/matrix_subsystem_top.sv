@@ -616,8 +616,11 @@ module matrix_subsystem_top #(
     ct_monitor #(.NW(INGNI), .WB(L0WB), .CW(IGW), .RW(IGC), .CHECK_ROOM((INGQ != 0) ? 1 : 0)) m_ig (.clk(clk), .rst_n(mon_rst_n), .count(ig_count_e), .take(ig_take), .data(ig_data_e), .width(cfg_pw), .room(ig_free),
       .viol_consumer(pv[12]), .viol_producer(pv[13]), .words(pc[12]));
     assign pc[13] = pc[12];
-    completion_monitor #(.NWL(L0NWL), .LW(16), .DQ((DMAC != 0) ? DIDQ : DMADQ), .QD(((DMAC != 0) ? DIDQ : DMADQ) + 2)) m_cp (.clk(clk), .rst_n(mon_rst_n), .t_valid((DMAC != 0) ? (it_valid && !it_err) : dt_valid),
-      .t_ready((DMAC != 0) ? it_ready : dt_ready), .t_words((DMAC != 0) ? it_words : dt_words), .w_valid(dm_valid), .w_grant(wr_ready[DMX +: L0NWL] & {L0NWL{(DMA != 0)}}),
+    // PE-1.5d: under region ownership a descriptor counts from its AUTHORIZATION (the L1 accepts its request: clause DA-1), not from its admission: a descriptor that
+    // ends DENIED was admitted and is never executed. The two completion monitors then watch the request channel of port 0 in the place of the descriptor port
+    completion_monitor #(.NWL(L0NWL), .LW(16), .DQ((DMAC != 0) ? DIDQ : DMADQ), .QD(((DMAC != 0) ? DIDQ : DMADQ) + 2)) m_cp (.clk(clk), .rst_n(mon_rst_n),
+      .t_valid((L1OWN != 0) ? (di_rq_valid && !p0_rq_err) : (DMAC != 0) ? (it_valid && !it_err) : dt_valid),
+      .t_ready((L1OWN != 0) ? p0_rq_ready : (DMAC != 0) ? it_ready : dt_ready), .t_words((L1OWN != 0) ? di_rq_words : (DMAC != 0) ? it_words : dt_words), .w_valid(dm_valid), .w_grant(wr_ready[DMX +: L0NWL] & {L0NWL{(DMA != 0)}}),
       .done(dm_done), .viol(pv[14]), .accepted(), .completed(pc[14]), .committed_words());
     rv_monitor #(.W(MW + L0NWW + L0SHW + L0NBW + L0NL*L0AWD)) m_d (.clk(clk), .rst_n(rst_n), .valid(d_valid[0]), .ready(d_ready[0]), .payload({d_meta[MW-1:0], d_nw[L0NWW-1:0], d_shift[L0SHW-1:0], d_nbytes[L0NBW-1:0], d_addr[L0NL*L0AWD-1:0]}),
       .viol(pv[15]), .transfers(pc[15]));
@@ -640,7 +643,8 @@ module matrix_subsystem_top #(
       end
       assign qv[4] = fv[(DONL-1)*16 +: 16]; assign qc_[4] = fc[(DONL-1)*32 +: 32];
     end
-    out_completion_monitor #(.LW(16), .IDW(8), .EPW(2), .CW(DOOW), .QD(DODQ + DOCQ + 1)) m_ocp (.clk(clk), .rst_n(mon_rst_n), .t_valid(ot_valid), .t_ready(ot_ready), .t_err(ot_err), .t_words(ot_words), .t_id(ot_id), .e_take(eg_take_e),
+    out_completion_monitor #(.LW(16), .IDW(8), .EPW(2), .CW(DOOW), .QD(DODQ + DOCQ + 1)) m_ocp (.clk(clk), .rst_n(mon_rst_n), .t_valid((L1OWN != 0) ? oh_valid : ot_valid), .t_ready((L1OWN != 0) ? oh_ready_e : ot_ready), .t_err((L1OWN != 0) ? p0_wq_err : ot_err),
+      .t_words((L1OWN != 0) ? oh_words : ot_words), .t_id((L1OWN != 0) ? oh_id : ot_id), .e_take(eg_take_e),
       .k_valid(ok_valid_e), .k_id(ok_id_e), .k_epoch(ok_epoch_e), .cfg_epoch(oh_epoch_cfg), .d_valid(od_done), .d_id(od_id), .viol(qv[5]), .accepted(), .completed(qc_[5]), .words());
     // PE-1.4: the L1 side of port 0 (the obligations of docs/31), when the L1 is RTL
     if (L1 != 0) begin : g_pm3

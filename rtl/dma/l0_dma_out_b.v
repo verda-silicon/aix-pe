@@ -330,6 +330,17 @@ module l0_dma_out_b #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, 
       end
     end
   endgenerate
+  // variant B: authorizations and starts. f_ga: descriptors authorized and not started (the slot). A start is never without an authorization
+  reg f_ga; always @(posedge clk) if (!rst_n) f_ga <= 1'b0; else f_ga <= f_ga + (h_acc ? 1'b1 : 1'b0) - (start ? 1'b1 : 1'b0);
+  always @(*) if (!f_init) begin
+    assert (f_ga == av);                                                         // the slot holds exactly the authorized descriptor that has not started
+    assert (!(start && !av && !h_acc));                                          // DA-2: the reads of a descriptor never start before its request is accepted
+    assert (!(h_acc && av));                                                     // no second authorization while the slot is taken
+    assert (!h_valid || (qc != 0 && !av));
+    assert (!(x_valid && h_acc));                                                // a refused descriptor is not authorized
+    if (BYP == 0) assert (!(start && h_fire));                                   // without the bypass the L1's answer does not start a read in the same cycle
+    cover (x_valid); cover (h_acc && act); cover (start && sr_valid); cover (av && !rfree);
+  end
   always @(*) if (!f_init) begin
     assert (qc <= DQ && cc <= CQ);
     assert (!(d_valid && cc == 0));                                              // no completion without a started descriptor

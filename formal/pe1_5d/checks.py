@@ -1,0 +1,181 @@
+"""The checks of PE-1.5 stage d (docs/61 section 4). Read by formal/pe1_5d.py, which supplies C (add a check), H (a harness of formal/pe1_5d/), HA (a harness of
+formal/pe1_5a/), R (a repository file) and the file lists. Reduced configurations, each named as such in its text: a table of 2 (or 4) entries, 2 ports,
+generation width 2, an L1 of 6 words, 2 outstanding requests per port and direction."""
+
+def cover_key(path, text):
+    """the name yosys-smtbmc gives the cover statement of `path` that contains `text` (file:line.column-line.column)"""
+    import os
+    hits = [(n + 1, l) for n, l in enumerate(open(path).read().split("\n")) if "cover (" in l and text in l]
+    assert len(hits) == 1, (path, text, len(hits))
+    n, l = hits[0]; a = l.index("cover ("); b = l.index(";", a)
+    return f"{os.path.basename(path)}:{n}.{a + 1}-{n}.{b + 1}"
+
+
+OWN = [H("own_ind.sv"), R("rtl", "l1", "l1_own.v")]
+OWNT = ("rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any "
+        "cycle). REDUCED configuration: {r} entries, {p} ports, generation width {g}, {c} words, {q} outstanding requests per port and direction. T1 to T8 of the module's formal block: "
+        "OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control "
+        "operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and "
+        "range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)")
+ROWS = "FD1-FD6,FD9,FD12-FD14,FD19,FD20"
+for tag, par in (("r2_p2", dict()), ("r4_p2", dict(R=4, CAPW=8)), ("r2_p1", dict(NP=1)), ("r2_p3_gw1", dict(NP=3, GW=1)), ("r3_p2_q3", dict(R=3, RQ=3, WQ=3, CAPW=7))):
+    f = dict(dict(NP=2, R=2, GW=2, CAPW=6, RQ=2, WQ=2), **par)
+    C(f"own_table_{tag}", ROWS, "own", "own_ind", OWN, par, 12, 1, "INDUCTIVE. " + OWNT.format(r=f["R"], p=f["NP"], g=f["GW"], c=f["CAPW"], q=f["RQ"]), rtl_defines=["FORMAL_OWN"], cover=24,
+      cover_not_in_configuration=({cover_key(R("rtl", "l1", "l1_own.v"), "mgr[fe] != fp"): "one port: there is no other port whose write could be outstanding at the manager's flush"} if f["NP"] == 1 else {}))
+C("own_table_l1_reset", "FD6", "own", "own_ind", OWN, dict(RESETS=1), 12, 1, "INDUCTIVE. The same with the L1's reset in any cycle: every entry FREE, every generation zero, every count and watched request cleared (RS-4, RS-7); "
+  "the token holder discards its token at the reset (TK-2, ASSUMED of the holder)", rtl_defines=["FORMAL_OWN"], cover=24)
+C("own_token_wraparound", "FD5", "own", "own_ind", OWN, dict(TKALIAS=1, GW=1), 20, 0, "EXPECTED COUNTEREXAMPLE (docs/65 section 4, first). The token-lifetime assumption TK-2 REMOVED: a token kept across 2^GW frees of its entry "
+  "(GW = 1: two) is accepted again. The generation check cannot tell; only the holder's duty to discard prevents it. What the hardware guarantees without any token is T7", rtl_defines=["FORMAL_OWN"], expect="FAIL")
+C("own_token_across_l1_reset", "FD5", "own", "own_ind", OWN, dict(TKRESET=1, RESETS=1), 20, 0, "EXPECTED COUNTEREXAMPLE (docs/65 section 4, second). The reset-invalidation part of TK-2 REMOVED: a token kept across an L1 reset is "
+  "accepted again when its entry is acquired (generations restart at zero, RS-4). The recovery contract RS-8 makes the surviving holder discard it", rtl_defines=["FORMAL_OWN"], expect="FAIL")
+
+
+def seeded(name, base, fn, old, new, what, row=None, depth=None, expect="FAIL"):
+    b = next(c for c in CHECKS if c["name"] == base)
+    kw = {k: b[k] for k in ("probes", "variant", "rtl_defines") if k in b}
+    C("bug_" + name, row or b["row"], "bugs", b["top"], b["files"], b["params"], depth or b["depth"], b["k"], (f"SEEDED BUG (expect a counterexample from reset), refuted by {base}: {what}" if expect == "FAIL" else f"CHANGE PREDICTED NOT TO BE REFUTED by {base}: {what}"),
+      defines=b["defines"], mutate=[(fn, old, new)], expect=expect, **kw)
+
+
+# ---------------------------------------------------------------- seeded bugs of the region table (docs/61 section 4; docs/65 section 9)
+T = "own_table_r2_p2"
+seeded("own_acquire_without_overlap_check", T, "l1_own.v", "!p_manage[gq] ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;", "!p_manage[gq] ? 4'd8 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;",
+       "double ownership: ACQUIRE without the overlap check (FD1)", row="FD1")
+seeded("own_read_state_term_dropped", T, "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (rd_gen[gp*GW +: GW] != gen[rx])", "!r_own ? 4'd8 : (rd_gen[gp*GW +: GW] != gen[rx])",
+       "permission escalation: the state term dropped from the read check, so a reader reads a WRITING region (FD2)", row="FD2")
+seeded("own_seal_with_write_outstanding", T, "l1_own.v", "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;", "(c_gen != gen[c_x]) ? 4'd10 : 4'd0;",
+       "release before completion: a SEAL accepted while a write of the region is outstanding; also the seal at the first completion with another writer descriptor outstanding (FD3, FD18)", row="FD3,FD18")
+seeded("own_seal_beside_accepted_write", T, "l1_own.v", "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;", "(c_gen != gen[c_x]) ? 4'd10 : c_wout ? 4'd13 : 4'd0;",
+       "a SEAL accepted in the cycle in which a write of its region is accepted (FD19, CT-3)", row="FD19")
+seeded("own_free_at_release", T, "l1_own.v", "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;", "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
+       "the entry FREE at once at RELEASE and at the manager's flush, the generation incremented then (the behaviour of contract revision 1): a range reusable while old requests can complete (FD4, FD12, FD14)", row="FD4,FD12,FD14")
+seeded("own_free_without_waiting", T, "l1_own.v", "else if (st[n] == S_RET && zero) begin", "else if (st[n] == S_RET) begin",
+       "a RETIRING entry becomes FREE in the next cycle whatever is outstanding (FD4, FD20)", row="FD4,FD20")
+seeded("own_generation_not_incremented", T, "l1_own.v", "begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end", "begin st[n] <= S_FREE; end",
+       "token reuse alias: the generation is not incremented when the entry becomes FREE (FD5)", row="FD5")
+seeded("own_write_count_not_cleared_by_flush", T, "l1_own.v", "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end", "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; end",
+       "a count not cleared by its port's flush (FD9)", row="FD9")
+seeded("own_counts_cleared_at_flush_start", T, "l1_own.v", "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end", "if (!p_open[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end",
+       "the counts cleared when the flush starts instead of when it is done: a granted write of the flushing port can still commit (FD20)", row="FD20")
+seeded("own_retiring_left_out_of_overlap", T, "l1_own.v", "if (st[b] != S_FREE && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;", "if ((st[b] == S_WR || st[b] == S_SEAL) && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;",
+       "RETIRING left out of the overlap check: a range acquired again while its old generation retires (FD13)", row="FD13")
+seeded("own_seal_revives_retiring", T, "l1_own.v", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+       "a SEAL (or a completion carrying the seal flag) accepted for a RETIRING region, which returns to SEALED (AQ-8, docs/65 section 3)", row="FD18")
+seeded("own_write_to_sealed", T, "l1_own.v", "(wrp[wx] != gp) ? 4'd8 : (st[wx] != S_WR) ? 4'd9 :", "(wrp[wx] != gp) ? 4'd8 : (st[wx] == S_RET) ? 4'd9 :",
+       "a write accepted for a SEALED region (PM-4)", row="FD3")
+seeded("own_bounds_upper", T, "l1_own.v", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]}) || (wr_hi[gp*XW +: XW] > {{(XW-AW-1){1'b0}}, hi[wx]});", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]});",
+       "the upper bound of a write is not checked against the region (PM-1: the WHOLE range)", row="FD1")
+seeded("own_release_by_non_manager", T, "l1_own.v", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != gq) ? 4'd8 :", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 :",
+       "a RELEASE accepted from a port that is not the manager", row="FD4")
+
+# ---------------------------------------------------------------- step D2: validated configuration (mechanism M1; FD8, FD17, FD21; finding F-1)
+CFG, GRD = R("rtl", "l1", "l1_cfg.v"), R("rtl", "l1", "l1_guard.v")
+for tag, par in (("cap6", dict()), ("cap8_power_of_two", dict(CAPW=8)), ("cap1", dict(AW=1, CAPW=1))):
+    C(f"cfg_valid_{tag}", "FD8,FD17", "cfg", "cfg_ind", [H("cfg_ind.sv"), CFG], par, 10, 1, "INDUCTIVE. rtl/l1/l1_cfg.v alone, every input free: K1 the pending configuration is valid; K2 an invalid update changes no register (CF-3); "
+      "K3 no opening without a configuration (CF-5); K4 the active copy is valid (OI-8); and, written again in the harness, what a valid update IS, with its six boundary cases (docs/60 section 3). " + tag, rtl_defines=["FORMAL_CFG"], cover=10)
+for tag, par in (("latency_1", dict()), ("latency_2_cap8", dict(RLAT=2, CAPW=8))):
+    C(f"cfg_guard_{tag}", "FD8,FD17", "cfg", "cfg_guard_ind", [H("cfg_guard_ind.sv"), CFG, GRD], par, 14, 1, "INDUCTIVE. rtl/l1/l1_cfg.v in front of rtl/l1/l1_guard.v (unchanged), every input free: C1 the window of an open port is valid, "
+      "so the guard never clips; C2 the active copy the PE's controllers read is the guard's window; C3 open only with a valid configuration; C4 an open port with the empty window accepts nothing. " + tag, rtl_defines=["FORMAL_CFG"], cover=16)
+C("cfg_invalid_changes_nothing", "FD21", "cfg", "cfg_miter", [H("cfg_miter.sv"), CFG, GRD], dict(), 12, 1, "INDUCTIVE. Two copies of rtl/l1/l1_cfg.v with the same inputs; one is given invalid updates in addition, in any cycle: every output, "
+  "and with it every register, of the two is equal in every cycle; the only difference is the error answer (CF-3, CF-7). Every other module sees the configuration only through these outputs", cover=10)
+C("cfg_invalid_changes_nothing_with_traffic", "FD21", "cfg", "cfg_miter", [H("cfg_miter.sv"), CFG, GRD], dict(GUARD=1), 24, 0, "BOUNDED with COVERS. The same with the port guard behind each copy and free traffic (requests, "
+  "channel readies, acknowledgments, flushes): every output of the guard equal in every cycle of the bound, an invalid update beside an accepted write request and during a flush included", cover=24)
+seeded("cfg_stored_before_the_check", "cfg_valid_cap6", "l1_cfg.v", "    if (cfg_valid && ok) begin pv <= 1'b1;", "    if (cfg_valid) begin pv <= 1'b1;", "activation before the check: an invalid update becomes the pending configuration (FD8)", row="FD8")
+seeded("cfg_capacity_not_checked", "cfg_guard_latency_1", "l1_cfg.v", "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);", "wire ok = (cfg_wlo <= cfg_whi);",
+       "clipping instead of an error: a limit beyond the capacity is accepted and left to the guard to clip (the behaviour of the tag; finding F-1) (FD8)", row="FD8")
+seeded("cfg_upper_bound_strict", "cfg_valid_cap6", "l1_cfg.v", "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);", "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi < capw);", "`<` in place of `<=` at the upper bound: the whole capacity is refused (FD17)", row="FD17")
+seeded("cfg_empty_window_beyond_capacity", "cfg_valid_cap6", "l1_cfg.v", "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);", "wire ok = ((cfg_wlo <= cfg_whi) && (cfg_whi <= capw)) || (cfg_wlo == cfg_whi);",
+       "the empty window at CAP + 1 accepted (FD17)", row="FD17")
+seeded("cfg_opening_without_configuration", "cfg_guard_latency_1", "l1_cfg.v", "assign g_fl_req = fl_req || !pv;", "assign g_fl_req = fl_req;", "a port opens without a valid configuration (CF-5)", row="FD8")
+seeded("cfg_invalid_update_closes_the_port", "cfg_invalid_changes_nothing_with_traffic", "l1_cfg.v", "assign g_fl_req = fl_req || !pv;", "assign g_fl_req = fl_req || !pv || cfg_err;",
+       "an invalid update that closes its port: the outstanding transactions of that port are flushed (FD21)", row="FD21")
+seeded("cfg_active_copy_follows_pending", "cfg_guard_latency_1", "l1_cfg.v", "    if (!g_open) begin a_manage <= pm; a_wlo <= plo; a_whi <= phi; end", "    begin a_manage <= pm; a_wlo <= plo; a_whi <= phi; end",
+       "the window the PE's controllers read follows the pending configuration of an open port: they and the guard disagree again", row="FD8")
+
+# ---------------------------------------------------------------- obligation C4 / FF8: the composed path of stage a with validated configuration and without assumption E1
+DMAO = [R("rtl", "dma", f) for f in ("l0_dma_out.v", "l0_dma_out_guard.v", "dma_link.v", "l0_ingress_lanes.v")]
+FRONT = [R("rtl", "l1", f) for f in ("l1_front.v", "l1_cfg.v", "l1_own.v")]
+
+
+def path_probes(NB=2, DEPTH=2):
+    return [("p_lwd", "u_l1.lw_data")] + [(f"p_mem[{(b*DEPTH + r + 1)*8 - 1}:{(b*DEPTH + r)*8}]", f"u_l1.u_x.g_bank[{b}].u.mem[{r}]") for b in range(NB) for r in range(DEPTH)]
+
+
+PATHC = ("BOUNDED. The composed DMA-OUT path of stage a (formal/pe1_5a/dmao_path_fv.sv: the engine behind its transaction guard, the link controller, rtl/l1/l1_top.v under port contract version 2; one symbolic L1 "
+         "word address; X1 to X3, D1 to D5 unchanged) with rtl/l1/l1_front.v, CFGV = 1, between the PE side and the L1 as in the subsystem top. The environmental assumption E1 of stage a (the window's "
+         "upper limit inside the capacity) is REMOVED: a configuration update, valid or not, is free in every cycle. X2 (the L1 never refuses a write request the transaction guard passed) was false at the "
+         "tag without E1 (finding F-1). ")
+C("path_cfg_1r1w", "C4,FD8", "pathcfg", "path_cfg_fv", [H("path_cfg_fv.sv")] + DMAO + L1 + FRONT, dict(), 16, 0, PATHC + "1R1W banks, read latency 1", probes=path_probes(), cover=18)
+C("path_cfg_1rw_latency_2", "C4,FD8", "pathcfg", "path_cfg_fv", [H("path_cfg_fv.sv")] + DMAO + L1 + FRONT, dict(TP=0, RLAT=2), 16, 0, PATHC + "Single-port banks, read latency 2", probes=path_probes(), cover=19)
+C("path_cfg_resets", "C4,FD8,FD21", "pathcfg", "path_cfg_fv", [H("path_cfg_fv.sv")] + DMAO + L1 + FRONT, dict(RESETS=1), 14, 0, PATHC + "With a reset of the PE side and, independently, of the L1 in any cycle: after an L1 "
+  "reset the port opens again only after a new valid update (RS-8)", probes=path_probes(), cover=18)
+seeded("path_cfg_capacity_not_checked", "path_cfg_1r1w", "l1_cfg.v", "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);", "wire ok = (cfg_wlo <= cfg_whi);",
+       "the configuration check without its capacity term: the tag's behaviour, finding F-1 itself (the L1 refuses late what the transaction guard passed)", row="C4,FD8", depth=14)
+seeded("path_cfg_controllers_read_the_pins", "path_cfg_1r1w", "path_cfg_fv.sv", ".link_up(link_up), .lkab(lkab), .cfg_wlo(a_wlo), .cfg_whi(a_whi),", ".link_up(link_up), .lkab(lkab), .cfg_wlo(cfg_wlo), .cfg_whi(cfg_whi),",
+       "the transaction guard validates against the configuration INPUTS instead of the active window (the wiring of the tag): the two sides disagree whenever an update is pending or invalid", row="C4,FD8", depth=14)
+
+# ---------------------------------------------------------------- the composed DMA-OUT path under region ownership (FD10, FD15, FD16, FD18)
+DMAOB = [R("rtl", "dma", f) for f in ("l0_dma_out_b.v", "l0_dma_out_guard_b.v", "dma_link.v", "l0_ingress_lanes.v")]
+PATHO = ("BOUNDED. The composed DMA-OUT path under region ownership: rtl/dma/l0_dma_out_b.v behind rtl/dma/l0_dma_out_guard_b.v, rtl/dma/dma_link.v, rtl/l1/l1_front.v (CFGV = 1, OWN = 1) and rtl/l1/l1_top.v, "
+         "wired as in the subsystem top with L1OWN = 1; REDUCED: 2 table entries, generation width 2, one port. Free in every cycle: descriptors with any token and seal flag, configuration updates, "
+         "region control operations of a manager. The reference of stage a counted from AUTHORIZATION: X1, X3, D1 to D5; X2 no refusal for a reason of docs/39; O1 nothing read and no source released "
+         "without an authorized descriptor (DA-2); O2 a refusal for ownership aborts nothing and DENIED outcomes never exceed such refusals (RF-3); O3 sealed only with OK; O4 no sticky fault. ")
+C("own_path_1r1w", "FD10,FD15,FD16,FD18", "ownpath", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(), 16, 0, PATHO + "1R1W banks, read latency 1", probes=path_probes(), cover=22)
+C("own_path_1r1w_bypass", "FD15,FD16", "ownpath", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(BYP=1), 16, 0, PATHO + "The engine with BYP = 1 (the reads start in the cycle of the authorization)", probes=path_probes(), cover=22)
+C("own_path_1rw_latency_2", "FD15,FD16", "ownpath", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(TP=0, RLAT=2), 16, 0, PATHO + "Single-port banks, read latency 2", probes=path_probes(), cover=22)
+C("own_path_resets", "FD6,FD15,FD16", "ownpath", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(RESETS=1), 14, 0, PATHO + "With a reset of the PE side and, independently, of the L1 in any cycle: an L1 reset while the "
+  "token-bearing PE survives (RS-8): the link aborts, every descriptor ends, the table is empty and the port needs a new valid configuration", probes=path_probes(), cover=22)
+
+# ---------------------------------------------------------------- the PE's controllers under ownership, each alone (FD10, FD15, FD16, FD18)
+OGB, ENGB, DIN = R("rtl", "dma", "l0_dma_out_guard_b.v"), R("rtl", "dma", "l0_dma_out_b.v"), R("rtl", "dma", "l0_dma_in.v")
+for tag, par in (("3", dict()), ("4_granule_2", dict(NT=4, WB=4, MASKG=2))):
+    C(f"guard_b_invariant_{tag}", "FD10,FD16,FD18", "guardb", "guard_b_ind", [H("guard_b_ind.sv"), OGB], par, 10, 1, "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v alone, every input free (the engine's completions and denials, the control "
+      "channel's answers, aborts): Q1 the table of reportable, finished and live descriptors; Q2 distinct identifiers; Q3 what reaches the engine is legal; Q4 OK only at the engine's completion, DENIED only "
+      "after the engine reported the refusal; Q5 a seal is asked only for a descriptor that ended OK with the flag, and `sealed` is reported only then. ASSUMED: the engine completes only what it was given. Table of " + tag,
+      rtl_defines=["FORMAL_OGB"], cover=16)
+for tag, par, k in (("ordered", dict(NB=2, DEPTH=4, AWD=3, NLO=2, ORW=4, NO=2, TGW=2, DQ=2, CQ=2, LW=4, IDW=2, WB=1), 1), ("tagged", dict(NB=2, DEPTH=4, AWD=3, NLO=2, ORW=4, NO=2, TGW=2, DQ=2, CQ=2, LW=4, IDW=2, WB=1, ISS=1), 1),
+                    ("ordered_bypass", dict(NB=2, DEPTH=4, AWD=3, NLO=2, ORW=4, NO=2, TGW=2, DQ=2, CQ=2, LW=4, IDW=2, WB=1, BYP=1), 1)):
+    C(f"engine_b_{tag}", "FD15", "engb", "l0_dma_out_b", [ENGB, R("rtl", "dma", "l0_ingress_lanes.v")], par, 12, k, "INDUCTIVE. rtl/dma/l0_dma_out_b.v alone, every input free (descriptors, the L0's grants and responses, the L1's "
+      "ready, refusal and acknowledgment): the reservation and control invariants of the PE-1.3 engine, carried into the variant text for text, and of the variant: the slot holds exactly the authorized "
+      "descriptor that has not started; the reads of a descriptor never start before its request is accepted (DA-2); a refused descriptor is not authorized. " + tag, rtl_defines=["FORMAL_DMAO"], defines=["FORMAL"], cover=14)
+C("dma_in_own_invariant", "FD10,FD15,FD16", "dmain", "dma_in_own_ind", [H("dma_in_own_ind.sv"), DIN], dict(), 10, 1, "INDUCTIVE. rtl/dma/l0_dma_in.v with OWN = 1, every input free: I1 to I4 of the closure (table, identifier "
+  "uniqueness, word conservation; the descriptor being written has no status, so a DENIED descriptor writes nothing), N1 a refusal for ownership is not a link error", rtl_defines=["FORMAL_DMAI"], cover=14)
+C("dma_in_own_off_invariant", "FD11", "dmain", "l0_dma_in_ind", [R("formal", "pe1_4c", "l0_dma_in_ind.sv"), DIN], dict(), 10, 1, "INDUCTIVE. The closure's check dma_in_invariant on the file as it is now with OWN = 0 (the default): "
+  "the stage-d edit of rtl/dma/l0_dma_in.v leaves I1 to I4 inductive", rtl_defines=["FORMAL_DMAI"], cover=10)
+seeded("guard_b_denies_the_oldest", "guard_b_invariant_3", "l0_dma_out_guard_b.v", "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin", "if (xe == 0 && n_tot != n_fin && x_valid) begin",
+       "the denial is given to the OLDEST live descriptor instead of the one the engine names: DENIED for a descriptor that may have committed words (FD16)", row="FD16")
+seeded("guard_b_seals_whatever_the_status", "guard_b_invariant_3", "l0_dma_out_guard_b.v", "wire need = pend && qf[sp] && (qs[sp] == 2'd0);", "wire need = pend && qf[sp];",
+       "a seal is issued for a descriptor that ended ABORTED or DENIED (AQ-3)", row="FD18")
+seeded("guard_b_ok_without_completion", "guard_b_invariant_3", "l0_dma_out_guard_b.v", "wire fin_ok = d_valid && live && !qd[fn];", "wire fin_ok = live && !qd[fn];", "an outcome OK without the engine's completion (FD16)", row="FD16")
+seeded("engine_b_reads_before_authorization", "engine_b_ordered", "l0_dma_out_b.v", "wire start = rfree && (av || (BYP != 0 && h_acc));", "wire start = rfree && (av || (qc != 0 && !av));",
+       "source release before authorization: the reads of a descriptor start as soon as it is queued (the behaviour of the original engine) (FD15)", row="FD15")
+seeded("engine_b_refusal_taken_as_acceptance", "engine_b_ordered", "l0_dma_out_b.v", "wire h_acc = h_fire && !h_ref;", "wire h_acc = h_fire;", "a refused descriptor is executed all the same (FD16)", row="FD16")
+seeded("dma_in_denied_is_a_link_error", "dma_in_own_invariant", "l0_dma_in.v", "assign lk_err = issue && rq_err && !den;", "assign lk_err = issue && rq_err;",
+       "a refusal for ownership aborts the link: every outstanding descriptor of both directions ends ABORTED (FD10)", row="FD10")
+seeded("own_path_denied_aborts_the_link", "own_path_1r1w", "own_path_fv.sv", ".lk_err(h_valid && wq_ready && a_wq_err && !den),", ".lk_err(h_valid && wq_ready && a_wq_err),",
+       "the read-out side raises a link error for a refusal for ownership (FD10)", row="FD10", depth=14)
+seeded("own_path_reads_before_authorization", "own_path_1r1w", "l0_dma_out_b.v", "wire start = rfree && (av || (BYP != 0 && h_acc));", "wire start = rfree && (av || (qc != 0 && !av));",
+       "source release before authorization, in the composition (FD15)", row="FD15", depth=14)
+seeded("own_path_refusal_taken_as_acceptance", "own_path_1r1w", "l0_dma_out_b.v", "wire h_acc = h_fire && !h_ref;", "wire h_acc = h_fire;", "a descriptor the L1 refused is read out and its source released, in the composition (FD15, FD16)", row="FD15,FD16", depth=14)
+seeded("own_path_denial_for_the_oldest", "own_path_1r1w", "l0_dma_out_guard_b.v", "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin", "if (xe == 0 && n_tot != n_fin && x_valid) begin",
+       "DENIED after a committed effect: the outcome DENIED is given to the oldest live descriptor, which is authorized and writing (FD16)", row="FD16", depth=16)
+seeded("own_path_write_permission_ignored", "own_path_1r1w", "l1_front.v", "assign i_wq_valid[gp] = wq_valid[gp] && (w_leg || wr_ok[gp]);", "assign i_wq_valid[gp] = wq_valid[gp];",
+       "the front passes a write request the table does not permit (the descriptor is reported DENIED and written all the same)", row="FD1,FD16", depth=14)
+
+# ---------------------------------------------------------------- the region table composed with the L1 (FD1, FD2, FD3, FD7, FD12, FD14 at the banks)
+OWNL1 = ("BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, "
+         "the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the "
+         "control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port "
+         "only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank "
+         "access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. ")
+C("own_l1_1r1w", "FD1,FD2,FD3,FD7,FD12,FD14", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(), 18, 0, OWNL1 + "1R1W banks, read latency 1", probes=[("p_lqa", "u_l1.lq_addr")], cover=22)
+C("own_l1_1rw_latency_2", "FD1,FD2,FD3,FD7,FD12,FD14", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(TP=0, RLAT=2), 18, 0, OWNL1 + "Single-port banks, read latency 2", probes=[("p_lqa", "u_l1.lq_addr")], cover=24)
+C("own_l1_l1_reset", "FD6", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(RESETS=1), 16, 0, OWNL1 + "With the L1's reset in any cycle", probes=[("p_lqa", "u_l1.lq_addr")], cover=22)
+seeded("own_l1_read_state_term_dropped", "own_l1_1r1w", "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (rd_gen[gp*GW +: GW] != gen[rx])", "!r_own ? 4'd8 : (rd_gen[gp*GW +: GW] != gen[rx])",
+       "permission escalation at the banks: a reader's request for a WRITING region is accepted and its bank read happens before the seal (FD2, FD7)", row="FD2,FD7", depth=16)
+seeded("own_l1_free_at_release", "own_l1_1r1w", "l1_own.v", "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;", "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
+       "old-generation commit after reuse, at the banks: the entry is FREE at RELEASE, the range is acquired again for another writer, and the old writer's outstanding request commits into it (FD12, FD14)", row="FD12,FD14", depth=18)
+seeded("own_l1_refused_request_reaches_the_channel", "own_l1_1r1w", "l1_front.v", "assign i_rq_valid[gp] = rq_valid[gp] && (r_leg || rd_ok[gp]);", "assign i_rq_valid[gp] = rq_valid[gp];",
+       "a read request the table refuses still reaches the channel: it is reported refused and served (FD2: a refusal must cause no bank access)", row="FD2", depth=16)
+seeded("own_l1_read_end_at_acceptance", "own_l1_1r1w", "l1_front.v", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !fl_done[gp];",
+       "a read request is counted as ended one cycle after its acceptance instead of when its last word is taken: the region retires and is reused under an outstanding read (FD4, FD14)", row="FD4,FD14", depth=18)

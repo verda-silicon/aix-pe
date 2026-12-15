@@ -45,7 +45,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
       if (CFGV != 0) begin : g_cfg
         l1_cfg #(.AW(AW), .CAPW(CAPW)) u_c (.clk(clk), .rst_n(rst_n), .cfg_valid(cfg_valid[gp]), .cfg_wlo(cfg_wlo[gp*(AW+1) +: AW+1]), .cfg_whi(cfg_whi[gp*(AW+1) +: AW+1]), .cfg_manage(cfg_manage[gp]),
           .cfg_ok(cfg_ok[gp]), .cfg_err(cfg_err[gp]), .fl_req(fl_req[gp]), .g_open(o_open[gp]), .g_fl_req(i_fl_req[gp]), .g_wlo(i_cfg_wlo[gp*(AW+1) +: AW+1]), .g_whi(i_cfg_whi[gp*(AW+1) +: AW+1]),
-          .a_manage(manage[gp]), .a_wlo(a_wlo[gp*(AW+1) +: AW+1]), .a_whi(a_whi[gp*(AW+1) +: AW+1]), .o_has());
+          .a_manage(manage[gp]), .a_wlo(a_wlo[gp*(AW+1) +: AW+1]), .a_whi(a_whi[gp*(AW+1) +: AW+1]), .o_has(), .o_pm());
       end else begin : g_nocfg
         assign cfg_ok[gp] = 1'b0; assign cfg_err[gp] = 1'b0; assign i_fl_req[gp] = fl_req[gp]; assign i_cfg_wlo[gp*(AW+1) +: AW+1] = cfg_wlo[gp*(AW+1) +: AW+1]; assign i_cfg_whi[gp*(AW+1) +: AW+1] = cfg_whi[gp*(AW+1) +: AW+1];
         assign manage[gp] = cfg_manage[gp]; assign a_wlo[gp*(AW+1) +: AW+1] = cfg_wlo[gp*(AW+1) +: AW+1]; assign a_whi[gp*(AW+1) +: AW+1] = cfg_whi[gp*(AW+1) +: AW+1];

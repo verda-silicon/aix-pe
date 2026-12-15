@@ -18,14 +18,14 @@ module l1_cfg #(parameter AW = 10, parameter CAPW = 1024) (
   input  wire cfg_valid, input wire [AW:0] cfg_wlo, input wire [AW:0] cfg_whi, input wire cfg_manage, output wire cfg_ok, output wire cfg_err,
   input  wire fl_req, input wire g_open,
   output wire g_fl_req, output wire [AW:0] g_wlo, output wire [AW:0] g_whi, output reg a_manage, output reg [AW:0] a_wlo, output reg [AW:0] a_whi,
-  output wire o_has                                    // observation: a valid configuration is pending
+  output wire o_has, output wire o_pm                  // observation: a valid configuration is pending; its managing right
 );
   generate if (CAPW < 1 || CAPW > (1 << AW)) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_cfg u(); end endgenerate
   wire [AW:0] capw = CAPW;
   wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);
   reg pv, pm; reg [AW:0] plo, phi;
   assign cfg_ok = cfg_valid && ok; assign cfg_err = cfg_valid && !ok;
-  assign g_fl_req = fl_req || !pv; assign g_wlo = plo; assign g_whi = phi; assign o_has = pv;
+  assign g_fl_req = fl_req || !pv; assign g_wlo = plo; assign g_whi = phi; assign o_has = pv; assign o_pm = pm;
   always @(posedge clk or negedge rst_n) if (!rst_n) begin pv <= 1'b0; pm <= 1'b0; plo <= {(AW+1){1'b0}}; phi <= {(AW+1){1'b0}}; a_manage <= 1'b0; a_wlo <= {(AW+1){1'b0}}; a_whi <= {(AW+1){1'b0}}; end
   else begin
     if (cfg_valid && ok) begin pv <= 1'b1; pm <= cfg_manage; plo <= cfg_wlo; phi <= cfg_whi; end
@@ -40,13 +40,15 @@ module l1_cfg #(parameter AW = 10, parameter CAPW = 1024) (
   reg f_pv; reg f_v, f_ok, f_pvq, f_pm; reg [AW:0] f_lo, f_hi;
   always @(posedge clk or negedge rst_n) if (!rst_n) f_pv <= 1'b0; else begin f_pv <= 1'b1; f_v <= cfg_valid; f_ok <= ok; f_pvq <= pv; f_pm <= pm; f_lo <= plo; f_hi <= phi; end
   always @* if (rst_n) begin
-    assert (!pv || (plo <= phi && phi <= capw));                                                             // K1
+    assert (plo <= phi && phi <= capw);                                                                      // K1 (before the first valid update: the reset values, the empty window at zero)
+    if (!pv) assert (plo == {(AW+1){1'b0}} && phi == {(AW+1){1'b0}});
     if (f_pv && !(f_v && f_ok)) assert (pv == f_pvq && pm == f_pm && plo == f_lo && phi == f_hi);            // K2
     assert (pv || g_fl_req);                                                                                 // K3
     assert (a_wlo <= a_whi && a_whi <= capw);                                                                // K4: the active copy is valid (zero before the first opening)
     assert (!(cfg_ok && cfg_err));
     cover (cfg_err && cfg_whi > capw); cover (cfg_err && cfg_wlo > cfg_whi); cover (cfg_ok && cfg_wlo == cfg_whi); cover (cfg_ok && cfg_wlo == capw && cfg_whi == capw);
     cover (cfg_ok && cfg_wlo == {(AW+1){1'b0}} && cfg_whi == capw); cover (pv && cfg_err);
+    cover (cfg_err && cfg_wlo == cfg_whi && cfg_whi > capw); cover (cfg_ok && cfg_whi == {(AW+1){1'b0}});      // the empty window beyond the capacity: invalid; at zero: valid
   end
 `endif
 endmodule

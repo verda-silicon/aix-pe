@@ -8,6 +8,7 @@
 //              8 OWNER, 9 STATE, 10 TOKEN, 11 BOUNDS; the lowest that applies. The checks of docs/39 (the window among them) are the port guard's.
 //              `rd_acc` / `wr_acc`: the request is accepted by its channel in this cycle; `rd_end` / `wr_end`: the oldest outstanding request of
 //              the port ended (last word taken; acknowledgment). Per entry and port the outstanding requests are COUNTED: the counts are the lease.
+//              A port has at most RQ read and WQ write requests outstanding (the environment's bound; an acceptance beyond it would not be counted).
 //   control    one channel per port (rc_*), answered in the cycle of acceptance; AT MOST ONE operation is accepted per cycle in the whole L1
 //              (round robin). ACQUIRE (FREE -> WRITING; refused 4 RANGE, 8 OWNER no managing right, 12 OVERLAP with any entry that is not FREE,
 //              14 INUSE), SEAL (WRITING -> SEALED by the writer; 13 BUSY while a write of the region is outstanding or accepted in this cycle),
@@ -39,8 +40,11 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   localparam [1:0] OP_ACQ = 2'd0, OP_SEAL = 2'd1, OP_REL = 2'd2, OP_QRY = 2'd3;
   reg [1:0] st [0:R-1]; reg [AW:0] lo [0:R-1]; reg [AW:0] hi [0:R-1]; reg [GW-1:0] gen [0:R-1]; reg [PW-1:0] mgr [0:R-1]; reg [PW-1:0] wrp [0:R-1]; reg [NP-1:0] rdm [0:R-1];
   reg [CRW-1:0] cr [0:R*NP-1]; reg [CWW-1:0] cw [0:R*NP-1];
-  reg [RW-1:0] rqe [0:NP*RQ-1]; reg [RQP-1:0] rqh [0:NP-1]; reg [RQP-1:0] rqt [0:NP-1];      // the entries of a port's outstanding read requests, in order (they end in order)
-  reg [RW-1:0] wqe [0:NP*WQ-1]; reg [WQP-1:0] wqh [0:NP-1]; reg [WQP-1:0] wqt [0:NP-1];
+  reg [RW-1:0] rqe [0:NP*RQ-1]; reg [RQP-1:0] rqh [0:NP-1]; reg [RQP-1:0] rqt [0:NP-1]; reg [CRW-1:0] rqn [0:NP-1];      // the entries of a port's outstanding read requests, in order (they end in order), and how many
+  reg [RW-1:0] wqe [0:NP*WQ-1]; reg [WQP-1:0] wqh [0:NP-1]; reg [WQP-1:0] wqt [0:NP-1]; reg [CWW-1:0] wqn [0:NP-1];
+  // an end is taken only while the port has an outstanding request of that kind: an end that the environment gives without one changes nothing
+  reg [NP-1:0] r_end, w_end; integer q;
+  always @* for (q = 0; q < NP; q = q + 1) begin r_end[q] = rd_end[q] && (rqn[q] != {CRW{1'b0}}); w_end[q] = wr_end[q] && (wqn[q] != {CWW{1'b0}}); end
   // ---------------------------------------------------------------- the checks of the requests (start-of-cycle state)
   genvar gp, ge;
   generate
@@ -102,7 +106,7 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     rr <= {PW{1'b0}};
     for (n = 0; n < R; n = n + 1) begin st[n] <= S_FREE; lo[n] <= {(AW+1){1'b0}}; hi[n] <= {(AW+1){1'b0}}; gen[n] <= {GW{1'b0}}; mgr[n] <= {PW{1'b0}}; wrp[n] <= {PW{1'b0}}; rdm[n] <= {NP{1'b0}}; end
     for (n = 0; n < R * NP; n = n + 1) begin cr[n] <= {CRW{1'b0}}; cw[n] <= {CWW{1'b0}}; end
-    for (p = 0; p < NP; p = p + 1) begin rqh[p] <= {RQP{1'b0}}; rqt[p] <= {RQP{1'b0}}; wqh[p] <= {WQP{1'b0}}; wqt[p] <= {WQP{1'b0}}; end
+    for (p = 0; p < NP; p = p + 1) begin rqh[p] <= {RQP{1'b0}}; rqt[p] <= {RQP{1'b0}}; wqh[p] <= {WQP{1'b0}}; wqt[p] <= {WQP{1'b0}}; rqn[p] <= {CRW{1'b0}}; wqn[p] <= {CWW{1'b0}}; end
   end else begin
     if (gv) rr <= (gq == NP - 1) ? {PW{1'b0}} : gq + 1'b1;
     for (n = 0; n < R; n = n + 1) begin
@@ -113,8 +117,8 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
       else if (c_do && c_op == OP_ACQ && c_x == n) begin st[n] <= S_WR; lo[n] <= c_lo; hi[n] <= c_hi; mgr[n] <= gq; wrp[n] <= rc_wr[gq*PW +: PW]; rdm[n] <= rc_rdm[gq*NP +: NP]; end
       else if (st[n] == S_RET && zero) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end
       for (p = 0; p < NP; p = p + 1) begin
-        ir = rd_acc[p] && (rd_ent[p*RW +: RW] == n); dr_ = rd_end[p] && (rqe[p*RQ + rqh[p]] == n) && (cr[n*NP + p] != {CRW{1'b0}});
-        iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n); dw_ = wr_end[p] && (wqe[p*WQ + wqh[p]] == n) && (cw[n*NP + p] != {CWW{1'b0}});
+        ir = rd_acc[p] && (rd_ent[p*RW +: RW] == n); dr_ = r_end[p] && (rqe[p*RQ + rqh[p]] == n);
+        iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n); dw_ = w_end[p] && (wqe[p*WQ + wqh[p]] == n);
         if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end
         else begin
           cr[n*NP + p] <= cr[n*NP + p] + (ir ? 1'b1 : 1'b0) - (dr_ ? 1'b1 : 1'b0);
@@ -123,13 +127,178 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
       end
     end
     for (p = 0; p < NP; p = p + 1) begin
-      if (p_fldone[p]) begin rqh[p] <= {RQP{1'b0}}; rqt[p] <= {RQP{1'b0}}; wqh[p] <= {WQP{1'b0}}; wqt[p] <= {WQP{1'b0}}; end
+      if (p_fldone[p]) begin rqh[p] <= {RQP{1'b0}}; rqt[p] <= {RQP{1'b0}}; wqh[p] <= {WQP{1'b0}}; wqt[p] <= {WQP{1'b0}}; rqn[p] <= {CRW{1'b0}}; wqn[p] <= {CWW{1'b0}}; end
       else begin
         if (rd_acc[p]) begin rqe[p*RQ + rqt[p]] <= rd_ent[p*RW +: RW]; rqt[p] <= (rqt[p] == RQ - 1) ? {RQP{1'b0}} : rqt[p] + 1'b1; end
-        if (rd_end[p]) rqh[p] <= (rqh[p] == RQ - 1) ? {RQP{1'b0}} : rqh[p] + 1'b1;
+        if (r_end[p]) rqh[p] <= (rqh[p] == RQ - 1) ? {RQP{1'b0}} : rqh[p] + 1'b1;
         if (wr_acc[p]) begin wqe[p*WQ + wqt[p]] <= wr_ent[p*RW +: RW]; wqt[p] <= (wqt[p] == WQ - 1) ? {WQP{1'b0}} : wqt[p] + 1'b1; end
-        if (wr_end[p]) wqh[p] <= (wqh[p] == WQ - 1) ? {WQP{1'b0}} : wqh[p] + 1'b1;
+        if (w_end[p]) wqh[p] <= (wqh[p] == WQ - 1) ? {WQP{1'b0}} : wqh[p] + 1'b1;
+        rqn[p] <= rqn[p] + (rd_acc[p] ? 1'b1 : 1'b0) - (r_end[p] ? 1'b1 : 1'b0);
+        wqn[p] <= wqn[p] + (wr_acc[p] ? 1'b1 : 1'b0) - (w_end[p] ? 1'b1 : 1'b0);
       end
     end
   end
+`ifdef FORMAL_OWN
+  // PE-1.5d (formal/pe1_5d.py, group own; docs/61 section 4). An inductive invariant of this module with every input free: any request with any token, address
+  // and length on every port, any control operation, any opening, flush and end, in any cycle. ASSUMED of the environment, and that is all:
+  //   E-a  a request is accepted only if this module permits it and its port is open (the wiring of rtl/l1/l1_front.v)
+  //   E-b  a port never has more than RQ read or WQ write requests outstanding (the channels' own limits, docs/39; for reads the bound RQF of the front)
+  //   E-c  a port's flush is done only while the port is not open (rtl/l1/l1_guard.v, G4)
+  // SHOWN (clauses and invariants of docs/60):
+  //   T1  OI-1   the ranges of the entries that are not FREE are non-empty, inside the capacity and pairwise disjoint
+  //   T2  OI-7   the counts are exact: per entry and port, the count is the number of that port's outstanding requests that name the entry
+  //   T3  OI-6   a FREE entry has no outstanding request of any port; OI-5: a SEALED entry has no outstanding write
+  //   T4  OI-2, OI-3, OI-4   what is permitted: a write only to a WRITING entry by its writer; a read of a SEALED entry by a reader or of a WRITING entry by
+  //              its writer; always with the entry's generation and the whole range inside the entry; nothing for FREE or RETIRING
+  //   T5  CT-2, CT-3, CT-6   at most one control operation per cycle, only of an open port; an accepted ACQUIRE is disjoint from every entry that is not FREE;
+  //              an accepted SEAL never coincides with an accepted write of its entry
+  //   T6  CT-7, AQ-4, AQ-5, AQ-8   the transitions: FREE -> WRITING only by ACQUIRE; -> RETIRING exactly by RELEASE or a manager that is not open; WRITING ->
+  //              SEALED exactly by SEAL without those; RETIRING -> FREE exactly when every count was zero, with the generation + 1; RETIRING never to
+  //              WRITING or SEALED; generation and range change at no other time
+  //   T7  FD4, FD14, TK-4   a WATCHED request (symbolic port fp, entry fe; a read and a write, chosen at any acceptance): while it is outstanding the entry
+  //              is not FREE and keeps its generation and its range: nothing of an old generation is outstanding in a range that was acquired again
+  //   T8  FD5, TK-3   a WATCHED token (taken at any time for entry fe): after f frees of the entry, 0 < f < 2^GW, no request and no SEAL or RELEASE with
+  //              it is accepted. TKALIAS = 1 asserts the same for EVERY f > 0: false at f = 2^GW (generation wraparound), an EXPECTED COUNTEREXAMPLE that
+  //              shows what the holder's duty TK-2 is for. TKRESET = 1 keeps the token across an L1 reset (the reset-invalidation part of TK-2 removed):
+  //              the second expected counterexample
+  parameter TKALIAS = 0; parameter TKRESET = 0;
+  (* anyconst *) reg [PW-1:0] fp; (* anyconst *) reg [RW-1:0] fe; (* anyseq *) reg f_pickw, f_pickr, f_pickt;
+  reg f_pv; reg [1:0] f_st [0:R-1]; reg [GW-1:0] f_gen [0:R-1]; reg [AW:0] f_lo [0:R-1]; reg [AW:0] f_hi [0:R-1]; reg [R-1:0] f_zero, f_rel, f_seal, f_acq;
+  reg gw_v, gr_v; reg [CWW-1:0] gw_pos; reg [CRW-1:0] gr_pos; reg [GW-1:0] gw_gen, gr_gen; reg [AW:0] gw_lo, gw_hi, gr_lo, gr_hi;
+  reg tk_v; reg [GW-1:0] tk_gen; reg [GW:0] tk_f; reg tk_rst;
+  integer fa_, fb_, fc_; reg [CRW:0] f_nr; reg [CWW:0] f_nw; reg [RQP-1:0] f_xr; reg [WQP-1:0] f_xw; reg f_z;
+  wire [WQP-1:0] gw_ix = (({1'b0, wqh[fp]} + gw_pos) >= WQ) ? (wqh[fp] + gw_pos - WQ) : (wqh[fp] + gw_pos);
+  wire [RQP-1:0] gr_ix = (({1'b0, rqh[fp]} + gr_pos) >= RQ) ? (rqh[fp] + gr_pos - RQ) : (rqh[fp] + gr_pos);
+  wire f_free_now = (st[fe] == S_RET) && f_zcur[fe] && !(((st[fe] == S_WR || st[fe] == S_SEAL) && !p_open[mgr[fe]]));
+  reg [R-1:0] f_zcur;
+  always @* for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
+    f_z = 1'b1; for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) if (cr[fa_*NP + fb_] != {CRW{1'b0}} || cw[fa_*NP + fb_] != {CWW{1'b0}}) f_z = 1'b0;
+    f_zcur[fa_] = f_z;
+  end
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_pv <= 1'b0; gw_v <= 1'b0; gr_v <= 1'b0; end else begin
+    f_pv <= 1'b1;
+    for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
+      f_st[fa_] <= st[fa_]; f_gen[fa_] <= gen[fa_]; f_lo[fa_] <= lo[fa_]; f_hi[fa_] <= hi[fa_]; f_zero[fa_] <= f_zcur[fa_];
+      f_rel[fa_] <= ((st[fa_] == S_WR || st[fa_] == S_SEAL) && !p_open[mgr[fa_]]) || (c_do && c_op == OP_REL && c_x == fa_);
+      f_seal[fa_] <= c_do && c_op == OP_SEAL && c_x == fa_; f_acq[fa_] <= c_do && c_op == OP_ACQ && c_x == fa_;
+    end
+    // the watched write of port fp for entry fe: its place in the port's order; it ends at the acknowledgment that reaches it, or with the port's flush
+    if (p_fldone[fp]) gw_v <= 1'b0;
+    else if (gw_v) begin if (w_end[fp]) begin if (gw_pos == {CWW{1'b0}}) gw_v <= 1'b0; else gw_pos <= gw_pos - 1'b1; end end
+    else if (f_pickw && wr_acc[fp] && wr_ent[fp*RW +: RW] == fe) begin gw_v <= 1'b1; gw_pos <= wqn[fp] - (w_end[fp] ? 1'b1 : 1'b0); gw_gen <= gen[fe]; gw_lo <= lo[fe]; gw_hi <= hi[fe]; end
+    if (p_fldone[fp]) gr_v <= 1'b0;
+    else if (gr_v) begin if (r_end[fp]) begin if (gr_pos == {CRW{1'b0}}) gr_v <= 1'b0; else gr_pos <= gr_pos - 1'b1; end end
+    else if (f_pickr && rd_acc[fp] && rd_ent[fp*RW +: RW] == fe) begin gr_v <= 1'b1; gr_pos <= rqn[fp] - (r_end[fp] ? 1'b1 : 1'b0); gr_gen <= gen[fe]; gr_lo <= lo[fe]; gr_hi <= hi[fe]; end
+  end
+  // the watched token: not reset with the L1 when TKRESET = 1 (its holder survives the reset and keeps it)
+  initial begin tk_v = 1'b0; tk_rst = 1'b0; end
+  always @(posedge clk) begin
+    if (!rst_n) begin if (TKRESET == 0) tk_v <= 1'b0; else tk_rst <= tk_v; end
+    else if (!tk_v) begin if (f_pickt && {1'b0, fe} < R && !f_free_now) begin      // (not in the cycle in which the entry becomes FREE: the token read then would be the old generation's)
+      tk_v <= 1'b1; tk_gen <= gen[fe]; tk_f <= {(GW+1){1'b0}}; tk_rst <= 1'b0; end end
+    else if (f_free_now && !tk_f[GW]) tk_f <= tk_f + 1'b1;
+  end
+  always @* if (rst_n) begin
+    for (fa_ = 0; fa_ < NP; fa_ = fa_ + 1) begin
+      assume (!rd_acc[fa_] || (rd_ok[fa_] && p_open[fa_])); assume (!wr_acc[fa_] || (wr_ok[fa_] && p_open[fa_]));       // E-a
+      assume (!(rd_acc[fa_] && rqn[fa_] == RQ)); assume (!(wr_acc[fa_] && wqn[fa_] == WQ));                             // E-b
+      assume (!(p_fldone[fa_] && p_open[fa_]));                                                                         // E-c
+    end
+    assume ({1'b0, fp} < NP && {1'b0, fe} < R);
+    // ---- T1
+    for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
+      if (st[fa_] != S_FREE) begin assert (lo[fa_] < hi[fa_] && hi[fa_] <= capw); assert ({1'b0, mgr[fa_]} < NP); end      // (the WRITER index is not checked by ACQUIRE: with a port count that is not a
+      // power of two it can name no port; such a region is written by nobody and is released like any other. Reported in docs/67 as an open point of the contract)
+      for (fb_ = 0; fb_ < R; fb_ = fb_ + 1) if (fa_ < fb_ && st[fa_] != S_FREE && st[fb_] != S_FREE) assert (hi[fa_] <= lo[fb_] || hi[fb_] <= lo[fa_]);
+    end
+    // ---- T2: the outstanding requests of every port, in order, and the counts
+    for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin
+      assert (rqn[fb_] <= RQ && wqn[fb_] <= WQ && rqh[fb_] < RQ && rqt[fb_] < RQ && wqh[fb_] < WQ && wqt[fb_] < WQ);
+      assert ((({1'b0, rqh[fb_]} + rqn[fb_]) % RQ) == {1'b0, rqt[fb_]} && (({1'b0, wqh[fb_]} + wqn[fb_]) % WQ) == {1'b0, wqt[fb_]});
+      for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
+        f_nr = 0; f_xr = rqh[fb_]; for (fc_ = 0; fc_ < RQ; fc_ = fc_ + 1) begin if (fc_ < rqn[fb_] && rqe[fb_*RQ + f_xr] == fa_) f_nr = f_nr + 1'b1; f_xr = (f_xr == RQ - 1) ? {RQP{1'b0}} : f_xr + 1'b1; end
+        f_nw = 0; f_xw = wqh[fb_]; for (fc_ = 0; fc_ < WQ; fc_ = fc_ + 1) begin if (fc_ < wqn[fb_] && wqe[fb_*WQ + f_xw] == fa_) f_nw = f_nw + 1'b1; f_xw = (f_xw == WQ - 1) ? {WQP{1'b0}} : f_xw + 1'b1; end
+        assert ({1'b0, cr[fa_*NP + fb_]} == f_nr && {1'b0, cw[fa_*NP + fb_]} == f_nw);
+      end
+      f_xr = rqh[fb_]; for (fc_ = 0; fc_ < RQ; fc_ = fc_ + 1) begin if (fc_ < rqn[fb_]) assert ({1'b0, rqe[fb_*RQ + f_xr]} < R); f_xr = (f_xr == RQ - 1) ? {RQP{1'b0}} : f_xr + 1'b1; end
+      f_xw = wqh[fb_]; for (fc_ = 0; fc_ < WQ; fc_ = fc_ + 1) begin if (fc_ < wqn[fb_]) assert ({1'b0, wqe[fb_*WQ + f_xw]} < R); f_xw = (f_xw == WQ - 1) ? {WQP{1'b0}} : f_xw + 1'b1; end
+    end
+    // ---- T3
+    for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin
+      if (st[fa_] == S_FREE) assert (cr[fa_*NP + fb_] == {CRW{1'b0}} && cw[fa_*NP + fb_] == {CWW{1'b0}});
+      if (st[fa_] == S_SEAL) assert (cw[fa_*NP + fb_] == {CWW{1'b0}});
+      if (cw[fa_*NP + fb_] != {CWW{1'b0}}) assert (wrp[fa_] == fb_);                                 // an outstanding write is the writer's
+      if (cr[fa_*NP + fb_] != {CRW{1'b0}}) assert (rdm[fa_][fb_] || wrp[fa_] == fb_);                // an outstanding read is a reader's or the writer's
+    end
+    // ---- T4
+    for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin
+      if (wr_ok[fb_]) assert ({1'b0, wr_ent[fb_*RW +: RW]} < R && st[wr_ent[fb_*RW +: RW]] == S_WR && wrp[wr_ent[fb_*RW +: RW]] == fb_ && wr_gen[fb_*GW +: GW] == gen[wr_ent[fb_*RW +: RW]] &&
+                              wr_lo[fb_*XW +: XW] >= lo[wr_ent[fb_*RW +: RW]] && wr_hi[fb_*XW +: XW] <= hi[wr_ent[fb_*RW +: RW]]);
+      if (rd_ok[fb_]) assert ({1'b0, rd_ent[fb_*RW +: RW]} < R && rd_gen[fb_*GW +: GW] == gen[rd_ent[fb_*RW +: RW]] && rd_lo[fb_*XW +: XW] >= lo[rd_ent[fb_*RW +: RW]] && rd_hi[fb_*XW +: XW] <= hi[rd_ent[fb_*RW +: RW]] &&
+                              ((st[rd_ent[fb_*RW +: RW]] == S_SEAL && rdm[rd_ent[fb_*RW +: RW]][fb_]) || (st[rd_ent[fb_*RW +: RW]] == S_WR && wrp[rd_ent[fb_*RW +: RW]] == fb_)));
+    end
+    // ---- T5
+    f_nr = 0; for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin f_nr = f_nr + rc_ready[fb_]; if (rc_ready[fb_]) assert (rc_valid[fb_] && p_open[fb_]); end
+    assert (f_nr <= 1);
+    if (c_do && c_op == OP_ACQ) begin
+      assert (st[c_x] == S_FREE && p_manage[gq] && c_lo < c_hi && c_hi <= capw);
+      for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) if (st[fa_] != S_FREE) assert (c_hi <= lo[fa_] || hi[fa_] <= c_lo);
+    end
+    if (c_do && c_op == OP_SEAL) begin
+      assert (st[c_x] == S_WR && wrp[c_x] == gq && c_gen == gen[c_x]);
+      for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin assert (cw[c_x*NP + fb_] == {CWW{1'b0}}); assert (!(wr_acc[fb_] && wr_ent[fb_*RW +: RW] == c_x)); end
+    end
+    if (c_do && c_op == OP_REL) assert ((st[c_x] == S_WR || st[c_x] == S_SEAL) && mgr[c_x] == gq && c_gen == gen[c_x]);
+    // ---- T6
+    if (f_pv) for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
+      case (f_st[fa_])
+        S_FREE: begin assert (st[fa_] == (f_acq[fa_] ? S_WR : S_FREE)); assert (gen[fa_] == f_gen[fa_]); end
+        S_WR:   begin assert (st[fa_] == (f_rel[fa_] ? S_RET : f_seal[fa_] ? S_SEAL : S_WR)); assert (gen[fa_] == f_gen[fa_] && lo[fa_] == f_lo[fa_] && hi[fa_] == f_hi[fa_]); end
+        S_SEAL: begin assert (st[fa_] == (f_rel[fa_] ? S_RET : S_SEAL)); assert (gen[fa_] == f_gen[fa_] && lo[fa_] == f_lo[fa_] && hi[fa_] == f_hi[fa_]); end
+        default: begin
+          assert (st[fa_] == (f_zero[fa_] ? S_FREE : S_RET));                                        // never back to WRITING or SEALED
+          assert (gen[fa_] == (f_zero[fa_] ? f_gen[fa_] + 1'b1 : f_gen[fa_]));
+          if (!f_zero[fa_]) assert (lo[fa_] == f_lo[fa_] && hi[fa_] == f_hi[fa_]);
+        end
+      endcase
+    end
+    // ---- T7
+    if (gw_v) begin
+      assert ({1'b0, gw_pos} < wqn[fp] && wqe[fp*WQ + gw_ix] == fe);                                 // where the watched request stands in its port's order
+      assert (st[fe] != S_FREE && gen[fe] == gw_gen && lo[fe] == gw_lo && hi[fe] == gw_hi);
+    end
+    if (gr_v) begin
+      assert ({1'b0, gr_pos} < rqn[fp] && rqe[fp*RQ + gr_ix] == fe);
+      assert (st[fe] != S_FREE && gen[fe] == gr_gen && lo[fe] == gr_lo && hi[fe] == gr_hi);
+    end
+    // ---- T8
+    if (tk_v && !tk_rst && !tk_f[GW]) assert (gen[fe] == tk_gen + tk_f[GW-1:0]);
+    if (tk_v && (TKRESET != 0 || !tk_rst) && tk_f != {(GW+1){1'b0}} && (TKALIAS != 0 || !tk_f[GW])) begin
+      for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin
+        assert (!(wr_ok[fb_] && wr_ent[fb_*RW +: RW] == fe && wr_gen[fb_*GW +: GW] == tk_gen));
+        assert (!(rd_ok[fb_] && rd_ent[fb_*RW +: RW] == fe && rd_gen[fb_*GW +: GW] == tk_gen));
+      end
+      assert (!(c_do && (c_op == OP_SEAL || c_op == OP_REL) && c_x == fe && c_gen == tk_gen));
+    end
+    if (TKRESET != 0 && tk_v && tk_rst) begin                                                        // a token that survived an L1 reset is stale whatever was freed
+      for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) begin
+        assert (!(wr_ok[fb_] && wr_ent[fb_*RW +: RW] == fe && wr_gen[fb_*GW +: GW] == tk_gen));
+        assert (!(rd_ok[fb_] && rd_ent[fb_*RW +: RW] == fe && rd_gen[fb_*GW +: GW] == tk_gen));
+      end
+    end
+    // ---- reachability
+    cover (f_pv && f_st[fe] == S_RET && st[fe] == S_FREE);                                           // a retirement completes
+    cover (f_pv && f_st[fe] == S_RET && st[fe] == S_FREE && gen[fe] == {GW{1'b0}} && f_gen[fe] == {GW{1'b1}});      // the generation wraps
+    cover (st[fe] == S_RET && gw_v);                                                                 // released with a write still outstanding: it stays RETIRING
+    cover (st[fe] == S_RET && gr_v);
+    cover (c_do && c_op == OP_REL && c_x == fe && wr_acc[fp] && wr_ent[fp*RW +: RW] == fe);          // RELEASE in the cycle of a newly accepted write (CT-3)
+    cover (gv && c_op == OP_SEAL && c_code == 4'd13 && c_wsame && !c_wout);                          // SEAL refused BUSY only because of a write accepted in this cycle
+    cover (gv && c_op == OP_SEAL && c_code == 4'd9 && st[c_x] == S_RET);                             // a seal attempted on a RETIRING entry: refused (AQ-8)
+    cover (gv && c_op == OP_ACQ && c_code == 4'd12);                                                 // overlap refused
+    cover (gv && c_op == OP_ACQ && c_code == 4'd14 && st[c_x] == S_RET);                             // the entry itself is still retiring
+    cover (st[fe] == S_RET && !f_zcur[fe] && w_end[fp] && cw[fe*NP + fp] == 1 && gv);                // the last count decrement in the cycle of a control operation (CT-7)
+    cover (f_pv && f_st[fe] == S_WR && st[fe] == S_RET && !p_open[mgr[fe]] && cw[fe*NP + fp] != 0 && mgr[fe] != fp);      // manager flush with another port's write outstanding (FD12)
+    cover (tk_v && tk_f != 0 && st[fe] == S_WR);                                                     // the entry lives again while an old token exists
+  end
+`endif
 endmodule
