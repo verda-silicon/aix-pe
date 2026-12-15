@@ -1,0 +1,4716 @@
+{
+ "note": "The workload sets of PE-1.5 (tools/pe1_5_wl.py): written and committed before any policy comparison and before any run of a set. DV: development-validation (may guide development; no parameter fitted to it). H2: final blind test (evaluated once after the freeze; nothing refitted against it). RV-cal / RV-held: the revisit workloads of stage c (RV-held fixed here before the planner is compared).",
+ "population": "64 x 64; FULL and SPLIT matrix workloads; no synthetic vector client (outside the scheduling model, stated before any result)",
+ "ranges": {
+  "K": [
+   48,
+   64,
+   80,
+   96,
+   112,
+   128
+  ],
+  "M": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "N": [
+   16,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64
+  ],
+  "families": [
+   "fresh",
+   "weight",
+   "act",
+   "irregular",
+   "split",
+   "mixed"
+  ],
+  "per_family": 4,
+  "seeds": {
+   "DV": [
+    15000,
+    615
+   ],
+   "H2": [
+    25000,
+    925
+   ]
+  }
+ },
+ "revisit_classes": {
+  "i": "the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+  "ii": "the distinct weights exceed 512 KiB and fit 1 MiB",
+  "iii": "the distinct weights exceed 1 MiB and fit 2 MiB"
+ },
+ "workloads": {
+  "dv64_01_fresh": {
+   "dma_transfers": 22,
+   "dma_words": 2288,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "9775a495b1de619a274bd17bc1ba611abc0f24c0c747de3ad3be7742a83c1324",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15001,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 11,
+         "k": 96,
+         "m": 4,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 11,
+   "useful_macs": 67584,
+   "what": "64x64: 11 FULL tiles of 4 x 96 x 16, every operand new",
+   "working_set_class": null
+  },
+  "dv64_02_fresh": {
+   "dma_transfers": 24,
+   "dma_words": 1680,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "8a71bf9d9cfcd31e091c3ad0d3f010c306362f4f5893365649c49b8666601b4e",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15002,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": 64,
+         "m": 3,
+         "n": 64,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 147456,
+   "what": "64x64: 12 FULL tiles of 3 x 64 x 64, every operand new",
+   "working_set_class": null
+  },
+  "dv64_03_fresh": {
+   "dma_transfers": 20,
+   "dma_words": 2240,
+   "export": "rows",
+   "family": "fresh",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "2724441cbe194a8bd6777a6ec45935a1868a99101120318ceba4a100acb145b6",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15003,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 10,
+         "k": 96,
+         "m": 8,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 122880,
+   "what": "64x64: 10 FULL tiles of 8 x 96 x 16, every operand new",
+   "working_set_class": null
+  },
+  "dv64_04_fresh": {
+   "dma_transfers": 24,
+   "dma_words": 1920,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "4ca78c77d9b6b928efc241c4e627fa5690a6feaccc327b91c64779e533a1642b",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15004,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": 64,
+         "m": 8,
+         "n": 32,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 196608,
+   "what": "64x64: 12 FULL tiles of 8 x 64 x 32, every operand new",
+   "working_set_class": null
+  },
+  "dv64_05_weight": {
+   "dma_transfers": 10,
+   "dma_words": 416,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "da8336ca973f1615fdd4b63d130daf15fd9f672f3f9ce1536f45ae3964de24f4",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15005,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 80,
+         "m": 3,
+         "n": 64,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 80,
+         "m": 3,
+         "n": 64,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 122880,
+   "what": "64x64: 2 K x N blocks in turn, 4 FULL tiles of 3 x 80 x 64 on each",
+   "working_set_class": null
+  },
+  "dv64_06_weight": {
+   "dma_transfers": 12,
+   "dma_words": 1280,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "5dcb55ef5a5607c67628cee45ca1e71a10edd56b7569a6236a7019b072384e5f",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15006,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 196608,
+   "what": "64x64: 4 K x N blocks in turn, 2 FULL tiles of 8 x 128 x 24 on each",
+   "working_set_class": null
+  },
+  "dv64_07_weight": {
+   "dma_transfers": 12,
+   "dma_words": 832,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "2107d360dfd32b68794d305068ab8a99427ae0452d3ff10645eb8fb315d6dbfa",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15007,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 48,
+         "m": 16,
+         "n": 64,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 48,
+         "m": 16,
+         "n": 64,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 491520,
+   "what": "64x64: 2 K x N blocks in turn, 5 FULL tiles of 16 x 48 x 64 on each",
+   "working_set_class": null
+  },
+  "dv64_08_weight": {
+   "dma_transfers": 9,
+   "dma_words": 408,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "e334c5447a4f2da0800d133a86e8a3004844ddfa3c2b53fdb9b313a1944b0c72",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15008,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 64,
+         "m": 1,
+         "n": 40,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 64,
+         "m": 1,
+         "n": 40,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 64,
+         "m": 1,
+         "n": 40,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 6,
+   "useful_macs": 15360,
+   "what": "64x64: 3 K x N blocks in turn, 2 FULL tiles of 1 x 64 x 40 on each",
+   "working_set_class": null
+  },
+  "dv64_09_act": {
+   "dma_transfers": 11,
+   "dma_words": 2288,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "1318f23380c22dbdfad028b2caef1608884bbec98d3c7b7b8a572576dfd3e887",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15009,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 10,
+         "k": 112,
+         "m": 12,
+         "n": 24,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 322560,
+   "what": "64x64: 10 FULL tiles of 12 x 112 x 24, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "dv64_10_act": {
+   "dma_transfers": 13,
+   "dma_words": 2700,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "d2170b25d506c22e51cc17744f2b46cb731f2bd54c85a4a2c0655cd0e751b27a",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15010,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": 112,
+         "m": 3,
+         "n": 40,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 161280,
+   "what": "64x64: 12 FULL tiles of 3 x 112 x 40, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "dv64_11_act": {
+   "dma_transfers": 9,
+   "dma_words": 1664,
+   "export": "rows",
+   "family": "act",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "48cc957928d07c2cbc6622307b954d714b30b26f8c35c4af2552b36f7d6ac35e",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15011,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": 96,
+         "m": 32,
+         "n": 64,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 1572864,
+   "what": "64x64: 8 FULL tiles of 32 x 96 x 64, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "dv64_12_act": {
+   "dma_transfers": 7,
+   "dma_words": 1536,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "1d50a8c83a486fcb03b9e2fd1262bc13db37afcf0b041eba5daa2638429ee330",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15012,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 112,
+         "m": 48,
+         "n": 32,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 6,
+   "useful_macs": 1032192,
+   "what": "64x64: 6 FULL tiles of 48 x 112 x 32, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "dv64_13_irregular": {
+   "dma_transfers": 22,
+   "dma_words": 3088,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "dd428daf9809a9a1939735c90c3a1365a5365bcb3ef60f61d9741b913b410776",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15013,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 11,
+         "k": [
+          64,
+          128
+         ],
+         "m": [
+          1,
+          32
+         ],
+         "n": [
+          16,
+          64
+         ],
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 11,
+   "useful_macs": 853378,
+   "what": "64x64: 11 FULL tiles of shapes drawn per tile (M 1 to 32, K 64 to 128, N 16 to 64), weight",
+   "working_set_class": null
+  },
+  "dv64_14_irregular": {
+   "dma_transfers": 18,
+   "dma_words": 2868,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "8f40876454868d79175bcf9b42c3f1eda99575dc694eaed90b3e6ffbab1c04ab",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15014,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 9,
+         "k": [
+          32,
+          128
+         ],
+         "m": [
+          1,
+          64
+         ],
+         "n": [
+          32,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 1524646,
+   "what": "64x64: 9 FULL tiles of shapes drawn per tile (M 1 to 64, K 32 to 128, N 32 to 64), fresh",
+   "working_set_class": null
+  },
+  "dv64_15_irregular": {
+   "dma_transfers": 16,
+   "dma_words": 2100,
+   "export": "rows",
+   "family": "irregular",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "bec708fe29d2ec75cb439d1e2fa526cd424c72d6f91a7bc0155210d6b7841035",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15015,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": [
+          64,
+          128
+         ],
+         "m": [
+          1,
+          32
+         ],
+         "n": [
+          16,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 459656,
+   "what": "64x64: 8 FULL tiles of shapes drawn per tile (M 1 to 32, K 64 to 128, N 16 to 64), fresh",
+   "working_set_class": null
+  },
+  "dv64_16_irregular": {
+   "dma_transfers": 24,
+   "dma_words": 2904,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "a863d46f59dc28129e1f5bd564cab6258637aa112a5ccdc60a61262ad92091fe",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15016,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": [
+          48,
+          128
+         ],
+         "m": [
+          1,
+          32
+         ],
+         "n": [
+          24,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 671563,
+   "what": "64x64: 12 FULL tiles of shapes drawn per tile (M 1 to 32, K 48 to 128, N 24 to 64), fresh",
+   "working_set_class": null
+  },
+  "dv64_17_split": {
+   "dma_transfers": 16,
+   "dma_words": 672,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "5c6ea521ebd80992475ac0d141892a6cc07e56718d94115c1de5b9cd43f6492b",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15017,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 7,
+         "k": 112,
+         "m": 4,
+         "n": 16,
+         "res": "weight"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 7,
+         "k": 112,
+         "m": 4,
+         "n": 16,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 14,
+   "useful_macs": 100352,
+   "what": "64x64: SPLIT, 7 tiles of 4 x 112 x 16 per partition, weight",
+   "working_set_class": null
+  },
+  "dv64_18_split": {
+   "dma_transfers": 12,
+   "dma_words": 480,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "24879768b7f269f4e5e99f3a8ca83b6ff65430eb37d4bd63619388c35b623750",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15018,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 4,
+         "n": 16,
+         "res": "weight"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 4,
+         "n": 16,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 51200,
+   "what": "64x64: SPLIT, 5 tiles of 4 x 80 x 16 per partition, weight",
+   "working_set_class": null
+  },
+  "dv64_19_split": {
+   "dma_transfers": 20,
+   "dma_words": 2000,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "2dc2cb0c4f58e78c61a8d910acb07870d0c1dbca4b23bf799c65b31cdf18e166",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15019,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 96,
+         "m": 2,
+         "n": 16,
+         "res": "fresh"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 96,
+         "m": 2,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 30720,
+   "what": "64x64: SPLIT, 5 tiles of 2 x 96 x 16 per partition, fresh",
+   "working_set_class": null
+  },
+  "dv64_20_split": {
+   "dma_transfers": 12,
+   "dma_words": 1088,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "1186bfbc0dbc9844bcd03bfa2ffb80e9bca4362a38da67c03bd75df67ed8bc2e",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15020,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 112,
+         "m": 16,
+         "n": 24,
+         "res": "weight"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 112,
+         "m": 16,
+         "n": 24,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 430080,
+   "what": "64x64: SPLIT, 5 tiles of 16 x 112 x 24 per partition, weight",
+   "working_set_class": null
+  },
+  "dv64_21_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 1812,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "a39c34ef876c539a97f32088f9ad1d1fbbb80963da1de60a016eec124777e38f",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15021,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 6,
+         "n": 16,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 32,
+         "n": 16,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 3,
+         "n": 16,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 188928,
+   "what": "64x64: three groups in turn: 6 x 96 x 16 fresh, 32 x 96 x 16 resident K x N, 3 x 96 x 16 resident M x K",
+   "working_set_class": null
+  },
+  "dv64_22_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 1916,
+   "export": "rows",
+   "family": "mixed",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "1fb574282b38b3a01c7fb4ad9cc5b0e6f584977c6999aef2caff937496f628df",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15022,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": [
+          0,
+          100
+         ],
+         "count": 3,
+         "k": 112,
+         "m": 4,
+         "n": 24,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 24,
+         "n": 24,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 3,
+         "n": 24,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 249984,
+   "what": "64x64: three groups in turn: 4 x 112 x 24 fresh (released 0 to 100 cycles apart), 24 x 112 x 24 resident K x N, 3 x 112 x 24 resident M x K",
+   "working_set_class": null
+  },
+  "dv64_23_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 820,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "e8836d0f52912fd74fbd87028548986a99ec780e772b3274d10de9a845129a54",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15023,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": [
+          0,
+          200
+         ],
+         "count": 3,
+         "k": 48,
+         "m": 6,
+         "n": 56,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 48,
+         "m": 1,
+         "n": 56,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 48,
+         "m": 16,
+         "n": 56,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 185472,
+   "what": "64x64: three groups in turn: 6 x 48 x 56 fresh (released 0 to 200 cycles apart), 1 x 48 x 56 resident K x N, 16 x 48 x 56 resident M x K",
+   "working_set_class": null
+  },
+  "dv64_24_mixed": {
+   "dma_transfers": 22,
+   "dma_words": 3236,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "DV",
+   "sha256": "1c16a97f2122b75783b71160395899272d682e360c9558f814e2536fa3a7fa9b",
+   "specification": {
+    "kind": "gauss",
+    "seed": 15024,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 64,
+         "n": 32,
+         "res": "fresh"
+        }
+       ]
+      }
+     },
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 8,
+         "n": 32,
+         "res": "fresh"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 8,
+         "n": 32,
+         "res": "fresh"
+        }
+       ]
+      }
+     },
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 112,
+         "m": 3,
+         "n": 32,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 892416,
+   "what": "64x64: FULL (64 x 112 x 32, fresh), SPLIT (8 x 112 x 32), FULL (3 x 112 x 32, resident K x N): three tiles each",
+   "working_set_class": null
+  },
+  "h264_01_fresh": {
+   "dma_transfers": 16,
+   "dma_words": 832,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "65fc446da41a71a9cfbdf5bd16e1bf152db4a1940a29b2474f398d7f15c798ca",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25001,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": 48,
+         "m": 2,
+         "n": 64,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 49152,
+   "what": "64x64: 8 FULL tiles of 2 x 48 x 64, every operand new",
+   "working_set_class": null
+  },
+  "h264_02_fresh": {
+   "dma_transfers": 14,
+   "dma_words": 3136,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "29ea9e978a273690c293edbd3b437537fd1e44dca5556416375003d5cdc2a78c",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25002,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 7,
+         "k": 96,
+         "m": 64,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 7,
+   "useful_macs": 688128,
+   "what": "64x64: 7 FULL tiles of 64 x 96 x 16, every operand new",
+   "working_set_class": null
+  },
+  "h264_03_fresh": {
+   "dma_transfers": 18,
+   "dma_words": 2016,
+   "export": "tiles",
+   "family": "fresh",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "66b29e0f38432132b4baa02fb91af6bae3724d412ad292611afc5ae189c21c06",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25003,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 9,
+         "k": 48,
+         "m": 32,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 221184,
+   "what": "64x64: 9 FULL tiles of 32 x 48 x 16, every operand new",
+   "working_set_class": null
+  },
+  "h264_04_fresh": {
+   "dma_transfers": 20,
+   "dma_words": 1960,
+   "export": "rows",
+   "family": "fresh",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "7617207cbe54f9d4a6b8058a3febe47fc7b759ec8d4fd4b54a61e21c37a1e08d",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25004,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 10,
+         "k": 96,
+         "m": 1,
+         "n": 40,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 10,
+   "useful_macs": 38400,
+   "what": "64x64: 10 FULL tiles of 1 x 96 x 40, every operand new",
+   "working_set_class": null
+  },
+  "h264_05_weight": {
+   "dma_transfers": 4,
+   "dma_words": 832,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "7227d7778142216b704137929d2481d8eccfb31a92ebde536d3dbecadfcc95c3",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25005,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 128,
+         "m": 48,
+         "n": 40,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 3,
+   "useful_macs": 737280,
+   "what": "64x64: 1 K x N blocks in turn, 3 FULL tiles of 48 x 128 x 40 on each",
+   "working_set_class": null
+  },
+  "h264_06_weight": {
+   "dma_transfers": 15,
+   "dma_words": 3360,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "cde2a1f0cbd53f997caef3232bd4b93961cd1aca6bb622e64636bdd2a0f8b531",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25006,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 48,
+         "m": 64,
+         "n": 56,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 48,
+         "m": 64,
+         "n": 56,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 48,
+         "m": 64,
+         "n": 56,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 2064384,
+   "what": "64x64: 3 K x N blocks in turn, 4 FULL tiles of 64 x 48 x 56 on each",
+   "working_set_class": null
+  },
+  "h264_07_weight": {
+   "dma_transfers": 24,
+   "dma_words": 720,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "a6d28d7243111a373923f8ff4bad4c81f85142d779a76360f030dd86c68a4929",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25007,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 1,
+         "n": 32,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 1,
+         "n": 32,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 1,
+         "n": 32,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 5,
+         "k": 80,
+         "m": 1,
+         "n": 32,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 20,
+   "useful_macs": 51200,
+   "what": "64x64: 4 K x N blocks in turn, 5 FULL tiles of 1 x 80 x 32 on each",
+   "working_set_class": null
+  },
+  "h264_08_weight": {
+   "dma_transfers": 3,
+   "dma_words": 320,
+   "export": "tiles",
+   "family": "weight",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "0c9eaa95a43b0d093de0a6eeca72e479f8b362766d7e98dc3a5ad6fe13231e3a",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25008,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 2,
+         "k": 64,
+         "m": 24,
+         "n": 56,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 2,
+   "useful_macs": 172032,
+   "what": "64x64: 1 K x N blocks in turn, 2 FULL tiles of 24 x 64 x 56 on each",
+   "working_set_class": null
+  },
+  "h264_09_act": {
+   "dma_transfers": 10,
+   "dma_words": 1444,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "43fbc4102112a518bff76169aeec538754042359ed3bffad7aac39bea4c7893f",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25009,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 9,
+         "k": 80,
+         "m": 1,
+         "n": 56,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 40320,
+   "what": "64x64: 9 FULL tiles of 1 x 80 x 56, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "h264_10_act": {
+   "dma_transfers": 9,
+   "dma_words": 2064,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "699a50fa694327acd259a975cc27a89858ec32d82fda7f5993458b363b2262a4",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25010,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": 128,
+         "m": 4,
+         "n": 64,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 262144,
+   "what": "64x64: 8 FULL tiles of 4 x 128 x 64, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "h264_11_act": {
+   "dma_transfers": 7,
+   "dma_words": 976,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "04e32db177a10b48ea2f499032b0e0b4db10ce117360e57596d5b3e307a5d348",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25011,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 80,
+         "m": 4,
+         "n": 32,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 6,
+   "useful_macs": 61440,
+   "what": "64x64: 6 FULL tiles of 4 x 80 x 32, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "h264_12_act": {
+   "dma_transfers": 8,
+   "dma_words": 1312,
+   "export": "tiles",
+   "family": "act",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "f73180fc06c5d25ec3a09358e91bd39f3c215aad22a49ba34825f6e6ec08de14",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25012,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 7,
+         "k": 80,
+         "m": 48,
+         "n": 48,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 7,
+   "useful_macs": 1290240,
+   "what": "64x64: 7 FULL tiles of 48 x 80 x 48, the M x K operand resident, a new K x N operand per tile",
+   "working_set_class": null
+  },
+  "h264_13_irregular": {
+   "dma_transfers": 24,
+   "dma_words": 3292,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "05ae5a56ee32708448fae5a8546fd2830012496010bf63e4ca80079d039a059c",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25013,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": [
+          32,
+          128
+         ],
+         "m": [
+          1,
+          64
+         ],
+         "n": [
+          16,
+          64
+         ],
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 1162077,
+   "what": "64x64: 12 FULL tiles of shapes drawn per tile (M 1 to 64, K 32 to 128, N 16 to 64), weight",
+   "working_set_class": null
+  },
+  "h264_14_irregular": {
+   "dma_transfers": 24,
+   "dma_words": 2320,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "4e5913836b8011275f189d8e4e2956fbeae5e7cd9c85ac13b5f2b9e8a6a4dba3",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25014,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 12,
+         "k": [
+          32,
+          128
+         ],
+         "m": [
+          1,
+          8
+         ],
+         "n": [
+          16,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 180181,
+   "what": "64x64: 12 FULL tiles of shapes drawn per tile (M 1 to 8, K 32 to 128, N 16 to 64), fresh",
+   "working_set_class": null
+  },
+  "h264_15_irregular": {
+   "dma_transfers": 16,
+   "dma_words": 2132,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "d94423a282e3308135d5df949627d4c856eaa978a259181e77360a4b28346075",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25015,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": [
+          32,
+          128
+         ],
+         "m": [
+          1,
+          64
+         ],
+         "n": [
+          32,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 800348,
+   "what": "64x64: 8 FULL tiles of shapes drawn per tile (M 1 to 64, K 32 to 128, N 32 to 64), fresh",
+   "working_set_class": null
+  },
+  "h264_16_irregular": {
+   "dma_transfers": 16,
+   "dma_words": 1472,
+   "export": "tiles",
+   "family": "irregular",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "6f46ea4651dff65f235475bef326a8efe33bf5eff4e5cee319865f9de53ccc41",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25016,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": [
+          32,
+          128
+         ],
+         "m": [
+          1,
+          8
+         ],
+         "n": [
+          24,
+          64
+         ],
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 134382,
+   "what": "64x64: 8 FULL tiles of shapes drawn per tile (M 1 to 8, K 32 to 128, N 24 to 64), fresh",
+   "working_set_class": null
+  },
+  "h264_17_split": {
+   "dma_transfers": 18,
+   "dma_words": 512,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "877df2d55f471b2bbb6a374201744b6f72cf5b31ccb7fd2e7fb7bd2d1512a549",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25017,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": 96,
+         "m": 2,
+         "n": 32,
+         "res": "weight"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 8,
+         "k": 96,
+         "m": 2,
+         "n": 32,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 16,
+   "useful_macs": 98304,
+   "what": "64x64: SPLIT, 8 tiles of 2 x 96 x 32 per partition, weight",
+   "working_set_class": null
+  },
+  "h264_18_split": {
+   "dma_transfers": 24,
+   "dma_words": 3456,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "32c54fe4a184466858c0a5856da3067094ece876843414661b0945490dd16db7",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25018,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 112,
+         "m": 16,
+         "n": 16,
+         "res": "fresh"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 112,
+         "m": 16,
+         "n": 16,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 344064,
+   "what": "64x64: SPLIT, 6 tiles of 16 x 112 x 16 per partition, fresh",
+   "working_set_class": null
+  },
+  "h264_19_split": {
+   "dma_transfers": 10,
+   "dma_words": 768,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "4f383fe547eac1cf04ee586c4b55e20572a846b604606277d94685bf3fed084d",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25019,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 4,
+         "k": 128,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 8,
+   "useful_macs": 196608,
+   "what": "64x64: SPLIT, 4 tiles of 8 x 128 x 24 per partition, weight",
+   "working_set_class": null
+  },
+  "h264_20_split": {
+   "dma_transfers": 24,
+   "dma_words": 1632,
+   "export": "tiles",
+   "family": "split",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "34ca051faf2bfeec9b3dce1b7a1489ed4b8224bd34c60bb385bbd09ee090aa16",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25020,
+    "segs": [
+     {
+      "full": 0,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 64,
+         "m": 2,
+         "n": 32,
+         "res": "fresh"
+        }
+       ],
+       "1": [
+        {
+         "arr": 0,
+         "count": 6,
+         "k": 64,
+         "m": 2,
+         "n": 32,
+         "res": "fresh"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 12,
+   "useful_macs": 49152,
+   "what": "64x64: SPLIT, 6 tiles of 2 x 64 x 32 per partition, fresh",
+   "working_set_class": null
+  },
+  "h264_21_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 1592,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "3ff5496d8fbc5404645c8f113282efed82157c272ebbdc4f44f1e17ff5285d47",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25021,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 12,
+         "n": 16,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 6,
+         "n": 16,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 96,
+         "m": 8,
+         "n": 16,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 119808,
+   "what": "64x64: three groups in turn: 12 x 96 x 16 fresh, 6 x 96 x 16 resident K x N, 8 x 96 x 16 resident M x K",
+   "working_set_class": null
+  },
+  "h264_22_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 1944,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "ae24f0ef5e44d623f8be5791651638b42842b3c9c4b91c8ceb7db4d65f08ff79",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25022,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 80,
+         "m": 4,
+         "n": 16,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 80,
+         "m": 64,
+         "n": 16,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 80,
+         "m": 2,
+         "n": 16,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 268800,
+   "what": "64x64: three groups in turn: 4 x 80 x 16 fresh, 64 x 80 x 16 resident K x N, 2 x 80 x 16 resident M x K",
+   "working_set_class": null
+  },
+  "h264_23_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 844,
+   "export": "tiles",
+   "family": "mixed",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "15c123fac0dbbd48ccdf60aaca3a7fe95c1aac73cdd8b9e3da4741de756afd9f",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25023,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": [
+          0,
+          100
+         ],
+         "count": 3,
+         "k": 48,
+         "m": 6,
+         "n": 24,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 48,
+         "m": 8,
+         "n": 24,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 48,
+         "m": 1,
+         "n": 24,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 51840,
+   "what": "64x64: three groups in turn: 6 x 48 x 24 fresh (released 0 to 100 cycles apart), 8 x 48 x 24 resident K x N, 1 x 48 x 24 resident M x K",
+   "working_set_class": null
+  },
+  "h264_24_mixed": {
+   "dma_transfers": 14,
+   "dma_words": 1992,
+   "export": "rows",
+   "family": "mixed",
+   "proxy": null,
+   "set": "H2",
+   "sha256": "821f76dcb677308aaf42ae7a0eb9546c75e5f517a4918a9686537d901d67b4a2",
+   "specification": {
+    "kind": "gauss",
+    "seed": 25024,
+    "segs": [
+     {
+      "full": 1,
+      "parts": {
+       "0": [
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 128,
+         "m": 4,
+         "n": 32,
+         "res": "fresh"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 128,
+         "m": 12,
+         "n": 32,
+         "res": "weight"
+        },
+        {
+         "arr": 0,
+         "count": 3,
+         "k": 128,
+         "m": 2,
+         "n": 32,
+         "res": "act"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "tiles": 9,
+   "useful_macs": 221184,
+   "what": "64x64: three groups in turn: 4 x 128 x 32 fresh, 12 x 128 x 32 resident K x N, 2 x 128 x 32 resident M x K",
+   "working_set_class": null
+  },
+  "rv_i_grouped_g12_m4": {
+   "dma_transfers": 96,
+   "dma_words": 13056,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-cal",
+   "sha256": "7b0bc02de4a73410c904d5131765d9a33cee504f1dc67bf8061591732e334814",
+   "specification": {
+    "groups": 12,
+    "seed": 35002,
+    "visits": [
+     1,
+     0,
+     5,
+     3,
+     2,
+     3,
+     0,
+     1,
+     0,
+     1,
+     2,
+     7,
+     0,
+     9,
+     0,
+     3,
+     4,
+     0,
+     4,
+     5,
+     0,
+     2,
+     1,
+     4,
+     0,
+     2,
+     0,
+     2,
+     8,
+     0,
+     4,
+     0,
+     4,
+     3,
+     4,
+     2,
+     9,
+     0,
+     1,
+     0,
+     1,
+     2,
+     0,
+     10,
+     1,
+     2,
+     10,
+     0
+    ]
+   },
+   "tiles": 48,
+   "useful_macs": 1572864,
+   "what": "64x64 PROXY of grouped weights: 12 K x N blocks of 128 x 64, 48 visits (drawn with a skew), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rv_i_layered_g20_m16": {
+   "dma_transfers": 120,
+   "dma_words": 19200,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-cal",
+   "sha256": "cead6da51ca285a5cbbfcd808c008ea7e63638af434343517a6927965032e4c3",
+   "specification": {
+    "groups": 20,
+    "seed": 35003,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "tiles": 60,
+   "useful_macs": 7864320,
+   "what": "64x64 PROXY of layered weights: 20 K x N blocks of 128 x 64, 60 visits (passes over all blocks in order), 1 tile(s) of 16 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rv_i_layered_g8_m8": {
+   "dma_transfers": 96,
+   "dma_words": 10240,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-cal",
+   "sha256": "dd69a880d549343f9d4fd6b1257a59ae43374190236b95624c85177217e9bcee",
+   "specification": {
+    "groups": 8,
+    "seed": 35001,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "tiles": 64,
+   "useful_macs": 4194304,
+   "what": "64x64 PROXY of layered weights: 8 K x N blocks of 128 x 64, 32 visits (passes over all blocks in order), 2 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rv_ii_grouped_g36_m4": {
+   "dma_transfers": 330,
+   "dma_words": 31680,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-cal",
+   "sha256": "25992c9f0a429fbf55934c185bb8a1faeb868565ad96fb6e5adf3a69d580391f",
+   "specification": {
+    "groups": 36,
+    "seed": 35006,
+    "visits": [
+     15,
+     0,
+     4,
+     0,
+     26,
+     24,
+     10,
+     13,
+     0,
+     7,
+     2,
+     33,
+     14,
+     17,
+     31,
+     0,
+     19,
+     11,
+     1,
+     14,
+     3,
+     0,
+     27,
+     35,
+     4,
+     0,
+     10,
+     14,
+     1,
+     0,
+     1,
+     5,
+     24,
+     1,
+     2,
+     1,
+     0,
+     4,
+     1,
+     10,
+     30,
+     23,
+     0,
+     15,
+     2,
+     12,
+     2,
+     4,
+     1,
+     17,
+     1,
+     0,
+     5,
+     2,
+     0,
+     1,
+     30,
+     4,
+     10,
+     1,
+     0,
+     3,
+     10,
+     6,
+     11,
+     6,
+     0,
+     11,
+     0,
+     11,
+     5,
+     0,
+     3,
+     14,
+     12,
+     0,
+     3,
+     4,
+     33,
+     0,
+     19,
+     1,
+     0,
+     30,
+     0,
+     3,
+     0,
+     4,
+     11,
+     0,
+     1,
+     3,
+     35,
+     20,
+     7,
+     0,
+     25,
+     0,
+     35,
+     22,
+     7,
+     0,
+     5,
+     2,
+     8,
+     25,
+     0,
+     13,
+     19,
+     13
+    ]
+   },
+   "tiles": 220,
+   "useful_macs": 7208960,
+   "what": "64x64 PROXY of grouped weights: 36 K x N blocks of 128 x 64, 110 visits (drawn with a skew), 2 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rv_ii_grouped_g44_m8": {
+   "dma_transfers": 260,
+   "dma_words": 37440,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-cal",
+   "sha256": "6e45370b489ff5705433ab8f3ecde5165abd736c26b8e2c38587c051ad12c1be",
+   "specification": {
+    "groups": 44,
+    "seed": 35005,
+    "visits": [
+     13,
+     23,
+     0,
+     3,
+     6,
+     25,
+     21,
+     13,
+     4,
+     0,
+     14,
+     1,
+     0,
+     1,
+     0,
+     1,
+     3,
+     0,
+     5,
+     10,
+     12,
+     35,
+     10,
+     0,
+     29,
+     2,
+     0,
+     1,
+     14,
+     4,
+     10,
+     27,
+     2,
+     12,
+     17,
+     12,
+     0,
+     35,
+     8,
+     5,
+     29,
+     0,
+     2,
+     28,
+     0,
+     2,
+     19,
+     0,
+     5,
+     26,
+     10,
+     1,
+     0,
+     18,
+     14,
+     0,
+     36,
+     2,
+     27,
+     0,
+     13,
+     18,
+     3,
+     8,
+     2,
+     36,
+     0,
+     1,
+     38,
+     4,
+     7,
+     1,
+     3,
+     8,
+     7,
+     0,
+     32,
+     15,
+     1,
+     0,
+     17,
+     1,
+     4,
+     0,
+     1,
+     5,
+     7,
+     0,
+     33,
+     7,
+     21,
+     3,
+     0,
+     1,
+     5,
+     0,
+     1,
+     4,
+     42,
+     6,
+     1,
+     7,
+     3,
+     16,
+     1,
+     15,
+     1,
+     28,
+     1,
+     5,
+     0,
+     1,
+     23,
+     26,
+     39,
+     0,
+     6,
+     2,
+     15,
+     31,
+     12,
+     14,
+     34,
+     21,
+     2,
+     28,
+     0,
+     24,
+     1,
+     0
+    ]
+   },
+   "tiles": 130,
+   "useful_macs": 8519680,
+   "what": "64x64 PROXY of grouped weights: 44 K x N blocks of 128 x 64, 130 visits (drawn with a skew), 1 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rv_ii_layered_g36_m4": {
+   "dma_transfers": 216,
+   "dma_words": 29376,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-cal",
+   "sha256": "2883244de10a78e97392356f57cc12812888881ecbc136efbc227f43868085d9",
+   "specification": {
+    "groups": 36,
+    "seed": 35004,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   "tiles": 108,
+   "useful_macs": 3538944,
+   "what": "64x64 PROXY of layered weights: 36 K x N blocks of 128 x 64, 108 visits (passes over all blocks in order), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rv_iii_grouped_g84_m4": {
+   "dma_transfers": 500,
+   "dma_words": 68000,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-cal",
+   "sha256": "9ee40983fe1a0ca4edd1b55dda0aec9b2e5b71e641b45c95ed2ae212f2a6138e",
+   "specification": {
+    "groups": 84,
+    "seed": 35008,
+    "visits": [
+     0,
+     8,
+     76,
+     80,
+     1,
+     0,
+     16,
+     15,
+     10,
+     51,
+     25,
+     0,
+     16,
+     60,
+     0,
+     54,
+     0,
+     34,
+     31,
+     1,
+     22,
+     20,
+     44,
+     0,
+     1,
+     45,
+     1,
+     71,
+     0,
+     8,
+     0,
+     45,
+     38,
+     0,
+     9,
+     20,
+     1,
+     76,
+     67,
+     0,
+     45,
+     3,
+     35,
+     14,
+     65,
+     1,
+     14,
+     1,
+     10,
+     2,
+     18,
+     1,
+     3,
+     19,
+     62,
+     71,
+     4,
+     3,
+     0,
+     1,
+     25,
+     0,
+     26,
+     0,
+     2,
+     0,
+     6,
+     12,
+     1,
+     11,
+     0,
+     8,
+     4,
+     5,
+     10,
+     18,
+     0,
+     33,
+     63,
+     22,
+     28,
+     1,
+     8,
+     18,
+     29,
+     0,
+     3,
+     5,
+     4,
+     12,
+     0,
+     32,
+     0,
+     19,
+     55,
+     1,
+     2,
+     1,
+     2,
+     0,
+     3,
+     0,
+     1,
+     8,
+     48,
+     2,
+     8,
+     35,
+     6,
+     17,
+     71,
+     0,
+     59,
+     8,
+     4,
+     15,
+     8,
+     2,
+     5,
+     64,
+     34,
+     3,
+     45,
+     16,
+     0,
+     25,
+     2,
+     35,
+     49,
+     0,
+     6,
+     0,
+     3,
+     58,
+     0,
+     5,
+     0,
+     9,
+     2,
+     1,
+     35,
+     13,
+     3,
+     25,
+     20,
+     2,
+     6,
+     1,
+     0,
+     3,
+     7,
+     58,
+     3,
+     0,
+     11,
+     13,
+     19,
+     2,
+     3,
+     2,
+     1,
+     0,
+     1,
+     3,
+     16,
+     3,
+     0,
+     1,
+     24,
+     3,
+     7,
+     3,
+     1,
+     15,
+     3,
+     4,
+     1,
+     14,
+     7,
+     37,
+     12,
+     17,
+     9,
+     0,
+     1,
+     2,
+     21,
+     8,
+     48,
+     25,
+     63,
+     6,
+     50,
+     0,
+     11,
+     55,
+     6,
+     0,
+     2,
+     20,
+     0,
+     38,
+     1,
+     7,
+     6,
+     4,
+     75,
+     2,
+     1,
+     0,
+     11,
+     2,
+     0,
+     8,
+     9,
+     6,
+     0,
+     2,
+     29,
+     5,
+     0,
+     42,
+     1,
+     8,
+     47,
+     8,
+     19,
+     2,
+     17,
+     6,
+     40,
+     0,
+     50,
+     3,
+     0,
+     3,
+     2,
+     1,
+     0,
+     1,
+     0,
+     8,
+     0,
+     12,
+     0,
+     1,
+     53,
+     2,
+     3,
+     5
+    ]
+   },
+   "tiles": 250,
+   "useful_macs": 8192000,
+   "what": "64x64 PROXY of grouped weights: 84 K x N blocks of 128 x 64, 250 visits (drawn with a skew), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  },
+  "rv_iii_layered_g72_m4": {
+   "dma_transfers": 432,
+   "dma_words": 58752,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-cal",
+   "sha256": "c89ee6077f7bfca2eac1f87f13bb70405db929856a5ad7153202a3c21094519e",
+   "specification": {
+    "groups": 72,
+    "seed": 35007,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71
+    ]
+   },
+   "tiles": 216,
+   "useful_macs": 7077888,
+   "what": "64x64 PROXY of layered weights: 72 K x N blocks of 128 x 64, 216 visits (passes over all blocks in order), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  },
+  "rvh_i_grouped_g16_m8": {
+   "dma_transfers": 180,
+   "dma_words": 19200,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-held",
+   "sha256": "01d77608382d59198d06411c3526c7cdf9290433ebb0a66813868955c991d94b",
+   "specification": {
+    "groups": 16,
+    "seed": 45002,
+    "visits": [
+     1,
+     0,
+     1,
+     0,
+     3,
+     7,
+     5,
+     6,
+     1,
+     0,
+     14,
+     3,
+     0,
+     15,
+     5,
+     0,
+     1,
+     0,
+     1,
+     3,
+     0,
+     1,
+     13,
+     0,
+     11,
+     2,
+     0,
+     7,
+     0,
+     14,
+     0,
+     15,
+     0,
+     4,
+     2,
+     8,
+     12,
+     0,
+     1,
+     0,
+     1,
+     5,
+     7,
+     10,
+     0,
+     1,
+     2,
+     15,
+     0,
+     9,
+     2,
+     3,
+     0,
+     4,
+     8,
+     2,
+     0,
+     1,
+     0,
+     3
+    ]
+   },
+   "tiles": 120,
+   "useful_macs": 7864320,
+   "what": "64x64 PROXY of grouped weights: 16 K x N blocks of 128 x 64, 60 visits (drawn with a skew), 2 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rvh_i_layered_g10_m4": {
+   "dma_transfers": 80,
+   "dma_words": 10880,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "e24665795e086c792f3efd6517672ad3997e15be542798770e8a4d66b72b0898",
+   "specification": {
+    "groups": 10,
+    "seed": 45001,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "tiles": 40,
+   "useful_macs": 1310720,
+   "what": "64x64 PROXY of layered weights: 10 K x N blocks of 128 x 64, 40 visits (passes over all blocks in order), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rvh_i_layered_g6_m16": {
+   "dma_transfers": 108,
+   "dma_words": 13824,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "411cdecc425916ec8e59b32b841651d3e4621a6aba3ff8cd6f207d7dd8661cd2",
+   "specification": {
+    "groups": 6,
+    "seed": 45003,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "tiles": 72,
+   "useful_macs": 9437184,
+   "what": "64x64 PROXY of layered weights: 6 K x N blocks of 128 x 64, 36 visits (passes over all blocks in order), 2 tile(s) of 16 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed the L0's operand region (64 KiB as the imported planner uses it) and fit an L1 of 512 KiB",
+   "working_set_class": "i"
+  },
+  "rvh_ii_grouped_g40_m4": {
+   "dma_transfers": 240,
+   "dma_words": 32640,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-held",
+   "sha256": "b874c2fb9604fb50cfeeea672ffb89d615a92e24c63fb5b889eec52dbd31f86c",
+   "specification": {
+    "groups": 40,
+    "seed": 45005,
+    "visits": [
+     4,
+     26,
+     0,
+     7,
+     0,
+     2,
+     12,
+     11,
+     17,
+     12,
+     0,
+     19,
+     0,
+     5,
+     1,
+     0,
+     6,
+     0,
+     14,
+     2,
+     1,
+     0,
+     33,
+     29,
+     0,
+     14,
+     27,
+     0,
+     32,
+     10,
+     0,
+     16,
+     1,
+     25,
+     1,
+     0,
+     3,
+     0,
+     10,
+     5,
+     17,
+     0,
+     18,
+     3,
+     14,
+     0,
+     25,
+     6,
+     34,
+     4,
+     1,
+     0,
+     8,
+     0,
+     20,
+     0,
+     4,
+     0,
+     2,
+     1,
+     7,
+     12,
+     0,
+     7,
+     35,
+     1,
+     0,
+     11,
+     9,
+     1,
+     29,
+     34,
+     0,
+     27,
+     30,
+     25,
+     5,
+     0,
+     17,
+     1,
+     11,
+     2,
+     35,
+     21,
+     17,
+     1,
+     7,
+     0,
+     16,
+     36,
+     0,
+     25,
+     1,
+     0,
+     5,
+     8,
+     38,
+     7,
+     6,
+     1,
+     15,
+     0,
+     4,
+     5,
+     0,
+     2,
+     0,
+     15,
+     1,
+     21,
+     0,
+     15,
+     7,
+     8,
+     5,
+     12,
+     1,
+     38,
+     10,
+     3
+    ]
+   },
+   "tiles": 120,
+   "useful_macs": 3932160,
+   "what": "64x64 PROXY of grouped weights: 40 K x N blocks of 128 x 64, 120 visits (drawn with a skew), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rvh_ii_layered_g40_m8": {
+   "dma_transfers": 240,
+   "dma_words": 34560,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "13132bba6348db297aa9e7f6c015f75b691bea82108e388f1fc25fcaa0c5ca04",
+   "specification": {
+    "groups": 40,
+    "seed": 45004,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   "tiles": 120,
+   "useful_macs": 7864320,
+   "what": "64x64 PROXY of layered weights: 40 K x N blocks of 128 x 64, 120 visits (passes over all blocks in order), 1 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rvh_ii_layered_g48_m4": {
+   "dma_transfers": 288,
+   "dma_words": 27648,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "860bdfaeb59480ff871246941f601549bbef7b7a9dda32ca393645b9ab9ec079",
+   "specification": {
+    "groups": 48,
+    "seed": 45006,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   },
+   "tiles": 192,
+   "useful_macs": 6291456,
+   "what": "64x64 PROXY of layered weights: 48 K x N blocks of 128 x 64, 96 visits (passes over all blocks in order), 2 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 512 KiB and fit 1 MiB",
+   "working_set_class": "ii"
+  },
+  "rvh_iii_grouped_g72_m16": {
+   "dma_transfers": 400,
+   "dma_words": 64000,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-held",
+   "sha256": "00e7bc74f18c49262561832457a873f32ef93fea2505d1255d917e940c49cd14",
+   "specification": {
+    "groups": 72,
+    "seed": 45009,
+    "visits": [
+     1,
+     17,
+     1,
+     6,
+     4,
+     34,
+     11,
+     6,
+     1,
+     9,
+     0,
+     2,
+     3,
+     0,
+     5,
+     25,
+     51,
+     43,
+     0,
+     1,
+     17,
+     10,
+     40,
+     69,
+     0,
+     3,
+     1,
+     17,
+     23,
+     4,
+     0,
+     3,
+     18,
+     58,
+     0,
+     27,
+     1,
+     0,
+     2,
+     1,
+     51,
+     0,
+     3,
+     1,
+     61,
+     7,
+     45,
+     24,
+     69,
+     26,
+     25,
+     0,
+     36,
+     4,
+     1,
+     53,
+     0,
+     49,
+     44,
+     0,
+     13,
+     0,
+     4,
+     8,
+     6,
+     65,
+     6,
+     7,
+     1,
+     12,
+     6,
+     17,
+     0,
+     1,
+     69,
+     28,
+     1,
+     35,
+     40,
+     5,
+     3,
+     0,
+     12,
+     0,
+     31,
+     1,
+     0,
+     2,
+     1,
+     3,
+     13,
+     36,
+     35,
+     2,
+     1,
+     3,
+     19,
+     25,
+     50,
+     24,
+     13,
+     9,
+     0,
+     14,
+     10,
+     23,
+     20,
+     5,
+     13,
+     6,
+     1,
+     0,
+     12,
+     44,
+     2,
+     51,
+     63,
+     1,
+     4,
+     30,
+     71,
+     6,
+     41,
+     32,
+     4,
+     19,
+     63,
+     22,
+     0,
+     3,
+     2,
+     43,
+     5,
+     48,
+     0,
+     26,
+     32,
+     1,
+     7,
+     36,
+     23,
+     4,
+     7,
+     0,
+     1,
+     2,
+     1,
+     11,
+     40,
+     10,
+     4,
+     30,
+     11,
+     14,
+     20,
+     6,
+     32,
+     55,
+     0,
+     3,
+     0,
+     1,
+     0,
+     1,
+     2,
+     8,
+     3,
+     18,
+     64,
+     16,
+     1,
+     9,
+     2,
+     48,
+     26,
+     2,
+     15,
+     6,
+     26,
+     24,
+     7,
+     2,
+     0,
+     8,
+     0,
+     1,
+     0,
+     25,
+     64,
+     0,
+     3,
+     0,
+     12,
+     3,
+     6,
+     5,
+     15,
+     3,
+     1,
+     0
+    ]
+   },
+   "tiles": 200,
+   "useful_macs": 26214400,
+   "what": "64x64 PROXY of grouped weights: 72 K x N blocks of 128 x 64, 200 visits (drawn with a skew), 1 tile(s) of 16 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  },
+  "rvh_iii_grouped_g80_m8": {
+   "dma_transfers": 480,
+   "dma_words": 69120,
+   "export": "tiles",
+   "family": "revisit, grouped",
+   "proxy": "grouped weights",
+   "set": "RV-held",
+   "sha256": "7e8e1186f027432e878666a5b5c5099e1c1cf043ed1cc9af28273c7b90625de5",
+   "specification": {
+    "groups": 80,
+    "seed": 45008,
+    "visits": [
+     19,
+     5,
+     72,
+     1,
+     3,
+     1,
+     34,
+     7,
+     0,
+     2,
+     46,
+     20,
+     43,
+     0,
+     30,
+     29,
+     3,
+     11,
+     9,
+     1,
+     0,
+     42,
+     0,
+     12,
+     4,
+     3,
+     7,
+     0,
+     6,
+     2,
+     12,
+     7,
+     2,
+     26,
+     22,
+     6,
+     0,
+     16,
+     0,
+     3,
+     0,
+     8,
+     1,
+     12,
+     15,
+     58,
+     0,
+     41,
+     16,
+     3,
+     43,
+     4,
+     8,
+     76,
+     25,
+     4,
+     18,
+     66,
+     2,
+     70,
+     42,
+     0,
+     25,
+     37,
+     1,
+     41,
+     7,
+     1,
+     4,
+     0,
+     36,
+     2,
+     21,
+     0,
+     1,
+     38,
+     0,
+     3,
+     9,
+     46,
+     50,
+     15,
+     5,
+     1,
+     3,
+     47,
+     22,
+     49,
+     5,
+     11,
+     0,
+     54,
+     53,
+     5,
+     11,
+     45,
+     0,
+     8,
+     56,
+     18,
+     0,
+     1,
+     0,
+     33,
+     7,
+     67,
+     30,
+     5,
+     24,
+     1,
+     20,
+     1,
+     68,
+     8,
+     2,
+     0,
+     28,
+     33,
+     0,
+     7,
+     9,
+     75,
+     2,
+     11,
+     4,
+     74,
+     29,
+     7,
+     16,
+     18,
+     8,
+     6,
+     0,
+     36,
+     5,
+     0,
+     14,
+     2,
+     55,
+     32,
+     49,
+     4,
+     14,
+     13,
+     24,
+     12,
+     30,
+     2,
+     0,
+     1,
+     38,
+     9,
+     1,
+     3,
+     0,
+     30,
+     26,
+     0,
+     14,
+     0,
+     6,
+     1,
+     14,
+     3,
+     66,
+     11,
+     0,
+     2,
+     11,
+     9,
+     20,
+     5,
+     4,
+     54,
+     4,
+     0,
+     27,
+     30,
+     5,
+     24,
+     2,
+     1,
+     76,
+     0,
+     78,
+     16,
+     3,
+     1,
+     0,
+     5,
+     0,
+     1,
+     0,
+     9,
+     10,
+     1,
+     2,
+     0,
+     65,
+     26,
+     9,
+     26,
+     5,
+     2,
+     0,
+     66,
+     26,
+     0,
+     50,
+     7,
+     0,
+     7,
+     1,
+     2,
+     6,
+     4,
+     0,
+     15,
+     30,
+     76,
+     1,
+     0,
+     40,
+     34,
+     5,
+     22,
+     21,
+     4,
+     28,
+     12,
+     18,
+     3,
+     42,
+     15,
+     5,
+     6,
+     1,
+     12,
+     0,
+     10
+    ]
+   },
+   "tiles": 240,
+   "useful_macs": 15728640,
+   "what": "64x64 PROXY of grouped weights: 80 K x N blocks of 128 x 64, 240 visits (drawn with a skew), 1 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  },
+  "rvh_iii_layered_g76_m4": {
+   "dma_transfers": 456,
+   "dma_words": 62016,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "123d7d568362b6ab00d7da0bf394f2b9df392277bb00bac2c5082b9f6ad058f0",
+   "specification": {
+    "groups": 76,
+    "seed": 45007,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75
+    ]
+   },
+   "tiles": 228,
+   "useful_macs": 7471104,
+   "what": "64x64 PROXY of layered weights: 76 K x N blocks of 128 x 64, 228 visits (passes over all blocks in order), 1 tile(s) of 4 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  },
+  "rvh_iii_layered_g88_m8": {
+   "dma_transfers": 352,
+   "dma_words": 50688,
+   "export": "tiles",
+   "family": "revisit, layered",
+   "proxy": "layered weights",
+   "set": "RV-held",
+   "sha256": "911911ca4a4c98e81a09c54a075820eef33d3e4d438024d8fd6f4470d156a051",
+   "specification": {
+    "groups": 88,
+    "seed": 45010,
+    "visits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87
+    ]
+   },
+   "tiles": 176,
+   "useful_macs": 11534336,
+   "what": "64x64 PROXY of layered weights: 88 K x N blocks of 128 x 64, 176 visits (passes over all blocks in order), 1 tile(s) of 8 x 128 x 64 per visit with a new M x K operand; the distinct weights exceed 1 MiB and fit 2 MiB",
+   "working_set_class": "iii"
+  }
+ }
+}
