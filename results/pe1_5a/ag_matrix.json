@@ -1,0 +1,825 @@
+{
+ "what": "the assumption-guarantee matrix of PE-1.5a, checked by tools/pe1_5a_ag.py (traceability, not proof of semantic compatibility)",
+ "rules_broken": [],
+ "notes": [
+  "define FORMAL_RARB on the RTL: 4 checks (aging_r3_bound_16, aging_r3_bound_4, aging_r3_bound_4_tightness, bug_aging_ignored); assumptions thereby in force: ['R1']",
+  "define FORMAL_L1 on the RTL: 4 checks (bug_rdwin_window_one_too_wide, rdwin_invariant, rdwin_invariant_latency_2, rdwin_stream); assumptions thereby in force: ['A2']",
+  "define FORMAL on the RTL: 1 checks (deep_cross_check_reduced); assumptions thereby in force: none"
+ ],
+ "assume_statements": [
+  {
+   "file": "rtl/l1/l1_guard.v",
+   "line": 113,
+   "statement": "assume (!c_wq_ready || f_n < WQ);",
+   "entry": "A1"
+  },
+  {
+   "file": "rtl/l1/l1_guard.v",
+   "line": 114,
+   "statement": "assume (!k_valid || (open && f_n != 0));",
+   "entry": "A1"
+  },
+  {
+   "file": "rtl/l1/l1_rd.v",
+   "line": 147,
+   "statement": "assume (ls_valid == f_vl);",
+   "entry": "A2"
+  },
+  {
+   "file": "rtl/l1/l1_rd.v",
+   "line": 148,
+   "statement": "assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);",
+   "entry": "A2"
+  },
+  {
+   "file": "rtl/dma/l0_dma_out.v",
+   "line": 266,
+   "statement": "assume (!rst_n);",
+   "entry": "R2"
+  },
+  {
+   "file": "rtl/dma/l0_dma_out.v",
+   "line": 266,
+   "statement": "assume (rst_n);",
+   "entry": "R2"
+  },
+  {
+   "file": "rtl/dma/l0_dma_out.v",
+   "line": 267,
+   "statement": "assume ((rq_grant & ~rq_valid) == {NLO{1'b0}} && e_take <= e_count);",
+   "entry": "R2"
+  },
+  {
+   "file": "rtl/dma/l0_dma_out_guard.v",
+   "line": 87,
+   "statement": "assume (!d_valid || n_tot != n_fin);",
+   "entry": "A3"
+  },
+  {
+   "file": "rtl/memory/l0_rarb.v",
+   "line": 30,
+   "statement": "assume (!rst_n);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_rarb.v",
+   "line": 30,
+   "statement": "assume (rst_n);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_rarb.v",
+   "line": 32,
+   "statement": "assume (fire == (|req));",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_rarb.v",
+   "line": 32,
+   "statement": "assume (|req);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_rarb.v",
+   "line": 33,
+   "statement": "assume (req[f]);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_warb.v",
+   "line": 58,
+   "statement": "assume (!rst_n);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_warb.v",
+   "line": 61,
+   "statement": "assume (fire == (|req));",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_warb.v",
+   "line": 63,
+   "statement": "assume (|req);",
+   "entry": "R1"
+  },
+  {
+   "file": "rtl/memory/l0_warb.v",
+   "line": 65,
+   "statement": "assume (req[f]);",
+   "entry": "R1"
+  },
+  {
+   "file": "formal/pe1_5a/amap_fv.sv",
+   "line": 55,
+   "statement": "assume (!rq_valid);",
+   "entry": "H3"
+  },
+  {
+   "file": "formal/pe1_5a/amap_fv.sv",
+   "line": 55,
+   "statement": "assume (!wr_valid);",
+   "entry": "H3"
+  },
+  {
+   "file": "formal/pe1_5a/xbar_pipe_ind.sv",
+   "line": 22,
+   "statement": "assume (rq_valid == 0);",
+   "entry": "H3"
+  },
+  {
+   "file": "formal/pe1_5a/xbar_pipe_ind.sv",
+   "line": 22,
+   "statement": "assume (wr_valid == 0);",
+   "entry": "H3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "line": 49,
+   "statement": "assume (take_a <= ig_count);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "line": 49,
+   "statement": "assume (eg_count <= NO);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "line": 49,
+   "statement": "assume (rq_words <= MAXW);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "line": 49,
+   "statement": "assume (wq_words <= MAXW);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt2_ind.sv",
+   "line": 51,
+   "statement": "assume (take_a <= ig_count);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt2_ind.sv",
+   "line": 51,
+   "statement": "assume (eg_count <= NO);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt2_ind.sv",
+   "line": 51,
+   "statement": "assume (rq_words <= MAXW);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/l1_rt2_ind.sv",
+   "line": 51,
+   "statement": "assume (wq_words <= MAXW);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_5a/dmao_path_fv.sv",
+   "line": 44,
+   "statement": "assume (cfg_whi <= NB * DEPTH);",
+   "entry": "E1"
+  },
+  {
+   "file": "formal/pe1_5a/dmao_path_fv.sv",
+   "line": 128,
+   "statement": "assume (!(cov && ev_v[NE-1]));",
+   "entry": "H2"
+  },
+  {
+   "file": "formal/pe1_4/l1_rd_ind.sv",
+   "line": 14,
+   "statement": "assume (take_a <= ig_count);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_4/l1_rd_fv.sv",
+   "line": 22,
+   "statement": "assume (take_a <= ig_count);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_4/l1_rd_fv.sv",
+   "line": 22,
+   "statement": "assume (rq_words <= MAXW);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_4/l1_rd_fv.sv",
+   "line": 22,
+   "statement": "assume (rq_last <= WB);",
+   "entry": "E3"
+  },
+  {
+   "file": "formal/pe1_4/l1_wr_ind.sv",
+   "line": 12,
+   "statement": "assume (eg_count <= NO);",
+   "entry": "E3"
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "kind": "module",
+   "boundary": "B3",
+   "file": "rtl/l1/l1_guard.v",
+   "text": [
+    "assume (!c_wq_ready || f_n < WQ);",
+    "assume (!k_valid || (open && f_n != 0));"
+   ],
+   "statement": "the write channel accepts a write request only while fewer than WQ are outstanding, and acknowledges only a request that is outstanding (oldest first)",
+   "used_by": [
+    "guard_invariant",
+    "guard_invariant_latency_1_wq3",
+    "guard_invariant_mask_granule"
+   ],
+   "discharged_by": [
+    {
+     "check": "rt_full_1rw_latency_2",
+     "class_needed": "INDUCTIVE",
+     "how": "asserted at the boundary in the composed L1 (invariant G of formal/pe1_5a/l1_rt2_ind.sv): the guard's table holds exactly the channel's outstanding requests; wq_ready implies fewer than WQ; k_valid implies the port open and a request outstanding",
+     "found": "INDUCTIVE"
+    },
+    {
+     "check": "wr_invariant",
+     "class_needed": "INDUCTIVE",
+     "how": "the channel alone: wc <= WQ, ready only below the limit, an acknowledgment only with wc != 0 for the oldest request",
+     "found": "INDUCTIVE"
+    }
+   ],
+   "compatibility": {
+    "parameters": "WQ of the guard is WQ of the channel (rtl/l1/l1_top.v passes one parameter to both); checked at WQ = 2 in the composition, at 2, 3 and 4 in the guard's own proofs",
+    "temporal": "both sides are same-cycle statements on registered state: ready depends on registered state only in both modules",
+    "reset": "one reset for both (the L1's); in a flush the guard clears its table in the cycle in which the channel clears its queue (asserted: equal counts while the port is open and in the first flush cycle; both empty afterwards)",
+    "identity": "the guard's table and the channel's queue are both first-in first-out over the same acceptances and the same acknowledgments, so the n-th entry of one is the n-th of the other; the composition asserts the counts, and the acknowledgment's identifier is the channel's (its queue), compared with the guard's identifier list only through DUPID refusals"
+   },
+   "proof_order": "no circle: wr_invariant is proved with every input of the channel free (it assumes nothing of the guard); guard_invariant then uses it. The composed check assumes neither",
+   "guarantee_class": "INDUCTIVE"
+  },
+  {
+   "id": "A2",
+   "kind": "module",
+   "boundary": "B4",
+   "file": "rtl/l1/l1_rd.v",
+   "text": [
+    "assume (ls_valid == f_vl);",
+    "for (f = 0; f < NLR; f = f + 1) if (f_vl[f]) assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);"
+   ],
+   "statement": "a granted read returns after the read latency on its lane with its tag, and no other response exists",
+   "used_by": [
+    "rd_invariant",
+    "rd_invariant_latency_2",
+    "rd_invariant_4_lanes",
+    "rdwin_invariant",
+    "rdwin_invariant_latency_2",
+    "rdwin_stream"
+   ],
+   "discharged_by": [
+    {
+     "check": "pipe_1rw_latency_2",
+     "class_needed": "INDUCTIVE",
+     "how": "P2 and P4 of formal/pe1_5a/xbar_pipe_ind.sv: the lane pipelines hold exactly the grants of the last RLAT cycles with their tags; a response exists exactly RLAT cycles after a grant, on that lane, with that tag",
+     "found": "INDUCTIVE"
+    },
+    {
+     "check": "pipe_1r1w_latency_1",
+     "class_needed": "INDUCTIVE",
+     "how": "the same for 1R1W banks and read latency 1",
+     "found": "INDUCTIVE"
+    },
+    {
+     "check": "rt_full_1rw_latency_2",
+     "class_needed": "INDUCTIVE",
+     "how": "in the composed L1 the assumption is not made at all: invariant C restates the read channel's invariant on the REAL pipeline registers of the interconnect",
+     "found": "INDUCTIVE"
+    }
+   ],
+   "compatibility": {
+    "parameters": "the read latency of the channel's proof (FRLAT) is RLAT of the interconnect; the tag width TGW is passed by rtl/l1/l1_top.v to both; lanes NLR per port",
+    "temporal": "the channel's model delays its own grants by FRLAT; the interconnect's pipeline registers are shown to be exactly that delay (P2)",
+    "reset": "one reset; the interconnect clears its valid pipeline, the channel its reserved places. In a FLUSH of one port the channel is cleared but the interconnect's pipeline is not: that case is outside the module's proof (flush tied low there) and is covered by invariant F of the composed check (the pipeline has drained before the port opens)",
+    "identity": "the tag of a response is the tag given at the grant; uniqueness of the places in flight is the channel's own invariant"
+   },
+   "proof_order": "no circle: the interconnect's pipeline property is proved with every lane request free (it assumes nothing of the channels beyond no request in reset); the channel's invariant then uses it",
+   "guarantee_class": "INDUCTIVE"
+  },
+  {
+   "id": "A3",
+   "kind": "module",
+   "boundary": "B1",
+   "file": "rtl/dma/l0_dma_out_guard.v",
+   "text": [
+    "assume (!d_valid || n_tot != n_fin);"
+   ],
+   "statement": "the engine completes only a descriptor it was given and has not completed",
+   "used_by": [
+    "dma_out_guard_invariant",
+    "dma_out_guard_invariant_4"
+   ],
+   "discharged_by": [
+    {
+     "check": "path_1r1w",
+     "class_needed": "BOUNDED",
+     "how": "asserted at the boundary in the composed path (X3 of formal/pe1_5a/dmao_path_fv.sv): the guard's mismatch flag never rises, i.e. no completion arrives that the guard does not expect, and none with another identifier than its oldest live one",
+     "found": "BOUNDED"
+    },
+    {
+     "check": "path_resets",
+     "class_needed": "BOUNDED",
+     "how": "the same with resets of both sides and link aborts",
+     "found": "BOUNDED"
+    }
+   ],
+   "compatibility": {
+    "parameters": "the guard's table NT = DQ + CQ of the engine (as rtl/matrix_subsystem_top.sv instantiates them); identifiers IDW bits on both sides",
+    "temporal": "same cycle: d_valid is combinational in the engine and sampled by the guard in that cycle",
+    "reset": "DIFFERENT reset domains: the guard is reset by the PE reset only, the engine also in the cycle after a link abort. On an abort the guard ends every live descriptor as ABORTED in the abort cycle and the engine is cleared in the next: no completion can follow for them. Checked bounded with aborts (path_resets)",
+    "identity": "the engine completes in descriptor order; the guard expects its oldest live identifier; identifiers of live descriptors are pairwise distinct (dma_out_guard_invariant, O2, inductive)"
+   },
+   "limit": "the discharging guarantee is BOUNDED (no inductive proof of the engine's completion order exists: PE-1.3 checked it bounded). The guard's invariant is therefore inductive only RELATIVE to this assumption; composed claims that use it are bounded",
+   "proof_order": "no circle: the composed check assumes nothing of either block",
+   "guarantee_class": "BOUNDED"
+  },
+  {
+   "id": "E1",
+   "kind": "environment",
+   "file": "formal/pe1_5a/dmao_path_fv.sv",
+   "text": [
+    "if (WINCAP != 0) assume (cfg_whi <= NB * DEPTH);"
+   ],
+   "statement": "the configured upper limit of the port's window lies inside the L1's capacity",
+   "used_by": [
+    "path_1r1w",
+    "path_1rw_latency_2",
+    "path_resets"
+   ],
+   "why": "WITHOUT it boundary claim X2 is false: see the finding F-1 of the report (path_window_beyond_capacity, an expected counterexample). The L1 port guard latches a limit beyond the capacity as the capacity (clause VA-3); the DMA controllers compare with the unclipped limit"
+  },
+  {
+   "id": "E2",
+   "kind": "environment",
+   "file": "formal/pe1_5a/dmao_path_fv.sv",
+   "text": [],
+   "statement": "the L0 content of a region does not change while the region is read out (rule MO1, the schedule's obligation): the L0 is a symbolic CONSTANT memory in the composed path",
+   "used_by": [
+    "path_1r1w",
+    "path_1rw_latency_2",
+    "path_resets"
+   ]
+  },
+  {
+   "id": "E3",
+   "kind": "environment",
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "text": [
+    "assume (take_a <= ig_count);",
+    "assume (eg_count <= NO);"
+   ],
+   "also_in": [
+    "formal/pe1_5a/l1_rt2_ind.sv",
+    "formal/pe1_4/l1_rd_ind.sv",
+    "formal/pe1_4/l1_rd_fv.sv",
+    "formal/pe1_4/l1_wr_ind.sv"
+   ],
+   "statement": "the client of a port takes no more words than are offered (CT2) and offers no more than the link has",
+   "used_by": [
+    "rt_read_1rw_latency_2",
+    "rt_full_1rw_latency_2",
+    "rd_invariant",
+    "wr_invariant"
+   ]
+  },
+  {
+   "id": "H1",
+   "kind": "harness",
+   "file": "formal/pe1_5a/l1_rt_ind.sv",
+   "text": [
+    "assume (rq_words <= MAXW);",
+    "assume (wq_words <= MAXW);"
+   ],
+   "also_in": [
+    "formal/pe1_5a/l1_rt2_ind.sv",
+    "formal/pe1_4/l1_rd_fv.sv"
+   ],
+   "statement": "requests of at most MAXW = 3 words (the capacity of the small L1 is 4 words)",
+   "used_by": [
+    "rt_read_1rw_latency_2",
+    "rt_full_1rw_latency_2"
+   ]
+  },
+  {
+   "id": "H2",
+   "kind": "harness",
+   "file": "formal/pe1_5a/dmao_path_fv.sv",
+   "text": [
+    "assume (!(cov && ev_v[NE-1]));"
+   ],
+   "statement": "at most NE = 4 descriptors covering the watched address are outstanding (the harness's own list; the engine holds at most DQ + CQ = 3)",
+   "used_by": [
+    "path_1r1w",
+    "path_1rw_latency_2",
+    "path_resets"
+   ]
+  },
+  {
+   "id": "H3",
+   "kind": "harness",
+   "file": "formal/pe1_5a/xbar_pipe_ind.sv",
+   "text": [
+    "assume (rq_valid == 0);",
+    "assume (wr_valid == 0);"
+   ],
+   "also_in": [
+    "formal/pe1_5a/amap_fv.sv"
+   ],
+   "alt_text": [
+    "assume (!rq_valid);",
+    "assume (!wr_valid);"
+   ],
+   "statement": "a channel in reset holds no lane request (the reset values of rtl/l1/l1_rd.v and rtl/l1/l1_wr.v); not assumed in the composed L1, where the real channels are",
+   "used_by": [
+    "pipe_1rw_latency_2",
+    "amap"
+   ]
+  },
+  {
+   "id": "R1",
+   "kind": "reset",
+   "file": "rtl/memory/l0_rarb.v",
+   "text": [
+    "always @* if (f_init) assume (!rst_n); else assume (rst_n);",
+    "if (FFREE == 0) assume (fire == (|req)); else if (fire) assume (|req);",
+    "if (f_past) for (f = 0; f < NC; f = f + 1) if (f_req[f] && !f_gnt[f]) assume (req[f]);"
+   ],
+   "also_in": [
+    "rtl/memory/l0_warb.v"
+   ],
+   "alt_text": [
+    "always @* if (f_init) assume (!rst_n);",
+    "assume (fire == (|req));",
+    "if (fire) assume (|req);",
+    "if (f_past) for (f = 0; f < NWC; f = f + 1) if (f_req[f] && !f_gnt[f]) assume (req[f]);"
+   ],
+   "statement": "the arbiter's waiting bound (FA12 only): the bank is used in every cycle in which somebody asks, and a request persists until it is granted. These are the conditions under which PE-1.4 stated the bound; they are not discharged here and no claim of the composed path rests on a waiting bound",
+   "used_by": [
+    "aging_r3_bound_4",
+    "aging_r3_bound_16"
+   ]
+  },
+  {
+   "id": "R2",
+   "kind": "reset",
+   "file": "rtl/dma/l0_dma_out.v",
+   "text": [
+    "always @(*) if (f_init) assume (!rst_n); else assume (rst_n);",
+    "always @(*) assume ((rq_grant & ~rq_valid) == {NLO{1'b0}} && e_take <= e_count);"
+   ],
+   "statement": "the engine's own inductive block of PE-1.3 (FORMAL_DMAO). NOT ACTIVE in any check of PE-1.5a: no check passes that define to the RTL",
+   "used_by": []
+  }
+ ],
+ "boundaries": {
+  "B1": {
+   "between": "rtl/dma/l0_dma_out_guard.v (transaction guard) and rtl/dma/l0_dma_out.v (read-out engine)",
+   "interface": "descriptor port t_*, completion d_valid / d_id"
+  },
+  "B2": {
+   "between": "read-out engine, rtl/dma/dma_link.v (link controller) and rtl/l1/l1_guard.v (L1 port guard)",
+   "interface": "write request h_* / wq_*, refusal wq_err, flush handshake fl_req / fl_done, epoch"
+  },
+  "B3": {
+   "between": "rtl/l1/l1_guard.v and rtl/l1/l1_wr.v (write channel)",
+   "interface": "c_wq_valid / c_wq_ready, k_valid, flush"
+  },
+  "B4": {
+   "between": "rtl/l1/l1_wr.v, rtl/l1/l1_rd.v and rtl/l1/l1_xbar.v with rtl/l1/l1_bank.v",
+   "interface": "write lanes lw_*, read lanes lq_*, responses ls_*"
+  },
+  "B5": {
+   "between": "the L1 write channel's acknowledgment and the engine's completion",
+   "interface": "k_valid / k_id / k_epoch, d_valid"
+  }
+ },
+ "claims": [
+  {
+   "id": "FA1",
+   "claim": "the engine issues well-formed requests and words in order",
+   "rests_on": [
+    "path_1r1w",
+    "path_1rw_latency_2"
+   ],
+   "note": "bounded, inside the composed path (D1 would fail on a word out of order or without a request); no inductive proof of the engine's stream exists (PE-1.3: bounded)",
+   "found": {
+    "path_1r1w": "BOUNDED",
+    "path_1rw_latency_2": "BOUNDED"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA2",
+   "claim": "the transaction guard forwards and matches: outstanding identifiers unique, outcome only for an outstanding descriptor",
+   "rests_on": [
+    "dma_out_guard_invariant",
+    "dma_out_guard_invariant_4"
+   ],
+   "needs": [
+    "A3"
+   ],
+   "found": {
+    "dma_out_guard_invariant": "INDUCTIVE",
+    "dma_out_guard_invariant_4": "INDUCTIVE"
+   },
+   "bounded_by_assumption": [
+    "A3"
+   ]
+  },
+  {
+   "id": "FA3",
+   "claim": "the write channel acknowledges only after the last commit, and writes each word once, to its address, with its data, in stream order",
+   "rests_on": [
+    "rt_full_1rw_latency_2",
+    "rt_full_1r1w_latency_1",
+    "wr_invariant"
+   ],
+   "found": {
+    "rt_full_1rw_latency_2": "INDUCTIVE",
+    "rt_full_1r1w_latency_1": "INDUCTIVE",
+    "wr_invariant": "INDUCTIVE"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA4",
+   "claim": "a descriptor completes only with the L1's acknowledgment of its request",
+   "rests_on": [
+    "path_1r1w",
+    "path_1rw_latency_2"
+   ],
+   "found": {
+    "path_1r1w": "BOUNDED",
+    "path_1rw_latency_2": "BOUNDED"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA5",
+   "claim": "composed data integrity of the DMA-OUT path",
+   "rests_on": [
+    "path_1r1w",
+    "path_1rw_latency_2",
+    "path_resets"
+   ],
+   "needs": [
+    "E1",
+    "E2",
+    "H2"
+   ],
+   "found": {
+    "path_1r1w": "BOUNDED",
+    "path_1rw_latency_2": "BOUNDED",
+    "path_resets": "BOUNDED"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA6",
+   "claim": "the assumptions at the boundaries are compatible with the guarantees",
+   "rests_on": [
+    "rt_full_1rw_latency_2",
+    "path_1r1w",
+    "path_resets",
+    "path_window_beyond_capacity"
+   ],
+   "needs": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "found": {
+    "rt_full_1rw_latency_2": "INDUCTIVE",
+    "path_1r1w": "BOUNDED",
+    "path_resets": "BOUNDED",
+    "path_window_beyond_capacity": "EXPECTED COUNTEREXAMPLE"
+   },
+   "bounded_by_assumption": [
+    "A3"
+   ]
+  },
+  {
+   "id": "FA7",
+   "claim": "the response pipeline at read latency 2",
+   "rests_on": [
+    "pipe_1rw_latency_2",
+    "pipe_1r1w_latency_2",
+    "pipe_1rw_latency_2_two_ports"
+   ],
+   "found": {
+    "pipe_1rw_latency_2": "INDUCTIVE",
+    "pipe_1r1w_latency_2": "INDUCTIVE",
+    "pipe_1rw_latency_2_two_ports": "INDUCTIVE"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA8",
+   "claim": "the round trip with single-port banks and read latency 2, the checked delivery included",
+   "rests_on": [
+    "rt_full_1rw_latency_2",
+    "rt_full_1rw_latency_2_resets",
+    "rt_read_1rw_latency_2"
+   ],
+   "needs": [
+    "E3",
+    "H1"
+   ],
+   "found": {
+    "rt_full_1rw_latency_2": "INDUCTIVE",
+    "rt_full_1rw_latency_2_resets": "INDUCTIVE",
+    "rt_read_1rw_latency_2": "INDUCTIVE"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA10",
+   "claim": "the address map is injective and in range",
+   "rests_on": [
+    "amap"
+   ],
+   "found": {
+    "amap": "INDUCTIVE"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA11",
+   "claim": "simultaneous DMA-IN and DMA-OUT reachable",
+   "rests_on": [
+    "both_engines"
+   ],
+   "found": {
+    "both_engines": "BOUNDED"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA12",
+   "claim": "an aging-based arbitration decision reachable",
+   "rests_on": [
+    "aging_r3_bound_4",
+    "aging_r3_bound_16"
+   ],
+   "needs": [
+    "R1"
+   ],
+   "found": {
+    "aging_r3_bound_4": "INDUCTIVE",
+    "aging_r3_bound_16": "INDUCTIVE"
+   },
+   "bounded_by_assumption": []
+  },
+  {
+   "id": "FA13",
+   "claim": "the read reservation window exhausted and released",
+   "rests_on": [
+    "rdwin_invariant",
+    "rdwin_invariant_latency_2",
+    "rdwin_stream"
+   ],
+   "needs": [
+    "A2"
+   ],
+   "found": {
+    "rdwin_invariant": "INDUCTIVE",
+    "rdwin_invariant_latency_2": "INDUCTIVE",
+    "rdwin_stream": "BOUNDED"
+   },
+   "bounded_by_assumption": []
+  }
+ ],
+ "cited": {
+  "guard_invariant": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "guard_invariant_latency_1_wq3": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "guard_invariant_mask_granule": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "dma_out_guard_invariant": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "dma_out_guard_invariant_4": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "link_safety_latency_1": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "link_safety_latency_2": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "dma_out_source_release_ordered": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "BOUNDED",
+   "found": "BOUNDED"
+  },
+  "dma_out_source_release_tagged": {
+   "result": "results/pe1_4_closure/formal/pe1_4c.json",
+   "class": "BOUNDED",
+   "found": "BOUNDED"
+  },
+  "wr_invariant": {
+   "result": "results/pe1_4_closure/formal/pe1_4.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "rd_invariant": {
+   "result": "results/pe1_4_closure/formal/pe1_4.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "rd_invariant_latency_2": {
+   "result": "results/pe1_4_closure/formal/pe1_4.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  },
+  "rd_invariant_4_lanes": {
+   "result": "results/pe1_4_closure/formal/pe1_4.json",
+   "class": "INDUCTIVE",
+   "found": "INDUCTIVE"
+  }
+ },
+ "proof_order": {
+  "guard_invariant": [
+   "rt_full_1rw_latency_2",
+   "wr_invariant"
+  ],
+  "guard_invariant_latency_1_wq3": [
+   "rt_full_1rw_latency_2",
+   "wr_invariant"
+  ],
+  "guard_invariant_mask_granule": [
+   "rt_full_1rw_latency_2",
+   "wr_invariant"
+  ],
+  "rd_invariant": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "rd_invariant_latency_2": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "rd_invariant_4_lanes": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "rdwin_invariant": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "rdwin_invariant_latency_2": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "rdwin_stream": [
+   "pipe_1r1w_latency_1",
+   "pipe_1rw_latency_2",
+   "rt_full_1rw_latency_2"
+  ],
+  "dma_out_guard_invariant": [
+   "path_1r1w",
+   "path_resets"
+  ],
+  "dma_out_guard_invariant_4": [
+   "path_1r1w",
+   "path_resets"
+  ]
+ }
+}

@@ -180,10 +180,10 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 
 | item of PE-1.4 | rows here | state now |
 |---|---|---|
-| AC-23 (a) composed DMA-OUT path | FA1 to FA6 | open |
-| AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9 | open; depth 13 bounded, depth 16 NOT ESTABLISHED |
-| AC-23 (c) injectivity lemma | FA10 | open |
-| AC-25 three reachability targets | FA11 to FA13 | open |
+| AC-23 (a) composed DMA-OUT path | FA1 to FA6 | stage a executed: docs/55 sections 1.1, 2, 3 and 10 (the PE-1.4 status is not changed by that report) |
+| AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9 | stage a executed: docs/55 sections 1.1 and 5. The bounded check from reset: depth 13 bounded, depth 16 NOT ESTABLISHED (unchanged, not rerun) |
+| AC-23 (c) injectivity lemma | FA10 | stage a executed: docs/55 sections 1.1 and 2 |
+| AC-25 three reachability targets | FA11 to FA13 | stage a executed: docs/55 sections 1.1 and 7 |
 | AC-27 read latency 4 | FF1 to FF4, VF1 | open |
 | AC-27 32-byte bank word | none | deferred beyond PE-1.5 by scope amendment SA-5 (docs/54 section 4); NOT implemented; AC-27 is not satisfied by the amendment |
 | AC-34 path attribution | VF6 | open (structural part); timing blocked |

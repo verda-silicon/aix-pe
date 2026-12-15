@@ -157,5 +157,5 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 
 | criteria | state |
 |---|---|
-| AC-46 to AC-51 (stage a) | authorized; in execution; results in the stage-a report |
+| AC-46 to AC-51 (stage a) | executed; the evidence and the status of each criterion AS EVIDENCE are in docs/55 section 1 (the formal carry-over report, review stop 1). The owner's decision on them is not recorded yet |
 | all others | not started; not authorized |

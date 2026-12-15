@@ -6,7 +6,7 @@ NAME   := $(shell $(PYTHON) -c "import yaml,sys; print(yaml.safe_load(open('$(CO
 JOBS   ?= 6
 PE11 := protocol pe1_1 pe1_1-quick pe1_2 pe1_2-quick pe1_3 pe1_3-quick pe1_4 pe1_4-quick
 PE14C := pe1_4c pe1_4c-regression pe1_4c-l1-unit pe1_4c-dma-in pe1_4c-bidir pe1_4c-protocol pe1_4c-formal pe1_4c-bugs pe1_4c-analytic pe1_4c-model pe1_4c-dse-reduced pe1_4c-dse-target pe1_4c-synth pe1_4c-paths pe1_4c-profile pe1_4c-reports
-.PHONY: $(PE11) $(PE14C) help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
+.PHONY: $(PE11) $(PE14C) pe1_5a pe1_5a-reports help configure build build-sv lint provenance test unit integration regress regress-legacy benchmark profile reproduce synth synth-all formal formal-full docs clean distclean
 
 help:
 	@echo "make configure|build [CONFIG=config/x.yaml] [TRACE=1]   parameters and C++ simulator build/<name>/pe_sim"
@@ -115,6 +115,13 @@ pe1_4c-profile:         # raw profiling: representative traces, timelines and a 
 	$(PYTHON) tools/pe1_4c_artifacts.py
 pe1_4c-reports:         # report generation: docs/41, 43 to 48 and the acceptance record
 	$(PYTHON) tools/pe1_4c_report.py && $(PYTHON) tools/pe1_4c_org_report.py && $(PYTHON) tools/pe1_4c_e_report.py && $(PYTHON) tools/pe1_4c_model_report.py && $(PYTHON) tools/pe1_4c_cost_report.py && $(PYTHON) tools/pe1_4c_pareto.py && $(PYTHON) tools/pe1_4c_acceptance.py
+# ---- PE-1.5a, the formal carry-over (docs/54, docs/55): results/pe1_5a/. Verification only; rtl/ is that of the tag pe1_4-closure
+pe1_5a:                 # every check of the stage (about half an hour with six side by side), the assumption-guarantee matrix, the report
+	$(PYTHON) formal/pe1_5a.py --jobs 6
+	$(MAKE) pe1_5a-reports
+pe1_5a-reports:         # the matrix check and docs/55 from the results
+	$(PYTHON) tools/pe1_5a_ag.py
+	$(PYTHON) tools/pe1_5a_report.py
 docs:
 	$(PYTHON) tools/report.py
 clean:
