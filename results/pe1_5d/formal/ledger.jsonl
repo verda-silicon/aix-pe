@@ -146,3 +146,12 @@
 {"start": "2026-12-15T13:27:32", "check": "bug_guard_b_denies_the_oldest", "mode": "bmc", "seconds": 0.1, "budget": 3600, "result": "FAIL", "dev": true}
 {"start": "2026-12-15T13:27:32", "check": "bug_guard_b_seals_whatever_the_status", "mode": "bmc", "seconds": 0.2, "budget": 3600, "result": "FAIL", "dev": true}
 {"start": "2026-12-15T13:28:55", "check": "own_l1_l1_reset", "mode": "bmc", "seconds": 0.2, "budget": 3600, "result": "FAIL", "dev": true}
+{"start": "2026-12-15T14:15:08", "check": "own_table_r2_p1", "mode": "bmc", "seconds": 3.1, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:11", "check": "own_table_r2_p1", "mode": "induction", "seconds": 0.4, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:12", "check": "own_table_r2_p1", "mode": "cover", "seconds": 0.6, "budget": 3600, "result": "FAIL", "dev": false}
+{"start": "2026-12-15T14:15:08", "check": "own_table_r2_p2", "mode": "bmc", "seconds": 13.6, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:22", "check": "own_table_r2_p2", "mode": "induction", "seconds": 0.8, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:23", "check": "own_table_r2_p2", "mode": "cover", "seconds": 1.2, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:13", "check": "own_table_r2_p3_gw1", "mode": "bmc", "seconds": 29.2, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:42", "check": "own_table_r2_p3_gw1", "mode": "induction", "seconds": 1.8, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:44", "check": "own_table_r2_p3_gw1", "mode": "cover", "seconds": 0.7, "budget": 3600, "result": "PASS", "dev": false}

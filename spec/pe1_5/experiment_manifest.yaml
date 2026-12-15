@@ -191,7 +191,8 @@ stages:
       - id: XD6
         what: "ADDED in version 4, before its runs (docs/65 sections 8 and 10): arena plans on the RTL, the mechanisms off and on, on matched plans and hardware; the static block-level plan as the performance reference; table-size sensitivity 2, 4, 8, 16; reuse-aware (weight-cache) arenas"
         workloads: "4 of RV (classes i, ii, iii, iii), 2 of set K; 64 x 64; 512 KiB; external interface 256 bytes per cycle steady and gated (half of every 4,096 cycles)"
-        runs: 96
+        runs: 100
+        added: "part H, 4 runs, added after parts A to C had run and recorded before it ran: two held-out workloads of H2 (AC-66 names held-out workloads), off and on"
         cap: "100 RTL workload runs at 64 x 64 (docs/61 section 4). No run at a reduced scale is listed: the workload sets of PE-1.5 are 64 x 64"
         list: results/pe1_5d/run_manifest.json
         metrics: [total_cycles, authorization_wait, control_operations, acquire_retries, waits_for_acquire_and_seal, retiring_entry_cycles, entries_used]

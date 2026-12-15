@@ -121,6 +121,12 @@ def perf_list():
     for b in ("rv_i_layered_g8_m8", "rv_ii_layered_g36_m4", "rv_iii_layered_g72_m4"):
         for m in ("off", "own"):
             L.append(dict(part="C", base=b, external=PERF_EXT[0], plan="weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)", entries=8, cfg=CACHE8, mode=m))
+    # ADDED after parts A to C had run and before these ran (labelled; manifest version 4, second note): AC-66 asks for the added cycles on HELD-OUT workloads too and
+    # parts A to C use the revisit set and set K. Two workloads of H2 (a fresh and a weight-reuse one), the 8-entry stream-arena plan, steady interface, off and on:
+    # the four runs left of the 100. H2 is not used to fit anything here; these are RTL measurements
+    for b in ("h264_03_fresh", "h264_07_weight"):
+        for m in ("off", "own"):
+            L.append(dict(part="H", base=b, external=PERF_EXT[0], plan="stream arenas, 6 operand + 2 result (held-out workload, added)", entries=8, cfg=STREAM8, mode=m))
     for x in L:
         x["id"] = f"{x['part']}__{x['base']}__{x['external'].replace(' ', '').replace(',', '')}__{x['entries'] or 'static'}{'c' if x['cfg'] and x['cfg'].get('cache_arenas') else ''}__{x['mode']}"
     assert len({x["id"] for x in L}) == len(L) <= 100
@@ -134,7 +140,8 @@ def perf_manifest():
                recorded="before the first run of the list; a run that cannot be planned is recorded as not applicable, none is replaced",
                budget="at most 100 RTL workload runs at 64 x 64 (docs/61 section 4, approved in docs/65 section 9)", runs=len(L), capacity=CAP,
                question="what do validated configuration and region ownership cost on the RTL, on the SAME arena plan and hardware, and what does the arena plan itself cost against static block-level scheduling",
-               parts=dict(A="6 workloads x 2 external interfaces: the static block-level plan (reference); the 8-entry stream-arena plan with the mechanisms off, with ownership (engine variant B), with ownership and the engine's bypass; "
+               added_after_the_first_runs="part H (4 runs): recorded in this file before they ran; parts A to C had run (96 of 96 pass) and their rows are not touched",
+               parts=dict(H="ADDED: two held-out workloads of H2, the 8-entry stream-arena plan, steady interface, off and on (AC-66: the cost on held-out workloads)", A="6 workloads x 2 external interfaces: the static block-level plan (reference); the 8-entry stream-arena plan with the mechanisms off, with ownership (engine variant B), with ownership and the engine's bypass; "
                             "with validated configuration alone on the steady interface",
                           B="table-size sensitivity: 2, 4 and 16 entries, 3 workloads x 2 external interfaces, the mechanisms off and on",
                           C="reuse-aware arenas (weight cache), 8 entries, 3 workloads, steady interface, off and on"),
@@ -169,15 +176,20 @@ def perf_one(x):
     return dict(row, run="run", **r)
 
 
-def perf(jobs):
+def perf(jobs, part=None):
     import pe1_5b as B
     man = json.load(open(os.path.join(RES, "run_manifest.json")))
     L = perf_list()
     assert [x["id"] for x in L] == [x["id"] for x in man["list"]], "the list differs from the recorded one"
+    if part:      # an added part: its runs only; the rows of the parts that ran before are kept as they are
+        old = [r for r in csv.DictReader(open(os.path.join(RES, "perf.csv"))) if r["part"] != part]
+        L = [x for x in L if x["part"] == part]
     rows = B.pool_map(perf_one, L, jobs)
     again = [i for i, r in enumerate(rows) if r.get("run") == "not run"]      # the first build of a hardware point can collide with another worker's: once more, alone, and counted
     for i in again:
         rows[i] = dict(perf_one(L[i]), repeated_alone_after_a_harness_failure=True)
+    if part:
+        rows = old + rows
     keys = []
     for r in rows:
         keys += [k for k in r if k not in keys]
@@ -185,6 +197,8 @@ def perf(jobs):
     with open(os.path.join(RES, "perf.csv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=keys); wr.writeheader(); wr.writerows(rows)
     ran = [r for r in rows if r.get("run") == "run"]
+    for r in ran:
+        r["passed"] = str(r["passed"]) == "True"
     print(f"XD6: {len(rows)} listed, {len(ran)} run, {sum(1 for r in ran if r['passed'])} pass, {sum(1 for r in rows if r.get('run') == 'not applicable')} not applicable, {len(again)} repeated alone")
     for r in ran:
         if not r["passed"]:
@@ -209,7 +223,7 @@ def main():
     if a and a[0] == "perf-manifest":
         return perf_manifest()
     if a and a[0] == "perf":
-        return perf(jobs)
+        return perf(jobs, a[a.index("--part") + 1] if "--part" in a else None)
     if a and a[0] == "try":
         return try_one(a[1:])
     print(__doc__)

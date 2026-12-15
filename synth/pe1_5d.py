@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""PE-1.5 stage d, experiment XD4: the cost of validated configuration and region ownership. Generic synthesis (Yosys: synth; abc -g NAND; the flow of the
+closure, synth/aix_arch_synth.py) -> results/pe1_5d/synthesis.json.
+
+    python3 synth/pe1_5d.py [--only NAME_PREFIX]
+
+Evidence class SYNTHESIZED (generic NAND2 mapping, no cell library, no wires, no placement): flip-flops, NAND2-equivalent logic, depth in NAND2 levels.
+STRUCTURAL figures: they order alternatives and show growth; they are not timing closure and no clock frequency follows from them.
+
+  table      rtl/l1/l1_own.v at 2, 4, 8, 16 entries x 1, 2, 4 ports (the 12 jobs of docs/61 section 4), 2 MiB of 64-byte words (15 address bits), generation width 4
+  port       the acceptance logic of a two-port L1 (synth/tops/l1_port_own.v: the front and the port guards, no channels, no banks): the mechanisms off (the guards
+             of the tag), validated configuration alone, and with the table at 2, 4, 8, 16 entries. Depth per path group: request -> channel valid and
+             refusal (THE acceptance path), control channel -> its answer, anything -> registers
+  pe         the PE's controllers: the read-out engine and its guard (original against variant B), the DMA-IN controller (OWN = 0 against 1)
+"""
+import json, os, subprocess, sys, tempfile, time
+from collections import defaultdict, deque
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path[:0] = [os.path.dirname(__file__), os.path.join(ROOT, "tools")]
+import aix_arch_synth as S, run as SR  # noqa: E402
+import gen_params as GP  # noqa: E402
+
+L1F = ["rtl/l1/l1_front.v", "rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_guard.v"]
+RQ_IN = ("rq_valid", "rq_addr", "rq_words", "rq_last", "rq_tok", "wq_valid", "wq_addr", "wq_words", "wq_last", "wq_tok", "wq_id", "wq_epoch", "rd_ent", "rd_gen", "rd_lo", "rd_hi", "wr_ent", "wr_gen", "wr_lo", "wr_hi")
+RQ_OUT = ("c_rq_valid", "c_wq_valid", "rq_err", "wq_err", "rq_code", "wq_code", "rd_ok", "wr_ok", "rd_code", "wr_code")
+RC_IN = ("rc_valid", "rc_op", "rc_ent", "rc_lo", "rc_hi", "rc_wr", "rc_rdm", "rc_gen")
+RC_OUT = ("rc_ready", "rc_err", "rc_code", "rc_state", "rc_gout")
+PORT = dict(NP=2, WB=64, AW=15, CAPW=32768, RQ=4, WQ=4, NI=4)
+
+
+def jobs():
+    c = GP.generics(GP.load(os.path.join(ROOT, "config", "pe14c_candidate.yaml")))
+    J = []
+    for r in (2, 4, 8, 16):
+        for p in (1, 2, 4):
+            J.append(dict(name=f"table_r{r}_p{p}", group="table", top="l1_own", sources=["rtl/l1/l1_own.v"], params=dict(NP=p, R=r, GW=4, AW=15, CAPW=32768, RQ=6, WQ=4, XW=33), what=f"the region table, {r} entries, {p} port(s)"))
+    P1 = ["synth/tops/l1_port_own.v"] + L1F
+    J.append(dict(name="port_off", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=0, OWN=0), what="acceptance logic of two ports, mechanisms off (the guards of the tag)"))
+    J.append(dict(name="port_cfgv", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=0), what="... with validated configuration"))
+    for r in (2, 4, 8, 16):
+        J.append(dict(name=f"port_own_r{r}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=1, R=r, GW=4), what=f"... with validated configuration and the region table of {r} entries"))
+    eng = dict(NB=c["L0NB"], WB=c["L0WB"], DEPTH=c["L0DEPTH"], AWD=(c["L0NB"] * c["L0DEPTH"] - 1).bit_length(), NLO=c["DONL"], ISS=c["DOISS"], ORW=c["DORW"], EGQ=c["DOEGQ"], NO=c["DONO"], TGW=4, DQ=c["DODQ"], CQ=c["DOCQ"])
+    J.append(dict(name="engine_original", group="pe", top="l0_dma_out", sources=["rtl/dma/l0_dma_out.v", "rtl/dma/l0_ingress_lanes.v"], params=eng, what="read-out engine of the tag"))
+    J.append(dict(name="engine_b", group="pe", top="l0_dma_out_b", sources=["rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_ingress_lanes.v"], params=dict(eng, TKW=7, BYP=0), what="read-out engine, variant B"))
+    J.append(dict(name="engine_b_bypass", group="pe", top="l0_dma_out_b", sources=["rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_ingress_lanes.v"], params=dict(eng, TKW=7, BYP=1), what="read-out engine, variant B with the bypass"))
+    gd = dict(NB=c["L0NB"], WB=c["L0WB"], DEPTH=c["L0DEPTH"], AWD=eng["AWD"], WAW=15)
+    J.append(dict(name="guard_original", group="pe", top="l0_dma_out_guard", sources=["rtl/dma/l0_dma_out_guard.v"], params=dict(gd, NT=c["DODQ"] + c["DOCQ"]), what="read-out guard of the tag"))
+    J.append(dict(name="guard_b", group="pe", top="l0_dma_out_guard_b", sources=["rtl/dma/l0_dma_out_guard_b.v"], params=dict(gd, NT=c["DODQ"] + c["DOCQ"] + 1, RW=3, GW=4), what="read-out guard, variant B"))
+    di = dict(NB=c["L0NB"], WB=c["L0WB"], DEPTH=c["L0DEPTH"], AWD=eng["AWD"], NWL=(c["C"] * 4 + c["L0WB"] - 1) // c["L0WB"], DQ=c["DIDQ"], OQ=c["DIOQ"], WAW=15)
+    J.append(dict(name="dma_in_off", group="pe", top="l0_dma_in", sources=["rtl/dma/l0_dma_in.v"], params=dict(di, OWN=0, TKW=1), what="DMA-IN controller, OWN = 0 (the tag's behaviour)"))
+    J.append(dict(name="dma_in_own", group="pe", top="l0_dma_in", sources=["rtl/dma/l0_dma_in.v"], params=dict(di, OWN=1, TKW=7), what="DMA-IN controller, OWN = 1"))
+    return J
+
+
+def one(job, timeout=3000):
+    tmp = tempfile.mkdtemp(); t0 = time.time()
+    paths = SR._prepared(job, tmp)
+    reads = "\n".join(f"read_verilog -sv {q}" for q in paths); js = os.path.join(tmp, "g.json")
+    r = subprocess.run(["yosys", "-p", f"{reads}\nhierarchy -top {job['top']}\nproc\nflatten\nsynth -top {job['top']}\nabc -g NAND\nopt_clean\nltp -noff\nstat\nwrite_json {js}"], capture_output=True, text=True, timeout=timeout)
+    if r.returncode:
+        return dict(error=[l for l in (r.stdout + r.stderr).splitlines() if "ERROR" in l][-1:])
+    import re
+    tail = r.stdout[r.stdout.rfind("Printing statistics"):]
+    cells = {m.group(2): int(m.group(1)) for m in re.finditer(r"^\s+(\d+)\s+(\$_\w+_)\s*$", tail, re.M)}
+    ff = sum(v for k, v in cells.items() if "DFF" in k)
+    GEW = {"$_NAND_": 1.0, "$_NOT_": 0.67, "$_AND_": 1.33, "$_OR_": 1.33, "$_NOR_": 1.0, "$_ANDNOT_": 1.33, "$_ORNOT_": 1.33, "$_XOR_": 2.33, "$_XNOR_": 2.33, "$_MUX_": 2.33}
+    comb = sum(GEW.get(k, 1.5) * v for k, v in cells.items() if "DFF" not in k)
+    m = re.search(r"Longest topological path in .* \(length=(\d+)\)", r.stdout)
+    out = dict(flip_flops=ff, logic_nand2_equivalents=round(comb), depth_nand2_levels=int(m.group(1)) if m else None)
+    # depth per path group, on the mapped netlist (the method of synth/ingress.py)
+    mod = json.load(open(js))["modules"][job["top"]]
+    drv, sinks, cmb, regq, regd = {}, defaultdict(list), {}, set(), set()
+    for n, c in mod["cells"].items():
+        pd = c["port_directions"]
+        if c["type"].startswith(("$_DFF", "$_SDFF", "$_ADFF", "$_ALDFF", "$_DLATCH")):
+            for pn, bits in c["connections"].items():
+                if pn in ("C", "R", "S", "CLK", "ARST"):
+                    continue
+                for b in bits:
+                    if isinstance(b, int):
+                        (regq if pd[pn] == "output" else regd).add(b)
+        else:
+            ins = [b for pn, bits in c["connections"].items() if pd[pn] == "input" for b in bits if isinstance(b, int)]
+            outs = [b for pn, bits in c["connections"].items() if pd[pn] == "output" for b in bits if isinstance(b, int)]
+            cmb[n] = (ins, outs)
+            for b in outs:
+                drv[b] = n
+            for b in ins:
+                sinks[b].append(n)
+    indeg = {n: sum(1 for b in ins if b in drv) for n, (ins, _) in cmb.items()}
+    order, q = [], deque(n for n, d in indeg.items() if d == 0)
+    while q:
+        n = q.popleft(); order.append(n)
+        for b in cmb[n][1]:
+            for s_ in sinks[b]:
+                indeg[s_] -= 1
+                if indeg[s_] == 0:
+                    q.append(s_)
+    ports = mod["ports"]
+    pb = lambda names: {b for n in names if n in ports for b in ports[n]["bits"] if isinstance(b, int)}
+    starts = dict(request=pb(RQ_IN), control=pb(RC_IN), registers=regq)
+    ends = dict(request_answer=pb(RQ_OUT), control_answer=pb(RC_OUT), registers=regd)
+    paths_ = {}
+    for sn, sb in starts.items():
+        if not sb:
+            continue
+        lvl = {b: 0 for b in sb}
+        for n in order:
+            ins, outs = cmb[n]
+            d = max((lvl[b] for b in ins if b in lvl), default=None)
+            if d is not None:
+                for b in outs:
+                    lvl[b] = d + 1
+        for en, eb in ends.items():
+            v = max((lvl[b] for b in eb if b in lvl), default=None)
+            if v is not None:
+                paths_[f"{sn} -> {en}"] = v
+    out.update(depth_by_path=paths_, seconds=round(time.time() - t0, 1))
+    return out
+
+
+def main():
+    a = sys.argv[1:]
+    only = a[a.index("--only") + 1] if "--only" in a else None
+    J = [j for j in jobs() if not only or j["name"].startswith(only)]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        res = list(ex.map(one, J))
+    rows = [dict(name=j["name"], group=j["group"], top=j["top"], parameters=j["params"], what=j["what"], **r) for j, r in zip(J, res)]
+    for r in rows:
+        print(f"{r['name']:18s} ff {r.get('flip_flops')}  logic {r.get('logic_nand2_equivalents')}  depth {r.get('depth_nand2_levels')}  {r.get('depth_by_path') or r.get('error')}")
+    if not only:
+        ver = subprocess.run(["yosys", "-V"], capture_output=True, text=True).stdout.strip()
+        os.makedirs(os.path.join(ROOT, "results", "pe1_5d"), exist_ok=True)
+        json.dump(dict(evidence="SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires", tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", "pe1_5d", "synthesis.json"), "w"), indent=1)
+    return 0 if all("error" not in r for r in rows) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

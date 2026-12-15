@@ -4,10 +4,12 @@
  "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64; model figures beside them are MODEL",
  "recorded": "before the first run of the list; a run that cannot be planned is recorded as not applicable, none is replaced",
  "budget": "at most 100 RTL workload runs at 64 x 64 (docs/61 section 4, approved in docs/65 section 9)",
- "runs": 96,
+ "runs": 100,
  "capacity": "512 KiB",
  "question": "what do validated configuration and region ownership cost on the RTL, on the SAME arena plan and hardware, and what does the arena plan itself cost against static block-level scheduling",
+ "added_after_the_first_runs": "part H (4 runs): recorded in this file before they ran; parts A to C had run (96 of 96 pass) and their rows are not touched",
  "parts": {
+  "H": "ADDED: two held-out workloads of H2, the 8-entry stream-arena plan, steady interface, off and on (AC-66: the cost on held-out workloads)",
   "A": "6 workloads x 2 external interfaces: the static block-level plan (reference); the 8-entry stream-arena plan with the mechanisms off, with ownership (engine variant B), with ownership and the engine's bypass; with validated configuration alone on the steady interface",
   "B": "table-size sensitivity: 2, 4 and 16 entries, 3 workloads x 2 external interfaces, the mechanisms off and on",
   "C": "reuse-aware arenas (weight cache), 8 entries, 3 workloads, steady interface, off and on"
@@ -39,7 +41,7 @@
    "what": "as own, a descriptor authorized while the read stage is free starts in that cycle"
   }
  },
- "sources_git_head": "de50bb9",
+ "sources_git_head": "701507c",
  "list": [
   {
    "part": "A",
@@ -1426,6 +1428,66 @@
    },
    "mode": "own",
    "id": "C__rv_iii_layered_g72_m4__256steady__8c__own"
+  },
+  {
+   "part": "H",
+   "base": "h264_03_fresh",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, added)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "H__h264_03_fresh__256steady__8__off"
+  },
+  {
+   "part": "H",
+   "base": "h264_03_fresh",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, added)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "H__h264_03_fresh__256steady__8__own"
+  },
+  {
+   "part": "H",
+   "base": "h264_07_weight",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, added)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "H__h264_07_weight__256steady__8__off"
+  },
+  {
+   "part": "H",
+   "base": "h264_07_weight",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, added)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "H__h264_07_weight__256steady__8__own"
   }
  ]
 }

@@ -1,0 +1,737 @@
+{
+ "evidence": "SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires",
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "jobs": 25,
+ "rows": [
+  {
+   "name": "table_r2_p1",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 1,
+    "R": 2,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 2 entries, 1 port(s)",
+   "flip_flops": 118,
+   "logic_nand2_equivalents": 2247,
+   "depth_nand2_levels": 45,
+   "depth_by_path": {
+    "request -> request_answer": 31,
+    "request -> control_answer": 17,
+    "request -> registers": 29,
+    "control -> control_answer": 33,
+    "control -> registers": 45,
+    "registers -> request_answer": 31,
+    "registers -> control_answer": 33,
+    "registers -> registers": 45
+   },
+   "seconds": 1.1
+  },
+  {
+   "name": "table_r2_p2",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 2,
+    "R": 2,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 2 entries, 2 port(s)",
+   "flip_flops": 161,
+   "logic_nand2_equivalents": 4051,
+   "depth_nand2_levels": 58,
+   "depth_by_path": {
+    "request -> request_answer": 48,
+    "request -> control_answer": 21,
+    "request -> registers": 33,
+    "control -> control_answer": 46,
+    "control -> registers": 58,
+    "registers -> request_answer": 47,
+    "registers -> control_answer": 46,
+    "registers -> registers": 58
+   },
+   "seconds": 1.6
+  },
+  {
+   "name": "table_r2_p4",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 4,
+    "R": 2,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 2 entries, 4 port(s)",
+   "flip_flops": 246,
+   "logic_nand2_equivalents": 7395,
+   "depth_nand2_levels": 65,
+   "depth_by_path": {
+    "request -> request_answer": 36,
+    "request -> control_answer": 21,
+    "request -> registers": 33,
+    "control -> control_answer": 52,
+    "control -> registers": 64,
+    "registers -> request_answer": 35,
+    "registers -> control_answer": 53,
+    "registers -> registers": 65
+   },
+   "seconds": 3.3
+  },
+  {
+   "name": "table_r4_p1",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 1,
+    "R": 4,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 4 entries, 1 port(s)",
+   "flip_flops": 220,
+   "logic_nand2_equivalents": 3907,
+   "depth_nand2_levels": 48,
+   "depth_by_path": {
+    "request -> request_answer": 48,
+    "request -> control_answer": 19,
+    "request -> registers": 31,
+    "control -> control_answer": 36,
+    "control -> registers": 48,
+    "registers -> request_answer": 45,
+    "registers -> control_answer": 35,
+    "registers -> registers": 47
+   },
+   "seconds": 1.6
+  },
+  {
+   "name": "table_r4_p2",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 2,
+    "R": 4,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 4 entries, 2 port(s)",
+   "flip_flops": 289,
+   "logic_nand2_equivalents": 6687,
+   "depth_nand2_levels": 60,
+   "depth_by_path": {
+    "request -> request_answer": 42,
+    "request -> control_answer": 21,
+    "request -> registers": 33,
+    "control -> control_answer": 48,
+    "control -> registers": 60,
+    "registers -> request_answer": 40,
+    "registers -> control_answer": 48,
+    "registers -> registers": 60
+   },
+   "seconds": 2.3
+  },
+  {
+   "name": "table_r4_p4",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 4,
+    "R": 4,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 4 entries, 4 port(s)",
+   "flip_flops": 426,
+   "logic_nand2_equivalents": 12294,
+   "depth_nand2_levels": 67,
+   "depth_by_path": {
+    "request -> request_answer": 51,
+    "request -> control_answer": 23,
+    "request -> registers": 35,
+    "control -> control_answer": 54,
+    "control -> registers": 66,
+    "registers -> request_answer": 48,
+    "registers -> control_answer": 55,
+    "registers -> registers": 67
+   },
+   "seconds": 4.2
+  },
+  {
+   "name": "table_r8_p1",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 1,
+    "R": 8,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 8 entries, 1 port(s)",
+   "flip_flops": 414,
+   "logic_nand2_equivalents": 6863,
+   "depth_nand2_levels": 54,
+   "depth_by_path": {
+    "request -> request_answer": 54,
+    "request -> control_answer": 20,
+    "request -> registers": 32,
+    "control -> control_answer": 38,
+    "control -> registers": 50,
+    "registers -> request_answer": 49,
+    "registers -> control_answer": 37,
+    "registers -> registers": 49
+   },
+   "seconds": 2.6
+  },
+  {
+   "name": "table_r8_p2",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 2,
+    "R": 8,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 8 entries, 2 port(s)",
+   "flip_flops": 525,
+   "logic_nand2_equivalents": 11171,
+   "depth_nand2_levels": 61,
+   "depth_by_path": {
+    "request -> request_answer": 53,
+    "request -> control_answer": 23,
+    "request -> registers": 35,
+    "control -> control_answer": 49,
+    "control -> registers": 61,
+    "registers -> request_answer": 45,
+    "registers -> control_answer": 49,
+    "registers -> registers": 61
+   },
+   "seconds": 3.8
+  },
+  {
+   "name": "table_r8_p4",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 4,
+    "R": 8,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 8 entries, 4 port(s)",
+   "flip_flops": 746,
+   "logic_nand2_equivalents": 19946,
+   "depth_nand2_levels": 69,
+   "depth_by_path": {
+    "request -> request_answer": 49,
+    "request -> control_answer": 26,
+    "request -> registers": 38,
+    "control -> control_answer": 56,
+    "control -> registers": 68,
+    "registers -> request_answer": 43,
+    "registers -> control_answer": 57,
+    "registers -> registers": 69
+   },
+   "seconds": 7.5
+  },
+  {
+   "name": "table_r16_p1",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 1,
+    "R": 16,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 16 entries, 1 port(s)",
+   "flip_flops": 792,
+   "logic_nand2_equivalents": 12459,
+   "depth_nand2_levels": 58,
+   "depth_by_path": {
+    "request -> request_answer": 58,
+    "request -> control_answer": 24,
+    "request -> registers": 36,
+    "control -> control_answer": 42,
+    "control -> registers": 54,
+    "registers -> request_answer": 48,
+    "registers -> control_answer": 41,
+    "registers -> registers": 53
+   },
+   "seconds": 4.5
+  },
+  {
+   "name": "table_r16_p2",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 2,
+    "R": 16,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 16 entries, 2 port(s)",
+   "flip_flops": 977,
+   "logic_nand2_equivalents": 20073,
+   "depth_nand2_levels": 63,
+   "depth_by_path": {
+    "request -> request_answer": 56,
+    "request -> control_answer": 28,
+    "request -> registers": 40,
+    "control -> control_answer": 51,
+    "control -> registers": 63,
+    "registers -> request_answer": 47,
+    "registers -> control_answer": 51,
+    "registers -> registers": 63
+   },
+   "seconds": 6.2
+  },
+  {
+   "name": "table_r16_p4",
+   "group": "table",
+   "top": "l1_own",
+   "parameters": {
+    "NP": 4,
+    "R": 16,
+    "GW": 4,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 6,
+    "WQ": 4,
+    "XW": 33
+   },
+   "what": "the region table, 16 entries, 4 port(s)",
+   "flip_flops": 1346,
+   "logic_nand2_equivalents": 35654,
+   "depth_nand2_levels": 71,
+   "depth_by_path": {
+    "request -> request_answer": 57,
+    "request -> control_answer": 28,
+    "request -> registers": 40,
+    "control -> control_answer": 58,
+    "control -> registers": 70,
+    "registers -> request_answer": 51,
+    "registers -> control_answer": 59,
+    "registers -> registers": 71
+   },
+   "seconds": 12.5
+  },
+  {
+   "name": "port_off",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 0,
+    "OWN": 0
+   },
+   "what": "acceptance logic of two ports, mechanisms off (the guards of the tag)",
+   "flip_flops": 159,
+   "logic_nand2_equivalents": 2697,
+   "depth_nand2_levels": 63,
+   "depth_by_path": {
+    "request -> request_answer": 53,
+    "request -> registers": 63,
+    "registers -> request_answer": 48,
+    "registers -> registers": 58
+   },
+   "seconds": 1.2
+  },
+  {
+   "name": "port_cfgv",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 1,
+    "OWN": 0
+   },
+   "what": "... with validated configuration",
+   "flip_flops": 289,
+   "logic_nand2_equivalents": 3036,
+   "depth_nand2_levels": 61,
+   "depth_by_path": {
+    "request -> request_answer": 51,
+    "request -> registers": 61,
+    "registers -> request_answer": 48,
+    "registers -> registers": 58
+   },
+   "seconds": 1.8
+  },
+  {
+   "name": "port_own_r2",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 1,
+    "OWN": 1,
+    "R": 2,
+    "GW": 4
+   },
+   "what": "... with validated configuration and the region table of 2 entries",
+   "flip_flops": 812,
+   "logic_nand2_equivalents": 9003,
+   "depth_nand2_levels": 96,
+   "depth_by_path": {
+    "request -> request_answer": 70,
+    "request -> control_answer": 86,
+    "request -> registers": 96,
+    "control -> control_answer": 42,
+    "control -> registers": 52,
+    "registers -> request_answer": 39,
+    "registers -> control_answer": 54,
+    "registers -> registers": 64
+   },
+   "seconds": 4.2
+  },
+  {
+   "name": "port_own_r4",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 1,
+    "OWN": 1,
+    "R": 4,
+    "GW": 4
+   },
+   "what": "... with validated configuration and the region table of 4 entries",
+   "flip_flops": 940,
+   "logic_nand2_equivalents": 11936,
+   "depth_nand2_levels": 101,
+   "depth_by_path": {
+    "request -> request_answer": 75,
+    "request -> control_answer": 89,
+    "request -> registers": 101,
+    "control -> control_answer": 49,
+    "control -> registers": 61,
+    "registers -> request_answer": 49,
+    "registers -> control_answer": 63,
+    "registers -> registers": 75
+   },
+   "seconds": 4.8
+  },
+  {
+   "name": "port_own_r8",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 1,
+    "OWN": 1,
+    "R": 8,
+    "GW": 4
+   },
+   "what": "... with validated configuration and the region table of 8 entries",
+   "flip_flops": 1176,
+   "logic_nand2_equivalents": 16838,
+   "depth_nand2_levels": 100,
+   "depth_by_path": {
+    "request -> request_answer": 69,
+    "request -> control_answer": 90,
+    "request -> registers": 100,
+    "control -> control_answer": 51,
+    "control -> registers": 61,
+    "registers -> request_answer": 43,
+    "registers -> control_answer": 59,
+    "registers -> registers": 69
+   },
+   "seconds": 6.0
+  },
+  {
+   "name": "port_own_r16",
+   "group": "port",
+   "top": "l1_port_own",
+   "parameters": {
+    "NP": 2,
+    "WB": 64,
+    "AW": 15,
+    "CAPW": 32768,
+    "RQ": 4,
+    "WQ": 4,
+    "NI": 4,
+    "CFGV": 1,
+    "OWN": 1,
+    "R": 16,
+    "GW": 4
+   },
+   "what": "... with validated configuration and the region table of 16 entries",
+   "flip_flops": 1628,
+   "logic_nand2_equivalents": 26416,
+   "depth_nand2_levels": 103,
+   "depth_by_path": {
+    "request -> request_answer": 71,
+    "request -> control_answer": 91,
+    "request -> registers": 103,
+    "control -> control_answer": 51,
+    "control -> registers": 63,
+    "registers -> request_answer": 49,
+    "registers -> control_answer": 68,
+    "registers -> registers": 80
+   },
+   "seconds": 8.0
+  },
+  {
+   "name": "engine_original",
+   "group": "pe",
+   "top": "l0_dma_out",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NLO": 4,
+    "ISS": 0,
+    "ORW": 16,
+    "EGQ": 0,
+    "NO": 4,
+    "TGW": 4,
+    "DQ": 2,
+    "CQ": 4
+   },
+   "what": "read-out engine of the tag",
+   "flip_flops": 8738,
+   "logic_nand2_equivalents": 95750,
+   "depth_nand2_levels": 62,
+   "depth_by_path": {
+    "request -> registers": 50,
+    "registers -> registers": 62
+   },
+   "seconds": 14.6
+  },
+  {
+   "name": "engine_b",
+   "group": "pe",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NLO": 4,
+    "ISS": 0,
+    "ORW": 16,
+    "EGQ": 0,
+    "NO": 4,
+    "TGW": 4,
+    "DQ": 2,
+    "CQ": 4,
+    "TKW": 7,
+    "BYP": 0
+   },
+   "what": "read-out engine, variant B",
+   "flip_flops": 8737,
+   "logic_nand2_equivalents": 95905,
+   "depth_nand2_levels": 66,
+   "depth_by_path": {
+    "request -> registers": 50,
+    "registers -> registers": 66
+   },
+   "seconds": 14.8
+  },
+  {
+   "name": "engine_b_bypass",
+   "group": "pe",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NLO": 4,
+    "ISS": 0,
+    "ORW": 16,
+    "EGQ": 0,
+    "NO": 4,
+    "TGW": 4,
+    "DQ": 2,
+    "CQ": 4,
+    "TKW": 7,
+    "BYP": 1
+   },
+   "what": "read-out engine, variant B with the bypass",
+   "flip_flops": 8737,
+   "logic_nand2_equivalents": 95806,
+   "depth_nand2_levels": 64,
+   "depth_by_path": {
+    "request -> registers": 56,
+    "registers -> registers": 64
+   },
+   "seconds": 12.9
+  },
+  {
+   "name": "guard_original",
+   "group": "pe",
+   "top": "l0_dma_out_guard",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "WAW": 15,
+    "NT": 6
+   },
+   "what": "read-out guard of the tag",
+   "flip_flops": 78,
+   "logic_nand2_equivalents": 3089,
+   "depth_nand2_levels": 87,
+   "depth_by_path": {
+    "registers -> registers": 87
+   },
+   "seconds": 2.2
+  },
+  {
+   "name": "guard_b",
+   "group": "pe",
+   "top": "l0_dma_out_guard_b",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "WAW": 15,
+    "NT": 7,
+    "RW": 3,
+    "GW": 4
+   },
+   "what": "read-out guard, variant B",
+   "flip_flops": 165,
+   "logic_nand2_equivalents": 7005,
+   "depth_nand2_levels": 109,
+   "depth_by_path": {
+    "registers -> registers": 109
+   },
+   "seconds": 2.1
+  },
+  {
+   "name": "dma_in_off",
+   "group": "pe",
+   "top": "l0_dma_in",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 4,
+    "OQ": 2,
+    "WAW": 15,
+    "OWN": 0,
+    "TKW": 1
+   },
+   "what": "DMA-IN controller, OWN = 0 (the tag's behaviour)",
+   "flip_flops": 2805,
+   "logic_nand2_equivalents": 17606,
+   "depth_nand2_levels": 120,
+   "depth_by_path": {
+    "request -> registers": 60,
+    "registers -> registers": 120
+   },
+   "seconds": 7.4
+  },
+  {
+   "name": "dma_in_own",
+   "group": "pe",
+   "top": "l0_dma_in",
+   "parameters": {
+    "NB": 8,
+    "WB": 64,
+    "DEPTH": 512,
+    "AWD": 12,
+    "NWL": 4,
+    "DQ": 4,
+    "OQ": 2,
+    "WAW": 15,
+    "OWN": 1,
+    "TKW": 7
+   },
+   "what": "DMA-IN controller, OWN = 1",
+   "flip_flops": 2829,
+   "logic_nand2_equivalents": 17707,
+   "depth_nand2_levels": 120,
+   "depth_by_path": {
+    "request -> registers": 63,
+    "registers -> registers": 120
+   },
+   "seconds": 6.7
+  }
+ ]
+}
