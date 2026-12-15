@@ -316,8 +316,8 @@ class Sched:
     # ------------------------------------------------------------------ attribution: what blocks an operand, what blocks a read-out
     def _why_operand(self, key, c):
         cand = [d for d in self.D if d["key"] == key and d["done"] < 0]
-        if not cand:
-            return "unattributed" if key not in self.dep else "engine"      # a chained operand: its producer tile is still computing
+        if not cand:      # the block has arrived and the sequencer has not acted on it yet (the gate's latency), or it is a chained operand whose producer tile is still computing
+            return "engine" if key in self.dep else "operand_arrival"
         d = cand[0]
         head = next(x for x in self.D if x["done"] < 0)                      # the transfers are served in order: the first one not done holds the others
         return self._why_transfer(head, c)
@@ -427,7 +427,7 @@ class Sched:
             if ok and c >= d["elig"] + k["dma_acc"] and c >= self.dlast_acc + k["dma_next"] and inflight < self.cfg.dma_in_descriptors:
                 d["acc"] = c; self.dlast_acc = c
                 old = self.slot.get(d["slot"])
-                if old is not None and old != d["key"]:
+                if old is not None and old != d["key"] and "L0_space" not in self.relax:      # relaxed: an L0 with room for every block (nothing is overwritten)
                     self.res.pop(old, None)
                 self.res.pop(d["key"], None)
                 self.slot[d["slot"]] = d["key"]

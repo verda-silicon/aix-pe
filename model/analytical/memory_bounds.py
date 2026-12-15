@@ -71,17 +71,14 @@ def bounds(w, ext=None):
         why = "tiles or read-outs wait for the synthetic vector client, which no model here covers"
     up = None
     if why is None:
-        stretch = (lambda n: _avail_time(n, xon, xper) + (xper - xon if xper else 0))
-        xe = max(1, min(xw, cfg.dma_out_built)) if plan else 1
-        xr = max(1, min(xw, cfg.dma_in_built)) if plan else 1
-        u = dict(refills=sum(LAT["refill"] + stretch(-(-o["words"] // 1)) for o in ops if o["kind"] == "W") if plan else 0,
+        stretch = (lambda n: _avail_time(n, xon, xper) + (xper - xon if xper else 0))      # n available cycles, plus one whole unavailable interval (U2)
+        u = dict(refills=sum(LAT["refill"] + stretch(o["words"]) for o in ops if o["kind"] == "W") if plan else 0,          # one word per available cycle (U4)
                  drains=0,      # the drains may end after the run's last cycle (the total counts tiles and read-outs): not part of this bound
                  transfers=sum(LAT["transfer"] + d["words"] for d in D),          # one word per cycle (U4)
                  loads=sum(LAT["load"] + v.beats.get(("A", t["a"]), 0) + v.beats.get(("B", t["b"]), 0) + 2 * KS["load_tail"] for t in v.tiles),
                  tiles=sum(LAT["tile"] + t["k"] + t["n"] - 1 + t["m"] + KS["commit"] + t.get("arrival", 0) for t in v.tiles),
                  read_outs=sum(LAT["read_out"] + e["words"] for e in v.egress),
                  drain_waits=sum(LAT["drain"] + stretch(e["words"]) for e in v.egress) if plan else 0)      # a read-out may wait for the drain that frees its destination
-        _ = (xe, xr)
         up = sum(u.values())
     else:
         u = None

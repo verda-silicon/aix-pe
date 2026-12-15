@@ -1,0 +1,375 @@
+{
+ "evidence": "MODEL and RTL-SIMULATED totals of the same plans (the eight ranked policies are static plans, so the RTL executes each of them); a pair of policies counts as indistinguishable when both differences are inside the model's mean absolute error on those runs",
+ "sets": {
+  "DV": {
+   "128 bytes per cycle, steady": {
+    "workloads": 21,
+    "mean_abs_model_error": 0.217,
+    "relative_to_static_geometric_mean": {
+     "P0_static": {
+      "rtl": 1.0,
+      "model": 1.0
+     },
+     "P1_ahead1": {
+      "rtl": 1.20177,
+      "model": 1.20638
+     },
+     "P2_ahead2": {
+      "rtl": 1.07394,
+      "model": 1.07444
+     },
+     "P3_ahead4": {
+      "rtl": 1.0,
+      "model": 1.0
+     },
+     "P4_batch2": {
+      "rtl": 1.0,
+      "model": 1.00033
+     },
+     "P5_batch4": {
+      "rtl": 1.01602,
+      "model": 1.01659
+     },
+     "P6_lazy50": {
+      "rtl": 0.99993,
+      "model": 0.99967
+     },
+     "P7_lazy75": {
+      "rtl": 0.99993,
+      "model": 0.99967
+     }
+    },
+    "model_order": [
+     "P6_lazy50",
+     "P7_lazy75",
+     "P0_static",
+     "P3_ahead4",
+     "P4_batch2",
+     "P5_batch4",
+     "P2_ahead2",
+     "P1_ahead1"
+    ],
+    "rtl_order": [
+     "P6_lazy50",
+     "P7_lazy75",
+     "P0_static",
+     "P3_ahead4",
+     "P4_batch2",
+     "P5_batch4",
+     "P2_ahead2",
+     "P1_ahead1"
+    ],
+    "pairs": {
+     "total": 588,
+     "both_within_model_error": 336,
+     "same_direction": 239,
+     "direction_differs": 13
+    },
+    "disagreements": [
+     {
+      "workload": "dv64_11_act",
+      "a": "P0_static",
+      "b": "P4_batch2",
+      "model_difference": -0.0053,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_11_act",
+      "a": "P2_ahead2",
+      "b": "P4_batch2",
+      "model_difference": -0.0053,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_11_act",
+      "a": "P3_ahead4",
+      "b": "P4_batch2",
+      "model_difference": -0.0053,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_11_act",
+      "a": "P4_batch2",
+      "b": "P6_lazy50",
+      "model_difference": 0.0053,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_11_act",
+      "a": "P4_batch2",
+      "b": "P7_lazy75",
+      "model_difference": 0.0053,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P0_static",
+      "b": "P6_lazy50",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P0_static",
+      "b": "P7_lazy75",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P3_ahead4",
+      "b": "P6_lazy50",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P3_ahead4",
+      "b": "P7_lazy75",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P4_batch2",
+      "b": "P6_lazy50",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P4_batch2",
+      "b": "P7_lazy75",
+      "model_difference": 0.0056,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P5_batch4",
+      "b": "P6_lazy50",
+      "model_difference": 0.0049,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_15_irregular",
+      "a": "P5_batch4",
+      "b": "P7_lazy75",
+      "model_difference": 0.0049,
+      "rtl_difference": 0.0
+     }
+    ],
+    "largest_rtl_gain_over_static": {
+     "P0_static": 0.0,
+     "P1_ahead1": 0.0083,
+     "P2_ahead2": 0.0,
+     "P3_ahead4": 0.0,
+     "P4_batch2": 0.0,
+     "P5_batch4": 0.0,
+     "P6_lazy50": -0.0014,
+     "P7_lazy75": -0.0014
+    },
+    "largest_rtl_loss_over_static": {
+     "P0_static": 0.0,
+     "P1_ahead1": 0.5386,
+     "P2_ahead2": 0.3986,
+     "P3_ahead4": 0.0,
+     "P4_batch2": 0.0,
+     "P5_batch4": 0.2298,
+     "P6_lazy50": 0.0,
+     "P7_lazy75": 0.0
+    }
+   },
+   "256 bytes per cycle, available half of every 1,024 cycles": {
+    "workloads": 21,
+    "mean_abs_model_error": 0.961,
+    "relative_to_static_geometric_mean": {
+     "P0_static": {
+      "rtl": 1.0,
+      "model": 1.0
+     },
+     "P1_ahead1": {
+      "rtl": 1.38609,
+      "model": 1.39908
+     },
+     "P2_ahead2": {
+      "rtl": 1.12047,
+      "model": 1.12851
+     },
+     "P3_ahead4": {
+      "rtl": 1.01544,
+      "model": 1.01659
+     },
+     "P4_batch2": {
+      "rtl": 1.00842,
+      "model": 1.03589
+     },
+     "P5_batch4": {
+      "rtl": 1.0314,
+      "model": 1.0396
+     },
+     "P6_lazy50": {
+      "rtl": 1.00167,
+      "model": 1.01079
+     },
+     "P7_lazy75": {
+      "rtl": 1.01949,
+      "model": 1.02097
+     }
+    },
+    "model_order": [
+     "P0_static",
+     "P6_lazy50",
+     "P3_ahead4",
+     "P7_lazy75",
+     "P4_batch2",
+     "P5_batch4",
+     "P2_ahead2",
+     "P1_ahead1"
+    ],
+    "rtl_order": [
+     "P0_static",
+     "P6_lazy50",
+     "P4_batch2",
+     "P3_ahead4",
+     "P7_lazy75",
+     "P5_batch4",
+     "P2_ahead2",
+     "P1_ahead1"
+    ],
+    "pairs": {
+     "total": 588,
+     "both_within_model_error": 212,
+     "same_direction": 361,
+     "direction_differs": 15
+    },
+    "disagreements": [
+     {
+      "workload": "dv64_18_split",
+      "a": "P1_ahead1",
+      "b": "P4_batch2",
+      "model_difference": -0.2592,
+      "rtl_difference": 0.1152
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P2_ahead2",
+      "b": "P4_batch2",
+      "model_difference": -0.2938,
+      "rtl_difference": 0.0656
+     },
+     {
+      "workload": "dv64_22_mixed",
+      "a": "P3_ahead4",
+      "b": "P4_batch2",
+      "model_difference": 0.0,
+      "rtl_difference": 0.0137
+     },
+     {
+      "workload": "dv64_22_mixed",
+      "a": "P3_ahead4",
+      "b": "P5_batch4",
+      "model_difference": 0.0,
+      "rtl_difference": 0.0137
+     },
+     {
+      "workload": "dv64_22_mixed",
+      "a": "P3_ahead4",
+      "b": "P6_lazy50",
+      "model_difference": 0.0,
+      "rtl_difference": 0.0137
+     },
+     {
+      "workload": "dv64_22_mixed",
+      "a": "P3_ahead4",
+      "b": "P7_lazy75",
+      "model_difference": 0.0,
+      "rtl_difference": 0.0137
+     },
+     {
+      "workload": "dv64_22_mixed",
+      "a": "P0_static",
+      "b": "P3_ahead4",
+      "model_difference": 0.0,
+      "rtl_difference": -0.0135
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P0_static",
+      "b": "P4_batch2",
+      "model_difference": -0.3362,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P3_ahead4",
+      "b": "P4_batch2",
+      "model_difference": -0.3362,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P4_batch2",
+      "b": "P5_batch4",
+      "model_difference": 0.5065,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P4_batch2",
+      "b": "P6_lazy50",
+      "model_difference": 0.5065,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_18_split",
+      "a": "P4_batch2",
+      "b": "P7_lazy75",
+      "model_difference": 0.5065,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_21_mixed",
+      "a": "P0_static",
+      "b": "P7_lazy75",
+      "model_difference": -0.01,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_21_mixed",
+      "a": "P3_ahead4",
+      "b": "P7_lazy75",
+      "model_difference": -0.01,
+      "rtl_difference": 0.0
+     },
+     {
+      "workload": "dv64_21_mixed",
+      "a": "P6_lazy50",
+      "b": "P7_lazy75",
+      "model_difference": -0.01,
+      "rtl_difference": 0.0
+     }
+    ],
+    "largest_rtl_gain_over_static": {
+     "P0_static": 0.0,
+     "P1_ahead1": 0.0107,
+     "P2_ahead2": 0.0,
+     "P3_ahead4": 0.0,
+     "P4_batch2": -0.1138,
+     "P5_batch4": -0.1138,
+     "P6_lazy50": -0.0041,
+     "P7_lazy75": -0.0041
+    },
+    "largest_rtl_loss_over_static": {
+     "P0_static": 0.0,
+     "P1_ahead1": 0.9066,
+     "P2_ahead2": 0.5205,
+     "P3_ahead4": 0.1474,
+     "P4_batch2": 0.3293,
+     "P5_batch4": 0.3353,
+     "P6_lazy50": 0.0371,
+     "P7_lazy75": 0.2425
+    }
+   }
+  }
+ }
+}

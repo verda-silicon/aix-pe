@@ -1,0 +1,471 @@
+{
+ "evidence": "MODEL (model/cycle/sched.py) against the RTL-SIMULATED records of the PE-1.4 closure (results/pe1_4_closure/e_*.csv); set CAL, development data",
+ "l1_constants": {
+  "open": 3,
+  "rd_load": 2,
+  "rd_store": 1,
+  "wr_first": 1,
+  "wr_lane": 1,
+  "wr_ack": 1,
+  "phase": 0
+ },
+ "constants": {
+  "gate": 1,
+  "load_tail": 2,
+  "accept": 1,
+  "inject": 2,
+  "ctx_a": 2,
+  "ctx_b": 1,
+  "commit": 2,
+  "seg": 1,
+  "dma_first": 3,
+  "dma_elig": 1,
+  "dma_acc": 1,
+  "dma_next": 2,
+  "in_issue": 1,
+  "in_done": 1,
+  "in_gap": 2,
+  "eg_acc": 1,
+  "out_req": 1,
+  "out_first": 5,
+  "out_done": 0,
+  "xs_issue": 1
+ },
+ "runs": 748,
+ "not_predicted": 0,
+ "by_stage": {
+  "e1r": {
+   "matrix workloads": {
+    "runs": 90,
+    "mean_abs": 0.598,
+    "median_abs": 0.127,
+    "p95_abs": 5.268,
+    "max_abs": 5.268,
+    "mean_signed": 0.496,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 80,
+    "within_3": 83,
+    "within_5": 84
+   },
+   "synthetic vector client present, no tile waits for it": {
+    "runs": 20,
+    "mean_abs": 0.199,
+    "median_abs": 0.156,
+    "p95_abs": 0.302,
+    "max_abs": 0.302,
+    "mean_signed": 0.199,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 20,
+    "within_3": 20,
+    "within_5": 20
+   },
+   "tiles wait for the synthetic vector client (outside the model)": {
+    "runs": 14,
+    "mean_abs": 2.504,
+    "median_abs": 0.32,
+    "p95_abs": 7.921,
+    "max_abs": 7.921,
+    "mean_signed": 2.321,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 10,
+    "within_3": 10,
+    "within_5": 10
+   }
+  },
+  "e1t": {
+   "matrix workloads": {
+    "runs": 100,
+    "mean_abs": 0.121,
+    "median_abs": 0.042,
+    "p95_abs": 0.234,
+    "max_abs": 1.275,
+    "mean_signed": 0.066,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 96,
+    "within_3": 100,
+    "within_5": 100
+   },
+   "synthetic vector client present, no tile waits for it": {
+    "runs": 20,
+    "mean_abs": 0.072,
+    "median_abs": 0.057,
+    "p95_abs": 0.109,
+    "max_abs": 0.109,
+    "mean_signed": 0.072,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 20,
+    "within_3": 20,
+    "within_5": 20
+   },
+   "tiles wait for the synthetic vector client (outside the model)": {
+    "runs": 14,
+    "mean_abs": 0.852,
+    "median_abs": 0.635,
+    "p95_abs": 1.907,
+    "max_abs": 1.907,
+    "mean_signed": 0.526,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 9,
+    "within_3": 14,
+    "within_5": 14
+   }
+  },
+  "e4c": {
+   "matrix workloads": {
+    "runs": 48,
+    "mean_abs": 0.718,
+    "median_abs": 0.15,
+    "p95_abs": 3.739,
+    "max_abs": 6.72,
+    "mean_signed": 0.247,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 38,
+    "within_3": 44,
+    "within_5": 47
+   },
+   "synthetic vector client present, no tile waits for it": {
+    "runs": 8,
+    "mean_abs": 0.106,
+    "median_abs": 0.156,
+    "p95_abs": 0.156,
+    "max_abs": 0.156,
+    "mean_signed": 0.106,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 8,
+    "within_3": 8,
+    "within_5": 8
+   },
+   "tiles wait for the synthetic vector client (outside the model)": {
+    "runs": 8,
+    "mean_abs": 5.858,
+    "median_abs": 8.365,
+    "p95_abs": 13.54,
+    "max_abs": 13.54,
+    "mean_signed": -5.858,
+    "above_10": 2,
+    "above_15": 0,
+    "within_1": 4,
+    "within_3": 4,
+    "within_5": 4
+   }
+  },
+  "e4h": {
+   "matrix workloads": {
+    "runs": 90,
+    "mean_abs": 0.206,
+    "median_abs": 0.064,
+    "p95_abs": 1.302,
+    "max_abs": 1.937,
+    "mean_signed": 0.07,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 84,
+    "within_3": 90,
+    "within_5": 90
+   },
+   "tiles wait for the synthetic vector client (outside the model)": {
+    "runs": 6,
+    "mean_abs": 0.134,
+    "median_abs": 0.116,
+    "p95_abs": 0.397,
+    "max_abs": 0.397,
+    "mean_signed": -0.001,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 6,
+    "within_3": 6,
+    "within_5": 6
+   }
+  },
+  "e4p": {
+   "matrix workloads": {
+    "runs": 126,
+    "mean_abs": 1.424,
+    "median_abs": 0.162,
+    "p95_abs": 6.977,
+    "max_abs": 17.099,
+    "mean_signed": 1.364,
+    "above_10": 4,
+    "above_15": 3,
+    "within_1": 95,
+    "within_3": 111,
+    "within_5": 115
+   },
+   "tiles wait for the synthetic vector client (outside the model)": {
+    "runs": 12,
+    "mean_abs": 58.692,
+    "median_abs": 61.04,
+    "p95_abs": 64.502,
+    "max_abs": 64.502,
+    "mean_signed": -58.692,
+    "above_10": 12,
+    "above_15": 12,
+    "within_1": 0,
+    "within_3": 0,
+    "within_5": 0
+   }
+  },
+  "e2r": {
+   "matrix workloads": {
+    "runs": 96,
+    "mean_abs": 0.356,
+    "median_abs": 0.032,
+    "p95_abs": 1.447,
+    "max_abs": 2.743,
+    "mean_signed": 0.336,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 82,
+    "within_3": 96,
+    "within_5": 96
+   }
+  },
+  "e2t": {
+   "matrix workloads": {
+    "runs": 96,
+    "mean_abs": 0.039,
+    "median_abs": 0.005,
+    "p95_abs": 0.088,
+    "max_abs": 0.778,
+    "mean_signed": 0.033,
+    "above_10": 0,
+    "above_15": 0,
+    "within_1": 96,
+    "within_3": 96,
+    "within_5": 96
+   }
+  }
+ },
+ "all_matrix": {
+  "runs": 646,
+  "mean_abs": 0.52,
+  "median_abs": 0.079,
+  "p95_abs": 2.591,
+  "max_abs": 17.099,
+  "mean_signed": 0.428,
+  "above_10": 4,
+  "above_15": 3,
+  "within_1": 571,
+  "within_3": 620,
+  "within_5": 628
+ },
+ "by_scale": {
+  "16x16": {
+   "runs": 288,
+   "mean_abs": 0.798,
+   "median_abs": 0.122,
+   "p95_abs": 5.268,
+   "max_abs": 15.136,
+   "mean_signed": 0.684,
+   "above_10": 2,
+   "above_15": 1,
+   "within_1": 235,
+   "within_3": 268,
+   "within_5": 272
+  },
+  "64x64": {
+   "runs": 358,
+   "mean_abs": 0.297,
+   "median_abs": 0.047,
+   "p95_abs": 1.302,
+   "max_abs": 17.099,
+   "mean_signed": 0.223,
+   "above_10": 2,
+   "above_15": 2,
+   "within_1": 336,
+   "within_3": 352,
+   "within_5": 356
+  }
+ },
+ "largest": [
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL3",
+   "rtl": 10071,
+   "model": 3575,
+   "error": -0.64502,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL3_L1TP0",
+   "rtl": 10050,
+   "model": 3575,
+   "error": -0.64428,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL0_L1TP0",
+   "rtl": 9584,
+   "model": 3575,
+   "error": -0.62698,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL0",
+   "rtl": 9528,
+   "model": 3575,
+   "error": -0.62479,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL3",
+   "rtl": 8039,
+   "model": 3132,
+   "error": -0.6104,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL3_L1TP0",
+   "rtl": 8039,
+   "model": 3132,
+   "error": -0.6104,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL0",
+   "rtl": 7038,
+   "model": 3132,
+   "error": -0.55499,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL0_L1TP0",
+   "rtl": 7035,
+   "model": 3132,
+   "error": -0.5548,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL1",
+   "rtl": 6928,
+   "model": 3132,
+   "error": -0.54792,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h16_resident_post_b4_pe1_3_regression_L0RPOL1_L1TP0",
+   "rtl": 6927,
+   "model": 3132,
+   "error": -0.54786,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL1_L1TP0",
+   "rtl": 7738,
+   "model": 3575,
+   "error": -0.53799,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_h64_split_post_b4_pe1_3_regression_L0RPOL1",
+   "rtl": 7731,
+   "model": 3575,
+   "error": -0.53758,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_t64_m64_fresh_l1_policy_L1POL4_L1TP0_l1pr3_l1pw3_l1s1_l1sgap0_l1spr0_l1spw0_l1srlen96_l1swlen8",
+   "rtl": 3047,
+   "model": 3568,
+   "error": 0.17099,
+   "scope": ""
+  },
+  {
+   "id": "e4p_t64_m64_fresh_l1_policy_L1BND4_L1POL3_L1TP0_l1pr3_l1pw3_l1s1_l1sgap0_l1spr0_l1spw0_l1srlen96_l1swlen8",
+   "rtl": 2908,
+   "model": 3373,
+   "error": 0.1599,
+   "scope": ""
+  },
+  {
+   "id": "e4p_r16_m16_fresh_l1_policy_L1BND4_L1POL3_L1TP0_l1pr3_l1pw3_l1s1_l1sgap0_l1spr0_l1spw0_l1srlen96_l1swlen8",
+   "rtl": 958,
+   "model": 1103,
+   "error": 0.15136,
+   "scope": ""
+  },
+  {
+   "id": "e4p_r16_m16_fresh_l1_policy_L1POL4_L1TP0_l1pr3_l1pw3_l1s1_l1sgap0_l1spr0_l1spw0_l1srlen96_l1swlen8",
+   "rtl": 1018,
+   "model": 1162,
+   "error": 0.14145,
+   "scope": ""
+  },
+  {
+   "id": "e4c_cx16_chain_class_c",
+   "rtl": 805,
+   "model": 696,
+   "error": -0.1354,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4c_cx16_chain_class_L1TP0",
+   "rtl": 805,
+   "model": 696,
+   "error": -0.1354,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4c_cx64_chain_class_c",
+   "rtl": 1829,
+   "model": 1676,
+   "error": -0.08365,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4c_cx64_chain_class_L1TP0",
+   "rtl": 1829,
+   "model": 1676,
+   "error": -0.08365,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e4p_cx16_result_heavy_l1_policy_L1POL4_L1TP0_l1pr3_l1pw3_l1s1_l1sgap0_l1spr0_l1spw0_l1srlen96_l1swlen8",
+   "rtl": 389,
+   "model": 420,
+   "error": 0.07969,
+   "scope": ""
+  },
+  {
+   "id": "e1r_r16_b8_w3_physical_width_DONO2_INGNI2",
+   "rtl": 3194,
+   "model": 3447,
+   "error": 0.07921,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e1r_r16_b8_w3_physical_width_DONO2_INGNI2_L1NLR2_L1NLW2",
+   "rtl": 3194,
+   "model": 3447,
+   "error": 0.07921,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e1r_r16_b8_w3_throttle_c_l1ew2_l1iw2_lkpw2",
+   "rtl": 3194,
+   "model": 3447,
+   "error": 0.07921,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  },
+  {
+   "id": "e1r_r16_b8_w3_physical_width_1rw_DONO2_INGNI2_L1TP0",
+   "rtl": 3194,
+   "model": 3447,
+   "error": 0.07921,
+   "scope": "synthetic vector client not modelled; tiles or read-outs wait for vector operations"
+  }
+ ],
+ "bounds": {
+  "runs": 748,
+  "inside": 748,
+  "upper_claimed": 493
+ },
+ "trace_model_of_the_closure": "results/pe1_4_closure/model_workloads.json (model/cycle/trace.py; unchanged)"
+}

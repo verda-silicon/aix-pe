@@ -1,0 +1,42 @@
+{
+ "evidence": "ANALYTICAL (model/analytical/) beside RTL-SIMULATED totals",
+ "runs": 1342,
+ "inside_bounds": 1342,
+ "below_lower": 0,
+ "above_upper": 0,
+ "upper_claimed": 1087,
+ "by_source": {
+  "CAL": {
+   "runs": 748,
+   "inside": 748
+  },
+  "DV": {
+   "runs": 594,
+   "inside": 594
+  }
+ },
+ "binding_roof": {
+  "external_to_l1": 124,
+  "l0_to_l1": 46,
+  "l1_single_port_banks": 2,
+  "l1_to_l0": 46,
+  "mapping_bound": 1124
+ },
+ "lower_binding": {
+  "dma_in": 31,
+  "dma_out": 46,
+  "external": 114,
+  "l1_banks": 2,
+  "matrix": 1149
+ },
+ "measured_over_roofline": {
+  "min": 0.2285,
+  "max": 0.989,
+  "mean": 0.8129
+ },
+ "rtl_over_lower_bound": {
+  "max": 4.345,
+  "mean": 1.2646,
+  "within_5_percent": 125
+ }
+}

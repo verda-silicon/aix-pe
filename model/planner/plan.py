@@ -72,7 +72,7 @@ def make_plan(w, policy=None, capw=None):
     if eg and mx_e > p_out:
         raise PlanError(f"the largest read-out ({mx_e} words) does not fit the result region ({p_out} words)")
     ops, dma, egp = [], {}, {}
-    st = dict(refills=0, hits=0, evictions=0, refetches=0, hole_words_max=0, evicted_before_reuse=0)
+    st = dict(refills=0, hits=0, evictions=0, refetches=0, hole_words_max=0, evicted_before_reuse=0, operand_regions_max=0, result_regions_max=0)      # *_regions_max: blocks in the region at one time, as the plan places them (not as a run times them)
     obj = objects(w)
     ident = lambda d: obj.get((d["kind"], d["block"]), f"{d['kind']}#{d['id']}") if pol["reuse"] else f"{d['kind']}#{d['id']}"
     fetched = []                 # transfer ids that needed a refill, in order (for the ahead rule)
@@ -94,6 +94,7 @@ def make_plan(w, policy=None, capw=None):
             ops.append(dict(kind="W", address=ptr * WB, words=n, data_offset=d["data_offset"], dma=d["id"], after_dma=dep))
             dma[d["id"]] = dict(l1_phys=ptr * WB, after_sys=len(ops) - 1)
             fetched.append(d["id"]); st["refills"] += 1; st["evictions"] += len(over)
+            st["operand_regions_max"] = max(st["operand_regions_max"], len(live))
             ptr += n
     elif pol["alloc"] == "cache":
         if pol["evict"] not in ("fifo", "lru", "belady"):
@@ -149,6 +150,7 @@ def make_plan(w, policy=None, capw=None):
             used = sum(x["words"] for x in occ)
             top = max(x["start"] + x["words"] for x in occ)
             st["hole_words_max"] = max(st["hole_words_max"], top - used)
+            st["operand_regions_max"] = max(st["operand_regions_max"], len(occ))
     else:
         raise PlanError(f"unknown allocator {pol['alloc']!r}")
     # ---- the results: a ring in [p_in, capw); a read-out waits for the drains of what its destination held
@@ -162,6 +164,7 @@ def make_plan(w, policy=None, capw=None):
         over_of[i] = sorted({x[2] for x in over})
         live = [x for x in live if x not in over] + [(ptr, ptr + n, i)]
         egp[i] = dict(l1_phys=(p_in + ptr) * WB, after_sys=[nw + j for j in over_of[i]])
+        st["result_regions_max"] = max(st["result_regions_max"], len(live))
         ptr += n
     # ---- when each result is drained: the read-out whose completion releases its drain
     trig = {}

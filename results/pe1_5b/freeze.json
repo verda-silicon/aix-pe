@@ -1,0 +1,224 @@
+{
+ "candidate_policies": {
+  "C_lru": {
+   "alloc": "cache",
+   "evict": "lru",
+   "result_region": "fit",
+   "reuse": true
+  },
+  "P0_static": {},
+  "P1_ahead1": {
+   "ahead": 1
+  },
+  "P2_ahead2": {
+   "ahead": 2
+  },
+  "P3_ahead4": {
+   "ahead": 4
+  },
+  "P4_batch2": {
+   "drain": [
+    "batch",
+    2
+   ],
+   "result_region": "fit"
+  },
+  "P5_batch4": {
+   "drain": [
+    "batch",
+    4
+   ],
+   "result_region": "fit"
+  },
+  "P6_lazy50": {
+   "drain": [
+    "lazy",
+    0.5
+   ]
+  },
+  "P7_lazy75": {
+   "drain": [
+    "lazy",
+    0.75
+   ]
+  }
+ },
+ "capacity_runs": [
+  [
+   "P0_static",
+   "x128"
+  ],
+  [
+   "P1_ahead1",
+   "x128"
+  ],
+  [
+   "P2_ahead2",
+   "x128"
+  ],
+  [
+   "P3_ahead4",
+   "x128"
+  ],
+  [
+   "P4_batch2",
+   "x128"
+  ],
+  [
+   "P5_batch4",
+   "x128"
+  ],
+  [
+   "P6_lazy50",
+   "x128"
+  ],
+  [
+   "P7_lazy75",
+   "x128"
+  ],
+  [
+   "P0_static",
+   "x256g"
+  ],
+  [
+   "P1_ahead1",
+   "x256g"
+  ],
+  [
+   "P2_ahead2",
+   "x256g"
+  ],
+  [
+   "P3_ahead4",
+   "x256g"
+  ],
+  [
+   "P4_batch2",
+   "x256g"
+  ],
+  [
+   "P5_batch4",
+   "x256g"
+  ],
+  [
+   "P6_lazy50",
+   "x256g"
+  ],
+  [
+   "P7_lazy75",
+   "x256g"
+  ],
+  [
+   "P0_static",
+   "x256"
+  ],
+  [
+   "P0_static",
+   "x64"
+  ],
+  [
+   "C_lru",
+   "x128"
+  ]
+ ],
+ "closed_configurations": {
+  "c_128": {
+   "DONO": 2,
+   "INGNI": 2,
+   "L1NLR": 2,
+   "L1NLW": 2
+  },
+  "c_1rw": {
+   "L1TP": 0
+  },
+  "c_lat2": {
+   "L1RLAT": 2
+  },
+  "c_out64": {
+   "DONO": 1
+  },
+  "c_q1": {
+   "L1RB": 4,
+   "L1RQ": 1,
+   "L1WF": 4,
+   "L1WQ": 1
+  },
+  "c_ref": {}
+ },
+ "constants": {
+  "accept": 1,
+  "commit": 2,
+  "ctx_a": 2,
+  "ctx_b": 1,
+  "dma_acc": 1,
+  "dma_elig": 1,
+  "dma_first": 3,
+  "dma_next": 2,
+  "eg_acc": 1,
+  "gate": 1,
+  "in_done": 1,
+  "in_gap": 2,
+  "in_issue": 1,
+  "inject": 2,
+  "load_tail": 2,
+  "out_done": 0,
+  "out_first": 5,
+  "out_req": 1,
+  "seg": 1,
+  "xs_issue": 1
+ },
+ "development_validation_error": {
+  "above_10": 3,
+  "above_15": 3,
+  "max_abs": 51.312,
+  "mean_abs": 0.434,
+  "mean_signed": 0.243,
+  "median_abs": 0.079,
+  "p95_abs": 1.009,
+  "runs": 594,
+  "within_1": 564,
+  "within_3": 584,
+  "within_5": 587
+ },
+ "files": {
+  "model/analytical/memory_bounds.py": "853f57115905f13f",
+  "model/analytical/roofline.py": "bc45ff73b5b4870c",
+  "model/analytical/traffic.py": "e6f67c6f7aed0c0e",
+  "model/config.py": "b7d5545320dc9780",
+  "model/cycle/l1cyc.py": "bb72f3612b6a69f8",
+  "model/cycle/sched.py": "ccdde91136168e31",
+  "model/planner/plan.py": "ba1ef3a11bc61eb3",
+  "tools/pe1_5_wl.py": "19d1af6e13e787d4"
+ },
+ "l1_constants": {
+  "open": 3,
+  "phase": 0,
+  "rd_load": 2,
+  "rd_store": 1,
+  "wr_ack": 1,
+  "wr_first": 1,
+  "wr_lane": 1
+ },
+ "note": "Frozen before the final blind evaluation (docs/56 section 4.4): the constants of the models, the SHA-256 of every model and tool file, the candidate policies and the run list. `rtl H2` and `validate H2` refuse to run if this file is not committed or a file below has changed. Nothing is refitted after it.",
+ "ranked": [
+  "P0_static",
+  "P1_ahead1",
+  "P2_ahead2",
+  "P3_ahead4",
+  "P4_batch2",
+  "P5_batch4",
+  "P6_lazy50",
+  "P7_lazy75"
+ ],
+ "run_manifest_sha256": "c077938bf1f6c6b0",
+ "sets_manifest_sha256": "40b3932e268da96d",
+ "upper_bound_latencies": {
+  "drain": 8,
+  "load": 4,
+  "read_out": 12,
+  "refill": 8,
+  "tile": 6,
+  "transfer": 12
+ },
+ "written_at_head": "30e1c27"
+}

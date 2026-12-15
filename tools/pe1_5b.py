@@ -29,6 +29,19 @@ from model.planner import plan as PL, legality as LG  # noqa: E402
 from model.analytical import roofline as RF, memory_bounds as MB, traffic as TF  # noqa: E402
 
 RES = os.path.join(ROOT, "results", "pe1_5b")
+# one build per hardware point and process: tools/pe_run.py run_cpp() calls build_cpp() for every run, which is a CMake pass each time
+import threading  # noqa: E402
+_build, _built, _build_lock = P.build_cpp, {}, threading.Lock()
+
+
+def _build_once(cfg, trace=False, overlay=None):
+    with _build_lock:
+        if (cfg, trace, overlay) not in _built:
+            _built[(cfg, trace, overlay)] = _build(cfg, trace=trace, overlay=overlay)
+    return _built[(cfg, trace, overlay)]
+
+
+P.build_cpp = _build_once
 WORK = os.path.join(P.BUILD, "pe1_5")
 CRES = os.path.join(ROOT, "results", "pe1_4_closure")
 V3 = dict(L1CV=2, DMAC=1, DIDQ=4, DIOQ=2)
@@ -44,7 +57,7 @@ EXTS = {"x256": (4, 0, 0, "256 bytes per cycle, steady"), "x128": (2, 0, 0, "128
 RANKED = [p for p in POLICIES if p.startswith("P")]
 CAP_RUNS = [(p, x) for x in ("x128", "x256g") for p in RANKED] + [("P0_static", "x256"), ("P0_static", "x64"), ("C_lru", "x128")]
 VAL_L1DEPTH = 128      # capacity runs of DV and H2: an L1 of 64 KiB (8 banks of 128 words of 64 bytes), so that a ten-tile workload fills it
-FROZEN_FILES = ["model/config.py", "model/cycle/sched.py", "model/cycle/l1cyc.py", "model/planner/plan.py", "model/analytical/roofline.py", "model/analytical/memory_bounds.py", "model/analytical/traffic.py", "tools/pe1_5b.py", "tools/pe1_5_wl.py"]
+FROZEN_FILES = ["model/config.py", "model/cycle/sched.py", "model/cycle/l1cyc.py", "model/planner/plan.py", "model/analytical/roofline.py", "model/analytical/memory_bounds.py", "model/analytical/traffic.py", "tools/pe1_5_wl.py"]      # the models and the workload generator; the run list and the policies of this file are frozen by value (freeze.json) and by the hash of run_manifest.json
 
 
 def sha(path):
@@ -258,6 +271,10 @@ def frozen_ok():
     ch = [p for p, h in fz["files"].items() if sha(p) != h]
     if ch:
         return f"files changed after the freeze: {ch}"
+    now = json.loads(json.dumps(dict(candidate_policies={p: {k: (list(v) if isinstance(v, tuple) else v) for k, v in d.items()} for p, (d, _) in POLICIES.items()}, capacity_runs=CAP_RUNS, closed_configurations={c: hw for c, (hw, _) in CLOSED.items()}, constants=SC.K, l1_constants=KL)))
+    ch = [k for k, v in now.items() if fz[k] != v]
+    if ch or fz["run_manifest_sha256"] != hashlib.sha256(open(os.path.join(RES, "run_manifest.json"), "rb").read()).hexdigest()[:16]:
+        return f"the run list, the policies or the constants differ from the freeze: {ch}"
     r = subprocess.run(["git", "log", "-1", "--format=%h", "--", "results/pe1_5b/freeze.json"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     d = subprocess.run(["git", "status", "--porcelain", "--", "results/pe1_5b/freeze.json"] + FROZEN_FILES, cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if not r or d:
