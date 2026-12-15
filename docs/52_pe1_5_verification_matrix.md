@@ -228,3 +228,10 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 | AC-27 32-byte bank word | none | deferred beyond PE-1.5 by scope amendment SA-5 (docs/54 section 4); NOT implemented; AC-27 is not satisfied by the amendment |
 | AC-34 path attribution | VF6 | open (structural part); timing blocked |
 | AC-38 CI | none (not a verification row; docs/49 section 9) | open: NO CI RESULT |
+
+## 11. Stage d: where the results are (review stop 3)
+
+The rows FD1 to FD21 and VD1 to VD3 of this matrix are a plan. Their results, by class and never merged (INDUCTIVE, BOUNDED, COVERED, EXPECTED COUNTEREXAMPLE,
+TIMEOUT, NOT ESTABLISHED), every check with its configuration and its seconds, the two expected counterexamples of FD5 and every seeded bug: docs/67 sections 2 to 6.
+The mapping of rows to check groups and the limits of each kind of evidence: docs/68 section 1. No inductive composition is claimed: the modules are inductive each
+alone, every composition is bounded.

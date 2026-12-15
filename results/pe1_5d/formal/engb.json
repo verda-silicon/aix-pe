@@ -1,0 +1,180 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T14:26:13",
+ "ended": "2026-12-15T14:26:16",
+ "group": "engb",
+ "whole_group": true,
+ "checks": 3,
+ "as_planned": 3,
+ "rows": [
+  {
+   "name": "engine_b_ordered",
+   "row": "FD15",
+   "group": "engb",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 2,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 2,
+    "CQ": 2,
+    "LW": 4,
+    "IDW": 2,
+    "WB": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAO"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_b.v alone, every input free (descriptors, the L0's grants and responses, the L1's ready, refusal and acknowledgment): the reservation and control invariants of the PE-1.3 engine, carried into the variant text for text, and of the variant: the slot holds exactly the authorized descriptor that has not started; the reads of a descriptor never start before its request is accepted (DA-2); a refused descriptor is not authorized. ordered",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l0_dma_out_b.v:342.5-342.20": 2,
+    "l0_dma_out_b.v:342.22-342.42": 4,
+    "l0_dma_out_b.v:342.71-342.91": 5,
+    "l0_dma_out_b.v:342.44-342.69": 5
+   },
+   "cover_depth": 14,
+   "cover_seconds": 0.1,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  },
+  {
+   "name": "engine_b_tagged",
+   "row": "FD15",
+   "group": "engb",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 2,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 2,
+    "CQ": 2,
+    "LW": 4,
+    "IDW": 2,
+    "WB": 1,
+    "ISS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAO"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_b.v alone, every input free (descriptors, the L0's grants and responses, the L1's ready, refusal and acknowledgment): the reservation and control invariants of the PE-1.3 engine, carried into the variant text for text, and of the variant: the slot holds exactly the authorized descriptor that has not started; the reads of a descriptor never start before its request is accepted (DA-2); a refused descriptor is not authorized. tagged",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 2.9,
+   "budget": 3600,
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 2.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3,
+   "cover_steps": {
+    "l0_dma_out_b.v:342.5-342.20": 2,
+    "l0_dma_out_b.v:342.22-342.42": 4,
+    "l0_dma_out_b.v:342.71-342.91": 5,
+    "l0_dma_out_b.v:342.44-342.69": 5
+   },
+   "cover_depth": 14,
+   "cover_seconds": 0.1,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  },
+  {
+   "name": "engine_b_ordered_bypass",
+   "row": "FD15",
+   "group": "engb",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 2,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 2,
+    "CQ": 2,
+    "LW": 4,
+    "IDW": 2,
+    "WB": 1,
+    "BYP": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAO"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_b.v alone, every input free (descriptors, the L0's grants and responses, the L1's ready, refusal and acknowledgment): the reservation and control invariants of the PE-1.3 engine, carried into the variant text for text, and of the variant: the slot holds exactly the authorized descriptor that has not started; the reads of a descriptor never start before its request is accepted (DA-2); a refused descriptor is not authorized. ordered_bypass",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.3,
+   "budget": 3600,
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l0_dma_out_b.v:342.5-342.20": 2,
+    "l0_dma_out_b.v:342.22-342.42": 3,
+    "l0_dma_out_b.v:342.44-342.69": 4,
+    "l0_dma_out_b.v:342.71-342.91": 4
+   },
+   "cover_depth": 14,
+   "cover_seconds": 0.1,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  }
+ ]
+}

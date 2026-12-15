@@ -292,3 +292,13 @@ gates is not a CI result.
 
 It does not claim that any stage will show a benefit. Several are expected to end with "no measurable difference" (the closure's capacity result is of
 that kind for steady interfaces), and a negative result with its evidence is a valid end of a stage.
+
+## 4d. State at review stop 3 (stage d executed; docs/67, docs/68)
+
+| stage | state |
+|---|---|
+| a, b, c | as section 4c; their records, frozen models and blind results are unchanged (the stage-a report now derives its statement about the tag from the hashes it recorded: the RTL of the working tree is no longer the tag's) |
+| d | **executed under docs/65 and stopped for the owner's review.** D1: the contract-delta record, the Option B preflight (gate passed), contract revision 3, the reference checker, committed before any RTL. D2: validated configuration (finding F-1). D3: the region table, permission checks, retirement, generations, outstanding accounting, descriptor authorization (engine and guard variants B), seal by completion, control arbitration; no hardware scheduler; no sealed-up-to mark. D4: the unit bench against the checker, protocol scenarios in two harnesses, formal obligations FD1 to FD21 with seeded bugs, the mechanisms off against the stage-b records, synthesis cost, 100 RTL workload runs. Everything behind parameters that default to the tag's subsystem |
+| e, f | not started, not authorized. docs/68 section 3 updates the stage-e integration plan |
+
+Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS; AC-57 stays PARTIALLY SATISFIED; AC-38 and AC-81 have NO CI RESULT.

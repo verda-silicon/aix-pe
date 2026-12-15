@@ -1,6 +1,9 @@
 # 51. PE-1.5: experiment manifest (approved with amendments; version 3 after review stop 2)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
+> Version 4 (stage d, recorded before the runs it adds): `XD6`, the RTL performance list of stage d (100 runs, the approved cap); `XD1` run at regions 2, 4, 8, 16 x ports 1, 2, 4 x 20 seeds (the
+> generation is exercised in every run and is not a separate level); `XD3` run on the 1,200 RTL runs of DV and H2 of stage b in the place of CAL. Results: docs/67.
+>
 > Version 3 carries the amendments of the owner's decision at review stop 2 (docs/63): `XD00` (the arena feasibility study, executed, docs/64), the
 > future experiments `XF9` to `XF12`, the stage-e priorities, and the extended verification of stage d; version 2 is in the history at `3c01dcb`,
 > version 1 at `27e7407`.
@@ -123,6 +126,7 @@ item of stage d that is authorized before Stop 2.
 | XD2 | protocol scenarios in two harnesses | acquire and release; permission refusal; dependent consumer before and after completion; resets of the PE, the L1 and one port with regions held; region and identifier reuse |
 | XD3 | mechanism off | the closure's records reproduced on CAL |
 | XD4 | cost of the mechanism | added cycles on the target list of CAL and on H2; logic, flip-flops, depth |
+| XD6 | ADDED in manifest version 4 before its runs (stage d): arena plans on the RTL with the mechanisms off and on, the static block-level plan as reference, table sizes 2, 4, 8, 16, weight-cache arenas; part H (two held-out workloads) added and recorded before it ran | 100 runs at 64 x 64 (the cap); 512 KiB; steady and gated interface; list: `results/pe1_5d/run_manifest.json` |
 | XD5 | seeded bugs per clause class | use after release; release before completion; double ownership; stale token after reset; permission escalation; token reuse alias; completion for the wrong descriptor |
 
 ### Stage e: dynamic priority and credit allocation

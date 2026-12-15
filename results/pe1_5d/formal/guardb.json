@@ -1,0 +1,115 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T14:26:10",
+ "ended": "2026-12-15T14:26:13",
+ "group": "guardb",
+ "whole_group": true,
+ "checks": 2,
+ "as_planned": 2,
+ "rows": [
+  {
+   "name": "guard_b_invariant_3",
+   "row": "FD10,FD16,FD18",
+   "group": "guardb",
+   "top": "guard_b_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v alone, every input free (the engine's completions and denials, the control channel's answers, aborts): Q1 the table of reportable, finished and live descriptors; Q2 distinct identifiers; Q3 what reaches the engine is legal; Q4 OK only at the engine's completion, DENIED only after the engine reported the refusal; Q5 a seal is asked only for a descriptor that ended OK with the flag, and `sealed` is reported only then. ASSUMED: the engine completes only what it was given. Table of 3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "faa6fe9904c41dbf",
+    "rtl/dma/l0_dma_out_guard_b.v": "2b2210fc75a26dd0"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 1.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.2,
+   "cover_steps": {
+    "l0_dma_out_guard_b.v:144.26-144.56": 2,
+    "l0_dma_out_guard_b.v:148.5-148.27": 2,
+    "l0_dma_out_guard_b.v:146.5-146.40": 3,
+    "l0_dma_out_guard_b.v:144.58-144.78": 3,
+    "l0_dma_out_guard_b.v:145.93-145.131": 3,
+    "l0_dma_out_guard_b.v:145.5-145.51": 3,
+    "l0_dma_out_guard_b.v:148.52-148.98": 3,
+    "l0_dma_out_guard_b.v:147.5-147.28": 4,
+    "l0_dma_out_guard_b.v:144.5-144.24": 4,
+    "l0_dma_out_guard_b.v:145.53-145.91": 4,
+    "l0_dma_out_guard_b.v:148.29-148.50": 4
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.2,
+   "covers_reached": 11,
+   "covers_total": 11,
+   "covers_unreached": []
+  },
+  {
+   "name": "guard_b_invariant_4_granule_2",
+   "row": "FD10,FD16,FD18",
+   "group": "guardb",
+   "top": "guard_b_ind",
+   "parameters": {
+    "NT": 4,
+    "WB": 4,
+    "MASKG": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v alone, every input free (the engine's completions and denials, the control channel's answers, aborts): Q1 the table of reportable, finished and live descriptors; Q2 distinct identifiers; Q3 what reaches the engine is legal; Q4 OK only at the engine's completion, DENIED only after the engine reported the refusal; Q5 a seal is asked only for a descriptor that ended OK with the flag, and `sealed` is reported only then. ASSUMED: the engine completes only what it was given. Table of 4_granule_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 3.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "faa6fe9904c41dbf",
+    "rtl/dma/l0_dma_out_guard_b.v": "2b2210fc75a26dd0"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 2.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.4,
+   "cover_steps": {
+    "l0_dma_out_guard_b.v:144.26-144.56": 2,
+    "l0_dma_out_guard_b.v:148.5-148.27": 2,
+    "l0_dma_out_guard_b.v:145.5-145.51": 3,
+    "l0_dma_out_guard_b.v:148.52-148.98": 3,
+    "l0_dma_out_guard_b.v:145.93-145.131": 3,
+    "l0_dma_out_guard_b.v:144.58-144.78": 3,
+    "l0_dma_out_guard_b.v:146.5-146.40": 3,
+    "l0_dma_out_guard_b.v:145.53-145.91": 4,
+    "l0_dma_out_guard_b.v:148.29-148.50": 4,
+    "l0_dma_out_guard_b.v:147.5-147.28": 4,
+    "l0_dma_out_guard_b.v:144.5-144.24": 5
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.2,
+   "covers_reached": 11,
+   "covers_total": 11,
+   "covers_unreached": []
+  }
+ ]
+}

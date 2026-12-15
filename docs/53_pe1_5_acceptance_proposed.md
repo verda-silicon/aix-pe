@@ -169,7 +169,7 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-56, AC-58, AC-59 | **SATISFIED** (owner, docs/63) |
 | AC-57 | **PARTIALLY SATISFIED** (owner, docs/63): 614 plans of the reuse-unaware baseline policies break the waste rule C6 (no safety rule); the L0 planner is the imported one and is not re-planned in this phase. Carried into the final acceptance decision. Added requirement: a production-oriented reuse-aware policy passes every applicable safety and waste rule or reports explicit exceptions |
 | AC-60 | **APPROVED** by the owner at the contract-delta review (docs/65), on the condition that the final amendments are recorded consistently in the human-readable and machine-readable specification: recorded as docs/60 revision 3 and its YAML form at step D1 of stage d. The contract is approved; its implementation and verification are AC-61 to AC-66 |
-| AC-61 to AC-66 (stage d) | authorized (docs/65); in execution: steps D1 (done: docs/66, docs/60 revision 3, the reference checker), D2, D3, D4 |
+| AC-61 to AC-66 (stage d) | **executed; at review stop 3, awaiting the owner's decision.** Evidence: docs/67; what it supports and what it does not, criterion by criterion: docs/68 section 1. No status is set here before that decision |
 | AC-67 to AC-82 | not started; not authorized |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.

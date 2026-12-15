@@ -60,6 +60,16 @@ def main():
             rows = list(ex.map(one, sel))
     else:
         rows = [one(c) for c in sel]
+    # a check that timed out in an earlier run is NOT run again (docs/65 section 9): named with --skip, it enters the record from the ledger as what it is
+    for c in [c for c in A.CHECKS if c["name"] in skip and (not grp or c["group"] == grp)]:
+        led = [json.loads(l) for l in open(os.path.join(A.OUT, "ledger.jsonl")) if l.strip()]
+        to = [e for e in led if e["check"] == c["name"] and e["result"] == "TIMEOUT"]
+        if to and not dev:
+            e = to[0]
+            rows.append(dict(name=c["name"], row=c["row"], group=c["group"], top=c["top"], parameters=c["params"], defines=c["defines"], rtl_defines=c.get("rtl_defines", []), what=c["what"], expect=c.get("expect", "PASS"),
+                             result_class="TIMEOUT", as_planned=False, seconds=e["seconds"], budget=c["budget"], files={os.path.relpath(f, ROOT): A.sha(f) for f in c["files"]}, probes=c.get("probes", []), changed_text=[],
+                             bmc="TIMEOUT", bmc_depth=c["depth"], bmc_seconds=e["seconds"], not_run_again=f"timed out at {e['start']} in its first run (a development run, in the ledger); a timed-out check is not restarted"))
+            print(f"DIFF {c['row']:10s} {c['name']:46s} TIMEOUT (from the ledger; not run again)")
     if not dev:
         by = {}
         for r in rows:
