@@ -37,7 +37,7 @@
    "width": 1
   }
  },
- "history": "First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE after xc0, xc4, xc23 and xc5 had run, to add the list xc6 (two policies, MODEL only), for the reason given in tools/pe1_5c.py POL_ADDED. No list that had run was changed.",
+ "history": "First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE, after xc0 and xc4 had run, to add the list xc6 (two policies, MODEL only), for the reason given in tools/pe1_5c.py POL_ADDED. A first attempt of xc23 was stopped before it wrote a result; xc5 had not started. No list was changed; every list was then run on the final files.",
  "lists": {
   "xc0": [
    {

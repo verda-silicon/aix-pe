@@ -192,8 +192,8 @@ def prederive(L):
 def manifest():
     L = lists()
     os.makedirs(RES, exist_ok=True)
-    doc = dict(history="First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE after xc0, xc4, xc23 and xc5 had run, to add the list xc6 (two policies, MODEL only), for the reason given in "
-                       "tools/pe1_5c.py POL_ADDED. No list that had run was changed.", policies_added_after_the_first_results={k: dict(policy={a: (list(b) if isinstance(b, tuple) else b) for a, b in v[0].items()}, what=v[1], kind=v[2]) for k, v in POL_ADDED.items()},
+    doc = dict(history="First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE, after xc0 and xc4 had run, to add the list xc6 (two policies, MODEL only), for the reason given in "
+                       "tools/pe1_5c.py POL_ADDED. A first attempt of xc23 was stopped before it wrote a result; xc5 had not started. No list was changed; every list was then run on the final files.", policies_added_after_the_first_results={k: dict(policy={a: (list(b) if isinstance(b, tuple) else b) for a, b in v[0].items()}, what=v[1], kind=v[2]) for k, v in POL_ADDED.items()},
                note="The run lists of PE-1.5c (tools/pe1_5c.py lists()), written and committed before any of these runs. The workloads are those of results/pe1_5b/sets_manifest.json (RV-cal, RV-held) and set K of the closure. "
                     "xc4 is the only list that runs RTL: RV-held, three capacities, two policies, at most 72 runs (docs/51 XC4). The 256 KiB capacity appears in xc5 only and is a model-only exploratory point.",
                capacities={k: dict(words_per_bank=v, bytes=8 * v * 64) for k, v in CAPS.items()}, rtl_capacities=RTL_CAPS, policies={k: dict(policy={a: (list(b) if isinstance(b, tuple) else b) for a, b in v[0].items()}, what=v[1], kind=v[2]) for k, v in POL.items()},
