@@ -293,6 +293,17 @@ def report():
     fams = sorted({f for v in sel.values() for f in v["by_family"]})
     A(table(["capacity; table entries"] + fams, [[k.split("; ", 1)[1]] + [f"{v['by_family'][f]['mean']} / {v['by_family'][f]['worst']}" if f in v["by_family"] else "-" for f in fams] for k, v in sel.items()]))
     A("")
+    A("## 4. Two lists added after the first results (labelled in the manifest; committed before they ran)")
+    A("")
+    A("(1) The cache lists of section 3 give every result arena four read-outs, so on the gated interface they repeat the small-result-region loss of docs/59 section 5 and say nothing about weight-cache arenas: the same lists with SIXTEEN read-outs per result arena, gated interface only. "
+      "(2) An alternative that is NOT in the contract: a sealed-up-to mark per arena, so that a block is readable as soon as it is in; acquisition, eviction and release stay per arena. Steady interfaces. Same columns as section 3.")
+    A("")
+    for kind, cc in sm.get("added_after_first_results", {}).items():
+        A(f"**{kind}**")
+        A("")
+        A(table(["external interface; capacity; table entries", "against the best block-level policy: mean", "worst", "worst workload", "within 2 %", "against static: mean", "bytes from outside against lru_quarter", "does not fit"],
+                [[k, v["against_best_block_policy_mean"], v["against_best_block_policy_worst"], f"`{v['worst_workload']}`", f"{v['within_2_percent_of_best_block']} of {v['workloads']}", v["against_static_block_mean"], v["external_bytes_against_lru_quarter"], v["not_applicable"]] for k, v in cc.items()]))
+        A("")
     f = os.path.join(ROOT, "docs", "fragments", "64_findings.md")
     A(open(f).read().strip() if os.path.exists(f) else "<!--FINDINGS-->")
     A("")

@@ -73,6 +73,13 @@ What this says for the table size:
   bridges gaps of the external interface (docs/59 section 5). A ring of results is one arena with a moving boundary, which the write-once region of
   docs/60 does not express; results would be several regions, each a batch of read-outs drained together. This interaction is also open.
 
+**After the arena feasibility study (docs/64; MODEL, exploratory).** With arenas instead of blocks: 8 table entries keep static scheduling, the
+performance reference, within the 2 % target on all three interfaces when software sizes the arenas (4 entries on steady interfaces); 2 entries do
+not. Reuse-aware residency is limited materially: 16 entries keep it near the target only at 512 KiB on steady interfaces; at 1 MiB and 2 MiB it
+loses 7 % and 16 %, and 29 % to 34 % on the gated interface at every capacity. A sealed-up-to mark per arena would recover part of that at one address
+register per entry, but changes the contract and is not adopted. Proposed working configuration for stage d: 8 entries, arenas used for staging;
+reuse-aware residency under ownership left open (docs/64 section 6).
+
 ## 3. The mechanisms
 
 For each: the scheduling problem it solves; the hardware state; interface and transaction semantics; software responsibilities; expected

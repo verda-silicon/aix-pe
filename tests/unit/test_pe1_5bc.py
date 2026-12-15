@@ -210,3 +210,41 @@ def test_the_four_quantities_are_separate():
     r = SC.run(w, record=True)
     a = LG.residency(w, r["times"])
     assert a["peak_occupied_bytes"] <= q["l1_bytes"] and a["mean_useful_bytes"] <= a["mean_occupied_bytes"] <= a["peak_occupied_bytes"] and a["mean_bytes"]["dead"] >= 0
+
+
+# ------------------------------------------------------------------ PE-1.5d.0: arena-level planning (docs/64; exploratory, model only)
+def test_arena_plans_are_safe_and_respect_whole_arena_sealing():
+    from model.planner import arena as AR
+    for cfg in (dict(operand_arenas=1, operand_tiles=1, result_arenas=1, result_readouts=1), dict(operand_arenas=2, operand_tiles=2, result_arenas=2, result_readouts=2),
+                dict(operand_arenas=1, operand_tiles=1, result_arenas=1, result_readouts=2, cache_arenas=2)):
+        w0 = tiny(depth=64)
+        p = AR.make_plan(w0, cfg); w = PL.apply(w0, p)
+        lg = LG.check(w)
+        assert lg["safe"], (cfg, lg["violations"][:2])
+        r = SC.run(w)
+        assert r["finished"] and r["wait_by_class"]["unattributed"] == 0, cfg
+        ops = w["l1_system"]
+        for a in p["arenas"]:                                          # a transfer waits for the LAST refill of its arena generation
+            if a["kind"] != "result":
+                seal = max(i for i, o in enumerate(ops) if o["kind"] == "W" and o["dma"] in a["members"])
+                assert all(d["after_sys"] == seal for d in w["dma"]["transfers"] if d["id"] in a["members"]), cfg
+        assert p["statistics"]["control_operations"] == 3 * p["statistics"]["arena_generations"]
+    one = SC.run(PL.apply(tiny(depth=64), AR.make_plan(tiny(depth=64), dict(operand_arenas=1, operand_tiles=1, result_arenas=1, result_readouts=1))))["total_cycles"]
+    blk = SC.run(planned(depth=64)[0])["total_cycles"]
+    assert one >= blk                                                  # one operand arena and one result arena cannot beat the block-level plan
+    with pytest.raises(PL.PlanError):
+        AR.make_plan(tiny(depth=16), dict(operand_arenas=8, operand_tiles=4, result_arenas=8, result_readouts=4))      # the arenas do not fit 128 words
+
+
+def test_the_checker_accepts_a_later_seal_and_rejects_an_earlier_one():
+    from model.planner import arena as AR
+    w0 = tiny(depth=64)
+    w = PL.apply(w0, AR.make_plan(w0, dict(operand_arenas=2, operand_tiles=2, result_arenas=2, result_readouts=2)))
+    assert LG.check(w)["safe"]
+    x = copy.deepcopy(w)
+    d = next(d for d in x["dma"]["transfers"] if d["after_sys"] > 0 and x["l1_system"][d["after_sys"]]["dma"] != d["id"])
+    d["after_sys"] = 0 if x["l1_system"][0]["dma"] != d["id"] else 1    # waits for a refill issued before its own: it could read before its block is in
+    own = next(i for i, o in enumerate(x["l1_system"]) if o["kind"] == "W" and o["dma"] == d["id"])
+    if d["after_sys"] < own:
+        r = LG.check(x)
+        assert not r["safe"] and any(v.startswith("C2") for v in r["violations"])
