@@ -1,8 +1,8 @@
-# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stage a executed, stages b and c authorized)
+# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stages a, b and c executed; at review stop 2)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
 > It states what PE-1.5 verifies, by which method, and what each result may and may not be called. It is a PLAN: results are in the stage reports
-> (stage a: the formal carry-over report), not here. The rows of section 2 are executed (docs/55); the rows of sections 3 and 4 are authorized (docs/56); the others are not. Stages as in docs/49 (revision 2), experiments
+> (stage a: the formal carry-over report), not here. The rows of section 2 are executed (docs/55), those of sections 3 and 4 too (docs/57, docs/58, docs/59; summary below each table); the others are not authorized. Stages as in docs/49 (revision 2), experiments
 > as in docs/51, criteria as approved in docs/53. Names of existing checks are those of `results/pe1_4_closure/formal/properties.csv` at `e58aee8`.
 
 ## 1. Rules for every result
@@ -113,6 +113,11 @@ obligations are run.
 | VB7 *(owner, docs/54 6.3)* | one configuration and workload interface | a test that the analytical, cycle and RTL models read the same definitions for the same experiment; a search for duplicated hardware constants | consistent; the comparison report (XB8) per experiment configuration |
 | VB8 *(owner, docs/54 6.4)* | held-out discipline | commit order: manifests of the development-validation and final blind sets before policy comparisons; freeze commit before the blind evaluation | order shown from the history; a blind set that guided a change is recorded as no longer blind |
 
+**Results of stage b (evidence; docs/57, docs/58).** VB1: the calibration set reported per stage. VB2: the blind set evaluated once after the freeze; the
+mandatory threshold is met (docs/58 section 4). VB3: no unattributed wait in any target run. VB4: every RTL run inside its bounds (docs/57 section 4).
+VB5: rankings compared with the RTL on the same plans (docs/58 section 6); the confirmation in the integrated RTL of stage f (XF2) is open. VB6, VB7:
+unit tests (`tests/unit/test_pe1_5bc.py`). VB8: the commit order is in docs/58 section 1.
+
 ## 4. Stage c: the capacity-aware planner
 
 | row | what | method | pass condition |
@@ -123,7 +128,17 @@ obligations are run.
 | VC4 | execution | plans of XC4 on the RTL, content checks of L0 and L1 | all pass |
 | VC5 | the four quantities | live working set, address footprint, cumulative transferred bytes, actual residency computed by the checker, not by the planner | reported apart for every run |
 
+**Results of stage c (evidence; docs/59).** VC1: the imported files identical by hash, the new planner's static policy identical to the closure's plans.
+VC2: every plan checked; no plan breaks a safety rule; the plans of the three reuse-unaware policies break rule C6 (a re-fetch without a cause) on
+revisit workloads by construction, which is reported and not waived (docs/59 section 1). VC3: unit tests. VC4: 72 of 72 RTL runs pass. VC5: the four
+quantities for every run.
+
 ## 5. Stage d: memory-region ownership
+
+**Proposed for review stop 2 (docs/61 section 4; not approved, replaces nothing here until it is):** the rows FD1 to FD7 mapped to the clauses and
+invariants of the proposed contract (docs/60), and four further rows: FD8 (configuration validity, finding F-1), FD9 (conservation of the outstanding
+counts), FD10 (the outcome DENIED ends one descriptor only), FD11 (the mechanism off reproduces the tag).
+
 
 Contract first (numbered clauses, approved by the owner before RTL). Then:
 
@@ -191,7 +206,7 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 | AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9; carried: FF4, FF9, FF10 | stage a executed: docs/55 sections 1.1 and 5. The bounded check from reset: depth 13 bounded, depth 16 NOT ESTABLISHED (unchanged, not rerun; no rerun required). Owner, docs/56: AC-48 FULLY SATISFIED within the checked configuration and proof scope only; latency 4, parameter sensitivity and byte masks are carried into stage f |
 | AC-23 (c) injectivity lemma | FA10 | stage a executed: docs/55 sections 1.1 and 2 |
 | AC-25 three reachability targets | FA11 to FA13 | stage a executed: docs/55 sections 1.1 and 7 |
-| AC-27 read latency 4 | FF1 to FF4, VF1 | open |
+| AC-27 read latency 4 | FF1 to FF4, VF1 | open; the plan for the invariants at latency 4 is docs/61 section 5 (C5) |
 | AC-27 32-byte bank word | none | deferred beyond PE-1.5 by scope amendment SA-5 (docs/54 section 4); NOT implemented; AC-27 is not satisfied by the amendment |
 | AC-34 path attribution | VF6 | open (structural part); timing blocked |
 | AC-38 CI | none (not a verification row; docs/49 section 9) | open: NO CI RESULT |

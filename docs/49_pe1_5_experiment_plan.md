@@ -1,10 +1,12 @@
-# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 4, approved with amendments; after review stop 1)
+# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 5, approved with amendments; at review stop 2)
 
 > Status: APPROVED by the architecture owner on 2026-12-15 subject to the amendments of docs/54, which revision 3 incorporates (revision 2 is in the
 > history at `87df7ba`, the first version at `e58aee8`, revision 3 at `27e7407`). Revision 4 records the owner's decision at review stop 1
 > (docs/56): stage a is ACCEPTED WITH OPEN OBLIGATIONS; **stages b and c and the ownership-contract SPECIFICATION of stage d are authorized; stage d
 > RTL, stage e, stage f and PE-2 are not** (section 4a). Approval of the plan is not authorization to pass a review stop (section 4). The plan
 > names no product, no die, no interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
+>
+> **Revision 5: stages b and c are executed and the ownership contract is proposed; the work is STOPPED at review stop 2 (section 4b, docs/62).**
 >
 > Companion documents: docs/50 (the owner's decision on PE-1.4), docs/54 (the owner's approval of this plan), docs/56 (the owner's decision at
 > stop 1), docs/51 (experiment manifest), docs/52 (verification and formal-proof matrix), docs/53 (approved acceptance criteria AC-41 to AC-82),
@@ -209,6 +211,21 @@ reported, and work waits for explicit authorization. An earlier stop is made on 
 **Finding F-1 (docs/55) is decided:** an invalid window configuration is rejected before it becomes active, with an explicit configuration error; the
 L1 port guard stays as the independent last boundary; late refusal and link abort stay as fault containment. The environmental assumption E1 of the
 stage-a checks stays recorded until the implemented mechanism or an upstream guarantee discharges it.
+
+## 4b. State at review stop 2 (docs/62)
+
+| stage | state | where |
+|---|---|---|
+| a | accepted with open obligations (docs/56); its seven formal obligations are planned for stage f | docs/55; docs/61 section 5 |
+| b | executed | docs/57 (the framework, the inventory, the three-layer comparison, attribution, the scheduling experiments), docs/58 (calibration, the blind evaluation, limits, ranking); `results/pe1_5b/` |
+| c | executed | docs/59 (planner and checker, live working sets, policies, capacities, the RTL execution, sensitivity, candidates); `results/pe1_5c/` |
+| d | the contract is PROPOSED and waits for the owner; nothing else of stage d exists | docs/60, `spec/pe1_5/ownership_contract_v1_proposed.yaml`, docs/61 (mechanisms, verification obligations) |
+| e, f | not authorized, not started | - |
+
+What stages b and c change in the later stages, as proposals for the owner (docs/62 section 6): the refill-ahead depth is the one scheduling parameter
+that matters and should not be bounded below four blocks; no candidate drain policy improves on eager drain; a larger L1 pays only where the external
+interface limits the run AND the workload revisits more distinct data than the smaller L1 holds; the hardware proposed for stage d enforces and
+does not schedule.
 
 ## 5. Timing and macro feasibility
 

@@ -4,8 +4,9 @@
 > the architecture owner on 2026-12-15 with the amendments recorded in docs/54. The 42 identifiers AC-41 to AC-82 are kept; amendments are marked
 > *(owner, docs/54)*, and the modelling requirements are subclauses of AC-52, AC-53 and AC-55. **An approved criterion is not reinterpreted or
 > weakened after execution begins**; a criterion that turns out to be unreachable is reported with evidence and stays as written.
-> Stage a (AC-46 to AC-51) is executed and decided (section 7, docs/56). **Stages b and c (AC-52 to AC-59) and the contract specification of
-> AC-60 are authorized; nothing else is.** Approval of the matrix is not authorization to pass a review stop (section 5).
+> Stage a (AC-46 to AC-51) is executed and decided (section 7, docs/56). Stages b and c (AC-52 to AC-59) are executed and reported as EVIDENCE
+> (docs/58 section 7, docs/59 section 9; the decision on them is the owner's, at review stop 2). The contract of AC-60 is PROPOSED (docs/60).
+> **Nothing else is authorized.** Approval of the matrix is not authorization to pass a review stop (section 5).
 >
 > Numbering continues the forty criteria of the original PE-1.4 plan (AC-01 to AC-40). Stages as in docs/49 (revision 3), experiments `X..` as in
 > docs/51, checks `F..` and `V..` as in docs/52.
@@ -162,8 +163,9 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-47 | **PARTIALLY SATISFIED** (owner, docs/56). Open: assumption A3 only bounded (FF6); environmental assumption E1 until finding F-1 is implemented and verified (FF8) |
 | AC-48 | **FULLY SATISFIED within the explicitly checked configuration and the approved proof scope** (owner, docs/56). Not generalized to product-scale configurations, arbitrary byte masks, arbitrary port counts or unproved parameter combinations (FF4, FF9, FF10 carry those). The unreduced depth-16 check stays NOT ESTABLISHED |
 | AC-49, AC-50, AC-51 | **FULLY SATISFIED** (owner, docs/56) |
-| AC-52 to AC-59 (stages b and c) | authorized (docs/56); in execution |
-| AC-60 | the contract SPECIFICATION is authorized for Stop 2; the criterion needs the owner's approval of the contract |
+| AC-52 to AC-55 with their subclauses (stage b) | executed. Status AS EVIDENCE in docs/58 section 7; the owner's decision is not recorded yet (review stop 2) |
+| AC-56 to AC-59 (stage c) | executed. Status AS EVIDENCE in docs/59 section 9; the owner's decision is not recorded yet |
+| AC-60 | the contract is PROPOSED (docs/60 and its YAML form) with seven questions for the owner; NOT approved, so the criterion is not satisfied |
 | AC-61 to AC-82 | not started; not authorized |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.

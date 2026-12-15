@@ -99,6 +99,10 @@ Design: one factor at a time around a centre point, then the full cross of the t
 | XC4 | plans executed on the RTL with the whole L1 simulated | at most 12 workloads x 3 capacities x 2 policies; content checks and plan legality | RV-held |
 | XC5 *(owner, docs/56 5.3)* | architecture sensitivity (MODEL, with the RTL runs of XC4 and XB9 beside it): the capacity-performance knee and Pareto comparisons | L1 of 512 KiB, 1 MiB, 2 MiB (and 256 KiB as a model-only exploratory point, reported apart); the bandwidths of XB6; outstanding requests 1, 2, 4; reorder store and receive FIFO of 4, 8, 16 words; policies of XB2, XB3 and XC2; small-M workloads included | RV, DV |
 
+Concrete lists of the executed stages, each committed before its runs: `results/pe1_5b/sets_manifest.json` and `run_manifest.json` (the sets DV, H2, RV
+and the runs of DV and H2), `results/pe1_5c/run_manifest.json` (stage c). One list of stage c (xc6: two policies, model only) was added after the
+first results and is labelled so there and in docs/59 section 5a.
+
 Policies compared in stage c *(docs/56 5.2)*: static scheduling (the closure's rings), capacity-aware scheduling, reuse-aware residency, double
 buffering, prefetch (refill ahead), eviction and re-fetch; identical workloads and resource budgets; a policy with future knowledge is a bound.
 

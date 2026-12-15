@@ -1,0 +1,18 @@
+{
+ "imported_files_check": {
+  "command": "python3 tools/migrate.py check",
+  "exit_code": 0,
+  "output": [
+   "177 imported files, source commit 7d3cf502a591: all identical"
+  ]
+ },
+ "historical_files_uncommitted_changes": "none",
+ "difference_to_tag_pe1_4_closure": "none (legacy/, provenance/, rtl/, sim/, model/cycle/l1cyc.py, model/cycle/trace.py and the historical result directories are identical to the tag)",
+ "static_policy_against_closure_plans": {
+  "what": "model/planner/plan.py with the default (static ring) policy against tools/pe1_4c_dse.py capacity_plan() on every capacity workload of the closure (stages e2r and e2t)",
+  "plans": 192,
+  "identical": 192,
+  "different": []
+ },
+ "l0_plan": "the L0 plan (slots, transfers, after_tile) is the imported planner's in every workload and is not re-planned; the new planner works on the L1 level above it"
+}

@@ -1,0 +1,231 @@
+{
+ "head": "e49a020",
+ "sources": {
+  "model/config.py": "b7d5545320dc9780",
+  "model/cycle/sched.py": "ccdde91136168e31",
+  "model/cycle/l1cyc.py": "bb72f3612b6a69f8",
+  "model/planner/plan.py": "ba1ef3a11bc61eb3",
+  "model/analytical/roofline.py": "bc45ff73b5b4870c",
+  "model/analytical/memory_bounds.py": "853f57115905f13f",
+  "model/analytical/traffic.py": "e6f67c6f7aed0c0e",
+  "tools/pe1_5_wl.py": "19d1af6e13e787d4"
+ },
+ "runs": {
+  "example__dv64_06_weight__c_ref": {
+   "workload": {
+    "file": "build/pe1_5/workloads/example__dv64_06_weight__c_ref.json",
+    "sha256": "6185a4057aaa249a",
+    "what": "PE-1.3: 64x64: 4 K x N blocks in turn, 2 FULL tiles of 8 x 128 x 24 on each; read-out of tiles; a region is released by completion"
+   },
+   "configuration": {
+    "array": "64x64",
+    "word_bytes": 64,
+    "l0_bytes": 262144,
+    "l1_bytes": 2097152,
+    "l1_banks": 8,
+    "l1_bank_ports": "1R1W",
+    "l1_read_latency": 1,
+    "l1_lanes": "4/4",
+    "l1_outstanding": "4/4",
+    "l1_stores": "16/16",
+    "dma_in_bytes_per_cycle": 256,
+    "dma_out_bytes_per_cycle": 256,
+    "dma_in_outstanding": 2,
+    "external_bytes_per_cycle": null,
+    "external_duty": null,
+    "external_period": null,
+    "second_port": "idle",
+    "digest": "8367a7f0b095c76f"
+   },
+   "analytical": {
+    "evidence": "ANALYTICAL",
+    "useful_macs": 196608,
+    "roofs_macs_per_cycle": {
+     "theoretical_peak": 4096.0,
+     "mapping_bound": 162.75,
+     "l1_to_l0": 614.4,
+     "l0_to_l1": 3072.0
+    },
+    "roofline_macs_per_cycle": 162.75,
+    "binding_roof": "mapping_bound",
+    "roofline_cycles": 1208.0,
+    "lower_bound_cycles": 1218,
+    "lower_terms": {
+     "matrix": 1218,
+     "dma_in": 320,
+     "dma_out": 64
+    },
+    "upper_bound_cycles": 3752,
+    "traffic_bytes": {
+     "external_to_l1": 0,
+     "l1_to_l0": 81920,
+     "l0_to_array": 40960,
+     "array_to_l0": 6144,
+     "l0_to_l1": 16384,
+     "l1_to_external": 0
+    },
+    "arithmetic_intensity_macs_per_byte": {
+     "external_to_l1": null,
+     "l1_to_l0": 2.4,
+     "l0_to_array": 4.8,
+     "array_to_l0": 32.0,
+     "l0_to_l1": 12.0,
+     "l1_to_external": null
+    },
+    "reuse": {
+     "l0_operand_reuse": 0.8,
+     "weight_reuse_in_l0": 0.75,
+     "activation_reuse_in_l0": 1.0,
+     "l1_reuse": null,
+     "context_reuse": 1.6
+    },
+    "projection": {
+     "assumed_frequency_hz": 1000000000.0,
+     "roofline_macs_per_second": 162754966887.41724,
+     "note": "an ASSUMED frequency; not a timing result"
+    }
+   },
+   "cycle_model": {
+    "evidence": "MODEL (calibrated)",
+    "total_cycles": 1396,
+    "rate_macs_per_cycle": 140.84,
+    "matrix_wait_cycles": 161,
+    "wait_by_class": {
+     "operand_arrival": 14,
+     "link_credit": 70,
+     "l0_load": 75,
+     "engine": 2
+    },
+    "secondary": {
+     "read_window_full": 5,
+     "dma_in_streaming": 84
+    }
+   },
+   "rtl": {
+    "evidence": "RTL-SIMULATED",
+    "passed": true,
+    "total_cycles": 1395,
+    "rate_macs_per_cycle": 140.94,
+    "l0_reference_wrong": 0,
+    "l1_reference_wrong": 0
+   },
+   "comparison": {
+    "model_error": 0.00072,
+    "lower_bound_le_rtl": true,
+    "rtl_le_upper_bound": true,
+    "measured_over_roofline": 0.8659
+   }
+  },
+  "example__dv64_06_weight__k_P0_static_x64": {
+   "workload": {
+    "file": "build/pe1_5/workloads/example__dv64_06_weight__k_P0_static_x64.json",
+    "sha256": "9740513f5592bc9a",
+    "what": "PE-1.3: 64x64: 4 K x N blocks in turn, 2 FULL tiles of 8 x 128 x 24 on each; read-out of tiles; a region is released by completion"
+   },
+   "configuration": {
+    "array": "64x64",
+    "word_bytes": 64,
+    "l0_bytes": 262144,
+    "l1_bytes": 65536,
+    "l1_banks": 8,
+    "l1_bank_ports": "1R1W",
+    "l1_read_latency": 1,
+    "l1_lanes": "4/4",
+    "l1_outstanding": "4/4",
+    "l1_stores": "16/16",
+    "dma_in_bytes_per_cycle": 256,
+    "dma_out_bytes_per_cycle": 256,
+    "dma_in_outstanding": 2,
+    "external_bytes_per_cycle": 64,
+    "external_duty": 1.0,
+    "external_period": 0,
+    "second_port": "capacity agent",
+    "digest": "907f8046f0cda4d0"
+   },
+   "analytical": {
+    "evidence": "ANALYTICAL",
+    "useful_macs": 196608,
+    "roofs_macs_per_cycle": {
+     "theoretical_peak": 4096.0,
+     "mapping_bound": 162.75,
+     "l1_to_l0": 614.4,
+     "l0_to_l1": 3072.0,
+     "external_to_l1": 153.6
+    },
+    "roofline_macs_per_cycle": 153.6,
+    "binding_roof": "external_to_l1",
+    "roofline_cycles": 1280.0,
+    "lower_bound_cycles": 1280,
+    "lower_terms": {
+     "matrix": 1218,
+     "dma_in": 320,
+     "dma_out": 64,
+     "external": 1280
+    },
+    "upper_bound_cycles": 5448,
+    "traffic_bytes": {
+     "external_to_l1": 81920,
+     "l1_to_l0": 81920,
+     "l0_to_array": 40960,
+     "array_to_l0": 6144,
+     "l0_to_l1": 16384,
+     "l1_to_external": 16384
+    },
+    "arithmetic_intensity_macs_per_byte": {
+     "external_to_l1": 2.4,
+     "l1_to_l0": 2.4,
+     "l0_to_array": 4.8,
+     "array_to_l0": 32.0,
+     "l0_to_l1": 12.0,
+     "l1_to_external": 12.0
+    },
+    "reuse": {
+     "l0_operand_reuse": 0.8,
+     "weight_reuse_in_l0": 0.75,
+     "activation_reuse_in_l0": 1.0,
+     "l1_reuse": 1.0,
+     "context_reuse": 1.6
+    },
+    "projection": {
+     "assumed_frequency_hz": 1000000000.0,
+     "roofline_macs_per_second": 153600000000.0,
+     "note": "an ASSUMED frequency; not a timing result"
+    }
+   },
+   "cycle_model": {
+    "evidence": "MODEL (calibrated)",
+    "total_cycles": 1737,
+    "rate_macs_per_cycle": 113.19,
+    "matrix_wait_cycles": 502,
+    "wait_by_class": {
+     "operand_arrival": 16,
+     "link_credit": 70,
+     "external_bandwidth": 280,
+     "l0_load": 128,
+     "engine": 8
+    },
+    "secondary": {
+     "bank_conflict_present": 2,
+     "read_window_full": 3,
+     "dma_in_streaming": 84,
+     "read_out_active": 23,
+     "refill_active": 482
+    }
+   },
+   "rtl": {
+    "evidence": "RTL-SIMULATED",
+    "passed": true,
+    "total_cycles": 1736,
+    "rate_macs_per_cycle": 113.25,
+    "l0_reference_wrong": 0,
+    "l1_reference_wrong": 0
+   },
+   "comparison": {
+    "model_error": 0.00058,
+    "lower_bound_le_rtl": true,
+    "rtl_le_upper_bound": true,
+    "measured_over_roofline": 0.7373
+   }
+  }
+ }
+}

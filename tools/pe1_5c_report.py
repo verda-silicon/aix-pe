@@ -24,7 +24,7 @@ def table(head, rows):
 
 def build():
     man, x1, sm = J("run_manifest.json"), J("xc1.json"), J("summary.json")
-    x0, x23, x4, x5 = C("xc0.csv"), C("xc23.csv"), C("xc4.csv"), C("xc5.csv")
+    x0, x23, x4, x5, x6 = C("xc0.csv"), C("xc23.csv"), C("xc4.csv"), C("xc5.csv"), C("xc6.csv")
     L = []; A = L.append
     A("# 59. PE-1.5c: capacity-aware residency and scheduling; live working sets; architecture sensitivity")
     A("")
@@ -44,10 +44,12 @@ def build():
             ["xc0", "live working sets and actual residency", len(ls["xc0"]), ok(x0), na(x0), il(x0), c6(x0), "MODEL, accounting"],
             ["xc23", "capacity x policy x external interface, revisit workloads", len(ls["xc23"]), ok(x23), na(x23), il(x23), c6(x23), "MODEL"],
             ["xc4", "plans executed on the RTL (RV-held)", len(ls["xc4"]), sum(1 for r in x4 if r.get("rtl_cycles")), na(x4), il(x4), c6(x4), "RTL-SIMULATED and MODEL"],
-            ["xc5", "architecture sensitivity", len(ls["xc5"]), ok(x5), na(x5), il(x5), c6(x5), "MODEL"]]))
+            ["xc5", "architecture sensitivity", len(ls["xc5"]), ok(x5), na(x5), il(x5), c6(x5), "MODEL"],
+            ["xc6", "two policies ADDED AFTER THE FIRST RESULTS (section 5a)", len(ls.get("xc6", [])), ok(x6), na(x6), il(x6), c6(x6), "MODEL only"]]))
         A("")
-        A("The lists were written and committed before their runs (`results/pe1_5c/run_manifest.json`). Every run of every list is in the CSV files; none is dropped. **Every plan of every run was checked by the independent checker before it was executed** (VC2).")
-        allr = [r for r in x0 + x23 + x4 + x5 if r.get("model_cycles")]
+        A("The lists xc0, xc23, xc4 and xc5 were written and committed before any run; xc6 was added once, after xc0 and xc4 had run, and committed before it ran (`results/pe1_5c/run_manifest.json`, its history note). Every list was then run on the final files. "
+          "Every run of every list is in the CSV files; none is dropped. **Every plan of every run was checked by the independent checker before it was executed** (VC2).")
+        allr = [r for r in x0 + x23 + x4 + x5 + x6 if r.get("model_cycles")]
         byp = {}
         for r in allr:
             if r["plan_safe"] == "True" and r["plan_legal"] != "True":
@@ -59,7 +61,7 @@ def build():
         A("")
         A("Policies (identical workloads and resource budgets for every comparison):")
         A("")
-        A(table(["policy", "what", "class of docs/56 section 5.2"], [[f"`{k}`", v["what"], v["kind"]] for k, v in man["policies"].items()]))
+        A(table(["policy", "what", "class of docs/56 section 5.2"], [[f"`{k}`", v["what"], v["kind"]] for k, v in man["policies"].items()] + [[f"`{k}`", v["what"], v["kind"]] for k, v in man.get("policies_added_after_the_first_results", {}).items()]))
         A("")
         A("External interfaces: " + "; ".join(f"`{k}`" for k in man["external_interfaces"]) + ". The request latency is a MODEL-ONLY parameter (the harness's agent has none). Capacities: " + ", ".join(f"{k} ({v['bytes']} bytes)" for k, v in man["capacities"].items()) + ".")
         A("")
@@ -138,6 +140,22 @@ def build():
         A("")
         A(table(["class; external interface; policy", "512 KiB", "1 MiB", "2 MiB"], [[k, v["512 KiB"], v["1 MiB"], v["2 MiB"]] for k, v in sm["capacity_against_512KiB"].items()]))
         A("")
+    if sm and "added_after_first_results" in sm:
+        ad = sm["added_after_first_results"]
+        A("### 5a. Two policies added after the first results (list xc6; MODEL only, no RTL run)")
+        A("")
+        A("Not in the lists committed before the runs. The RTL runs of section 6 showed the reuse-aware policies slower than static scheduling on the gated interface at every capacity; they differ from `static` in reuse AND in a result region fitted to the minimum. "
+          "`lru_quarter` and `belady_quarter` keep the result region at a quarter of the L1, as `static` has it. Cycles relative to `static`, beside `lru` and `fit` of the committed list:")
+        A("")
+        cols = ["lru_quarter", "belady_quarter", "lru", "fit"]
+        A(table(["class; capacity; external interface"] + [f"`{c}`" for c in cols], [[k] + [v.get(c, "-") for c in cols] for k, v in ad["cycles_over_static"].items()]))
+        A("")
+        A("`lru_quarter`, cycles relative to 512 KiB:")
+        A("")
+        A(table(["class; external interface; policy", "512 KiB", "1 MiB", "2 MiB"], [[k, v["512 KiB"], v["1 MiB"], v["2 MiB"]] for k, v in ad["capacity_against_512KiB"].items()]))
+        A("")
+        A("Its capacity knee on the six workloads and four interfaces of section 7 (the same rule): " + ", ".join(f"{c}: {n}" for c, n in ad["knee"]["count"].items()) + ".")
+        A("")
     A("<!--POLICIES-->")
     A("")
     A("## 6. Plans executed on the RTL (XC4; AC-58, VC4)")
@@ -148,7 +166,7 @@ def build():
         A("")
         A(f"The model on the same plans: mean absolute error {e['mean_abs']} %, median {e['median_abs']} %, P95 {e['p95_abs']} %, maximum {e['max_abs']} %, mean signed {e['mean_signed']} %.")
         A("")
-        A("RTL cycles relative to `static` at 512 KiB (geometric mean; the first external interface of the list):")
+        A("RTL cycles relative to `static` at 512 KiB (geometric mean; the sixty runs on the interface of 64 bytes per cycle):")
         A("")
         cols = list(d["rtl_cycles_over_static_512KiB"])
         A(table(["workloads"] + cols, [["all RV-held"] + [d["rtl_cycles_over_static_512KiB"][c] for c in cols]] + [[f"class {c}"] + [v[k] for k in cols] for c, v in d["rtl_by_class"].items()]))

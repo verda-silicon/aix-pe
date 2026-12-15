@@ -331,7 +331,7 @@ def doc58():
             for x, v in r.items():
                 A(f"**{s}, {x}** ({v['workloads']} workloads; model error on these runs {v['mean_abs_model_error']} %):")
                 A("")
-                A(table(["policy", "RTL (relative to static)", "model", "largest RTL gain on one workload", "largest RTL loss"], [[p, d["rtl"], d["model"], f"{100 * v['largest_rtl_gain_over_static'][p]:.2f} %", f"{100 * v['largest_rtl_loss_over_static'][p]:.2f} %"] for p, d in v["relative_to_static_geometric_mean"].items()]))
+                A(table(["policy", "RTL (relative to static)", "model", "RTL, its best workload (against static)", "RTL, its worst workload"], [[p, d["rtl"], d["model"], f"{100 * v['largest_rtl_gain_over_static'][p]:+.2f} %", f"{100 * v['largest_rtl_loss_over_static'][p]:+.2f} %"] for p, d in v["relative_to_static_geometric_mean"].items()]))
                 A("")
                 pr = v["pairs"]
                 A(f"Order by the model: {', '.join(v['model_order'])}. Order by the RTL: {', '.join(v['rtl_order'])}. Pairs of policies per workload: {pr['total']}; both differences inside the model error: {pr['both_within_model_error']}; same direction: {pr['same_direction']}; **direction differs: {pr['direction_differs']}**.")
