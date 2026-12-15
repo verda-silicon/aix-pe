@@ -3,7 +3,7 @@
   "miter_bounded_8_2": {
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 47.7,
+   "bmc_seconds": 38.2,
    "group": "miter",
    "what": "BOUNDED. A and C, 8 words, port of 2 words in and out, resets in any cycle: accepted count, presented count, free space, level and every presented word equal in every cycle up to the depth",
    "parameters": {
@@ -19,7 +19,7 @@
   "miter_bounded_16_4": {
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 110.6,
+   "bmc_seconds": 120.8,
    "group": "miter",
    "what": "BOUNDED. A and C at the candidate's shape (16 words, four lanes, port of 4 words in and out; one-byte words), resets in any cycle: the same comparison",
    "parameters": {
@@ -38,7 +38,7 @@
    "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 4.3,
+   "induction_seconds": 3.9,
    "group": "miter",
    "what": "INDUCTIVE, part 1 of 2. A and C, 8 words, port of 2, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
    "parameters": {
@@ -76,7 +76,7 @@
    "bmc_seconds": 0.2,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 76.0,
+   "induction_seconds": 118.9,
    "group": "miter",
    "what": "INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
    "parameters": {
@@ -95,7 +95,7 @@
    "bmc_seconds": 0.3,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 12.8,
+   "induction_seconds": 13.4,
    "group": "miter",
    "what": "INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 1-byte words (the candidate's shape): every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
    "parameters": {
@@ -111,10 +111,10 @@
   "miter_lemma_16_4_w8": {
    "bmc": "PASS",
    "bmc_depth": 3,
-   "bmc_seconds": 4.1,
+   "bmc_seconds": 4.0,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 362.4,
+   "induction_seconds": 417.3,
    "group": "miter",
    "what": "INDUCTIVE, part 1 of 2. A and C, 16 words, port of 4, 8-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
    "parameters": {
@@ -130,10 +130,10 @@
   "miter_outputs_16_4_w8": {
    "bmc": "PASS",
    "bmc_depth": 3,
-   "bmc_seconds": 2.6,
+   "bmc_seconds": 2.7,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 802.7,
+   "induction_seconds": 789.4,
    "group": "miter",
    "what": "INDUCTIVE, part 2 of 2. A and C, 16 words, port of 4, 8-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
    "parameters": {
@@ -149,10 +149,10 @@
   "miter_lemma_32_4": {
    "bmc": "PASS",
    "bmc_depth": 3,
-   "bmc_seconds": 0.9,
+   "bmc_seconds": 0.3,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 219.2,
+   "induction_seconds": 246.4,
    "group": "miter",
    "what": "INDUCTIVE, part 1 of 2. A and C, 32 words, port of 4, 1-byte words: control comparison, A's pointer invariants, C's lane invariants and the queue mapping of an arbitrary slot",
    "parameters": {
@@ -168,10 +168,10 @@
   "miter_outputs_32_4": {
    "bmc": "PASS",
    "bmc_depth": 3,
-   "bmc_seconds": 0.6,
+   "bmc_seconds": 1.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 41.0,
+   "induction_seconds": 55.0,
    "group": "miter",
    "what": "INDUCTIVE, part 2 of 2. A and C, 32 words, port of 4, 1-byte words: every presented word equal, from the mapping of the entries that can be presented (part 1 proves it for every slot) - a statement about one state",
    "parameters": {
@@ -245,7 +245,7 @@
   "dmao_invariants_tagged": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 3.1,
+   "bmc_seconds": 3.0,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 0.4,
@@ -274,10 +274,10 @@
   "dmao_invariants_tagged_8": {
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 8.2,
+   "bmc_seconds": 8.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 70.0,
+   "induction_seconds": 68.9,
    "group": "dmao",
    "what": "tagged issue, 4 lanes, reorder buffer of 8: the same invariants",
    "parameters": {
@@ -332,7 +332,7 @@
   "dmao_contract_ordered": {
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 52.2,
+   "bmc_seconds": 50.1,
    "group": "dmao",
    "what": "BOUNDED. ordered issue: order and data of the egress stream, refusal, L1 write request, completion on arbitrary acknowledgments, stale responses, resets in any cycle. Depth 10 covers the whole life of short descriptors (acceptance to completion in 7 cycles)",
    "parameters": {
@@ -344,7 +344,7 @@
   "dmao_contract_tagged": {
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 81.0,
+   "bmc_seconds": 77.6,
    "group": "dmao",
    "what": "tagged issue: the same contract",
    "parameters": {
@@ -356,7 +356,7 @@
   "dmao_contract_ordered_lat2": {
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 22.0,
+   "bmc_seconds": 20.2,
    "group": "dmao",
    "what": "ordered issue, read latency 2: the same contract",
    "parameters": {
@@ -369,7 +369,7 @@
   "dmao_contract_tagged_fifo": {
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 30.3,
+   "bmc_seconds": 27.8,
    "group": "dmao",
    "what": "tagged issue with an egress FIFO of 2 words: the same contract",
    "parameters": {
@@ -382,7 +382,7 @@
   "dmao_contract_ordered_deep": {
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 534.3,
+   "bmc_seconds": 528.5,
    "group": "dmao",
    "what": "ordered issue, legal descriptors only, no reset after the first: the same contract two cycles deeper (the solver time grows steeply with the depth; reported as it comes out)",
    "parameters": {
@@ -433,7 +433,7 @@
    "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.1,
+   "induction_seconds": 0.0,
    "group": "rarb",
    "what": "R2: the same safety",
    "parameters": {
@@ -484,7 +484,7 @@
   "rarb_wait_R1_4": {
    "bmc": "PASS",
    "bmc_depth": 24,
-   "bmc_seconds": 0.7,
+   "bmc_seconds": 0.6,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 0.1,
@@ -502,7 +502,7 @@
   "rarb_wait_R3_b4": {
    "bmc": "PASS",
    "bmc_depth": 30,
-   "bmc_seconds": 0.9,
+   "bmc_seconds": 0.8,
    "induction": "PASS",
    "induction_k": 9,
    "induction_seconds": 0.1,
@@ -522,7 +522,7 @@
   "rarb_wait_R3_b16": {
    "bmc": "PASS",
    "bmc_depth": 40,
-   "bmc_seconds": 2.7,
+   "bmc_seconds": 2.6,
    "induction": "PASS",
    "induction_k": 21,
    "induction_seconds": 0.1,
@@ -542,7 +542,7 @@
   "rarb_wait_R3_b16_4": {
    "bmc": "PASS",
    "bmc_depth": 40,
-   "bmc_seconds": 6.1,
+   "bmc_seconds": 5.7,
    "induction": "PASS",
    "induction_k": 22,
    "induction_seconds": 0.2,
@@ -598,7 +598,7 @@
   "rarb_nobound_R2_others": {
    "bmc": "FAIL",
    "bmc_depth": 46,
-   "bmc_seconds": 1.1,
+   "bmc_seconds": 1.0,
    "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$668)",
    "failed_in_step": 42,
    "group": "rarb",

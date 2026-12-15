@@ -124,7 +124,11 @@ FORMAL = [
     ("pe1_4_xbar", [PY, "-u", "formal/pe1_4.py", "--only", "xbar", "--no-bugs", "--out", F4], []), ("pe1_4_rd", [PY, "-u", "formal/pe1_4.py", "--only", "rd", "--no-bugs", "--out", F4], []),
     ("pe1_4_wr", [PY, "-u", "formal/pe1_4.py", "--only", "wr", "--no-bugs", "--out", F4], []), ("pe1_4_arb", [PY, "-u", "formal/pe1_4.py", "--only", "arb", "--no-bugs", "--out", F4], []),
     ("pe1_4_top", [PY, "-u", "formal/pe1_4.py", "--only", "top", "--no-bugs", "--out", F4], []), ("pe1_4_bugs", [PY, "-u", "formal/pe1_4.py", "--bugs", "--out", F4], []),
-    ("closure", [PY, "-u", "formal/pe1_4c.py", "--out", os.path.join(RES, "formal")], []),
+    # the closure set, with the time budget of its one EXTENDED check set here to DEEP_BUDGET seconds (the file formal/pe1_4c.py gives it four hours; the check, its
+    # depth and its files are unchanged). Without a result within the budget it is NOT ESTABLISHED. It did not finish in 2 h 19 min and in more than 3 h of solver time before
+    ("closure", [PY, "-u", "-c", "import importlib.util, sys; s = importlib.util.spec_from_file_location('fc', 'formal/pe1_4c.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)\n"
+                                  "for c in m.CHECKS:\n    c['budget'] = %d if c['name'] == 'top2_roundtrip_1rw_latency_2_deep' else c.get('budget', 900)\n"
+                                  "sys.argv = ['formal/pe1_4c.py', '--out', %r]; sys.exit(m.main())" % (3600, os.path.join(RES, "formal"))], []),
     ("pe1_3", [PY, "-u", "formal/pe1_3.py", "--out", os.path.join(RES, "formal", "earlier")], []),
     ("pe1_2_contracts", [PY, "-u", "formal/contracts.py", "--set", "pe1_2"], ["results/pe1_2/formal"]),
     ("pe1_1_contracts", [PY, "-u", "formal/contracts.py", "--set", "pe1_1"], ["results/pe1_1/formal"]),

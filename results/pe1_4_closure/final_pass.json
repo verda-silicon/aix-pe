@@ -276,11 +276,101 @@
  },
  "formal": [
   {
-   "step": "formal_retry_top_roundtrip_1r1w",
-   "command": "formal/pe1_4.py --only top_roundtrip_1r1w --no-bugs (time budget 2400 s x 3.0, set by tools/pe1_4c_final.py; the check unchanged)",
+   "step": "formal_pe1_4_xbar",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --only xbar --no-bugs --out build/final/f4",
    "exit_code": 0,
-   "seconds": 1527,
-   "last_line": "top_roundtrip_1r1w: bmc PASS to 12",
+   "seconds": 59,
+   "last_line": "formal: 7 of 7 checks as planned (5 inductive, 2 bounded, 0 counterexamples); seeded bugs detected: 0 of 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_4_rd",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --only rd --no-bugs --out build/final/f4",
+   "exit_code": 0,
+   "seconds": 869,
+   "last_line": "formal: 6 of 6 checks as planned (3 inductive, 3 bounded, 0 counterexamples); seeded bugs detected: 0 of 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_4_wr",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --only wr --no-bugs --out build/final/f4",
+   "exit_code": 0,
+   "seconds": 1759,
+   "last_line": "formal: 4 of 4 checks as planned (2 inductive, 2 bounded, 0 counterexamples); seeded bugs detected: 0 of 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_4_arb",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --only arb --no-bugs --out build/final/f4",
+   "exit_code": 0,
+   "seconds": 18,
+   "last_line": "formal: 11 of 11 checks as planned (9 inductive, 0 bounded, 2 counterexamples); seeded bugs detected: 0 of 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_4_top",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --only top --no-bugs --out build/final/f4",
+   "exit_code": 0,
+   "seconds": 5295,
+   "last_line": "formal: 3 of 3 checks as planned (0 inductive, 3 bounded, 0 counterexamples); seeded bugs detected: 0 of 0",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_4_bugs",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_4.py --bugs --out build/final/f4",
+   "exit_code": 0,
+   "seconds": 31,
+   "last_line": "formal: 0 of 0 checks as planned (0 inductive, 0 bounded, 0 counterexamples); seeded bugs detected: 16 of 16",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_closure",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u -c import importlib.util, sys; s = importlib.util.spec_from_file_location('fc', 'formal/pe1_4c.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)\nfor c in m.CHECKS:\n    c['budget'] = 3600 if c['name'] == 'top2_roundtrip_1rw_latency_2_deep' else c.get('budget', 900)\nsys.argv = ['formal/pe1_4c.py', '--out', '/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/results/pe1_4_closure/formal']; sys.exit(m.main())",
+   "exit_code": 1,
+   "seconds": 9640,
+   "last_line": "formal (closure): 35 of 36 checks as planned (17 inductive, 16 bounded, 2 expected counterexamples); covers reached 145 of 145",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": false
+  },
+  {
+   "step": "formal_pe1_3",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/pe1_3.py --out results/pe1_4_closure/formal/earlier",
+   "exit_code": 0,
+   "seconds": 2761,
+   "last_line": "  seeded incorrect destination address            formal refuted (dmao_contract_ordered: FAIL)  simulation detected",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_2_contracts",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/contracts.py --set pe1_2",
+   "exit_code": 0,
+   "seconds": 4240,
+   "last_line": "  seeded: D invariants, native buffer: accepts without room                                    bmc FAIL Assert failed in l0_ingress_lanes: l0_ingress_lanes.v:117.5-",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe1_1_contracts",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/contracts.py --set pe1_1",
+   "exit_code": 0,
+   "seconds": 621,
+   "last_line": "  seeded: environment rule removed: the reader takes more words than are presented (underflow) bmc FAIL Assert failed in ingress_contract: ingress_contract.sv:38.5-",
+   "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
+   "ended_as_planned": true
+  },
+  {
+   "step": "formal_pe0",
+   "command": "/Users/kevinli/miniconda3/bin/python3 -u formal/run.py",
+   "exit_code": 0,
+   "seconds": 547,
+   "last_line": "formal: all as expected, verdicts equal to the aix-arch records",
    "sources_sha256": "2a0a3b3d16c8c608647ddec776adc1fe93ade9465f67871def7a3fcff725deb6",
    "ended_as_planned": true
   }
@@ -297,6 +387,6 @@
   }
  ],
  "sources_identical_in_every_step": true,
- "steps": 27,
- "steps_as_planned": 27
+ "steps": 37,
+ "steps_as_planned": 36
 }

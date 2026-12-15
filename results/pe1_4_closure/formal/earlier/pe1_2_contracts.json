@@ -3,7 +3,7 @@
   "ingress_buffer": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 536.0,
+   "bmc_seconds": 567.5,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.2,
@@ -14,10 +14,10 @@
   "ingress_org_B": {
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 1336.3,
+   "bmc_seconds": 1259.9,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
-   "induction_seconds": 0.7,
+   "induction_seconds": 0.8,
    "what": "B l0_ingress_framed, frames of NI slots (QW 8, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
    "module": "rtl/dma/l0_ingress_framed.v",
    "harness": "formal/contracts/ingress_contract.sv"
@@ -25,7 +25,7 @@
   "ingress_org_C": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 408.4,
+   "bmc_seconds": 400.2,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.3,
@@ -36,7 +36,7 @@
   "ingress_org_D": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 518.4,
+   "bmc_seconds": 492.1,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.1,
@@ -47,10 +47,10 @@
   "ingress_org_E": {
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 1542.4,
+   "bmc_seconds": 1501.5,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
-   "induction_seconds": 0.8,
+   "induction_seconds": 0.9,
    "what": "E l0_ingress_framed, frames of NI / 2 slots (QW 4, NI 2, NO 2): never accepts more than offered, than the physical width or than its room (CT1 to CT3); no overflow or underflow; conservation; the oldest word always presented; order, no loss, no duplication of a watched word",
    "module": "rtl/dma/l0_ingress_framed.v",
    "harness": "formal/contracts/ingress_contract.sv"
@@ -174,7 +174,7 @@
    "bmc": "FAIL",
    "bmc_depth": 12,
    "bmc_seconds": 0.2,
-   "detail": "Assert failed in ingress_contract: ingress_contract.sv:39.17-39.60 ($ingress_contract.sv:39$assert$802)",
+   "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$820)",
    "check": "ingress_org_B",
    "what": "B: a frame is dropped when only part of it was taken (loss)",
    "mutated": "rtl/dma/l0_ingress_framed.v",
@@ -183,7 +183,7 @@
   {
    "bmc": "FAIL",
    "bmc_depth": 12,
-   "bmc_seconds": 6.5,
+   "bmc_seconds": 6.7,
    "detail": "Assert failed in ingress_contract: ingress_contract.sv:43.88-43.125 ($ingress_contract.sv:43$assert$820)",
    "check": "ingress_org_B",
    "what": "B: room counted in words although a beat needs a whole frame (overflow of the frame store)",

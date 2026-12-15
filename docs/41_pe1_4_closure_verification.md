@@ -12,6 +12,7 @@
 | L1 alone, port contract version 2 (C++ bench with scoreboard) | 84 of 84 point-seeds, four runs each; 14 of 14 directed tests | `l1_unit_v2.json` |
 | L1 alone, stand-alone SystemVerilog harness against the C++ bench | 30 of 30 point-seeds with identical logs in all four runs (120 runs, 12809 log lines) | `l1_sv.json` |
 | closed path, protocol scenarios in two benches | 100 of 100 runs pass the reference checker; C++ and SystemVerilog logs identical in 100 | `protocol/protocol.json` |
+| formal, the logic of the closure | 35 of 36 checks as planned: 17 inductive, 16 bounded, 2 expected counterexamples; covers reached 145 of 145 | `formal/pe1_4c.json` |
 | formal, the checks of PE-1.4 again on the changed channel files | 31 of 31 as planned: 19 inductive, 10 bounded, 2 expected counterexamples | `formal/pe1_4.json` |
 | seeded bugs, the eighteen required categories | 18 of 18 categories with every mutation detected; 26 mutations: 26 detected in simulation, 26 formally | `seeded_bugs.json` |
 | epoch wraparound without quiescence, demonstrated | as expected | `epoch_wraparound.json` |
@@ -104,29 +105,78 @@ descriptors (refusal codes, outcomes, every L0 write and L1 commit, source relea
 | l1_reset_during_the_handshake_after_a_pe_reset | the L1 is reset while the PE, just out of its own reset, is still opening the port | 100 |
 | pe_reset_while_outcomes_are_not_taken | the PE is reset while finished descriptors wait for their outcomes to be taken | 611 |
 
+## 5. Formal checks of the closure's logic
+
+`formal/pe1_4c.py` (Yosys, yosys-smtbmc, z3). INDUCTIVE: the bounded run and the induction passed. BOUNDED: only the bounded run, to the depth given. A cover
+count is the number of the check's reachability statements reached within the cover depth; a check with an unreached cover is not counted as planned.
+
+| check | established | bounded depth | induction | covers | seconds | what |
+|---|---|---|---|---|---|---|
+| guard_invariant | INDUCTIVE | 12 | k = 1: PASS | 14 of 14 within 30 | 1.1 | INDUCTIVE. Two-byte words, read latency 2, 2 outstanding writes, a capacity of 8 words, every input free: G1 to G5 of rtl/l1/l1_guard.v |
+| guard_invariant_latency_1_wq3 | INDUCTIVE | 12 | k = 1: PASS | 12 of 12 within 24 | 1.0 | INDUCTIVE. The same with read latency 1, 3 outstanding writes, one-byte words, a capacity that is not a power of two |
+| guard_invariant_mask_granule | INDUCTIVE | 12 | k = 1: PASS | 14 of 14 within 30 | 1.6 | INDUCTIVE. The same with four-byte words, a mask granule of two bytes, 4 outstanding writes |
+| link_safety_latency_1 | INDUCTIVE | 30 | k = 2: PASS | - | 0.4 | INDUCTIVE (k = 2). The link controller against the port guard, both resets and link errors free: H1 (up only while the port is open), H2 (the port was closed between any reset or abort and the next time the link is up), H4 |
+| link_safety_latency_2 | INDUCTIVE | 30 | k = 2: PASS | - | 0.5 | INDUCTIVE (k = 2). The same with read latency 2 (a flush of two cycles) |
+| link_progress_latency_1 | BOUNDED | 40 | - | 6 of 6 within 24 | 1.7 | BOUNDED (40 cycles). H3: after RLAT + 5 = 6 cycles without a reset of either side and without a link error the link is up and the port open. ASSUMED: nothing but that quiet period |
+| link_progress_latency_2 | BOUNDED | 40 | - | 6 of 6 within 24 | 2.5 | BOUNDED (40 cycles). H3 with read latency 2: 7 cycles |
+| dma_in_invariant | INDUCTIVE | 10 | k = 1: PASS | 14 of 14 within 16 | 4.3 | INDUCTIVE. A table of 3, 2 issued, 2 lanes, two-byte words, every input free: I1 to I4 of rtl/dma/l0_dma_in.v (table, identifier uniqueness, word conservation) |
+| dma_in_invariant_one_at_a_time | INDUCTIVE | 10 | k = 1: PASS | 11 of 11 within 14 | 2.2 | INDUCTIVE. A table of 4, one descriptor at a time, one lane |
+| dma_in_invariant_mask_granule | INDUCTIVE | 10 | k = 1: PASS | 14 of 14 within 14 | 2.3 | INDUCTIVE. Four-byte words with a mask granule of two bytes, one-bit identifiers |
+| dma_in_end_to_end | BOUNDED | 11 | - | 4 of 4 within 11 | 1464.5 | BOUNDED. The DMA-IN path from descriptor to L0 commit with a symbolic L1 word (plan section 13.4): two lanes, two descriptors issued, two-byte words, lengths up to 7: E1 to E5 of formal/pe1_4c/l0_dma_in_fv.sv (every write inside the descriptor's region and once, the data of its L1 source under the mask of the valid bytes, completion only after the last grant, read requests and outcomes in descriptor order). ASSUMED: the stream delivers the words of the issued requests in order and never more than they owe (shown for the L1 read channel: rd_stream) |
+| dma_in_end_to_end_one_at_a_time | BOUNDED | 12 | - | 4 of 4 within 12 | 863.3 | BOUNDED. The same with one lane and one descriptor at a time |
+| dma_in_end_to_end_mask_granule | BOUNDED | 11 | - | 4 of 4 within 11 | 535.9 | BOUNDED. The same with four-byte words and a mask granule of two bytes: partial last words of two bytes |
+| dma_out_guard_invariant | INDUCTIVE | 8 | k = 1: PASS | 9 of 9 within 12 | 0.5 | INDUCTIVE. A table of 3, every input free: O1 to O3 of rtl/dma/l0_dma_out_guard.v. ASSUMED: the engine completes only what it was given (PE-1.3, CP5) |
+| dma_out_guard_invariant_4 | INDUCTIVE | 8 | k = 1: PASS | 9 of 9 within 12 | 0.6 | INDUCTIVE. A table of 4, four-byte words with a mask granule of two |
+| dma_out_source_release_ordered | BOUNDED | 12 | - | 2 of 2 within 12 | 24.6 | BOUNDED. The read-out engine of PE-1.3 (unchanged), ordered issue: S1, S2 of formal/pe1_4c/dmao_release_fv.sv: the source is released in the cycle of the descriptor's last read grant, never earlier, once, with its identifier (rule MO6; plan section 3.4) |
+| dma_out_source_release_tagged | BOUNDED | 12 | - | 2 of 2 within 12 | 21.2 | BOUNDED. The same with tagged issue |
+| top2_roundtrip_1r1w | BOUNDED | 13 | - | 10 of 10 within 13 | 468.0 | BOUNDED. l1_top with CV = 2, two 1R1W banks of two one-byte words, one port; requests, flushes, the window free: D1 to D3 of formal/pe1_4c/l1_top_v2_fv.sv (the link monitor, the round trip of a symbolic word across flushes, refusal exactly of what is illegal) |
+| top2_roundtrip_1rw_latency_2 | BOUNDED | 13 | - | - | 210.5 | BOUNDED (13 cycles). The same with single-port banks and read latency 2 (a flush of two cycles, responses in flight when it begins). LIMIT: with this latency a checked read delivers its word only from cycle 14 on, so within 13 cycles the round-trip property D2 is exercised on the flush, refusal and write side only; the next check goes deeper |
+| top2_roundtrip_1rw_latency_2_deep | **NOT AS PLANNED** (TIMEOUT) | 16 | - | - | 3601.0 | BOUNDED (16 cycles), EXTENDED: the same to the depth at which a checked read delivers its word (the covers must be reached). Hours of solver time; without a result within its budget it is NOT ESTABLISHED |
+| top2_roundtrip_resets | BOUNDED | 12 | - | - | 39.2 | BOUNDED. The same with a reset of the L1 in any cycle |
+| cex_flush_without_quiescence | COUNTEREXAMPLE | 16 | - | - | 6.6 | COUNTEREXAMPLE (expect FAIL). The quiescence of the flush removed: the port goes from OPEN to CLOSED at once instead of waiting the read latency (rtl/l1/l1_guard.v changed in a copy). With read latency 2 a response of a read granted before the flush returns after the port has opened again and is delivered as a word of a new request: the round trip D2 fails. No identifier and no epoch on the read stream could tell that word from a new one: it is the flush, not a width, that makes the reopened port safe |
+| org_rd_invariant | INDUCTIVE | 10 | k = 1: PASS | - | 6.6 | INDUCTIVE. rtl/l1/l1_rd_lb.v (lane-banked read store), two lanes, store of 4 words, 2 requests, every input free: the invariant stated in the module (per store: taken <= filled <= reserved <= taken + depth; responses in flight = reserved and not filled) |
+| org_rd_invariant_latency_2 | INDUCTIVE | 10 | k = 1: PASS | - | 22.1 | INDUCTIVE. The same with read latency 2 |
+| org_rd_stream | BOUNDED | 10 | - | - | 72.1 | BOUNDED. The reference model of the read stream (formal/pe1_4/l1_rd_fv.sv, unchanged) on rtl/l1/l1_rd_lb.v: every offered word is the next owed word of the oldest request |
+| org_rd_stream_latency_2_resets | BOUNDED | 9 | - | - | 3.7 | BOUNDED. The same with read latency 2 and a reset in any cycle |
+| org_rd_stream_two_byte_words | BOUNDED | 9 | - | - | 44.3 | BOUNDED. Two-byte words and any count of valid last bytes |
+| org_wr_no_overflow | INDUCTIVE | 8 | k = 1: PASS | - | 0.5 | INDUCTIVE. rtl/l1/l1_wr_ll.v (lane-local write stores), two lanes, stores of 2 words, 2 requests, every input free: no lane store overflows, no more taken than offered and allowed. (The counting invariant of the reference is NOT shown for this organisation.) |
+| org_top2_roundtrip_1r1w | BOUNDED | 13 | - | 10 of 10 within 13 | 1228.6 | BOUNDED. The round trip of top2_roundtrip_1r1w (D1 to D6, the same harness) on l1_top with ORG = 3: both alternative organisations |
+| org_top2_roundtrip_1rw_latency_2 | BOUNDED | 13 | - | - | 924.2 | BOUNDED. The same with single-port banks and read latency 2 |
+| org_top2_roundtrip_resets | BOUNDED | 12 | - | - | 69.1 | BOUNDED. The same with a reset of the L1 in any cycle |
+| arb4_safety_4 | INDUCTIVE | 16 | k = 1: PASS | - | 0.4 | INDUCTIVE. R4, four channels, levels free in every cycle, a bank free to refuse: one channel selected at most, only one that asks, somebody whenever anybody asks, and an urgent channel that asks is never passed by one that is not |
+| arb4_urgent_wait_2 | INDUCTIVE | 20 | k = 1: PASS | - | 0.2 | INDUCTIVE. R4, two channels: a channel that asks and is urgent waits at most 1 cycle from becoming urgent. ASSUMED: the bank is used in every cycle in which somebody asks; a request persists until granted |
+| arb4_urgent_wait_4 | INDUCTIVE | 24 | k = 1: PASS | - | 0.9 | INDUCTIVE. R4, four channels (two ports on single-port banks): at most 3 cycles |
+| arb4_urgent_wait_6 | INDUCTIVE | 24 | k = 1: PASS | - | 4.1 | INDUCTIVE. R4, six channels: at most 5 cycles |
+| arb4_no_bound_for_a_channel_that_is_not_urgent | COUNTEREXAMPLE | 46 | - | - | 9.9 | COUNTEREXAMPLE (expect FAIL). R4, four channels: a channel that is not urgent waits more than 40 cycles while urgent channels keep asking. R3 bounds that wait (BND + NC - 1); R4 does not |
+
+What these results do not say. The inductive invariants are proved at the sizes of the table; the argument does not depend on the size but no parameterized
+proof exists. The round trip of the L1 and the DMA-IN path are bounded. The guard's invariant assumes of the write channel what the write channel's own invariant
+shows, and the DMA-IN path assumes of the stream what the read channel's check shows: the composition is by these assume / guarantee pairs, not by one proof of
+the whole. No liveness is proved except the bounded progress of the flush handshake; there is no proof of global deadlock freedom (docs/42).
+
 ## 6. The formal checks of PE-1.4 on the changed channel files
 
 Both L1 channels gained a flush input (tied low under version 1). The thirty-one checks of `formal/pe1_4.py` were run again on the files as they are now.
 
 | check | established | bounded | induction | seconds |
 |---|---|---|---|---|
-| xbar_grants_1r1w | inductive | PASS to 8 | k = 3: PASS | 1.7 |
-| xbar_grants_1rw_latency_2 | inductive | PASS to 8 | k = 4: PASS | 3.0 |
-| xbar_grants_3_ports_r1 | inductive | PASS to 6 | k = 3: PASS | 5.1 |
-| xbar_grants_3_ports_r3 | inductive | PASS to 6 | k = 3: PASS | 6.3 |
-| xbar_grants_4_banks_4_lanes | inductive | PASS to 6 | k = 3: PASS | 3.0 |
-| xbar_data_1r1w | bounded | PASS to 9 | - | 28.7 |
-| xbar_data_1rw_latency_2 | bounded | PASS to 9 | - | 22.4 |
-| rd_invariant | inductive | PASS to 10 | k = 1: PASS | 92.9 |
-| rd_invariant_latency_2 | inductive | PASS to 10 | k = 1: PASS | 93.1 |
-| rd_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 351.0 |
-| rd_stream | bounded | PASS to 10 | - | 317.4 |
-| rd_stream_latency_2_resets | bounded | PASS to 9 | - | 0.8 |
-| rd_stream_two_byte_words | bounded | PASS to 9 | - | 132.8 |
-| wr_invariant | inductive | PASS to 8 | k = 1: PASS | 321.6 |
-| wr_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 479.7 |
-| wr_contract | bounded | PASS to 9 | - | 933.6 |
-| wr_contract_resets | bounded | PASS to 8 | - | 111.5 |
+| xbar_grants_1r1w | inductive | PASS to 8 | k = 3: PASS | 1.8 |
+| xbar_grants_1rw_latency_2 | inductive | PASS to 8 | k = 4: PASS | 2.2 |
+| xbar_grants_3_ports_r1 | inductive | PASS to 6 | k = 3: PASS | 3.9 |
+| xbar_grants_3_ports_r3 | inductive | PASS to 6 | k = 3: PASS | 4.9 |
+| xbar_grants_4_banks_4_lanes | inductive | PASS to 6 | k = 3: PASS | 2.1 |
+| xbar_data_1r1w | bounded | PASS to 9 | - | 24.1 |
+| xbar_data_1rw_latency_2 | bounded | PASS to 9 | - | 19.8 |
+| rd_invariant | inductive | PASS to 10 | k = 1: PASS | 83.6 |
+| rd_invariant_latency_2 | inductive | PASS to 10 | k = 1: PASS | 90.5 |
+| rd_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 304.5 |
+| rd_stream | bounded | PASS to 10 | - | 268.2 |
+| rd_stream_latency_2_resets | bounded | PASS to 9 | - | 0.7 |
+| rd_stream_two_byte_words | bounded | PASS to 9 | - | 121.9 |
+| wr_invariant | inductive | PASS to 8 | k = 1: PASS | 297.8 |
+| wr_invariant_4_lanes | inductive | PASS to 6 | k = 1: PASS | 442.9 |
+| wr_contract | bounded | PASS to 9 | - | 916.8 |
+| wr_contract_resets | bounded | PASS to 8 | - | 101.8 |
 | arb_safety_4_R0 | inductive | PASS to 16 | k = 1: PASS | 0.3 |
 | arb_safety_4_R1 | inductive | PASS to 16 | k = 1: PASS | 0.3 |
 | arb_safety_4_R2 | inductive | PASS to 16 | k = 1: PASS | 0.2 |
@@ -136,15 +186,13 @@ Both L1 channels gained a flush input (tied low under version 1). The thirty-one
 | arb_wait_6_R1 | inductive | PASS to 24 | k = 1: PASS | 3.3 |
 | arb_wait_4_R3_bound_4 | inductive | PASS to 30 | k = 10: PASS | 2.5 |
 | arb_wait_4_R3_bound_16 | inductive | PASS to 40 | k = 22: PASS | 5.6 |
-| arb_nobound_4_R2 | counterexample | FAIL to 46 | - | 1.3 |
-| arb_nobound_4_R0 | counterexample | FAIL to 46 | - | 2.9 |
-| top_roundtrip_1r1w | bounded | PASS to 12 | - | 1527.2 |
-| top_roundtrip_1rw_latency_2 | bounded | PASS to 13 | - | 3436.0 |
-| top_roundtrip_resets | bounded | PASS to 11 | - | 208.5 |
+| arb_nobound_4_R2 | counterexample | FAIL to 46 | - | 1.4 |
+| arb_nobound_4_R0 | counterexample | FAIL to 46 | - | 2.8 |
+| top_roundtrip_1r1w | bounded | PASS to 12 | - | 1413.7 |
+| top_roundtrip_1rw_latency_2 | bounded | PASS to 13 | - | 3692.9 |
+| top_roundtrip_resets | bounded | PASS to 11 | - | 188.5 |
 
 final pass of the closure: the 31 checks of formal/pe1_4.py and its sixteen mutations on the files of the final commit (three solver jobs side by side at most). A check without a result within its budget is NOT ESTABLISHED.
-
-`top_roundtrip_1r1w`: run again alone with a time budget of 7200 s: beside other jobs of the final pass it had run out of its 2400 s without a result (recorded then as not established). First run: TIMEOUT to depth 12 after 2400.9 s. The row of the table is the second run; the property, its depth and the files are those of the first.
 
 The sixteen mutations of PE-1.4 against their formal checks, on the changed files: 16 of 16 refuted.
 
@@ -195,6 +243,10 @@ The plan asks for "a test or formal counterexample demonstrating the risk of epo
 | B | the same | 4 | 0 (the 2-bit epoch has wrapped) | ACCEPTED | **completed before its last word was committed**: epoch 4: descriptor 5 completed in cycle 123 before its last word was committed |
 | C | closed path, RTL L1, the port flushed at every reset | 30 in 5 runs | wraps as well | none exists | 5 of 5 runs pass, 0 findings |
 
+Formal counterexample `cex_flush_without_quiescence`: COUNTEREXAMPLE (expect FAIL). The quiescence of the flush removed: the port goes from OPEN to CLOSED at once instead of waiting the read latency (rtl/l1/l1_guard.v changed in a copy). With read latency 2 a response of a read granted before the flush returns after the port has opened again and is delivered as a word of a new request: the round trip D2 fails. No identifier and no epoch on the read stream could tell that word from a new one: it is the flush, not a width, that makes the reopened port safe Result: bounded run FAIL in step 9.
+
+Formal counterexample `arb4_no_bound_for_a_channel_that_is_not_urgent`: COUNTEREXAMPLE (expect FAIL). R4, four channels: a channel that is not urgent waits more than 40 cycles while urgent channels keep asking. R3 bounds that wait (BND + NC - 1); R4 does not Result: bounded run FAIL in step 42.
+
 So an epoch of any width protects only until its value repeats, and the read stream carries no epoch at all. The flush is what makes a reopened port safe.
 
 ## 9. Regression of the earlier phases on the changed top
@@ -210,7 +262,7 @@ final pass of the closure (tools/pe1_4c_final.py): run on the final files
 
 ## 10. One row per formal property (section 13.10 of the plan)
 
-`results/pe1_4_closure/formal/properties.csv`: 31 rows with the fields section 13.10 asks for: property identifier, RTL module and harness, configuration, environment assumptions and limits
+`results/pe1_4_closure/formal/properties.csv`: 67 rows with the fields section 13.10 asks for: property identifier, RTL module and harness, configuration, environment assumptions and limits
 (the text of the check), proof engine, bounded depth, induction depth, run time, outcome (INDUCTIVE, BOUNDED, EXPECTED COUNTEREXAMPLE, or NOT ESTABLISHED with the solver's answer), covers reached.
 A timeout or an unknown is NOT ESTABLISHED in that file and in every table of this document; it is never a pass.
 

@@ -9,7 +9,7 @@
    "script": "formal/warb.py (unchanged from aix-arch)",
    "module": "rtl/memory/l0_warb.v",
    "exit_code": 0,
-   "seconds": 12.7,
+   "seconds": 41.7,
    "assumptions": [
     "the bank writes in every cycle in which a client asks (a 1R1W bank that accepts every cycle)",
     "a client that asks keeps asking until it is granted",
@@ -83,7 +83,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 22,
-     "seconds": 3.0,
+     "seconds": 3.3000000000000003,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -105,7 +105,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 5,
-     "seconds": 0.7,
+     "seconds": 1.7000000000000002,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -127,7 +127,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 5,
-     "seconds": 0.4,
+     "seconds": 4.9,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -149,7 +149,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 7,
-     "seconds": 3.0,
+     "seconds": 16.3,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -171,7 +171,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 9,
-     "seconds": 1.1,
+     "seconds": 8.0,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -193,7 +193,7 @@
      "bmc_depth": 40,
      "induction": "PASS",
      "induction_k": 5,
-     "seconds": 0.4,
+     "seconds": 1.3,
      "aix_arch": {
       "bmc": "PASS",
       "bmc_depth": 40,
@@ -215,7 +215,7 @@
      "bmc_depth": 40,
      "induction": null,
      "induction_k": null,
-     "seconds": 0.1,
+     "seconds": 0.2,
      "aix_arch": {
       "bmc": "FAIL",
       "bmc_depth": 40,
@@ -237,7 +237,7 @@
      "bmc_depth": 40,
      "induction": null,
      "induction_k": null,
-     "seconds": 0.1,
+     "seconds": 0.2,
      "aix_arch": {
       "bmc": "FAIL",
       "bmc_depth": 40,
@@ -259,7 +259,7 @@
      "bmc_depth": 40,
      "induction": null,
      "induction_k": null,
-     "seconds": 0.1,
+     "seconds": 0.3,
      "aix_arch": {
       "bmc": "FAIL",
       "bmc_depth": 40,
@@ -281,7 +281,7 @@
      "bmc_depth": 40,
      "induction": null,
      "induction_k": null,
-     "seconds": 0.1,
+     "seconds": 0.3,
      "aix_arch": {
       "bmc": "FAIL",
       "bmc_depth": 40,
@@ -318,7 +318,7 @@
    "script": "formal/sem_bmc.py (unchanged from aix-arch formal/run.py)",
    "module": "rtl/control/sem_engine.v",
    "exit_code": 0,
-   "seconds": 411.7,
+   "seconds": 505.7,
    "parameters": {
     "N": 2,
     "IDW": 1,
@@ -343,7 +343,7 @@
      "tag": "sem_engine (design)",
      "status": "PASS",
      "depth": 12,
-     "seconds": 154,
+     "seconds": 254,
      "detail": "",
      "aix_arch": {
       "status": "PASS",
@@ -356,7 +356,7 @@
      "tag": "sem_engine banked",
      "status": "PASS",
      "depth": 12,
-     "seconds": 150,
+     "seconds": 148,
      "detail": "",
      "aix_arch": {
       "status": "PASS",
@@ -369,7 +369,7 @@
      "tag": "sem_engine no combining",
      "status": "PASS",
      "depth": 12,
-     "seconds": 104,
+     "seconds": 101,
      "detail": "",
      "aix_arch": {
       "status": "PASS",

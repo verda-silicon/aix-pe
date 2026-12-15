@@ -3,7 +3,7 @@
   "dma_write_side": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 53.3,
+   "bmc_seconds": 48.9,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.1,
@@ -14,7 +14,7 @@
   "ingress_buffer": {
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 587.6,
+   "bmc_seconds": 570.1,
    "induction": "NOT ESTABLISHED",
    "induction_k": 8,
    "induction_seconds": 0.2,

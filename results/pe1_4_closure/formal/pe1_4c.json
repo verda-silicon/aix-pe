@@ -1,0 +1,865 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "quick": false,
+ "checks": 36,
+ "as_planned": 35,
+ "inductive": 17,
+ "bounded": 16,
+ "counterexamples": 2,
+ "covers_reached": 145,
+ "covers_total": 145,
+ "rows": [
+  {
+   "name": "guard_invariant",
+   "group": "guard",
+   "top": "l1_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. Two-byte words, read latency 2, 2 outstanding writes, a capacity of 8 words, every input free: G1 to G5 of rtl/l1/l1_guard.v",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 1.1,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_depth": 30,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  },
+  {
+   "name": "guard_invariant_latency_1_wq3",
+   "group": "guard",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 1,
+    "WQ": 3,
+    "WB": 1,
+    "AW": 2,
+    "CAPW": 3
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. The same with read latency 1, 3 outstanding writes, one-byte words, a capacity that is not a power of two",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 1.0,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_depth": 24,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "guard_invariant_mask_granule",
+   "group": "guard",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "WB": 4,
+    "MASKG": 2,
+    "WQ": 4,
+    "CAPW": 6
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. The same with four-byte words, a mask granule of two bytes, 4 outstanding writes",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 1.6,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_depth": 30,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  },
+  {
+   "name": "link_safety_latency_1",
+   "group": "link",
+   "top": "link_fv",
+   "parameters": {
+    "RLAT": 1,
+    "CHK3": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "INDUCTIVE (k = 2). The link controller against the port guard, both resets and link errors free: H1 (up only while the port is open), H2 (the port was closed between any reset or abort and the next time the link is up), H4",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.4,
+   "bmc": "PASS",
+   "bmc_depth": 30,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 2,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "link_safety_latency_2",
+   "group": "link",
+   "top": "link_fv",
+   "parameters": {
+    "RLAT": 2,
+    "CHK3": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "INDUCTIVE (k = 2). The same with read latency 2 (a flush of two cycles)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.5,
+   "bmc": "PASS",
+   "bmc_depth": 30,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 2,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "link_progress_latency_1",
+   "group": "link",
+   "top": "link_fv",
+   "parameters": {
+    "RLAT": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED (40 cycles). H3: after RLAT + 5 = 6 cycles without a reset of either side and without a link error the link is up and the port open. ASSUMED: nothing but that quiet period",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1.7,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 1.5,
+   "cover_depth": 24,
+   "covers_reached": 6,
+   "covers_total": 6,
+   "covers_unreached": []
+  },
+  {
+   "name": "link_progress_latency_2",
+   "group": "link",
+   "top": "link_fv",
+   "parameters": {
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED (40 cycles). H3 with read latency 2: 7 cycles",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 2.5,
+   "bmc": "PASS",
+   "bmc_depth": 40,
+   "bmc_seconds": 2.3,
+   "cover_depth": 24,
+   "covers_reached": 6,
+   "covers_total": 6,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_invariant",
+   "group": "dmain",
+   "top": "l0_dma_in_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. A table of 3, 2 issued, 2 lanes, two-byte words, every input free: I1 to I4 of rtl/dma/l0_dma_in.v (table, identifier uniqueness, word conservation)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 4.3,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.7,
+   "cover_depth": 16,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_invariant_one_at_a_time",
+   "group": "dmain",
+   "top": "l0_dma_in_ind",
+   "parameters": {
+    "DQ": 4,
+    "OQ": 1,
+    "NWL": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. A table of 4, one descriptor at a time, one lane",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 2.2,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 1.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3,
+   "cover_depth": 14,
+   "covers_reached": 11,
+   "covers_total": 11,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_invariant_mask_granule",
+   "group": "dmain",
+   "top": "l0_dma_in_ind",
+   "parameters": {
+    "DQ": 2,
+    "OQ": 2,
+    "WB": 4,
+    "MASKG": 2,
+    "IDW": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. Four-byte words with a mask granule of two bytes, one-bit identifiers",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 2.3,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 1.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.3,
+   "cover_depth": 14,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_end_to_end",
+   "group": "dmain",
+   "top": "l0_dma_in_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The DMA-IN path from descriptor to L0 commit with a symbolic L1 word (plan section 13.4): two lanes, two descriptors issued, two-byte words, lengths up to 7: E1 to E5 of formal/pe1_4c/l0_dma_in_fv.sv (every write inside the descriptor's region and once, the data of its L1 source under the mask of the valid bytes, completion only after the last grant, read requests and outcomes in descriptor order). ASSUMED: the stream delivers the words of the issued requests in order and never more than they owe (shown for the L1 read channel: rd_stream)",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1464.5,
+   "bmc": "PASS",
+   "bmc_depth": 11,
+   "bmc_seconds": 1463.6,
+   "cover_depth": 11,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_end_to_end_one_at_a_time",
+   "group": "dmain",
+   "top": "l0_dma_in_fv",
+   "parameters": {
+    "OQ": 1,
+    "NWL": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with one lane and one descriptor at a time",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 863.3,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 862.4,
+   "cover_depth": 12,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_end_to_end_mask_granule",
+   "group": "dmain",
+   "top": "l0_dma_in_fv",
+   "parameters": {
+    "WB": 4,
+    "MASKG": 2,
+    "NWL": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with four-byte words and a mask granule of two bytes: partial last words of two bytes",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 535.9,
+   "bmc": "PASS",
+   "bmc_depth": 11,
+   "bmc_seconds": 534.9,
+   "cover_depth": 11,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_out_guard_invariant",
+   "group": "dmaog",
+   "top": "l0_dma_out_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. A table of 3, every input free: O1 to O3 of rtl/dma/l0_dma_out_guard.v. ASSUMED: the engine completes only what it was given (PE-1.3, CP5)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.5,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_depth": 12,
+   "covers_reached": 9,
+   "covers_total": 9,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_out_guard_invariant_4",
+   "group": "dmaog",
+   "top": "l0_dma_out_guard_ind",
+   "parameters": {
+    "NT": 4,
+    "WB": 4,
+    "MASKG": 2,
+    "IDW": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. A table of 4, four-byte words with a mask granule of two",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.6,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_depth": 12,
+   "covers_reached": 9,
+   "covers_total": 9,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_out_source_release_ordered",
+   "group": "dmao",
+   "top": "dmao_release_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The read-out engine of PE-1.3 (unchanged), ordered issue: S1, S2 of formal/pe1_4c/dmao_release_fv.sv: the source is released in the cycle of the descriptor's last read grant, never earlier, once, with its identifier (rule MO6; plan section 3.4)",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 24.6,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 24.4,
+   "cover_depth": 12,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_out_source_release_tagged",
+   "group": "dmao",
+   "top": "dmao_release_fv",
+   "parameters": {
+    "ISS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with tagged issue",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 21.2,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 20.9,
+   "cover_depth": 12,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  },
+  {
+   "name": "top2_roundtrip_1r1w",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. l1_top with CV = 2, two 1R1W banks of two one-byte words, one port; requests, flushes, the window free: D1 to D3 of formal/pe1_4c/l1_top_v2_fv.sv (the link monitor, the round trip of a symbolic word across flushes, refusal exactly of what is illegal)",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 468.0,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 458.6,
+   "cover_depth": 13,
+   "covers_reached": 10,
+   "covers_total": 10,
+   "covers_unreached": []
+  },
+  {
+   "name": "top2_roundtrip_1rw_latency_2",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED (13 cycles). The same with single-port banks and read latency 2 (a flush of two cycles, responses in flight when it begins). LIMIT: with this latency a checked read delivers its word only from cycle 14 on, so within 13 cycles the round-trip property D2 is exercised on the flush, refusal and write side only; the next check goes deeper",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 210.5,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 209.6
+  },
+  {
+   "name": "top2_roundtrip_1rw_latency_2_deep",
+   "group": "top2deep",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED (16 cycles), EXTENDED: the same to the depth at which a checked read delivers its word (the covers must be reached). Hours of solver time; without a result within its budget it is NOT ESTABLISHED",
+   "expect": "PASS",
+   "established": "none",
+   "as_planned": false,
+   "seconds": 3601.0,
+   "bmc": "TIMEOUT",
+   "bmc_depth": 16,
+   "bmc_seconds": 3600
+  },
+  {
+   "name": "top2_roundtrip_resets",
+   "group": "top2",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with a reset of the L1 in any cycle",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 39.2,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 38.3
+  },
+  {
+   "name": "cex_flush_without_quiescence",
+   "group": "cex",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "COUNTEREXAMPLE (expect FAIL). The quiescence of the flush removed: the port goes from OPEN to CLOSED at once instead of waiting the read latency (rtl/l1/l1_guard.v changed in a copy). With read latency 2 a response of a read granted before the flush returns after the port has opened again and is delivered as a word of a new request: the round trip D2 fails. No identifier and no epoch on the read stream could tell that word from a new one: it is the flush, not a width, that makes the reopened port safe",
+   "expect": "FAIL",
+   "established": "counterexample",
+   "as_planned": true,
+   "seconds": 6.6,
+   "bmc": "FAIL",
+   "bmc_depth": 16,
+   "bmc_seconds": 5.7,
+   "detail": "Assert failed in l1_top_v2_fv.mon: l1_link_monitor.sv:79.25-79.45 ($l1_link_monitor.sv:79$assert$8166)",
+   "failed_in_step": 9
+  },
+  {
+   "name": "org_rd_invariant",
+   "group": "org",
+   "top": "l1_rd_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd_lb.v (lane-banked read store), two lanes, store of 4 words, 2 requests, every input free: the invariant stated in the module (per store: taken <= filled <= reserved <= taken + depth; responses in flight = reserved and not filled)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 6.6,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 5.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.3
+  },
+  {
+   "name": "org_rd_invariant_latency_2",
+   "group": "org",
+   "top": "l1_rd_ind",
+   "parameters": {
+    "FRLAT": 2
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1",
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. The same with read latency 2",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 22.1,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 20.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.5
+  },
+  {
+   "name": "org_rd_stream",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The reference model of the read stream (formal/pe1_4/l1_rd_fv.sv, unchanged) on rtl/l1/l1_rd_lb.v: every offered word is the next owed word of the oldest request",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 72.1,
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 71.8
+  },
+  {
+   "name": "org_rd_stream_latency_2_resets",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "RLAT": 2,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with read latency 2 and a reset in any cycle",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 3.7,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 3.5
+  },
+  {
+   "name": "org_rd_stream_two_byte_words",
+   "group": "org",
+   "top": "l1_rd_fv",
+   "parameters": {
+    "AW": 2,
+    "MAXW": 3,
+    "WB": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. Two-byte words and any count of valid last bytes",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 44.3,
+   "bmc": "PASS",
+   "bmc_depth": 9,
+   "bmc_seconds": 44.1
+  },
+  {
+   "name": "org_wr_no_overflow",
+   "group": "org",
+   "top": "l1_wr_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr_ll.v (lane-local write stores), two lanes, stores of 2 words, 2 requests, every input free: no lane store overflows, no more taken than offered and allowed. (The counting invariant of the reference is NOT shown for this organisation.)",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.5,
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 0.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "org_top2_roundtrip_1r1w",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The round trip of top2_roundtrip_1r1w (D1 to D6, the same harness) on l1_top with ORG = 3: both alternative organisations",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 1228.6,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 1224.9,
+   "cover_depth": 13,
+   "covers_reached": 10,
+   "covers_total": 10,
+   "covers_unreached": []
+  },
+  {
+   "name": "org_top2_roundtrip_1rw_latency_2",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with single-port banks and read latency 2",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 924.2,
+   "bmc": "PASS",
+   "bmc_depth": 13,
+   "bmc_seconds": 923.2
+  },
+  {
+   "name": "org_top2_roundtrip_resets",
+   "group": "org",
+   "top": "l1_top_v2_fv",
+   "parameters": {
+    "RESETS": 1,
+    "MAXW": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "what": "BOUNDED. The same with a reset of the L1 in any cycle",
+   "expect": "PASS",
+   "established": "bounded",
+   "as_planned": true,
+   "seconds": 69.1,
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 68.2
+  },
+  {
+   "name": "arb4_safety_4",
+   "group": "arb4",
+   "top": "l1_arb4",
+   "parameters": {
+    "NC": 4,
+    "FFREE": 1
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "INDUCTIVE. R4, four channels, levels free in every cycle, a bank free to refuse: one channel selected at most, only one that asks, somebody whenever anybody asks, and an urgent channel that asks is never passed by one that is not",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.4,
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb4_urgent_wait_2",
+   "group": "arb4",
+   "top": "l1_arb4",
+   "parameters": {
+    "NC": 2,
+    "FBND": 1,
+    "FMASK": 3
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "INDUCTIVE. R4, two channels: a channel that asks and is urgent waits at most 1 cycle from becoming urgent. ASSUMED: the bank is used in every cycle in which somebody asks; a request persists until granted",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.2,
+   "bmc": "PASS",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb4_urgent_wait_4",
+   "group": "arb4",
+   "top": "l1_arb4",
+   "parameters": {
+    "NC": 4,
+    "FBND": 3,
+    "FMASK": 15
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "INDUCTIVE. R4, four channels (two ports on single-port banks): at most 3 cycles",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 0.9,
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "arb4_urgent_wait_6",
+   "group": "arb4",
+   "top": "l1_arb4",
+   "parameters": {
+    "NC": 6,
+    "FBND": 5,
+    "FMASK": 63
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "INDUCTIVE. R4, six channels: at most 5 cycles",
+   "expect": "PASS",
+   "established": "inductive",
+   "as_planned": true,
+   "seconds": 4.1,
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 3.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.2
+  },
+  {
+   "name": "arb4_no_bound_for_a_channel_that_is_not_urgent",
+   "group": "arb4",
+   "top": "l1_arb4",
+   "parameters": {
+    "NC": 4,
+    "FBND": 40,
+    "FMASK": 15,
+    "FNU": 1
+   },
+   "defines": [
+    "FORMAL_RARB"
+   ],
+   "what": "COUNTEREXAMPLE (expect FAIL). R4, four channels: a channel that is not urgent waits more than 40 cycles while urgent channels keep asking. R3 bounds that wait (BND + NC - 1); R4 does not",
+   "expect": "FAIL",
+   "established": "counterexample",
+   "as_planned": true,
+   "seconds": 9.9,
+   "bmc": "FAIL",
+   "bmc_depth": 46,
+   "bmc_seconds": 9.8,
+   "detail": "Assert failed in l1_arb4: l1_arb4.v:54.60-54.105 ($l1_arb4.v:54$assert$1153)",
+   "failed_in_step": 42
+  }
+ ]
+}

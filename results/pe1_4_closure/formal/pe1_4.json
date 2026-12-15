@@ -23,10 +23,10 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 1.7,
+   "seconds": 1.8,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 1.2,
+   "bmc_seconds": 1.4,
    "induction": "PASS",
    "induction_k": 3,
    "induction_seconds": 0.2
@@ -48,13 +48,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 3.0,
+   "seconds": 2.2,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 2.3,
+   "bmc_seconds": 1.7,
    "induction": "PASS",
    "induction_k": 4,
-   "induction_seconds": 0.4
+   "induction_seconds": 0.3
   },
   {
    "name": "xbar_grants_3_ports_r1",
@@ -74,13 +74,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 5.1,
+   "seconds": 3.9,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 3.9,
+   "bmc_seconds": 3.0,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.8
+   "induction_seconds": 0.6
   },
   {
    "name": "xbar_grants_3_ports_r3",
@@ -101,13 +101,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 6.3,
+   "seconds": 4.9,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 5.0,
+   "bmc_seconds": 4.0,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.8
+   "induction_seconds": 0.5
   },
   {
    "name": "xbar_grants_4_banks_4_lanes",
@@ -128,13 +128,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 3.0,
+   "seconds": 2.1,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 2.0,
+   "bmc_seconds": 1.3,
    "induction": "PASS",
    "induction_k": 3,
-   "induction_seconds": 0.5
+   "induction_seconds": 0.4
   },
   {
    "name": "xbar_data_1r1w",
@@ -152,10 +152,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 28.7,
+   "seconds": 24.1,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 28.5
+   "bmc_seconds": 23.9
   },
   {
    "name": "xbar_data_1rw_latency_2",
@@ -174,10 +174,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 22.4,
+   "seconds": 19.8,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 22.2
+   "bmc_seconds": 19.6
   },
   {
    "name": "rd_invariant",
@@ -192,13 +192,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 92.9,
+   "seconds": 83.6,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 37.9,
+   "bmc_seconds": 32.7,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 54.6
+   "induction_seconds": 50.6
   },
   {
    "name": "rd_invariant_latency_2",
@@ -215,13 +215,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 93.1,
+   "seconds": 90.5,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 31.9,
+   "bmc_seconds": 31.8,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 60.9
+   "induction_seconds": 58.4
   },
   {
    "name": "rd_invariant_4_lanes",
@@ -241,13 +241,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 351.0,
+   "seconds": 304.5,
    "bmc": "PASS",
    "bmc_depth": 6,
    "bmc_seconds": 1.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 349.6
+   "induction_seconds": 303.0
   },
   {
    "name": "rd_stream",
@@ -265,10 +265,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 317.4,
+   "seconds": 268.2,
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 317.0
+   "bmc_seconds": 267.8
   },
   {
    "name": "rd_stream_latency_2_resets",
@@ -288,7 +288,7 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "bmc": "PASS",
    "bmc_depth": 9,
    "bmc_seconds": 0.4
@@ -310,10 +310,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 132.8,
+   "seconds": 121.9,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 132.5
+   "bmc_seconds": 121.6
   },
   {
    "name": "wr_invariant",
@@ -328,13 +328,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 321.6,
+   "seconds": 297.8,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 98.6,
+   "bmc_seconds": 89.5,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 222.8
+   "induction_seconds": 208.1
   },
   {
    "name": "wr_invariant_4_lanes",
@@ -354,13 +354,13 @@
    "expect": "PASS",
    "established": "inductive",
    "as_planned": true,
-   "seconds": 479.7,
+   "seconds": 442.9,
    "bmc": "PASS",
    "bmc_depth": 6,
-   "bmc_seconds": 14.0,
+   "bmc_seconds": 13.6,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 465.5
+   "induction_seconds": 429.0
   },
   {
    "name": "wr_contract",
@@ -375,10 +375,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 933.6,
+   "seconds": 916.8,
    "bmc": "PASS",
    "bmc_depth": 9,
-   "bmc_seconds": 933.1
+   "bmc_seconds": 916.3
   },
   {
    "name": "wr_contract_resets",
@@ -396,10 +396,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 111.5,
+   "seconds": 101.8,
    "bmc": "PASS",
    "bmc_depth": 8,
-   "bmc_seconds": 111.0
+   "bmc_seconds": 101.3
   },
   {
    "name": "arb_safety_4_R0",
@@ -420,7 +420,7 @@
    "seconds": 0.3,
    "bmc": "PASS",
    "bmc_depth": 16,
-   "bmc_seconds": 0.2,
+   "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 0.1
@@ -624,7 +624,7 @@
    "seconds": 5.6,
    "bmc": "PASS",
    "bmc_depth": 40,
-   "bmc_seconds": 5.3,
+   "bmc_seconds": 5.4,
    "induction": "PASS",
    "induction_k": 22,
    "induction_seconds": 0.1
@@ -646,7 +646,7 @@
    "expect": "FAIL",
    "established": "counterexample",
    "as_planned": true,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "bmc": "FAIL",
    "bmc_depth": 46,
    "bmc_seconds": 1.3,
@@ -670,10 +670,10 @@
    "expect": "FAIL",
    "established": "counterexample",
    "as_planned": true,
-   "seconds": 2.9,
+   "seconds": 2.8,
    "bmc": "FAIL",
    "bmc_depth": 46,
-   "bmc_seconds": 2.8,
+   "bmc_seconds": 2.7,
    "detail": "Assert failed in l0_rarb: l0_rarb.v:37.85-37.110 ($l0_rarb.v:37$assert$1005)",
    "failed_in_step": 42
   },
@@ -689,17 +689,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 1527.2,
+   "seconds": 1413.7,
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 1526.4,
-   "rerun": "run again alone with a time budget of 7200 s: beside other jobs of the final pass it had run out of its 2400 s without a result (recorded then as not established)",
-   "first_run": {
-    "bmc": "TIMEOUT",
-    "bmc_depth": 12,
-    "seconds": 2400.9,
-    "as_planned": false
-   }
+   "bmc_seconds": 1412.9
   },
   {
    "name": "top_roundtrip_1rw_latency_2",
@@ -716,10 +709,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 3436.0,
+   "seconds": 3692.9,
    "bmc": "PASS",
    "bmc_depth": 13,
-   "bmc_seconds": 3435.1
+   "bmc_seconds": 3692.0
   },
   {
    "name": "top_roundtrip_resets",
@@ -736,10 +729,10 @@
    "expect": "PASS",
    "established": "bounded",
    "as_planned": true,
-   "seconds": 208.5,
+   "seconds": 188.5,
    "bmc": "PASS",
    "bmc_depth": 11,
-   "bmc_seconds": 207.6
+   "bmc_seconds": 187.6
   }
  ],
  "seeded_bugs": [
@@ -881,7 +874,7 @@
    "detected": true,
    "bmc": "FAIL",
    "failed_in_step": 1,
-   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:45.108-45.135 ($l1_xbar_fv.sv:45$assert$2210)"
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:45.108-45.135 ($l1_xbar_fv.sv:45$assert$2176)"
   },
   {
    "bug": "xbar_single_port_two_accesses",
@@ -901,7 +894,7 @@
    "detected": true,
    "bmc": "FAIL",
    "failed_in_step": 3,
-   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:72.7-72.56 ($l1_xbar_fv.sv:72$assert$2859)"
+   "detail": "Assert failed in l1_xbar_fv: l1_xbar_fv.sv:72.7-72.56 ($l1_xbar_fv.sv:72$assert$2844)"
   }
  ],
  "seeded_bugs_detected": 16,

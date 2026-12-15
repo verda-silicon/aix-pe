@@ -266,3 +266,57 @@ Updated at every closure checkpoint. A row changes status only with committed ev
 | closure checkpoint 1 (contracts, RTL of M1 to M3 integrated, first evidence) | **none yet.** AC-08, AC-11, AC-12, AC-13, AC-14 have an implementation and first simulation evidence (docs/37 closure log); none is moved to "fully satisfied" before the reset scenarios on the integrated path, the formal properties and the seeded bugs of M4 exist | docs/37 section 10; `results/pe1_4_closure/l1_unit_v2.json` |
 | closure checkpoint 2 (closed path integrated; protocol evidence in two benches) | **still none moved to "fully satisfied"**: AC-08, AC-11, AC-13, AC-14 now have RTL, unit evidence and 90 protocol runs with single-side resets and illegal descriptors (docs/37 closure log); they wait for M4 (formal properties, the eighteen seeded-bug categories, covers) and for target-scale runs on the closed path | `results/pe1_4_closure/protocol/protocol.json`, `results/pe1_4_closure/l1_unit_v2.json` |
 | closure checkpoint 3 (M4 evidence; bounded optimisation investigation; Group E started) | **none moved to "fully satisfied" yet, by rule:** the evidence for AC-08, AC-11, AC-12, AC-13, AC-14, AC-17, AC-23, AC-24 and AC-25 now exists (18 of 18 seeded-bug categories; inductive invariants of the guard and the DMA-IN controller; end-to-end and reset checks bounded; protocol runs in two benches; docs/41, docs/42), but it was produced while files still changed, one formal check of the PE-1.4 set timed out under load and one closure check was still running. The criteria move when the final pass on the final commit confirms them. AC-38 unchanged: no CI result exists | docs/41, docs/42, docs/43; `results/pe1_4_closure/` |
+
+<!-- closure-final-status: begin (tools/pe1_4c_acceptance.py) -->
+
+## 10. Status at the end of the closure
+
+Written by `tools/pe1_4c_acceptance.py` from the final pass; the evidence, the unresolved items with their seven fields and the recommended phase status are in docs/48.
+Section 3 above stays the state at `8e431be`.
+
+| criterion | at `8e431be` | at the end of the closure |
+|---|---|---|
+| AC-01 | fully satisfied | fully satisfied |
+| AC-02 | fully satisfied | fully satisfied |
+| AC-03 | partially satisfied | fully satisfied |
+| AC-04 | fully satisfied | fully satisfied |
+| AC-05 | fully satisfied | fully satisfied |
+| AC-06 | fully satisfied | fully satisfied |
+| AC-07 | fully satisfied | fully satisfied |
+| AC-08 | not implemented | fully satisfied |
+| AC-09 | fully satisfied | fully satisfied |
+| AC-10 | partially satisfied | fully satisfied |
+| AC-11 | not implemented | fully satisfied |
+| AC-12 | partially satisfied | fully satisfied |
+| AC-13 | not implemented | fully satisfied |
+| AC-14 | not implemented | fully satisfied |
+| AC-15 | partially satisfied | fully satisfied |
+| AC-16 | fully satisfied | fully satisfied |
+| AC-17 | partially satisfied | fully satisfied |
+| AC-18 | partially satisfied | fully satisfied |
+| AC-19 | fully satisfied | fully satisfied |
+| AC-20 | fully satisfied | fully satisfied |
+| AC-21 | fully satisfied | fully satisfied |
+| AC-22 | partially satisfied | fully satisfied |
+| AC-23 | partially satisfied | partially satisfied |
+| AC-24 | partially satisfied | fully satisfied |
+| AC-25 | not implemented | partially satisfied |
+| AC-26 | partially satisfied | fully satisfied |
+| AC-27 | partially satisfied | partially satisfied |
+| AC-28 | not implemented | fully satisfied |
+| AC-29 | fully satisfied | fully satisfied |
+| AC-30 | not implemented | fully satisfied |
+| AC-31 | partially satisfied | fully satisfied |
+| AC-32 | partially satisfied | fully satisfied |
+| AC-33 | not implemented | fully satisfied |
+| AC-34 | partially satisfied | partially satisfied |
+| AC-35 | partially satisfied | fully satisfied |
+| AC-36 | partially satisfied | fully satisfied |
+| AC-37 | partially satisfied | fully satisfied |
+| AC-38 | not implemented | not satisfied |
+| AC-39 | partially satisfied | fully satisfied |
+| AC-40 | not implemented | fully satisfied |
+
+Count: 35 fully satisfied, 4 partially satisfied, 1 not satisfied (at `8e431be`: 12, 18, 10). Seeded-bug categories: 18 of 18 (at `8e431be`: 8).
+
+<!-- closure-final-status: end -->
