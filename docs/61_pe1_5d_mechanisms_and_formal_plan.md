@@ -164,7 +164,7 @@ the number of table entries, `G` the generation width.
 | safety invariants | OI-10 |
 | dependencies and progress | B adds none: a descriptor that waits unauthorized in the PE's queue holds what it holds today. A adds a lease the L1 holds until the descriptor's outcome: one more reference count per region |
 | reset, flush, reuse | a reset or flush after authorization ends the descriptor ABORTED, committed words stay; its request is cancelled by FL-2 and its count cleared at FL-3; a retirement waits for exactly that |
-| **to decide** | **A or B (docs/60 section 7.4). Proposed: B. Whether today's read-out engine can release a source before its L1 request is accepted is the first item of the RTL review that opens stage d; if B needs a change of the engine's protocol towards the L0, it is reported before implementation** |
+| decided | **B (docs/65).** The preflight (docs/66) found that today's read-out engine presents its request, starts its reads and can release its source without waiting for acceptance; the variant `rtl/dma/l0_dma_out_b.v` issues the request one descriptor ahead of the reads. No change towards the L0, no new dependency cycle |
 
 ### M7. Control arbitration and same-cycle rules (docs/63 section 6.2)
 
@@ -204,7 +204,7 @@ needs beyond them. Budgets are proposed as in stage a (3,600 s per solver check;
 | FD1 | one writer per region and per word (PM-2, RG-2; OI-1, OI-2) | invariant of the table and the two guards; a watched word address | INDUCTIVE | double ownership: ACQUIRE without the overlap check |
 | FD2 | a dependent consumer's read of a WRITING region is refused with no bank access, slot or credit (PM-3, RF-1; OI-3) | invariant; cover of the refusal and of the later acceptance | INDUCTIVE, COVERED | permission escalation: the state term dropped from the read check |
 | FD3 | SEALED implies every accepted write committed (AQ-2, AQ-3; OI-5), composed with the L1 write channel's inductive invariants of stage a | assume-guarantee: the seal's guard against the channel's "acknowledged implies committed" | INDUCTIVE on both sides | release before completion: seal while a write is outstanding |
-| FD4 | nothing accepted after release (AQ-4, AQ-5; OI-4, OI-6) | invariant with the outstanding counts | INDUCTIVE | use after release: RELEASE without the BUSY check |
+| FD4 | retirement and reuse (revised by docs/65 section 3; the RELEASE BUSY of revision 1 does not exist): after an accepted RELEASE no request and no SEAL is accepted for the region; it stays RETIRING, its range protected, while any request of it is outstanding; it becomes FREE with a new generation only then; nothing of the old generation commits or reads after the range is acquired again (AQ-4, AQ-5, AQ-8, CT-7; OI-4, OI-6) | invariant with the outstanding counts and a watched old request; covers of release-then-reacquire | INDUCTIVE, COVERED | use after release: the entry made FREE at the RELEASE while a request is outstanding |
 | FD5 | tokens: a stale generation is refused within the range of TK-3; at wraparound WITHOUT TK-2 a counterexample exists | invariant; an expected counterexample with the holder's duty removed | INDUCTIVE; EXPECTED COUNTEREXAMPLE | token reuse alias: the generation not incremented at release |
 | FD6 | resets: RS-1 to RS-6, each with a cover of the event while regions are held; committed words stay; the surviving side continues | invariant per reset domain; covers | INDUCTIVE, COVERED | stale token after reset: generations cleared by the L1 reset |
 | FD7 | visibility is not permission (VP-1, VP-2): a committed word of a WRITING region is read by its writer and refused to a reader | directed tests in both harnesses | pass | - |
@@ -229,12 +229,19 @@ needs beyond them. Budgets are proposed as in stage a (3,600 s per solver check;
 | FD20 | retirement and flush accounting | the counts are cleared at the END of a port's flush; an entry is FREE only when all counts are zero and no port that had one is flushing; conservation across every flush and reset (OI-6, OI-7) | invariant per reset domain | INDUCTIVE | counts cleared at the start of the flush |
 | FD21 | an invalid configuration preserves unrelated active transactions | an invalid update on one port changes no state of any port and no outcome of any outstanding transaction (CF-3, CF-7) | invariant: equality of the whole state with and without the update, apart from the response | INDUCTIVE | an invalid update that closes its port |
 
+**Refined at the contract-delta approval (docs/65 section 9): directed tests and seeded bugs for** a completion attempting to seal a RETIRING region
+(FD18, AQ-8); a RELEASE accepted in the cycle of a new authorized request (FD19, CT-3); the final outstanding-count decrement in the cycle of a
+control operation (FD19, FD20, CT-7); source release before successful authorization (FD15); DENIED after any committed effect (FD16); an L1 reset
+while a token-bearing PE survives (FD6, RS-8, with the expected counterexample of FD5 across the reset); reuse of a range while old requests can
+still complete (FD4, FD14); an invalid configuration affecting unrelated transactions (FD21). The budgets of this section are approved (docs/65):
+3,600 s per check, 24 h of formal wall clock for the stage, the simulation and synthesis lists below.
+
 FD8 runs with mechanism M1 in stage d (docs/63 Q7), together with the C4 / FF8 checks of section 5: the stage-a path checks without assumption E1.
 
 **No inductive composition is claimed from bounded component evidence**: where a row composes with the DMA-OUT engine, whose order guarantees
 are bounded until C1 of section 5 is done, its target is BOUNDED and is reported so.
 
-**Proposed verification budget of stage d (for the owner; nothing runs before approval).**
+**Verification budget of stage d (approved, docs/65 section 9).**
 
 | item | proposal |
 |---|---|

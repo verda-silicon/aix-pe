@@ -1,11 +1,11 @@
-# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 2 (amended after review stop 2; waits for a contract-delta review)
+# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 3: APPROVED by the architecture owner (docs/65)
 
-> Status: **AMENDED PROPOSAL. The direction is approved by the architecture owner (docs/63); this text is NOT approved for RTL implementation
-> until the owner has reviewed the amendments (the contract-delta review). No RTL implements any clause.** Revision 1 is in the history at
-> `3c01dcb`. Section 14 lists every change against it, with the owner's instruction it answers. The machine-readable form is
-> `spec/pe1_5/ownership_contract_v1_proposed.yaml` (revision 2). The contract extends memory contract version 3 (docs/39), whose clause names (FL-,
-> VA-, EP-, ID-, AB-, OR-, PW-, IN-) keep their meaning. Mechanisms, cost estimates and verification obligations: docs/61. The arena feasibility
-> study that Q6 asked for: docs/64. **One item needs the owner's choice before implementation: section 7.4 (how a descriptor is authorized).**
+> Status: **APPROVED.** The architecture owner approved the contract at the contract-delta review (docs/65) on the condition that the final
+> amendments of that review are recorded consistently here and in the machine-readable form `spec/pe1_5/ownership_contract_v1_proposed.yaml`
+> (revision 3). They are: section 17 lists them. The file keeps its name so that references hold; revision 1 is in the history at `3c01dcb`,
+> revision 2 at `cf856b3`. The contract extends memory contract version 3 (docs/39), whose clause names (FL-, VA-, EP-, ID-, AB-, OR-, PW-, IN-)
+> keep their meaning. Mechanisms and verification obligations: docs/61. The Option B preflight: docs/66. The arena feasibility study (MODEL
+> only): docs/64. **Approved is not implemented or verified: at this revision no RTL implements a clause; the stage-d reports say what does.**
 
 ## 1. What the contract is for, and what it is not
 
@@ -76,7 +76,8 @@ A port has a region control channel (`rc_*`), answered in the cycle of acceptanc
 | AQ-3 (r2) | seal by completion | A read-out descriptor may carry a seal flag. When it ends OK, the region is sealed **if and only if that completion leaves the region with no outstanding write request**; the outcome reports whether it sealed (`sealed`). If another authorized writer descriptor of the region is still outstanding, nothing is sealed and software seals explicitly or flags the last descriptor. An outcome ABORTED or DENIED seals nothing |
 | AQ-4 (r2) | RELEASE(token) | by the manager port. **WRITING or SEALED to RETIRING, at once; never refused for outstanding work.** From that cycle no new request and no SEAL is accepted for the region (STATE) |
 | AQ-5 (r2) | retirement | A RETIRING region keeps its range (RG-2), accepts nothing, and cancels nothing: the requests accepted before complete as accepted (or are cancelled by their own port's flush, FL-2). **It becomes FREE, with the generation incremented, in the first cycle in which no request of the region is outstanding on any port and no port that had one is still flushing** (FL-3: nothing of that port can still commit or return). Only then can the range be acquired again |
-| AQ-6 | QUERY(entry) | by any port: state and generation; changes nothing |
+| AQ-6 (r3) | QUERY(entry) | by any port: state and generation; changes nothing. **It is how a manager tells RELEASE ACCEPTED (the entry is RETIRING: permission revoked, the range not yet reusable) from RETIREMENT COMPLETE (the entry is FREE, the range reusable).** There is no other completion signal |
+| AQ-8 (r3) | a seal never revives | A SEAL, or a completion with a seal flag, on a RETIRING or FREE entry is refused (STATE) and changes nothing: a RETIRING region never returns to SEALED |
 | AQ-7 (r2) | no adoption | A region does not survive its manager (RS-3); there is no ADOPT and no ownership that persists across a manager reset in this version |
 
 ## 6. Permissions
@@ -126,7 +127,7 @@ authorization (DA-2). After authorization the only outcomes are OK, ABORTED and,
 | CC-1 | **SEALED does not mean initialized.** The hardware does not track which words of a region were written. A sealed region may contain words of earlier generations or of power-on. The manager and the writer are responsible for having written every word a reader is told to read, and for sealing only then |
 | CC-2 | SEALED means exactly: every write request that was accepted for this generation is committed, and no further write of this generation will be accepted (OI-5, PM-4) |
 
-### 7.4 CONFLICT TO DECIDE: where a descriptor is authorized
+### 7.4 Where a descriptor is authorized: DECIDED, Option B (docs/65 section 2; preflight docs/66)
 
 DA-2 needs the read-out engine not to release its L0 source before its L1 write request is accepted. Whether today's engine can release a source
 before that is to be confirmed in the RTL review that opens stage d (the scheduling model fits the RTL best with a source that is read ahead of the
@@ -140,8 +141,12 @@ L1's acceptance, docs/57 section 3; the source RELEASE is the side effect that m
 | cost (estimate) | lease state per outstanding descriptor per port; the path is the structural risk | none where the L1 accepts a write request at once; where write requests queue at the outstanding limit the read-out can no longer run ahead of acceptance: up to the engine's source latency per descriptor. To be measured (XD4) |
 | risk | a second place that holds ownership state, to be kept consistent with the table | a descriptor waits in the PE's queue unauthorized; software learns of a denial later than at admission |
 
-**Proposed: B.** It needs no new interface and keeps one place of truth. If the RTL review shows that B cannot give DA-2 without changing the
-read-out engine's protocol towards the L0, that is reported with alternatives before anything is implemented (docs/63 section 6.1).
+**Decided: B** (the owner, docs/65), conditional on the preflight, which is done (docs/66): today's read-out engine presents its L1 request, starts
+its source reads and can release its source without waiting for the acceptance, so it does not meet DA-2; a variant in which the REQUEST runs one
+descriptor ahead of the READS does, with no new interface, no change towards the L0 and no new dependency cycle. Nothing is read, captured or
+released before authorization, so there is no speculative work to discard. Source release stays early: when the last read of an authorized
+descriptor is granted, not at the destination's completion. The DMA-IN direction needs only a status (DENIED) for an ownership refusal of its
+request. If the implementation meets a conflict the preflight did not see, the work stops and reports it; Option A is not switched to silently.
 
 ## 8. Error classes (kept apart)
 
@@ -164,6 +169,7 @@ read-out engine's protocol towards the L0, that is reported with alternatives be
 | TK-5 | Reuse of an entry for another range is allowed once it is FREE. PM-1's BOUNDS check applies to the new range |
 | TK-6 | The port is part of every check: a port that is neither writer nor reader is refused whatever token it presents |
 | TK-7 (r2) | `OWNGW = 4` is a starting experiment parameter, not a product parameter |
+| TK-8 (r3) | **Two kinds of statement are kept apart.** ENVIRONMENTAL ASSUMPTIONS on token holders: TK-2 (lifetime; discard at the flush handshake and after an L1 reset). HARDWARE-ENFORCED GUARANTEES that do not depend on any token: retirement (AQ-5, OI-6), outstanding-transaction conservation (OI-7), one writer (OI-2). Two expected counterexamples are kept as obligations (FD5): stale-token aliasing after generation wraparound with TK-2 removed, and across an L1 reset with the reset-invalidation part of TK-2 removed |
 
 ## 10. Resets, flush and recovery
 
@@ -175,6 +181,7 @@ read-out engine's protocol towards the L0, that is reported with alternatives be
 | RS-4 (r2) | L1 reset | every channel of every port is cleared (docs/39): nothing is in flight. Every entry FREE; **every generation zero** (deterministic). Every port sees `fl_done` (FL-5) and must drop its tokens (TK-2). A token of before the reset can match after it (TK-3): no detection is claimed across an L1 reset | the banks keep their contents |
 | RS-5 | PE reset | port 0 flushes (FL-6): RS-1, RS-2 or RS-3 according to what port 0 is for each region | L0 as docs/39 |
 | RS-6 | recovery | after any of these a port goes through FL-6 before it issues again. A manager re-acquires what it needs after its regions have retired (ACQUIRE is refused INUSE or OVERLAP until then). No region survives its manager; no permission survives its region |
+| RS-8 (r3) | **recovery contract after an L1 reset while the PE or another port survives** | (a) the L1 reset clears every channel: no old transaction of any port can commit or return afterwards (docs/39 FL-5: the ports are HELD, then CLOSED). (b) Every surviving client sees `fl_done` without having asked (FL-5); the PE's link controller aborts in that cycle: every outstanding descriptor of both directions ends ABORTED and the DMA-IN table, the read-out queue and the engines are cleared (AB-1, AB-2): the token-bearing request sources are invalidated. (c) A port resumes only after the handshake FL-6 AND, with `CFGV = 1`, a new valid configuration update: the L1 reset cleared the pending configuration, so the port cannot open before it (CF-5). (d) Every entry is FREE and every generation zero: software discards every token (TK-2) and acquires again. (e) Not hardware-enforced: that software discards its tokens. A token kept across the reset can match a new region (TK-3); the expected counterexample of FD5 shows it | the banks keep their contents |
 | RS-7 (r2) | power-on | as the L1 reset: every entry FREE, every generation zero, no pending or active configuration. No register of the mechanism has an unspecified value after reset |
 
 ## 11. Concurrency: what happens in one cycle
@@ -187,6 +194,7 @@ read-out engine's protocol towards the L0, that is reported with alternatives be
 | CT-4 | Requests of several ports for one region in the same cycle are independent: each is checked against the state at the start of the cycle (several readers of a SEALED region; the one writer of a WRITING region) |
 | CT-5 | A seal by completion (AQ-3) is a control operation of port 0 and goes through CT-2; the descriptor's outcome is delivered after it |
 | CT-6 | A manager flush and a request for one of its regions in the same cycle: the request is accepted (it was legal at the start of the cycle) and counts as outstanding for the retirement that begins in the next cycle |
+| CT-7 (r3) | **Precedence on one entry in one cycle.** Checks read the start-of-cycle state (CT-1). The events of the cycle are then applied together: request acceptances (count + 1), request ends (count - 1), a port's flush completing (that port's counts to zero), at most one control operation (CT-2), a manager flush or reset. The next state is: (1) L1 reset: FREE, generation zero; else (2) a manager flush or reset, or an accepted RELEASE: RETIRING (from WRITING or SEALED); else (3) an accepted SEAL: SEALED; else (4) a RETIRING entry whose counts were ALL ZERO AT THE START of the cycle and for which no port that had a request is flushing: FREE, generation + 1; else unchanged. A manager flush wins over a SEAL of the same cycle. A SEAL is checked against the start-of-cycle write count: the final decrement of the same cycle does not make it succeed (BUSY; it succeeds in the next cycle). A RETIRING entry cannot accept a request, so its counts never rise; the cycle after the last decrement it is FREE |
 
 ## 12. Visibility, refusal, software and hardware
 
@@ -221,6 +229,31 @@ Revision 1 said the mechanism adds no dependency between hardware modules. That 
 | DP-6 | Table entries are a resource of software: ACQUIRE with no FREE entry is refused; nothing waits in hardware |
 | DP-7 | A plan whose dependencies are circular does not complete: a property of the plan, found by the checker of stage c (rule C7) before execution. **No global deadlock-freedom claim is made; DP-3 and DP-4 are conditional local statements** |
 
+## 16. What whole-arena ownership does not give; a future research candidate (docs/65 sections 5 and 6)
+
+The mechanism targets streaming and staging arenas, ping-pong operand buffers, result staging and resident read-only weight regions. **It is not
+claimed to support arbitrary fine-grained reuse-aware caching efficiently**: the arena study (docs/64, MODEL only) found losses of 7 % to 34 % for
+arena-level caching beyond 512 KiB and on the gated interface, and those negative results stand. The block-level planner stays as the performance
+reference and the reuse-aware software models keep their results; they need not reach the same performance under this RTL.
+
+INCREMENTAL VISIBILITY ("sealed-up-to": a region partly readable while it is still written) is NOT part of this contract and is not implemented in
+PE-1.5d. It is a labelled candidate for future research. docs/64 section 6 described its hardware as one address register and one comparator per
+entry; **that understated it, and the description is withdrawn.** A contract for it would have to settle at least: bank commits that are out of order
+(words of one request are committed per bank in any order: OR-1), so a "prefix" is not what is committed first; holes in the published prefix;
+partial-word writes at the boundary; immutability of what has been published; reset and flush in the middle of a publication; noncontiguous
+placement and eviction; and the dependency and progress semantics of a reader that waits on a moving boundary. No larger per-block table and no
+sub-region scoreboard is approved.
+
+## 17. Changes against revision 2 (`cf856b3`), by the owner's contract-delta approval (docs/65)
+
+| docs/65 | change |
+|---|---|
+| section 2 | section 7.4: Option B decided, with the preflight's finding and the request-ahead ordering |
+| section 3 | AQ-6: QUERY tells RELEASE accepted from retirement complete; AQ-8: a seal never revives a RETIRING region; CT-7: the precedence of RELEASE, manager reset, writer completion, SEAL and the final count decrement. No clause of this revision refuses a RELEASE for outstanding work (BUSY is a SEAL code only) |
+| section 4 | RS-8: the recovery contract after an L1 reset with a surviving PE or port; TK-8: environmental assumptions apart from hardware guarantees; the two expected counterexamples |
+| sections 5, 6 | section 16: what whole-arena ownership does not give; sealed-up-to as a future candidate, with the correction of docs/64's description |
+| section 7 | section 3 unchanged in substance: M1 under `CFGV`, built in stage d |
+
 ## 14. Changes against revision 1 (`3c01dcb`), by instruction of docs/63
 
 | docs/63 | change |
@@ -242,5 +275,6 @@ Revision 1 said the mechanism adds no dependency between hardware modules. That 
 With `OWN = 0` and `CFGV = 0` the subsystem is that of the tag `pe1_4-closure`, output for output (OI-9); the token fields are ignored. Memory
 contract version 3 is unchanged except VA-3 when `CFGV = 1`.
 
-No RTL, no reference checker, no proof, no simulation of any clause exists. The invariants are obligations (docs/61 section 4). The cost figures of
-docs/61 are estimates. The arena study (docs/64) is a model study without RTL.
+At revision 3 (step D1 of stage d): an executable reference checker written from the YAML form exists (`model/reference/own_contract.py`); no RTL,
+no proof and no simulation of a clause exists yet. The invariants are obligations (docs/61 section 4). The cost figures of docs/61 are estimates
+until XD4 has measured them. The arena study (docs/64) is a model study without RTL.

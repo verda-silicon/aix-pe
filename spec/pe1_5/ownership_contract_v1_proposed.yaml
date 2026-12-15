@@ -1,18 +1,18 @@
-# Memory-region ownership contract, version 1, REVISION 2 (PE-1.5d; docs/60 is the readable form). AMENDED after review stop 2 (docs/63): the direction
-# is approved by the architecture owner; this text is NOT approved for RTL implementation until the contract-delta review. No RTL implements it.
-# Revision 1 is this file at commit 3c01dcb. Where docs/60 and this file differ, docs/60 governs until approval; after approval this file is the
-# machine-readable reference from which the reference checker of stage d is written.
+# Memory-region ownership contract, version 1, REVISION 3 (PE-1.5d; docs/60 is the readable form). APPROVED by the architecture owner at the
+# contract-delta review (docs/65), with the final amendments of that review recorded here and in docs/60 section 17. Revision 2 is this file at
+# commit cf856b3, revision 1 at 3c01dcb. This file is the machine-readable reference from which the reference checker
+# model/reference/own_contract.py is written. Approved is not implemented: the stage-d reports say what the RTL does.
 contract: aix-pe-ownership-contract
 version: 1
-revision: 2
-status: "amended proposal; direction approved (docs/63); waits for the contract-delta review; not approved for RTL"
+revision: 3
+status: "approved (docs/65); RTL implementation authorized subject to the Option B preflight (docs/66, passed)"
 document: docs/60_pe1_5d_ownership_contract_proposed.md
 extends: "memory contract version 3 (docs/39, spec/memory_contract_v3.yaml), which stays valid; with CFGV = 1 clause VA-3 of version 3 is replaced by CF-1 to CF-9 (finding F-1)"
 parameters:
   OWN:    {values: [0, 1], default: 0, what: "ownership mechanism present"}
   CFGV:   {values: [0, 1], default: 0, what: "configuration validity: 0 = the behaviour of record (window clipped to the capacity); 1 = clauses CF-1 to CF-9. Built in stage d (mechanism M1)"}
-  OWNR:   {experiment_values: [2, 4, 8, 16], what: "region table entries per L1; the primary candidate granularity of an entry is an ARENA"}
-  OWNGW:  {experiment_value: 4, what: "generation bits per entry; a starting experiment parameter, not a product parameter"}
+  OWNR:   {working_value: 8, experiment_values: [2, 4, 8, 16], what: "region table entries per L1; the primary candidate granularity of an entry is an ARENA"}
+  OWNGW:  {working_value: 4, reduced_for_formal_wraparound: [1, 2], what: "generation bits per entry; an experimental working parameter, not a product parameter"}
   ports:  {experiment_values: [1, 2, 4], what: "L1 ports (the approved port-count sensitivity)"}
   note: "working names; the schema entries are made with the RTL of stage d"
 terms:
@@ -48,6 +48,8 @@ control_channel:
   operations: [ACQUIRE, SEAL, RELEASE, QUERY]
   arbitration: "at most one control operation accepted per cycle in the whole L1 (round robin over the ports; at most NP - 1 cycles of wait)"
   no_adoption: "no ADOPT; a region does not survive its manager"
+  query: "AQ-6: QUERY distinguishes RELEASE accepted (RETIRING) from retirement complete (FREE); there is no other completion signal"
+  seal_never_revives: "AQ-8: a SEAL or a completion with a seal flag on a RETIRING or FREE entry is refused STATE"
 concurrency:
   CT-1: "every check of a cycle reads the table as it is at the start of the cycle"
   CT-2: "at most one control operation per cycle in the whole L1"
@@ -55,12 +57,13 @@ concurrency:
   CT-4: "requests of several ports for one region in one cycle are independent"
   CT-5: "a seal by completion is a control operation of port 0 and goes through CT-2; the outcome follows it"
   CT-6: "a manager flush and a request for one of its regions in one cycle: the request is accepted and counts as outstanding for the retirement"
+  CT-7: "precedence on one entry in one cycle, after the start-of-cycle checks: (1) L1 reset -> FREE, generation zero; (2) manager flush or reset, or an accepted RELEASE -> RETIRING; (3) an accepted SEAL -> SEALED; (4) a RETIRING entry whose counts were all zero at the start of the cycle and that no flushing port had a request on -> FREE, generation + 1; else unchanged. A SEAL is checked against the start-of-cycle write count"
 descriptors:
   DA-1: "one descriptor, one L1 request with the whole L1 range and the token; AUTHORIZED when the L1 port guard accepts that request"
   DA-2: "no side effect before authorization: no word moved or committed, no source region released, no surviving credit or slot"
   DA-3: "from authorization to the terminal outcome the outstanding request is the lease: no ownership check can fail during ordinary execution"
   DA-4: "admission by the PE controller (the checks of docs/39) is distinct from authorization"
-  conflict_to_decide: "A: authorization at the PE's admission through a new handshake and a lease table (a material interface change). B (proposed): authorization at the L1 request, the engines ordered so that nothing with a side effect precedes it. docs/60 section 7.4"
+  decided: "Option B (docs/65): authorization at the L1 request. The read-out engine issues its request one descriptor ahead of its reads: nothing is read, captured or released before the request is accepted; source release when the last read of an authorized descriptor is granted. DMA-IN: an ownership refusal of its request gives the status DENIED and no link error. Preflight: docs/66"
 outcomes:
   DENIED:         "the request was refused for ownership (OWNER, STATE, TOKEN, BOUNDS) before authorization and before any side effect; that descriptor only"
   OK:             "completed according to the descriptor contract; every destination write committed"
@@ -96,16 +99,17 @@ resets:
   manager_port_flush: "its WRITING and SEALED regions become RETIRING"
   l1_reset:           "every entry FREE, every generation zero; every port sees fl_done and drops its tokens; no stale-token detection across it"
   power_on:           "as the L1 reset; no register of the mechanism has an unspecified value after reset"
+  recovery_after_l1_reset_with_a_survivor: "RS-8: every channel cleared; survivors see fl_done and the PE's link aborts every outstanding descriptor and clears its queues; a port resumes only after the flush handshake and (CFGV = 1) a new valid configuration; software discards every token"
 clauses:
   configuration: [CF-1, CF-2, CF-3, CF-4, CF-5, CF-6, CF-7, CF-8, CF-9]
   regions: [RG-1, RG-2, RG-3, RG-4, RG-5]
-  acquisition_sealing_release_retirement: [AQ-1, AQ-2, AQ-3, AQ-4, AQ-5, AQ-6, AQ-7]
+  acquisition_sealing_release_retirement: [AQ-1, AQ-2, AQ-3, AQ-4, AQ-5, AQ-6, AQ-7, AQ-8]
   permissions: [PM-1, PM-2, PM-3, PM-4, PM-5, PM-6]
   descriptors: [DA-1, DA-2, DA-3, DA-4]
   completeness: [CC-1, CC-2]
-  tokens: [TK-1, TK-2, TK-3, TK-4, TK-5, TK-6, TK-7]
-  resets: [RS-1, RS-2, RS-3, RS-4, RS-5, RS-6, RS-7]
-  concurrency: [CT-1, CT-2, CT-3, CT-4, CT-5, CT-6]
+  tokens: [TK-1, TK-2, TK-3, TK-4, TK-5, TK-6, TK-7, TK-8]
+  resets: [RS-1, RS-2, RS-3, RS-4, RS-5, RS-6, RS-7, RS-8]
+  concurrency: [CT-1, CT-2, CT-3, CT-4, CT-5, CT-6, CT-7]
   visibility: [VP-1, VP-2, VP-3]
   refusal_and_retry: [RF-1, RF-2, RF-3, RF-4]
   dependencies_and_progress: [DP-1, DP-2, DP-3, DP-4, DP-5, DP-6, DP-7]
@@ -134,8 +138,17 @@ decided_by_the_owner:   # docs/63 section 5
   Q5: "write once per generation: several writes while WRITING, none after SEALED"
   Q6: "arena-level ownership; 2, 4, 8, 16 entries; generation width 4 as a starting parameter"
   Q7: "a separate CFGV mechanism, built in stage d"
-open_for_the_delta_review:
-  D1: "descriptor authorization: alternative A (handshake and lease at admission) or B (at the L1 request, proposed); docs/60 section 7.4"
-  D2: "RELEASE retires at once and is never refused BUSY (one mechanism for release and manager reset): a change against revision 1 that the owner has not seen"
-  D3: "generations are zero after an L1 reset (deterministic); no stale-token detection is claimed across an L1 reset"
-  D4: "the working table size and arena policy after the feasibility study: docs/64 section 6"
+decided_at_the_contract_delta_review:   # docs/65
+  D1: "descriptor authorization: Option B, conditional on the preflight (docs/66)"
+  D2: "RELEASE retires at once; QUERY tells RELEASE accepted from retirement complete; a seal never revives a RETIRING region"
+  D3: "generations zero after power-on and after an L1 reset; no arbitrary stale-token protection is claimed"
+  D4: "arena-level ownership; 8 entries the working configuration; 2, 4, 8, 16 the sweep; nothing frozen"
+  D5: "sealed-up-to is not implemented in PE-1.5d: a labelled future research candidate; no per-block table, no sub-region scoreboard"
+  D6: "M1 (CFGV) is implemented in stage d"
+environmental_assumptions:   # not enforced by hardware; each has an expected counterexample when it is removed (FD5)
+  token_lifetime: "TK-2: a holder does not present a token after the end of its lifetime -> without it: aliasing after generation wraparound"
+  reset_invalidation: "TK-2 / RS-8 (d): every token is discarded after an L1 reset -> without it: aliasing across the reset"
+hardware_guarantees_independent_of_tokens: [OI-1, OI-2, OI-5, OI-6, OI-7, OI-10]
+not_in_this_contract:
+  sealed_up_to: "incremental visibility of a region that is still written; a future contract must settle out-of-order bank commits, holes in the published prefix, partial-word writes, immutability of published data, reset and flush, noncontiguous placement and eviction, dependency and progress semantics"
+  fine_grained_caching: "whole-arena ownership is not claimed to support arbitrary fine-grained reuse-aware caching efficiently (docs/64: negative results preserved)"

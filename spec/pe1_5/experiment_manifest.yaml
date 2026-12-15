@@ -6,7 +6,7 @@
 # A change of this file after approval is a change of scope and goes to the owner.
 manifest: pe1_5_experiments
 version: 3
-status: approved with amendments (docs/54, docs/56, docs/63); stages a, b, c executed and decided; the ownership contract amended (docs/60 revision 2) and the arena feasibility study done (docs/64); waits for a contract-delta review; stage d RTL, F-1 RTL, stages e and f not authorized
+status: approved with amendments (docs/54, docs/56, docs/63, docs/65); stages a, b, c executed and decided; the ownership contract approved (docs/60 revision 3); stage d RTL authorized (docs/65) and in execution; stages e and f not authorized; the stage-f scope of version 3 approved in principle, its execution not
 history: "version 3 (docs/63): XD00 (arena feasibility, model only, executed: docs/64), XF9, XF10, XF11 and the stage-e priorities added as approved FUTURE experiments with proposed budgets; stage-d verification extended by FD12 to FD21 (docs/61); nothing removed, no historical result changed. Version 2 at 3c01dcb. Version 1 at 27e7407. Version 2 (docs/56 section 7): XB0 extended, XB9, XC0, XC5, XD0 and XF8 added; nothing removed; the mandatory RTL scope is not widened"
 basis:
   repository_commit: e58aee8
@@ -16,6 +16,7 @@ basis:
   approval: docs/54_pe1_5_owner_approval.md
   stop_1_decision: docs/56_pe1_5_stop1_owner_decision.md
   stop_2_decision: docs/63_pe1_5_stop2_owner_decision.md
+  contract_delta_approval: docs/65_pe1_5d_contract_delta_approval.md
   implementation_reference_of_stage_a: "pe1_4-closure (immutable)"
 fixed_points:
   default_channel_organisation: "L1ORG = 0 (reference); L1ORG = 1 is a labelled comparison candidate in stage f only; L1ORG = 2 and 3 are unadopted and not run"
