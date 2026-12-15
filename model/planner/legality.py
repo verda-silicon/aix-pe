@@ -60,16 +60,20 @@ def check(w):
         s = d.get("after_sys", -1)
         if s not in readers:
             bad("C2", f"transfer {d['id']} names no refill"); continue
-        o = ops[s]
-        if d.get("l1_phys") != o["address"] or d["words"] != o["words"]:
-            bad("C2", f"transfer {d['id']} reads {d['words']} words at {d.get('l1_phys')}; refill {s} wrote {o['words']} at {o['address']}")
-        elif data[o["data_offset"]:o["data_offset"] + o["words"]] != data[d["data_offset"]:d["data_offset"] + d["words"]]:
+        # the refill it reads: the last one, up to the operation it waits for, that wrote exactly its range. A transfer may wait for a LATER refill than its
+        # own (an arena is readable when the last block of the arena is in: PE-1.5d.0); it may not wait for an earlier one
+        own = [i for i, q in Wops if i <= s and q["address"] == d.get("l1_phys") and q["words"] == d["words"]]
+        if not own:
+            o = ops[s]
+            bad("C2", f"transfer {d['id']} reads {d['words']} words at {d.get('l1_phys')}; refill {s} wrote {o['words']} at {o['address']}, and no refill up to it wrote that range"); continue
+        s = own[-1]; o = ops[s]
+        if data[o["data_offset"]:o["data_offset"] + o["words"]] != data[d["data_offset"]:d["data_offset"] + d["words"]]:
             bad("C2", f"transfer {d['id']} reads refill {s}, whose words are not those of its block")
         readers[s].append(d["id"])
     for n, (i, o) in enumerate(Wops):
         a0, a1 = rng(o)
         if not readers[i]:
-            bad("C2", f"refill {i} is read by no transfer")
+            bad("C6", f"refill {i} is read by no transfer (a fetch without a use)")
         need = -1
         for j, q in Wops[:n]:
             b0, b1 = rng(q)
