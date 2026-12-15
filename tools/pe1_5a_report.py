@@ -385,7 +385,12 @@ def build():
     # the hash of the file as it was, from the copy kept in spec/pe1_5/history/ (byte-identical to the file at 27e7407)
     files["spec/pe1_5/experiment_manifest.yaml"] = sha(os.path.join(ROOT, "spec", "pe1_5", "history", "experiment_manifest_v1.yaml"))
     rtl = {f: h for f, h in files.items() if f.startswith("rtl/")}
-    same = subprocess.run(["git", "diff", "--quiet", "pe1_4-closure", "--", "rtl"], cwd=ROOT).returncode == 0
+    # Stage a ran on the RTL of the tag, and this section records that. Since stage d (docs/65) the working tree's rtl/ is no longer the tag's, so the statement is
+    # derived from what stage a recorded: the hash of every RTL file a check read, compared with that file AT THE TAG. (Until stage d this was a git diff of rtl/.)
+    def tag_sha(f):
+        r = subprocess.run(["git", "show", "pe1_4-closure:" + f], cwd=ROOT, capture_output=True)
+        return hashlib.sha256(r.stdout).hexdigest()[:16] if r.returncode == 0 else None
+    same = bool(rtl) and all(tag_sha(f) == h for f, h in rtl.items())
     A(f"RTL against the tag `pe1_4-closure`: **{'identical (git diff of rtl/ is empty)' if same else 'DIFFERENT'}**. SHA-256 (first 16 hexadecimal digits) of every file a check read, as recorded with the results:")
     A("")
     A(table(["file", "sha256[:16]"], [[f"`{f}`", h] for f, h in sorted(files.items())]))

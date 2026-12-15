@@ -37,13 +37,14 @@ def rtl_files(top=True):
 def config_for(hw):
     """the configuration file whose rtl section is this hardware: one of config/, else build/auto/<hash>/config.yaml"""
     rtl = {k: hw.get(k, s.get("default")) for k, s in GP.SCHEMA["rtl"].items()}
+    rtl.update({k: hw[k] for k, s in GP.D5.items() if k in hw and hw[k] != s["default"]})      # PE-1.5 stage d: named only where they are not the default
     for f in sorted(os.listdir(os.path.join(ROOT, "config"))):
         if f.endswith(".yaml") and f != "schema.yaml":
             p = os.path.join(ROOT, "config", f)
             if GP.load(p)["rtl"] == rtl:
                 return p
     # optional parameters at their default are left out of the name: a historical hardware point keeps the directory (and the name in the records) it had before the parameter existed
-    hist = {k: v for k, v in rtl.items() if not ("default" in GP.SCHEMA["rtl"][k] and v == GP.SCHEMA["rtl"][k]["default"])}
+    hist = {k: v for k, v in rtl.items() if k in GP.D5 or not ("default" in GP.SCHEMA["rtl"][k] and v == GP.SCHEMA["rtl"][k]["default"])}
     h = hashlib.sha256(json.dumps(hist, sort_keys=True).encode()).hexdigest()[:10]
     d = os.path.join(BUILD, "auto", h)
     p = os.path.join(d, "config.yaml")

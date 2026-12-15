@@ -28,8 +28,15 @@
 //                      finished ends ABORTED; write lanes that are not granted in that cycle are withdrawn; what was granted is committed
 //                      and stays (clause OR-5). The outcomes are then delivered in order.
 // The controller does not know what a region holds: that a transfer never overwrites an operand somebody still reads is the schedule's.
+//
+// PE-1.5d (docs/60 section 7; OWN = 1, EXPERIMENTAL; with OWN = 0, the default, the module is what it was at the tag pe1_4-closure): the descriptor
+// carries a TOKEN (`t_tok`), presented with its one L1 read request (`rq_tok`). That request is the descriptor's AUTHORIZATION (clause DA-1). If the L1
+// refuses it for ownership (`rq_den` beside `rq_err`), the descriptor ends DENIED, status 3: nothing was read, nothing is written, no other descriptor
+// is touched and it is NOT a link error. Nothing of a descriptor has an effect before its request is accepted: the write engine starts only issued
+// descriptors (clause DA-2).
 module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, parameter AWD = 8, parameter NWL = 4, parameter DQ = 4, parameter OQ = 1,
                    parameter LW = 16, parameter MASKG = 1, parameter IDW = 8, parameter WAW = 10,
+                   parameter OWN = 0, parameter TKW = 1,
                    parameter MKW = WB / MASKG, parameter CW = $clog2(NWL + 1), parameter LBW = $clog2(WB + 1), parameter SBW = (WB > 1) ? $clog2(WB) : 1,
                    parameter DQW = (DQ > 1) ? $clog2(DQ) : 1, parameter NBL = (NB > 1) ? $clog2(NB) : 0) (
   input  wire clk, input wire rst_n,
@@ -37,6 +44,7 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
   input  wire [WAW:0] cfg_wlo, input wire [WAW:0] cfg_whi,
   input  wire t_valid, output wire t_ready, output wire t_err, output wire [2:0] t_code,
   input  wire [AWD-1:0] t_base, input wire [LW-1:0] t_words, input wire [LBW-1:0] t_last, input wire [3:0] t_glg, input wire [7:0] t_g0, input wire [31:0] t_l1, input wire [IDW-1:0] t_id,
+  input  wire [TKW-1:0] t_tok, output wire [TKW-1:0] rq_tok, input wire rq_den,
   output wire rq_valid, input wire rq_ready, input wire rq_err, output wire [31:0] rq_addr, output wire [15:0] rq_words, output wire [LBW-1:0] rq_last,
   input  wire [CW-1:0] s_count, input wire [NWL*WB*8-1:0] s_data, output reg [CW-1:0] s_take,
   output wire [NWL-1:0] w_valid, output wire [NWL*AWD-1:0] w_addr, output wire [NWL*WB*8-1:0] w_data, output wire [NWL*MKW-1:0] w_mask, input wire [NWL-1:0] w_grant,
@@ -51,6 +59,7 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
   endgenerate
   // ---------------------------------------------------------------- the table: [hd, wr) finished, [wr, is) issued, [is, tl) queued
   reg [AWD-1:0] qb [0:DQ-1]; reg [LW-1:0] qn [0:DQ-1]; reg [LBW-1:0] ql [0:DQ-1]; reg [3:0] qg [0:DQ-1]; reg [7:0] qo [0:DQ-1]; reg [31:0] qa [0:DQ-1]; reg [IDW-1:0] qi [0:DQ-1]; reg [1:0] qs [0:DQ-1];
+  reg [TKW-1:0] qk [0:DQ-1];
   reg [DQW-1:0] hd, wr, is, tl; reg [DQW:0] n_tot, n_fin, n_iss;
   wire [DQW:0] n_que = n_tot - n_fin - n_iss;
   function [DQW-1:0] nxt; input [DQW-1:0] x; begin nxt = (x == DQ - 1) ? {DQW{1'b0}} : x + 1'b1; end endfunction
@@ -77,7 +86,9 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
   assign rq_valid = rst_n && link_up && !lkab && (n_que != 0) && (n_iss < OQ);
   assign rq_addr = qa[is]; assign rq_words = {{(16-LW){1'b0}}, qn[is]}; assign rq_last = ql[is];
   wire issue = rq_valid && rq_ready;
-  assign lk_err = issue && rq_err;
+  wire den = (OWN != 0) && rq_den;                       // refused for ownership: DENIED, not a link error
+  assign lk_err = issue && rq_err && !den;
+  assign rq_tok = qk[is];
   // ---------------------------------------------------------------- the descriptor being written and the lanes
   reg act; reg [AWD-1:0] cur; reg [LW-1:0] left; reg [3:0] glg; reg [7:0] g0; reg [LBW-1:0] lastb;
   reg [NWL-1:0] lv; reg [AWD-1:0] la [0:NWL-1]; reg [WB*8-1:0] ld [0:NWL-1]; reg [MKW-1:0] lm [0:NWL-1];
@@ -126,10 +137,10 @@ module l0_dma_in #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, par
     act <= 1'b0; left <= {LW{1'b0}}; lv <= {NWL{1'b0}}; o_owed <= 24'd0;
   end else begin
     if (push) begin
-      qb[tl] <= t_base; qn[tl] <= t_words; ql[tl] <= t_last; qg[tl] <= t_glg; qo[tl] <= t_g0; qa[tl] <= t_l1; qi[tl] <= t_id; qs[tl] <= 2'd0;
+      qb[tl] <= t_base; qn[tl] <= t_words; ql[tl] <= t_last; qg[tl] <= t_glg; qo[tl] <= t_g0; qa[tl] <= t_l1; qi[tl] <= t_id; qs[tl] <= 2'd0; qk[tl] <= t_tok;
       tl <= nxt(tl);
     end
-    if (issue) begin is <= nxt(is); if (rq_err) qs[is] <= 2'd2; end
+    if (issue) begin is <= nxt(is); if (rq_err) qs[is] <= den ? 2'd3 : 2'd2; end
     if (pop) hd <= nxt(hd);
     n_tot <= n_tot + (push ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);
     n_fin <= n_fin + ((done_now || skip) ? 1'b1 : 1'b0) + ((done_now && skip) ? 1'b1 : 1'b0) - (pop ? 1'b1 : 1'b0);

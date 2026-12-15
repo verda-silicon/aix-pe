@@ -1,0 +1,2451 @@
+{
+ "evidence": "RTL-SIMULATED: rtl/l1/l1_own.v against the reference checker model/reference/own_contract.py, compared in every cycle",
+ "parameters": {
+  "AW": 6,
+  "CAP": 64,
+  "GW": 4,
+  "RQ": 4,
+  "WQ": 4
+ },
+ "runs": 240,
+ "passed": 240,
+ "coverage": {
+  "ACQUIRE_code_0": 23094,
+  "ACQUIRE_code_12": 15800,
+  "ACQUIRE_code_14": 13403,
+  "ACQUIRE_code_4": 20255,
+  "ACQUIRE_code_8": 7231,
+  "QUERY_code_0": 19967,
+  "RELEASE_code_0": 16741,
+  "RELEASE_code_10": 1714,
+  "RELEASE_code_8": 25530,
+  "RELEASE_code_9": 15644,
+  "SEAL_code_0": 5832,
+  "SEAL_code_10": 1303,
+  "SEAL_code_13": 6542,
+  "SEAL_code_8": 25940,
+  "SEAL_code_9": 20344,
+  "generation_wrapped": 562,
+  "rd_code_0": 80023,
+  "rd_code_10": 9616,
+  "rd_code_11": 13821,
+  "rd_code_8": 68102,
+  "rd_code_9": 175616,
+  "state_0_to_1": 23094,
+  "state_1_to_2": 5795,
+  "state_1_to_3": 16986,
+  "state_2_to_3": 5668,
+  "state_3_to_0": 22586,
+  "wr_code_0": 54722,
+  "wr_code_10": 6688,
+  "wr_code_11": 9440,
+  "wr_code_8": 172661,
+  "wr_code_9": 106489
+ },
+ "requests": 697178,
+ "requests_refused": 562433,
+ "control_operations": 219340,
+ "cycles": 360000,
+ "rows": [
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 0,
+   "ok": true,
+   "requests": 1208,
+   "refused": 807,
+   "control_operations": 558,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 1,
+   "ok": true,
+   "requests": 1236,
+   "refused": 896,
+   "control_operations": 600,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 2,
+   "ok": true,
+   "requests": 1204,
+   "refused": 759,
+   "control_operations": 518,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 3,
+   "ok": true,
+   "requests": 1229,
+   "refused": 886,
+   "control_operations": 552,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 4,
+   "ok": true,
+   "requests": 1201,
+   "refused": 854,
+   "control_operations": 557,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 5,
+   "ok": true,
+   "requests": 1191,
+   "refused": 865,
+   "control_operations": 551,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 6,
+   "ok": true,
+   "requests": 1250,
+   "refused": 895,
+   "control_operations": 559,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 7,
+   "ok": true,
+   "requests": 1137,
+   "refused": 808,
+   "control_operations": 568,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 8,
+   "ok": true,
+   "requests": 1220,
+   "refused": 842,
+   "control_operations": 568,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 9,
+   "ok": true,
+   "requests": 1227,
+   "refused": 897,
+   "control_operations": 521,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 10,
+   "ok": true,
+   "requests": 1241,
+   "refused": 888,
+   "control_operations": 556,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 11,
+   "ok": true,
+   "requests": 1180,
+   "refused": 840,
+   "control_operations": 566,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 12,
+   "ok": true,
+   "requests": 1174,
+   "refused": 813,
+   "control_operations": 542,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 13,
+   "ok": true,
+   "requests": 1253,
+   "refused": 912,
+   "control_operations": 568,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 14,
+   "ok": true,
+   "requests": 1228,
+   "refused": 835,
+   "control_operations": 571,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 15,
+   "ok": true,
+   "requests": 1274,
+   "refused": 928,
+   "control_operations": 568,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 16,
+   "ok": true,
+   "requests": 1241,
+   "refused": 849,
+   "control_operations": 575,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 17,
+   "ok": true,
+   "requests": 1248,
+   "refused": 890,
+   "control_operations": 584,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 18,
+   "ok": true,
+   "requests": 1236,
+   "refused": 885,
+   "control_operations": 576,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 1,
+   "seed": 19,
+   "ok": true,
+   "requests": 1173,
+   "refused": 800,
+   "control_operations": 550,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 0,
+   "ok": true,
+   "requests": 2471,
+   "refused": 1942,
+   "control_operations": 911,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 1,
+   "ok": true,
+   "requests": 2519,
+   "refused": 2117,
+   "control_operations": 922,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 2,
+   "ok": true,
+   "requests": 2467,
+   "refused": 1885,
+   "control_operations": 882,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 3,
+   "ok": true,
+   "requests": 2485,
+   "refused": 2073,
+   "control_operations": 933,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 4,
+   "ok": true,
+   "requests": 2472,
+   "refused": 1980,
+   "control_operations": 910,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 5,
+   "ok": true,
+   "requests": 2539,
+   "refused": 2175,
+   "control_operations": 918,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 6,
+   "ok": true,
+   "requests": 2452,
+   "refused": 1952,
+   "control_operations": 929,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 7,
+   "ok": true,
+   "requests": 2396,
+   "refused": 1899,
+   "control_operations": 903,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 8,
+   "ok": true,
+   "requests": 2535,
+   "refused": 2005,
+   "control_operations": 893,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 9,
+   "ok": true,
+   "requests": 2470,
+   "refused": 1966,
+   "control_operations": 940,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 10,
+   "ok": true,
+   "requests": 2482,
+   "refused": 1993,
+   "control_operations": 917,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 11,
+   "ok": true,
+   "requests": 2478,
+   "refused": 2080,
+   "control_operations": 910,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 12,
+   "ok": true,
+   "requests": 2505,
+   "refused": 1975,
+   "control_operations": 936,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 13,
+   "ok": true,
+   "requests": 2410,
+   "refused": 1919,
+   "control_operations": 904,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 14,
+   "ok": true,
+   "requests": 2527,
+   "refused": 2215,
+   "control_operations": 916,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 15,
+   "ok": true,
+   "requests": 2440,
+   "refused": 1890,
+   "control_operations": 884,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 16,
+   "ok": true,
+   "requests": 2522,
+   "refused": 2066,
+   "control_operations": 931,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 17,
+   "ok": true,
+   "requests": 2516,
+   "refused": 2043,
+   "control_operations": 906,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 18,
+   "ok": true,
+   "requests": 2490,
+   "refused": 2020,
+   "control_operations": 939,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 2,
+   "seed": 19,
+   "ok": true,
+   "requests": 2511,
+   "refused": 2046,
+   "control_operations": 920,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 0,
+   "ok": true,
+   "requests": 5018,
+   "refused": 4383,
+   "control_operations": 1256,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 1,
+   "ok": true,
+   "requests": 4974,
+   "refused": 4363,
+   "control_operations": 1268,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 2,
+   "ok": true,
+   "requests": 5061,
+   "refused": 4413,
+   "control_operations": 1252,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 3,
+   "ok": true,
+   "requests": 4884,
+   "refused": 4180,
+   "control_operations": 1293,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 4,
+   "ok": true,
+   "requests": 5105,
+   "refused": 4382,
+   "control_operations": 1274,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 5,
+   "ok": true,
+   "requests": 5008,
+   "refused": 4253,
+   "control_operations": 1284,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 6,
+   "ok": true,
+   "requests": 4990,
+   "refused": 4398,
+   "control_operations": 1239,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 7,
+   "ok": true,
+   "requests": 4941,
+   "refused": 4322,
+   "control_operations": 1286,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 8,
+   "ok": true,
+   "requests": 5134,
+   "refused": 4493,
+   "control_operations": 1280,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 9,
+   "ok": true,
+   "requests": 5010,
+   "refused": 4368,
+   "control_operations": 1247,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 10,
+   "ok": true,
+   "requests": 4881,
+   "refused": 4202,
+   "control_operations": 1283,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 11,
+   "ok": true,
+   "requests": 5055,
+   "refused": 4555,
+   "control_operations": 1305,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 12,
+   "ok": true,
+   "requests": 4978,
+   "refused": 4463,
+   "control_operations": 1276,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 13,
+   "ok": true,
+   "requests": 5020,
+   "refused": 4297,
+   "control_operations": 1272,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 14,
+   "ok": true,
+   "requests": 4953,
+   "refused": 4418,
+   "control_operations": 1297,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 15,
+   "ok": true,
+   "requests": 4904,
+   "refused": 4202,
+   "control_operations": 1265,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 16,
+   "ok": true,
+   "requests": 5072,
+   "refused": 4418,
+   "control_operations": 1265,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 17,
+   "ok": true,
+   "requests": 5027,
+   "refused": 4272,
+   "control_operations": 1286,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 18,
+   "ok": true,
+   "requests": 4995,
+   "refused": 4305,
+   "control_operations": 1272,
+   "cycles": 1500
+  },
+  {
+   "regions": 2,
+   "ports": 4,
+   "seed": 19,
+   "ok": true,
+   "requests": 4971,
+   "refused": 4269,
+   "control_operations": 1272,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 0,
+   "ok": true,
+   "requests": 1269,
+   "refused": 854,
+   "control_operations": 564,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 1,
+   "ok": true,
+   "requests": 1195,
+   "refused": 869,
+   "control_operations": 580,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 2,
+   "ok": true,
+   "requests": 1205,
+   "refused": 776,
+   "control_operations": 546,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 3,
+   "ok": true,
+   "requests": 1181,
+   "refused": 808,
+   "control_operations": 579,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 4,
+   "ok": true,
+   "requests": 1236,
+   "refused": 839,
+   "control_operations": 562,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 5,
+   "ok": true,
+   "requests": 1250,
+   "refused": 874,
+   "control_operations": 554,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 6,
+   "ok": true,
+   "requests": 1299,
+   "refused": 908,
+   "control_operations": 587,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 7,
+   "ok": true,
+   "requests": 1209,
+   "refused": 857,
+   "control_operations": 550,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 8,
+   "ok": true,
+   "requests": 1214,
+   "refused": 874,
+   "control_operations": 541,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 9,
+   "ok": true,
+   "requests": 1221,
+   "refused": 877,
+   "control_operations": 581,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 10,
+   "ok": true,
+   "requests": 1221,
+   "refused": 820,
+   "control_operations": 550,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 11,
+   "ok": true,
+   "requests": 1270,
+   "refused": 862,
+   "control_operations": 552,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 12,
+   "ok": true,
+   "requests": 1171,
+   "refused": 757,
+   "control_operations": 561,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 13,
+   "ok": true,
+   "requests": 1149,
+   "refused": 725,
+   "control_operations": 546,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 14,
+   "ok": true,
+   "requests": 1275,
+   "refused": 844,
+   "control_operations": 536,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 15,
+   "ok": true,
+   "requests": 1197,
+   "refused": 856,
+   "control_operations": 537,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 16,
+   "ok": true,
+   "requests": 1177,
+   "refused": 750,
+   "control_operations": 530,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 17,
+   "ok": true,
+   "requests": 1224,
+   "refused": 892,
+   "control_operations": 551,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 18,
+   "ok": true,
+   "requests": 1210,
+   "refused": 898,
+   "control_operations": 562,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 1,
+   "seed": 19,
+   "ok": true,
+   "requests": 1211,
+   "refused": 790,
+   "control_operations": 563,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 0,
+   "ok": true,
+   "requests": 2448,
+   "refused": 1927,
+   "control_operations": 912,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 1,
+   "ok": true,
+   "requests": 2475,
+   "refused": 1905,
+   "control_operations": 926,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 2,
+   "ok": true,
+   "requests": 2406,
+   "refused": 1828,
+   "control_operations": 909,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 3,
+   "ok": true,
+   "requests": 2495,
+   "refused": 1923,
+   "control_operations": 917,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 4,
+   "ok": true,
+   "requests": 2466,
+   "refused": 1869,
+   "control_operations": 948,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 5,
+   "ok": true,
+   "requests": 2534,
+   "refused": 2064,
+   "control_operations": 914,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 6,
+   "ok": true,
+   "requests": 2511,
+   "refused": 1904,
+   "control_operations": 930,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 7,
+   "ok": true,
+   "requests": 2509,
+   "refused": 1949,
+   "control_operations": 889,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 8,
+   "ok": true,
+   "requests": 2569,
+   "refused": 2010,
+   "control_operations": 940,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 9,
+   "ok": true,
+   "requests": 2553,
+   "refused": 1976,
+   "control_operations": 905,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 10,
+   "ok": true,
+   "requests": 2532,
+   "refused": 1915,
+   "control_operations": 917,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 11,
+   "ok": true,
+   "requests": 2454,
+   "refused": 2049,
+   "control_operations": 875,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 12,
+   "ok": true,
+   "requests": 2456,
+   "refused": 2040,
+   "control_operations": 922,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 13,
+   "ok": true,
+   "requests": 2372,
+   "refused": 1802,
+   "control_operations": 889,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 14,
+   "ok": true,
+   "requests": 2545,
+   "refused": 1949,
+   "control_operations": 928,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 15,
+   "ok": true,
+   "requests": 2461,
+   "refused": 1876,
+   "control_operations": 906,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 16,
+   "ok": true,
+   "requests": 2496,
+   "refused": 1846,
+   "control_operations": 948,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 17,
+   "ok": true,
+   "requests": 2491,
+   "refused": 2082,
+   "control_operations": 887,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 18,
+   "ok": true,
+   "requests": 2508,
+   "refused": 1986,
+   "control_operations": 891,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 2,
+   "seed": 19,
+   "ok": true,
+   "requests": 2418,
+   "refused": 1891,
+   "control_operations": 896,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 0,
+   "ok": true,
+   "requests": 4965,
+   "refused": 4233,
+   "control_operations": 1254,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 1,
+   "ok": true,
+   "requests": 4973,
+   "refused": 4184,
+   "control_operations": 1251,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 2,
+   "ok": true,
+   "requests": 5006,
+   "refused": 4149,
+   "control_operations": 1292,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 3,
+   "ok": true,
+   "requests": 5011,
+   "refused": 4180,
+   "control_operations": 1270,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 4,
+   "ok": true,
+   "requests": 4956,
+   "refused": 4182,
+   "control_operations": 1290,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 5,
+   "ok": true,
+   "requests": 5017,
+   "refused": 4318,
+   "control_operations": 1268,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 6,
+   "ok": true,
+   "requests": 4961,
+   "refused": 4256,
+   "control_operations": 1267,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 7,
+   "ok": true,
+   "requests": 5010,
+   "refused": 4393,
+   "control_operations": 1279,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 8,
+   "ok": true,
+   "requests": 5034,
+   "refused": 4191,
+   "control_operations": 1273,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 9,
+   "ok": true,
+   "requests": 5120,
+   "refused": 4321,
+   "control_operations": 1259,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 10,
+   "ok": true,
+   "requests": 5071,
+   "refused": 4384,
+   "control_operations": 1247,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 11,
+   "ok": true,
+   "requests": 4972,
+   "refused": 4254,
+   "control_operations": 1253,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 12,
+   "ok": true,
+   "requests": 5003,
+   "refused": 4249,
+   "control_operations": 1275,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 13,
+   "ok": true,
+   "requests": 5012,
+   "refused": 4266,
+   "control_operations": 1257,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 14,
+   "ok": true,
+   "requests": 4958,
+   "refused": 4265,
+   "control_operations": 1235,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 15,
+   "ok": true,
+   "requests": 4935,
+   "refused": 4201,
+   "control_operations": 1276,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 16,
+   "ok": true,
+   "requests": 5042,
+   "refused": 4454,
+   "control_operations": 1272,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 17,
+   "ok": true,
+   "requests": 5130,
+   "refused": 4302,
+   "control_operations": 1250,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 18,
+   "ok": true,
+   "requests": 5003,
+   "refused": 4272,
+   "control_operations": 1274,
+   "cycles": 1500
+  },
+  {
+   "regions": 4,
+   "ports": 4,
+   "seed": 19,
+   "ok": true,
+   "requests": 4960,
+   "refused": 4162,
+   "control_operations": 1264,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 0,
+   "ok": true,
+   "requests": 1236,
+   "refused": 822,
+   "control_operations": 571,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 1,
+   "ok": true,
+   "requests": 1213,
+   "refused": 773,
+   "control_operations": 548,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 2,
+   "ok": true,
+   "requests": 1174,
+   "refused": 769,
+   "control_operations": 597,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 3,
+   "ok": true,
+   "requests": 1225,
+   "refused": 841,
+   "control_operations": 566,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 4,
+   "ok": true,
+   "requests": 1185,
+   "refused": 697,
+   "control_operations": 589,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 5,
+   "ok": true,
+   "requests": 1158,
+   "refused": 743,
+   "control_operations": 561,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 6,
+   "ok": true,
+   "requests": 1194,
+   "refused": 697,
+   "control_operations": 564,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 7,
+   "ok": true,
+   "requests": 1260,
+   "refused": 880,
+   "control_operations": 563,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 8,
+   "ok": true,
+   "requests": 1183,
+   "refused": 852,
+   "control_operations": 539,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 9,
+   "ok": true,
+   "requests": 1246,
+   "refused": 793,
+   "control_operations": 551,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 10,
+   "ok": true,
+   "requests": 1223,
+   "refused": 776,
+   "control_operations": 586,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 11,
+   "ok": true,
+   "requests": 1244,
+   "refused": 812,
+   "control_operations": 550,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 12,
+   "ok": true,
+   "requests": 1235,
+   "refused": 807,
+   "control_operations": 558,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 13,
+   "ok": true,
+   "requests": 1270,
+   "refused": 880,
+   "control_operations": 568,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 14,
+   "ok": true,
+   "requests": 1214,
+   "refused": 791,
+   "control_operations": 524,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 15,
+   "ok": true,
+   "requests": 1241,
+   "refused": 812,
+   "control_operations": 556,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 16,
+   "ok": true,
+   "requests": 1203,
+   "refused": 697,
+   "control_operations": 589,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 17,
+   "ok": true,
+   "requests": 1212,
+   "refused": 815,
+   "control_operations": 546,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 18,
+   "ok": true,
+   "requests": 1166,
+   "refused": 836,
+   "control_operations": 543,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 1,
+   "seed": 19,
+   "ok": true,
+   "requests": 1295,
+   "refused": 910,
+   "control_operations": 574,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 0,
+   "ok": true,
+   "requests": 2421,
+   "refused": 1796,
+   "control_operations": 903,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 1,
+   "ok": true,
+   "requests": 2502,
+   "refused": 2003,
+   "control_operations": 896,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 2,
+   "ok": true,
+   "requests": 2546,
+   "refused": 1917,
+   "control_operations": 913,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 3,
+   "ok": true,
+   "requests": 2425,
+   "refused": 1941,
+   "control_operations": 925,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 4,
+   "ok": true,
+   "requests": 2469,
+   "refused": 1891,
+   "control_operations": 899,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 5,
+   "ok": true,
+   "requests": 2481,
+   "refused": 1879,
+   "control_operations": 923,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 6,
+   "ok": true,
+   "requests": 2450,
+   "refused": 2138,
+   "control_operations": 871,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 7,
+   "ok": true,
+   "requests": 2542,
+   "refused": 1928,
+   "control_operations": 894,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 8,
+   "ok": true,
+   "requests": 2558,
+   "refused": 1915,
+   "control_operations": 939,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 9,
+   "ok": true,
+   "requests": 2526,
+   "refused": 1917,
+   "control_operations": 934,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 10,
+   "ok": true,
+   "requests": 2456,
+   "refused": 1807,
+   "control_operations": 930,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 11,
+   "ok": true,
+   "requests": 2473,
+   "refused": 1879,
+   "control_operations": 924,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 12,
+   "ok": true,
+   "requests": 2449,
+   "refused": 1894,
+   "control_operations": 889,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 13,
+   "ok": true,
+   "requests": 2452,
+   "refused": 1831,
+   "control_operations": 886,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 14,
+   "ok": true,
+   "requests": 2458,
+   "refused": 1877,
+   "control_operations": 894,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 15,
+   "ok": true,
+   "requests": 2479,
+   "refused": 1956,
+   "control_operations": 900,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 16,
+   "ok": true,
+   "requests": 2433,
+   "refused": 1808,
+   "control_operations": 881,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 17,
+   "ok": true,
+   "requests": 2540,
+   "refused": 2047,
+   "control_operations": 914,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 18,
+   "ok": true,
+   "requests": 2504,
+   "refused": 1870,
+   "control_operations": 933,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 2,
+   "seed": 19,
+   "ok": true,
+   "requests": 2463,
+   "refused": 1891,
+   "control_operations": 875,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 0,
+   "ok": true,
+   "requests": 5026,
+   "refused": 4185,
+   "control_operations": 1280,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 1,
+   "ok": true,
+   "requests": 5073,
+   "refused": 4269,
+   "control_operations": 1258,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 2,
+   "ok": true,
+   "requests": 5078,
+   "refused": 4229,
+   "control_operations": 1257,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 3,
+   "ok": true,
+   "requests": 4942,
+   "refused": 4124,
+   "control_operations": 1277,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 4,
+   "ok": true,
+   "requests": 4994,
+   "refused": 4250,
+   "control_operations": 1265,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 5,
+   "ok": true,
+   "requests": 4941,
+   "refused": 4153,
+   "control_operations": 1274,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 6,
+   "ok": true,
+   "requests": 4957,
+   "refused": 4201,
+   "control_operations": 1291,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 7,
+   "ok": true,
+   "requests": 5133,
+   "refused": 4283,
+   "control_operations": 1261,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 8,
+   "ok": true,
+   "requests": 5010,
+   "refused": 4289,
+   "control_operations": 1263,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 9,
+   "ok": true,
+   "requests": 5014,
+   "refused": 4192,
+   "control_operations": 1246,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 10,
+   "ok": true,
+   "requests": 5015,
+   "refused": 4226,
+   "control_operations": 1286,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 11,
+   "ok": true,
+   "requests": 4875,
+   "refused": 4059,
+   "control_operations": 1282,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 12,
+   "ok": true,
+   "requests": 4900,
+   "refused": 4223,
+   "control_operations": 1245,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 13,
+   "ok": true,
+   "requests": 5064,
+   "refused": 4259,
+   "control_operations": 1275,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 14,
+   "ok": true,
+   "requests": 4979,
+   "refused": 4253,
+   "control_operations": 1266,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 15,
+   "ok": true,
+   "requests": 5066,
+   "refused": 4184,
+   "control_operations": 1268,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 16,
+   "ok": true,
+   "requests": 5082,
+   "refused": 4364,
+   "control_operations": 1269,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 17,
+   "ok": true,
+   "requests": 5015,
+   "refused": 4222,
+   "control_operations": 1273,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 18,
+   "ok": true,
+   "requests": 5033,
+   "refused": 4289,
+   "control_operations": 1278,
+   "cycles": 1500
+  },
+  {
+   "regions": 8,
+   "ports": 4,
+   "seed": 19,
+   "ok": true,
+   "requests": 5006,
+   "refused": 4205,
+   "control_operations": 1280,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 0,
+   "ok": true,
+   "requests": 1184,
+   "refused": 743,
+   "control_operations": 567,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 1,
+   "ok": true,
+   "requests": 1231,
+   "refused": 816,
+   "control_operations": 540,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 2,
+   "ok": true,
+   "requests": 1197,
+   "refused": 744,
+   "control_operations": 591,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 3,
+   "ok": true,
+   "requests": 1211,
+   "refused": 797,
+   "control_operations": 569,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 4,
+   "ok": true,
+   "requests": 1191,
+   "refused": 773,
+   "control_operations": 560,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 5,
+   "ok": true,
+   "requests": 1173,
+   "refused": 790,
+   "control_operations": 553,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 6,
+   "ok": true,
+   "requests": 1201,
+   "refused": 797,
+   "control_operations": 587,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 7,
+   "ok": true,
+   "requests": 1255,
+   "refused": 754,
+   "control_operations": 584,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 8,
+   "ok": true,
+   "requests": 1168,
+   "refused": 773,
+   "control_operations": 540,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 9,
+   "ok": true,
+   "requests": 1237,
+   "refused": 718,
+   "control_operations": 588,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 10,
+   "ok": true,
+   "requests": 1234,
+   "refused": 778,
+   "control_operations": 544,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 11,
+   "ok": true,
+   "requests": 1265,
+   "refused": 778,
+   "control_operations": 542,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 12,
+   "ok": true,
+   "requests": 1195,
+   "refused": 732,
+   "control_operations": 561,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 13,
+   "ok": true,
+   "requests": 1181,
+   "refused": 809,
+   "control_operations": 559,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 14,
+   "ok": true,
+   "requests": 1210,
+   "refused": 732,
+   "control_operations": 542,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 15,
+   "ok": true,
+   "requests": 1220,
+   "refused": 807,
+   "control_operations": 578,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 16,
+   "ok": true,
+   "requests": 1169,
+   "refused": 742,
+   "control_operations": 571,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 17,
+   "ok": true,
+   "requests": 1281,
+   "refused": 855,
+   "control_operations": 559,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 18,
+   "ok": true,
+   "requests": 1175,
+   "refused": 706,
+   "control_operations": 561,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 1,
+   "seed": 19,
+   "ok": true,
+   "requests": 1187,
+   "refused": 792,
+   "control_operations": 553,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 0,
+   "ok": true,
+   "requests": 2537,
+   "refused": 2178,
+   "control_operations": 935,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 1,
+   "ok": true,
+   "requests": 2500,
+   "refused": 1881,
+   "control_operations": 965,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 2,
+   "ok": true,
+   "requests": 2411,
+   "refused": 1791,
+   "control_operations": 883,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 3,
+   "ok": true,
+   "requests": 2453,
+   "refused": 1853,
+   "control_operations": 888,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 4,
+   "ok": true,
+   "requests": 2489,
+   "refused": 2058,
+   "control_operations": 916,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 5,
+   "ok": true,
+   "requests": 2475,
+   "refused": 1859,
+   "control_operations": 916,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 6,
+   "ok": true,
+   "requests": 2466,
+   "refused": 2006,
+   "control_operations": 932,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 7,
+   "ok": true,
+   "requests": 2466,
+   "refused": 1813,
+   "control_operations": 927,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 8,
+   "ok": true,
+   "requests": 2445,
+   "refused": 2024,
+   "control_operations": 903,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 9,
+   "ok": true,
+   "requests": 2487,
+   "refused": 1837,
+   "control_operations": 892,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 10,
+   "ok": true,
+   "requests": 2452,
+   "refused": 1792,
+   "control_operations": 956,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 11,
+   "ok": true,
+   "requests": 2467,
+   "refused": 1909,
+   "control_operations": 915,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 12,
+   "ok": true,
+   "requests": 2472,
+   "refused": 1860,
+   "control_operations": 914,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 13,
+   "ok": true,
+   "requests": 2503,
+   "refused": 1887,
+   "control_operations": 898,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 14,
+   "ok": true,
+   "requests": 2540,
+   "refused": 1918,
+   "control_operations": 927,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 15,
+   "ok": true,
+   "requests": 2389,
+   "refused": 1933,
+   "control_operations": 880,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 16,
+   "ok": true,
+   "requests": 2557,
+   "refused": 1970,
+   "control_operations": 874,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 17,
+   "ok": true,
+   "requests": 2549,
+   "refused": 1873,
+   "control_operations": 895,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 18,
+   "ok": true,
+   "requests": 2501,
+   "refused": 1860,
+   "control_operations": 923,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 2,
+   "seed": 19,
+   "ok": true,
+   "requests": 2404,
+   "refused": 1802,
+   "control_operations": 906,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 0,
+   "ok": true,
+   "requests": 5093,
+   "refused": 4299,
+   "control_operations": 1265,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 1,
+   "ok": true,
+   "requests": 5032,
+   "refused": 4255,
+   "control_operations": 1290,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 2,
+   "ok": true,
+   "requests": 5163,
+   "refused": 4304,
+   "control_operations": 1292,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 3,
+   "ok": true,
+   "requests": 5058,
+   "refused": 4227,
+   "control_operations": 1265,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 4,
+   "ok": true,
+   "requests": 5067,
+   "refused": 4219,
+   "control_operations": 1268,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 5,
+   "ok": true,
+   "requests": 5111,
+   "refused": 4465,
+   "control_operations": 1269,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 6,
+   "ok": true,
+   "requests": 4934,
+   "refused": 4225,
+   "control_operations": 1257,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 7,
+   "ok": true,
+   "requests": 5079,
+   "refused": 4271,
+   "control_operations": 1280,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 8,
+   "ok": true,
+   "requests": 5096,
+   "refused": 4292,
+   "control_operations": 1274,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 9,
+   "ok": true,
+   "requests": 4982,
+   "refused": 4131,
+   "control_operations": 1262,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 10,
+   "ok": true,
+   "requests": 5075,
+   "refused": 4219,
+   "control_operations": 1274,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 11,
+   "ok": true,
+   "requests": 4951,
+   "refused": 4137,
+   "control_operations": 1243,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 12,
+   "ok": true,
+   "requests": 4950,
+   "refused": 4182,
+   "control_operations": 1270,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 13,
+   "ok": true,
+   "requests": 5015,
+   "refused": 4275,
+   "control_operations": 1272,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 14,
+   "ok": true,
+   "requests": 5052,
+   "refused": 4233,
+   "control_operations": 1285,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 15,
+   "ok": true,
+   "requests": 5114,
+   "refused": 4284,
+   "control_operations": 1264,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 16,
+   "ok": true,
+   "requests": 5071,
+   "refused": 4341,
+   "control_operations": 1259,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 17,
+   "ok": true,
+   "requests": 5018,
+   "refused": 4274,
+   "control_operations": 1273,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 18,
+   "ok": true,
+   "requests": 5031,
+   "refused": 4218,
+   "control_operations": 1270,
+   "cycles": 1500
+  },
+  {
+   "regions": 16,
+   "ports": 4,
+   "seed": 19,
+   "ok": true,
+   "requests": 5110,
+   "refused": 4312,
+   "control_operations": 1283,
+   "cycles": 1500
+  }
+ ]
+}

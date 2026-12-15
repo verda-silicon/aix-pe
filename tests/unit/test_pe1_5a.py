@@ -67,8 +67,16 @@ def test_the_matrix_lists_every_assumption_of_the_files_it_names():
 
 
 def test_the_rtl_is_that_of_the_closure_tag():
-    r = subprocess.run(["git", "diff", "--quiet", "pe1_4-closure", "--", "rtl"], cwd=ROOT)
-    assert r.returncode == 0, "rtl/ differs from the tag pe1_4-closure: stage a is verification only"
+    """Stage a was verification only: its results are results on the RTL of the tag. Stage d (docs/65) changes RTL, and this test says exactly where: every
+    file of the tag is byte-identical except the three below, whose stage-d parameters default to the behaviour of the tag (results/pe1_5d/off.json), and the
+    stage-d modules are new files."""
+    changed = subprocess.run(["git", "diff", "--name-only", "pe1_4-closure", "--", "rtl"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "rtl"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    at_tag = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "pe1_4-closure", "--", "rtl"], cwd=ROOT, capture_output=True, text=True).stdout.split())
+    stage_d = {"rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_front.v", "rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_dma_out_guard_b.v"}
+    assert {f for f in changed if f in at_tag} == {"rtl/dma/l0_dma_in.v", "rtl/matrix_subsystem_top.sv", "rtl/files.f"}
+    assert {f for f in set(changed) | set(new) if f not in at_tag} == stage_d
+    assert not stage_d & at_tag
 
 
 def test_the_record_is_consistent():

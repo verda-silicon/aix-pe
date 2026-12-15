@@ -57,8 +57,9 @@ def test_the_scheduling_model_needs_no_trace_and_the_closure_models_are_unchange
     assert r["finished"] and r["total_cycles"] > 0 and not r["scope"]
     src = open(os.path.join(ROOT, "model", "cycle", "sched.py")).read()
     assert "read_trace" not in src and "tr[" not in src and ".dtx" not in src                      # no timeline of a run is read
-    d = subprocess.run(["git", "diff", "--quiet", "pe1_4-closure", "--", "model/cycle/l1cyc.py", "model/cycle/trace.py", "rtl", "legacy", "provenance"], cwd=ROOT)
-    assert d.returncode == 0, "l1cyc.py, trace.py, rtl/ or the imported files differ from the tag pe1_4-closure"
+    # rtl/ was in this list until stage d (docs/65), which changes RTL; what changed there is pinned by tests/unit/test_pe1_5a.py
+    d = subprocess.run(["git", "diff", "--quiet", "pe1_4-closure", "--", "model/cycle/l1cyc.py", "model/cycle/trace.py", "legacy", "provenance"], cwd=ROOT)
+    assert d.returncode == 0, "l1cyc.py, trace.py or the imported files differ from the tag pe1_4-closure"
 
 
 def test_one_configuration_interface():

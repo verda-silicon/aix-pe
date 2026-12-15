@@ -75,6 +75,14 @@ rtl:
   DMAC:     {type: int, choices: [0, 1], default: 0, doc: "DMA contract: 0 versions 1 / 2; 1 version 3 (docs/39): the DMA-IN source controller, the read-out guard and the link controller (needs L1 = 1, L1CV = 2, DMAO = 1)"}
   DIDQ:     {type: int, min: 1, max: 16, default: 4, doc: "version 3, DMA-IN: descriptors accepted and not reported, at most"}
   DIOQ:     {type: int, min: 1, max: 16, default: 1, doc: "version 3, DMA-IN: descriptors issued to the L1 and not written completely, at most (1: one at a time; more: pipelined request generation)"}
+# PE-1.5 stage d (docs/60, docs/61; EXPERIMENTAL, nothing selected). Optional parameters of the top, kept apart from `rtl`: a configuration or a workload
+# that does not name them is the subsystem without the mechanisms, and its records, names and digests are what they were before these existed.
+rtl_pe1_5d:
+  L1CFGV:   {type: int, choices: [0, 1], default: 0, doc: "1: validated configuration (mechanism M1): a window reaches an L1 port only as a valid update; no clipping; no opening without one (needs L1CV = 2)"}
+  L1OWN:    {type: int, choices: [0, 1], default: 0, doc: "1: region ownership (docs/60): tokens, region control channels, DENIED; the read-out engine and guard are the variants B (needs L1CV = 2, DMAC = 1)"}
+  L1OWNR:   {type: int, min: 1, max: 64, default: 8, doc: "entries of the region table (an entry is an arena); 8 is the working value of stage d, not a decision"}
+  L1OWNGW:  {type: int, min: 1, max: 8, default: 4, doc: "generation width of a token; 4 is the working value of stage d, not a decision"}
+  DOBYP:    {type: int, choices: [0, 1], default: 0, doc: "variant B read-out engine: 1 a descriptor authorized while the read stage is free starts in that cycle"}
 architecture:
   target_clock_ghz:        {type: number}
   l1_capacity_bytes:       {type: int}

@@ -16,6 +16,8 @@ rtl/dma/l0_dma.v
 rtl/dma/l0_dma_out.v
 rtl/dma/l0_dma_in.v
 rtl/dma/l0_dma_out_guard.v
+rtl/dma/l0_dma_out_b.v
+rtl/dma/l0_dma_out_guard_b.v
 rtl/dma/dma_link.v
 rtl/dma/l0_ingress.v
 rtl/dma/l0_ingress_sel.v
@@ -28,6 +30,9 @@ rtl/l1/l1_rd.v
 rtl/l1/l1_rd_lb.v
 rtl/l1/l1_wr_ll.v
 rtl/l1/l1_guard.v
+rtl/l1/l1_front.v
+rtl/l1/l1_cfg.v
+rtl/l1/l1_own.v
 rtl/l1/l1_wr.v
 rtl/l1/l1_xbar.v
 rtl/l1/l1_arb4.v

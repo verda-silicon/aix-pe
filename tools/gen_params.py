@@ -14,6 +14,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SCHEMA = yaml.safe_load(open(os.path.join(ROOT, "config", "schema.yaml")))
 
 
+D5 = SCHEMA["rtl_pe1_5d"]      # PE-1.5 stage d: optional parameters outside `rtl` (see the schema)
+
+
 def _log2(x):
     return max(1, math.ceil(math.log2(x)))
 
@@ -24,7 +27,7 @@ def validate(cfg, name="configuration"):
     for k, s in SCHEMA["rtl"].items():      # optional parameters (added after PE-0): absent = the default, so that the historical files stay as they are
         if "default" in s:
             rtl.setdefault(k, s["default"])
-    missing, unknown = sorted(set(SCHEMA["rtl"]) - set(rtl)), sorted(set(rtl) - set(SCHEMA["rtl"]))
+    missing, unknown = sorted(set(SCHEMA["rtl"]) - set(rtl)), sorted(set(rtl) - set(SCHEMA["rtl"]) - set(D5))
     assert not missing and not unknown, f"{name}: rtl parameters missing {missing}, unknown {unknown}"
     for k, s in SCHEMA["rtl"].items():
         v = rtl[k]
@@ -33,6 +36,12 @@ def validate(cfg, name="configuration"):
         assert "max" not in s or v <= s["max"], f"{name}: {k} = {v} above {s['max']}"
         assert "choices" not in s or v in s["choices"], f"{name}: {k} = {v} not in {s['choices']}"
         assert not s.get("even") or v % 2 == 0, f"{name}: {k} must be even"
+    for k, s in D5.items():                 # PE-1.5 stage d: optional and NOT filled in (a configuration without them stays as it is); generics() gives the defaults
+        if k in rtl:
+            v = rtl[k]
+            assert isinstance(v, int) and not isinstance(v, bool) and ("min" not in s or v >= s["min"]) and ("max" not in s or v <= s["max"]) and ("choices" not in s or v in s["choices"]), f"{name}: {k} = {v!r} not allowed"
+    assert not (rtl.get("L1CFGV") or rtl.get("L1OWN")) or (rtl["L1"] and rtl["L1CV"] == 2), f"{name}: L1CFGV and L1OWN need the L1 with L1CV = 2"
+    assert not rtl.get("L1OWN") or (rtl["DMAC"] and rtl["L1NP"] >= 2), f"{name}: L1OWN = 1 needs DMAC = 1 and a second L1 port (the manager)"
     for k, v in (cfg.get("architecture") or {}).items():
         assert k in SCHEMA["architecture"], f"{name}: unknown architecture parameter {k}"
         t = SCHEMA["architecture"][k]["type"]
@@ -90,6 +99,8 @@ def load(path):
 def generics(cfg):
     """the parameters of matrix_subsystem_top, with the widths derived as aix-arch tb/p51.py derives them"""
     g = dict(cfg["rtl"])
+    for k, s in D5.items():
+        g.setdefault(k, s["default"])
     g.update(RW=_log2(g["R"]) + 1, CW=_log2(g["C"]) + 1, KW=_log2(g["KMAX"]) + 1, FW=_log2(g["F"] + 1), TW=10)
     return g
 
@@ -103,7 +114,7 @@ def bench_generics(cfg):
     nc = g.pop("NC"); g.pop("TW")
     for k in ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ"):      # PE-1.3: not parameters of the imported bench
         g.pop(k, None)
-    for k in [k for k in g if k == "L1" or k.startswith("L1")] + ["DMAC", "DIDQ", "DIOQ"]:      # PE-1.4 and its closure: not parameters of the imported bench
+    for k in [k for k in g if k == "L1" or k.startswith("L1")] + ["DMAC", "DIDQ", "DIOQ", "DOBYP"]:      # PE-1.4 and its closure: not parameters of the imported bench
         g.pop(k, None)
     g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)

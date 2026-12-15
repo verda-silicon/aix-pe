@@ -124,7 +124,7 @@ class Own:
         served = None
         for i in range(self.NP):                 # at most one control operation per cycle in the whole L1 (CT-2)
             p = (self.rr + i) % self.NP
-            if p in ctl:
+            if p in ctl and self.open[p]:        # the control channel of a port that is not open is not served
                 served = p; break
         for p in ctl:
             out["ctl"][p] = None

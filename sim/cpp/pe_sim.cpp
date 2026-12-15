@@ -56,6 +56,7 @@ constexpr int L0NWL = (C * 4 + L0WB - 1) / L0WB, L0NWC = 2 + ((DMA != 0) ? 1 : 0
 constexpr int BGX = (L0NWC - 1) * L0NWL, DMX = L0NWL, DCW = clog2c(L0NWL + 1), GVX = L0NWL * ((DMA != 0) ? 2 : 1);
 constexpr int GVW = clog2c(((L0NL > L0NWL) ? L0NL : L0NWL) + 1), IGW = clog2c(INGNI + 1);
 constexpr int RSW = 8, RNBW = clog2c(C * 4 + 1), WBITS = L0WB * 8, NWORDS = L0NB * L0DEPTH;
+constexpr int OWRW = (L1OWNR > 1) ? clog2c(L1OWNR) : 1, OWTK = OWRW + L1OWNGW, OWPW = (L1NP > 1) ? clog2c(L1NP) : 1, OWAW = ((((ll)L1NB * L1DEPTH) > 1) ? clog2c((ll)L1NB * L1DEPTH) : 1) + 1;      // PE-1.5d: token and region control widths
 constexpr int XOW = clog2c(DONO + 1), XLBW = clog2c(L0WB + 1);      // the widths of an egress count and of a count of valid last bytes (the xs_* pins of the capacity experiments)
 constexpr int L0NRC = NP + ((GVU != 0) ? 1 : 0), L0NCL = L0NRC + ((DMAO != 0) ? 1 : 0);      // PE-1.3: read clients of the extended interconnect (readers, vector client, read-out engine)
 }
@@ -71,6 +72,8 @@ struct In {
   bool dt_valid = false; int dt_base = 0, dt_words = 0, dt_glg = 0, dt_g0 = 0;
   bool it_valid = false; int it_l1 = 0, it_id = 0;      // PE-1.4 closure, contract version 3 (DMAC = 1): the direction-0 descriptor, whole (the L0 fields are dt_*); the harness issues no L1 read request
   // PE-1.4 closure, capacity experiments (option l1cap; docs/44): the system-side agent on L1 port 1 (the xs_* pins): refill writes and drain reads
+  // PE-1.5d (L1OWN = 1): tokens of the descriptors and of the system side's requests, the seal flag of a read-out, one region control operation of port 1
+  int it_tok = 0, ot_tok = 0, xw_tok = 0, xr_tok = 0; bool ot_seal = false, rc_valid = false; int rc_op = 0, rc_ent = 0, rc_lo = 0, rc_hi = 0, rc_wr = 0, rc_rdm = 0, rc_gen = 0, rc_rg = -1;
   bool xw_valid = false, xr_valid = false; long long xw_addr = 0, xr_addr = 0; int xw_words = 0, xr_words = 0, xw_id = 0, xw_epoch = 0, xe_count = 0, xe_base = -1;
   int ds_count = 0, ds_base = 0, ig_count = 0, ig_base = 0;
   bool gt_valid = false, gt_crit = false; int gt_op = 0, gt_base[3] = {}, gt_words = 0, gt_glg[3] = {}, gt_g0[3] = {};
@@ -106,7 +109,7 @@ struct Bench {
   int o_lkmode = 1, o_lkpw = 4, o_lkper = 64, o_lkon = 16, o_lkburst = 4, o_lkuq = 64, o_lkcl = 0, o_lkover = 0;
   string outpfx;
   // ---------------- DMA schedule
-  struct DO { int kind, blk, slot, base, words, pre, glg, g0, init, off, pay, rem = 0, elig = -1, push = -1, first = -1, wait = 0, lim = 0; long long l1p = -1; int sys = -1; };      // l1p, sys: capacity experiments: the L1 address of the source and the refill it waits for
+  struct DO { int kind, blk, slot, base, words, pre, glg, g0, init, off, pay, rem = 0, elig = -1, push = -1, first = -1, wait = 0, lim = 0; long long l1p = -1; int sys = -1; int rg = -1; };      // l1p, sys: capacity experiments: the L1 address of the source and the refill it waits for
   vector<DO> dob; int ndo = 0, dpush = 0, dcur = 0, dsp = 0, dend = 0, dwtot = 0; ll dcredit = 0; bool dt_prev = false;
   std::deque<int> v3_out_ids; int v3_out_n = 0, v3_in_n = 0;      // contract version 3: identifiers of the accepted read-out descriptors whose outcome is owed; outcomes seen
   vector<Word> ddw; std::unordered_map<int, Word> dexp;
@@ -175,7 +178,7 @@ struct Bench {
 
   // ---------------- PE-1.3: bidirectional DMA (docs/25, docs/26). C++ harness only: read-out descriptors of the workload's `egress` list, the behavioural L1 model on
   // both links (option l1on), statistics of the read arbitration and of the read-out path; printed as BD lines, not counters of the reference bench
-  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile, pre_vop; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; vector<int> asys; };      // asys: capacity experiments: the drains that free its destination
+  struct EO { int id, base, words, last, glg, g0, l1, pre_tile, pre_dma, at, hold_tile, pre_vop; int elig = -1, acc = -1, gr0 = -1, sr = -1, tk0 = -1, tk1 = -1, cm = -1, done = -1, taken = 0, committed = 0; vector<int> asys; int rg = -1, seal = 0; };      // asys: capacity experiments: the drains that free its destination
   vector<EO> eob; int neo = 0, epush = 0, esr = 0, etk = 0, ecm = 0, edone = 0; vector<vector<int>> hold_eg;      // hold_eg[tile]: the read-out descriptors that must be released before the tile starts
   int o_l1on = 0, o_egrel = 0, o_l1src = 0, o_rpm = 0, o_rpgc = 1, o_rpgi = 3, o_rpd = 2;
   std::unordered_map<int, int> eg_src; std::map<int, int> l1exp; std::deque<int> eg_tkc; FILE *fbc = nullptr, *fbx = nullptr;
@@ -187,7 +190,7 @@ struct Bench {
   void bd_observe(); void bd_drive(); void bd_finish();
   // ---- PE-1.4 closure, capacity experiments: the system-side agent on L1 port 1 (docs/44). An operation is a refill (a write of operand words that a DMA-IN
   // transfer reads afterwards) or a drain (a read of the words a read-out descriptor wrote). Regions are reused: an operation waits for what frees its region.
-  struct SO { int id = 0, kind = 0; long long addr = 0, virt = -1; int words = 0, off = 0, eg = -1, dma = -1; vector<int> adma, aops; int aeg = -1; int at = 0, acc = -1, done = -1, sent = 0, got = 0; vector<Word> data; };
+  struct SO { int id = 0, kind = 0; long long addr = 0, virt = -1; int words = 0, off = 0, eg = -1, dma = -1; vector<int> adma, aops; int aeg = -1; int at = 0, acc = -1, done = -1, sent = 0, got = 0; vector<Word> data; int rg = -1; };
   vector<SO> sob; vector<int> sw_list, sr_list; int sw_acc = 0, sw_str = 0, sw_ack = 0, sr_acc = 0, sr_str = 0; bool sys_on = false; int o_xsw = 4, o_xson = 0, o_xsper = 0, o_xswmax = 2, o_xsrmax = 2;
   ll xs_wwords = 0, xs_rwords = 0, xs_live_max = 0, xs_live_sum = 0, xs_mis = 0, xs_dm_wait = 0, xs_eg_wait = 0, xs_full_wait = 0, xs_live_cyc = 0; int xs_last = -1;
   bool xs_avail(int c) const { return o_xsper == 0 || (c % o_xsper) < o_xson; }
@@ -197,7 +200,22 @@ struct Bench {
     if (o.aeg >= 0 && eob[o.aeg].done < 0) return false;
     return cyc >= o.at;
   }
-  bool sys_all_done() const { if (!sys_on) return true; for (auto& o : sob) if (o.done < 0) return false; return true; }
+  bool sys_all_done() const { if (!sys_on) return true; for (auto& o : sob) if (o.done < 0) return false; for (auto& r : rgs) if (own_on && r.st != 3) return false; return true; }
+  // ---- PE-1.5d: region ownership (docs/60). The system side (port 1) is the manager: it acquires an arena generation before its first write, seals its own refills,
+  // and releases a generation when its last reader is done. A result arena is sealed by the PE's last read-out of the generation (the seal flag). Software keeps the
+  // tokens: the generation an ACQUIRE reports. An ACQUIRE refused INUSE or OVERLAP (the entry is still retiring) is tried again; every other refusal is an error.
+  struct RG { int entry = 0, lo = 0, hi = 0, writer = 0, rdm = 0, after = -1; vector<int> wops, rdma, rops, egs; int st = 0, gen = 0, want = -1, acq = -1, sealed = -1, rel_want = -1, rel = -1; };      // st: 0 not acquired, 1 WRITING, 2 SEALED, 3 released
+  vector<RG> rgs; bool own_on = false; int oc_n = 0;
+  ll own_ops = 0, own_acq_retry = 0, own_seal_retry = 0, own_ctl_wait = 0, own_w_refill = 0, own_w_drain = 0, own_w_dma = 0, own_w_readout = 0, own_acq_lat = 0, own_rel_lat = 0, own_used_max = 0, own_seal_pe = 0, own_await = 0, own_retire_cyc = 0;
+  int tok(int g) const { return (g < 0) ? 0 : (rgs[g].entry | (rgs[g].gen << OWRW)); }
+  bool own_st(int g, int st) const { return !own_on || g < 0 || rgs[g].st == st; }
+  bool rg_readers_done(const RG& r) const {
+    for (int d : r.rdma) if (dcur <= d) return false;
+    for (int x : r.rops) if (sob[x].done < 0) return false;
+    return true;
+  }
+  bool rg_written(const RG& r) const { for (int x : r.wops) if (sob[x].done < 0) return false; return true; }
+  void own_step();
   void sys_step();
 
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
@@ -235,6 +253,7 @@ struct Bench {
     t->wd_valid = i.wd_valid;
     for (int p = 0; p < 2; p++) { S(t->wd_base, p * L0AWD, L0AWD, i.wd_base[p]); S(t->wd_stride, p * RSW, RSW, i.wd_stride[p]); S(t->wd_nbytes, p * RNBW, RNBW, i.wd_nbytes[p]); }
     t->dt_valid = i.dt_valid; t->dt_base = i.dt_base; t->dt_words = i.dt_words; t->dt_glg = i.dt_glg; t->dt_g0 = i.dt_g0;
+    t->it_tok = i.it_tok; t->ot_tok = i.ot_tok; t->ot_seal = i.ot_seal;
     t->it_valid = i.it_valid; t->it_base = i.dt_base; t->it_words = i.dt_words; t->it_last = 0; t->it_glg = i.dt_glg; t->it_g0 = i.dt_g0; t->it_l1 = i.it_l1; t->it_id = i.it_id;
     t->l1_rst_n = i.rst_n;      // the workload harness resets the PE and the L1 together; the two resets apart are exercised by the protocol benches
     t->ds_count = i.ds_count;
@@ -249,6 +268,8 @@ struct Bench {
       S(t->xs_wq_valid, 0, 1, i.xw_valid); S(t->xs_wq_addr, 0, 32, (uint64_t)i.xw_addr); S(t->xs_wq_words, 0, 16, i.xw_words); S(t->xs_wq_last, 0, XLBW, 0); S(t->xs_wq_id, 0, 8, i.xw_id); S(t->xs_wq_epoch, 0, 2, i.xw_epoch);
       S(t->xs_rq_valid, 0, 1, i.xr_valid); S(t->xs_rq_addr, 0, 32, (uint64_t)i.xr_addr); S(t->xs_rq_words, 0, 16, i.xr_words); S(t->xs_rq_last, 0, XLBW, 0);
       S(t->xs_eg_count, 0, XOW, i.xe_count); S(t->xs_ig_take, 0, IGW, 0);
+      S(t->xs_wq_tok, 0, OWTK, i.xw_tok); S(t->xs_rq_tok, 0, OWTK, i.xr_tok); S(t->xs_rc_valid, 0, 1, i.rc_valid); S(t->xs_rc_op, 0, 2, i.rc_op); S(t->xs_rc_ent, 0, OWRW, i.rc_ent); S(t->xs_rc_lo, 0, OWAW, i.rc_lo); S(t->xs_rc_hi, 0, OWAW, i.rc_hi);
+      S(t->xs_rc_wr, 0, OWPW, i.rc_wr); S(t->xs_rc_rdm, 0, L1NP, i.rc_rdm); S(t->xs_rc_gen, 0, L1OWNGW, i.rc_gen);
       for (int x = 0; x < DONO; x++) setw(t->xs_eg_data, x * WBITS, L0WB, (x < i.xe_count && i.xe_base >= 0 && i.xe_base + x < dwtot) ? ddw[i.xe_base + x] : Word());
     }
     for (int l = 0; l < L0NWL; l++) {
@@ -601,6 +622,12 @@ void Bench::bd_observe() {
   }
   if (DMAC != 0 && t->oc_valid) {      // contract version 3: one outcome per accepted read-out descriptor, in order, status OK
     if (v3_out_ids.empty() || v3_out_ids.front() != (int)t->oc_id || t->oc_status != 0) err("cycle %d: outcome of a read-out descriptor (identifier %d, status %d) not as expected", cyc, (int)t->oc_id, (int)t->oc_status);
+    if (own_on && oc_n < neo) {      // PE-1.5d: outcomes come in acceptance order; the last read-out of a result arena generation seals it
+      EO& e = eob[oc_n];
+      if (e.seal) { if (!t->oc_sealed) err("cycle %d: read-out descriptor %d ended without sealing its region", cyc, e.id); else if (e.rg >= 0) { rgs[e.rg].st = 2; rgs[e.rg].sealed = cyc; own_seal_pe++; } }
+      else if (t->oc_sealed) err("cycle %d: read-out descriptor %d sealed a region without the flag", cyc, e.id);
+    }
+    oc_n++;
     if (!v3_out_ids.empty()) v3_out_ids.pop_front(); v3_out_n++; }
   if (t->od_done) {
     while (edone < neo && eob[edone].done >= 0) edone++;
@@ -635,6 +662,8 @@ void Bench::bd_drive() {
       EO& e = eob[nxt_e];
       bool elig = (e.pre_tile < 0 || complete[e.pre_tile]) && (e.pre_dma < 0 || dcur > e.pre_dma) && (e.pre_vop < 0 || gcur > e.pre_vop) && cyc >= e.at;
       if (elig && sys_on) for (int x : e.asys) if (sob[x].done < 0) { elig = false; xs_eg_wait++; break; }      // its destination still holds words nobody has taken
+      if (elig && !own_st(e.rg, 1)) { elig = false; own_w_readout++; }                                          // PE-1.5d: its result arena is not acquired yet
+      if (elig) { nx.ot_tok = tok(own_on ? e.rg : -1); nx.ot_seal = own_on && e.seal; }
       if (elig) { if (e.elig < 0) e.elig = cyc; nx.ot_valid = true; nx.ot_base = e.base & ((1 << L0AWD) - 1); nx.ot_words = e.words; nx.ot_last = e.last; nx.ot_glg = e.glg; nx.ot_g0 = e.g0; nx.ot_l1 = e.l1; nx.ot_id = e.id & 255; }
     }
   }
@@ -646,7 +675,7 @@ void Bench::sys_step() {
   // ---- what happened in the cycle that ends
   if (cur.xw_valid && G(t->xs_wq_ready, 0, 1)) {
     SO& o = sob[sw_list[sw_acc]];
-    if (G(t->xs_wq_err, 0, 1)) err("cycle %d: refill %d was refused by the L1 (code %d)", cyc, o.id, (int)G(t->xs_wq_code, 0, 3)); else o.acc = cyc;
+    if (G(t->xs_wq_err, 0, 1)) err("cycle %d: refill %d was refused by the L1 (code %d, ownership code %d)", cyc, o.id, (int)G(t->xs_wq_code, 0, 3), (int)G(t->xs_wq_code4, 0, 4)); else o.acc = cyc;
     sw_acc++;
   }
   { int tk = (int)G(t->xs_eg_take, 0, XOW);
@@ -658,7 +687,7 @@ void Bench::sys_step() {
   }
   if (cur.xr_valid && G(t->xs_rq_ready, 0, 1)) {
     SO& o = sob[sr_list[sr_acc]];
-    if (G(t->xs_rq_err, 0, 1)) err("cycle %d: drain %d was refused by the L1 (code %d)", cyc, o.id, (int)G(t->xs_rq_code, 0, 3)); else o.acc = cyc;
+    if (G(t->xs_rq_err, 0, 1)) err("cycle %d: drain %d was refused by the L1 (code %d, ownership code %d)", cyc, o.id, (int)G(t->xs_rq_code, 0, 3), (int)G(t->xs_rq_code4, 0, 4)); else o.acc = cyc;
     sr_acc++;
   }
   // ---- the read stream of this cycle: take what is offered, at the width and pattern of the external interface; the words are those the read-out wrote
@@ -681,21 +710,56 @@ void Bench::sys_step() {
     if (live > xs_live_max) xs_live_max = live; xs_live_sum += live; xs_live_cyc++; }
   // ---- the next cycle
   bool open = G(t->l1_open, 1, 1);
-  if (cur.xw_valid && !G(t->xs_wq_ready, 0, 1)) { nx.xw_valid = true; nx.xw_addr = cur.xw_addr; nx.xw_words = cur.xw_words; nx.xw_id = cur.xw_id; nx.xw_epoch = cur.xw_epoch; }
+  if (cur.xw_valid && !G(t->xs_wq_ready, 0, 1)) { nx.xw_valid = true; nx.xw_addr = cur.xw_addr; nx.xw_words = cur.xw_words; nx.xw_id = cur.xw_id; nx.xw_epoch = cur.xw_epoch; nx.xw_tok = cur.xw_tok; }
   else if (open && sw_acc < (int)sw_list.size() && sw_acc - sw_ack < o_xswmax) {
     SO& o = sob[sw_list[sw_acc]];
-    if (sys_ready(o)) { nx.xw_valid = true; nx.xw_addr = o.addr; nx.xw_words = o.words; nx.xw_id = o.id & 255; nx.xw_epoch = (int)G(t->xs_epoch, 0, 2); }
+    if (sys_ready(o) && !own_st(o.rg, 1)) own_w_refill++;      // PE-1.5d: its arena is not acquired yet
+    else if (sys_ready(o)) { nx.xw_valid = true; nx.xw_addr = o.addr; nx.xw_words = o.words; nx.xw_id = o.id & 255; nx.xw_epoch = (int)G(t->xs_epoch, 0, 2); nx.xw_tok = tok(own_on ? o.rg : -1); }
     else if (!o.adma.empty() || !o.aops.empty()) xs_full_wait++;      // the region it would overwrite is not free: the operand ring is full
   }
-  if (cur.xr_valid && !G(t->xs_rq_ready, 0, 1)) { nx.xr_valid = true; nx.xr_addr = cur.xr_addr; nx.xr_words = cur.xr_words; }
+  if (cur.xr_valid && !G(t->xs_rq_ready, 0, 1)) { nx.xr_valid = true; nx.xr_addr = cur.xr_addr; nx.xr_words = cur.xr_words; nx.xr_tok = cur.xr_tok; }
   else if (open && sr_acc < (int)sr_list.size() && sr_acc - sr_str < o_xsrmax) {
     SO& o = sob[sr_list[sr_acc]];
-    if (sys_ready(o)) { nx.xr_valid = true; nx.xr_addr = o.addr; nx.xr_words = o.words; }
+    if (sys_ready(o) && !own_st(o.rg, 2)) own_w_drain++;       // PE-1.5d: its arena is not sealed yet
+    else if (sys_ready(o)) { nx.xr_valid = true; nx.xr_addr = o.addr; nx.xr_words = o.words; nx.xr_tok = tok(own_on ? o.rg : -1); }
   }
+  own_step();
   if (sw_str < sw_acc && xs_avail(cyc + 1)) {      // words of the oldest accepted refill that is not completely sent
     SO& o = sob[sw_list[sw_str]]; int rem = o.words - o.sent, w = o_xsw < DONO ? o_xsw : DONO;
     nx.xe_count = rem < w ? rem : w; nx.xe_base = o.off + o.sent;
   }
+}
+
+// PE-1.5d: the region control operations of the system side, one at a time on the control channel of port 1 (docs/60 section 5)
+void Bench::own_step() {
+  nx.rc_valid = false;
+  if (!own_on) return;
+  { int u = (int)t->own_used; if (u > own_used_max) own_used_max = u; }
+  for (int n = 0; n < L1OWNR; n++) if (G(t->own_state, n * 2, 2) == 3) own_retire_cyc++;
+  own_await += t->do_await;
+  if (t->own_ovf || t->og_mismatch) err("cycle %d: a sticky fault of the ownership logic (count overflow %d, guard mismatch %d)", cyc, (int)t->own_ovf, (int)t->og_mismatch);
+  if (cur.rc_valid && !G(t->xs_rc_ready, 0, 1)) { nx.rc_valid = true; nx.rc_op = cur.rc_op; nx.rc_ent = cur.rc_ent; nx.rc_lo = cur.rc_lo; nx.rc_hi = cur.rc_hi; nx.rc_wr = cur.rc_wr; nx.rc_rdm = cur.rc_rdm; nx.rc_gen = cur.rc_gen; nx.rc_rg = cur.rc_rg; own_ctl_wait++; return; }
+  if (cur.rc_valid) {
+    RG& r = rgs[cur.rc_rg]; int code = (int)G(t->xs_rc_code, 0, 4); bool e = G(t->xs_rc_err, 0, 1);
+    own_ops++;
+    if (cur.rc_op == 0) {
+      if (!e) { r.st = 1; r.gen = (int)G(t->xs_rc_gout, 0, L1OWNGW); r.acq = cyc; own_acq_lat += cyc - r.want; }
+      else if (code == 12 || code == 14) own_acq_retry++;
+      else err("cycle %d: ACQUIRE of entry %d [%d, %d) refused with code %d", cyc, r.entry, r.lo, r.hi, code);
+    } else if (cur.rc_op == 1) {
+      if (!e) { r.st = 2; r.sealed = cyc; } else if (code == 13) own_seal_retry++; else err("cycle %d: SEAL of entry %d refused with code %d", cyc, r.entry, code);
+    } else if (cur.rc_op == 2) {
+      if (!e) { r.st = 3; r.rel = cyc; own_rel_lat += cyc - r.rel_want; } else err("cycle %d: RELEASE of entry %d refused with code %d", cyc, r.entry, code);
+    }
+  }
+  if (!G(t->l1_open, 1, 1)) return;
+  // the next operation: a release first (it frees an entry), then a seal (it lets a reader start), then an acquisition
+  for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
+    if (r.st == 2 && rg_readers_done(r)) { if (r.rel_want < 0) r.rel_want = cyc; nx.rc_valid = true; nx.rc_op = 2; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
+  for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
+    if (r.st == 1 && r.writer != 0 && rg_written(r)) { nx.rc_valid = true; nx.rc_op = 1; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
+  for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
+    if (r.st == 0 && (r.after < 0 || rgs[r.after].st == 3)) { if (r.want < 0) r.want = cyc; nx.rc_valid = true; nx.rc_op = 0; nx.rc_ent = r.entry; nx.rc_lo = r.lo; nx.rc_hi = r.hi; nx.rc_wr = r.writer; nx.rc_rdm = r.rdm; nx.rc_gen = 0; nx.rc_rg = (int)g; return; } }
 }
 
 void Bench::bd_finish() {
@@ -722,6 +786,12 @@ void Bench::bd_finish() {
       int nd = 0; for (auto& o : sob) nd += (o.done >= 0);
       std::printf("L1S xs_operations %zu\nL1S xs_operations_done %d\nL1S xs_words_written %lld\nL1S xs_words_read %lld\nL1S xs_live_words_max %lld\nL1S xs_live_words_mean_x1000 %lld\nL1S xs_drain_bytes_wrong %lld\n", sob.size(), nd, xs_wwords, xs_rwords,
                   xs_live_max, xs_live_cyc ? xs_live_sum * 1000 / xs_live_cyc : 0, xs_mis);
+      if (own_on) {
+        int nrel = 0; for (auto& r : rgs) nrel += (r.st == 3);
+        std::printf("L1S own_regions %zu\nL1S own_regions_released %d\nL1S own_control_operations %lld\nL1S own_acquire_retries %lld\nL1S own_seal_retries %lld\nL1S own_control_wait_cycles %lld\n", rgs.size(), nrel, own_ops, own_acq_retry, own_seal_retry, own_ctl_wait);
+        std::printf("L1S own_refill_wait_acquire_cycles %lld\nL1S own_drain_wait_seal_cycles %lld\nL1S own_dma_in_wait_seal_cycles %lld\nL1S own_read_out_wait_acquire_cycles %lld\n", own_w_refill, own_w_drain, own_w_dma, own_w_readout);
+        std::printf("L1S own_acquire_latency_cycles %lld\nL1S own_release_latency_cycles %lld\nL1S own_entries_used_max %lld\nL1S own_seals_by_completion %lld\nL1S own_read_out_wait_authorization_cycles %lld\nL1S own_retiring_entry_cycles %lld\n", own_acq_lat, own_rel_lat, own_used_max, own_seal_pe, own_await, own_retire_cyc);
+      }
       std::printf("L1S xs_dma_in_wait_refill_cycles %lld\nL1S xs_read_out_wait_drain_cycles %lld\nL1S xs_refill_wait_ring_full_cycles %lld\nL1S xs_last_done_cycle %d\n", xs_dm_wait, xs_eg_wait, xs_full_wait, xs_last);
       if (xs_mis) { errors++; std::printf("ERROR: %lld bytes read by the drains differ from what the read-out descriptors wrote\n", xs_mis); }
       if (nd != (int)sob.size()) { errors++; std::printf("ERROR: %d of %zu operations of the system-side agent done\n", nd, sob.size()); }
@@ -1267,11 +1337,12 @@ void Bench::step() {
     dt_prev = cur.dt_valid || cur.it_valid; nx.dt_valid = false; nx.it_valid = false;
     bool elig = (dpush < ndo) && (dob[dpush].pre < 0 || acc_t[dob[dpush].pre]);
     if (elig && sys_on && dob[dpush].sys >= 0 && sob[dob[dpush].sys].done < 0) { elig = false; xs_dm_wait++; }      // its operand words are not in the L1 yet (the refill is not acknowledged)
+    if (elig && !own_st(dob[dpush].rg, 2)) { elig = false; own_w_dma++; }      // PE-1.5d: its operand arena is not sealed yet
     if (elig && dob[dpush].elig < 0) dob[dpush].elig = cyc;
     if (dpush < ndo && !elig && !t->dm_busy) n_dm_noreg++;
     if (elig && ((DMAC != 0) ? t->it_ready : t->dt_ready) && !dt_prev && (DMAC != 0 || !o_l1on || t->l1_rq_ready)) {
       DO& o = dob[dpush];
-      if (DMAC != 0) { nx.it_valid = true; nx.it_l1 = (o.l1p >= 0) ? (int)o.l1p : o_l1src + o.off * L0WB; nx.it_id = dpush & 255; }      // version 3: the descriptor names its L1 source; the controller issues the read request
+      if (DMAC != 0) { nx.it_valid = true; nx.it_l1 = (o.l1p >= 0) ? (int)o.l1p : o_l1src + o.off * L0WB; nx.it_id = dpush & 255; nx.it_tok = tok(own_on ? o.rg : -1); }      // version 3: the descriptor names its L1 source; the controller issues the read request
       else if (o_l1on) { nx.rq_valid = true; nx.rq_addr = o_l1src + o.off * L0WB; nx.rq_words = o.words; } int sk = slot_kind[o.slot], sb = slot_blk[o.slot];
       if (sb >= 0) {
         for (int p = 0; p < 2; p++) if (dstate[p] == D_LOAD && ((sk == 0 && dlda[p] && j_a[dj[p]] == sb && (sst[p][0] != S_DONE || sst[p][1] != S_DONE || sout[p][0] + sout[p][1] != 0)) ||
@@ -1471,7 +1542,8 @@ void Bench::load(const Json& w, const Opts& o) {
     {"DMA", DMA}, {"GVU", GVU}, {"L0RARB", L0RARB}, {"L0RBND", L0RBND}, {"INGQ", INGQ}, {"INGNI", INGNI}, {"INGORG", INGORG}, {"L0WBND", L0WBND}, {"L0WARB", L0WARB}, {"L0WFIX", L0WFIX},
     {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
     {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
-    {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"L1ORG", L1ORG}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ}};
+    {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"L1ORG", L1ORG}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ},
+    {"L1CFGV", L1CFGV}, {"L1OWN", L1OWN}, {"L1OWNR", L1OWNR}, {"L1OWNGW", L1OWNGW}, {"DOBYP", DOBYP}};      // PE-1.5d: optional; a workload that does not name them wants the defaults
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1553,7 +1625,7 @@ void Bench::load(const Json& w, const Opts& o) {
       DO x{}; const Json& q = tr[i];
       x.kind = q.at("kind").s() == "A" ? 0 : 1; x.blk = q.at("block").i(); x.slot = q.at("slot").i(); x.base = q.at("base").i(); x.words = q.at("words").i(); x.pre = q.at("after_tile").i(); x.glg = q.at("glg").i(); x.g0 = q.at("g0").i();
       x.init = q.at("initial").i(); x.pay = q.at("payload_bytes").i(); x.off = q.at("data_offset").i(); x.elig = -1; x.push = -1; x.first = -1; (void)off;
-      x.l1p = q.geti("l1_phys", -1); x.sys = q.geti("after_sys", -1);
+      x.l1p = q.geti("l1_phys", -1); x.sys = q.geti("after_sys", -1); x.rg = q.geti("region", -1);
       if (x.init != 0) { (x.kind == 0 ? resA : resB)[x.blk] = 1; slot_kind[x.slot] = x.kind; slot_blk[x.slot] = x.blk; res_bytes += x.words * L0WB; res_init += x.words * L0WB; }
       dob.push_back(x);
     }
@@ -1575,6 +1647,7 @@ void Bench::load(const Json& w, const Opts& o) {
       if (q.has("hold_tiles")) for (size_t h = 0; h < q.at("hold_tiles").size(); h++) hold_eg.at(q.at("hold_tiles")[h].i()).push_back((int)i);
       if (q.has("l1_phys")) x.l1 = q.at("l1_phys").i();      // capacity experiments: the destination in the result ring (l1_address stays the address the functional reference uses)
       if (q.has("after_sys")) for (size_t h = 0; h < q.at("after_sys").size(); h++) x.asys.push_back(q.at("after_sys")[h].i());
+      x.rg = q.geti("region", -1); x.seal = q.geti("seal", 0);
       eob.push_back(x);
     }
     neo = (int)eob.size();
@@ -1583,10 +1656,19 @@ void Bench::load(const Json& w, const Opts& o) {
       for (size_t i = 0; i < so.size(); i++) {
         const Json& q = so[i]; SO x;
         x.id = (int)i; x.kind = q.at("kind").s() == "W" ? 0 : 1; x.addr = q.at("address").i(); x.words = q.at("words").i(); x.off = q.geti("data_offset", 0); x.virt = q.geti("virtual", -1); x.eg = q.geti("egress", -1); x.dma = q.geti("dma", -1);
-        x.aeg = q.geti("after_egress", -1); x.at = q.geti("not_before_cycle", 0);
+        x.aeg = q.geti("after_egress", -1); x.at = q.geti("not_before_cycle", 0); x.rg = q.geti("region", -1);
         if (q.has("after_dma")) for (size_t h = 0; h < q.at("after_dma").size(); h++) x.adma.push_back(q.at("after_dma")[h].i());
         if (q.has("after_ops")) for (size_t h = 0; h < q.at("after_ops").size(); h++) x.aops.push_back(q.at("after_ops")[h].i());
         (x.kind == 0 ? sw_list : sr_list).push_back((int)i); sob.push_back(x);
+      }
+    }
+    if (w.has("l1_regions")) {      // PE-1.5d: the arena generations of the plan as regions of the ownership table (tools/pe1_5d.py; model/planner/regions.py)
+      const Json& rg = w.at("l1_regions");
+      for (size_t i = 0; i < rg.size(); i++) {
+        const Json& q = rg[i]; RG x;
+        x.entry = q.at("entry").i(); x.lo = q.at("lo").i(); x.hi = q.at("hi").i(); x.writer = q.at("writer").i(); x.rdm = q.at("reader_mask").i(); x.after = q.geti("after_region", -1);
+        for (const char* k : {"writes", "reads_dma", "reads_ops", "egress"}) if (q.has(k)) for (size_t h = 0; h < q.at(k).size(); h++) (std::string(k) == "writes" ? x.wops : std::string(k) == "reads_dma" ? x.rdma : std::string(k) == "reads_ops" ? x.rops : x.egs).push_back(q.at(k)[h].i());
+        rgs.push_back(x);
       }
     }
   }
@@ -1701,8 +1783,13 @@ int main(int argc, char** argv) {
       const int AW1 = ((L1NB * L1DEPTH > 1) ? clog2c((ll)L1NB * L1DEPTH) : 1) + 1; const ll capw = (ll)L1NB * L1DEPTH;
       for (int p = 0; p < L1NP; p++) { S(t->cfg_l1wlo, p * AW1, AW1, p == 0 ? o.get("l1wlo", 0) : o.get("l1swlo", 0)); S(t->cfg_l1whi, p * AW1, AW1, p == 0 ? o.get("l1whi", capw) : o.get("l1swhi", capw)); }
       t->ic_ready = 1; t->oc_ready = 1; t->xs_fl_req = 0; t->l1_rst_n = 0;
+      // PE-1.5d: with L1CFGV = 1 the windows are sent as configuration updates, held from the reset on (the same valid update every cycle: the pending configuration does not
+      // change); the managing right is the system side's (port 1). With L1CFGV = 0 the pins are the window, as before
+      t->cfg_l1v = (L1CFGV != 0) ? ((1u << L1NP) - 1) : 0; t->cfg_l1m = (L1NP > 1) ? (((1u << L1NP) - 1) & ~1u) : 0;
     }
     b.sys_on = (L1 != 0 && L1NP > 1 && DMAC != 0 && o.get("l1cap", 0) != 0 && !b.sob.empty());
+    b.own_on = b.sys_on && L1OWN != 0 && !b.rgs.empty();
+    if (L1OWN != 0 && b.sys_on && b.rgs.empty()) { std::printf("ERROR: L1OWN = 1 needs a workload with regions (l1_regions)\n"); return 2; }
     b.o_xsw = o.get("xsw", 4); b.o_xson = o.get("xson", 0); b.o_xsper = o.get("xsper", 0); b.o_xswmax = o.get("xswmax", 2); b.o_xsrmax = o.get("xsrmax", 2);
     if (b.sys_on && o.get("l1s", 0)) { std::printf("ERROR: l1cap and l1s both use L1 port 1\n"); return 2; }
     t->l1q_valid = 0; t->l1s_en = (L1 != 0 && L1NP > 1) ? o.get("l1s", 0) : 0; t->l1s_rlen = o.get("l1srlen", 64); t->l1s_wlen = o.get("l1swlen", 8); t->l1s_gap = o.get("l1sgap", 0);
