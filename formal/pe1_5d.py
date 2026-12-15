@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Formal obligations of PE-1.5 stage d (docs/61 section 4: FD1 to FD21; docs/65 section 9): Yosys + yosys-smtbmc + z3.
 
-    python3 formal/pe1_5d.py [--only GROUP_OR_ROW_OR_NAME] [--dev] [--list] [--jobs N]
+    python3 formal/pe1_5d.py [--group GROUP | --only ROW_OR_NAME_PREFIX] [--skip NAME] [--dev] [--list] [--jobs N]
 
 The driver is that of stage a (formal/pe1_5a.py: its text preparation, its solver calls, its result classes), used as a module; the checks are
 formal/pe1_5d/checks.py and the harnesses formal/pe1_5d/. Result classes, never merged: INDUCTIVE, BOUNDED, COVERED, EXPECTED COUNTEREXAMPLE,
@@ -29,7 +29,9 @@ def main():
     load_checks()
     only = a[a.index("--only") + 1] if "--only" in a else None
     dev = "--dev" in a
-    sel = [c for c in A.CHECKS if not only or only in (c["name"], c["group"], c["row"]) or c["name"].startswith(only)]
+    grp = a[a.index("--group") + 1] if "--group" in a else None      # exactly one group (a name prefix given to --only can match checks of other groups)
+    skip = [a[i + 1] for i, x in enumerate(a) if x == "--skip"]
+    sel = [c for c in A.CHECKS if (c["group"] == grp if grp else (not only or only in (c["name"], c["group"], c["row"]) or c["name"].startswith(only))) and c["name"] not in skip]
     if "--list" in a:
         for c in sel:
             print(f"{c['row']:10s} {c['group']:8s} {c['name']}")
@@ -64,6 +66,7 @@ def main():
             by.setdefault(r["group"], []).append(r)
         for g, rs in by.items():
             whole = {c["name"] for c in A.CHECKS if c["group"] == g} == {r["name"] for r in rs}
+            only = only or grp or "selection"
             json.dump(dict(tools="yosys + yosys-smtbmc + z3", per_check_budget_seconds=A.PER_CHECK, concurrent_checks=jobs, started=started, ended=time.strftime("%Y-%m-%dT%H:%M:%S"), group=g, whole_group=whole, checks=len(rs),
                            as_planned=sum(r["as_planned"] for r in rs), rows=rs), open(os.path.join(A.OUT, (g if whole else f"partial_{g}_{only}") + ".json"), "w"), indent=1)
     if "--keep" in a:

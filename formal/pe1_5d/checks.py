@@ -179,3 +179,12 @@ seeded("own_l1_refused_request_reaches_the_channel", "own_l1_1r1w", "l1_front.v"
        "a read request the table refuses still reaches the channel: it is reported refused and served (FD2: a refusal must cause no bank access)", row="FD2", depth=16)
 seeded("own_l1_read_end_at_acceptance", "own_l1_1r1w", "l1_front.v", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !fl_done[gp];",
        "a read request is counted as ended one cycle after its acceptance instead of when its last word is taken: the region retires and is reused under an outstanding read (FD4, FD14)", row="FD4,FD14", depth=18)
+
+# ADDED (labelled; recorded and committed before any of the three ran). The three compositions above have two L1 ports with their channels, the interconnect and the banks
+# and a bound of 16 or 18 cycles: the first development run of own_l1_l1_reset was still running after 50 minutes of its 3,600 s. A check that times out stays
+# unresolved and is not run again. So that the stage does not depend on those bounds alone, the same harness and properties with a bound of 12 cycles (covers within
+# 14): a SHORTER claim, reported as such beside the others, whatever those give.
+for tag, par in (("1r1w", dict()), ("1rw_latency_2", dict(TP=0, RLAT=2)), ("l1_reset", dict(RESETS=1))):
+    C(f"own_l1_{tag}_bound_12", "FD1,FD2,FD3,FD7,FD12,FD14" if tag != "l1_reset" else "FD6", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, par, 12, 0,
+      OWNL1 + "ADDED: bound 12 in the place of 16 or 18. " + {"1r1w": "1R1W banks, read latency 1", "1rw_latency_2": "Single-port banks, read latency 2", "l1_reset": "With the L1's reset in any cycle"}[tag],
+      probes=[("p_lqa", "u_l1.lq_addr")], cover=14, informative=False)

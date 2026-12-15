@@ -155,3 +155,14 @@
 {"start": "2026-12-15T14:15:13", "check": "own_table_r2_p3_gw1", "mode": "bmc", "seconds": 29.2, "budget": 3600, "result": "PASS", "dev": false}
 {"start": "2026-12-15T14:15:42", "check": "own_table_r2_p3_gw1", "mode": "induction", "seconds": 1.8, "budget": 3600, "result": "PASS", "dev": false}
 {"start": "2026-12-15T14:15:44", "check": "own_table_r2_p3_gw1", "mode": "cover", "seconds": 0.7, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:45", "check": "own_table_l1_reset", "mode": "bmc", "seconds": 16.4, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:02", "check": "own_table_l1_reset", "mode": "induction", "seconds": 0.9, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:03", "check": "own_table_l1_reset", "mode": "cover", "seconds": 1.4, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:05", "check": "own_token_wraparound", "mode": "bmc", "seconds": 6.6, "budget": 3600, "result": "FAIL", "dev": false}
+{"start": "2026-12-15T14:16:12", "check": "own_token_across_l1_reset", "mode": "bmc", "seconds": 0.7, "budget": 3600, "result": "FAIL", "dev": false}
+{"start": "2026-12-15T14:15:08", "check": "own_table_r4_p2", "mode": "bmc", "seconds": 67.0, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:15", "check": "own_table_r4_p2", "mode": "induction", "seconds": 2.4, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:18", "check": "own_table_r4_p2", "mode": "cover", "seconds": 3.2, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:15:25", "check": "own_table_r3_p2_q3", "mode": "bmc", "seconds": 73.1, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:38", "check": "own_table_r3_p2_q3", "mode": "induction", "seconds": 7.6, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-15T14:16:45", "check": "own_table_r3_p2_q3", "mode": "cover", "seconds": 2.3, "budget": 3600, "result": "PASS", "dev": false}
