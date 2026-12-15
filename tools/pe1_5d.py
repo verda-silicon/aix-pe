@@ -95,6 +95,103 @@ def rtl_run(path, w):
                 drain_bytes_wrong=l1s.get("xs_drain_bytes_wrong"), **{k: v for k, v in l1s.items() if k.startswith("own_")})
 
 
+# ---------------------------------------------------------------- XD6: arena plans on the RTL, the mechanisms off and on (recorded before the first run)
+PERF_A = ["rv_i_layered_g8_m8", "rv_ii_layered_g36_m4", "rv_iii_layered_g72_m4", "rv_iii_grouped_g84_m4", "kx64_stream", "kx64_result_heavy"]
+PERF_B = ["rv_i_layered_g8_m8", "rv_iii_layered_g72_m4", "kx64_result_heavy"]
+PERF_EXT = ["256 steady", "256, half of every 4,096"]
+STREAM8 = dict(operand_arenas=6, operand_tiles=2, result_arenas=2, result_readouts=4)                       # the working table of 8 entries (docs/64: 6 operand + 2 result arenas)
+SIZES = {2: dict(operand_arenas=1, operand_tiles=1, result_arenas=1, result_readouts=4), 4: dict(operand_arenas=3, operand_tiles=1, result_arenas=1, result_readouts=4),
+         16: dict(operand_arenas=12, operand_tiles=2, result_arenas=4, result_readouts=4)}
+CACHE8 = dict(cache_arenas=4, operand_arenas=2, operand_tiles=2, result_arenas=2, result_readouts=4)       # reuse-aware: 4 weight-cache + 2 activation + 2 result arenas
+CAP = "512 KiB"
+
+
+def perf_list():
+    L = []
+    for b in PERF_A:
+        for e in PERF_EXT:
+            L.append(dict(part="A", base=b, external=e, plan="static block-level (the performance reference)", entries="", cfg=None, mode="off"))
+            for m in ("off", "own", "own_byp") + (("cfgv",) if e == PERF_EXT[0] else ()):
+                L.append(dict(part="A", base=b, external=e, plan="stream arenas, 6 operand + 2 result", entries=8, cfg=STREAM8, mode=m))
+    for b in PERF_B:
+        for e in PERF_EXT:
+            for n, cfg in SIZES.items():
+                for m in ("off", "own"):
+                    L.append(dict(part="B", base=b, external=e, plan=f"stream arenas, {cfg['operand_arenas']} operand + {cfg['result_arenas']} result", entries=n, cfg=cfg, mode=m))
+    for b in ("rv_i_layered_g8_m8", "rv_ii_layered_g36_m4", "rv_iii_layered_g72_m4"):
+        for m in ("off", "own"):
+            L.append(dict(part="C", base=b, external=PERF_EXT[0], plan="weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)", entries=8, cfg=CACHE8, mode=m))
+    for x in L:
+        x["id"] = f"{x['part']}__{x['base']}__{x['external'].replace(' ', '').replace(',', '')}__{x['entries'] or 'static'}{'c' if x['cfg'] and x['cfg'].get('cache_arenas') else ''}__{x['mode']}"
+    assert len({x["id"] for x in L}) == len(L) <= 100
+    return L
+
+
+def perf_manifest():
+    import pe1_5b as B
+    L = perf_list()
+    doc = dict(experiment="XD6", stage="PE-1.5d", evidence="RTL-SIMULATED (C++ harness pe_sim), 64 x 64; model figures beside them are MODEL",
+               recorded="before the first run of the list; a run that cannot be planned is recorded as not applicable, none is replaced",
+               budget="at most 100 RTL workload runs at 64 x 64 (docs/61 section 4, approved in docs/65 section 9)", runs=len(L), capacity=CAP,
+               question="what do validated configuration and region ownership cost on the RTL, on the SAME arena plan and hardware, and what does the arena plan itself cost against static block-level scheduling",
+               parts=dict(A="6 workloads x 2 external interfaces: the static block-level plan (reference); the 8-entry stream-arena plan with the mechanisms off, with ownership (engine variant B), with ownership and the engine's bypass; "
+                            "with validated configuration alone on the steady interface",
+                          B="table-size sensitivity: 2, 4 and 16 entries, 3 workloads x 2 external interfaces, the mechanisms off and on",
+                          C="reuse-aware arenas (weight cache), 8 entries, 3 workloads, steady interface, off and on"),
+               modes={k: dict(hardware=v[0], what=v[1]) for k, v in MODES.items()}, sources_git_head=B.git_head(), list=L)
+    save("run_manifest.json", doc)
+    print(f"XD6: {len(L)} runs listed ->", os.path.join(RES, "run_manifest.json"))
+    return 0
+
+
+def perf_one(x):
+    import pe1_5c as C, pe1_5b as B, workload as WL
+    from model.planner import plan as PL, legality as LG
+    from model.cycle import sched as SC
+    row = dict(id=x["id"], part=x["part"], base=x["base"], external=x["external"], plan=x["plan"], entries=x["entries"], mode=x["mode"])
+    try:
+        if x["cfg"] is None:
+            w, plan = C.build(C.spec("d", x["base"], CAP, "static", x["external"]))
+            w["id"] = x["id"]; path = os.path.join(C.WORK, "workloads_d", x["id"] + ".json"); os.makedirs(os.path.dirname(path), exist_ok=True); WL.save(w, path)
+        else:
+            path, w, plan = arena_workload(x["base"], CAP, x["external"], x["cfg"], x["mode"], x["entries"], tag="__" + x["part"])
+    except (PL.PlanError, AssertionError) as ex:
+        return dict(row, run="not applicable", why=str(ex)[:160])
+    lg = LG.check(w); e = C.EXT[x["external"]]; st = plan["statistics"]
+    row.update(plan_safe=lg["safe"], plan_legal=lg["legal"], refills=st["refills"], drains=st["drains"], arena_generations=st.get("arena_generations", ""), workload_sha256=WL.digest(w)[:16])
+    if x["mode"] == "off":      # the scheduling model on the same plan (it has no ownership mechanism: it models the plan only)
+        m = SC.run(w, ext=SC.Ext(width=e["width"], on=e.get("on", 0), period=e.get("period", 0)), kl=B.KL)
+        row.update(model_cycles=m["total_cycles"] if m["finished"] else "")
+    try:
+        r = rtl_run(path, w)
+    except Exception as ex:
+        return dict(row, run="not run", passed=False, errors=str(ex)[-300:])
+    return dict(row, run="run", **r)
+
+
+def perf(jobs):
+    import pe1_5b as B
+    man = json.load(open(os.path.join(RES, "run_manifest.json")))
+    L = perf_list()
+    assert [x["id"] for x in L] == [x["id"] for x in man["list"]], "the list differs from the recorded one"
+    rows = B.pool_map(perf_one, L, jobs)
+    again = [i for i, r in enumerate(rows) if r.get("run") == "not run"]      # the first build of a hardware point can collide with another worker's: once more, alone, and counted
+    for i in again:
+        rows[i] = dict(perf_one(L[i]), repeated_alone_after_a_harness_failure=True)
+    keys = []
+    for r in rows:
+        keys += [k for k in r if k not in keys]
+    os.makedirs(RES, exist_ok=True)
+    with open(os.path.join(RES, "perf.csv"), "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=keys); wr.writeheader(); wr.writerows(rows)
+    ran = [r for r in rows if r.get("run") == "run"]
+    print(f"XD6: {len(rows)} listed, {len(ran)} run, {sum(1 for r in ran if r['passed'])} pass, {sum(1 for r in rows if r.get('run') == 'not applicable')} not applicable, {len(again)} repeated alone")
+    for r in ran:
+        if not r["passed"]:
+            print("  FAIL", r["id"], str(r.get("errors"))[:200])
+    return 0 if all(r["passed"] for r in ran) else 1
+
+
 def try_one(a):
     base, cap, ext = a[0], a[1], a[2]
     cfg = dict(operand_arenas=int(a[3]), operand_tiles=int(a[4]), result_arenas=int(a[5]), result_readouts=int(a[6]))
@@ -109,6 +206,10 @@ def main():
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 8
     if a and a[0] == "off":
         return off(jobs)
+    if a and a[0] == "perf-manifest":
+        return perf_manifest()
+    if a and a[0] == "perf":
+        return perf(jobs)
     if a and a[0] == "try":
         return try_one(a[1:])
     print(__doc__)

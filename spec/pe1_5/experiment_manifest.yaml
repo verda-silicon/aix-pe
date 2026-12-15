@@ -5,9 +5,9 @@
 # and workload hashes) is generated from this file and committed BEFORE the stage runs, as in the PE-1.4 closure (results/pe1_4_closure/e_manifest.json).
 # A change of this file after approval is a change of scope and goes to the owner.
 manifest: pe1_5_experiments
-version: 3
+version: 4
 status: approved with amendments (docs/54, docs/56, docs/63, docs/65); stages a, b, c executed and decided; the ownership contract approved (docs/60 revision 3); stage d RTL authorized (docs/65) and in execution; stages e and f not authorized; the stage-f scope of version 3 approved in principle, its execution not
-history: "version 3 (docs/63): XD00 (arena feasibility, model only, executed: docs/64), XF9, XF10, XF11 and the stage-e priorities added as approved FUTURE experiments with proposed budgets; stage-d verification extended by FD12 to FD21 (docs/61); nothing removed, no historical result changed. Version 2 at 3c01dcb. Version 1 at 27e7407. Version 2 (docs/56 section 7): XB0 extended, XB9, XC0, XC5, XD0 and XF8 added; nothing removed; the mandatory RTL scope is not widened"
+history: "version 4 (stage d, labelled additions recorded BEFORE their runs; within the approved budgets of docs/61 section 4 and docs/65 section 9): XD6, the list of arena plans on the RTL with the mechanisms off and on (96 runs at 64 x 64 of the 100 approved; results/pe1_5d/run_manifest.json); XD1 run at ports 1, 2, 4 and regions 2, 4, 8, 16 with 20 seeds (the factor `tokens` of version 3 is the generation, exercised in every run and not a separate level); XD3 run on the RTL runs of DV and H2 of stage b (1,180 runs) in the place of CAL: the same closed-path hardware points, more workloads; the formal checks of the stage are formal/pe1_5d/checks.py. version 3 (docs/63): XD00 (arena feasibility, model only, executed: docs/64), XF9, XF10, XF11 and the stage-e priorities added as approved FUTURE experiments with proposed budgets; stage-d verification extended by FD12 to FD21 (docs/61); nothing removed, no historical result changed. Version 2 at 3c01dcb. Version 1 at 27e7407. Version 2 (docs/56 section 7): XB0 extended, XB9, XC0, XC5, XD0 and XF8 added; nothing removed; the mandatory RTL scope is not widened"
 basis:
   repository_commit: e58aee8
   tag: pe1_4-closure
@@ -188,9 +188,17 @@ stages:
         what: "the cost of the mechanism"
         workloads: "CAL (target list) and H2"
         metrics: [added_cycles, logic_gate_equivalents_without_payload, control_and_metadata_flip_flops, depth_NAND2_levels]
+      - id: XD6
+        what: "ADDED in version 4, before its runs (docs/65 sections 8 and 10): arena plans on the RTL, the mechanisms off and on, on matched plans and hardware; the static block-level plan as the performance reference; table-size sensitivity 2, 4, 8, 16; reuse-aware (weight-cache) arenas"
+        workloads: "4 of RV (classes i, ii, iii, iii), 2 of set K; 64 x 64; 512 KiB; external interface 256 bytes per cycle steady and gated (half of every 4,096 cycles)"
+        runs: 96
+        cap: "100 RTL workload runs at 64 x 64 (docs/61 section 4). No run at a reduced scale is listed: the workload sets of PE-1.5 are 64 x 64"
+        list: results/pe1_5d/run_manifest.json
+        metrics: [total_cycles, authorization_wait, control_operations, acquire_retries, waits_for_acquire_and_seal, retiring_entry_cycles, entries_used]
       - id: XD5
         what: "seeded bugs per clause class"
         classes: [use_after_release, release_before_completion, double_ownership, stale_token_after_reset, permission_escalation, token_reuse_alias, completion_for_the_wrong_descriptor]
+        state: "executed in simulation (tools/pe1_5d_protocol.py bugs) and formally (formal/pe1_5d/checks.py, group bugs)"
         added_docs_63: [free_at_manager_reset, retiring_left_out_of_overlap, old_generation_commit_after_reuse, source_released_before_authorization, denied_after_partial_commit, window_boundary, seal_with_writer_outstanding, seal_in_the_cycle_of_a_write, counts_cleared_at_flush_start, invalid_update_closes_port]
     verification: "docs/52 rows FD1 to FD7; proposed FD8 to FD21 and the stage budget in docs/61 section 4 (3,600 s per check; 24 h stage total proposed)"
     mechanisms: "M1 (configuration validity, finding F-1) is built in stage d under its own parameter CFGV; arena-level ownership is the primary candidate; no per-block table of hundreds of entries"

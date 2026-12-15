@@ -1,0 +1,1431 @@
+{
+ "experiment": "XD6",
+ "stage": "PE-1.5d",
+ "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64; model figures beside them are MODEL",
+ "recorded": "before the first run of the list; a run that cannot be planned is recorded as not applicable, none is replaced",
+ "budget": "at most 100 RTL workload runs at 64 x 64 (docs/61 section 4, approved in docs/65 section 9)",
+ "runs": 96,
+ "capacity": "512 KiB",
+ "question": "what do validated configuration and region ownership cost on the RTL, on the SAME arena plan and hardware, and what does the arena plan itself cost against static block-level scheduling",
+ "parts": {
+  "A": "6 workloads x 2 external interfaces: the static block-level plan (reference); the 8-entry stream-arena plan with the mechanisms off, with ownership (engine variant B), with ownership and the engine's bypass; with validated configuration alone on the steady interface",
+  "B": "table-size sensitivity: 2, 4 and 16 entries, 3 workloads x 2 external interfaces, the mechanisms off and on",
+  "C": "reuse-aware arenas (weight cache), 8 entries, 3 workloads, steady interface, off and on"
+ },
+ "modes": {
+  "off": {
+   "hardware": {},
+   "what": "mechanisms off: the subsystem of the tag"
+  },
+  "cfgv": {
+   "hardware": {
+    "L1CFGV": 1
+   },
+   "what": "validated configuration only"
+  },
+  "own": {
+   "hardware": {
+    "L1CFGV": 1,
+    "L1OWN": 1
+   },
+   "what": "validated configuration and region ownership; the read-out engine and guard are the variants B"
+  },
+  "own_byp": {
+   "hardware": {
+    "L1CFGV": 1,
+    "L1OWN": 1,
+    "DOBYP": 1
+   },
+   "what": "as own, a descriptor authorized while the read stage is free starts in that cycle"
+  }
+ },
+ "sources_git_head": "de50bb9",
+ "list": [
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_i_layered_g8_m8__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_ii_layered_g36_m4__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_iii_layered_g72_m4__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__kx64_stream__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__kx64_stream__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__kx64_stream__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__kx64_stream__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__kx64_stream__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__kx64_stream__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__kx64_stream__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__kx64_stream__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__kx64_stream__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__kx64_result_heavy__256steady__static__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__kx64_result_heavy__256steady__8__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__kx64_result_heavy__256steady__8__own"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__kx64_result_heavy__256steady__8__own_byp"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "cfgv",
+   "id": "A__kx64_result_heavy__256steady__8__cfgv"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "static block-level (the performance reference)",
+   "entries": "",
+   "cfg": null,
+   "mode": "off",
+   "id": "A__kx64_result_heavy__256halfofevery4096__static__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__off"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__own"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_byp",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__own_byp"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256steady__2__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256steady__2__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256steady__4__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256steady__4__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256steady__16__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256steady__16__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__2__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__2__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__4__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__4__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__16__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_i_layered_g8_m8__256halfofevery4096__16__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256steady__2__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256steady__2__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256steady__4__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256steady__4__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256steady__16__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256steady__16__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__2__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__2__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__4__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__4__own"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__16__off"
+  },
+  {
+   "part": "B",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__rv_iii_layered_g72_m4__256halfofevery4096__16__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256steady__2__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256steady__2__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256steady__4__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256steady__4__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256steady__16__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256steady__16__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256halfofevery4096__2__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256halfofevery4096__2__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256halfofevery4096__4__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 3 operand + 1 result",
+   "entries": 4,
+   "cfg": {
+    "operand_arenas": 3,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256halfofevery4096__4__own"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "B__kx64_result_heavy__256halfofevery4096__16__off"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 12 operand + 4 result",
+   "entries": 16,
+   "cfg": {
+    "operand_arenas": 12,
+    "operand_tiles": 2,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "B__kx64_result_heavy__256halfofevery4096__16__own"
+  },
+  {
+   "part": "C",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "C__rv_i_layered_g8_m8__256steady__8c__off"
+  },
+  {
+   "part": "C",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "C__rv_i_layered_g8_m8__256steady__8c__own"
+  },
+  {
+   "part": "C",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "C__rv_ii_layered_g36_m4__256steady__8c__off"
+  },
+  {
+   "part": "C",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "C__rv_ii_layered_g36_m4__256steady__8c__own"
+  },
+  {
+   "part": "C",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "off",
+   "id": "C__rv_iii_layered_g72_m4__256steady__8c__off"
+  },
+  {
+   "part": "C",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "weight-cache arenas, 4 cache + 2 activation + 2 result (reuse-aware)",
+   "entries": 8,
+   "cfg": {
+    "cache_arenas": 4,
+    "operand_arenas": 2,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own",
+   "id": "C__rv_iii_layered_g72_m4__256steady__8c__own"
+  }
+ ]
+}
