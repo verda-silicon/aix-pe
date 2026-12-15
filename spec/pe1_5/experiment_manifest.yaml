@@ -1,18 +1,21 @@
-# PE-1.5 experiment manifest: PROPOSED, for the architecture owner's review (docs/51 is the readable form).
-# Nothing in this file has been run. It fixes, before any implementation, WHAT PE-1.5 would run: the experiments, their factors and levels,
+# PE-1.5 experiment manifest: APPROVED by the architecture owner on 2026-12-15 with the amendments of docs/54 (docs/51 is the readable form;
+# the proposed version is experiment_manifest_proposed.yaml at commit 87df7ba). Only stage a is authorized for execution.
+# It fixes, before any implementation, WHAT PE-1.5 runs: the experiments, their factors and levels,
 # the workload sets, the caps on runs and the formal budgets. When a stage starts, its concrete run list (every run with its configuration
 # and workload hashes) is generated from this file and committed BEFORE the stage runs, as in the PE-1.4 closure (results/pe1_4_closure/e_manifest.json).
 # A change of this file after approval is a change of scope and goes to the owner.
 manifest: pe1_5_experiments
-version: 0-proposed
-status: proposed, not approved, not run
+version: 1
+status: approved with amendments (docs/54); stage a authorized; stages b to f not authorized
 basis:
   repository_commit: e58aee8
   tag: pe1_4-closure
   decision_record: docs/50_pe1_4_owner_decision.md
   plan: docs/49_pe1_5_experiment_plan.md
+  approval: docs/54_pe1_5_owner_approval.md
+  implementation_reference_of_stage_a: "pe1_4-closure (immutable)"
 fixed_points:
-  default_channel_organisation: "L1ORG = 0 (reference); L1ORG = 1, 2, 3 appear only as labelled comparison points"
+  default_channel_organisation: "L1ORG = 0 (reference); L1ORG = 1 is a labelled comparison candidate in stage f only; L1ORG = 2 and 3 are unadopted and not run"
   closed_path: {L1CV: 2, DMAC: 1, DIDQ: 4, DIOQ: 2}
   matrix_engine: unmodified
   imported_planner: read-only
@@ -26,13 +29,17 @@ scales:
   target: "64 x 64 (a validation target, not a product size)"
 workload_sets:
   CAL:
-    role: calibration
+    role: development and calibration
     content: "every workload the PE-1.4 closure ran: the reduced and target lists, set H (22 held-out workloads of the closure), set C (classes), set K (capacity)"
-    note: "the closure's held-out set has been seen; from PE-1.5 on it is calibration data"
-  H2:
-    role: held-out, for stages b, e and f
+    note: "the closure's held-out set has been seen; from PE-1.5 on it is development data"
+  DV:
+    role: development-validation, for stages b, e and f
     content: "to be generated: at least 20 workloads at 64 x 64 with tile shapes, M values, operand freshness and result weight drawn from ranges stated in the generator, with a fixed seed"
-    rule: "defined, hashed and committed before any PE-1.5 policy or mechanism is compared on anything; run once per candidate; never used to tune"
+    rule: "defined, hashed and committed before any PE-1.5 policy is compared; may guide development; not used to fit parameters"
+  H2:
+    role: final blind test, for stages b, e and f
+    content: "to be generated: at least 20 further workloads, a different seed, the same generator ranges"
+    rule: "defined, hashed and committed before policy comparisons; evaluated once, after model parameters and candidate policies are frozen; no refit against it; if it guides a later change it is recorded as no longer blind and replaced by a new independent set"
   RV:
     role: revisit workloads, for stage c
     content: "to be generated: grouped and layered weight proxies whose live working set exceeds (i) the L0, (ii) the L1 at 512 KiB, (iii) the L1 at 1 MiB; labelled as proxies"
@@ -67,14 +74,21 @@ stages:
       - id: XA4
         what: "reachability: DMA-IN and DMA-OUT active at once; an aging-based arbitration decision; read reservation window exhausted"
         checks: docs/52 rows FA11 to FA13
-    formal_budget: "per check at most 3600 s; for the stage at most 24 h of solver time; fixed before the runs; an overrun is NOT ESTABLISHED"
+    formal_budget:
+      per_solver_check_seconds: 3600
+      stage_wall_clock_hours: 24
+      rules: "approved by the owner; aggregate solver time, concurrency, memory limits, timeouts and tool versions recorded separately; an overrun is NOT ESTABLISHED; no silent increase; a timed-out check is not restarted to get round the budget"
+    composed_path: "L0 read capture, DMA-OUT engine, transaction guard, link controller, L1 port guard, L1 write channel, bank commit, acknowledgment, descriptor completion"
   b:
     name: dynamic memory scheduling model
     evidence: [MODEL]
     rtl: none
     experiments:
+      - id: XB0
+        what: "PE-level hierarchical Roofline and traffic model (docs/54 section 6.1)"
+        workloads: "CAL, DV"
       - id: XB1
-        what: "calibration of the scheduler model against the RTL"
+        what: "calibration of the NEW scheduler model (beside model/cycle/l1cyc.py and trace.py, which stay unchanged; it makes its own scheduling decisions) against the RTL"
         workloads: CAL
         report: "error per stage of the closure (mean and largest), systematic sources"
       - id: XB2
@@ -99,8 +113,10 @@ stages:
           L1_capacity: [512KiB, 1MiB, 2MiB]
       - id: XB7
         what: "validation and ranking on the held-out set"
-        workloads: H2
-        rule: "run once, after XB1 to XB6 are fixed; the ranking reported with the model error beside it"
+        workloads: "DV during development; H2 once, after parameters and candidate policies are frozen in a commit"
+        rule: "mandatory mean absolute relative error at most 5 % on H2 (target 3 %, not mandatory); mean, median, P95, maximum, signed; every workload above 10 % explained; regions above 15 % unsuitable for model-only ranking; by family, configuration, scale, traffic pattern"
+      - id: XB8
+        what: "comparison report of analytical bounds, cycle predictions and RTL measurements per experiment configuration, from one shared configuration and workload interface"
     design: "one factor at a time around a centre point, then the full cross of the two or three factors that XB2 to XB6 show to matter"
     cap: "model runs are cheap; the cap is on what is reported: every run of the lists, no selection of favourable points"
   c:
@@ -181,6 +197,9 @@ stages:
         what: "shortlisted mechanisms together, 64 x 64"
         workloads: "H2 and RV-held, run once per candidate"
         candidates: "the reference at pe1_4-closure, and at most four combinations of shortlisted mechanisms"
+      - id: XF2b
+        what: "L1ORG = 1 as a labelled comparison candidate against L1ORG = 0, matched hardware-resource budgets, workloads, bandwidth, capacity and operating conditions"
+        report: [performance, storage, generic_logic_cost, structural_timing, verification_evidence]
       - id: XF3
         what: "read latency 4 in l1_bank.v and the response pipeline"
         factors: {read_latency: [1, 2, 4], bank_ports: [1R1W, 1RW], banks: [1, 4, 8, 16]}
@@ -204,7 +223,9 @@ blocked_without_technology_inputs:
 independent_of_the_stages:
   - {subject: "AC-38: CI run on e58aee8 (tag pe1_4-closure)", needs: "account billing resolved", record: "run identifier, commit, conclusion of every job"}
   - {subject: "Verilator 5.020 container", needs: "Docker", record: "the regression and unit lists under 5.020"}
-open_for_the_owner:
-  - "the caps on runs and the formal budgets above are proposals"
-  - "the 32-byte bank word of AC-27 is assigned to no stage by the review of 2026-12-15"
-  - "whether L1ORG = 1 appears as a labelled comparison point in XF2 or not at all in PE-1.5"
+scope_amendments:
+  - {id: SA-5, what: "32-byte L1 bank words: implementation and verification deferred beyond PE-1.5", state: "NOT IMPLEMENTED; not counted as implemented; AC-27 of PE-1.4 is not satisfied by it", record: "docs/54 section 4"}
+review_stops:
+  - {stop: 1, when: "after stage a"}
+  - {stop: 2, when: "after stages b and c are complete and the proposed ownership contract of stage d is ready for approval; before any stage d RTL"}
+  - {stop: 3, when: "after stage f"}

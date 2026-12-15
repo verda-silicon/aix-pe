@@ -3,7 +3,7 @@
 > Status: RECORD of the architecture owner's review of 2026-12-15 ("PE-1.4 Final Architecture Review and PE-1.5 Preparation", kept outside the
 > repository like the other briefs). It records decisions; it is not evidence, and it changes no result. The evidence is docs/41 to docs/48 at
 > commit `e58aee8`. Where this record and docs/47, docs/48 or the first version of docs/49 differ, this record governs.
-> **PE-1.5 is not started. Its implementation needs the owner's approval of the acceptance matrix proposed in docs/53.**
+> **Later record: the owner approved the PE-1.5 plan and acceptance matrix with amendments on 2026-12-15 (docs/54); only stage a is authorized.**
 
 ## 1. The decision
 

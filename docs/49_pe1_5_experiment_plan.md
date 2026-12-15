@@ -1,12 +1,12 @@
-# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (PLAN ONLY, revision 2)
+# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 3, approved with amendments)
 
-> Status: a PLAN. Revision 2 replaces the eleven work packages of the first version (in the history at `e58aee8`, tag `pe1_4-closure`) by the staged
-> structure the architecture owner set in the review of 2026-12-15 (docs/50). **PE-1.5 is not started.** No RTL, model, planner, test or experiment of
-> PE-1.5 exists in this repository, and none is begun until the owner has approved the acceptance matrix proposed in docs/53. The plan names no product,
-> no die, no interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
+> Status: APPROVED by the architecture owner on 2026-12-15 subject to the amendments of docs/54, which revision 3 incorporates (revision 2 is in the
+> history at `87df7ba`, the first version at `e58aee8`). **Only stage a (PE-1.5a) is authorized.** Nothing of stages b to f exists in this
+> repository or is begun, and approval of the plan is not authorization to pass a review stop (section 4). The plan names no product, no die, no
+> interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
 >
-> Companion documents: docs/50 (the owner's decisions), docs/51 (proposed experiment manifest), docs/52 (verification and formal-proof matrix),
-> docs/53 (proposed acceptance criteria AC-41 onward).
+> Companion documents: docs/50 (the owner's decision on PE-1.4), docs/54 (the owner's approval of this plan), docs/51 (experiment manifest),
+> docs/52 (verification and formal-proof matrix), docs/53 (approved acceptance criteria AC-41 to AC-82).
 
 ## 1. Why PE-1.5 exists
 
@@ -29,8 +29,12 @@ measures and verifies those three things.
 
 ## 2. Fixed points set by the owner (docs/50)
 
-- The reference channel organisation (`L1ORG = 0`) is the sole default throughout PE-1.5. `L1ORG = 1` is an unmerged candidate, `L1ORG = 2` and `3` are
-  not adopted; none of them is used by a PE-1.5 experiment unless a stage names it as a labelled comparison point.
+- The reference channel organisation (`L1ORG = 0`) is the sole default throughout PE-1.5. `L1ORG = 1` is a labelled comparison candidate in stage f
+  only, under matched resources and conditions; stages a to e are not expanded for it. `L1ORG = 2` and `3` remain unadopted.
+- The 32-byte bank word is deferred beyond PE-1.5 (scope amendment SA-5, docs/54 section 4); AC-27 of PE-1.4 is not satisfied by that. Read latency 4
+  stays mandatory in stage f.
+- `pe1_4-closure` is the immutable implementation reference of stage a. If a proof reveals an RTL defect or a contract inconsistency, a minimal
+  counterexample is produced and the work stops before the reference implementation is changed.
 - The imported planner and every historical result are read-only. The new planner is a separate component.
 - The system-side agent may speak an explicit request / response protocol with flow control. No NoC, no routing fabric.
 - The matrix engine is not modified. Not implemented: PE-2, changes to persistent-K arithmetic, a complete command processor, a real vector unit.
@@ -43,14 +47,17 @@ measures and verifies those three things.
 
 1. PE-1.4 accepted by the owner: done (CONDITIONAL PASS, docs/50).
 2. The owner's answers to the five questions of the first version: done (docs/50 section 4).
-3. **The acceptance matrix of docs/53 reviewed and approved by the owner: OPEN.** Nothing of sections 4 to 9 is implemented before this.
+3. The acceptance matrix of docs/53 reviewed and approved by the owner: done (2026-12-15, docs/54), with amendments. Stage a is authorized; no other stage is.
 4. CI: not an entry condition (AC-38 stays open and is pursued independently, section 9).
 
 ## 4. The stages
 
 Order: a first (it is bounded and independent of the others); b and c are software and may overlap; d needs its contract approved before RTL; e builds
-on d's dependency tokens and b's model; f integrates. Each stage ends with a short report and its rows of the acceptance matrix; the phase stops for
-review after f, and earlier if a stage finds an architectural decision, a correctness conflict or a material change of scope.
+on d's dependency tokens and b's model; f integrates. Each stage ends with a report and its rows of the acceptance matrix.
+
+**Mandatory review stops (docs/54):** Stop 1 after stage a. Stop 2 after stages b and c are complete and the proposed ownership contract of stage d is
+ready for approval, before any stage d RTL. Stop 3 after stage f. At every stop the evidence is committed and pushed, unresolved issues are
+reported, and work waits for explicit authorization. An earlier stop is made on a correctness defect, a contract conflict or a material scope change.
 
 ### PE-1.5a. Formal carry-over (work package 0)
 
@@ -73,8 +80,16 @@ review after f, and earlier if a stage finds an architectural decision, a correc
   reserved tag to the word it will deliver, so that the delivery follows from the invariant in one step; or (ii) a start from a symbolic state
   constrained by the already inductive channel invariants (the delivery cycle is then within a few steps of the start). The depth-13 result is
   never presented as proof of the delivery. If neither route gives a result the property is reported as NOT ESTABLISHED, with what is proved.
+- **Strengthened method (docs/54 section 3).** The composed path includes the link controller and the L1 port guard and keeps source release and
+  destination completion apart. Every assumption has an exact discharging guarantee with parameter, interface, temporal, reset-domain, identity and
+  lifetime compatibility argued in writing; a register in a dependency cycle is not by itself a sound circular proof; assumptions are asserted at the
+  boundaries of the composed harness; a bounded guarantee makes the composed result bounded. For the symbolic-start proof: the invariants are proved
+  (base and step), the start constraints are exactly proved invariants (so every reachable state satisfies them), the property is not assumed, the
+  watched committed value is tied to the actual memory history, and the delivery is covered. Safety, reachability and conditional progress are
+  reported apart. The depth-16 check stays as a cross-check.
 - **Exit.** Each of the four obligations is ESTABLISHED (inductive, or bounded with the bound and its sufficiency argument) or CHARACTERISED (what
-  holds, what does not, why, and the residual risk). The budget of the stage is fixed in the manifest; it is not extended without the owner.
+  holds, what does not, why, and the residual risk; for AC-48 a characterisation is PARTIALLY SATISFIED). Budget: 3,600 s per solver check and 24 h
+  of wall-clock execution for the stage, not extended without the owner. Then **Stop 1**.
 - **Evidence classes.** FORMALLY PROVED (inductive), BOUNDED, COVERED, NOT ESTABLISHED, each named.
 
 ### PE-1.5b. Dynamic memory scheduling model
@@ -92,8 +107,21 @@ review after f, and earlier if a stage finds an architectural decision, a correc
 - **Calibration and validation.** Calibrated against the existing RTL (the closure's Group E runs are the calibration set). A NEW held-out workload
   set is defined, hashed and committed before any policy is compared (docs/51 section 3); the closure's held-out set has been seen and counts as
   calibration from now on. No selection rests on the model alone: the two or three policies the model separates are confirmed in RTL in stage f.
-- **Exit.** The policies are ranked on the held-out set or shown to be indistinguishable; the model's error on the held-out set is reported with its
-  largest deviations and their causes; the attribution covers the target workloads.
+- **Amendments of the owner (docs/54 section 6; planning only until stage b is authorized).**
+  - A parameterized PE-level hierarchical Roofline and traffic model extends the analytical bounds (suggested: `model/analytical/roofline.py`,
+    `memory_bounds.py`, `traffic.py`): compute peak, arithmetic intensity per memory boundary, L0 / L1 / external bandwidth with independent read
+    and write constraints, reuse and residency, activation / weight / result traffic, capacity and refill limits, small-M mapping limits, lower and
+    upper cycle bounds. Theoretical peak, achievable mapping bound and measured performance are kept apart; cycles and bytes per cycle are primary.
+  - The scheduler model is NEW, beside `model/cycle/l1cyc.py` and `model/cycle/trace.py` (unchanged). It generates its own scheduling decisions from
+    dependency graphs, resources, residency, queue occupancy, credits, external service and the policies; RTL traces calibrate and validate it and
+    are not the oracle of the policy under evaluation. What is abstracted (a calibrated matrix-execution latency is acceptable) is stated.
+  - One shared configuration and workload interface for the analytical, cycle and RTL models; no duplicate hand-kept hardware constants; a comparison
+    report per experiment configuration.
+  - Held-out method: the closure's held-out data are development data; a development-validation set and a final blind-test set are separate,
+    hashed and committed before comparisons; parameters and candidate policies are frozen before the blind evaluation; no refit against it.
+- **Exit.** The policies are ranked on the held-out set or shown to be indistinguishable; the model's error on the held-out set is reported (mandatory
+  mean absolute relative error at most 5 %, target 3 %; mean, median, P95, maximum, signed; by family, configuration, scale and traffic pattern);
+  the attribution covers the target workloads with at most 1 % unattributed wait.
 - **Evidence.** MODEL (calibrated), with the calibration error stated wherever a number is used.
 
 ### PE-1.5c. Capacity-aware residency
@@ -125,6 +153,11 @@ review after f, and earlier if a stage finds an architectural decision, a correc
   PERMISSION: whether a client is allowed to access the region. The contract does not claim that memory is invisible before completion; it states that
   an access without permission is refused at acceptance, without side effects.
 - **Compatibility.** A parameter selects the mechanism; with it off the subsystem behaves as at `pe1_4-closure` (records reproduced).
+- **Required content of the contract (docs/54 section 5).** Region identity and address-range overlap (distinct identifiers do not imply disjoint
+  ranges); read / write ownership compatibility; exclusive writer rules and reader permissions; acquisition and release; outstanding transactions
+  during release; completion and token association; token lifetime, generation, reuse and wraparound; reset domains, flush and recovery; visibility
+  versus permission; refusal, retry and backpressure; cross-module resource dependencies and progress assumptions. Human- and machine-readable.
+  The contract is prepared for **Stop 2**; no ownership RTL before the owner's explicit approval.
 - **Exit.** The contract is approved, implemented and verified to docs/52; the cost of the mechanism in cycles, logic and state is reported.
 
 ### PE-1.5e. Dynamic priority and credit allocation
@@ -155,8 +188,11 @@ review after f, and earlier if a stage finds an architectural decision, a correc
   4. A path attribution that scales: for the L1 at 64-byte words and for the integrated subsystem, the longest paths by module and port group with
      start and end flip-flops and fan-out (the structural part of AC-34).
   5. The report: performance, correctness, memory capacity, traffic, queue occupancy, fairness, generic logic cost, structural timing risks.
+  6. `L1ORG = 1` as a labelled comparison candidate against `L1ORG = 0` under matched hardware-resource budgets, workloads, bandwidth, capacity and
+     operating conditions: performance, storage, generic logic cost, structural timing, verification evidence. It is not adopted by this.
 - **Kept.** Negative results and Pareto alternatives; the three separate recommendation forms; proxies labelled as proxies; nothing frozen.
-- **Exit.** The acceptance matrix of docs/53 filled with evidence; the phase stops for architecture review.
+- **Exit.** The acceptance matrix of docs/53 filled with evidence; **Stop 3**. The phase status is the owner's decision; missing CI evidence blocks
+  PASS but not by itself CONDITIONAL PASS (docs/54, Q5).
 
 ## 5. Timing and macro feasibility
 

@@ -1,8 +1,9 @@
-# 51. PE-1.5: proposed experiment manifest (PROPOSAL, nothing run)
+# 51. PE-1.5: experiment manifest (approved with amendments; only stage a authorized)
 
-> Status: PROPOSED for the architecture owner's review. Nothing in it has been run and nothing is implemented. The machine-readable form is
-> `spec/pe1_5/experiment_manifest_proposed.yaml`; this document explains it. Where the two differ the YAML file governs. The stages are those of
-> docs/49 (revision 2); the checks named `F..` are rows of docs/52; the criteria named `AC-..` are those proposed in docs/53.
+> Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
+> Only the experiments of stage a are authorized. The machine-readable form is `spec/pe1_5/experiment_manifest.yaml` (the approved successor of
+> `experiment_manifest_proposed.yaml`); this document explains it. Where the two differ the YAML file governs. The stages are those of
+> docs/49 (revision 3); the checks named `F..` are rows of docs/52; the criteria named `AC-..` are those approved in docs/53.
 
 ## 1. What the manifest fixes, and when
 
@@ -20,7 +21,7 @@ its reason.
 | | |
 |---|---|
 | basis | commit `e58aee8`, tag `pe1_4-closure` |
-| default channel organisation | `L1ORG = 0`; the alternatives only as labelled comparison points |
+| default channel organisation | `L1ORG = 0`; `L1ORG = 1` as a labelled comparison candidate in stage f only; `L1ORG = 2`, `3` unadopted and not run |
 | closed path | `L1CV = 2, DMAC = 1, DIDQ = 4, DIOQ = 2` |
 | working configurations | `config/pe14c_dev.yaml`, `config/pe14c_candidate.yaml` and the hardware points of the closure's Group E manifest; anything else is an experiment |
 | scales | reduced; 64 x 64 as a validation target (not a product size) |
@@ -32,8 +33,9 @@ its reason.
 
 | set | role | content | rule |
 |---|---|---|---|
-| CAL | calibration | every workload the closure ran (reduced and target lists, sets H, C, K) | the closure's held-out set H has been seen; from PE-1.5 on it is calibration data |
-| H2 | held-out (stages b, e, f) | at least 20 new workloads at 64 x 64 from a generator with stated ranges and a fixed seed | defined, hashed and committed before any PE-1.5 policy or mechanism is compared; run once per candidate; never used to tune |
+| CAL | development and calibration | every workload the closure ran (reduced and target lists, sets H, C, K) | the closure's held-out set H has been seen; from PE-1.5 on it is development data |
+| DV | development-validation (stages b, e, f) | at least 20 new workloads at 64 x 64 from a generator with stated ranges and a fixed seed | defined, hashed and committed before any PE-1.5 policy is compared; may guide development; not used to fit parameters |
+| H2 | FINAL BLIND TEST (stages b, e, f) | at least 20 further new workloads, a different seed, the same generator ranges | *(owner, docs/54 6.4)* defined, hashed and committed before policy comparisons; evaluated once, after model parameters and candidate policies are frozen; nothing is refitted against it; if it guides a later change it is recorded as no longer blind and replaced by a new independent set |
 | RV | revisit workloads (stage c) | grouped and layered weight PROXIES whose live working set exceeds the L0, the L1 at 512 KiB, the L1 at 1 MiB | split into RV-cal and RV-held (at least a third, fixed before the planner is compared) |
 | DIR | directed and protocol scenarios | the closure's scenarios plus those of docs/52 for ownership, credits and read latency 4 | each scenario names the contract clause it exercises |
 
@@ -60,19 +62,23 @@ A gate count or a level count is a structural proxy. It is not an area, a freque
 | XA3 | injectivity of the address map | a combinational lemma over two symbolic addresses; parameter values enumerated | FA10 |
 | XA4 | reachability: both DMA directions at once; an aging-based arbitration decision; read reservation window exhausted | covers | FA11 to FA13 |
 
-Budget (proposed): at most 3,600 s per check and 24 h of solver time for the stage, fixed before the runs. An overrun is NOT ESTABLISHED.
+Budget *(approved, docs/54)*: at most 3,600 s per solver check and 24 h of wall-clock execution for the stage. Aggregate solver time, concurrency,
+memory limits, timeouts and tool versions are recorded separately. An overrun is NOT ESTABLISHED; a timed-out check is not restarted to get round
+the budget. The composed path of XA1 includes the link controller and the L1 port guard.
 
 ### Stage b: dynamic memory scheduling model (no RTL)
 
 | id | what | factors and levels | workloads |
 |---|---|---|---|
-| XB1 | calibration of the scheduler model against the RTL | - | CAL |
+| XB0 *(owner, docs/54 6.1)* | PE-level hierarchical Roofline and traffic model: compute peak, arithmetic intensity per memory boundary, read and write bandwidth limits of L0, L1 and the external interface, reuse and residency, traffic by kind, capacity and refill limits, small-M mapping limits, lower and upper cycle bounds | the hardware points and workloads of the other rows, through the shared interface | CAL, DV |
+| XB1 | calibration of the NEW scheduler model (beside `l1cyc.py` and `trace.py`; it makes its own decisions) against the RTL | - | CAL |
 | XB2 | refill-ahead depth | 1, 2, 4 blocks, unlimited (a bound) | CAL |
 | XB3 | drain policy | eager; lazy at 50 % and at 75 % occupancy; batched 2 and 4 blocks | CAL |
 | XB4 | overlap and dependency attribution | one dependency class relaxed at a time: operand arrival, L0 space, result drain, link credit, bank conflict, external availability (a bound, not a design) | CAL |
 | XB5 | feedback to the scheduler | none; queue occupancy; credits; both | CAL |
 | XB6 | the external side | the closure's physical widths; request latency 0, 16, 64, 256 cycles; steady, gated (period 256 and 4,096), random; L1 of 512 KiB, 1 MiB, 2 MiB | CAL |
-| XB7 | validation and ranking | the policies fixed by XB1 to XB6, run once | H2 |
+| XB7 | validation and ranking | development on DV; then parameters and candidate policies frozen (a commit) and run once | H2 (final blind) |
+| XB8 *(owner, docs/54 6.3)* | comparison report: analytical bounds, cycle-model predictions and RTL measurements for the same experiment configuration, from one configuration and workload interface | every configuration that has an RTL measurement | CAL, DV, H2 |
 
 Design: one factor at a time around a centre point, then the full cross of the two or three factors that matter.
 
@@ -106,7 +112,7 @@ Design: one factor at a time around a centre point, then the full cross of the t
 | XE5 | system-side agent with an explicit request / response protocol (a labelled stand-in) | rate as XB6; bursts of 1, 4, 16, 64 words; request latency 0, 16, 64, 256 cycles; 1, 2, 4, 8 flow-control credits |
 | XE6 | resource-dependency graph with ownership and the system port | every cycle with the rule that breaks it, or reported as unbroken; no global deadlock-freedom claim |
 
-Cap (proposed): at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
+Cap: at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
 
 ### Stage f: integrated verification and architecture design-space exploration
 
@@ -114,7 +120,8 @@ Cap (proposed): at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
 |---|---|---|---|
 | XF1 | shortlisted mechanisms together, reduced scale | - | CAL (reduced lists), DIR |
 | XF2 | shortlisted mechanisms together, 64 x 64 | the reference at `pe1_4-closure` and at most four combinations | H2, RV-held, once per candidate |
-| XF3 | read latency 4 in `l1_bank.v` and the response pipeline | latency 1, 2, 4; 1R1W and 1RW; 1, 4, 8, 16 banks | unit grid, DIR, formal FF1 to FF4 |
+| XF2b *(owner, docs/54 Q4)* | `L1ORG = 1` as a labelled comparison candidate against `L1ORG = 0` | matched hardware-resource budgets, bandwidth, capacity and operating conditions; performance, storage, generic logic, structural timing, verification evidence | the workloads of XF2 |
+| XF3 | read latency 4 in `l1_bank.v` and the response pipeline (mandatory; no 32-byte bank word: SA-5) | latency 1, 2, 4; 1R1W and 1RW; 1, 4, 8, 16 banks | unit grid, DIR, formal FF1 to FF4 |
 | XF4 | registered descriptor validation, registered memory boundary | each combinational or registered | reduced lists and the target list of CAL |
 | XF5 | integrated synthesis and scalable path attribution | the L1 at 64-byte words; the integrated subsystem at 8 x 8 and at the largest array the flow completes | - |
 | XF6 | final pass | every historical record and every PE-1.5 record produced again on the final files | - |
@@ -131,9 +138,9 @@ Cap (proposed): at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
 
 None of these is a prerequisite of a technology-independent experiment.
 
-## 7. Open for the owner
+## 7. Decided by the owner (docs/54)
 
-1. The caps on runs and the formal budgets are proposals.
-2. The 32-byte bank word of AC-27 is assigned to no stage by the review of 2026-12-15 (docs/50 section 2). It could join XF3 as one more level, be
-   covered by a scope amendment, or stay open.
-3. Whether `L1ORG = 1` is to appear as a labelled comparison point in XF2 (it would inform the separate decision on it) or not at all in PE-1.5.
+1. Formal budgets of stage a: approved (section 5, stage a).
+2. The 32-byte bank word of AC-27: deferred beyond PE-1.5 by scope amendment SA-5. NOT implemented; AC-27 is not satisfied by the amendment.
+3. `L1ORG = 1`: a labelled comparison candidate in stage f (XF2b); nowhere else.
+4. Review stops: after stage a; after stages b and c with the ownership contract ready, before stage d RTL; after stage f.

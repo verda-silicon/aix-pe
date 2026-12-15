@@ -1,8 +1,9 @@
-# 52. PE-1.5: verification and formal-proof matrix (PROPOSAL, nothing run)
+# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stage a in execution)
 
-> Status: PROPOSED for the architecture owner's review. No check of this document exists yet: no harness, no property, no test and no result. It
-> states what PE-1.5 would verify, by which method, and what each result may and may not be called. Stages as in docs/49 (revision 2), experiments
-> as in docs/51, criteria as proposed in docs/53. Names of existing checks are those of `results/pe1_4_closure/formal/properties.csv` at `e58aee8`.
+> Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
+> It states what PE-1.5 verifies, by which method, and what each result may and may not be called. It is a PLAN: results are in the stage reports
+> (stage a: the formal carry-over report), not here. Only the rows of section 2 are authorized for execution. Stages as in docs/49 (revision 2), experiments
+> as in docs/51, criteria as approved in docs/53. Names of existing checks are those of `results/pe1_4_closure/formal/properties.csv` at `e58aee8`.
 
 ## 1. Rules for every result
 
@@ -18,7 +19,10 @@
 
 Further rules:
 
-1. A budget is fixed before a run and recorded with the result.
+1. A budget is fixed before a run and recorded with the result. *(owner, docs/54)* Stage a: 3,600 s per solver check and 24 h of wall-clock execution
+   in total; aggregate solver time, concurrency, memory limits, timeouts and tool versions are recorded separately; a budget is not silently
+   increased and a timed-out check is not restarted repeatedly to get round it. A timeout is an unresolved proof obligation: not evidence of
+   correctness and not a functional defect.
 2. Inductive and bounded results are listed in separate columns everywhere.
 3. A bounded result is accompanied by the first cycle at which the checked event can occur. If that cycle is beyond the bound, the result says
    nothing about the event. (The depth-13 round trip with single-port banks and read latency 2 is the standing example: the checked delivery first
@@ -27,6 +31,15 @@ Further rules:
    result holds for that configuration only.
 5. Every new property has at least one seeded bug it detects.
 6. **No global deadlock-freedom claim is made.** Bounded-progress results are local and carry their assumptions.
+7. *(owner, docs/54 section 3.2)* Assume-guarantee: every assumption has an exact discharging guarantee, with parameter and interface, temporal,
+   reset-domain, identity and lifetime compatibility argued in writing, environmental assumptions listed apart, and a sound proof order or temporal
+   induction argument. A register in a dependency cycle is not by itself a sound circular proof. The pairing script is traceability only. The
+   assumptions are asserted at the boundaries of the composed harness. A bounded guarantee makes the composed result bounded; a composition of
+   bounded checks is not called inductive.
+8. *(owner, docs/54 section 3.3)* A proof from a symbolic start state: the start constraints are proved invariants (base and step), so that every
+   reachable state satisfies them; the property proved is not among the constraints; the watched committed value is tied to the actual memory
+   history; the checked event is covered. Delivery safety, reachability and conditional progress are reported apart, with the service and
+   backpressure assumptions of any progress statement.
 
 ## 2. Stage a: formal carry-over (AC-23, AC-25 of the original plan)
 
@@ -78,21 +91,27 @@ The lemma is then usable in B4. It says nothing about blocked or XOR maps, which
 
 ### 2.4 The three reachability targets
 
+*(owner, docs/54 section 3.5)* Each cover is placed in a harness whose safety checks it shows to be non-vacuous, and the seeded bugs of the new
+obligations are run.
+
 | row | target | where the cover goes | target result |
 |---|---|---|---|
 | FA11 | DMA-IN and DMA-OUT active in the same cycle (a DMA-IN word committed to the L0 while a read-out word is in flight) | a model holding both engines with the L1 abstracted to its port contract | COVERED |
 | FA12 | an aging-based arbitration decision (policy R3: a grant given because the age bound was reached, against the level order) | the harness of `arb_wait_4_R3_bound_4` and `arb_wait_4_R3_bound_16` | COVERED |
-| FA13 | the L1 read reservation window exhausted (a request held back because no place can be reserved) and its release | the harnesses of `rd_invariant` and `rd_stream` | COVERED |
+| FA13 | the L1 read reservation window exhausted (a request held back because no place can be reserved) and its subsequent release | the harnesses of `rd_invariant` and `rd_stream` | COVERED |
 
 ## 3. Stage b: the scheduling model
 
-| row | what | method | pass condition (proposed) |
+| row | what | method | pass condition |
 |---|---|---|---|
 | VB1 | the model reproduces the RTL on the calibration set | cycles of the model against the closure's Group E runs | error reported per stage (mean, largest); no threshold on calibration |
-| VB2 | the model on the held-out set | H2, run once after the policies are fixed | mean absolute error at most 5 %; every run above 15 % listed with its cause. Above the threshold the model is not used to rank in that region, and the report says so |
-| VB3 | attribution is complete | wait cycles by class against total wait cycles | unattributed wait at most 1 % of the wait cycles of every target workload |
+| VB2 | the model on the held-out sets | development-validation set during development; the final blind set once, after parameters and candidate policies are frozen | *(owner, docs/54)* mandatory: mean absolute relative error at most 5 % (target 3 %, not mandatory); mean, median, P95, maximum and signed error; every workload above 10 % explained; regions above 15 % named unsuitable for model-only ranking; errors by workload family, configuration, scale and traffic pattern |
+| VB3 | attribution is complete | wait cycles by class against total wait cycles | *(owner, docs/54)* unattributed wait at most 1 % of the total matrix wait cycles of each target workload; primary classes mutually exclusive (their sum equals the attributed wait: no double counting); secondary causes in separate columns; workloads with zero wait cycles reported as such and excluded from the ratio |
 | VB4 | the model's bounds enclose the RTL | analytical lower and upper bounds against every RTL run used | every run inside its bounds |
-| VB5 | no selection by model alone | the shortlist of stage b confirmed in RTL in stage f (XF2) | the RTL ranking reported beside the model's, with disagreements |
+| VB5 | no selection by model alone | the shortlist of stage b confirmed in RTL in stage f (XF2); rankings and relative differences of the model against RTL | the RTL ranking reported beside the model's, with disagreements; a predicted advantage comparable to the model's uncertainty selects nothing |
+| VB6 *(owner, docs/54 6.2)* | the scheduler model decides by itself | review and a test: the model run without any RTL trace as input to its decisions; `model/cycle/l1cyc.py`, `trace.py` and their results unchanged by hash | decisions come from dependency graphs, resources, residency, occupancy, credits, external service and policies; the abstracted matrix and L0 behaviours listed |
+| VB7 *(owner, docs/54 6.3)* | one configuration and workload interface | a test that the analytical, cycle and RTL models read the same definitions for the same experiment; a search for duplicated hardware constants | consistent; the comparison report (XB8) per experiment configuration |
+| VB8 *(owner, docs/54 6.4)* | held-out discipline | commit order: manifests of the development-validation and final blind sets before policy comparisons; freeze commit before the blind evaluation | order shown from the history; a blind set that guided a change is recorded as no longer blind |
 
 ## 4. Stage c: the capacity-aware planner
 
@@ -166,6 +185,6 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 | AC-23 (c) injectivity lemma | FA10 | open |
 | AC-25 three reachability targets | FA11 to FA13 | open |
 | AC-27 read latency 4 | FF1 to FF4, VF1 | open |
-| AC-27 32-byte bank word | none | open, not assigned (docs/50 section 2) |
+| AC-27 32-byte bank word | none | deferred beyond PE-1.5 by scope amendment SA-5 (docs/54 section 4); NOT implemented; AC-27 is not satisfied by the amendment |
 | AC-34 path attribution | VF6 | open (structural part); timing blocked |
 | AC-38 CI | none (not a verification row; docs/49 section 9) | open: NO CI RESULT |

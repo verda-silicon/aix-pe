@@ -327,3 +327,6 @@ The closure at `e58aee8` (tag `pe1_4-closure`) is accepted by the architecture o
 unchanged by the decision: AC-08, AC-11, AC-13 and AC-14 are accepted as closed; AC-23, AC-25, AC-27 and AC-34 stay partially satisfied and AC-38
 stays not satisfied; SA-1 to SA-4 stay explicit scope amendments. The open items are carried as docs/50 section 2 says. This matrix is not
 maintained further; PE-1.5 has its own (docs/53, proposed).
+
+Addition of 2026-12-15 (docs/54): the owner approved scope amendment **SA-5**, deferring 32-byte L1 bank words beyond PE-1.5. It is recorded apart
+from implemented functionality and does not change AC-27, which stays partially satisfied (read latency 4 is carried to PE-1.5f).
