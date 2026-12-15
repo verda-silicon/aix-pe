@@ -335,3 +335,7 @@ Addition of 2026-12-15 (docs/56, review stop 1 of PE-1.5): the owner accepted PE
 that means: **AC-23 and AC-25 keep their PE-1.4 states** (partially satisfied); the stage-a evidence (docs/55) established the round trip with
 single-port banks at latency 2 by induction for a small configuration, the address-map lemma and the three covers, and left the inductive order
 proof of the DMA-OUT engine, the discharge of assumption A3 and finding F-1 to stage f of PE-1.5. PE-1.4 remains CONDITIONAL PASS.
+
+Addition of 2026-12-15 (docs/63, review stop 2 of PE-1.5): the owner accepted PE-1.5b and PE-1.5c with open obligations and approved the direction of
+the ownership contract conditionally. Nothing in this matrix changes: **PE-1.4 remains CONDITIONAL PASS**; AC-23, AC-25, AC-27 and AC-34 stay
+partially satisfied; **AC-38 stays not satisfied (NO CI RESULT)**. The traceability of PE-1.5 is docs/53 section 7.

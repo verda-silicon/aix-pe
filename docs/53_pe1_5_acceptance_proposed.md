@@ -4,9 +4,9 @@
 > the architecture owner on 2026-12-15 with the amendments recorded in docs/54. The 42 identifiers AC-41 to AC-82 are kept; amendments are marked
 > *(owner, docs/54)*, and the modelling requirements are subclauses of AC-52, AC-53 and AC-55. **An approved criterion is not reinterpreted or
 > weakened after execution begins**; a criterion that turns out to be unreachable is reported with evidence and stays as written.
-> Stage a (AC-46 to AC-51) is executed and decided (section 7, docs/56). Stages b and c (AC-52 to AC-59) are executed and reported as EVIDENCE
-> (docs/58 section 7, docs/59 section 9; the decision on them is the owner's, at review stop 2). The contract of AC-60 is PROPOSED (docs/60).
-> **Nothing else is authorized.** Approval of the matrix is not authorization to pass a review stop (section 5).
+> Stages a, b and c (AC-46 to AC-59) are executed and decided (section 7; docs/56, docs/63). AC-60 is PENDING: the contract of docs/60 is amended
+> (revision 2) and waits for a contract-delta review. **Authorized: contract amendments, the arena feasibility modelling PE-1.5d.0 and planning.
+> Nothing else.** Approval of the matrix is not authorization to pass a review stop (section 5).
 >
 > Numbering continues the forty criteria of the original PE-1.4 plan (AC-01 to AC-40). Stages as in docs/49 (revision 3), experiments `X..` as in
 > docs/51, checks `F..` and `V..` as in docs/52.
@@ -163,9 +163,13 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-47 | **PARTIALLY SATISFIED** (owner, docs/56). Open: assumption A3 only bounded (FF6); environmental assumption E1 until finding F-1 is implemented and verified (FF8) |
 | AC-48 | **FULLY SATISFIED within the explicitly checked configuration and the approved proof scope** (owner, docs/56). Not generalized to product-scale configurations, arbitrary byte masks, arbitrary port counts or unproved parameter combinations (FF4, FF9, FF10 carry those). The unreduced depth-16 check stays NOT ESTABLISHED |
 | AC-49, AC-50, AC-51 | **FULLY SATISFIED** (owner, docs/56) |
-| AC-52 to AC-55 with their subclauses (stage b) | executed. Status AS EVIDENCE in docs/58 section 7; the owner's decision is not recorded yet (review stop 2) |
-| AC-56 to AC-59 (stage c) | executed. Status AS EVIDENCE in docs/59 section 9; the owner's decision is not recorded yet |
-| AC-60 | the contract is PROPOSED (docs/60 and its YAML form) with seven questions for the owner; NOT approved, so the criterion is not satisfied |
+| AC-52 (with AC-52a, b, c) | **SATISFIED** (owner, docs/63). Open obligation of AC-52c: the shared interface validated by a synthesis experiment in stage f |
+| AC-53 (with AC-53a, b) | **SATISFIED** (owner, docs/63). AC-53a: the final blind set covers 64 x 64 only; no blind validation is claimed for other array scales. The result holds within the tested workload and configuration domain; it is not a universal error bound (maximum blind error 32.7 %; limits in docs/58 section 5) |
+| AC-54 | **SATISFIED within the model-attribution scope** (owner, docs/63) |
+| AC-55 (with AC-55a) | **SATISFIED** (owner, docs/63): a negative policy result is a valid outcome |
+| AC-56, AC-58, AC-59 | **SATISFIED** (owner, docs/63) |
+| AC-57 | **PARTIALLY SATISFIED** (owner, docs/63): 614 plans of the reuse-unaware baseline policies break the waste rule C6 (no safety rule); the L0 planner is the imported one and is not re-planned in this phase. Carried into the final acceptance decision. Added requirement: a production-oriented reuse-aware policy passes every applicable safety and waste rule or reports explicit exceptions |
+| AC-60 | **PENDING** contract amendment and final approval (owner, docs/63). The general direction of docs/60 is approved; the amended contract (docs/60 revision 2) waits for a focused contract-delta review; no ownership RTL before it |
 | AC-61 to AC-82 | not started; not authorized |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.
