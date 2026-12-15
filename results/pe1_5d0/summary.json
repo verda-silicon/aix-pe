@@ -1,0 +1,1735 @@
+{
+ "evidence": "MODEL, EXPLORATORY (no RTL run)",
+ "runs": {
+  "listed": 4080,
+  "run": 3849,
+  "not_applicable": 231,
+  "errors": 0,
+  "break_a_safety_rule": 0,
+  "break_a_waste_rule_only": 1059
+ },
+ "stream_arenas_against_static_block_level": {
+  "256 steady; 2 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "best_single_mean": 1.0339,
+   "best_single_worst": 1.4688,
+   "best_single_worst_workload": "kx64_result_heavy",
+   "per_workload_best_mean": 1.0331,
+   "per_workload_best_worst": 1.4688,
+   "worst_workload": "kx64_result_heavy",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0003,
+     "worst": 1.0006
+    },
+    "revisit, layered": {
+     "mean": 1.0006,
+     "worst": 1.0015
+    },
+    "set K (closure)": {
+     "mean": 1.1934,
+     "worst": 1.4688
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 20,
+   "arenas_active_max": 2,
+   "control_operations_mean": 786,
+   "control_operations_per_tile": 5.78,
+   "arena_lifetime_mean": 134,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 7878,
+   "configurations_not_applicable": 0
+  },
+  "256 steady; 4 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 2,
+    "operand_tiles": 1,
+    "result_arenas": 2,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.0007,
+   "best_single_worst": 1.0034,
+   "best_single_worst_workload": "kx64_stream",
+   "per_workload_best_mean": 1.0007,
+   "per_workload_best_worst": 1.0034,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0003,
+     "worst": 1.0006
+    },
+    "revisit, layered": {
+     "mean": 1.0006,
+     "worst": 1.0015
+    },
+    "set K (closure)": {
+     "mean": 1.0015,
+     "worst": 1.0034
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 4,
+   "control_operations_mean": 802,
+   "control_operations_per_tile": 5.9,
+   "arena_lifetime_mean": 286,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 7323,
+   "configurations_not_applicable": 0
+  },
+  "256 steady; 8 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 4,
+    "operand_tiles": 1,
+    "result_arenas": 4,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.0007,
+   "best_single_worst": 1.0034,
+   "best_single_worst_workload": "kx64_stream",
+   "per_workload_best_mean": 1.0007,
+   "per_workload_best_worst": 1.0034,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0003,
+     "worst": 1.0006
+    },
+    "revisit, layered": {
+     "mean": 1.0006,
+     "worst": 1.0015
+    },
+    "set K (closure)": {
+     "mean": 1.0015,
+     "worst": 1.0034
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 7,
+   "control_operations_mean": 802,
+   "control_operations_per_tile": 5.9,
+   "arena_lifetime_mean": 537,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 7323,
+   "configurations_not_applicable": 4
+  },
+  "256 steady; 16 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 12,
+    "operand_tiles": 1,
+    "result_arenas": 4,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.0007,
+   "best_single_worst": 1.0034,
+   "best_single_worst_workload": "kx64_stream",
+   "per_workload_best_mean": 1.0007,
+   "per_workload_best_worst": 1.0034,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0003,
+     "worst": 1.0006
+    },
+    "revisit, layered": {
+     "mean": 1.0006,
+     "worst": 1.0015
+    },
+    "set K (closure)": {
+     "mean": 1.0015,
+     "worst": 1.0034
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 13,
+   "control_operations_mean": 802,
+   "control_operations_per_tile": 5.9,
+   "arena_lifetime_mean": 999,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 7321,
+   "configurations_not_applicable": 73
+  },
+  "64 steady; 2 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 1,
+    "operand_tiles": 2,
+    "result_arenas": 1,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.2237,
+   "best_single_worst": 1.3987,
+   "best_single_worst_workload": "kx64_result_heavy",
+   "per_workload_best_mean": 1.2217,
+   "per_workload_best_worst": 1.3688,
+   "worst_workload": "kx64_result_heavy",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.2148,
+     "worst": 1.2813
+    },
+    "revisit, layered": {
+     "mean": 1.2279,
+     "worst": 1.2815
+    },
+    "set K (closure)": {
+     "mean": 1.2203,
+     "worst": 1.3688
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 3,
+   "arenas_active_max": 2,
+   "control_operations_mean": 545,
+   "control_operations_per_tile": 4.02,
+   "arena_lifetime_mean": 391,
+   "arena_fill_mean": 0.853,
+   "unsealed_block_cycles_per_run": 95149,
+   "configurations_not_applicable": 0
+  },
+  "64 steady; 4 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 2,
+    "operand_tiles": 1,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "best_single_mean": 1.0049,
+   "best_single_worst": 1.0783,
+   "best_single_worst_workload": "rvh_i_layered_g6_m16",
+   "per_workload_best_mean": 1.0015,
+   "per_workload_best_worst": 1.0252,
+   "worst_workload": "kx64_result_heavy",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0002,
+     "worst": 1.0004
+    },
+    "revisit, layered": {
+     "mean": 1.0004,
+     "worst": 1.0012
+    },
+    "set K (closure)": {
+     "mean": 1.0067,
+     "worst": 1.0252
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 21,
+   "arenas_active_max": 4,
+   "control_operations_mean": 782,
+   "control_operations_per_tile": 5.76,
+   "arena_lifetime_mean": 431,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 28931,
+   "configurations_not_applicable": 0
+  },
+  "64 steady; 8 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 4,
+    "operand_tiles": 1,
+    "result_arenas": 4,
+    "result_readouts": 4
+   },
+   "best_single_mean": 0.9975,
+   "best_single_worst": 1.002,
+   "best_single_worst_workload": "rvh_i_layered_g6_m16",
+   "per_workload_best_mean": 0.9974,
+   "per_workload_best_worst": 1.0012,
+   "worst_workload": "rvh_i_layered_g6_m16",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0002,
+     "worst": 1.0004
+    },
+    "revisit, layered": {
+     "mean": 1.0004,
+     "worst": 1.0012
+    },
+    "set K (closure)": {
+     "mean": 0.9844,
+     "worst": 1.0011
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 7,
+   "control_operations_mean": 782,
+   "control_operations_per_tile": 5.76,
+   "arena_lifetime_mean": 565,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 28931,
+   "configurations_not_applicable": 4
+  },
+  "64 steady; 16 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 8,
+    "operand_tiles": 1,
+    "result_arenas": 8,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.0005,
+   "best_single_worst": 1.0027,
+   "best_single_worst_workload": "kx64_result_heavy",
+   "per_workload_best_mean": 0.9974,
+   "per_workload_best_worst": 1.0014,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0002,
+     "worst": 1.0004
+    },
+    "revisit, layered": {
+     "mean": 1.0004,
+     "worst": 1.0012
+    },
+    "set K (closure)": {
+     "mean": 0.9845,
+     "worst": 1.0014
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 13,
+   "control_operations_mean": 792,
+   "control_operations_per_tile": 5.83,
+   "arena_lifetime_mean": 616,
+   "arena_fill_mean": 0.735,
+   "unsealed_block_cycles_per_run": 28931,
+   "configurations_not_applicable": 73
+  },
+  "256, half of every 4,096; 2 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "best_single_mean": 1.5997,
+   "best_single_worst": 1.8956,
+   "best_single_worst_workload": "kx64_stream",
+   "per_workload_best_mean": 1.556,
+   "per_workload_best_worst": 1.8956,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.546,
+     "worst": 1.7397
+    },
+    "revisit, layered": {
+     "mean": 1.5259,
+     "worst": 1.6267
+    },
+    "set K (closure)": {
+     "mean": 1.6551,
+     "worst": 1.8956
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 0,
+   "arenas_active_max": 2,
+   "control_operations_mean": 415,
+   "control_operations_per_tile": 3.05,
+   "arena_lifetime_mean": 625,
+   "arena_fill_mean": 0.903,
+   "unsealed_block_cycles_per_run": 12382,
+   "configurations_not_applicable": 0
+  },
+  "256, half of every 4,096; 4 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 2,
+    "operand_tiles": 4,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "best_single_mean": 1.2324,
+   "best_single_worst": 1.3373,
+   "best_single_worst_workload": "rvh_iii_layered_g76_m4",
+   "per_workload_best_mean": 1.2299,
+   "per_workload_best_worst": 1.3348,
+   "worst_workload": "rv_ii_grouped_g44_m8",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.2471,
+     "worst": 1.3348
+    },
+    "revisit, layered": {
+     "mean": 1.2306,
+     "worst": 1.3343
+    },
+    "set K (closure)": {
+     "mean": 1.1947,
+     "worst": 1.2912
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 0,
+   "arenas_active_max": 4,
+   "control_operations_mean": 247,
+   "control_operations_per_tile": 1.82,
+   "arena_lifetime_mean": 1230,
+   "arena_fill_mean": 0.985,
+   "unsealed_block_cycles_per_run": 40995,
+   "configurations_not_applicable": 0
+  },
+  "256, half of every 4,096; 8 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "best_single_mean": 1.075,
+   "best_single_worst": 1.2413,
+   "best_single_worst_workload": "kx64_result_heavy",
+   "per_workload_best_mean": 1.0058,
+   "per_workload_best_worst": 1.027,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0079,
+     "worst": 1.0226
+    },
+    "revisit, layered": {
+     "mean": 1.0105,
+     "worst": 1.027
+    },
+    "set K (closure)": {
+     "mean": 0.99,
+     "worst": 1.0115
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 19,
+   "arenas_active_max": 8,
+   "control_operations_mean": 211,
+   "control_operations_per_tile": 1.55,
+   "arena_lifetime_mean": 1743,
+   "arena_fill_mean": 0.999,
+   "unsealed_block_cycles_per_run": 43295,
+   "configurations_not_applicable": 4
+  },
+  "256, half of every 4,096; 16 entries": {
+   "best_single_configuration": {
+    "operand_arenas": 8,
+    "operand_tiles": 1,
+    "result_arenas": 8,
+    "result_readouts": 1
+   },
+   "best_single_mean": 1.0553,
+   "best_single_worst": 1.0694,
+   "best_single_worst_workload": "rvh_iii_layered_g76_m4",
+   "per_workload_best_mean": 0.9977,
+   "per_workload_best_worst": 1.0024,
+   "worst_workload": "kx64_stream",
+   "by_family": {
+    "revisit, grouped": {
+     "mean": 1.0003,
+     "worst": 1.0006
+    },
+    "revisit, layered": {
+     "mean": 1.0006,
+     "worst": 1.0015
+    },
+    "set K (closure)": {
+     "mean": 0.9852,
+     "worst": 1.0024
+    }
+   },
+   "workloads": 22,
+   "within_2_percent": 22,
+   "arenas_active_max": 14,
+   "control_operations_mean": 506,
+   "control_operations_per_tile": 3.73,
+   "arena_lifetime_mean": 1439,
+   "arena_fill_mean": 0.798,
+   "unsealed_block_cycles_per_run": 10933,
+   "configurations_not_applicable": 73
+  }
+ },
+ "factor_effects": {
+  "256 steady; tiles per operand arena": {
+   "1": 1.0081,
+   "2": 1.0106,
+   "4": 1.0178
+  },
+  "256 steady; read-outs per result arena": {
+   "1": 1.0116,
+   "4": 1.0119
+  },
+  "256 steady; operand arenas": {
+   "1": 1.0371,
+   "2": 1.0044,
+   "3": 1.0233,
+   "4": 1.0042,
+   "6": 1.0042,
+   "8": 1.0021,
+   "12": 1.0019
+  },
+  "256 steady; result arenas": {
+   "1": 1.0302,
+   "2": 1.0043,
+   "4": 1.0032,
+   "8": 1.0021
+  },
+  "64 steady; tiles per operand arena": {
+   "1": 1.0356,
+   "2": 1.0373,
+   "4": 1.0582
+  },
+  "64 steady; read-outs per result arena": {
+   "1": 1.0434,
+   "4": 1.0417
+  },
+  "64 steady; operand arenas": {
+   "1": 1.2372,
+   "2": 1.0109,
+   "3": 1.0226,
+   "4": 1.007,
+   "6": 1.0095,
+   "8": 1.0045,
+   "12": 1.0031
+  },
+  "64 steady; result arenas": {
+   "1": 1.1248,
+   "2": 1.0102,
+   "4": 1.0053,
+   "8": 1.0045
+  },
+  "256, half of every 4,096; tiles per operand arena": {
+   "1": 1.3193,
+   "2": 1.282,
+   "4": 1.3256
+  },
+  "256, half of every 4,096; read-outs per result arena": {
+   "1": 1.3889,
+   "4": 1.23
+  },
+  "256, half of every 4,096; operand arenas": {
+   "1": 1.6349,
+   "2": 1.3956,
+   "3": 1.458,
+   "4": 1.1981,
+   "6": 1.2585,
+   "8": 1.0371,
+   "12": 1.1308
+  },
+  "256, half of every 4,096; result arenas": {
+   "1": 1.5439,
+   "2": 1.3258,
+   "4": 1.1692,
+   "8": 1.0371
+  }
+ },
+ "cache_arenas_against_block_level": {
+  "256 steady; 512 KiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0756,
+   "against_best_block_policy_mean": 1.0756,
+   "against_best_block_policy_worst": 1.143,
+   "worst_workload": "rvh_ii_layered_g40_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0503,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0527,
+     "worst": 1.0776
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0445,
+     "worst": 1.0628
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.1139,
+     "worst": 1.143
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0645,
+     "worst": 1.0672
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.1297,
+     "worst": 1.1326
+    }
+   },
+   "external_bytes_against_static": 0.5404,
+   "external_bytes_against_lru_quarter": 0.9313,
+   "blocks_per_cache_arena": [
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 55,
+   "control_operations_mean": 343,
+   "arenas_active_max": 4
+  },
+  "256 steady; 512 KiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.016,
+   "against_best_block_policy_mean": 1.016,
+   "against_best_block_policy_worst": 1.0413,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "within_2_percent_of_best_block": 13,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0243,
+     "worst": 1.0346
+    },
+    "class i, revisit, layered": {
+     "mean": 1.03,
+     "worst": 1.0413
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0116,
+     "worst": 1.014
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0128,
+     "worst": 1.0156
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0075,
+     "worst": 1.0087
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0083,
+     "worst": 1.0097
+    }
+   },
+   "external_bytes_against_static": 0.5255,
+   "external_bytes_against_lru_quarter": 0.9056,
+   "blocks_per_cache_arena": [
+    6,
+    7
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 25,
+   "control_operations_mean": 365,
+   "arenas_active_max": 8
+  },
+  "256 steady; 512 KiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0035,
+   "against_best_block_policy_mean": 1.0035,
+   "against_best_block_policy_worst": 1.0088,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "within_2_percent_of_best_block": 18,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0052,
+     "worst": 1.0073
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0068,
+     "worst": 1.0088
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0025,
+     "worst": 1.003
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0028,
+     "worst": 1.0033
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0017,
+     "worst": 1.0021
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0018,
+     "worst": 1.0021
+    }
+   },
+   "external_bytes_against_static": 0.5373,
+   "external_bytes_against_lru_quarter": 0.926,
+   "blocks_per_cache_arena": [
+    2
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 3,
+   "control_operations_mean": 443,
+   "arenas_active_max": 14
+  },
+  "256 steady; 1 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0922,
+   "against_best_block_policy_mean": 1.0922,
+   "against_best_block_policy_worst": 1.2424,
+   "worst_workload": "rv_iii_layered_g72_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0517,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0593,
+     "worst": 1.1049
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0668,
+     "worst": 1.0831
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0793,
+     "worst": 1.0923
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0667,
+     "worst": 1.0679
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.2376,
+     "worst": 1.2424
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 333,
+   "arenas_active_max": 4
+  },
+  "256 steady; 1 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0305,
+   "against_best_block_policy_mean": 1.0305,
+   "against_best_block_policy_worst": 1.0737,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "within_2_percent_of_best_block": 7,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0461,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0487,
+     "worst": 1.0737
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0252,
+     "worst": 1.0306
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.028,
+     "worst": 1.034
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0163,
+     "worst": 1.0187
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0181,
+     "worst": 1.021
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    12,
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 342,
+   "arenas_active_max": 8
+  },
+  "256 steady; 1 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0129,
+   "against_best_block_policy_mean": 1.0129,
+   "against_best_block_policy_worst": 1.0331,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "within_2_percent_of_best_block": 14,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0195,
+     "worst": 1.0277
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0242,
+     "worst": 1.0331
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0093,
+     "worst": 1.0113
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0103,
+     "worst": 1.0125
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0061,
+     "worst": 1.0071
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0067,
+     "worst": 1.0078
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    5
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 363,
+   "arenas_active_max": 13
+  },
+  "256 steady; 2 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0791,
+   "against_best_block_policy_mean": 1.0791,
+   "against_best_block_policy_worst": 1.1441,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0517,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0593,
+     "worst": 1.1049
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0711,
+     "worst": 1.0871
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.099,
+     "worst": 1.1081
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0811,
+     "worst": 1.0852
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.1108,
+     "worst": 1.1441
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    63
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 329,
+   "arenas_active_max": 4
+  },
+  "256 steady; 2 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0583,
+   "against_best_block_policy_mean": 1.0583,
+   "against_best_block_policy_worst": 1.1049,
+   "worst_workload": "rv_i_layered_g20_m16",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0517,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0593,
+     "worst": 1.1049
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0548,
+     "worst": 1.0665
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0642,
+     "worst": 1.0739
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0487,
+     "worst": 1.0547
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0687,
+     "worst": 1.0821
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    25,
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 332,
+   "arenas_active_max": 7
+  },
+  "256 steady; 2 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0269,
+   "against_best_block_policy_mean": 1.0269,
+   "against_best_block_policy_worst": 1.0737,
+   "worst_workload": "rvh_i_layered_g10_m4",
+   "within_2_percent_of_best_block": 8,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0433,
+     "worst": 1.0618
+    },
+    "class i, revisit, layered": {
+     "mean": 1.046,
+     "worst": 1.0737
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0207,
+     "worst": 1.0251
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0229,
+     "worst": 1.0278
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0134,
+     "worst": 1.0154
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0148,
+     "worst": 1.0172
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    10
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 338,
+   "arenas_active_max": 12
+  },
+  "64 steady; 512 KiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.1351,
+   "against_best_block_policy_mean": 1.3234,
+   "against_best_block_policy_worst": 1.5451,
+   "worst_workload": "rvh_ii_layered_g48_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1775,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1367,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2678,
+     "worst": 1.3621
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.4857,
+     "worst": 1.5451
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.4669,
+     "worst": 1.5252
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.4697,
+     "worst": 1.495
+    }
+   },
+   "external_bytes_against_static": 0.5404,
+   "external_bytes_against_lru_quarter": 0.9313,
+   "blocks_per_cache_arena": [
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 55,
+   "control_operations_mean": 343,
+   "arenas_active_max": 4
+  },
+  "64 steady; 512 KiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.9576,
+   "against_best_block_policy_mean": 1.1165,
+   "against_best_block_policy_worst": 1.2249,
+   "worst_workload": "rvh_ii_layered_g48_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0881,
+     "worst": 1.0978
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0767,
+     "worst": 1.1034
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.116,
+     "worst": 1.1547
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.144,
+     "worst": 1.2249
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.1805,
+     "worst": 1.1955
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.1008,
+     "worst": 1.114
+    }
+   },
+   "external_bytes_against_static": 0.5255,
+   "external_bytes_against_lru_quarter": 0.9056,
+   "blocks_per_cache_arena": [
+    6,
+    7
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 25,
+   "control_operations_mean": 365,
+   "arenas_active_max": 8
+  },
+  "64 steady; 512 KiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.8676,
+   "against_best_block_policy_mean": 1.0116,
+   "against_best_block_policy_worst": 1.0286,
+   "worst_workload": "rv_i_grouped_g12_m4",
+   "within_2_percent_of_best_block": 13,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.0204,
+     "worst": 1.0286
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0201,
+     "worst": 1.0232
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0083,
+     "worst": 1.0111
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0064,
+     "worst": 1.0073
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0113,
+     "worst": 1.0266
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0033,
+     "worst": 1.0037
+    }
+   },
+   "external_bytes_against_static": 0.5373,
+   "external_bytes_against_lru_quarter": 0.926,
+   "blocks_per_cache_arena": [
+    2
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 3,
+   "control_operations_mean": 443,
+   "arenas_active_max": 14
+  },
+  "64 steady; 1 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0594,
+   "against_best_block_policy_mean": 1.2678,
+   "against_best_block_policy_worst": 1.576,
+   "worst_workload": "rv_iii_layered_g72_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1831,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1465,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2542,
+     "worst": 1.3075
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.2457,
+     "worst": 1.3062
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.2827,
+     "worst": 1.2846
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.544,
+     "worst": 1.576
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 333,
+   "arenas_active_max": 4
+  },
+  "64 steady; 1 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.0052,
+   "against_best_block_policy_mean": 1.2029,
+   "against_best_block_policy_worst": 1.3823,
+   "worst_workload": "rv_iii_layered_g72_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1608,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1301,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.1961,
+     "worst": 1.2437
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.1826,
+     "worst": 1.2385
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.2124,
+     "worst": 1.2185
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.3589,
+     "worst": 1.3823
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    12,
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 342,
+   "arenas_active_max": 8
+  },
+  "64 steady; 1 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.8933,
+   "against_best_block_policy_mean": 1.069,
+   "against_best_block_policy_worst": 1.1105,
+   "worst_workload": "rvh_ii_grouped_g40_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.08,
+     "worst": 1.0926
+    },
+    "class i, revisit, layered": {
+     "mean": 1.0681,
+     "worst": 1.0832
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.0868,
+     "worst": 1.1105
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.0498,
+     "worst": 1.0741
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.0832,
+     "worst": 1.0955
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.0507,
+     "worst": 1.0623
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    5,
+    6
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 363,
+   "arenas_active_max": 14
+  },
+  "64 steady; 2 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.9964,
+   "against_best_block_policy_mean": 1.2345,
+   "against_best_block_policy_worst": 1.3246,
+   "worst_workload": "rvh_ii_layered_g48_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1831,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1465,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2634,
+     "worst": 1.3183
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.2697,
+     "worst": 1.3246
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.2955,
+     "worst": 1.299
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.2686,
+     "worst": 1.3107
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    63
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 329,
+   "arenas_active_max": 4
+  },
+  "64 steady; 2 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.9781,
+   "against_best_block_policy_mean": 1.2117,
+   "against_best_block_policy_worst": 1.2959,
+   "worst_workload": "rvh_ii_layered_g48_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1831,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1465,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2345,
+     "worst": 1.2825
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.2322,
+     "worst": 1.2959
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.2579,
+     "worst": 1.2622
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.2321,
+     "worst": 1.2575
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    25,
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 332,
+   "arenas_active_max": 7
+  },
+  "64 steady; 2 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 0.9382,
+   "against_best_block_policy_mean": 1.1623,
+   "against_best_block_policy_worst": 1.2222,
+   "worst_workload": "rvh_ii_grouped_g40_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.1608,
+     "worst": 1.2009
+    },
+    "class i, revisit, layered": {
+     "mean": 1.1334,
+     "worst": 1.1806
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.1807,
+     "worst": 1.2222
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.1635,
+     "worst": 1.2097
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.1975,
+     "worst": 1.2051
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.1484,
+     "worst": 1.1673
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    10,
+    12
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 338,
+   "arenas_active_max": 12
+  },
+  "256, half of every 4,096; 512 KiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.6385,
+   "against_best_block_policy_mean": 1.6385,
+   "against_best_block_policy_worst": 1.8313,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.5136,
+     "worst": 1.525
+    },
+    "class i, revisit, layered": {
+     "mean": 1.5444,
+     "worst": 1.5996
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.6085,
+     "worst": 1.6352
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.7007,
+     "worst": 1.8258
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.697,
+     "worst": 1.7216
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.7714,
+     "worst": 1.8313
+    }
+   },
+   "external_bytes_against_static": 0.5404,
+   "external_bytes_against_lru_quarter": 0.9313,
+   "blocks_per_cache_arena": [
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 55,
+   "control_operations_mean": 343,
+   "arenas_active_max": 4
+  },
+  "256, half of every 4,096; 512 KiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.3772,
+   "against_best_block_policy_mean": 1.3772,
+   "against_best_block_policy_worst": 1.5134,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.3133,
+     "worst": 1.3661
+    },
+    "class i, revisit, layered": {
+     "mean": 1.3012,
+     "worst": 1.3278
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.3041,
+     "worst": 1.3449
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.4687,
+     "worst": 1.4948
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.3922,
+     "worst": 1.41
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.5018,
+     "worst": 1.5134
+    }
+   },
+   "external_bytes_against_static": 0.5362,
+   "external_bytes_against_lru_quarter": 0.924,
+   "blocks_per_cache_arena": [
+    6,
+    7
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 28,
+   "control_operations_mean": 364,
+   "arenas_active_max": 8
+  },
+  "256, half of every 4,096; 512 KiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.2895,
+   "against_best_block_policy_mean": 1.2895,
+   "against_best_block_policy_worst": 1.4033,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.2163,
+     "worst": 1.2177
+    },
+    "class i, revisit, layered": {
+     "mean": 1.2568,
+     "worst": 1.2952
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2773,
+     "worst": 1.3297
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.2863,
+     "worst": 1.377
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.337,
+     "worst": 1.3539
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.3545,
+     "worst": 1.4033
+    }
+   },
+   "external_bytes_against_static": 0.5359,
+   "external_bytes_against_lru_quarter": 0.9235,
+   "blocks_per_cache_arena": [
+    2,
+    3
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 2,
+   "control_operations_mean": 439,
+   "arenas_active_max": 14
+  },
+  "256, half of every 4,096; 1 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.6659,
+   "against_best_block_policy_mean": 1.6659,
+   "against_best_block_policy_worst": 2.066,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.5136,
+     "worst": 1.525
+    },
+    "class i, revisit, layered": {
+     "mean": 1.5491,
+     "worst": 1.5996
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.6311,
+     "worst": 1.6711
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.6466,
+     "worst": 1.6716
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.6381,
+     "worst": 1.6414
+    },
+    "class iii, revisit, layered": {
+     "mean": 2.0561,
+     "worst": 2.066
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 333,
+   "arenas_active_max": 4
+  },
+  "256, half of every 4,096; 1 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.3505,
+   "against_best_block_policy_mean": 1.3505,
+   "against_best_block_policy_worst": 1.4422,
+   "worst_workload": "rvh_iii_layered_g76_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.3236,
+     "worst": 1.3661
+    },
+    "class i, revisit, layered": {
+     "mean": 1.2996,
+     "worst": 1.3278
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.3181,
+     "worst": 1.3658
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.3571,
+     "worst": 1.401
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.3835,
+     "worst": 1.4
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.4337,
+     "worst": 1.4422
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    12,
+    15
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 339,
+   "arenas_active_max": 8
+  },
+  "256, half of every 4,096; 1 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.3165,
+   "against_best_block_policy_mean": 1.3165,
+   "against_best_block_policy_worst": 1.4247,
+   "worst_workload": "rvh_iii_layered_g76_m4",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.281,
+     "worst": 1.3661
+    },
+    "class i, revisit, layered": {
+     "mean": 1.2688,
+     "worst": 1.3052
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.2977,
+     "worst": 1.3449
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.2862,
+     "worst": 1.345
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.3577,
+     "worst": 1.3705
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.4179,
+     "worst": 1.4247
+    }
+   },
+   "external_bytes_against_static": 0.4341,
+   "external_bytes_against_lru_quarter": 0.9469,
+   "blocks_per_cache_arena": [
+    5,
+    6
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 362,
+   "arenas_active_max": 14
+  },
+  "256, half of every 4,096; 2 MiB; 4 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.6254,
+   "against_best_block_policy_mean": 1.6254,
+   "against_best_block_policy_worst": 1.7709,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.5136,
+     "worst": 1.525
+    },
+    "class i, revisit, layered": {
+     "mean": 1.5491,
+     "worst": 1.5996
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.6386,
+     "worst": 1.6715
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.6746,
+     "worst": 1.682
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.65,
+     "worst": 1.6526
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.7236,
+     "worst": 1.7709
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    63
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 329,
+   "arenas_active_max": 4
+  },
+  "256, half of every 4,096; 2 MiB; 8 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.388,
+   "against_best_block_policy_mean": 1.388,
+   "against_best_block_policy_worst": 1.5249,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.3219,
+     "worst": 1.3661
+    },
+    "class i, revisit, layered": {
+     "mean": 1.3283,
+     "worst": 1.4488
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.3918,
+     "worst": 1.4719
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.4049,
+     "worst": 1.456
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.4117,
+     "worst": 1.4497
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.4731,
+     "worst": 1.5249
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    25,
+    31
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 331,
+   "arenas_active_max": 7
+  },
+  "256, half of every 4,096; 2 MiB; 16 entries": {
+   "workloads": 18,
+   "not_applicable": 0,
+   "against_static_block_mean": 1.3421,
+   "against_best_block_policy_mean": 1.3421,
+   "against_best_block_policy_worst": 1.4685,
+   "worst_workload": "rvh_iii_layered_g88_m8",
+   "within_2_percent_of_best_block": 0,
+   "by_family": {
+    "class i, revisit, grouped": {
+     "mean": 1.281,
+     "worst": 1.3661
+    },
+    "class i, revisit, layered": {
+     "mean": 1.32,
+     "worst": 1.4488
+    },
+    "class ii, revisit, grouped": {
+     "mean": 1.317,
+     "worst": 1.3601
+    },
+    "class ii, revisit, layered": {
+     "mean": 1.34,
+     "worst": 1.401
+    },
+    "class iii, revisit, grouped": {
+     "mean": 1.3697,
+     "worst": 1.3788
+    },
+    "class iii, revisit, layered": {
+     "mean": 1.4154,
+     "worst": 1.4685
+    }
+   },
+   "external_bytes_against_static": 0.3765,
+   "external_bytes_against_lru_quarter": 0.9679,
+   "blocks_per_cache_arena": [
+    10,
+    12
+   ],
+   "fetched_ahead_and_evicted_unread": 0,
+   "waste_rule_exceptions": 0,
+   "control_operations_mean": 338,
+   "arenas_active_max": 13
+  }
+ }
+}

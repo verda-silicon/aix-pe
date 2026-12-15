@@ -51,6 +51,19 @@ def lists():
                         for rc, ro, rr in splits:
                             L.append(dict(id=f"cache__{b}__{cap}__{ext}__{R}_{rc}_{ro}_{rr}", kind="cache arenas", base=b, capacity=cap, external=ext, policy=f"{rc} weight-cache + {ro} activation + {rr} result arenas", entries=R,
                                           cfg=dict(cache_arenas=rc, operand_arenas=ro, operand_tiles=2, result_arenas=rr, result_readouts=4)))
+    # ADDED AFTER THE FIRST RESULTS (labelled; not in the list committed before the first runs). (1) The cache lists gave every result arena four read-outs,
+    # so on the gated interface they repeat the small-result-region loss of docs/59 and say nothing about weight-cache arenas: the same lists with sixteen
+    # read-outs per result arena, gated interface only. (2) Whole-arena sealing costs more the larger the arenas: an alternative with a sealed-up-to mark
+    # per arena (a block is readable once it is in), steady interfaces, to quantify what a simpler mechanism than a larger table would recover.
+    for b in rv:
+        for cap in C.RTL_CAPS:
+            for R, splits in CACHE.items():
+                for rc, ro, rr in splits:
+                    L.append(dict(id=f"cache16__{b}__{cap}__{R}_{rc}_{ro}_{rr}", kind="cache arenas, 16 read-outs per result arena (added)", base=b, capacity=cap, external="256, half of every 4,096",
+                                  policy=f"{rc} weight-cache + {ro} activation + {rr} result arenas", entries=R, cfg=dict(cache_arenas=rc, operand_arenas=ro, operand_tiles=2, result_arenas=rr, result_readouts=16)))
+                    for ext in ("256 steady", "64 steady"):
+                        L.append(dict(id=f"cachep__{b}__{cap}__{ext}__{R}_{rc}_{ro}_{rr}", kind="cache arenas, progressive seal (added)", base=b, capacity=cap, external=ext,
+                                      policy=f"{rc} weight-cache + {ro} activation + {rr} result arenas; sealed-up-to mark", entries=R, cfg=dict(cache_arenas=rc, operand_arenas=ro, operand_tiles=2, result_arenas=rr, result_readouts=4, seal="progressive")))
     return L
 
 
@@ -106,20 +119,24 @@ def one(x):
 
 def manifest():
     L = lists(); os.makedirs(RES, exist_ok=True)
-    json.dump(dict(note="PE-1.5d.0, the arena feasibility study (docs/63 section 7): EXPLORATORY, MODEL ONLY. Written and committed before the runs. Workloads: RV (18, results/pe1_5b/sets_manifest.json) and set K of the closure (4); H2 is not used. "
+    json.dump(dict(history="First written and committed at 31205ad with the lists block, stream arenas and cache arenas, before any run. Rewritten ONCE after those three lists had run, to add two lists marked '(added)' for the reasons given in "
+                           "tools/pe1_5d0.py lists(); committed before they ran. No list that had run was changed.",
+                   note="PE-1.5d.0, the arena feasibility study (docs/63 section 7): EXPLORATORY, MODEL ONLY. Written and committed before the runs. Workloads: RV (18, results/pe1_5b/sets_manifest.json) and set K of the closure (4); H2 is not used. "
                         "Block-level baselines are run again with the same files; no result of stages b and c is changed.", table_entries=sorted(STREAM), stream_splits=STREAM, cache_splits=CACHE, tiles_per_operand_arena=NT, readouts_per_result_arena=NR, external_interfaces=EXTS,
                    block_level_policies=BLOCK, engineering_target="2 % mean degradation against the block-level planner: a target, not a threshold", runs=[dict(id=x["id"], kind=x["kind"], cfg=x["cfg"]) for x in L]), open(os.path.join(RES, "run_manifest.json"), "w"), indent=1, sort_keys=True)
     import collections
     print(collections.Counter(x["kind"] for x in L)); return 0
 
 
-def run():
-    L = lists()
+def run(only_added=False):
+    L = [x for x in lists() if ("(added)" in x["kind"]) == only_added]
+    old = [r for r in csv.DictReader(open(os.path.join(RES, "runs.csv")))] if only_added else []
     C.prederive([C.spec("d0", x["base"], x["capacity"], "static", x["external"]) for x in L])
     rows = B.pool_map(one, L)
-    fields = list(dict.fromkeys(k for r in rows for k in r))
+    allr = [r for r in old if "(added)" not in r["kind"]] + rows
+    fields = list(dict.fromkeys(k for r in allr for k in r))
     with open(os.path.join(RES, "runs.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n", restval=""); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n", restval=""); w.writeheader(); w.writerows(allr)
     ok = [r for r in rows if r.get("model_cycles")]
     print(len(rows), "listed;", len(ok), "run;", sum(1 for r in rows if r.get("not_applicable")), "not applicable;", sum(1 for r in rows if r.get("error")), "errors;", sum(1 for r in ok if not r["plan_safe"]), "break a safety rule;", sum(1 for r in ok if not r["finished"]), "unfinished")
     for r in rows:
@@ -170,35 +187,42 @@ def summary():
             fx[f"{ext}; {name}"] = {str(v): round(gm([I(r, "model_cycles") / blk[(r["base"], "512 KiB", ext, "static")] for r in S if r["external"] == ext and json.loads(r["cfg"])[key] == v]), 4) for v in vals}
     doc["factor_effects"] = fx
     # ---- cache arenas against block-level reuse-aware residency
-    K = [r for r in ok if r["kind"] == "cache arenas"]
-    ca = {}
-    for ext in EXTS:
-        for cap in C.RTL_CAPS:
-            for Rn in sorted(CACHE):
-                q = [r for r in K if r["external"] == ext and r["capacity"] == cap and int(r["entries"]) == Rn]
-                if not q:
-                    continue
-                per = {}
-                for b in sorted({r["base"] for r in q}):
-                    per[b] = min((r for r in q if r["base"] == b), key=lambda r: I(r, "model_cycles"))
-                ref = lambda b, p: blk[(b, cap, ext, p)]
-                best_block = lambda b: min(ref(b, p) for p in BLOCK)
-                v_s = [I(m, "model_cycles") / ref(b, "static") for b, m in per.items()]; v_b = [I(m, "model_cycles") / best_block(b) for b, m in per.items()]
-                wb = max(per, key=lambda b: I(per[b], "model_cycles") / best_block(b))
-                fam = {}
-                for b, m in per.items():
-                    fam.setdefault(f"class {m['working_set_class']}, {m['family']}", []).append(I(m, "model_cycles") / best_block(b))
-                ca[f"{ext}; {cap}; {Rn} entries"] = dict(workloads=len(per), not_applicable=len({r["base"] for r in R if r["kind"] == "cache arenas" and r["external"] == ext and r["capacity"] == cap and int(r["entries"]) == Rn}) - len(per),
-                                                         against_static_block_mean=round(gm(v_s), 4), against_best_block_policy_mean=round(gm(v_b), 4), against_best_block_policy_worst=round(max(v_b), 4), worst_workload=wb,
-                                                         within_2_percent_of_best_block=sum(1 for v in v_b if v <= 1.02), by_family={f: dict(mean=round(gm(v), 4), worst=round(max(v), 4)) for f, v in sorted(fam.items())},
-                                                         external_bytes_against_static=round(gm([I(m, "bytes_external_to_l1") / bx[(b, cap, ext, "static")] for b, m in per.items()]), 4),
-                                                         external_bytes_against_lru_quarter=round(gm([I(m, "bytes_external_to_l1") / bx[(b, cap, ext, "lru_quarter")] for b, m in per.items()]), 4),
-                                                         blocks_per_cache_arena=sorted({I(m, "cache_arena_blocks") for m in per.values()}), fetched_ahead_and_evicted_unread=sum(I(m, "fetched_ahead_and_evicted_unread") for m in per.values()),
-                                                         waste_rule_exceptions=sum(I(m, "waste_violations") for m in per.values()), control_operations_mean=round(sum(I(m, "control_operations") for m in per.values()) / len(per)), arenas_active_max=max(I(m, "arenas_active_max") for m in per.values()))
-    doc["cache_arenas_against_block_level"] = ca
+    cak = {}
+    for kind in ("cache arenas", "cache arenas, 16 read-outs per result arena (added)", "cache arenas, progressive seal (added)"):
+      K = [r for r in ok if r["kind"] == kind]
+      ca = cak[kind] = {}
+      for ext in EXTS:
+          for cap in C.RTL_CAPS:
+              for Rn in sorted(CACHE):
+                  q = [r for r in K if r["external"] == ext and r["capacity"] == cap and int(r["entries"]) == Rn]
+                  if not q:
+                      continue
+                  per = {}
+                  for b in sorted({r["base"] for r in q}):
+                      per[b] = min((r for r in q if r["base"] == b), key=lambda r: I(r, "model_cycles"))
+                  ref = lambda b, p: blk[(b, cap, ext, p)]
+                  best_block = lambda b: min(ref(b, p) for p in BLOCK)
+                  v_s = [I(m, "model_cycles") / ref(b, "static") for b, m in per.items()]; v_b = [I(m, "model_cycles") / best_block(b) for b, m in per.items()]
+                  wb = max(per, key=lambda b: I(per[b], "model_cycles") / best_block(b))
+                  fam = {}
+                  for b, m in per.items():
+                      fam.setdefault(f"class {m['working_set_class']}, {m['family']}", []).append(I(m, "model_cycles") / best_block(b))
+                  ca[f"{ext}; {cap}; {Rn} entries"] = dict(workloads=len(per), not_applicable=len({r["base"] for r in R if r["kind"] == kind and r["external"] == ext and r["capacity"] == cap and int(r["entries"]) == Rn}) - len(per),
+                                                           against_static_block_mean=round(gm(v_s), 4), against_best_block_policy_mean=round(gm(v_b), 4), against_best_block_policy_worst=round(max(v_b), 4), worst_workload=wb,
+                                                           within_2_percent_of_best_block=sum(1 for v in v_b if v <= 1.02), by_family={f: dict(mean=round(gm(v), 4), worst=round(max(v), 4)) for f, v in sorted(fam.items())},
+                                                           external_bytes_against_static=round(gm([I(m, "bytes_external_to_l1") / bx[(b, cap, ext, "static")] for b, m in per.items()]), 4),
+                                                           external_bytes_against_lru_quarter=round(gm([I(m, "bytes_external_to_l1") / bx[(b, cap, ext, "lru_quarter")] for b, m in per.items()]), 4),
+                                                           blocks_per_cache_arena=sorted({I(m, "cache_arena_blocks") for m in per.values()}), fetched_ahead_and_evicted_unread=sum(I(m, "fetched_ahead_and_evicted_unread") for m in per.values()),
+                                                           waste_rule_exceptions=sum(I(m, "waste_violations") for m in per.values()), control_operations_mean=round(sum(I(m, "control_operations") for m in per.values()) / len(per)), arenas_active_max=max(I(m, "arenas_active_max") for m in per.values()))
+    doc["cache_arenas_against_block_level"] = cak["cache arenas"]
+    doc["added_after_first_results"] = {k: v for k, v in cak.items() if "(added)" in k}
+    ca = cak["cache arenas"]
     json.dump(doc, open(os.path.join(RES, "summary.json"), "w"), indent=1)
     for k, v in st.items():
         print(k, "| per-workload best: mean", v["per_workload_best_mean"], "worst", v["per_workload_best_worst"], v["worst_workload"], "| best single:", v["best_single_mean"], v["best_single_worst"], v["best_single_configuration"])
+    for kk, cc in doc["added_after_first_results"].items():
+        for k, v in cc.items():
+            print(kk[:34], k, "| vs best block", v["against_best_block_policy_mean"], "worst", v["against_best_block_policy_worst"], "| vs static", v["against_static_block_mean"])
     for k, v in ca.items():
         print(k, "| vs best block", v["against_best_block_policy_mean"], "worst", v["against_best_block_policy_worst"], v["worst_workload"], "| vs static", v["against_static_block_mean"], "| ext bytes vs lru_q", v["external_bytes_against_lru_quarter"], "n/a", v["not_applicable"])
     return 0
@@ -285,4 +309,4 @@ def report():
 
 if __name__ == "__main__":
     a = sys.argv[1:2]
-    sys.exit(manifest() if a == ["manifest"] else run() if a == ["run"] else summary() if a == ["summary"] else report() if a == ["report"] else (print(__doc__) or 2))
+    sys.exit(manifest() if a == ["manifest"] else run() if a == ["run"] else run(True) if a == ["run-added"] else summary() if a == ["summary"] else report() if a == ["report"] else (print(__doc__) or 2))

@@ -1,4 +1,4 @@
-# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 5, approved with amendments; at review stop 2)
+# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 6, approved with amendments; after the decision at review stop 2)
 
 > Status: APPROVED by the architecture owner on 2026-12-15 subject to the amendments of docs/54, which revision 3 incorporates (revision 2 is in the
 > history at `87df7ba`, the first version at `e58aee8`, revision 3 at `27e7407`). Revision 4 records the owner's decision at review stop 1
@@ -226,6 +226,20 @@ What stages b and c change in the later stages, as proposals for the owner (docs
 that matters and should not be bounded below four blocks; no candidate drain policy improves on eager drain; a larger L1 pays only where the external
 interface limits the run AND the workload revisits more distinct data than the smaller L1 holds; the hardware proposed for stage d enforces and
 does not schedule.
+
+## 4c. State after the owner's decision at review stop 2 (docs/63)
+
+| stage | state |
+|---|---|
+| a | accepted with open obligations (docs/56) |
+| b, c | **accepted with open obligations (docs/63)**: AC-52 to AC-56, AC-58 and AC-59 satisfied (AC-54 within the model-attribution scope; AC-53 for 64 x 64 and the tested domain); **AC-57 partially satisfied**; the synthesis-interface validation of AC-52c is an obligation of stage f. Their results are historical and are not repeated or changed |
+| d | the contract's direction is approved; **AC-60 is pending**. Done under the authorization of docs/63: the amended contract (docs/60 revision 2), the arena feasibility study PE-1.5d.0 (docs/64), the revised mechanisms, verification obligations and budgets (docs/61 revision 2). **Stopped for a contract-delta review. No ownership RTL and no F-1 RTL exists** |
+| e | not authorized. The system-side agent stays required; dynamic priority is adopted only on evidence (docs/63 section 9) |
+| f | not authorized. Its manifest gains the result-region sizing rule, independent write-channel widths, the RTL confirmation of model-only points and the synthesis validation of the shared interface (XF9 to XF12) |
+
+Capacity candidates (nothing frozen): 512 KiB the primary working candidate; 1 MiB the reuse-heavy comparison; 2 MiB the large-working-set
+sensitivity point; 256 KiB exploratory until it has RTL evidence. Static scheduling with unlimited refill-ahead and eager drain is the performance
+reference. Software schedules; hardware protects, executes, accounts and keeps the protocol.
 
 ## 5. Timing and macro feasibility
 

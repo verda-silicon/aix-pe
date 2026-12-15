@@ -1,90 +1,141 @@
-# PROPOSED memory-region ownership contract, version 1 (PE-1.5d; docs/60 is the readable form). NOT APPROVED: submitted to the architecture owner at
-# review stop 2 (docs/56). No RTL implements it. Where docs/60 and this file differ, docs/60 governs until approval; after approval this file is
-# the machine-readable reference from which the reference checker of stage d is written.
+# Memory-region ownership contract, version 1, REVISION 2 (PE-1.5d; docs/60 is the readable form). AMENDED after review stop 2 (docs/63): the direction
+# is approved by the architecture owner; this text is NOT approved for RTL implementation until the contract-delta review. No RTL implements it.
+# Revision 1 is this file at commit 3c01dcb. Where docs/60 and this file differ, docs/60 governs until approval; after approval this file is the
+# machine-readable reference from which the reference checker of stage d is written.
 contract: aix-pe-ownership-contract
 version: 1
-status: proposed
+revision: 2
+status: "amended proposal; direction approved (docs/63); waits for the contract-delta review; not approved for RTL"
 document: docs/60_pe1_5d_ownership_contract_proposed.md
-extends: "memory contract version 3 (docs/39, spec/memory_contract_v3.yaml), which stays valid; clause VA-3 of version 3 is REPLACED by the configuration clauses CF-1 to CF-9 (finding F-1, docs/56 section 3)"
-selected_by: "a parameter (working name OWN): 0 = off, the subsystem behaves as at the tag pe1_4-closure except for the configuration clauses, which have a parameter of their own (working name CFGV); 1 = this contract"
+extends: "memory contract version 3 (docs/39, spec/memory_contract_v3.yaml), which stays valid; with CFGV = 1 clause VA-3 of version 3 is replaced by CF-1 to CF-9 (finding F-1)"
 parameters:
   OWN:    {values: [0, 1], default: 0, what: "ownership mechanism present"}
-  CFGV:   {values: [0, 1], default: 0, what: "configuration validity: 0 = clause VA-3 of version 3 (window clipped to the capacity; the behaviour of record); 1 = clauses CF-1 to CF-9"}
-  OWNR:   {min: 1, what: "region table entries per L1 (a region identifier is an index of the table)"}
-  OWNGW:  {min: 1, what: "generation bits per entry"}
-  note: "names and ranges are working names for the review; the schema entry is made with the RTL of stage d"
+  CFGV:   {values: [0, 1], default: 0, what: "configuration validity: 0 = the behaviour of record (window clipped to the capacity); 1 = clauses CF-1 to CF-9. Built in stage d (mechanism M1)"}
+  OWNR:   {experiment_values: [2, 4, 8, 16], what: "region table entries per L1; the primary candidate granularity of an entry is an ARENA"}
+  OWNGW:  {experiment_value: 4, what: "generation bits per entry; a starting experiment parameter, not a product parameter"}
+  ports:  {experiment_values: [1, 2, 4], what: "L1 ports (the approved port-count sensitivity)"}
+  note: "working names; the schema entries are made with the RTL of stage d"
 terms:
   capacity: "CAP = L1NB * L1DEPTH words: one constant of the instance, the only definition of the physical capacity that any module uses"
-  address_domain: "word addresses of the L1 (a word is L0WB bytes); a byte address on a descriptor is a word address times L0WB and is refused if it is not (code ALIGN, unchanged)"
-  region: "a table entry with a half-open word range [lo, hi) inside CAP, a state, a generation, a manager port, a writer port and a set of reader ports"
-  token: "(region identifier, generation): what a request presents to name the region it accesses"
-  manager: "the port that acquired the region; only it releases it"
-  writer: "the one port that may write the region while it is WRITING"
-  readers: "the ports that may read the region while it is SEALED"
+  address_domain: "word addresses [0, CAP)"
+  region: "a table entry: a half-open word range [lo, hi), a state, a generation, a manager port, a writer port, a set of reader ports"
+  arena: "a region that holds several blocks which are acquired, sealed and released together (the primary candidate granularity; docs/64)"
+  token: "(region identifier, generation)"
+  request: "one read or write request of an L1 port; a PE descriptor of either direction becomes exactly one L1 request"
+  authorized: "of a descriptor: its one L1 request has been accepted by the L1 port guard"
+configuration:
+  valid: "0 <= cfg_wlo <= cfg_whi <= CAP"
+  empty_window: "cfg_wlo = cfg_whi inside [0, CAP]: valid, the port is DISABLED (it opens and accepts no memory request)"
+  invalid: ["cfg_wlo > cfg_whi", "cfg_whi > CAP (including an empty window outside the address domain)"]
+  invalid_update: "rejected with cfg_err (code CONFIG); pending and active configurations unchanged; no transaction of any port affected; not clipped"
+  activation: "only at the CLOSED to OPEN transition, from the pending configuration; a port with no accepted valid configuration cannot open"
+  one_capacity: "the PE's controllers, the ownership logic and the L1 port guard use the active window registers and CAP; the port guard checks independently as the final boundary"
 states:
-  FREE:    "no range, no permission; the entry can be acquired"
-  WRITING: "the writer port may write inside the range and may read it; nobody else may access it"
-  SEALED:  "every word the writer was accepted to write is committed; the reader ports may read inside the range; nobody may write"
+  FREE:     "no range, no permission; the entry can be acquired"
+  WRITING:  "the writer port may write (several requests) and read inside the range; nobody else may access it"
+  SEALED:   "every write request accepted for this generation is committed and no further write of this generation is accepted; the reader ports may read. NOT a statement that every word was initialized"
+  RETIRING: "released or its manager was reset: no new request, no control operation; the range stays protected against overlapping acquisition; requests accepted before complete or are cancelled by their own port's flush"
 transitions:
-  - {from: FREE,    to: WRITING, by: "ACQUIRE of a managing port", condition: "CF-valid range; no overlap with any entry that is not FREE; the entry is FREE"}
-  - {from: WRITING, to: SEALED,  by: "SEAL of the writer port, or the completion OK of a descriptor that names the region with its seal flag", condition: "no write request of the region is outstanding"}
-  - {from: WRITING, to: FREE,    by: "RELEASE of the manager port; or a flush or reset of the manager port", condition: "RELEASE: no request of the region is outstanding (else refused BUSY). Flush of the manager: unconditional, see RS-3"}
-  - {from: SEALED,  to: FREE,    by: "RELEASE of the manager port; or a flush or reset of the manager port", condition: "as above"}
-  - {from: any,     to: FREE,    by: "L1 reset", condition: "unconditional; the banks keep their contents"}
-generation_rule: "incremented modulo 2^OWNGW at every transition to FREE, and once at every L1 reset, in registers the L1 reset does not clear (RS-4)"
+  - {from: FREE,     to: WRITING,  by: "ACQUIRE of a managing port", condition: "valid range; no overlap with any WRITING, SEALED or RETIRING entry; the entry is FREE"}
+  - {from: WRITING,  to: SEALED,   by: "SEAL of the writer port; or the completion OK of a read-out descriptor with its seal flag", condition: "no write request of the region is outstanding (SEAL: else BUSY; by completion: else not sealed, reported in the outcome)"}
+  - {from: WRITING,  to: RETIRING, by: "RELEASE of the manager port; a flush or reset of the manager port", condition: "none: never refused for outstanding work"}
+  - {from: SEALED,   to: RETIRING, by: "RELEASE of the manager port; a flush or reset of the manager port", condition: "none"}
+  - {from: RETIRING, to: FREE,     by: "nothing: the first cycle in which no request of the region is outstanding on any port and no port that had one is still flushing", condition: "generation incremented"}
+  - {from: any,      to: FREE,     by: "L1 reset; power-on", condition: "every channel of every port is cleared by the same reset; every generation zero"}
+generation_rule: "incremented modulo 2^OWNGW at every transition to FREE; zero after the L1 reset and after power-on (deterministic)"
 control_channel:
   per_port: "valid / ready with a response in the cycle of acceptance: rc_op, rc_region, rc_lo, rc_hi, rc_writer, rc_readers, rc_gen -> rc_err, rc_code, rc_gen_out"
-  operations:
-    ACQUIRE: "FREE -> WRITING; returns the generation of the new token"
-    SEAL:    "WRITING -> SEALED; by the writer port, with the token"
-    RELEASE: "-> FREE; by the manager port, with the token"
-    QUERY:   "no change: returns state and generation (for a manager that lost its record)"
-  rights: "a port acquires only if its configuration gives it the managing right (cfg_manage, validated with the window, CF-8)"
-request_fields: "every read request, write request and descriptor carries a token; with OWN = 0 the fields are ignored"
+  operations: [ACQUIRE, SEAL, RELEASE, QUERY]
+  arbitration: "at most one control operation accepted per cycle in the whole L1 (round robin over the ports; at most NP - 1 cycles of wait)"
+  no_adoption: "no ADOPT; a region does not survive its manager"
+concurrency:
+  CT-1: "every check of a cycle reads the table as it is at the start of the cycle"
+  CT-2: "at most one control operation per cycle in the whole L1"
+  CT-3: "a control operation and a request for the same entry in one cycle: the request is checked against the state at the start of the cycle; a SEAL is refused BUSY; a RELEASE is accepted and the request counts as outstanding for the retirement"
+  CT-4: "requests of several ports for one region in one cycle are independent"
+  CT-5: "a seal by completion is a control operation of port 0 and goes through CT-2; the outcome follows it"
+  CT-6: "a manager flush and a request for one of its regions in one cycle: the request is accepted and counts as outstanding for the retirement"
+descriptors:
+  DA-1: "one descriptor, one L1 request with the whole L1 range and the token; AUTHORIZED when the L1 port guard accepts that request"
+  DA-2: "no side effect before authorization: no word moved or committed, no source region released, no surviving credit or slot"
+  DA-3: "from authorization to the terminal outcome the outstanding request is the lease: no ownership check can fail during ordinary execution"
+  DA-4: "admission by the PE controller (the checks of docs/39) is distinct from authorization"
+  conflict_to_decide: "A: authorization at the PE's admission through a new handshake and a lease table (a material interface change). B (proposed): authorization at the L1 request, the engines ordered so that nothing with a side effect precedes it. docs/60 section 7.4"
+outcomes:
+  DENIED:         "the request was refused for ownership (OWNER, STATE, TOKEN, BOUNDS) before authorization and before any side effect; that descriptor only"
+  OK:             "completed according to the descriptor contract; every destination write committed"
+  ABORTED:        "an authorized operation terminated by a reset, a flush or a link abort; committed words stay; no rollback"
+  PROTOCOL_ERROR: "defensive containment of an internal or integration fault (REFUSED-LATE of docs/39; an ownership refusal after authorization): sticky lk_err and a link abort"
+completeness:
+  CC-1: "SEALED does not mean initialized: the hardware does not track which words were written; software writes every word a reader is told to read and seals only then"
+  CC-2: "SEALED means exactly: every accepted write of this generation is committed and no further write of this generation will be accepted"
 refusal_codes:      # codes 1 to 7 are those of memory contract version 3; the code field widens to 4 bits. The lowest applicable code is reported
-  8:  {name: OWNER,   what: "the port is not the writer (a write, a SEAL) / not a reader or the writer (a read) / not the manager (a RELEASE) / has no managing right (an ACQUIRE)"}
-  9:  {name: STATE,   what: "the region is not in a state that allows the operation; a read of a WRITING region by a reader port is this code: the dependent consumer of an incomplete destination"}
-  10: {name: TOKEN,   what: "the generation presented is not the entry's: a stale token"}
-  11: {name: BOUNDS,  what: "the request's word range is not inside the region's range"}
-  12: {name: OVERLAP, what: "ACQUIRE: the range overlaps an entry that is not FREE"}
-  13: {name: BUSY,    what: "SEAL with a write outstanding; RELEASE with any request outstanding. Nothing changes; the operation may be repeated"}
+  8:  {name: OWNER,   what: "the port is not the writer / not a reader or the writer / not the manager / has no managing right"}
+  9:  {name: STATE,   what: "the region is not in a state that allows the operation; a reader port on a WRITING region; anything on a RETIRING or FREE region"}
+  10: {name: TOKEN,   what: "the generation presented is not the entry's"}
+  11: {name: BOUNDS,  what: "the request's word range is not wholly inside the region's range"}
+  12: {name: OVERLAP, what: "ACQUIRE: the range overlaps a WRITING, SEALED or RETIRING entry"}
+  13: {name: BUSY,    what: "SEAL with a write of the region outstanding or accepted in the same cycle. Nothing changes; may be repeated"}
   14: {name: INUSE,   what: "ACQUIRE of an entry that is not FREE"}
-  15: {name: CONFIG,  what: "an invalid configuration update (CF-3); also the code of a request on a port that has no valid active window"}
-outcomes:           # terminal outcomes of an accepted descriptor; 0 to 2 are those of version 3
-  0: OK
-  1: ABORTED
-  2: REFUSED-LATE
-  3: {name: DENIED, what: "the L1 port guard refused the descriptor's request for ownership (codes 8 to 11). It ends this descriptor only: nothing is moved, no link error is raised, no other descriptor is touched"}
-error_classes:      # docs/56 section 3: the five things the contract keeps apart
-  configuration_error: "CF-3: an update that is not valid. Signalled on the configuration response. Changes nothing, aborts nothing"
-  descriptor_refusal:  "VA-1 of version 3: a descriptor or request that is not legal in itself (codes 1 to 7), refused at acceptance, no outcome on the outcome channel"
-  ownership_violation: "codes 8 to 11 on a request or descriptor, codes 8 to 14 on a control operation: refused at acceptance without side effect; for a descriptor the outcome DENIED"
-  protocol_error:      "the two sides of the PE's link disagree about the contract (a refusal with a code 1 to 7 of a request the PE's controllers passed; an acknowledgment nobody expects): sticky lk_err and a link abort (section 2.4 of version 3, unchanged). Fault containment, not an operating mechanism"
-  link_abort:          "the terminal outcome ABORTED of every outstanding descriptor of the PE, caused by an L1 reset seen by a running PE or by a protocol error"
+  15: {name: CONFIG,  what: "an invalid configuration update"}
+error_classes:
+  configuration_error: "CF-3: signalled on the configuration response; changes nothing, aborts nothing"
+  descriptor_refusal:  "a descriptor or request that is not legal in itself (codes 1 to 7), at admission; no outcome record"
+  ownership_violation: "codes 8 to 11 on a request, 8 to 14 on a control operation: refused at acceptance without side effect; for a PE descriptor the outcome DENIED"
+  protocol_error:      "the outcome PROTOCOL_ERROR"
+  link_abort:          "the outcome ABORTED of every outstanding descriptor of the PE"
+tokens:
+  lifetime: "from the ACQUIRE that returned it until its entry leaves WRITING / SEALED"
+  holder_assumption: "TK-2: a holder does not present a token after the end of its lifetime, and drops all tokens at the flush handshake"
+  detection: "TK-3: a token of an earlier generation is refused while fewer than 2^OWNGW releases of the entry and no L1 reset lie between; beyond that an old token can equal a current one"
+  not_claimed: "prevention of arbitrary stale-token aliasing"
+  independent_of_tokens: "TK-4: nothing of an old generation is in flight when a range is reused (retirement)"
+resets:
+  reader_port_flush:  "regions unchanged; its outstanding counts zero when its flush is done"
+  writer_port_flush:  "the region stays WRITING; no seal by completion; the manager releases it"
+  manager_port_flush: "its WRITING and SEALED regions become RETIRING"
+  l1_reset:           "every entry FREE, every generation zero; every port sees fl_done and drops its tokens; no stale-token detection across it"
+  power_on:           "as the L1 reset; no register of the mechanism has an unspecified value after reset"
 clauses:
   configuration: [CF-1, CF-2, CF-3, CF-4, CF-5, CF-6, CF-7, CF-8, CF-9]
   regions: [RG-1, RG-2, RG-3, RG-4, RG-5]
-  acquisition_and_release: [AQ-1, AQ-2, AQ-3, AQ-4, AQ-5, AQ-6]
-  permissions: [PM-1, PM-2, PM-3, PM-4, PM-5]
-  tokens_and_completion: [TK-1, TK-2, TK-3, TK-4, TK-5, TK-6]
-  resets: [RS-1, RS-2, RS-3, RS-4, RS-5, RS-6]
+  acquisition_sealing_release_retirement: [AQ-1, AQ-2, AQ-3, AQ-4, AQ-5, AQ-6, AQ-7]
+  permissions: [PM-1, PM-2, PM-3, PM-4, PM-5, PM-6]
+  descriptors: [DA-1, DA-2, DA-3, DA-4]
+  completeness: [CC-1, CC-2]
+  tokens: [TK-1, TK-2, TK-3, TK-4, TK-5, TK-6, TK-7]
+  resets: [RS-1, RS-2, RS-3, RS-4, RS-5, RS-6, RS-7]
+  concurrency: [CT-1, CT-2, CT-3, CT-4, CT-5, CT-6]
   visibility: [VP-1, VP-2, VP-3]
   refusal_and_retry: [RF-1, RF-2, RF-3, RF-4]
-  dependencies_and_progress: [DP-1, DP-2, DP-3, DP-4]
-invariants:         # safety; each is a formal obligation of stage d (docs/61), none is proved yet
-  OI-1: "the ranges of the entries that are not FREE are pairwise disjoint and lie inside CAP"
-  OI-2: "a write request is accepted only if its region is WRITING, the port is its writer, the generation matches and the range is inside: at most one writer per region and per word"
-  OI-3: "a read request is accepted only if (the region is SEALED and the port is a reader) or (the region is WRITING and the port is its writer), the generation matches and the range is inside"
-  OI-4: "an entry that is FREE accepts nothing; no request is accepted with the token of an earlier generation"
-  OI-5: "an entry is SEALED only if no write request of it is outstanding: every word its writer was accepted to write is committed"
-  OI-6: "an entry leaves WRITING or SEALED by RELEASE only when its outstanding counts are zero"
-  OI-7: "per entry and port: outstanding = accepted - completed - cancelled by a flush of that port; never negative, never above the port's limits"
-  OI-8: "the active window of every OPEN port satisfies 0 <= lo < hi <= CAP, or is the disabled window; the PE's controllers and the L1 port guard use the same registers"
-  OI-9: "with OWN = 0 and CFGV = 0 every output of the subsystem is that of the tag pe1_4-closure"
-questions_for_the_owner:
-  Q1: "the empty window: proposed as lo = hi, a VALID configuration that disables the port's access (every request refused RANGE); lo > hi and hi > CAP are invalid (CF-2). Or should the empty window be invalid as well?"
-  Q2: "a port with no valid configuration yet: proposed to stay CLOSED (it cannot open), CF-5. Or open with the disabled window?"
-  Q3: "a flush or reset of the MANAGER port frees its regions at once (RS-3). The alternative keeps them until a new manager adopts them (an ADOPT operation), at the cost of one more operation and a rule for who may adopt"
-  Q4: "refusal (proposed, RF-1) or waiting for a dependent consumer whose region is not sealed. Waiting needs a held request slot and adds an edge to the resource-dependency graph"
-  Q5: "write-once per generation (proposed, PM-4). In-place update of a sealed region would need a second kind of token and a reader quiescence rule"
-  Q6: "the table size and the generation width to build first: proposed OWNR in {2, 4, 8, 16} as the manifest's XD1 lists, OWNGW = 4, with the measured demand of stage c beside them (docs/61 section 2)"
+  dependencies_and_progress: [DP-1, DP-2, DP-3, DP-4, DP-5, DP-6, DP-7]
+invariants:         # safety; each is a formal obligation of stage d (docs/61 section 4); none is proved
+  OI-1:  "the ranges of the entries that are WRITING, SEALED or RETIRING are pairwise disjoint and lie inside CAP"
+  OI-2:  "a write request is accepted only if its region is WRITING, the port is its writer, the generation matches and the whole range is inside: at most one writer per region and per word"
+  OI-3:  "a read request is accepted only if (SEALED and the port is a reader) or (WRITING and the port is the writer), the generation matches and the whole range is inside"
+  OI-4:  "a FREE or RETIRING entry accepts nothing"
+  OI-5:  "an entry is SEALED only if no write request of its generation is outstanding, and no write is accepted for it afterwards"
+  OI-6:  "an entry becomes FREE only when no request of it is outstanding on any port and no port that had one is still flushing: no request of an old generation commits into, or reads from, a range after it has been acquired again"
+  OI-7:  "per entry and port: outstanding = accepted - completed - cancelled by a flush of that port; never negative, never above the port's limits; zero for a FREE entry"
+  OI-8:  "the active window of every OPEN port satisfies 0 <= lo <= hi <= CAP; the PE's controllers and the L1 port guard use the same registers"
+  OI-9:  "with OWN = 0 and CFGV = 0 every output of the subsystem is that of the tag pe1_4-closure"
+  OI-10: "an accepted request is never refused, redirected or truncated by a later change of its region (PM-6); a descriptor has no side effect before its request is accepted (DA-2)"
+  OI-11: "at most one control operation changes the table per cycle; a SEAL and an accepted write of the same region never coincide"
+progress:           # conditional local statements; no global deadlock-freedom claim
+  hold_and_wait: "none in hardware: every wait is a refusal that software retries, or the state RETIRING, which ends without any action"
+  retirement: "a RETIRING region becomes FREE in finite time if (P1) its outstanding writes are acknowledged, (P2) its outstanding reads are consumed or their port flushes, (P3) flushing ports complete (unconditional, RLAT + 1 cycles). The outstanding work is finite and cannot grow"
+  seal: "a repeated SEAL succeeds if P1 holds and the writer admits no further write for the region"
+  known_dependency: "a reader that never consumes and never flushes keeps a region RETIRING and its entry and range unavailable; the remedy is that port's flush or an L1 reset"
+decided_by_the_owner:   # docs/63 section 5
+  Q1: "the empty window is valid and is a disabled port"
+  Q2: "no opening without an accepted valid configuration"
+  Q3: "RETIRING instead of immediate FREE; no ADOPT"
+  Q4: "refusal for a dependent consumer; nothing held"
+  Q5: "write once per generation: several writes while WRITING, none after SEALED"
+  Q6: "arena-level ownership; 2, 4, 8, 16 entries; generation width 4 as a starting parameter"
+  Q7: "a separate CFGV mechanism, built in stage d"
+open_for_the_delta_review:
+  D1: "descriptor authorization: alternative A (handshake and lease at admission) or B (at the L1 request, proposed); docs/60 section 7.4"
+  D2: "RELEASE retires at once and is never refused BUSY (one mechanism for release and manager reset): a change against revision 1 that the owner has not seen"
+  D3: "generations are zero after an L1 reset (deterministic); no stale-token detection is claimed across an L1 reset"
+  D4: "the working table size and arena policy after the feasibility study: docs/64 section 6"

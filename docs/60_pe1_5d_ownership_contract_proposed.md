@@ -1,180 +1,246 @@
-# 60. PE-1.5d: memory-region ownership contract, version 1 (PROPOSED for the architecture owner's review at stop 2)
+# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 2 (amended after review stop 2; waits for a contract-delta review)
 
-> Status: **PROPOSED. Not approved. No RTL implements any clause of it, and none is written before the owner's approval** (docs/54 Q6, docs/56
-> section 6). Specification work only. The machine-readable form is `spec/pe1_5/ownership_contract_v1_proposed.yaml`. It extends memory contract
-> version 3 (docs/39), which stays valid; clause names of docs/39 (FL-, VA-, EP-, ID-, AB-, OR-, PW-, IN-) are used with their meaning there. It
-> incorporates the owner's decision on finding F-1 (docs/56 section 3) as the configuration clauses CF-1 to CF-9. The mechanisms it needs, their
-> cost estimates and their verification obligations are in docs/61, with the measurements of stage c that justify them. Questions the owner is asked
-> to decide are in section 12.
+> Status: **AMENDED PROPOSAL. The direction is approved by the architecture owner (docs/63); this text is NOT approved for RTL implementation
+> until the owner has reviewed the amendments (the contract-delta review). No RTL implements any clause.** Revision 1 is in the history at
+> `3c01dcb`. Section 14 lists every change against it, with the owner's instruction it answers. The machine-readable form is
+> `spec/pe1_5/ownership_contract_v1_proposed.yaml` (revision 2). The contract extends memory contract version 3 (docs/39), whose clause names (FL-,
+> VA-, EP-, ID-, AB-, OR-, PW-, IN-) keep their meaning. Mechanisms, cost estimates and verification obligations: docs/61. The arena feasibility
+> study that Q6 asked for: docs/64. **One item needs the owner's choice before implementation: section 7.4 (how a descriptor is authorized).**
 
 ## 1. What the contract is for, and what it is not
 
-Stage c showed that scheduling the L1 (placement, residency, eviction, re-fetch, refill-ahead, drain order) is done by SOFTWARE as a static plan with
-dependencies, on the hardware that exists (docs/59). It also showed what the hardware does not do: it executes an illegal plan without noticing. The
-independent checker of stage c names the ways a plan can be wrong (docs/59 section 2: a transfer that reads a range before its refill has written
-it, a refill that overwrites a block a transfer still reads, a drain before its read-out is complete, a write into a result that is not drained).
-Every one of them is an ACCESS THAT THE HARDWARE COULD REFUSE if it knew who may read or write a range, and from when to when. That is the whole
-purpose of this contract: **enforcement of who may access a region and when; no scheduling.**
+Software schedules; hardware protects (docs/63 section 4). Stage c showed that placement, residency, eviction, re-fetch, refill-ahead and drain
+order are done by software as static plans on the existing hardware, and that the hardware executes an illegal plan without noticing (docs/59).
+The contract makes the hardware refuse an access that the plan's ownership does not allow.
 
 | the contract gives | the contract does not give |
 |---|---|
-| a refusal, at acceptance and without side effects, of every access without permission | any decision about placement, eviction, refill-ahead, drain order or priority: those stay software (docs/59) |
-| a hardware notion of "the destination is complete" that a dependent consumer's permission follows | invisibility of memory: a committed word is physically readable (OR-3); the contract controls PERMISSION, not visibility |
-| defined behaviour of regions and tokens under every reset and flush | atomic descriptors, partial or sub-descriptor completion, progress tokens (as docs/39 section 5) |
-| a configuration that is valid before it is active (finding F-1) | global deadlock freedom; a latency bound; data-error detection |
+| a refusal, before any side effect, of every access without permission | any decision about placement, eviction, refill-ahead, drain order or priority |
+| a hardware notion of "the writer has finished" that a dependent consumer's permission follows | invisibility of memory: a committed word is physically readable (OR-3); the contract controls PERMISSION |
+| defined behaviour of regions and tokens under every reset and flush, including a region whose manager is reset | atomic descriptors, rollback, partial or sub-descriptor completion, progress tokens |
+| a configuration that is valid before it is active (finding F-1) | a guarantee that a sealed region is fully initialized (CC-1); confidentiality (VP-3) |
+| | global deadlock freedom; a latency bound; data-error detection; protection against stale tokens beyond the stated lifetime assumptions (TK-3) |
 
 ## 2. Terms
 
 | term | meaning |
 |---|---|
-| capacity | `CAP = L1NB * L1DEPTH` words. One constant of the instance; the only definition of the physical capacity that any module uses (CF-9) |
-| address domain | word addresses of the L1 (a word is `L0WB` bytes). A byte address on a descriptor is a word address times `L0WB` |
-| region | an entry of the L1's region table: a half-open word range `[lo, hi)`, a state, a generation, a manager port, a writer port, a set of reader ports |
-| region identifier | the index of the entry. **Two identifiers say nothing about the ranges: disjointness is checked on the ranges (RG-2), never inferred from identifiers** |
-| token | (region identifier, generation). What a request presents to name the region it accesses |
-| manager | the port that acquired the region. Only it releases it |
-| writer / readers | the one port that may write the region while it is WRITING / the ports that may read it while it is SEALED |
-| outstanding | a read request accepted and not completely sent; a write request accepted and not acknowledged (as docs/39) |
+| capacity | `CAP = L1NB * L1DEPTH` words: one constant of the instance, the only definition of the physical capacity that any module uses (CF-8) |
+| address domain | word addresses of the L1, `[0, CAP)`. A byte address on a descriptor is a word address times `L0WB` |
+| region, ARENA | an entry of the L1's region table: a half-open word range `[lo, hi)`, a state, a generation, a manager port, a writer port, a set of reader ports. **The primary candidate granularity is the arena: a range that holds several blocks that are acquired, sealed and released together** (docs/63 Q6, docs/64). The contract is the same for any granularity; a table of hundreds of per-block entries is not proposed |
+| region identifier | the index of the entry. **Two identifiers say nothing about the ranges: disjointness is a property of ranges (RG-2)** |
+| token | (region identifier, generation) |
+| manager / writer / readers | the port that acquired the region and alone releases it / the one port that may write it while WRITING / the ports that may read it while SEALED |
+| request | one read request or one write request of an L1 port (docs/39). **A PE descriptor of either direction becomes exactly one L1 request** (IN-1; the read-out guard), which is what makes descriptor-level authorization possible (section 7) |
+| outstanding | a read request accepted and not completely sent; a write request accepted and not acknowledged |
+| authorized | of a descriptor: its one L1 request has been accepted by the L1 port guard (section 7) |
 
-## 3. Configuration validity (finding F-1: REJECT INVALID CONFIGURATION)
+## 3. Configuration validity (finding F-1; mechanism M1, built in stage d; parameter `CFGV`)
 
-These clauses replace the second sentence of VA-3 ("if `cfg_whi` exceeds the capacity it is latched as the capacity"). They are selected by a
-parameter of their own, so that they can be adopted with or without the ownership mechanism.
+With `CFGV = 0` the behaviour is that of record (clause VA-3: the window clipped to the capacity). With `CFGV = 1`:
 
-| clause | rule | F-1 requirement |
-|---|---|---|
-| CF-1 | A window configuration reaches a port only as an UPDATE: `cfg_valid` with `cfg_wlo`, `cfg_whi` (and, with ownership, `cfg_manage`), answered in the cycle it is sampled by `cfg_ok` or by `cfg_err` with the code CONFIG | F1-2 |
-| CF-2 | An update is VALID if `0 <= cfg_wlo < cfg_whi <= CAP` (a nonempty window inside the capacity), or if `cfg_wlo = cfg_whi` (the DISABLED window: section 12, Q1). Everything else is invalid: `cfg_wlo > cfg_whi`, `cfg_whi > CAP` | - |
-| CF-3 | An invalid update is REJECTED: `cfg_err`, and **nothing changes**: not the pending configuration, not the active window, not any transaction of any port. It is not clipped, rounded or corrected | F1-1, F1-3, F1-5 |
-| CF-4 | A valid update replaces the port's PENDING configuration, whole (lower bound, upper bound and rights together: atomic). It does not touch the ACTIVE window | F1-6 |
-| CF-5 | The active window changes only at FL-4 (CLOSED to OPEN), from the pending configuration. A port that has never received a valid update has no pending configuration and **cannot open** (section 12, Q2). Hence: the active window of an OPEN port is always a valid one | F1-1, F1-4 |
-| CF-6 | A rejected update leaves the previous valid pending configuration in place: the next opening uses it | F1-7 |
-| CF-7 | Outstanding transactions are never affected by an update: activation needs a closed port (FL-9), and a closed port has none (FL-3). A transaction is checked against the window that was active when it was accepted | F1-6 |
-| CF-8 | The PE's DMA-IN controller and read-out guard take the window from the ACTIVE window registers of port 0 (`p_wlo`, `p_whi`, as they take the epoch: EP-3) and the capacity from CAP. They have no configuration input of their own. The ownership logic uses the same registers | F1-8 |
-| CF-9 | The L1 port guard checks every request against the active window and CAP independently of what any controller checked before it. A request it refuses although the PE's controllers passed it is a PROTOCOL ERROR (REFUSED-LATE, link error, link abort: docs/39 section 2.4): fault containment for a hardware or integration fault, not the handling of a wrong configuration, which CF-3 has already refused | F1-9, F1-10 |
+| clause | rule |
+|---|---|
+| CF-1 | A window configuration reaches a port only as an UPDATE: `cfg_valid` with `cfg_wlo`, `cfg_whi` (and, with ownership, `cfg_manage`), answered in the cycle it is sampled by `cfg_ok` or by `cfg_err` with the code CONFIG |
+| CF-2 (r2) | An update is VALID if and only if **`0 <= cfg_wlo <= cfg_whi <= CAP`**. `cfg_wlo = cfg_whi` is the EMPTY window: valid, and it means the port is DISABLED. An empty window outside the address domain (`cfg_wlo = cfg_whi > CAP`) is invalid, as is `cfg_wlo > cfg_whi` and `cfg_whi > CAP` |
+| CF-3 | An invalid update is REJECTED: `cfg_err`, and nothing changes: not the pending configuration, not the active window, not any transaction of any port. It is not clipped, rounded or corrected |
+| CF-4 | A valid update replaces the port's PENDING configuration, whole (bounds and rights together). It does not touch the ACTIVE window |
+| CF-5 (r2) | The active window changes only at FL-4 (CLOSED to OPEN), from the pending configuration. **A port that has no accepted valid configuration cannot open.** A port that opens with the empty window is OPEN and DISABLED: it accepts no memory request (every one is refused with RANGE) and no region-control operation that needs the managing right |
+| CF-6 | A rejected update leaves the previous pending AND the previous active configuration in place |
+| CF-7 | Outstanding transactions are never affected by an update: activation needs a closed port (FL-9), and a closed port has none (FL-3). An invalid update on one port changes nothing on any other port |
+| CF-8 | The PE's DMA-IN controller and read-out guard take the window from the ACTIVE window registers of port 0 and the capacity from CAP; they have no configuration input of their own. The ownership logic uses the same registers. **One definition of the physical capacity** |
+| CF-9 | The L1 port guard checks every request against the active window and CAP independently of what any controller checked before it: the independent final protection boundary. A request it refuses with a code of docs/39 although the PE's controllers passed it is a PROTOCOL ERROR (section 8) |
 
-**The counterexample of F-1 under these clauses.** Capacity 4 words; an update with the window `[1, 6)`. CF-2: `6 > CAP`, invalid. CF-3: `cfg_err`,
-nothing changes. The port opens with its previous valid window or not at all (CF-5). No descriptor to word 4 can be accepted by the controllers,
-because their window is the active one (CF-8), which lies inside the capacity. The environmental assumption E1 of the stage-a checks
-(`cfg_whi <= capacity`) becomes the invariant OI-8, a proof obligation of the configuration register (docs/61, FF8), instead of an assumption.
+Boundary cases of the window (obligation FD17): `[0, 0)`, `[CAP, CAP)` valid and disabled; `[0, CAP)` valid and whole; `[CAP, CAP + 1)`,
+`[CAP + 1, CAP + 1)`, `[1, 0)` invalid. The counterexample of F-1 (capacity 4, window `[1, 6)`): rejected by CF-2; the environmental assumption E1
+of the stage-a checks becomes the invariant OI-8.
 
 ## 4. Regions
 
 | clause | rule |
 |---|---|
-| RG-1 | The L1 has a table of `OWNR` entries. An entry is FREE, WRITING or SEALED. A FREE entry has no range and gives no permission |
-| RG-2 | **Disjointness is a property of ranges.** An entry becomes WRITING only if its range overlaps the range of no entry that is not FREE (code OVERLAP otherwise). Invariant OI-1: the ranges of the entries that are not FREE are pairwise disjoint |
-| RG-3 | A range satisfies `0 <= lo < hi <= CAP`. With CF-8 a region need not lie inside the window of the port that manages it; a REQUEST must lie inside both the port's active window and the region (PM-1) |
-| RG-4 | The words of the L1 that lie in no region that is not FREE belong to nobody: with `OWN = 1` no request to them is accepted (code OWNER) |
-| RG-5 | An entry has a generation of `OWNGW` bits, incremented at every transition to FREE and once at every L1 reset (RS-4). The generation of a FREE entry is that of its NEXT use |
+| RG-1 (r2) | The L1 has a table of `OWNR` entries. An entry is FREE, WRITING, SEALED or **RETIRING**. Only a FREE entry has no range |
+| RG-2 (r2) | **Disjointness is a property of ranges, and it includes retiring regions.** An entry becomes WRITING only if its range overlaps the range of no entry that is WRITING, SEALED or RETIRING (code OVERLAP). Invariant OI-1 |
+| RG-3 | A range satisfies `0 <= lo < hi <= CAP`. A REQUEST must lie inside both the port's active window and the region |
+| RG-4 | With `OWN = 1` no request to words that lie in no WRITING or SEALED region is accepted |
+| RG-5 (r2) | An entry has a generation of `OWNGW` bits. It is incremented at every transition to FREE and is **reset to zero, with every entry FREE, by the L1 reset: a deterministic value after power-on and after every warm reset** (RS-4). The generation of a FREE entry is that of its next use |
 
-## 5. Acquisition, sealing and release
+## 5. Acquisition, sealing, release and retirement
 
-A port has a region control channel (`rc_*`: valid / ready, the response in the cycle of acceptance, like a request's refusal in VA-1).
+A port has a region control channel (`rc_*`), answered in the cycle of acceptance.
 
 | clause | operation | rule |
 |---|---|---|
-| AQ-1 | ACQUIRE(entry, lo, hi, writer, readers) | by a port with the managing right (CF-1). FREE to WRITING. Refused: INUSE (the entry is not FREE), OVERLAP (RG-2), RANGE (RG-3), OWNER (no managing right). Returns the generation: the token is (entry, generation) |
-| AQ-2 | SEAL(token) | by the writer port. WRITING to SEALED. Refused: OWNER, STATE, TOKEN, and BUSY while a write request of the region is outstanding. So SEALED means: every word the writer was accepted to write is committed (OI-5) |
-| AQ-3 | seal by completion | A read-out descriptor may carry a seal flag. When it ends OK (its acknowledgment: CP1 of docs/39), the PE's link controller seals the region before the outcome is delivered. **This is the association of descriptor completion with the dependency token: the outcome OK of that descriptor, with its token, is the consumer's permission.** An outcome ABORTED or DENIED seals nothing |
-| AQ-4 | RELEASE(token) | by the manager port. To FREE; the generation is incremented. Refused: OWNER, TOKEN, and BUSY while any request of the region is outstanding on any port |
-| AQ-5 | outstanding transactions during release | A RELEASE never cancels a transaction: it is refused until they have ended (BUSY) and may be repeated. Nothing is accepted for a region after its release (OI-4), and nothing that was accepted before it is still in flight (OI-6) |
-| AQ-6 | QUERY(entry) | by any port: returns state and generation, changes nothing. For a manager that has lost its record (after its own reset) |
+| AQ-1 | ACQUIRE(entry, lo, hi, writer, readers) | by a port with the managing right. FREE to WRITING. Refused: INUSE (the entry is not FREE: WRITING, SEALED or RETIRING), OVERLAP (RG-2), RANGE (RG-3), OWNER. Returns the generation |
+| AQ-2 (r2) | SEAL(token) | by the writer port. WRITING to SEALED. Refused: OWNER, STATE, TOKEN, and BUSY while a write request of the region is outstanding. **Several legal writes are permitted while WRITING; none after SEALED under that generation; rewriting needs a new generation** |
+| AQ-3 (r2) | seal by completion | A read-out descriptor may carry a seal flag. When it ends OK, the region is sealed **if and only if that completion leaves the region with no outstanding write request**; the outcome reports whether it sealed (`sealed`). If another authorized writer descriptor of the region is still outstanding, nothing is sealed and software seals explicitly or flags the last descriptor. An outcome ABORTED or DENIED seals nothing |
+| AQ-4 (r2) | RELEASE(token) | by the manager port. **WRITING or SEALED to RETIRING, at once; never refused for outstanding work.** From that cycle no new request and no SEAL is accepted for the region (STATE) |
+| AQ-5 (r2) | retirement | A RETIRING region keeps its range (RG-2), accepts nothing, and cancels nothing: the requests accepted before complete as accepted (or are cancelled by their own port's flush, FL-2). **It becomes FREE, with the generation incremented, in the first cycle in which no request of the region is outstanding on any port and no port that had one is still flushing** (FL-3: nothing of that port can still commit or return). Only then can the range be acquired again |
+| AQ-6 | QUERY(entry) | by any port: state and generation; changes nothing |
+| AQ-7 (r2) | no adoption | A region does not survive its manager (RS-3); there is no ADOPT and no ownership that persists across a manager reset in this version |
 
 ## 6. Permissions
 
 | clause | rule |
 |---|---|
-| PM-1 | Every read request, write request and descriptor carries a token. It is accepted only if the entry's generation equals the token's (TOKEN otherwise), its word range lies inside the region (BOUNDS) and inside the port's active window (RANGE), and PM-2 or PM-3 allows it |
-| PM-2 | WRITE: only the writer port, only while WRITING (codes OWNER, STATE). **One writer per region; with RG-2, one writer per word** |
-| PM-3 | READ: a reader port while SEALED; the writer port while WRITING (it sees what OR-3 says). Any other read is refused: a reader port on a WRITING region gets STATE. **That is the dependent consumer of an incomplete destination: refused at acceptance, no bank access, no slot, no credit** |
-| PM-4 | A region is written once per generation: no write is accepted for a SEALED region. To write it again it is released and acquired again (a new generation) |
-| PM-5 | Read and write ownership are compatible as follows: writer only (WRITING); any number of reader ports and no writer (SEALED). There is no state with a writer and another port's reader |
+| PM-1 | Every request carries a token. It is accepted only if the entry's generation equals the token's (TOKEN), its WHOLE word range lies inside the region (BOUNDS) and inside the port's active window (RANGE), and PM-2 or PM-3 allows it. The check is on the whole range, once, at acceptance |
+| PM-2 | WRITE: only the writer port, only while WRITING (OWNER, STATE). One writer per region; with RG-2, one writer per word |
+| PM-3 | READ: a reader port while SEALED; the writer port while WRITING. Any other read is refused. A reader port on a WRITING region gets STATE: the dependent consumer of an incomplete destination, refused before any side effect (Q4) |
+| PM-4 (r2) | A region is sealed once per generation (AQ-2). No write is accepted for a SEALED or RETIRING region |
+| PM-5 | States and who may access: WRITING: the writer (read and write). SEALED: the readers (read). RETIRING, FREE: nobody. There is no state with a writer and another port's reader |
+| PM-6 (r2) | **An accepted request keeps its permission until it ends.** No later change of the region can refuse, redirect or truncate it: SEAL is refused while a write is outstanding (AQ-2), RELEASE retires and does not cancel (AQ-4, AQ-5), a region is not reused while a request of its old generation is outstanding (AQ-5). There is no ownership check after acceptance |
 
-## 7. Tokens: lifetime, generation, reuse, wraparound
+## 7. Descriptors: authorization, outcomes, completion
 
-| clause | rule |
-|---|---|
-| TK-1 | A token is valid from the ACQUIRE that returned it to the transition of its entry to FREE |
-| TK-2 | A holder must not present a token after it has caused or learnt of the release of its region. A manager tells its grantees; how is outside the hardware (it is the command processor's or the planner's duty; section 10) |
-| TK-3 | The generation check (PM-1) is a DETECTOR of a holder that breaks TK-2: a request with the token of an earlier generation is refused with TOKEN as long as fewer than `2^OWNGW` releases of that entry lie between the token and the request |
-| TK-4 | Wraparound: after exactly `2^OWNGW` (or a multiple) releases of an entry an old token equals the current one. **Safety against that does not rest on the width**: it rests on TK-2 and on AQ-5 (nothing of an old generation is in flight after a release), as the safety of the epoch rests on the flush and not on its width (docs/39 section 2.2). The proof obligation says so: without TK-2 a counterexample at wraparound must exist (docs/61, FD5) |
-| TK-5 | Reuse of an entry for another range is allowed at once after its release. An old token then names another range: PM-1's BOUNDS check applies to the new range, and the generation differs (TK-3) |
-| TK-6 | A token is not a capability that can be forged safely or delegated by hardware: the port is part of every check (PM-2, PM-3). A port that is neither writer nor reader is refused whatever token it presents |
-
-## 8. Resets, flush and recovery
-
-The three events of docs/39 section 2, with what each does to regions.
-
-| clause | event | regions | tokens | memory |
-|---|---|---|---|---|
-| RS-1 | flush or reset of a READER port | unchanged. The port's outstanding reads are cancelled by FL-2; its outstanding counts become zero (OI-7) | still valid: the port may read again after it reopens | unchanged |
-| RS-2 | flush or reset of the WRITER port that is not the manager | the region stays WRITING. Its cancelled writes leave the range as OR-5 says. It cannot be sealed by completion (the descriptor is ABORTED). The manager decides: RELEASE and acquire again | the writer's token is still valid; a writer that was reset has lost it and can QUERY, or the manager releases | committed words stay |
-| RS-3 | flush or reset of the MANAGER port | every region it manages becomes FREE, its generation incremented, **unconditionally**. Requests of other ports that were accepted before complete (they had permission when accepted; AQ-5 does not apply because nobody asked for a release); no new one is accepted | every token of those regions is stale: TOKEN or STATE | committed words stay |
-| RS-4 | L1 reset | every entry FREE, and every entry's generation CHANGES: it is incremented once per reset, in registers the L1 reset does not clear (their value after power-up is arbitrary, which is harmless: a generation is only compared for equality with a token issued after it). So a token of before the reset does not match after it, within TK-3's range | every port sees `fl_done` (FL-5) and must drop its tokens (TK-2); a stale one is refused | the banks keep their contents (docs/39) |
-| RS-5 | PE reset | port 0 flushes (FL-6): RS-1, RS-2 or RS-3 according to what port 0 is for each region | as there | L0 as docs/39 |
-| RS-6 | recovery | after any of these a port goes through FL-6 before it issues again, as today. A manager re-acquires what it needs. No region survives its manager; no permission survives its region |
-
-## 9. Physical visibility and permission (kept apart)
+### 7.1 Authorization
 
 | clause | rule |
 |---|---|
-| VP-1 | Visibility is unchanged: from the cycle after a word's bank write, any read of that address that a bank grants returns it (OR-3). The contract does not make memory invisible |
-| VP-2 | Permission decides whether a read is ACCEPTED. A committed word of a WRITING region is readable by its writer (PM-3) and refused to every other port |
-| VP-3 | After a release the words stay in the banks. The next owner of the range can read them if it reads before it writes. The contract gives no confidentiality; if a product needs one, that is a new requirement |
+| DA-1 | A PE descriptor becomes exactly one L1 request with the descriptor's whole L1 range and the descriptor's token. **A descriptor is AUTHORIZED when the L1 port guard accepts that request**: the whole range, the port, the state and the generation are checked in that one cycle (PM-1) |
+| DA-2 | **No side effect before authorization.** Before its request is accepted a descriptor has moved no word, committed no word, released no source region and consumed no credit or slot that survives a refusal. (For the read-out engine this constrains WHEN it may release its L0 source: section 7.4) |
+| DA-3 | From authorization to its terminal outcome the descriptor holds its permission (PM-6): the outstanding request is the lease. Release, seal and reuse of the region are held off by it as AQ-2 and AQ-5 say. No ownership check can fail during the ordinary execution of an authorized descriptor |
+| DA-4 | Descriptor ADMISSION (the PE controller takes the record into its queue after the checks of docs/39: ZERO, ALIGN, LAST, RANGE against the window, DUPID) is distinct from AUTHORIZATION (DA-1). A descriptor refused at admission has no outcome on the outcome channel, as in docs/39 |
 
-## 10. Refusal, retry and backpressure; software and hardware
+### 7.2 Outcomes
+
+| outcome | meaning | memory effect |
+|---|---|---|
+| DENIED | the L1 port guard refused the descriptor's request for ownership (OWNER, STATE, TOKEN, BOUNDS). **Refused before side effects** (DA-2): that descriptor only; no link error; no other descriptor touched | none |
+| OK | completed according to the descriptor contract: every destination write committed (CP1) | all of it |
+| ABORTED | an ACCEPTED (authorized) operation terminated by a reset, a flush or a link abort | the words committed before stay; the others keep their old contents (OR-5, OR-6). No rollback |
+| PROTOCOL ERROR | defensive containment of an internal or integration fault: the two sides of the PE's link disagree about the contract (a refusal with a code of docs/39 of a request the controllers passed; an acknowledgment nobody expects; an ownership refusal AFTER authorization, which PM-6 excludes) | sticky `lk_err` and a link abort: every outstanding descriptor ABORTED (docs/39 section 2.4, where this status is named REFUSED-LATE). Not an operating mechanism |
+
+A descriptor is never reported DENIED if any part of it has committed: DENIED exists only before authorization, and nothing commits before
+authorization (DA-2). After authorization the only outcomes are OK, ABORTED and, for a fault, PROTOCOL ERROR.
+
+### 7.3 Seal and completion: three different things
+
+| | what it is | who establishes it |
+|---|---|---|
+| completion of all accepted writes | no write request of the region is outstanding | hardware: the outstanding counts (OI-5, OI-7); the condition of SEAL |
+| completion of all authorized descriptors | every descriptor that was authorized to write the region has its outcome | hardware for the authorized ones (they are the outstanding requests). A descriptor that is ADMITTED and not yet authorized is not known to the L1: after a seal it will be DENIED (before side effects) |
+| initialization of all data a consumer may read | every word of the region that a reader will read was written in this generation | **software only** (CC-1) |
 
 | clause | rule |
 |---|---|
-| RF-1 | Every refusal of this contract is at acceptance, in the cycle of `valid && ready`, with a code, and has no side effect: no queue entry, no bank access, no credit, no slot, no change of a region (as VA-1) |
-| RF-2 | A refused request or operation may be offered again at any time. The hardware holds nothing for it and promises nothing about when it would succeed |
-| RF-3 | A descriptor that the PE's controllers accept and whose request the L1 port guard refuses for ownership (codes OWNER, STATE, TOKEN, BOUNDS) ends with the outcome DENIED: that descriptor only, nothing moved, no link error, no other descriptor touched. (A refusal with a code of docs/39 stays a protocol error: CF-9) |
-| RF-4 | Backpressure is unchanged: a port that is OPEN accepts or refuses in the cycle a request is offered if it has a slot; with no slot `ready` is low. An ownership check never lowers `ready` |
+| CC-1 | **SEALED does not mean initialized.** The hardware does not track which words of a region were written. A sealed region may contain words of earlier generations or of power-on. The manager and the writer are responsible for having written every word a reader is told to read, and for sealing only then |
+| CC-2 | SEALED means exactly: every write request that was accepted for this generation is committed, and no further write of this generation will be accepted (OI-5, PM-4) |
 
-**Who does what.**
+### 7.4 CONFLICT TO DECIDE: where a descriptor is authorized
 
-| software (the planner, the issuer; later a command processor) | hardware (this contract) |
-|---|---|
-| decides ranges, order, residency, eviction, refill-ahead, drain order (docs/59) | knows ranges, states, ports and generations; nothing about why |
-| acquires before it has anything written, seals or lets completion seal, releases after the last reader | refuses what the states do not allow |
-| retries a refused dependent access after it has learnt of the completion it depends on | never retries, never queues a refused access |
-| tells grantees their tokens and when they end (TK-2) | detects a stale token within the generation's range (TK-3) |
-| re-acquires after a reset of the manager | frees the manager's regions (RS-3) |
+DA-2 needs the read-out engine not to release its L0 source before its L1 write request is accepted. Whether today's engine can release a source
+before that is to be confirmed in the RTL review that opens stage d (the scheduling model fits the RTL best with a source that is read ahead of the
+L1's acceptance, docs/57 section 3; the source RELEASE is the side effect that matters). Two ways to satisfy DA-1 to DA-3:
 
-## 11. Cross-module resource dependencies and progress assumptions
+| | A: authorization at the PE's admission | B: authorization at the L1 request (proposed) |
+|---|---|---|
+| mechanism | a new authorization handshake on the PE's link: at admission the controller presents (token, range, direction) to the L1 port and admits only if granted; the L1 holds a lease per descriptor until its outcome | no new interface: the descriptor's one L1 request is the authorization (DA-1). The engines are ordered so that nothing with a side effect precedes it: the read-out engine does not release a source, and the DMA-IN controller writes nothing, before the request is accepted |
+| interface change | **material**: a new same-cycle channel across the link and a lease table in the L1; a combinational path controller to table to controller | none at the link; the token rides on the existing request and descriptor records |
+| DENIED | at admission, as a refusal code: no outcome record | on the outcome channel, after admission and before authorization: no side effect (DA-2) |
+| cost (estimate) | lease state per outstanding descriptor per port; the path is the structural risk | none where the L1 accepts a write request at once; where write requests queue at the outstanding limit the read-out can no longer run ahead of acceptance: up to the engine's source latency per descriptor. To be measured (XD4) |
+| risk | a second place that holds ownership state, to be kept consistent with the table | a descriptor waits in the PE's queue unauthorized; software learns of a denial later than at admission |
+
+**Proposed: B.** It needs no new interface and keeps one place of truth. If the RTL review shows that B cannot give DA-2 without changing the
+read-out engine's protocol towards the L0, that is reported with alternatives before anything is implemented (docs/63 section 6.1).
+
+## 8. Error classes (kept apart)
+
+| class | what | signalled | effect |
+|---|---|---|---|
+| configuration error | an invalid update (CF-3) | `cfg_err`, code CONFIG | none; nothing aborted |
+| descriptor refusal | a descriptor or request that is not legal in itself (docs/39 codes 1 to 7), at admission | `*_err` with the code | none; no outcome record |
+| ownership violation | codes OWNER, STATE, TOKEN, BOUNDS on a request; OWNER, STATE, TOKEN, OVERLAP, INUSE, BUSY on a control operation | refusal at acceptance; for a PE descriptor the outcome DENIED | none |
+| protocol error | section 7.2 | sticky `lk_err` | link abort |
+| link abort | the outcome ABORTED of every outstanding descriptor of the PE | outcome channel | committed words stay |
+
+## 9. Tokens: lifetime, generation, reuse, wraparound
 
 | clause | rule |
 |---|---|
-| DP-1 | The ownership logic owns no resource that another module waits for: a check is combinational on the acceptance path, and a refusal returns at once (RF-1). It adds NO edge "X waits for Y" to the resource-dependency graph of docs/42 between hardware modules |
-| DP-2 | It adds dependencies between TRANSACTIONS, all of them visible to software: SEAL waits for the writer's acknowledgments (BUSY); RELEASE waits for the region's requests to end (BUSY); a dependent consumer's success waits for the seal. A plan whose dependencies are circular does not complete; that is a property of the plan, detected before execution by the checker of stage c (rule C7, docs/59), not by the hardware |
-| DP-3 | Progress assumptions, stated and not proved: (P1) the writer's acknowledgments arrive (the L1's write channel is served: the arbiters' wait bounds of docs/41 under their assumptions); (P2) a reader's stream is consumed (its client takes words); (P3) software retries. Under P1 to P3 a SEAL and a RELEASE that are repeated eventually succeed. **This is a conditional local statement, not deadlock freedom** |
-| DP-4 | Table entries are a resource of software: an ACQUIRE that finds no FREE entry is refused (INUSE); nothing waits in hardware for an entry |
+| TK-1 | A token is valid from the ACQUIRE that returned it until its entry leaves WRITING / SEALED (a RELEASE, a manager flush or reset, an L1 reset) |
+| TK-2 | **Lifetime assumption on every holder:** a holder does not present a token after it has caused or learnt of the end of TK-1, and every port drops all its tokens when it goes through the flush handshake (FL-5, FL-6). A manager tells its grantees; how is outside the hardware |
+| TK-3 (r2) | **What the generation check is and is not.** It refuses a token of an earlier generation as long as fewer than `2^OWNGW` releases of that entry lie between the token and the request AND no L1 reset lies between them. It is a detector for a holder that breaks TK-2 inside that range. **It does not prevent arbitrary stale-token aliasing:** after `2^OWNGW` releases, or across an L1 reset (generations restart at zero, RG-5), an old token can equal a current one. Safety against that rests on TK-2 and on retirement (AQ-5), not on the width; the proof obligations say so (FD5: with TK-2 removed a counterexample exists at wraparound and across an L1 reset) |
+| TK-4 | Independently of tokens, nothing of an old generation is in flight when a range is reused (AQ-5): an old REQUEST cannot commit into a new region whatever the tokens are. This is the property that a generation increment alone would not give |
+| TK-5 | Reuse of an entry for another range is allowed once it is FREE. PM-1's BOUNDS check applies to the new range |
+| TK-6 | The port is part of every check: a port that is neither writer nor reader is refused whatever token it presents |
+| TK-7 (r2) | `OWNGW = 4` is a starting experiment parameter, not a product parameter |
 
-## 12. Questions for the owner
+## 10. Resets, flush and recovery
 
-1. **The empty window.** Proposed: `cfg_wlo = cfg_whi` is a VALID configuration meaning "disabled": the port opens and refuses every request with
-   RANGE. `cfg_wlo > cfg_whi` and `cfg_whi > CAP` are invalid. The alternative makes the empty window invalid too and disables a port only by not
-   opening it.
-2. **A port that has never had a valid configuration.** Proposed: it cannot open (CF-5). The alternative opens it with the disabled window.
-3. **The manager's reset.** Proposed: its regions are freed at once (RS-3). The alternative keeps them until another port adopts them, at the cost
-   of an ADOPT operation and a rule for who may adopt; it would let results that the PE wrote survive a reset of a managing PE.
-4. **Refusal or waiting** for a dependent consumer whose region is not sealed. Proposed: refusal (RF-1, PM-3). Waiting would hold a request slot and
-   add an edge to the resource-dependency graph (DP-1 would no longer hold).
-5. **Write once per generation** (PM-4). In-place update of a sealed region would need a second kind of token and a quiescence rule for readers.
-6. **Sizes to build first.** Proposed: the values of the manifest's XD1 (regions 2, 4, 8, 16; ports 1, 2, 4), generation width 4. docs/61 section 2
-   gives the number of regions the plans of stage c would need at block granularity, which is far above 16 for an L1 used as a cache: with a small
-   table a region is an ARENA (a range that holds several blocks with one lifetime), not a block. Is that the intended granularity?
-7. **Adoption of the configuration clauses.** CF-1 to CF-9 change clause VA-3 of an approved contract. Proposed: under a parameter of their own
-   (default: the behaviour of record), verified in stage f (FF8), and made the default only by a later decision.
+| clause | event | regions | memory |
+|---|---|---|---|
+| RS-1 | flush or reset of a READER port | unchanged. Its outstanding reads are cancelled (FL-2); its outstanding counts become zero when its flush is done (FL-3) | unchanged |
+| RS-2 | flush or reset of the WRITER port that is not the manager | the region stays WRITING; cancelled writes leave the range as OR-5 says; it cannot be sealed by completion (ABORTED). The manager releases it | committed words stay |
+| RS-3 (r2) | flush or reset of the MANAGER port | **every WRITING or SEALED region it manages becomes RETIRING** (AQ-4, AQ-5): permission for new accesses revoked at once; the range stays protected against overlapping acquisition; the outstanding requests of OTHER ports complete as accepted; the manager's own are cancelled by its flush; FREE, with the generation incremented, when no request is outstanding and the flushes are done | committed words stay; words that a completing old write still commits go into the retiring range, which nobody else owns |
+| RS-4 (r2) | L1 reset | every channel of every port is cleared (docs/39): nothing is in flight. Every entry FREE; **every generation zero** (deterministic). Every port sees `fl_done` (FL-5) and must drop its tokens (TK-2). A token of before the reset can match after it (TK-3): no detection is claimed across an L1 reset | the banks keep their contents |
+| RS-5 | PE reset | port 0 flushes (FL-6): RS-1, RS-2 or RS-3 according to what port 0 is for each region | L0 as docs/39 |
+| RS-6 | recovery | after any of these a port goes through FL-6 before it issues again. A manager re-acquires what it needs after its regions have retired (ACQUIRE is refused INUSE or OVERLAP until then). No region survives its manager; no permission survives its region |
+| RS-7 (r2) | power-on | as the L1 reset: every entry FREE, every generation zero, no pending or active configuration. No register of the mechanism has an unspecified value after reset |
 
-## 13. Compatibility
+## 11. Concurrency: what happens in one cycle
 
-With the mechanism off (`OWN = 0`) and the configuration clauses off (`CFGV = 0`) the subsystem is that of the tag `pe1_4-closure`, output for
-output (OI-9; the records of the closure are reproduced: XD3). The token fields of requests and descriptors are then ignored. Memory contract
-version 3 is unchanged except for VA-3 when `CFGV = 1`.
+| clause | rule |
+|---|---|
+| CT-1 | Every check of a cycle reads the table as it is at the START of the cycle |
+| CT-2 | **At most one region-control operation is accepted per cycle in the whole L1** (an arbiter over the ports' control channels, round robin; a port waits at most `NP - 1` cycles). Two ACQUIREs can therefore never be checked against the same state |
+| CT-3 | A control operation and a request for the SAME entry in the same cycle: **the request is checked against the state at the start of the cycle and the control operation is refused BUSY** (SEAL with a write of the region accepted in that cycle; RELEASE is never refused: the request accepted in that cycle counts as outstanding and the region retires after it). A request never loses to a control operation of the same cycle |
+| CT-4 | Requests of several ports for one region in the same cycle are independent: each is checked against the state at the start of the cycle (several readers of a SEALED region; the one writer of a WRITING region) |
+| CT-5 | A seal by completion (AQ-3) is a control operation of port 0 and goes through CT-2; the descriptor's outcome is delivered after it |
+| CT-6 | A manager flush and a request for one of its regions in the same cycle: the request is accepted (it was legal at the start of the cycle) and counts as outstanding for the retirement that begins in the next cycle |
 
-## 14. What this proposal has not done
+## 12. Visibility, refusal, software and hardware
 
-No RTL, no reference checker, no proof, no simulation of any clause. The invariants OI-1 to OI-9 are obligations (docs/61 section 4), not results.
-The cost figures of docs/61 are estimates from the state the clauses need, labelled as estimates.
+| clause | rule |
+|---|---|
+| VP-1 | Visibility is unchanged: from the cycle after a word's bank write, any read of that address that a bank grants returns it (OR-3) |
+| VP-2 | Permission decides whether a read is ACCEPTED. A committed word of a WRITING region is readable by its writer and refused to every other port |
+| VP-3 | After a release the words stay in the banks; the next owner can read them. No confidentiality |
+| RF-1 | Every refusal is at acceptance, in the cycle of `valid && ready`, with a code, and has no side effect: no queue entry, no bank access, no credit, no slot, no change of a region. **No request slot, credit or memory resource is held while a region is not yet sealed** |
+| RF-2 | A refused request or operation may be offered again at any time. Software retries a dependent access after it has learnt of the completion it depends on |
+| RF-3 (r2) | replaced by section 7.2: DENIED is the outcome of a descriptor whose request was refused for ownership BEFORE authorization and before any side effect |
+| RF-4 | An ownership check never lowers `ready` |
+
+| software | hardware |
+|---|---|
+| decides ranges, arenas, order, residency, eviction, refill-ahead, drain order | knows ranges, states, ports, generations and outstanding counts |
+| acquires before the first write; writes every word a reader will read (CC-1); seals or flags the last writer descriptor; releases after the last reader | refuses what the states do not allow; retires what is released |
+| retries refused accesses and BUSY seals; re-acquires after a manager reset once the regions have retired | never retries, never queues a refused access |
+| keeps tokens inside their lifetime (TK-2) | detects a stale token inside the range of TK-3 |
+
+## 13. Resource dependencies and progress (re-evaluated for retirement and authorization)
+
+Revision 1 said the mechanism adds no dependency between hardware modules. That is too strong and is withdrawn.
+
+| clause | statement |
+|---|---|
+| DP-1 (r2) | **State the mechanism adds:** per entry and port an outstanding-read and an outstanding-write count (reference counts), the state RETIRING, one control arbiter. **Dependencies it adds:** (a) SEAL depends on the writer's outstanding writes; (b) the end of a retirement depends on the outstanding requests of EVERY port on that region, and so on those ports' clients and on the bank arbiters; (c) the reuse of a RANGE or of a table ENTRY depends on the end of its retirement; (d) a control operation depends on the control arbiter (at most `NP - 1` cycles) |
+| DP-2 (r2) | **No hold-and-wait in hardware:** no hardware module holds a resource of the ownership mechanism while it waits for another one. Every wait of DP-1 is a refusal (BUSY, INUSE, OVERLAP, STATE) that software sees and retries, or a state (RETIRING) that ends without any action. A request that is outstanding holds its channel resources as today; ownership adds nothing to what it holds |
+| DP-3 (r2) | **Conditional progress of a retirement.** A RETIRING region becomes FREE after a finite time IF (P1) each outstanding write of it is acknowledged (the write channel is served: the arbiters' wait bounds of docs/41 under their assumptions), (P2) each outstanding read of it is consumed by its client or cancelled by that client's flush, (P3) a port that is flushing completes its flush (FL-3: unconditional, at most RLAT + 1 cycles). The outstanding work is FINITE and cannot grow: a RETIRING region admits no new request (AQ-4). So no newly admitted work can prevent a retirement |
+| DP-4 (r2) | **Conditional progress of a SEAL.** A repeated SEAL succeeds IF P1 holds for the region's outstanding writes AND the writer admits no further write request for the region. The writer is the one port that both writes and seals; nothing another port does can keep a SEAL busy |
+| DP-5 (r2) | **What can be held up, and by whom.** A reader whose client never consumes its stream (P2 fails) and never flushes keeps a region RETIRING and its entry and range unavailable for ever. The remedy is that port's flush or an L1 reset. This is a dependency between ports that the mechanism creates and does not resolve |
+| DP-6 | Table entries are a resource of software: ACQUIRE with no FREE entry is refused; nothing waits in hardware |
+| DP-7 | A plan whose dependencies are circular does not complete: a property of the plan, found by the checker of stage c (rule C7) before execution. **No global deadlock-freedom claim is made; DP-3 and DP-4 are conditional local statements** |
+
+## 14. Changes against revision 1 (`3c01dcb`), by instruction of docs/63
+
+| docs/63 | change |
+|---|---|
+| Q1 | CF-2: the empty window `lo = hi` is valid only inside `[0, CAP]`; `0 <= lo <= hi <= CAP`. CF-5: an open disabled port accepts nothing |
+| Q2 | CF-5, CF-6: no opening without an accepted valid configuration; a rejected update keeps pending and active configurations |
+| Q3 | the state RETIRING (RG-1, RG-2, AQ-4, AQ-5, RS-3); disjointness includes retiring regions; no ADOPT (AQ-7). RELEASE now retires and is never refused BUSY: one mechanism for a release and for a manager reset, and no new work can be admitted against it (DP-3) |
+| Q4 | RF-1, PM-3: refusal, nothing held |
+| Q5 | AQ-2, PM-4: several writes while WRITING, none after SEALED, rewriting needs a new generation |
+| Q6 | arenas as the primary granularity (section 2); `OWNGW = 4` an experiment parameter (TK-7); docs/64 |
+| Q7 | section 3 under `CFGV`, built in stage d (docs/61 M1) |
+| 6.1 | section 7.1, 7.2, 7.4: authorization, PM-6, the four outcomes, the conflict to decide |
+| 6.2 | section 7.3 (CC-1, CC-2); AQ-3 (no seal while another authorized writer is outstanding; the outcome says whether it sealed); section 11 (CT-1 to CT-6) |
+| 6.3 | TK-2, TK-3, TK-4; RG-5, RS-4, RS-7: generations deterministic (zero) after power-on and after an L1 reset; no detection claimed across an L1 reset or beyond the generation's range |
+| 6.4 | section 13 rewritten (DP-1 to DP-7) |
+
+## 15. Compatibility, and what this revision has not done
+
+With `OWN = 0` and `CFGV = 0` the subsystem is that of the tag `pe1_4-closure`, output for output (OI-9); the token fields are ignored. Memory
+contract version 3 is unchanged except VA-3 when `CFGV = 1`.
+
+No RTL, no reference checker, no proof, no simulation of any clause exists. The invariants are obligations (docs/61 section 4). The cost figures of
+docs/61 are estimates. The arena study (docs/64) is a model study without RTL.

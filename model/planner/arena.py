@@ -25,6 +25,9 @@ def make_plan(w, cfg, capw=None):
     eg = w.get("egress", [])
     tiles = w["tiles"]
     Ro, nt, Rr, nr, Rc = cfg["operand_arenas"], cfg["operand_tiles"], cfg["result_arenas"], cfg["result_readouts"], cfg.get("cache_arenas", 0)
+    # seal = "progressive": an ALTERNATIVE to whole-arena sealing that is NOT in the contract (docs/64 section 6): a block is readable as soon as it is in
+    # (a sealed-up-to mark per arena); acquisition, eviction and release stay per arena
+    prog = cfg.get("seal") == "progressive"
     # ---- the tile that first needs a transfer: arena generations follow tile boundaries, so that the tiles of a generation need only its blocks
     first = {}
     for d in xf:
@@ -69,7 +72,7 @@ def make_plan(w, cfg, capw=None):
         for d in g:
             ev.setdefault(g[0]["id"], []).append((d, base_op + a * S_op + off, dep))
             dma[d["id"]] = dict(l1_phys=(base_op + a * S_op + off) * WB)
-            seal_of[d["id"]] = g[-1]["id"]
+            seal_of[d["id"]] = d["id"] if prog else g[-1]["id"]
             off += d["words"]
         last_readers[("o", a)] = [d["id"] for d in g]
         arenas.append(("operand", a, [d["id"] for d in g], off))
@@ -85,7 +88,7 @@ def make_plan(w, cfg, capw=None):
             hit = next((c for c in C if key in c["objs"]), None)
             if hit is not None:
                 addr, src = hit["objs"][key]
-                dma[d["id"]] = dict(l1_phys=addr * WB, reads=src); seal_of[d["id"]] = hit["last"]
+                dma[d["id"]] = dict(l1_phys=addr * WB, reads=src); seal_of[d["id"]] = src if prog else hit["last"]
                 hit["readers"].append(d["id"]); hit["used"] = i
                 if key in hit["fresh"]:
                     hit["fresh"].discard(key)          # the first use of a block that was fetched ahead with its arena: not a reuse

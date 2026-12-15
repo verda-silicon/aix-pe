@@ -1,7 +1,9 @@
-# 51. PE-1.5: experiment manifest (approved with amendments; version 2 after review stop 1)
+# 51. PE-1.5: experiment manifest (approved with amendments; version 3 after review stop 2)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
-> Version 2 carries the amendments of the owner's decision at review stop 1 (docs/56 section 7); version 1 is in the history at `27e7407`.
+> Version 3 carries the amendments of the owner's decision at review stop 2 (docs/63): `XD00` (the arena feasibility study, executed, docs/64), the
+> future experiments `XF9` to `XF12`, the stage-e priorities, and the extended verification of stage d; version 2 is in the history at `3c01dcb`,
+> version 1 at `27e7407`.
 > Stage a is executed (docs/55); the experiments of stages b and c and `XD0` are authorized; nothing else is. The machine-readable form is `spec/pe1_5/experiment_manifest.yaml` (the approved successor of
 > `experiment_manifest_proposed.yaml`); this document explains it. Where the two differ the YAML file governs. The stages are those of
 > docs/49 (revision 3); the checks named `F..` are rows of docs/52; the criteria named `AC-..` are those approved in docs/53.
@@ -108,6 +110,9 @@ buffering, prefetch (refill ahead), eviction and re-fetch; identical workloads a
 
 ### Stage d: memory-region ownership RTL (after the contract is approved)
 
+`XD00` *(owner, docs/63 section 7)*: PE-1.5d.0, the arena feasibility study: arena-level ownership with 2, 4, 8 and 16 table entries against the
+block-level planner at matched capacity and bandwidth. MODEL, EXPLORATORY, no RTL. Executed: docs/64, `results/pe1_5d0/`.
+
 `XD0` *(owner, docs/56 sections 3 and 6)*: the ownership-contract SPECIFICATION, human- and machine-readable, with the resolution of finding F-1 and,
 per mechanism, the problem it solves, state, interface, software duties, cost, invariants, dependencies and reset consequences. It is the only
 item of stage d that is authorized before Stop 2.
@@ -145,6 +150,10 @@ Cap: at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
 | XF5 | integrated synthesis and scalable path attribution | the L1 at 64-byte words; the integrated subsystem at 8 x 8 and at the largest array the flow completes | - |
 | XF6 | final pass | every historical record and every PE-1.5 record produced again on the final files | - |
 | XF7 | Pareto comparison and recommendations, with the negative results | - | - |
+| XF9 *(owner, docs/63 8.1)* | result-region sizing rule from cumulative result production minus cumulative drain service; the model-only remedy validated on RTL; reuse and result-region capacity separated | largest interface gap, backlog, production rate and burstiness, recovery drain bandwidth, alignment and allocation overhead; proposed budget: at most 120 RTL runs at 64 x 64 | RV, set K |
+| XF10 *(owner, docs/63 8.2)* | the system-side L1 write-channel width separated from the DMA-OUT link width | legacy behaviour when off; shortlisted asymmetric physical widths; performance, generic logic, storage, structural timing; proposed budget: at most 8 synthesis jobs and 100 RTL runs | the workloads of XF2 |
+| XF11 *(owner, docs/63 8.3)* | RTL confirmation of model-only points | 256 KiB (exploratory); `lru_quarter`; set K at three capacities; arena candidates (docs/64); large-result and gated-interface workloads; proposed budget: at most 430 RTL runs at 64 x 64 | RV, set K |
+| XF12 *(owner, docs/63 1)* | the shared configuration interface validated by a synthesis experiment (AC-52c) | - | - |
 | XF8 *(owner, docs/56 section 2)* | formal carry-over of stage a: (C1) inductive DMA-OUT stream and completion order; (C2) sound discharge of assumption A3; (C3) composed DMA-OUT safety with compatible inductive guarantees; (C4) finding F-1 resolved and verified, E1 discharged; (C5) invariants at read latency 4; (C6) parameter sensitivity of the round-trip invariants; (C7) partial words and byte masks in the composed paths | staged parameter expansion, watched addresses, data abstraction, composition before brute-force depth | formal FF1 to FF11 |
 
 ## 6. Blocked or independent of the stages

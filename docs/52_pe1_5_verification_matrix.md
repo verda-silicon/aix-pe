@@ -1,4 +1,4 @@
-# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stages a, b and c executed; at review stop 2)
+# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stages a, b and c executed and decided; before the contract-delta review)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
 > It states what PE-1.5 verifies, by which method, and what each result may and may not be called. It is a PLAN: results are in the stage reports
@@ -135,9 +135,27 @@ quantities for every run.
 
 ## 5. Stage d: memory-region ownership
 
-**Proposed for review stop 2 (docs/61 section 4; not approved, replaces nothing here until it is):** the rows FD1 to FD7 mapped to the clauses and
-invariants of the proposed contract (docs/60), and four further rows: FD8 (configuration validity, finding F-1), FD9 (conservation of the outstanding
-counts), FD10 (the outcome DENIED ends one descriptor only), FD11 (the mechanism off reproduces the tag).
+**Retained by the owner at review stop 2 (docs/63 section 10): FD1 to FD11 and VD1 to VD3** (FD8 to FD11 as docs/61 section 4 defines them: configuration
+validity with mechanism M1 in stage d; conservation of the outstanding counts; DENIED ends one descriptor only; the mechanism off reproduces the tag).
+
+**Added by the owner (docs/63 section 10); each a formal obligation and a directed test in both harnesses, each with a seeded bug; defined in docs/61
+section 4 against the amended contract (docs/60 revision 2):**
+
+| row | obligation | target result |
+|---|---|---|
+| FD12 | manager reset with another port's accepted write outstanding: RETIRING until it is acknowledged | INDUCTIVE, COVERED |
+| FD13 | reacquisition of an overlapping range during retirement: refused | INDUCTIVE, COVERED |
+| FD14 | no old-generation commit or read in a range after its reuse, with arbitrary tokens | INDUCTIVE |
+| FD15 | descriptor authorization: no side effect before the request is accepted; no refusal after it | INDUCTIVE on the L1 side; composed BOUNDED until the engine guarantees of C1 are inductive |
+| FD16 | no DENIED after a partial commit | INDUCTIVE on the L1 side; composed BOUNDED |
+| FD17 | disabled-window boundary conditions | INDUCTIVE, COVERED |
+| FD18 | seal-on-completion with another writer descriptor outstanding: not sealed | INDUCTIVE, COVERED |
+| FD19 | concurrent control and data acceptance | INDUCTIVE, COVERED |
+| FD20 | retirement and flush accounting | INDUCTIVE |
+| FD21 | an invalid configuration preserves unrelated active transactions | INDUCTIVE |
+
+Budget: 3,600 s per solver check; the stage total is PROPOSED in docs/61 section 4 (24 h) and needs the owner's approval before RTL execution. No
+inductive composition is claimed from bounded component evidence.
 
 
 Contract first (numbered clauses, approved by the owner before RTL). Then:
@@ -202,7 +220,7 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 
 | item of PE-1.4 | rows here | state now |
 |---|---|---|
-| AC-23 (a) composed DMA-OUT path | FA1 to FA6; carried: FF5 to FF8 | stage a executed: docs/55 sections 1.1, 2, 3 and 10 (the PE-1.4 status is not changed by that report). Owner, docs/56: AC-46 and AC-47 PARTIALLY SATISFIED; the inductive order proof, the discharge of A3, the inductive composition and finding F-1 are carried into stage f |
+| AC-23 (a) composed DMA-OUT path | FA1 to FA6; carried: FF5 to FF8 (the F-1 part, C4, runs first with mechanism M1 in stage d: FD8) | stage a executed: docs/55 sections 1.1, 2, 3 and 10 (the PE-1.4 status is not changed by that report). Owner, docs/56: AC-46 and AC-47 PARTIALLY SATISFIED; the inductive order proof, the discharge of A3, the inductive composition and finding F-1 are carried into stage f |
 | AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9; carried: FF4, FF9, FF10 | stage a executed: docs/55 sections 1.1 and 5. The bounded check from reset: depth 13 bounded, depth 16 NOT ESTABLISHED (unchanged, not rerun; no rerun required). Owner, docs/56: AC-48 FULLY SATISFIED within the checked configuration and proof scope only; latency 4, parameter sensitivity and byte masks are carried into stage f |
 | AC-23 (c) injectivity lemma | FA10 | stage a executed: docs/55 sections 1.1 and 2 |
 | AC-25 three reachability targets | FA11 to FA13 | stage a executed: docs/55 sections 1.1 and 7 |
