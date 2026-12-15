@@ -320,3 +320,10 @@ Section 3 above stays the state at `8e431be`.
 Count: 35 fully satisfied, 4 partially satisfied, 1 not satisfied (at `8e431be`: 12, 18, 10). Seeded-bug categories: 18 of 18 (at `8e431be`: 8).
 
 <!-- closure-final-status: end -->
+
+## 11. The architecture owner's decision (2026-12-15)
+
+The closure at `e58aee8` (tag `pe1_4-closure`) is accepted by the architecture owner as **CONDITIONAL PASS** (docs/50). The states of section 10 are
+unchanged by the decision: AC-08, AC-11, AC-13 and AC-14 are accepted as closed; AC-23, AC-25, AC-27 and AC-34 stay partially satisfied and AC-38
+stays not satisfied; SA-1 to SA-4 stay explicit scope amendments. The open items are carried as docs/50 section 2 says. This matrix is not
+maintained further; PE-1.5 has its own (docs/53, proposed).

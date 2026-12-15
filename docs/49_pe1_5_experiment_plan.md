@@ -1,163 +1,211 @@
-# 49. PE-1.5 experiment plan: the integrated memory hierarchy (PLAN ONLY)
+# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (PLAN ONLY, revision 2)
 
-> Status: a PLAN, prepared at the end of the PE-1.4 closure because criterion AC-40 of the original plan asks for it. **PE-1.5 is not started and is not
-> authorised by this document.** Nothing in it is implemented; no RTL, model, test or experiment of PE-1.5 exists in this repository. It proposes; the
-> architecture owner decides scope, order and acceptance criteria, and may replace it. It names no product, no die, no interconnect topology and no
-> technology as given: where it depends on one, it says so (section 6). PE-2 (the matrix engine) is not part of it.
+> Status: a PLAN. Revision 2 replaces the eleven work packages of the first version (in the history at `e58aee8`, tag `pe1_4-closure`) by the staged
+> structure the architecture owner set in the review of 2026-12-15 (docs/50). **PE-1.5 is not started.** No RTL, model, planner, test or experiment of
+> PE-1.5 exists in this repository, and none is begun until the owner has approved the acceptance matrix proposed in docs/53. The plan names no product,
+> no die, no interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
+>
+> Companion documents: docs/50 (the owner's decisions), docs/51 (proposed experiment manifest), docs/52 (verification and formal-proof matrix),
+> docs/53 (proposed acceptance criteria AC-41 onward).
 
 ## 1. Why PE-1.5 exists
 
 PE-1.4 and its closure built the pieces of the PE's memory hierarchy and verified each at its own boundary: the banked L0 with its clients, the DMA-IN
-source controller, the read-out path, the L1 with its port contract, and a system-side port. What they did not do is treat the hierarchy as ONE
-scheduled resource. The schedule of every experiment so far is given from outside (a static list of transfers and read-outs with dependencies that a
-generator or a harness computed), the system side is a behavioural agent, and nobody in hardware owns a region of memory. PE-1.5 is the phase in which
-those three things are engineered, measured and verified.
-
-The closure's records are the starting evidence:
+source controller, the read-out path, the L1 with its port contract, and a system-side port. They did not treat the hierarchy as ONE scheduled
+resource. The schedule of every experiment so far is given from outside (a static list of transfers and read-outs with dependencies that a generator
+or a harness computed), the system side is a behavioural agent that knows the plan, and nobody in hardware owns a region of memory. PE-1.5 engineers,
+measures and verifies those three things.
 
 | What the closure found | Where | What it means for PE-1.5 |
 |---|---|---|
-| The L1 is a staging store: every operand block passes it once on the way to the L0, every result once on the way out; reuse happens in the L0 | docs/44 section 2 | capacity questions are scheduling questions: how far ahead to refill, when to drain |
-| A capacity changes a run only if the external interface is unavailable for long stretches while its average rate is sufficient | docs/44 section 2 | the benefit of a larger L1 depends on the system side's behaviour, which is not known |
-| A narrower DMA-OUT link costs little except on result-heavy tiles; a narrower DMA-IN link costs where operands are fresh and large | docs/44 section 1 | bandwidth should be allocated per direction and possibly per phase of a workload, not fixed by the widest case |
-| Overlap of transfers with computation hides most of a longer transfer (a run sits near the lower analytical bound) | docs/45 section 4 | the schedule, not the link, decides most of the cost; the present schedule is not optimised |
-| With small M the array is idle most of the time whatever the memory does | docs/33, docs/35 | a PE-2 topic; PE-1.5 must not be judged by matrix utilisation alone |
-| No starvation was seen at workload level; the bounds are formal properties of the arbiters only | docs/44 section 5, docs/41 | bounded waiting across modules is not shown; no deadlock freedom is proved |
-| Regions are protected by per-port windows that are static while a port is open | docs/39 | ownership (who may read or write a region, and when it is released) does not exist |
+| The L1 is a staging store: every operand block passes it once on the way to the L0, every result once on the way out; reuse happens in the L0 | docs/44 section 2 | capacity questions are scheduling questions (stages b, c) |
+| A capacity changes a run only if the external interface is unavailable for long stretches while its average rate is sufficient | docs/44 section 2 | the benefit of a larger L1 depends on the system side's behaviour (stages b, c, e) |
+| A narrower DMA-OUT link costs little except on result-heavy tiles; a narrower DMA-IN link costs where operands are fresh and large | docs/44 section 1 | bandwidth and credits should be allocated per direction and per phase of a workload (stage e) |
+| Overlap of transfers with computation hides most of a longer transfer | docs/45 section 4 | the schedule decides most of the cost, and the present schedule is not optimised (stage b) |
+| With small M the array is idle most of the time whatever the memory does | docs/33, docs/35 | a P0 topic of PE-2; PE-1.5 is not judged by matrix utilisation alone |
+| The bounds on waiting are formal properties of the arbiters only | docs/41, docs/44 section 5 | bounded waiting across modules is not shown; no deadlock freedom is proved or claimed (stages a, e) |
+| Regions are protected by per-port windows that are static while a port is open | docs/39 | ownership does not exist in hardware (stage d) |
+| AC-23, AC-25, AC-27, AC-34 partially satisfied; AC-38 not satisfied | docs/48 section 3, docs/50 section 2 | carried: stage a (AC-23, AC-25), stage f (AC-27 latency 4, AC-34), section 9 (AC-38) |
 
-## 2. Objectives
+## 2. Fixed points set by the owner (docs/50)
 
-1. One scheduler-visible model of the hierarchy: L0 residency, L1 staging, both DMA directions, the system port, with explicit ownership and release.
-2. A measured answer to "what should be in the L1, and when": refill-ahead depth, drain policy, tile residency, under capacity limits.
-3. End-to-end overlap of load, compute and store, with the dependency that makes each transfer wait stated and checked.
-4. Bandwidth and credit allocation across the two directions and the system port, as a mechanism with a proof of what it guarantees.
-5. A cross-module argument about deadlock and bounded waiting that is stronger than "not seen".
-6. A memory-macro feasibility statement that rests on compiler data, when such data exists.
+- The reference channel organisation (`L1ORG = 0`) is the sole default throughout PE-1.5. `L1ORG = 1` is an unmerged candidate, `L1ORG = 2` and `3` are
+  not adopted; none of them is used by a PE-1.5 experiment unless a stage names it as a labelled comparison point.
+- The imported planner and every historical result are read-only. The new planner is a separate component.
+- The system-side agent may speak an explicit request / response protocol with flow control. No NoC, no routing fabric.
+- The matrix engine is not modified. Not implemented: PE-2, changes to persistent-K arithmetic, a complete command processor, a real vector unit.
+- Nothing is frozen: L1 capacity, bank count, port organisation, SRAM latency, physical DMA bandwidth, buffer capacities, product architecture.
+- No technology-specific frequency, area, power or SRAM feasibility claim without libraries and compiler data. Unavailable foundry data is not a
+  prerequisite of any technology-independent experiment.
+- No global deadlock-freedom claim.
 
-## 3. Not in PE-1.5 (proposed)
+## 3. Entry conditions
 
-- The matrix engine, its feed, small-M behaviour and any quantisation or attention datapath (PE-2 and later).
-- A NoC, a routing scheme or a command processor: PE-1.5 defines what it NEEDS from them (section 6) and uses stand-ins that are labelled as such.
-- A vector unit. The synthetic vector client stays a traffic source.
-- Technology timing, area or power closure. Structural proxies continue; anything stronger waits for libraries and macros.
-- Freezing a capacity, a bank organisation, a link width or a product configuration.
+1. PE-1.4 accepted by the owner: done (CONDITIONAL PASS, docs/50).
+2. The owner's answers to the five questions of the first version: done (docs/50 section 4).
+3. **The acceptance matrix of docs/53 reviewed and approved by the owner: OPEN.** Nothing of sections 4 to 9 is implemented before this.
+4. CI: not an entry condition (AC-38 stays open and is pursued independently, section 9).
 
-## 4. Entry conditions
+## 4. The stages
 
-- PE-1.4 accepted by the architecture owner (the closure ends with an acceptance report; it does not accept itself).
-- The open items of docs/48 that the owner marks as blocking are closed or explicitly carried.
-- CI in a state in which a result of the final PE-1.4 commit exists (at the time of writing none does: every run was refused for account billing).
-- The owner's decisions on the questions of section 8.
+Order: a first (it is bounded and independent of the others); b and c are software and may overlap; d needs its contract approved before RTL; e builds
+on d's dependency tokens and b's model; f integrates. Each stage ends with a short report and its rows of the acceptance matrix; the phase stops for
+review after f, and earlier if a stage finds an architectural decision, a correctness conflict or a material change of scope.
 
-## 5. Work packages
+### PE-1.5a. Formal carry-over (work package 0)
 
-Each package states its question, the experiments, the evidence class it can reach, and what would end it. The order is a proposal.
+- **Purpose.** Close, or characterise explicitly, what AC-23 and AC-25 left open. It is a bounded follow-up, not another closure of PE-1.4.
+- **Obligations.**
+  1. The DMA-OUT engine, the transaction guard, the L1 write channel and the destination completion as a composed path.
+  2. The round trip with single-port banks and read latency 2, whose checked read delivers from cycle 14.
+  3. A lemma that the address map (linear address to bank and bank address) is injective.
+  4. Covers for: DMA-IN and DMA-OUT active at once; an aging-based arbitration decision; exhaustion of the L1 read reservation window.
+- **Method**, in this order of preference:
+  1. Compositional assume-guarantee: each module is proved against a boundary contract; a boundary's assumption on one side is discharged as a
+     guarantee of the other, and the pairing is recorded in a table that a script checks (every assumption has a discharging proof; no proof assumes
+     what it is used to discharge without a stated induction order).
+  2. Symbolic watched words: one arbitrary word, address or identifier followed end to end; the data path otherwise abstracted.
+  3. Control / data abstraction: payload reduced to the watched word and a tag; each abstraction comes with the argument why it is sound for the property.
+  4. Smaller formal configurations (fewer banks, lanes, identifiers; narrower words), each with the argument why the property does not depend on the
+     reduced size, or with the statement that it is established for that size only.
+  5. Only then a larger bound or budget, with the budget fixed before the run.
+- **For obligation 2 in particular.** The planned route is not depth: (i) an inductive invariant of the response pipeline at latency 2 that relates a
+  reserved tag to the word it will deliver, so that the delivery follows from the invariant in one step; or (ii) a start from a symbolic state
+  constrained by the already inductive channel invariants (the delivery cycle is then within a few steps of the start). The depth-13 result is
+  never presented as proof of the delivery. If neither route gives a result the property is reported as NOT ESTABLISHED, with what is proved.
+- **Exit.** Each of the four obligations is ESTABLISHED (inductive, or bounded with the bound and its sufficiency argument) or CHARACTERISED (what
+  holds, what does not, why, and the residual risk). The budget of the stage is fixed in the manifest; it is not extended without the owner.
+- **Evidence classes.** FORMALLY PROVED (inductive), BOUNDED, COVERED, NOT ESTABLISHED, each named.
 
-### WP1. Integrated L0 / L1 memory scheduling
+### PE-1.5b. Dynamic memory scheduling model
 
-- **Question.** Given a tile sequence and the capacities of L0 and L1, in what order and when should operand blocks be refilled into the L1, moved to the L0,
-  and results moved out and drained, so that the matrix waits least?
-- **Today.** A static plan made before the run; rings with first-in-first-out reuse (closure, package E2); no feedback from the run to the plan.
-- **Experiments.** (a) A scheduler MODEL first (the cycle model of docs/45 extended by an explicit plan; held-out workloads kept apart); (b) policies: refill-ahead
-  depth 1, 2, N blocks; drain eager, lazy, batched; (c) RTL validation of the two or three policies the model separates, at 64 x 64 with the whole L1.
-- **Evidence.** MODEL for screening, RTL-SIMULATED for the shortlist. **Ends when** the policies are ranked on the held-out set or shown to be indistinguishable.
+- **Question.** Given a tile sequence and the capacities of L0 and L1, in what order and when should operand blocks be refilled into the L1, moved to
+  the L0, and results moved out and drained, so that the matrix waits least; and what stops each transfer from running earlier?
+- **Today.** A static plan made before the run; rings with first-in-first-out reuse; no feedback from the run to the plan.
+- **What is built.** A scheduler MODEL of the existing L0 / L1 hierarchy on top of the trace-driven model of docs/45 (no RTL in this stage):
+  - refill-ahead depth (1, 2, N blocks; unlimited as a bound);
+  - drain policy: eager, lazy (at a watermark), batched;
+  - overlap of load, compute and store, with the dependency class that ends each overlap;
+  - dependency attribution: every cycle the matrix waits is charged to one named dependency class;
+  - feedback from queue occupancy and credits to the scheduler;
+  - the external side as parameters: bandwidth, latency of a request for data, availability pattern.
+- **Calibration and validation.** Calibrated against the existing RTL (the closure's Group E runs are the calibration set). A NEW held-out workload
+  set is defined, hashed and committed before any policy is compared (docs/51 section 3); the closure's held-out set has been seen and counts as
+  calibration from now on. No selection rests on the model alone: the two or three policies the model separates are confirmed in RTL in stage f.
+- **Exit.** The policies are ranked on the held-out set or shown to be indistinguishable; the model's error on the held-out set is reported with its
+  largest deviations and their causes; the attribution covers the target workloads.
+- **Evidence.** MODEL (calibrated), with the calibration error stated wherever a number is used.
 
-### WP2. End-to-end load / compute / store overlap
+### PE-1.5c. Capacity-aware residency
 
-- **Question.** How much of each transfer can run while the matrix computes, and which dependency stops the rest?
-- **Experiments.** A per-tile timeline with the binding dependency of every wait named (the trace-driven model already extracts it); the same workload with each
-  dependency class relaxed in turn in the MODEL (an upper bound on what a better schedule could gain); RTL confirmation of the largest gain.
-- **Ends when** the waits of the target workloads are attributed to named dependencies and the removable part is measured.
-
-### WP3. External refill and export scheduling
-
-- **Question.** What does the system side have to deliver (rate, burstiness, latency) for a given L1, and what does the PE have to tell it?
-- **Today.** A behavioural agent with a fixed width and an on / off pattern; it knows the plan.
-- **Experiments.** Interface patterns as parameters (rate, burst length, latency of a request for data); the agent without knowledge of the plan (it reacts to
-  requests or to a watermark); the cost of each in cycles and in L1 occupancy. **Depends on** section 6 (what a NoC and a command processor would really do).
-
-### WP4. Capacity-aware tile residency
-
-- **Question.** With a limited L0 and L1, which blocks should stay where, and when is it right to transfer a block twice?
+- **Question.** With a limited L0 and L1, which blocks should stay where, and when is it right to evict a block and fetch it again?
 - **Today.** The imported planner refuses to transfer a block twice; residency is decided before the run.
-- **Experiments.** A planner (software, not hardware) that may evict and re-fetch; workloads with revisits (grouped and layered weights) whose working set
-  exceeds the L0 and, separately, the L1; 512 KiB, 1 MiB, 2 MiB again, this time with a schedule that can use the capacity as a cache.
-- **Note.** This is where a benefit of a larger L1 could appear that the closure could not show; it is also where it could be shown absent.
+- **What is built.** A NEW planner (software) beside the imported one: eviction, re-fetch, repeated operand use, capacity-aware placement. Its plans
+  are checked by an independent legality checker (no capacity exceeded at any time, no use of a block that is not resident, every result drained) and
+  then executed (model first; RTL on the existing closed path where the existing descriptors suffice).
+- **Experiments.** 512 KiB, 1 MiB and 2 MiB of L1, with workloads whose working set exceeds the L0 and, separately, the L1 (revisits: grouped and
+  layered weights, labelled as proxies). Reported apart for every run: LIVE WORKING SET, ADDRESS FOOTPRINT, CUMULATIVE TRANSFERRED BYTES and ACTUAL
+  RESIDENCY (bytes resident over time).
+- **Unchanged.** The imported planner's files (checked by hash) and all historical results.
+- **Exit.** The three capacities are compared under a schedule that can use capacity as a cache. Either a benefit of a larger L1 is measured with the
+  conditions under which it appears, or it is shown absent for the workloads run. Both are valid ends.
 
-### WP5. Memory-region ownership
+### PE-1.5d. Memory-region ownership RTL
 
 - **Question.** Who may read or write a region, from when to when, and what enforces it?
-- **Today.** A static window per port (docs/39 clauses PW-1 to PW-4); release is a rule of the harness.
-- **Experiments.** An ownership table or a capability carried by a descriptor; acquire and release as protocol events tied to completions with identity;
-  seeded bugs: use after release, release before completion, double ownership; formal: a region has at most one writer; a reader never sees an incomplete
-  destination (the rule of decision D3 made a hardware check instead of an issuer's duty).
+- **Today.** A static window per port (docs/39 PW-1 to PW-4); release is a rule of the harness; "a consumer must not access an incomplete destination"
+  (decision D3, point 7) is a duty of the issuer.
+- **Order of work.** (1) The versioned ownership contract, with numbered clauses, as a document and a machine-readable specification; it is submitted
+  to the owner BEFORE any RTL (a new contract is an architectural decision). (2) A reference checker written from the contract. (3) RTL. (4)
+  Verification as in docs/52.
+- **What the contract covers.** Region acquisition and release; read and write permissions; dependency tokens (a consumer's permission to read a
+  destination is released by the completion of the descriptor that writes it); descriptor completion with identity; reset recovery (of the PE, of the
+  L1, of one port) and what happens to regions held at that moment; reuse of a region and of its identifier without aliasing.
+- **Two notions kept apart.** PHYSICAL VISIBILITY: a committed word is in the memory and readable according to the SRAM and ordering contract.
+  PERMISSION: whether a client is allowed to access the region. The contract does not claim that memory is invisible before completion; it states that
+  an access without permission is refused at acceptance, without side effects.
+- **Compatibility.** A parameter selects the mechanism; with it off the subsystem behaves as at `pe1_4-closure` (records reproduced).
+- **Exit.** The contract is approved, implemented and verified to docs/52; the cost of the mechanism in cycles, logic and state is reported.
 
-### WP6. Dependency-aware priority hints
+### PE-1.5e. Dynamic priority and credit allocation
 
-- **Question.** Does a hint that a transfer is on the matrix's dependency path buy cycles, and at what cost in fairness?
-- **Today.** Levels per port and channel, set by configuration; policies R1, R3, R4 (the last with an urgent bit that nothing sets dynamically).
-- **Experiments.** The urgent bit driven by the scheduler; hints that are wrong on purpose; fairness of the second port with a hinted first port; the bound that
-  remains provable. **Not** a dependency-aware command scheduler in hardware unless the hint alone is shown insufficient.
+- **Question.** Does urgency that follows the matrix's dependencies buy cycles, how should link words, bank accesses and outstanding-request slots be
+  shared among DMA-IN, DMA-OUT and the system port, and what remains provable?
+- **Today.** Levels per port and channel set by configuration; policies R1, R3, R4 (R4's urgent bit is set by nothing dynamic); fixed widths per
+  direction; runtime limits per port.
+- **What is built.**
+  - Dependency-aware urgency: the urgent bit of R4 driven from the dependency tokens of stage d or from the scheduler; hints that are wrong on purpose.
+  - Bounded arbitration: for every policy evaluated, the waiting bound that is proved, or the counterexample.
+  - Shared credits across directions and ports, with an invariant (no credit counted twice, none lost over a flush or a reset of one side).
+  - Fairness of external traffic under a hinted PE port, and of the PE under a saturating external port.
+  - The resource-dependency graph of docs/42 extended by ownership and the system port: every cycle of the graph listed with the rule that breaks it,
+    or reported as unbroken.
+  - A parameterized SYSTEM-SIDE AGENT with an explicit request / response protocol and flow control (rate, burst, request latency, credits). It is a
+    labelled stand-in: it does not know the plan, and it is neither a NoC nor a command processor.
+- **Not claimed.** Global deadlock freedom. Local bounded-progress results are reported with their assumptions.
+- **Exit.** Each mechanism is either shortlisted for stage f with its proved guarantee, or dropped with the measurement that shows why.
 
-### WP7. Cross-module deadlock analysis
+### PE-1.5f. Integrated verification and architecture design-space exploration
 
-- **Question.** Can the composed subsystem stop for ever, and is every wait bounded under stated assumptions?
-- **Today.** A resource-dependency graph and local bounded-progress proofs (docs/42); no global proof.
-- **Experiments.** The graph with ownership (WP5) and the system port added; an abstraction of each module to its credits and waits, small enough for an
-  inductive or k-inductive proof of the composition; adversarial simulation where the proof does not reach. Bounded results reported as bounded.
+- **What is done.**
+  1. The shortlisted mechanisms of stages b to e together, at reduced scale and at the 64 x 64 validation target, with content checks of L0 and L1.
+  2. **Read latency 4** in `rtl/l1/l1_bank.v` and the response pipeline, with the unit grid, the protocol scenarios and the formal set at that latency
+     (the latency gap of AC-27; it also makes a registered SRAM boundary possible). Latency 1 and 2 stay cycle-identical to their records.
+  3. Registered descriptor validation and registered memory-interface boundaries as variants, with their cost in cycles and in credits (section 5).
+  4. A path attribution that scales: for the L1 at 64-byte words and for the integrated subsystem, the longest paths by module and port group with
+     start and end flip-flops and fan-out (the structural part of AC-34).
+  5. The report: performance, correctness, memory capacity, traffic, queue occupancy, fairness, generic logic cost, structural timing risks.
+- **Kept.** Negative results and Pareto alternatives; the three separate recommendation forms; proxies labelled as proxies; nothing frozen.
+- **Exit.** The acceptance matrix of docs/53 filled with evidence; the phase stops for architecture review.
 
-### WP8. Shared bandwidth and credit allocation
+## 5. Timing and macro feasibility
 
-- **Question.** How should link words, bank accesses and outstanding-request slots be shared among DMA-IN, DMA-OUT and the system port?
-- **Today.** Fixed widths per direction, runtime limits per port, an arbiter per bank.
-- **Experiments.** Asymmetric and time-varying allocations (the closure's physical widths as end points); a credit mechanism across ports with a proved invariant
-  (no slot double-counted, none lost over a flush or a reset of one side); the read-out path under a starved egress.
+| subject | in PE-1.5 | blocked until |
+|---|---|---|
+| registered descriptor validation (the path from the request inputs through the guard into the channels; the DMA-IN controller's validation path) | built as a variant in stage f; cost in cycles and credits measured; depth in NAND2 levels | - |
+| registered memory-interface boundary (address / data registered before the bank, read data registered after it) | built as a variant in stage f together with read latency 4 | - |
+| structural path attribution of the L1 and the integrated subsystem | stage f | - |
+| SRAM macro feasibility (ports, widths, depths, enables, latency, collision behaviour, wrappers) | the list of assumptions of docs/46 section 4 is maintained; nothing is claimed | memory compiler data (former work package 9) |
+| frequency, area, power | nothing is claimed; generic gate counts and level counts only | cell libraries and a timing flow (former work packages 10, 11) |
 
-### WP9. SRAM macro feasibility
+A blocked row stays blocked in the final report with the input it needs. It does not hold up any other row.
 
-- **Question.** Which logical organisations survive contact with a memory compiler?
-- **Experiments.** The feasibility table of docs/46 section 4 filled with compiler data: available ports, widths, depths, enables, latency, collision behaviour;
-  the wrapper each needs; the latency the L1 must then be verified at (4 and 8 cycles are not built). **Blocked** until compiler data exists; until then the
-  package only maintains the list of assumptions.
+## 6. What PE-1.5 assumes about things that do not exist yet
 
-### WP10. Technology-specific timing risks
-
-- **Experiments.** The paths of docs/46 section 3 in a real flow when a library exists; before that, registered-boundary variants of the two longest structures
-  (the request path through the guard into the channels and the grant to write-channel refill, for which alternative channels exist, docs/43; the DMA-IN controller's validation path) with their cost in cycles and in credits measured.
-
-### WP11. Area and power estimation
-
-- Only when libraries and macros are available. Until then the storage and generic-gate accounting of docs/46 section 2 is the whole statement.
-
-## 6. What PE-1.5 would assume about things that do not exist yet
-
-| Assumption of PE-1.4 that is carried | Depends on | Stand-in to use | What must be confirmed later |
+| Assumption carried | Depends on | Stand-in | What must be confirmed later |
 |---|---|---|---|
-| The system port is a request / stream client of the L1 port contract | NoC, command processor | a behavioural agent, labelled | that the real client can meet the contract's flush and quiescence rules |
-| An external interface has a width and an availability pattern | NoC | parameters (rate, burst, latency) | the real distribution; whether it is correlated across PEs |
-| Descriptors arrive in order, with dependencies already resolved | command processor | the harness's schedule | who resolves dependencies and with what latency |
+| The system port is a request / response client of the L1 port contract with flow control | NoC, command processor | the parameterized agent of stage e, labelled | that a real client can meet the contract's flush and quiescence rules |
+| An external interface has a width, a request latency and an availability pattern | NoC | parameters | the real distribution; correlation across PEs |
+| Dependencies between descriptors are known to whoever issues them | command processor | the planner of stage c and the tokens of stage d | who resolves dependencies, and with what latency |
 | The vector client's traffic is a set of synthetic operations | vector unit | `rtl/l0/l0_vsyn.v` | the real access pattern and its criticality |
-| One PE's L1 is private apart from the system port | product architecture | one PE, two ports | sharing among PEs, if any; a different port count |
-| Read latency 1 or 2, byte write enables, read-old on a 1R1W collision | SRAM compiler | `rtl/l1/l1_bank.v` | docs/46 section 4, item by item |
+| One PE's L1 is private apart from the system port | product architecture | one PE, two ports | sharing among PEs, if any; another port count |
+| Read latency 1, 2 or (stage f) 4; byte write enables; read-old on a 1R1W collision | SRAM compiler | `rtl/l1/l1_bank.v` | docs/46 section 4, item by item |
 
-## 7. Verification approach (proposed)
+## 7. Verification approach
 
-- Contracts first: every new mechanism (ownership, credits across ports, scheduling events) gets clauses in a versioned contract before RTL.
-- A reference checker written from the contract, two harnesses on the shared RTL for the protocol, seeded bugs per clause class, formal with inductive and bounded
-  results kept apart: the method of the closure (docs/39, docs/41), unchanged.
-- Models are screening tools, calibrated on a named set and validated on a held-out one; no selection rests on a model alone.
-- Historical baselines (PE-0 to PE-1.4 and the closure) stay byte-identical where their configurations are unchanged.
+- Contracts first: a new mechanism gets numbered clauses in a versioned contract before RTL.
+- A reference checker written from the contract; two harnesses on the shared RTL; seeded bugs per clause class; formal with inductive and bounded
+  results apart, and with TIMEOUT and NOT ESTABLISHED apart from PASS. Details in docs/52.
+- Models are screening tools, calibrated on a named set and validated on a held-out set fixed in advance; no selection rests on a model alone.
+- Historical baselines (PE-0 to PE-1.4 and the closure) stay byte-identical where their configurations are unchanged; the final pass of PE-1.5 runs
+  them again.
+- Manifests are written and committed before the runs they describe (docs/51).
 
-## 8. Decisions the architecture owner is asked for before PE-1.5 starts
+## 8. Bounds of the phase
 
-1. Scope: all eleven subjects, or a first subset (the closure's evidence makes WP1, WP2, WP4 and WP5 the ones on which the others rest).
-2. Whether the alternative read channel (`L1ORG = 1`, docs/43) becomes the default before PE-1.5, so that PE-1.5 does not carry two channel organisations.
-3. Whether the system-side stand-in may be given a request protocol of its own (WP3), or must stay a traffic pattern until the NoC is defined.
-4. Whether re-fetching a block (WP4) may change the imported planner, or needs a planner of this repository beside it.
-5. The acceptance form: numbered criteria written by the owner before the work starts (the lesson of PE-1.4: a substitute list written by the implementer
-   is not the plan).
+- Each stage has a fixed list of experiments (docs/51) and a fixed formal budget (docs/52). A stage does not grow a new mechanism because an
+  experiment suggests one; the suggestion goes into the stage report as a proposal.
+- A new contract (stage d), a change of a default, a result that contradicts an accepted PE-1.4 statement, or work outside docs/51 is brought to the
+  owner before it is done.
 
-## 9. What this plan does not claim
+## 9. CI and reproducibility (AC-38)
 
-It does not claim that any of the packages will show a benefit. Several are expected to end with "no measurable difference" (the closure's capacity result is of
-that kind for steady interfaces), and a negative result with its evidence is a valid end of a package.
+Independent of the stages, whenever billing and Docker permit: one CI run on the PE-1.4 closure implementation commit (`e58aee8`, tag
+`pe1_4-closure`; the workflow has a manual trigger), recorded with run identifier, commit and the conclusion of every job; the Verilator 5.020
+container revalidated. Until then the record says NO CI RESULT. A refusal for billing is neither a failure nor a pass, and a local run of the same
+gates is not a CI result.
+
+## 10. What this plan does not claim
+
+It does not claim that any stage will show a benefit. Several are expected to end with "no measurable difference" (the closure's capacity result is of
+that kind for steady interfaces), and a negative result with its evidence is a valid end of a stage.
