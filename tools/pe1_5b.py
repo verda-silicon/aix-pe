@@ -108,7 +108,7 @@ def rtl_one(x):
     except Exception as e:
         return dict(id=x["id"], run="not run", passed=False, errors=str(e)[-300:])
     w = WL.load(p)
-    lg = LG.check(w) if w.get("l1_system") else dict(legal=True, violations=[])
+    lg = LG.check(w) if w.get("l1_system") else dict(legal=True, safe=True, violations=[])
     try:
         P.build_cpp(P.config_for(w["hardware"]))
         r = S.run(p, outdir=os.path.join(WORK, "runs", x["id"]))

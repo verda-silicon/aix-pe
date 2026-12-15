@@ -12,6 +12,8 @@ timing the dependencies allow, because it reasons on the dependencies and on the
   C4  every result has exactly one drain, of its range, released by its own or a later read-out                      (every result drained)
   C5  a read-out or a refill that reuses a result's range waits for that result's drain
   C6  a refill of a content that was resident before follows a refill that overwrote it, or is a first fetch         (a re-fetch has a cause)
+      C6 is about WASTE, not safety: `legal` needs every rule, `safe` every rule but C6. A reuse-unaware policy breaks C6 on purpose wherever a
+      content is used twice while it is still resident; that is reported, never hidden
   C7  the dependencies of plan and workload together have no cycle                                                    (the plan can complete)
   C8  L0: a tile's operand block is the last block written to its slot before the tile; a transfer overwrites a slot only after the tiles
       that use the block in it                                                                                        (the L0 plan, taken from the imported planner)
@@ -167,7 +169,8 @@ def check(w):
     cyc = _cycle(w, ops, Wops, Rops, xf, eg, tiles, by_block, chained)
     if cyc:
         bad("C7", "the dependencies are circular: " + " <- ".join(cyc[:12]))
-    return dict(legal=not V, violations=V, quantities=quantities(w), checked=dict(refills=len(Wops), drains=len(Rops), transfers=len(xf), read_outs=len(eg), tiles=len(tiles)))
+    # C6 is a rule about waste, the others about safety: a plan that only breaks C6 fetches something it did not need to, and corrupts nothing
+    return dict(legal=not V, safe=not any(not v.startswith("C6") for v in V), refetches_without_cause=sum(1 for v in V if v.startswith("C6")), violations=V, quantities=quantities(w), checked=dict(refills=len(Wops), drains=len(Rops), transfers=len(xf), read_outs=len(eg), tiles=len(tiles)))
 
 
 def _cycle(w, ops, Wops, Rops, xf, eg, tiles, by_block, chained):

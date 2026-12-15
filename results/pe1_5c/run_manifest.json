@@ -37,6 +37,7 @@
    "width": 1
   }
  },
+ "history": "First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE after xc0, xc4, xc23 and xc5 had run, to add the list xc6 (two policies, MODEL only), for the reason given in tools/pe1_5c.py POL_ADDED. No list that had run was changed.",
  "lists": {
   "xc0": [
    {
@@ -20237,6 +20238,4136 @@
     "id": "xc5__rvh_iii_layered_g88_m8__1024__lru__128steady__L1DEPTH_scale2_L1NB4__b",
     "policy": "lru"
    }
+  ],
+  "xc6": [
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g8_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g8_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_layered_g20_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_i_layered_g20_m16__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g36_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g36_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_grouped_g84_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rv_iii_grouped_g84_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g10_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g10_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_grouped_g16_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_grouped_g16_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_i_layered_g6_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_i_layered_g6_m16__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g40_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g40_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_layered_g48_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_ii_layered_g48_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g76_m4",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g76_m4__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g80_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g80_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_grouped_g72_m16",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_grouped_g72_m16__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__lru_quarter__256steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__lru_quarter__64steady",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__lru_quarter__256halfofevery4096",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__lru_quarter__64steadyrequestlatency256",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__belady_quarter__256steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__belady_quarter__64steady",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__belady_quarter__256halfofevery4096",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "64 steady, request latency 256",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__belady_quarter__64steadyrequestlatency256",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_i_grouped_g12_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_i_grouped_g12_m4__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_layered_g36_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_layered_g36_m4__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_ii_grouped_g44_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_ii_grouped_g44_m8__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rv_iii_layered_g72_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rv_iii_layered_g72_m4__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_ii_grouped_g40_m4",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_ii_grouped_g40_m4__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__lru_quarter__256steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__lru_quarter__128steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__lru_quarter__64steady__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__lru_quarter__256halfofevery4096__cap",
+    "policy": "lru_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__belady_quarter__256steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "512 KiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__1024__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "1 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__2048__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "2 MiB",
+    "external": "128 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__4096__belady_quarter__128steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "64 steady",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__belady_quarter__64steady__cap",
+    "policy": "belady_quarter"
+   },
+   {
+    "base": "rvh_iii_layered_g88_m8",
+    "capacity": "256 KiB (model only)",
+    "external": "256, half of every 4,096",
+    "hardware": {},
+    "id": "xc6__rvh_iii_layered_g88_m8__512__belady_quarter__256halfofevery4096__cap",
+    "policy": "belady_quarter"
+   }
   ]
  },
  "note": "The run lists of PE-1.5c (tools/pe1_5c.py lists()), written and committed before any of these runs. The workloads are those of results/pe1_5b/sets_manifest.json (RV-cal, RV-held) and set K of the closure. xc4 is the only list that runs RTL: RV-held, three capacities, two policies, at most 72 runs (docs/51 XC4). The 256 KiB capacity appears in xc5 only and is a model-only exploratory point.",
@@ -20322,6 +24453,28 @@
     "ahead": 2
    },
    "what": "static rings with refill-ahead 2 blocks (double buffering)"
+  }
+ },
+ "policies_added_after_the_first_results": {
+  "belady_quarter": {
+   "kind": "bound; added after the first results",
+   "policy": {
+    "alloc": "cache",
+    "evict": "belady",
+    "result_region": "quarter",
+    "reuse": true
+   },
+   "what": "as lru_quarter with the farthest-next-use rule (FUTURE KNOWLEDGE: a bound)"
+  },
+  "lru_quarter": {
+   "kind": "reuse-aware residency; added after the first results",
+   "policy": {
+    "alloc": "cache",
+    "evict": "lru",
+    "result_region": "quarter",
+    "reuse": true
+   },
+   "what": "reuse-aware residency (lru) with the closure's result region of a quarter of the L1"
   }
  },
  "rtl_capacities": [

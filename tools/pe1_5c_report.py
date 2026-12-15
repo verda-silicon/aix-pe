@@ -38,14 +38,24 @@ def build():
         ls = man["lists"]
         ok = lambda R: sum(1 for r in R if r.get("model_cycles"))
         na = lambda R: sum(1 for r in R if r.get("not_applicable"))
-        il = lambda R: sum(1 for r in R if r.get("model_cycles") and r["plan_legal"] != "True")
-        A(table(["list", "what", "listed", "run", "not applicable (cannot be planned at that capacity)", "plans not legal", "evidence"], [
-            ["xc0", "live working sets and actual residency", len(ls["xc0"]), ok(x0), na(x0), il(x0), "MODEL, accounting"],
-            ["xc23", "capacity x policy x external interface, revisit workloads", len(ls["xc23"]), ok(x23), na(x23), il(x23), "MODEL"],
-            ["xc4", "plans executed on the RTL (RV-held)", len(ls["xc4"]), sum(1 for r in x4 if r.get("rtl_cycles")), na(x4), il(x4), "RTL-SIMULATED and MODEL"],
-            ["xc5", "architecture sensitivity", len(ls["xc5"]), ok(x5), na(x5), il(x5), "MODEL"]]))
+        il = lambda R: sum(1 for r in R if r.get("model_cycles") and r["plan_safe"] != "True")
+        c6 = lambda R: sum(1 for r in R if r.get("model_cycles") and r["plan_safe"] == "True" and r["plan_legal"] != "True")
+        A(table(["list", "what", "listed", "run", "not applicable (cannot be planned at that capacity)", "plans that break a safety rule (C1 to C5, C7, C8)", "plans that break only C6 (a re-fetch without a cause)", "evidence"], [
+            ["xc0", "live working sets and actual residency", len(ls["xc0"]), ok(x0), na(x0), il(x0), c6(x0), "MODEL, accounting"],
+            ["xc23", "capacity x policy x external interface, revisit workloads", len(ls["xc23"]), ok(x23), na(x23), il(x23), c6(x23), "MODEL"],
+            ["xc4", "plans executed on the RTL (RV-held)", len(ls["xc4"]), sum(1 for r in x4 if r.get("rtl_cycles")), na(x4), il(x4), c6(x4), "RTL-SIMULATED and MODEL"],
+            ["xc5", "architecture sensitivity", len(ls["xc5"]), ok(x5), na(x5), il(x5), c6(x5), "MODEL"]]))
         A("")
         A("The lists were written and committed before their runs (`results/pe1_5c/run_manifest.json`). Every run of every list is in the CSV files; none is dropped. **Every plan of every run was checked by the independent checker before it was executed** (VC2).")
+        allr = [r for r in x0 + x23 + x4 + x5 if r.get("model_cycles")]
+        byp = {}
+        for r in allr:
+            if r["plan_safe"] == "True" and r["plan_legal"] != "True":
+                byp[r["policy"]] = byp.get(r["policy"], 0) + 1
+        A("")
+        A("**Rule C6 is broken by the reuse-unaware policies, by construction, and this is reported and not waived.** A plan that fetches from outside a content that is still resident breaks C6 (docs/52 row VC2: \"every re-fetch preceded by an eviction or a first fetch\"). "
+          "It is a rule about waste: such a plan corrupts nothing, and the RTL executes it with correct contents (section 6). Plans that break only C6, by policy: " + (", ".join(f"`{k}` {v}" for k, v in sorted(byp.items())) or "none") +
+          ". The reuse-aware policies break no rule. So VC2's condition \"every plan of every run legal\" holds for the safety rules in every run, and for all eight rules only for the reuse-aware policies.")
         A("")
         A("Policies (identical workloads and resource budgets for every comparison):")
         A("")
@@ -134,7 +144,7 @@ def build():
     A("")
     if sm and "xc4_rtl" in sm:
         d = sm["xc4_rtl"]; e = d["model_error"]
-        A(f"RV-held, the whole L1 in the simulation, {d['runs']} runs: **{d['passed']} pass** (L0 and L1 contents against the functional references, every drained byte against what the read-outs wrote, the protocol monitors); plans legal: {d['plans_legal']}.")
+        A(f"RV-held, the whole L1 in the simulation, {d['runs']} runs: **{d['passed']} pass** (L0 and L1 contents against the functional references, every drained byte against what the read-outs wrote, the protocol monitors); plans that break no safety rule: {d['plans_safe']}; that break no rule at all: {d['plans_legal']} (the others are `static` plans on revisit workloads: rule C6, section 1).")
         A("")
         A(f"The model on the same plans: mean absolute error {e['mean_abs']} %, median {e['median_abs']} %, P95 {e['p95_abs']} %, maximum {e['max_abs']} %, mean signed {e['mean_signed']} %.")
         A("")

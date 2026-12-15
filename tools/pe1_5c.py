@@ -39,6 +39,12 @@ POL = {      # name -> (policy, what, class of docs/56 section 5.2)
     "lru_double": (dict(alloc="cache", reuse=True, evict="lru", result_region="fit", ahead=2), "as lru, refill-ahead 2 blocks (double buffering)", "double buffering"),
     "lru_ahead4": (dict(alloc="cache", reuse=True, evict="lru", result_region="fit", ahead=4), "as lru, refill-ahead 4 blocks (prefetch)", "prefetch"),
     "static_double": (dict(ahead=2), "static rings with refill-ahead 2 blocks (double buffering)", "double buffering")}
+# ADDED AFTER THE FIRST RESULTS (not in the list committed before the runs; reported apart as list xc6, MODEL only, no RTL run): the RTL runs of xc4 showed the
+# reuse-aware policies SLOWER than static scheduling on the gated interface at every capacity. They differ from `static` in two things at once: reuse, and a
+# result region fitted to the minimum. These two policies separate the two.
+POL_ADDED = {
+    "lru_quarter": (dict(alloc="cache", reuse=True, evict="lru", result_region="quarter"), "reuse-aware residency (lru) with the closure's result region of a quarter of the L1", "reuse-aware residency; added after the first results"),
+    "belady_quarter": (dict(alloc="cache", reuse=True, evict="belady", result_region="quarter"), "as lru_quarter with the farthest-next-use rule (FUTURE KNOWLEDGE: a bound)", "bound; added after the first results")}
 EXT = {"256 steady": dict(width=4), "128 steady": dict(width=2), "64 steady": dict(width=1), "256, half of every 4,096": dict(width=4, on=2048, period=4096), "64 steady, request latency 256": dict(width=1, latency=256)}
 XC23_EXT = ["256 steady", "64 steady", "256, half of every 4,096", "64 steady, request latency 256"]
 XC4 = dict(policies=["static", "lru"], ext="64 steady", second_ext="256, half of every 4,096", second_workloads=["rvh_ii_layered_g40_m8", "rvh_iii_grouped_g80_m8"])
@@ -82,6 +88,19 @@ def lists():
                     L["xc5"].append(spec("xc5", b, cap, "lru", "128 steady", hw=hw, tag="__w"))
         for hw in (dict(L1TP=0), dict(L1NB=4, L1DEPTH_scale=2)):      # bank organisation at 512 KiB: single-port banks; four banks of twice the depth
             L["xc5"].append(spec("xc5", b, "512 KiB", "lru", "128 steady", hw=hw, tag="__b"))
+    L["xc6"] = []
+    for b in rv:
+        for cap in RTL_CAPS:
+            for pol in POL_ADDED:
+                for ext in XC23_EXT:
+                    L["xc6"].append(spec("xc6", b, cap, pol, ext))
+    for b in sens:
+        for pol in POL_ADDED:
+            for ext in ("256 steady", "128 steady", "64 steady", "256, half of every 4,096"):
+                L["xc6"].append(spec("xc6", b, "256 KiB (model only)", pol, ext, tag="__cap"))
+                if ext == "128 steady":
+                    for cap in RTL_CAPS:
+                        L["xc6"].append(spec("xc6", b, cap, pol, ext, tag="__cap"))
     for b in list(rv) + B.KBASES:
         L["xc0"].append(spec("xc0", b, "512 KiB", "static", "256 steady"))
         if b in rv:
@@ -100,7 +119,7 @@ def build(x):
     (W5.prepare if x["base"] in W5.specs() else E.prepare_base)(x["base"])
     flat = D.derive(x["base"], f"{x['base']}__flat_{hw['L1NB']}x{hw['L1DEPTH']}_{tag}", hw=hw, opts={}, out=os.path.join(WORK, "flat"), novector=False)
     w0 = WL.load(flat)
-    plan = PL.make_plan(w0, POL[x["policy"]][0])
+    plan = PL.make_plan(w0, {**POL, **POL_ADDED}[x["policy"]][0])
     e = EXT[x["external"]]
     w = PL.apply(w0, plan, dict(words_per_cycle=e["width"], on=e.get("on", 0), period=e.get("period", 0), name=x["external"]), name=x["id"])
     return w, plan
@@ -110,7 +129,7 @@ def metrics(x, w, plan, r, lg, res=None):
     cfg = PEConfig.from_workload(w); tr = TF.traffic(w); tb = tr["total_bytes"]; st = plan["statistics"]; wc = r["wait_by_class"]; l1 = r["l1"]
     capw = cfg.l1_words
     row = dict(experiment=x["experiment"], id=x["id"], base=x["base"], set=W5.specs().get(x["base"], {}).get("set", "CAL"), working_set_class=W5.specs().get(x["base"], {}).get("working_set_class", ""), capacity=x["capacity"], l1_bytes=cfg.l1_bytes,
-               policy=x["policy"], external=x["external"], hardware=json.dumps(x["hw"], sort_keys=True) if x["hw"] else "", plan_legal=lg["legal"], model_cycles=r["total_cycles"], model_finished=r["finished"],
+               policy=x["policy"], external=x["external"], hardware=json.dumps(x["hw"], sort_keys=True) if x["hw"] else "", plan_legal=lg["legal"], plan_safe=lg["safe"], refetches_without_cause=lg["refetches_without_cause"], model_cycles=r["total_cycles"], model_finished=r["finished"],
                useful_macs=r["useful_macs"], utilisation=round(r["matrix_utilisation"], 5), matrix_wait=r["matrix_wait_cycles"], **{"wait_" + k: v for k, v in wc.items()},
                bytes_external_to_l1=tb["external_to_l1"], bytes_l1_to_l0=tb["l1_to_l0"], bytes_l0_to_array=tb["l0_to_array"], bytes_array_to_l0=tb["array_to_l0"], bytes_l0_to_l1=tb["l0_to_l1"], bytes_l1_to_external=tb["l1_to_external"],
                l1_reuse=round(tr["reuse"]["l1_reuse"], 4), refills=st["refills"], cache_hits=st["hits"], evictions=st["evictions"], refetches=st["refetches"], evicted_before_reuse=st["evicted_before_reuse"], allocation_hole_words_max=st["hole_words_max"], operand_regions_max=st["operand_regions_max"], result_regions_max=st["result_regions_max"],
@@ -138,9 +157,8 @@ def model_one(a):
         r = SC.run(w, ext=ext, kl=KL, record=want_res)
         res = LG.residency(w, r["times"]) if want_res and r["finished"] else None
         row = metrics(x, w, plan, r, lg, res)
-        if want_res:
-            q = lg["quantities"]
-            row.update({"q_" + k: (json.dumps(v) if isinstance(v, dict) else v) for k, v in q.items()})
+        q = lg["quantities"]      # the untimed quantities of VC5, for every run; the whole set (with the decomposition) where the residency is accounted too
+        row.update({"q_" + k: (json.dumps(v) if isinstance(v, dict) else v) for k, v in q.items() if want_res or k in ("live_working_set_peak", "live_working_set_mean", "address_footprint_planned", "address_footprint_unique", "distinct_operand_bytes")})
         return row
     except Exception as ex:
         import traceback
@@ -174,7 +192,9 @@ def prederive(L):
 def manifest():
     L = lists()
     os.makedirs(RES, exist_ok=True)
-    doc = dict(note="The run lists of PE-1.5c (tools/pe1_5c.py lists()), written and committed before any of these runs. The workloads are those of results/pe1_5b/sets_manifest.json (RV-cal, RV-held) and set K of the closure. "
+    doc = dict(history="First written and committed at 97fef25 with the lists xc0, xc23, xc4, xc5, before any run. Rewritten ONCE after xc0, xc4, xc23 and xc5 had run, to add the list xc6 (two policies, MODEL only), for the reason given in "
+                       "tools/pe1_5c.py POL_ADDED. No list that had run was changed.", policies_added_after_the_first_results={k: dict(policy={a: (list(b) if isinstance(b, tuple) else b) for a, b in v[0].items()}, what=v[1], kind=v[2]) for k, v in POL_ADDED.items()},
+               note="The run lists of PE-1.5c (tools/pe1_5c.py lists()), written and committed before any of these runs. The workloads are those of results/pe1_5b/sets_manifest.json (RV-cal, RV-held) and set K of the closure. "
                     "xc4 is the only list that runs RTL: RV-held, three capacities, two policies, at most 72 runs (docs/51 XC4). The 256 KiB capacity appears in xc5 only and is a model-only exploratory point.",
                capacities={k: dict(words_per_bank=v, bytes=8 * v * 64) for k, v in CAPS.items()}, rtl_capacities=RTL_CAPS, policies={k: dict(policy={a: (list(b) if isinstance(b, tuple) else b) for a, b in v[0].items()}, what=v[1], kind=v[2]) for k, v in POL.items()},
                external_interfaces=EXT, xc4=XC4, lists={k: [dict(id=x["id"], base=x["base"], capacity=x["capacity"], policy=x["policy"], external=x["external"], hardware=x["hw"]) for x in v] for k, v in L.items()})
@@ -217,11 +237,11 @@ def run_model(name, want_res=False):
     rows = B.pool_map(model_one, [(x, want_res) for x in L])
     write(name + ".csv", rows)
     ok = [r for r in rows if "model_cycles" in r]
-    print(name, len(rows), "listed;", len(ok), "run;", sum(1 for r in rows if r.get("not_applicable")), "not applicable;", sum(1 for r in rows if r.get("error")), "errors;", sum(1 for r in ok if not r["plan_legal"]), "illegal plans;", sum(1 for r in ok if not r["model_finished"]), "unfinished")
+    print(name, len(rows), "listed;", len(ok), "run;", sum(1 for r in rows if r.get("not_applicable")), "not applicable;", sum(1 for r in rows if r.get("error")), "errors;", sum(1 for r in ok if not r["plan_safe"]), "plans that break a safety rule;", sum(1 for r in ok if r["plan_safe"] and not r["plan_legal"]), "plans that break only C6 (a re-fetch without a cause);", sum(1 for r in ok if not r["model_finished"]), "unfinished")
     for r in rows:
         if r.get("error"):
             print("   ", r["id"], r["error"][-200:])
-    return 0 if not any(r.get("error") for r in rows) and all(r["plan_legal"] and r["model_finished"] for r in ok) else 1
+    return 0 if not any(r.get("error") for r in rows) and all(r["plan_safe"] and r["model_finished"] for r in ok) else 1
 
 
 def rtl_one(x):
@@ -233,6 +253,7 @@ def rtl_one(x):
     e = EXT[x["external"]]
     m = SC.run(w, ext=SC.Ext(width=e["width"], on=e.get("on", 0), period=e.get("period", 0)), kl=KL, record=True)
     row = metrics(x, w, plan, m, lg, LG.residency(w, m["times"]) if m["finished"] else None)
+    row.update({"q_" + k: (json.dumps(v) if isinstance(v, dict) else v) for k, v in lg["quantities"].items()})
     path = os.path.join(WORK, "workloads", x["id"] + ".json"); os.makedirs(os.path.dirname(path), exist_ok=True); WL.save(w, path)
     try:
         P.build_cpp(P.config_for(w["hardware"]))
@@ -257,11 +278,11 @@ def xc4(jobs):
         rows = list(ex.map(rtl_one, L))
     write("xc4.csv", rows)
     ran = [r for r in rows if "rtl_passed" in r]
-    print(f"xc4: {len(rows)} listed, {len(ran)} run on the RTL, {sum(1 for r in ran if r['rtl_passed'])} pass, {sum(1 for r in ran if not r['plan_legal'])} illegal plans, in {time.time() - t0:.0f} s")
+    print(f"xc4: {len(rows)} listed, {len(ran)} run on the RTL, {sum(1 for r in ran if r['rtl_passed'])} pass, {sum(1 for r in ran if not r['plan_safe'])} plans that break a safety rule, {sum(1 for r in ran if r['plan_safe'] and not r['plan_legal'])} that break only C6, in {time.time() - t0:.0f} s")
     for r in ran:
         if not r["rtl_passed"]:
             print("   FAIL", r["id"], str(r.get("rtl_errors"))[:200])
-    return 0 if all(r["rtl_passed"] and r["plan_legal"] for r in ran) and len(ran) == len(rows) else 1
+    return 0 if all(r["rtl_passed"] and r["plan_safe"] for r in ran) and len(ran) == len(rows) else 1
 
 
 def summary():
@@ -294,7 +315,7 @@ def summary():
     if os.path.exists(os.path.join(RES, "xc4.csv")):
         X = [r for r in read("xc4.csv") if r.get("rtl_cycles")]
         errs = [float(r["model_error"]) for r in X]
-        d = dict(runs=len(X), passed=sum(1 for r in X if r["rtl_passed"] == "True"), plans_legal=sum(1 for r in X if r["plan_legal"] == "True"), model_error=B.stats(errs))
+        d = dict(runs=len(X), passed=sum(1 for r in X if r["rtl_passed"] == "True"), plans_safe=sum(1 for r in X if r["plan_safe"] == "True"), plans_legal=sum(1 for r in X if r["plan_legal"] == "True"), model_error=B.stats(errs))
         kk = lambda r: (r["base"], r["external"])
         pairs = []
         for a in X:
@@ -351,6 +372,35 @@ def summary():
         bb = [r for r in Q if r["id"].endswith("__b")]
         doc["bank_organisation"] = {r["hardware"]: round(gm([I(z, "model_cycles") / refw[(z["base"], "512 KiB")] for z in bb if z["hardware"] == r["hardware"]]), 4) for r in bb}
         doc["bank_conflicts"] = {r["hardware"]: sum(I(z, "bank_wait_pe") + I(z, "bank_wait_system") for z in bb if z["hardware"] == r["hardware"]) for r in bb}
+    # ---- xc6: the two policies added after the first results (MODEL only)
+    if os.path.exists(os.path.join(RES, "xc6.csv")):
+        Z = [r for r in read("xc6.csv") if r.get("model_cycles")]
+        add = {}
+        for cls in ("i", "ii", "iii"):
+            for cap_ in RTL_CAPS:
+                for ext in XC23_EXT:
+                    q = [r for r in Z if r["working_set_class"] == cls and r["capacity"] == cap_ and r["external"] == ext and not r["id"].endswith("__cap")]
+                    row = {p: round(gm([I(r, "model_cycles") / base[key(r)] for r in q if r["policy"] == p]), 4) for p in POL_ADDED if any(r["policy"] == p for r in q)}
+                    for p in ("lru", "fit"):
+                        v = [I(r, "model_cycles") / base[key(r)] for r in R if r["working_set_class"] == cls and r["capacity"] == cap_ and r["external"] == ext and r["policy"] == p]
+                        row[p] = round(gm(v), 4) if v else None
+                    add[f"class {cls}; {cap_}; {ext}"] = row
+        capq = {}
+        for cls in ("i", "ii", "iii"):
+            for ext in XC23_EXT:
+                q = {c: {r["base"]: I(r, "model_cycles") for r in Z if r["working_set_class"] == cls and r["external"] == ext and r["policy"] == "lru_quarter" and r["capacity"] == c and not r["id"].endswith("__cap")} for c in RTL_CAPS}
+                if q["512 KiB"]:
+                    capq[f"class {cls}; {ext}; lru_quarter"] = {c: round(gm([q[c][b] / q["512 KiB"][b] for b in q[c] if b in q["512 KiB"]]), 4) for c in RTL_CAPS}
+        kq = {}
+        order = list(CAPS)
+        for b in sorted({r["base"] for r in Z if r["id"].endswith("__cap")}):
+            for ext in ("256 steady", "128 steady", "64 steady", "256, half of every 4,096"):
+                q = {r["capacity"]: I(r, "model_cycles") for r in Z if r["base"] == b and r["policy"] == "lru_quarter" and r["external"] == ext}
+                if len(q) == len(order):
+                    best = min(q.values())
+                    kq[f"{b}; lru_quarter; {ext}"] = dict(cycles=q, knee=next(c for c in order if q[c] <= 1.01 * best), gain_512_to_2M=round(q["2 MiB"] / q["512 KiB"] - 1, 4), gain_256_to_512=round(q["512 KiB"] / q["256 KiB (model only)"] - 1, 4))
+        doc["added_after_first_results"] = dict(note="list xc6, MODEL only: lru_quarter and belady_quarter keep the result region at a quarter of the L1; beside them `lru` and `fit` of the committed list, which fit it to the minimum", cycles_over_static=add,
+                                                capacity_against_512KiB=capq, knee=dict(count={c: sum(1 for v in kq.values() if v["knee"] == c) for c in order}, points=kq))
     json.dump(doc, open(os.path.join(RES, "summary.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in doc.items() if k in ("largest_gain_of_a_larger_l1", "outstanding_and_stores", "dma_width", "bank_organisation")}, indent=1)[:2500])
     if "xc4_rtl" in doc:
@@ -373,6 +423,8 @@ def main():
         return run_model("xc23")
     if a[:1] == ["xc5"]:
         return run_model("xc5")
+    if a[:1] == ["xc6"]:
+        return run_model("xc6")
     if a[:1] == ["xc4"]:
         return xc4(jobs)
     if a[:1] == ["summary"]:
