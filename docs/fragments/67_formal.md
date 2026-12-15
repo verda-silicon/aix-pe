@@ -27,6 +27,15 @@ Outstanding traffic and reset overlap are not assumed away in any check: request
 every cycle, and T7 is exactly the statement that holds without any assumption on tokens: while a request of an old generation is outstanding, its entry is not FREE
 and keeps its range.
 
+**Three TIMEOUTS: the table composed with the two-port L1 at its full bounds.** `own_l1_1r1w` and `own_l1_1rw_latency_2` (bound 18) and `own_l1_l1_reset` (bound 16)
+each used their 3,600 s without an answer (the ledger shows 3,757 s for two of them: the driver's kill at 3,600 s took that long to take effect on a loaded machine; no answer came in the extra time and none would have been used). They are UNRESOLVED and were not run again (`own_l1_l1_reset` timed out in its first, development run and enters the
+record from the ledger). While the first of them was still running, three checks of the same harness and properties with a bound of 12 cycles were added to the
+check list, labelled, and committed before any of them ran (`3251cfa`); they are BOUNDED with every cover reached inside 14 cycles (a word committed into a WRITING
+region, a reader reading a SEALED region, the writer reading its own WRITING region, a reader refused STATE, a write and a read into a RETIRING region, a retirement
+completing). So what stands for B1 to B5 at the bank accesses is: **bounded to 12 cycles in the reduced two-port configuration; not established beyond**. The four seeded
+bugs of this harness are refuted within that bound. Rows FD1 to FD3, FD7, FD12 and FD14 therefore rest, at the banks, on this shorter claim, on the simulations, and
+on the inductive table; a longer bound or an inductive composition is stage-f work (obligation C-class, docs/56).
+
 **Solver time in the ledger that belongs to no recorded result.** One recorded pass was started with a selector that matched checks of three groups by name prefix
 and was stopped by hand after 5 minutes, before it wrote a result; its invocations (the table checks, which finished, and three path checks, which were interrupted
 and so have no entry) are in the ledger as recorded-run time. The driver now selects a group exactly (`--group`). An interrupted invocation is not a timeout and

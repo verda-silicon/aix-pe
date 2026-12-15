@@ -144,3 +144,16 @@ clean:
 	rm -rf build legacy/tb/obj_* legacy/tb/*_work legacy/tb/*.log legacy/formal/*.log
 distclean: clean
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+# PE-1.5 stage d (docs/65, docs/67): validated configuration and region ownership. The formal groups take hours: python3 formal/pe1_5d.py --group GROUP
+pe1_5d:
+	python3 tools/own_unit.py
+	python3 tools/pe1_5d_protocol.py
+	python3 tools/pe1_5d_protocol.py bugs
+	python3 tools/pe1_5d.py off
+	python3 synth/pe1_5d.py
+	python3 tools/pe1_5d.py perf
+	python3 tools/pe1_5d_report.py
+
+pe1_5d-reports:
+	python3 tools/pe1_5d_report.py --check

@@ -67,7 +67,8 @@ def test_the_recorded_results_say_what_the_report_says():
             continue
         d = json.load(open(R("results", "pe1_5d", "formal", f)))
         for r in d["rows"]:
-            assert r["budget"] <= 3600 and all(r.get(k, 0) <= 3605 for k in ("bmc_seconds", "induction_seconds", "cover_seconds")), r["name"]
+            # a result that is not a timeout was obtained inside the budget; a timeout is a timeout whenever the driver's kill took effect (two took 157 s to die under load)
+            assert r["budget"] <= 3600 and (r["result_class"] == "TIMEOUT" or all(r.get(k, 0) <= 3605 for k in ("bmc_seconds", "induction_seconds", "cover_seconds"))), r["name"]
             if r["result_class"] == "INDUCTIVE":
                 assert r["bmc"] == "PASS" and r["induction"] == "PASS"            # never inductive without both
             if r["result_class"].startswith(("TIMEOUT", "UNKNOWN", "NOT ESTABLISHED", "ERROR")):

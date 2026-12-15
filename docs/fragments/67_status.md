@@ -8,7 +8,7 @@ What the evidence is, by class, and what it is not:
 | class | what has it | what it does not say |
 |---|---|---|
 | INDUCTIVE | the region table alone with every input free; configuration validity alone and with the port guard; the read-out guard and engine variants B and the DMA-IN controller, each alone | nothing about a COMPOSITION: no inductive composition is claimed anywhere in this report |
-| BOUNDED | the compositions: the DMA-OUT path with validated configuration; the DMA-OUT path under ownership; the table with the two-port L1 down to the bank accesses; the invalid-update miter with traffic | nothing beyond the bound and the reduced configuration of each check, which its row names |
+| BOUNDED | the compositions: the DMA-OUT path with validated configuration; the DMA-OUT path under ownership; the table with the two-port L1 down to the bank accesses (to 12 cycles only: its three checks at bounds 16 and 18 are TIMEOUT, unresolved); the invalid-update miter with traffic | nothing beyond the bound and the reduced configuration of each check, which its row names |
 | EXPECTED COUNTEREXAMPLE | the two stale-token aliases (generation wraparound; across an L1 reset) with the holder's duty removed; every seeded bug | - |
 | RTL-SIMULATED | the unit bench against the reference checker; the protocol scenarios in two benches; 1,200 mechanism-off runs; 100 workload runs at 64 x 64 | 64 x 64 is a validation target, not a product configuration |
 | SYNTHESIZED | generic NAND2 mapping: flip-flops, logic, depth | no timing closure, no clock frequency, no area in a technology |
