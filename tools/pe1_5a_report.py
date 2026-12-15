@@ -379,8 +379,11 @@ def build():
     files = {}
     for r in rows:
         files.update(r["files"])
-    for f in ("formal/pe1_5a.py", "formal/pe1_5a/checks.py", "formal/pe1_5a/ag_matrix.yaml", "tools/pe1_5a_ag.py", "spec/pe1_5/experiment_manifest.yaml"):
+    for f in ("formal/pe1_5a.py", "formal/pe1_5a/checks.py", "formal/pe1_5a/ag_matrix.yaml", "tools/pe1_5a_ag.py"):
         files[f] = sha(os.path.join(ROOT, f))
+    # the manifest stage a ran under is version 1 (committed at 1d6b7a8). Later versions (docs/56) add experiments of other stages; the stage-a record keeps
+    # the hash of the file as it was, from the copy kept in spec/pe1_5/history/ (byte-identical to the file at 27e7407)
+    files["spec/pe1_5/experiment_manifest.yaml"] = sha(os.path.join(ROOT, "spec", "pe1_5", "history", "experiment_manifest_v1.yaml"))
     rtl = {f: h for f, h in files.items() if f.startswith("rtl/")}
     same = subprocess.run(["git", "diff", "--quiet", "pe1_4-closure", "--", "rtl"], cwd=ROOT).returncode == 0
     A(f"RTL against the tag `pe1_4-closure`: **{'identical (git diff of rtl/ is empty)' if same else 'DIFFERENT'}**. SHA-256 (first 16 hexadecimal digits) of every file a check read, as recorded with the results:")

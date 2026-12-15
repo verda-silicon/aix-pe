@@ -1,7 +1,8 @@
-# 51. PE-1.5: experiment manifest (approved with amendments; only stage a authorized)
+# 51. PE-1.5: experiment manifest (approved with amendments; version 2 after review stop 1)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
-> Only the experiments of stage a are authorized. The machine-readable form is `spec/pe1_5/experiment_manifest.yaml` (the approved successor of
+> Version 2 carries the amendments of the owner's decision at review stop 1 (docs/56 section 7); version 1 is in the history at `27e7407`.
+> Stage a is executed (docs/55); the experiments of stages b and c and `XD0` are authorized; nothing else is. The machine-readable form is `spec/pe1_5/experiment_manifest.yaml` (the approved successor of
 > `experiment_manifest_proposed.yaml`); this document explains it. Where the two differ the YAML file governs. The stages are those of
 > docs/49 (revision 3); the checks named `F..` are rows of docs/52; the criteria named `AC-..` are those approved in docs/53.
 
@@ -66,7 +67,7 @@ Budget *(approved, docs/54)*: at most 3,600 s per solver check and 24 h of wall-
 memory limits, timeouts and tool versions are recorded separately. An overrun is NOT ESTABLISHED; a timed-out check is not restarted to get round
 the budget. The composed path of XA1 includes the link controller and the L1 port guard.
 
-### Stage b: dynamic memory scheduling model (no RTL)
+### Stage b: dynamic memory scheduling model (no RTL is designed; RTL measurement runs on the existing closed path: XB9)
 
 | id | what | factors and levels | workloads |
 |---|---|---|---|
@@ -79,6 +80,11 @@ the budget. The composed path of XA1 includes the link controller and the L1 por
 | XB6 | the external side | the closure's physical widths; request latency 0, 16, 64, 256 cycles; steady, gated (period 256 and 4,096), random; L1 of 512 KiB, 1 MiB, 2 MiB | CAL |
 | XB7 | validation and ranking | development on DV; then parameters and candidate policies frozen (a commit) and run once | H2 (final blind) |
 | XB8 *(owner, docs/54 6.3)* | comparison report: analytical bounds, cycle-model predictions and RTL measurements for the same experiment configuration, from one configuration and workload interface | every configuration that has an RTL measurement | CAL, DV, H2 |
+| XB9 *(owner, docs/56)* | RTL measurements for the validation: the DV and H2 workloads on the existing closed-path RTL at the configurations the model is validated on; content checks of L0 and L1 in every run | a fixed configuration list per set, committed with the set's manifest before any run | DV, H2 |
+
+XB0 *(owner, docs/56 4.1)* also reports workload mapping efficiency, shared-port constraints, and for every upper bound the scheduling and service
+assumptions that make it valid. Entry points *(docs/56 4.5)*: analytical and Roofline analysis, independent cycle simulation, RTL simulation,
+model-to-RTL comparison, bottleneck attribution, architecture parameter sweeps; a model inventory; one end-to-end example on all three layers.
 
 Design: one factor at a time around a centre point, then the full cross of the two or three factors that matter.
 
@@ -86,12 +92,21 @@ Design: one factor at a time around a centre point, then the full cross of the t
 
 | id | what | factors and levels | workloads |
 |---|---|---|---|
+| XC0 *(owner, docs/56 5.1)* | live-working-set decomposition: resident weights, resident activations, live results, reserved but unfilled storage, in-flight transfers, double-buffering requirement, alignment and allocation overhead, peak simultaneous residency; allocated capacity apart from useful resident data | every workload of the stage | CAL (set K), RV |
 | XC1 | new planner against the imported planner where no eviction is needed | - (plans equal or the difference explained; imported files unchanged by hash) | CAL |
 | XC2 | capacity with a working set above the L0 | L1 of 512 KiB, 1 MiB, 2 MiB; eviction first-in-first-out, least recently used, farthest next use (an oracle bound) | RV |
 | XC3 | capacity with a working set above the L1 | the same | RV |
 | XC4 | plans executed on the RTL with the whole L1 simulated | at most 12 workloads x 3 capacities x 2 policies; content checks and plan legality | RV-held |
+| XC5 *(owner, docs/56 5.3)* | architecture sensitivity (MODEL, with the RTL runs of XC4 and XB9 beside it): the capacity-performance knee and Pareto comparisons | L1 of 512 KiB, 1 MiB, 2 MiB (and 256 KiB as a model-only exploratory point, reported apart); the bandwidths of XB6; outstanding requests 1, 2, 4; reorder store and receive FIFO of 4, 8, 16 words; policies of XB2, XB3 and XC2; small-M workloads included | RV, DV |
+
+Policies compared in stage c *(docs/56 5.2)*: static scheduling (the closure's rings), capacity-aware scheduling, reuse-aware residency, double
+buffering, prefetch (refill ahead), eviction and re-fetch; identical workloads and resource budgets; a policy with future knowledge is a bound.
 
 ### Stage d: memory-region ownership RTL (after the contract is approved)
+
+`XD0` *(owner, docs/56 sections 3 and 6)*: the ownership-contract SPECIFICATION, human- and machine-readable, with the resolution of finding F-1 and,
+per mechanism, the problem it solves, state, interface, software duties, cost, invariants, dependencies and reset consequences. It is the only
+item of stage d that is authorized before Stop 2.
 
 | id | what | factors and levels |
 |---|---|---|
@@ -126,6 +141,7 @@ Cap: at most 600 RTL runs on the reduced scale and 150 at 64 x 64.
 | XF5 | integrated synthesis and scalable path attribution | the L1 at 64-byte words; the integrated subsystem at 8 x 8 and at the largest array the flow completes | - |
 | XF6 | final pass | every historical record and every PE-1.5 record produced again on the final files | - |
 | XF7 | Pareto comparison and recommendations, with the negative results | - | - |
+| XF8 *(owner, docs/56 section 2)* | formal carry-over of stage a: (C1) inductive DMA-OUT stream and completion order; (C2) sound discharge of assumption A3; (C3) composed DMA-OUT safety with compatible inductive guarantees; (C4) finding F-1 resolved and verified, E1 discharged; (C5) invariants at read latency 4; (C6) parameter sensitivity of the round-trip invariants; (C7) partial words and byte masks in the composed paths | staged parameter expansion, watched addresses, data abstraction, composition before brute-force depth | formal FF1 to FF11 |
 
 ## 6. Blocked or independent of the stages
 

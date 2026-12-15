@@ -1,0 +1,231 @@
+# PE-1.5 experiment manifest: APPROVED by the architecture owner on 2026-12-15 with the amendments of docs/54 (docs/51 is the readable form;
+# the proposed version is experiment_manifest_proposed.yaml at commit 87df7ba). Only stage a is authorized for execution.
+# It fixes, before any implementation, WHAT PE-1.5 runs: the experiments, their factors and levels,
+# the workload sets, the caps on runs and the formal budgets. When a stage starts, its concrete run list (every run with its configuration
+# and workload hashes) is generated from this file and committed BEFORE the stage runs, as in the PE-1.4 closure (results/pe1_4_closure/e_manifest.json).
+# A change of this file after approval is a change of scope and goes to the owner.
+manifest: pe1_5_experiments
+version: 1
+status: approved with amendments (docs/54); stage a authorized; stages b to f not authorized
+basis:
+  repository_commit: e58aee8
+  tag: pe1_4-closure
+  decision_record: docs/50_pe1_4_owner_decision.md
+  plan: docs/49_pe1_5_experiment_plan.md
+  approval: docs/54_pe1_5_owner_approval.md
+  implementation_reference_of_stage_a: "pe1_4-closure (immutable)"
+fixed_points:
+  default_channel_organisation: "L1ORG = 0 (reference); L1ORG = 1 is a labelled comparison candidate in stage f only; L1ORG = 2 and 3 are unadopted and not run"
+  closed_path: {L1CV: 2, DMAC: 1, DIDQ: 4, DIOQ: 2}
+  matrix_engine: unmodified
+  imported_planner: read-only
+  frozen: nothing
+working_configurations:   # supported by the PE-1.4 closure's evidence; anything else is an experiment
+  - config/pe14c_dev.yaml
+  - config/pe14c_candidate.yaml
+  - "the hardware points of results/pe1_4_closure/e_manifest.json (read latency 1 or 2, bank words up to 64 bytes, interleaved map)"
+scales:
+  reduced: "the reduced array of the PE-1.4 closure lists"
+  target: "64 x 64 (a validation target, not a product size)"
+workload_sets:
+  CAL:
+    role: development and calibration
+    content: "every workload the PE-1.4 closure ran: the reduced and target lists, set H (22 held-out workloads of the closure), set C (classes), set K (capacity)"
+    note: "the closure's held-out set has been seen; from PE-1.5 on it is development data"
+  DV:
+    role: development-validation, for stages b, e and f
+    content: "to be generated: at least 20 workloads at 64 x 64 with tile shapes, M values, operand freshness and result weight drawn from ranges stated in the generator, with a fixed seed"
+    rule: "defined, hashed and committed before any PE-1.5 policy is compared; may guide development; not used to fit parameters"
+  H2:
+    role: final blind test, for stages b, e and f
+    content: "to be generated: at least 20 further workloads, a different seed, the same generator ranges"
+    rule: "defined, hashed and committed before policy comparisons; evaluated once, after model parameters and candidate policies are frozen; no refit against it; if it guides a later change it is recorded as no longer blind and replaced by a new independent set"
+  RV:
+    role: revisit workloads, for stage c
+    content: "to be generated: grouped and layered weight proxies whose live working set exceeds (i) the L0, (ii) the L1 at 512 KiB, (iii) the L1 at 1 MiB; labelled as proxies"
+    split: "RV-cal for developing the planner, RV-held (at least one third, fixed before the planner is compared) for the reported comparison"
+  DIR:
+    role: directed and protocol scenarios
+    content: "the protocol scenarios of the closure plus the scenarios docs/52 lists for ownership, credits and read latency 4"
+metrics:
+  every_run: [cycles, matrix_wait_cycles, L0_content_check, L1_content_check, queue_occupancy_max_and_mean, link_words_per_direction]
+  scheduling: [wait_cycles_by_dependency_class, overlap_fraction, refill_ahead_occupancy]
+  residency: [live_working_set_bytes, address_footprint_bytes, cumulative_transferred_bytes, resident_bytes_over_time, evictions, refetches]
+  fairness: [longest_wait_per_port_and_channel, share_of_grants, external_throughput]
+  cost: [logic_gate_equivalents_without_payload, control_and_metadata_flip_flops, depth_NAND2_levels, added_cycles, added_credits]
+  labels: "a gate count or a level count is a structural proxy; it is not an area, a frequency or a power figure"
+stages:
+  a:
+    name: formal carry-over
+    evidence: [INDUCTIVE, BOUNDED, COVERED, NOT ESTABLISHED]
+    experiments:
+      - id: XA1
+        what: "DMA-OUT engine, transaction guard, L1 write channel and destination completion as a composed path"
+        method: "assume-guarantee per boundary with a checked pairing table; a symbolic watched word; payload abstracted"
+        checks: docs/52 rows FA1 to FA6
+      - id: XA2
+        what: "round trip with single-port banks and read latency 2: the checked delivery (first at cycle 14)"
+        method: "an inductive invariant of the response pipeline, or a symbolic start state under the inductive channel invariants; depth is the last resort"
+        checks: docs/52 rows FA7 to FA9
+      - id: XA3
+        what: "injectivity of the address map"
+        method: "a combinational lemma over two symbolic addresses; parameter values enumerated"
+        checks: docs/52 row FA10
+      - id: XA4
+        what: "reachability: DMA-IN and DMA-OUT active at once; an aging-based arbitration decision; read reservation window exhausted"
+        checks: docs/52 rows FA11 to FA13
+    formal_budget:
+      per_solver_check_seconds: 3600
+      stage_wall_clock_hours: 24
+      rules: "approved by the owner; aggregate solver time, concurrency, memory limits, timeouts and tool versions recorded separately; an overrun is NOT ESTABLISHED; no silent increase; a timed-out check is not restarted to get round the budget"
+    composed_path: "L0 read capture, DMA-OUT engine, transaction guard, link controller, L1 port guard, L1 write channel, bank commit, acknowledgment, descriptor completion"
+  b:
+    name: dynamic memory scheduling model
+    evidence: [MODEL]
+    rtl: none
+    experiments:
+      - id: XB0
+        what: "PE-level hierarchical Roofline and traffic model (docs/54 section 6.1)"
+        workloads: "CAL, DV"
+      - id: XB1
+        what: "calibration of the NEW scheduler model (beside model/cycle/l1cyc.py and trace.py, which stay unchanged; it makes its own scheduling decisions) against the RTL"
+        workloads: CAL
+        report: "error per stage of the closure (mean and largest), systematic sources"
+      - id: XB2
+        what: "refill-ahead depth"
+        factors: {refill_ahead_blocks: [1, 2, 4, unlimited]}
+      - id: XB3
+        what: "drain policy"
+        factors: {drain: [eager, "lazy at 50 % occupancy", "lazy at 75 % occupancy", "batched 2 blocks", "batched 4 blocks"]}
+      - id: XB4
+        what: "load / compute / store overlap and dependency attribution"
+        factors: {relaxed_dependency_class: [none, operand_arrival, L0_space, result_drain, link_credit, bank_conflict, external_availability]}
+        note: "a class relaxed in the model gives an upper bound on what a better schedule could gain; it is not a design"
+      - id: XB5
+        what: "feedback from queue occupancy and credits to the scheduler"
+        factors: {feedback: [none, queue_occupancy, credits, both]}
+      - id: XB6
+        what: "the external side"
+        factors:
+          bandwidth: "the physical widths of the closure's stage e1 (symmetric and asymmetric)"
+          request_latency_cycles: [0, 16, 64, 256]
+          availability: [steady, "gated 50 %, period 256", "gated 50 %, period 4096", random]
+          L1_capacity: [512KiB, 1MiB, 2MiB]
+      - id: XB7
+        what: "validation and ranking on the held-out set"
+        workloads: "DV during development; H2 once, after parameters and candidate policies are frozen in a commit"
+        rule: "mandatory mean absolute relative error at most 5 % on H2 (target 3 %, not mandatory); mean, median, P95, maximum, signed; every workload above 10 % explained; regions above 15 % unsuitable for model-only ranking; by family, configuration, scale, traffic pattern"
+      - id: XB8
+        what: "comparison report of analytical bounds, cycle predictions and RTL measurements per experiment configuration, from one shared configuration and workload interface"
+    design: "one factor at a time around a centre point, then the full cross of the two or three factors that XB2 to XB6 show to matter"
+    cap: "model runs are cheap; the cap is on what is reported: every run of the lists, no selection of favourable points"
+  c:
+    name: capacity-aware residency
+    evidence: [MODEL, RTL-SIMULATED]
+    experiments:
+      - id: XC1
+        what: "the new planner against the imported planner where no eviction is needed"
+        workloads: CAL
+        expect: "equal or explained plans; the imported planner's files and results unchanged (hash check)"
+      - id: XC2
+        what: "capacity with a working set above the L0"
+        workloads: RV
+        factors: {L1_capacity: [512KiB, 1MiB, 2MiB], eviction: [first_in_first_out, least_recently_used, "farthest next use (an oracle: a bound, not a design)"]}
+      - id: XC3
+        what: "capacity with a working set above the L1"
+        workloads: RV
+        factors: {L1_capacity: [512KiB, 1MiB, 2MiB], eviction: [first_in_first_out, least_recently_used, "farthest next use (bound)"]}
+      - id: XC4
+        what: "plans executed on the RTL of the closed path, with the whole L1 in the simulation"
+        workloads: "RV-held, at most 12 workloads x 3 capacities x 2 policies"
+        checks: [L0_content, L1_content, plan_legality]
+    reported_apart: [live_working_set, address_footprint, cumulative_transferred_bytes, actual_residency]
+  d:
+    name: memory-region ownership RTL
+    evidence: [RTL-SIMULATED, INDUCTIVE, BOUNDED, SYNTHESIZED]
+    precondition: "the versioned ownership contract approved by the owner before RTL"
+    experiments:
+      - id: XD1
+        what: "unit bench of the ownership mechanism against a reference checker written from the contract"
+        factors: {regions: [2, 4, 8, 16], tokens: [1, 2, 4, 8], ports: [1, 2, 4]}
+        seeds: 20
+      - id: XD2
+        what: "protocol scenarios in two harnesses on the shared RTL"
+        scenarios: "acquire / release, permission refusal, dependent consumer before and after completion, reset of the PE, of the L1 and of one port with regions held, region and identifier reuse"
+      - id: XD3
+        what: "the mechanism off: the records of the PE-1.4 closure reproduced"
+        workloads: CAL
+      - id: XD4
+        what: "the cost of the mechanism"
+        workloads: "CAL (target list) and H2"
+        metrics: [added_cycles, logic_gate_equivalents_without_payload, control_and_metadata_flip_flops, depth_NAND2_levels]
+      - id: XD5
+        what: "seeded bugs per clause class"
+        classes: [use_after_release, release_before_completion, double_ownership, stale_token_after_reset, permission_escalation, token_reuse_alias, completion_for_the_wrong_descriptor]
+  e:
+    name: dynamic priority and credit allocation
+    evidence: [MODEL, RTL-SIMULATED, INDUCTIVE, BOUNDED, SYNTHESIZED]
+    experiments:
+      - id: XE1
+        what: "dependency-aware urgency"
+        factors: {urgency: [static_levels, "R4 with the urgent bit from dependency tokens", "R4 with inverted hints", "R4 with random hints"], L0_policy: [R1, R3, R4]}
+      - id: XE2
+        what: "the waiting bound of every arbitration policy evaluated"
+        checks: docs/52 rows FE1 to FE3
+      - id: XE3
+        what: "shared credits against fixed limits"
+        factors: {credits: [fixed_per_port, shared_pool, "shared pool with a reserved minimum per port"], directions: [symmetric, IN_heavy, OUT_heavy]}
+      - id: XE4
+        what: "fairness of external traffic"
+        factors: {external_load: [idle, moderate, saturating], PE_port_hinted: [no, yes]}
+      - id: XE5
+        what: "the system-side agent with an explicit request / response protocol"
+        factors: {rate: "as XB6", burst_words: [1, 4, 16, 64], request_latency_cycles: [0, 16, 64, 256], flow_control_credits: [1, 2, 4, 8]}
+        label: "a stand-in; not a NoC, not a command processor; it does not know the plan"
+      - id: XE6
+        what: "the resource-dependency graph with ownership and the system port"
+        output: "every cycle of the graph with the rule that breaks it, or reported as unbroken; no global deadlock-freedom claim"
+    cap: "RTL runs: at most 600 on the reduced scale and 150 at 64 x 64"
+  f:
+    name: integrated verification and architecture design-space exploration
+    evidence: [RTL-SIMULATED, INDUCTIVE, BOUNDED, SYNTHESIZED]
+    experiments:
+      - id: XF1
+        what: "shortlisted mechanisms together, reduced scale"
+        workloads: "CAL (reduced lists), DIR"
+      - id: XF2
+        what: "shortlisted mechanisms together, 64 x 64"
+        workloads: "H2 and RV-held, run once per candidate"
+        candidates: "the reference at pe1_4-closure, and at most four combinations of shortlisted mechanisms"
+      - id: XF2b
+        what: "L1ORG = 1 as a labelled comparison candidate against L1ORG = 0, matched hardware-resource budgets, workloads, bandwidth, capacity and operating conditions"
+        report: [performance, storage, generic_logic_cost, structural_timing, verification_evidence]
+      - id: XF3
+        what: "read latency 4 in l1_bank.v and the response pipeline"
+        factors: {read_latency: [1, 2, 4], bank_ports: [1R1W, 1RW], banks: [1, 4, 8, 16]}
+        expect: "latency 1 and 2 cycle-identical to their records; latency 4 passes the unit grid, the protocol scenarios and the formal set (docs/52 rows FF1 to FF4)"
+      - id: XF4
+        what: "registered descriptor validation and registered memory-interface boundaries"
+        factors: {validation: [combinational, registered], memory_boundary: [combinational, registered]}
+        metrics: [added_cycles, added_credits, depth_NAND2_levels, logic_gate_equivalents_without_payload]
+      - id: XF5
+        what: "integrated synthesis and scalable path attribution"
+        targets: "the L1 at 64-byte words; the integrated subsystem at 8 x 8 and at the largest array the flow completes"
+        report: "longest paths by module and port group, with start and end flip-flops and fan-out; level counts only"
+      - id: XF6
+        what: "final pass: every historical record (PE-0 to PE-1.4 and the closure) and every PE-1.5 record produced again on the final files"
+      - id: XF7
+        what: "Pareto comparison and recommendations, with the negative results"
+    cap: "RTL runs at 64 x 64: at most 5 candidates x (|H2| + |RV-held|) for XF2; XF3 and XF4 on the reduced scale plus the target list of CAL"
+blocked_without_technology_inputs:
+  - {subject: "SRAM macro feasibility", needs: "memory compiler data", state: "assumption list of docs/46 section 4 maintained; no claim"}
+  - {subject: "frequency, area, power", needs: "cell libraries and a timing flow", state: "no claim"}
+independent_of_the_stages:
+  - {subject: "AC-38: CI run on e58aee8 (tag pe1_4-closure)", needs: "account billing resolved", record: "run identifier, commit, conclusion of every job"}
+  - {subject: "Verilator 5.020 container", needs: "Docker", record: "the regression and unit lists under 5.020"}
+scope_amendments:
+  - {id: SA-5, what: "32-byte L1 bank words: implementation and verification deferred beyond PE-1.5", state: "NOT IMPLEMENTED; not counted as implemented; AC-27 of PE-1.4 is not satisfied by it", record: "docs/54 section 4"}
+review_stops:
+  - {stop: 1, when: "after stage a"}
+  - {stop: 2, when: "after stages b and c are complete and the proposed ownership contract of stage d is ready for approval; before any stage d RTL"}
+  - {stop: 3, when: "after stage f"}

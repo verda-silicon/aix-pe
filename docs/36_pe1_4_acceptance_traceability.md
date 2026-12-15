@@ -330,3 +330,8 @@ maintained further; PE-1.5 has its own (docs/53, proposed).
 
 Addition of 2026-12-15 (docs/54): the owner approved scope amendment **SA-5**, deferring 32-byte L1 bank words beyond PE-1.5. It is recorded apart
 from implemented functionality and does not change AC-27, which stays partially satisfied (read latency 4 is carried to PE-1.5f).
+
+Addition of 2026-12-15 (docs/56, review stop 1 of PE-1.5): the owner accepted PE-1.5a with open obligations. For the carried criteria of this matrix
+that means: **AC-23 and AC-25 keep their PE-1.4 states** (partially satisfied); the stage-a evidence (docs/55) established the round trip with
+single-port banks at latency 2 by induction for a small configuration, the address-map lemma and the three covers, and left the inductive order
+proof of the DMA-OUT engine, the discharge of assumption A3 and finding F-1 to stage f of PE-1.5. PE-1.4 remains CONDITIONAL PASS.

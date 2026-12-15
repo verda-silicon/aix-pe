@@ -1,12 +1,14 @@
-# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 3, approved with amendments)
+# 49. PE-1.5 staged implementation plan: the integrated memory hierarchy (revision 4, approved with amendments; after review stop 1)
 
 > Status: APPROVED by the architecture owner on 2026-12-15 subject to the amendments of docs/54, which revision 3 incorporates (revision 2 is in the
-> history at `87df7ba`, the first version at `e58aee8`). **Only stage a (PE-1.5a) is authorized.** Nothing of stages b to f exists in this
-> repository or is begun, and approval of the plan is not authorization to pass a review stop (section 4). The plan names no product, no die, no
-> interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
+> history at `87df7ba`, the first version at `e58aee8`, revision 3 at `27e7407`). Revision 4 records the owner's decision at review stop 1
+> (docs/56): stage a is ACCEPTED WITH OPEN OBLIGATIONS; **stages b and c and the ownership-contract SPECIFICATION of stage d are authorized; stage d
+> RTL, stage e, stage f and PE-2 are not** (section 4a). Approval of the plan is not authorization to pass a review stop (section 4). The plan
+> names no product, no die, no interconnect topology and no technology as given. PE-2 (the matrix engine) is not part of it.
 >
-> Companion documents: docs/50 (the owner's decision on PE-1.4), docs/54 (the owner's approval of this plan), docs/51 (experiment manifest),
-> docs/52 (verification and formal-proof matrix), docs/53 (approved acceptance criteria AC-41 to AC-82).
+> Companion documents: docs/50 (the owner's decision on PE-1.4), docs/54 (the owner's approval of this plan), docs/56 (the owner's decision at
+> stop 1), docs/51 (experiment manifest), docs/52 (verification and formal-proof matrix), docs/53 (approved acceptance criteria AC-41 to AC-82),
+> docs/55 (the stage-a report).
 
 ## 1. Why PE-1.5 exists
 
@@ -193,6 +195,20 @@ reported, and work waits for explicit authorization. An earlier stop is made on 
 - **Kept.** Negative results and Pareto alternatives; the three separate recommendation forms; proxies labelled as proxies; nothing frozen.
 - **Exit.** The acceptance matrix of docs/53 filled with evidence; **Stop 3**. The phase status is the owner's decision; missing CI evidence blocks
   PASS but not by itself CONDITIONAL PASS (docs/54, Q5).
+
+## 4a. State after review stop 1 (docs/56)
+
+| stage | state | what the owner's decision of stop 1 adds |
+|---|---|---|
+| a | executed (docs/55, `27e7407`); ACCEPTED WITH OPEN OBLIGATIONS: AC-46, AC-47 partially satisfied; AC-48 fully satisfied within the checked configuration and proof scope only; AC-49 to AC-51 fully satisfied | seven formal obligations are carried into stage f (docs/56 section 2; docs/52 rows FF5 to FF11; manifest `XF8`). The stage-a results are historical |
+| b | authorized | the contents of docs/56 section 4: the hierarchical analytical and Roofline model, the independent scheduling model, the shared interface, calibration and blind validation, six reproducible entry points, a model inventory, one end-to-end example. RTL MEASUREMENT runs of the new workload sets on the existing closed path are part of it (`XB9`); no RTL is designed |
+| c | authorized, after b, without a stop in between | docs/56 section 5: the live-working-set decomposition (`XC0`), the policy comparison on identical workloads and budgets, the sensitivity study with knee and Pareto (`XC5`), the treatment of model uncertainty |
+| d | SPECIFICATION ONLY is authorized: the proposed ownership contract for Stop 2 (`XD0`) | the contract incorporates the decision on finding F-1, REJECT INVALID CONFIGURATION (docs/56 section 3), and justifies each mechanism from the stage-c results. No ownership RTL and no F-1 RTL change before the Stop 2 approval |
+| e, f | not authorized | - |
+
+**Finding F-1 (docs/55) is decided:** an invalid window configuration is rejected before it becomes active, with an explicit configuration error; the
+L1 port guard stays as the independent last boundary; late refusal and link abort stay as fault containment. The environmental assumption E1 of the
+stage-a checks stays recorded until the implemented mechanism or an upstream guarantee discharges it.
 
 ## 5. Timing and macro feasibility
 

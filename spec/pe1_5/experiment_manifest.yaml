@@ -5,14 +5,16 @@
 # and workload hashes) is generated from this file and committed BEFORE the stage runs, as in the PE-1.4 closure (results/pe1_4_closure/e_manifest.json).
 # A change of this file after approval is a change of scope and goes to the owner.
 manifest: pe1_5_experiments
-version: 1
-status: approved with amendments (docs/54); stage a authorized; stages b to f not authorized
+version: 2
+status: approved with amendments (docs/54, docs/56); stage a executed (docs/55); stages b and c and XD0 (the ownership contract specification) authorized; stage d RTL, stages e and f not authorized
+history: "version 1 at 27e7407. Version 2 (docs/56 section 7): XB0 extended, XB9, XC0, XC5, XD0 and XF8 added; nothing removed; the mandatory RTL scope is not widened"
 basis:
   repository_commit: e58aee8
   tag: pe1_4-closure
   decision_record: docs/50_pe1_4_owner_decision.md
   plan: docs/49_pe1_5_experiment_plan.md
   approval: docs/54_pe1_5_owner_approval.md
+  stop_1_decision: docs/56_pe1_5_stop1_owner_decision.md
   implementation_reference_of_stage_a: "pe1_4-closure (immutable)"
 fixed_points:
   default_channel_organisation: "L1ORG = 0 (reference); L1ORG = 1 is a labelled comparison candidate in stage f only; L1ORG = 2 and 3 are unadopted and not run"
@@ -81,11 +83,11 @@ stages:
     composed_path: "L0 read capture, DMA-OUT engine, transaction guard, link controller, L1 port guard, L1 write channel, bank commit, acknowledgment, descriptor completion"
   b:
     name: dynamic memory scheduling model
-    evidence: [MODEL]
-    rtl: none
+    evidence: [MODEL, ANALYTICAL, RTL-SIMULATED]
+    rtl: "no RTL is designed or changed; RTL measurement runs on the existing closed path (XB9)"
     experiments:
       - id: XB0
-        what: "PE-level hierarchical Roofline and traffic model (docs/54 section 6.1)"
+        what: "PE-level hierarchical Roofline and traffic model (docs/54 section 6.1; docs/56 section 4.1: useful operations and compute peak, mapping efficiency, L0 / L1 / external traffic, separate read and write bandwidth, shared-port constraints, reuse and residency, activation / weight / result traffic, capacity and refill bounds, small-M limits, lower cycle bounds; an upper bound with its scheduling and service assumptions)"
         workloads: "CAL, DV"
       - id: XB1
         what: "calibration of the NEW scheduler model (beside model/cycle/l1cyc.py and trace.py, which stay unchanged; it makes its own scheduling decisions) against the RTL"
@@ -117,12 +119,20 @@ stages:
         rule: "mandatory mean absolute relative error at most 5 % on H2 (target 3 %, not mandatory); mean, median, P95, maximum, signed; every workload above 10 % explained; regions above 15 % unsuitable for model-only ranking; by family, configuration, scale, traffic pattern"
       - id: XB8
         what: "comparison report of analytical bounds, cycle predictions and RTL measurements per experiment configuration, from one shared configuration and workload interface"
+      - id: XB9
+        what: "RTL measurements for the validation: the DV and H2 workloads on the existing closed-path RTL at the configurations the model is validated on (docs/56 sections 4.4, 4.5); content checks of L0 and L1 in every run"
+        workloads: "DV, H2"
+        rule: "the configuration list of each set is committed with the set's manifest before any run"
+    entry_points: [analytical_and_roofline, independent_cycle_simulation, rtl_simulation, model_to_rtl_comparison, bottleneck_attribution, architecture_parameter_sweeps]
     design: "one factor at a time around a centre point, then the full cross of the two or three factors that XB2 to XB6 show to matter"
     cap: "model runs are cheap; the cap is on what is reported: every run of the lists, no selection of favourable points"
   c:
     name: capacity-aware residency
     evidence: [MODEL, RTL-SIMULATED]
     experiments:
+      - id: XC0
+        what: "live-working-set decomposition (docs/56 section 5.1): resident weights, resident activations, live results, reserved but unfilled storage, in-flight transfers, double-buffering requirement, alignment and allocation overhead, peak simultaneous residency; allocated capacity apart from useful resident data"
+        workloads: "CAL (set K), RV"
       - id: XC1
         what: "the new planner against the imported planner where no eviction is needed"
         workloads: CAL
@@ -139,12 +149,25 @@ stages:
         what: "plans executed on the RTL of the closed path, with the whole L1 in the simulation"
         workloads: "RV-held, at most 12 workloads x 3 capacities x 2 policies"
         checks: [L0_content, L1_content, plan_legality]
+      - id: XC5
+        what: "architecture sensitivity, capacity-performance knee and Pareto comparisons (docs/56 section 5.3); MODEL, with the RTL runs of XC4 and XB9 beside it"
+        factors:
+          L1_capacity: [512KiB, 1MiB, 2MiB, "256KiB (model-only exploratory point, reported apart)"]
+          bandwidth: "as XB6"
+          outstanding_requests: [1, 2, 4]
+          reorder_store_and_receive_fifo_words: [4, 8, 16]
+          policies: "those of XB2, XB3 and XC2"
+        workloads: "RV, DV (small-M workloads included)"
+    policies_compared: [static_scheduling, capacity_aware_scheduling, reuse_aware_residency, double_buffering, prefetch, eviction_and_refetch]
     reported_apart: [live_working_set, address_footprint, cumulative_transferred_bytes, actual_residency]
   d:
     name: memory-region ownership RTL
     evidence: [RTL-SIMULATED, INDUCTIVE, BOUNDED, SYNTHESIZED]
     precondition: "the versioned ownership contract approved by the owner before RTL"
     experiments:
+      - id: XD0
+        what: "the ownership-contract SPECIFICATION (human- and machine-readable) with the resolution of finding F-1 (REJECT INVALID CONFIGURATION, docs/56 section 3); per mechanism: problem solved, state, interface, software duties, cost, invariants, dependencies, reset consequences"
+        authorized: "yes (specification only); everything else of stage d waits for the Stop 2 approval"
       - id: XD1
         what: "unit bench of the ownership mechanism against a reference checker written from the contract"
         factors: {regions: [2, 4, 8, 16], tokens: [1, 2, 4, 8], ports: [1, 2, 4]}
@@ -216,6 +239,19 @@ stages:
         what: "final pass: every historical record (PE-0 to PE-1.4 and the closure) and every PE-1.5 record produced again on the final files"
       - id: XF7
         what: "Pareto comparison and recommendations, with the negative results"
+      - id: XF8
+        what: "formal carry-over of stage a (docs/56 section 2)"
+        obligations:
+          C1: "inductive proof of the DMA-OUT stream order and completion order"
+          C2: "sound discharge of assumption A3"
+          C3: "composed DMA-OUT safety argument with compatible inductive guarantees"
+          C4: "resolution and verification of finding F-1; environmental assumption E1 discharged"
+          C5: "response-pipeline and round-trip invariants at read latency 4"
+          C6: "parameter-sensitivity evidence for the round-trip invariants"
+          C7: "partial-word and byte-mask correctness in the relevant composed paths"
+        method: "staged parameter expansion, watched-address reasoning, data abstraction, compositional proofs; brute-force product-scale BMC last"
+        rules: "proved configurations reported apart from simulated or bounded ones; no global deadlock-freedom claim; a progress claim names its service and backpressure assumptions; the stage-a results are not changed"
+        checks: docs/52 rows FF1 to FF11
     cap: "RTL runs at 64 x 64: at most 5 candidates x (|H2| + |RV-held|) for XF2; XF3 and XF4 on the reduced scale plus the target list of CAL"
 blocked_without_technology_inputs:
   - {subject: "SRAM macro feasibility", needs: "memory compiler data", state: "assumption list of docs/46 section 4 maintained; no claim"}
@@ -223,6 +259,8 @@ blocked_without_technology_inputs:
 independent_of_the_stages:
   - {subject: "AC-38: CI run on e58aee8 (tag pe1_4-closure)", needs: "account billing resolved", record: "run identifier, commit, conclusion of every job"}
   - {subject: "Verilator 5.020 container", needs: "Docker", record: "the regression and unit lists under 5.020"}
+decisions:
+  - {id: F-1, what: "a port window beyond the physical capacity", decision: "REJECT INVALID CONFIGURATION: 0 <= window_lo < window_hi <= physical_capacity for a nonempty window, checked before activation, explicit configuration error, no silent clipping; the L1 port guard stays the independent last boundary", rtl: "none in stages b and c; contract revision in XD0; verification in XF8 (C4)", record: "docs/56 section 3"}
 scope_amendments:
   - {id: SA-5, what: "32-byte L1 bank words: implementation and verification deferred beyond PE-1.5", state: "NOT IMPLEMENTED; not counted as implemented; AC-27 of PE-1.4 is not satisfied by it", record: "docs/54 section 4"}
 review_stops:

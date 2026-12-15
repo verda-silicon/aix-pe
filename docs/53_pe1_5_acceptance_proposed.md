@@ -4,7 +4,8 @@
 > the architecture owner on 2026-12-15 with the amendments recorded in docs/54. The 42 identifiers AC-41 to AC-82 are kept; amendments are marked
 > *(owner, docs/54)*, and the modelling requirements are subclauses of AC-52, AC-53 and AC-55. **An approved criterion is not reinterpreted or
 > weakened after execution begins**; a criterion that turns out to be unreachable is reported with evidence and stays as written.
-> **Only stage a (AC-46 to AC-51) is authorized for execution.** Approval of the matrix is not authorization to pass a review stop (section 5).
+> Stage a (AC-46 to AC-51) is executed and decided (section 7, docs/56). **Stages b and c (AC-52 to AC-59) and the contract specification of
+> AC-60 are authorized; nothing else is.** Approval of the matrix is not authorization to pass a review stop (section 5).
 >
 > Numbering continues the forty criteria of the original PE-1.4 plan (AC-01 to AC-40). Stages as in docs/49 (revision 3), experiments `X..` as in
 > docs/51, checks `F..` and `V..` as in docs/52.
@@ -157,5 +158,13 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 
 | criteria | state |
 |---|---|
-| AC-46 to AC-51 (stage a) | executed; the evidence and the status of each criterion AS EVIDENCE are in docs/55 section 1 (the formal carry-over report, review stop 1). The owner's decision on them is not recorded yet |
-| all others | not started; not authorized |
+| AC-46 | **PARTIALLY SATISFIED** (owner, docs/56). Evidence: docs/55. Open: inductive stream and completion order (carried to stage f, FF5, FF7) |
+| AC-47 | **PARTIALLY SATISFIED** (owner, docs/56). Open: assumption A3 only bounded (FF6); environmental assumption E1 until finding F-1 is implemented and verified (FF8) |
+| AC-48 | **FULLY SATISFIED within the explicitly checked configuration and the approved proof scope** (owner, docs/56). Not generalized to product-scale configurations, arbitrary byte masks, arbitrary port counts or unproved parameter combinations (FF4, FF9, FF10 carry those). The unreduced depth-16 check stays NOT ESTABLISHED |
+| AC-49, AC-50, AC-51 | **FULLY SATISFIED** (owner, docs/56) |
+| AC-52 to AC-59 (stages b and c) | authorized (docs/56); in execution |
+| AC-60 | the contract SPECIFICATION is authorized for Stop 2; the criterion needs the owner's approval of the contract |
+| AC-61 to AC-82 | not started; not authorized |
+
+The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.
+Finding F-1 is decided as REJECT INVALID CONFIGURATION (docs/56 section 3); it enters AC-60 through the contract and stage f through FF8.

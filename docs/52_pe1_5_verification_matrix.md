@@ -1,8 +1,8 @@
-# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stage a in execution)
+# 52. PE-1.5: verification and formal-proof matrix (approved with amendments; stage a executed, stages b and c authorized)
 
 > Status: approved by the architecture owner on 2026-12-15 with the amendments of docs/54 (the proposed version is in the history at `87df7ba`).
 > It states what PE-1.5 verifies, by which method, and what each result may and may not be called. It is a PLAN: results are in the stage reports
-> (stage a: the formal carry-over report), not here. Only the rows of section 2 are authorized for execution. Stages as in docs/49 (revision 2), experiments
+> (stage a: the formal carry-over report), not here. The rows of section 2 are executed (docs/55); the rows of sections 3 and 4 are authorized (docs/56); the others are not. Stages as in docs/49 (revision 2), experiments
 > as in docs/51, criteria as approved in docs/53. Names of existing checks are those of `results/pe1_4_closure/formal/properties.csv` at `e58aee8`.
 
 ## 1. Rules for every result
@@ -161,6 +161,13 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 | FF2 | interconnect at latency 4 | grants and data as `xbar_grants_*`, `xbar_data_*` | as the existing checks | INDUCTIVE (grants), BOUNDED (data) with the first delivery inside the bound |
 | FF3 | read stream at latency 4 with resets | as `rd_stream_latency_2_resets` | as the existing check | BOUNDED with the first delivery inside the bound |
 | FF4 | round trip at latency 4 | as FA7 and FA8, generalised over the latency | invariant plus symbolic start | INDUCTIVE (pipeline), BOUNDED from a symbolic start (delivery) |
+| FF5 *(owner, docs/56 C1)* | DMA-OUT stream order and completion order | the engine offers the words of its descriptors in order and completes descriptors in order of acceptance, for every reachable state | an inductive invariant of `rtl/dma/l0_dma_out.v` with its guard (staged over outstanding descriptors and descriptor length) | INDUCTIVE |
+| FF6 *(owner, docs/56 C2)* | assumption A3 discharged | the guarantee the composed path uses in place of A3 is the inductive result of FF5, with interface, temporal, reset-domain, identity and lifetime compatibility argued | pairing table and the boundary assertion in the composed harness | INDUCTIVE on both sides; the table has no bounded guarantee left |
+| FF7 *(owner, docs/56 C3)* | composed DMA-OUT safety | the claims X1 to X3 and D1 to D5 of stage a from compatible inductive guarantees | assume-guarantee with a sound proof order; watched address; payload abstracted | INDUCTIVE, or BOUNDED with the reason and the bound |
+| FF8 *(owner, docs/56 C4)* | finding F-1 | a window that violates `0 <= lo < hi <= capacity` never becomes active; no descriptor is accepted under an invalid window; a failed update leaves the previous configuration; E1 becomes a proved guarantee of the configuration mechanism | invariant of the configuration register and its check; the stage-a path checks again without E1 | INDUCTIVE; seeded bugs: activation before the check, clipping instead of error |
+| FF9 *(owner, docs/56 C6)* | parameter sensitivity of the round-trip invariants | the invariants of FA7 and FA8 at staged larger parameters: banks, bank depth, lanes, outstanding requests, request length, word width | the same harnesses, one parameter raised at a time; each point a result of its own | INDUCTIVE per point, or the first point that is not, named |
+| FF10 *(owner, docs/56 C7)* | partial words and byte masks | a watched BYTE: a partial final word commits exactly its valid bytes and leaves the others; the round trip returns them | watched byte with a symbolic mask in the composed write path and the round trip | INDUCTIVE or BOUNDED, named |
+| FF11 *(owner, docs/56)* | coverage statement | a table of every configuration: proved (inductive), bounded, covered by simulation only | from the results | complete; no configuration listed above its evidence |
 | VF1 | unit grid at latency 4; latency 1 and 2 unchanged | XF3 | simulation | all pass; latency 1 and 2 cycle-identical to their records |
 | VF2 | registered boundaries | XF4: function unchanged, cycles and credits added are measured | simulation, plus the affected invariants again | all pass; overhead reported |
 | VF3 | integrated runs | XF1, XF2 with content checks of L0 and L1 | simulation | all pass |
@@ -180,8 +187,8 @@ Contract first (numbered clauses, approved by the owner before RTL). Then:
 
 | item of PE-1.4 | rows here | state now |
 |---|---|---|
-| AC-23 (a) composed DMA-OUT path | FA1 to FA6 | stage a executed: docs/55 sections 1.1, 2, 3 and 10 (the PE-1.4 status is not changed by that report) |
-| AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9 | stage a executed: docs/55 sections 1.1 and 5. The bounded check from reset: depth 13 bounded, depth 16 NOT ESTABLISHED (unchanged, not rerun) |
+| AC-23 (a) composed DMA-OUT path | FA1 to FA6; carried: FF5 to FF8 | stage a executed: docs/55 sections 1.1, 2, 3 and 10 (the PE-1.4 status is not changed by that report). Owner, docs/56: AC-46 and AC-47 PARTIALLY SATISFIED; the inductive order proof, the discharge of A3, the inductive composition and finding F-1 are carried into stage f |
+| AC-23 (b) round trip, single-port banks, latency 2 | FA7 to FA9; carried: FF4, FF9, FF10 | stage a executed: docs/55 sections 1.1 and 5. The bounded check from reset: depth 13 bounded, depth 16 NOT ESTABLISHED (unchanged, not rerun; no rerun required). Owner, docs/56: AC-48 FULLY SATISFIED within the checked configuration and proof scope only; latency 4, parameter sensitivity and byte masks are carried into stage f |
 | AC-23 (c) injectivity lemma | FA10 | stage a executed: docs/55 sections 1.1 and 2 |
 | AC-25 three reachability targets | FA11 to FA13 | stage a executed: docs/55 sections 1.1 and 7 |
 | AC-27 read latency 4 | FF1 to FF4, VF1 | open |
