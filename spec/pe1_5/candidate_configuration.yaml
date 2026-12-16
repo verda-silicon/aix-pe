@@ -1,0 +1,202 @@
+what: 'PE-1.5 conditional closure (docs/95): the COMPLETE configuration of the recommended candidate. Not a freeze; production defaults (the `default` of every parameter of rtl/matrix_subsystem_top.sv)
+  are unchanged'
+source: the hardware section of the workload of the recorded run XG1__rv_i_layered_g8_m8__candidate__steady (results/pe1_5f2/xg1.csv; run list results/pe1_5f2/run_manifest.json), which the simulation executable
+  is built from and checks against; parameters the run does not name take the default of rtl/matrix_subsystem_top.sv at the pinned revision
+named_by_the_owner:
+  L1CFGV: 1
+  L1OWN: 1
+  L1OWNRC: 1
+  L1OWNPR: 0
+  L1OWNRB: 0
+  L1POL: 1 (round robin)
+  SARSRR: 1
+  SACRM: 1 (shared credits)
+selected_but_not_changed:
+  L1RLAT: 1 (2 and 4 are verified supported configurations)
+  L1ORG: 0 (L1ORG = 1 is not adopted)
+set_by_the_recorded_run:
+  R: 64
+  C: 64
+  KMAX: 128
+  F: 4
+  NC: 2
+  NP: 1
+  BW: 128
+  PF: 2
+  BWR: 2
+  TOPO: 0
+  DENSE: 0
+  L0NB: 8
+  L0WB: 64
+  L0DEPTH: 512
+  L0RLAT: 1
+  L0TP: 1
+  L0MAP: 0
+  L0RB: 6
+  L0ARB: 0
+  L0ACC: 1
+  L0FIX: 0
+  L0MASKG: 1
+  L0RDW: 0
+  NCB: 1
+  CARB: 1
+  DMA: 1
+  GVU: 0
+  L0RARB: 0
+  L0RBND: 8
+  INGQ: 16
+  INGNI: 4
+  L0WBND: 16
+  L0WARB: 4
+  L0WFIX: 0
+  INGORG: 2
+  L0RX: 1
+  L0RPOL: 3
+  DMAO: 1
+  DOISS: 0
+  DONL: 4
+  DORW: 16
+  DOEGQ: 0
+  DONO: 4
+  L1: 1
+  L1NB: 8
+  L1DEPTH: 1024
+  L1MASKG: 1
+  L1TP: 1
+  L1RLAT: 1
+  L1NP: 2
+  L1NLR: 4
+  L1NLW: 4
+  L1RQ: 4
+  L1WQ: 4
+  L1RB: 16
+  L1WF: 16
+  L1POL: 1
+  L1BND: 16
+  L1CV: 2
+  DMAC: 1
+  DIDQ: 4
+  DIOQ: 2
+  L1CFGV: 1
+  L1OWN: 1
+  L1OWNR: 8
+  L1OWNRC: 1
+  L1OWNPR: 0
+  L1OWNRB: 0
+  SYSA: 1
+  SARSRR: 1
+  SACRM: 1
+  SACR: 4
+  SAFW: 2
+  SAFR: 2
+  L1ORG: 0
+not_named_by_the_run_so_at_the_rtl_default:
+  RW: '4'
+  CW: '4'
+  KW: '5'
+  FW: '3'
+  TW: '10'
+  DMADQ: '2'
+  DODQ: '2'
+  DOCQ: '4'
+  L1OWNGW: '4'
+  SAOPQ: '4'
+  SARSQ: '4'
+  DOBYP: '0'
+  RSW: '8'
+derived_parameters_not_set: 'every localparam-like parameter whose default is an expression of other parameters: AWE, BUSB, BWE, DCW, DOLB, DOOW, DOSC, DOTG, GVW, IGC, IGW, L0AWD, L0NBW, L0NCL, L0NRC, L0NWC,
+  L0NWW, L0NWX, L0NX, L0SHW, L0TGW, L0TGX, L0TL, L1AWX, L1BWD, L1DW, L1XP, LD, MW, NAWW, NU, OWPW, OWRW, OWTK, PWW, RNBW'
+differs_from_the_rtl_default:
+  R:
+    candidate: 64
+    default: '8'
+  C:
+    candidate: 64
+    default: '8'
+  KMAX:
+    candidate: 128
+    default: '16'
+  BW:
+    candidate: 128
+    default: '0'
+  PF:
+    candidate: 2
+    default: '1'
+  BWR:
+    candidate: 2
+    default: '1'
+  L0NB:
+    candidate: 8
+    default: '4'
+  L0WB:
+    candidate: 64
+    default: '8'
+  L0DEPTH:
+    candidate: 512
+    default: '64'
+  CARB:
+    candidate: 1
+    default: '0'
+  DMA:
+    candidate: 1
+    default: '0'
+  INGQ:
+    candidate: 16
+    default: '0'
+  INGNI:
+    candidate: 4
+    default: '16'
+  L0WBND:
+    candidate: 16
+    default: '0'
+  L0WARB:
+    candidate: 4
+    default: '0'
+  INGORG:
+    candidate: 2
+    default: '0'
+  L0RX:
+    candidate: 1
+    default: '0'
+  L0RPOL:
+    candidate: 3
+    default: '0'
+  DMAO:
+    candidate: 1
+    default: '0'
+  L1:
+    candidate: 1
+    default: '0'
+  L1DEPTH:
+    candidate: 1024
+    default: '512'
+  L1NP:
+    candidate: 2
+    default: '1'
+  L1CV:
+    candidate: 2
+    default: '1'
+  DMAC:
+    candidate: 1
+    default: '0'
+  DIOQ:
+    candidate: 2
+    default: '1'
+  L1CFGV:
+    candidate: 1
+    default: '0'
+  L1OWN:
+    candidate: 1
+    default: '0'
+  L1OWNRC:
+    candidate: 1
+    default: '0'
+  SYSA:
+    candidate: 1
+    default: '0'
+  SARSRR:
+    candidate: 1
+    default: '0'
+model:
+  recommended: 'V2: model/cycle/sched_v2.py (VERSION v2-proposed); approved by the owner as the recommended performance-model baseline (docs/85, docs/90); not formally frozen'
+  historical: 'V1: model/cycle/sched.py, unchanged since df7ac65, with the stage-e extension model/cycle/sched_e.py'

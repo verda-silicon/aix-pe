@@ -65,7 +65,9 @@ def test_reports_and_matrices_are_generated_from_the_records():
 
 
 def test_statuses_and_no_closure_claim():
-    ob = {o["id"]: o["status"] for o in yaml.safe_load(open(R("spec", "pe1_5", "proof_obligations.yaml")))["obligations"]}
+    # the obligation list as it was at the end of stage f.3 (the owner's final review, docs/90, set OB-3's status afterwards)
+    at_f3 = subprocess.run(["git", "show", "8f3f0ef:spec/pe1_5/proof_obligations.yaml"], cwd=ROOT, capture_output=True, text=True).stdout
+    ob = {o["id"]: o["status"] for o in yaml.safe_load(at_f3)["obligations"]}
     assert ob["OB-8"] == "NOT ESTABLISHED"                      # the composition is written, not machine-checked (docs/85 item 3)
     assert ob["OB-3"] in ("ESTABLISHED-COMPOSED", "NOT ESTABLISHED")
     a = open(R("docs", "89_pe1_5_closure_addendum.md")).read()

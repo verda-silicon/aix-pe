@@ -59,7 +59,7 @@ def build():
                 continue
             files = "; ".join(f"`{f}` {h}" for f, h in sorted(r.get("files", {}).items()) if f.startswith("rtl/"))
             rows.append([f"`{c}`", r["group"], r["result_class"] + (" (assertions: bmc PASS, induction PASS)" if r["result_class"].startswith("COVERED") and r.get("induction") == "PASS" else ""), f"{r.get('bmc_depth')}" + (f"; k = {r['induction_k']}" if "induction_k" in r else ""), r["run"], files])
-            if c in o.get("lemmas", []) and o["status"].startswith("ESTABLISHED") and not (r["as_planned"] and (r["result_class"].startswith("INDUCTIVE") or (r.get("bmc") == "PASS" and r.get("induction") == "PASS"))):
+            if c in o.get("lemmas", []) and o["status"].startswith(("ESTABLISHED", "COMPOSITIONAL PROOF PROPOSED")) and not (r["as_planned"] and (r["result_class"].startswith("INDUCTIVE") or (r.get("bmc") == "PASS" and r.get("induction") == "PASS"))):
                 bad.append(f"{o['id']}: status {o['status']} but {c} is {r['result_class']}")
         A(D.table(["check", "group", "result", "bound; induction", "recorded run", "RTL files read, with content hash"], rows))
         A("")

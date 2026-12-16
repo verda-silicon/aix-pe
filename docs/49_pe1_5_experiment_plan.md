@@ -337,3 +337,11 @@ Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS;
 | f.3 | executed (`results/pe1_5f3/`), formal only, no design logic changed, no workload run: the read-side ownership proof by a joint invariant (OB-3: proposed established by composition; the monolithic two-port induction timed out); the audit of the flush assumption (it excluded a legal behaviour; corrected and proved of the guard); a vacuity audit (five vacuous records of stage f.2 found and the checks run correctly); the agent's progress bound with nonzero delays, the L1's service lemmas and the lane-grant bounds (OB-8: layers machine-checked, composition written, NOT ESTABLISHED end to end); the AC-70 amendment proposal; the candidate's assumption matrix (docs/88). **Stopped for the owner's final review (docs/89)** |
 | PE-2 | not started; not authorized |
 
+## 4i. State after the owner's final review (docs/90 to docs/95)
+
+| stage | state |
+|---|---|
+| a to f.3 | reviewed. **PE-1.5 — CONDITIONAL ARCHITECTURAL CLOSURE; VERIFICATION OBLIGATIONS OPEN** (owner, docs/90). Not an unconditional verification closure, not a PASS. No stage f.4. The closure document is docs/95, pinned by the tag `pe1_5-conditional-closure` (a reproducibility pin, not a freeze) |
+| open | OB-3 (compositional proof proposed, manual review pending: docs/91); OB-8 (not established; mandatory PE-2 integration entry gate: docs/92); AC-70 (amendment text pending approval: docs/93); AC-73; AC-76; AC-38 and AC-81 (no CI result); Docker validation; the carried partial criteria and C obligations (docs/95 section 9) |
+| PE-2 | not started; not authorized |
+

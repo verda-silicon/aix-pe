@@ -4,6 +4,9 @@
 > generated), docs/88 (the candidate's assumption matrix, generated), docs/86 (plan, findings by reading, seven additions, each recorded before its
 > execution). Decisions: docs/85. **No PASS is declared. Nothing is frozen. No production default is changed. No acceptance criterion is modified. PE-2 is
 > not started.** docs/84 is unchanged; where this addendum corrects it, it says so.
+>
+> ERRATUM (added with docs/95, the only change to this document since its review): in section 6 the Docker command names `ci/Dockerfile`, which does not
+> exist, and the CI row a `requirements.txt`, which does not exist. The correct commands and environment are in docs/95 section 10.
 
 ## 1. What stage f.3 was and what it found
 

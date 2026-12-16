@@ -1,0 +1,55 @@
+"""PE-1.5 conditional architectural closure (docs/90 to docs/95): consistency of the documentation package. No solver, no simulation."""
+import json, os, re, subprocess
+import yaml
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+R = lambda *p: os.path.join(ROOT, *p)
+D = lambda n: open(R("docs", n)).read()
+
+
+def test_status_and_what_is_not_claimed():
+    c = D("95_pe1_5_conditional_closure.md")
+    assert "CONDITIONAL ARCHITECTURAL CLOSURE; VERIFICATION OBLIGATIONS OPEN" in c and "NOT an overall PASS" in c and "NOT an\n> authorization to start PE-2" in c
+    ob = {o["id"]: o["status"] for o in yaml.safe_load(open(R("spec", "pe1_5", "proof_obligations.yaml")))["obligations"]}
+    assert ob["OB-3"] == "COMPOSITIONAL PROOF PROPOSED — MANUAL REVIEW PENDING" and ob["OB-8"] == "NOT ESTABLISHED"      # as the owner set them (docs/90)
+    assert "TIMEOUT" in D("91_pe1_5_ob3_composition.md") and "NOT claimed that the two-port property was proved by one solver run" in D("91_pe1_5_ob3_composition.md")
+    for name in ("own_l1_1r1w", "own_l1_1rw_latency_2", "own_l1_l1_reset", "agent_progress_within_7", "agent_progress_within_8", "rdown_2_ports"):      # the six timeouts
+        assert name in c
+
+
+def test_the_amendment_is_quoted_verbatim_and_not_applied():
+    a = D("93_pe1_5_ac70_amendment.md"); c = D("95_pe1_5_conditional_closure.md")
+    text = a[a.index("## 3. The amendment: exact text"):a.index("## 4. Arbitration service")].split("\n", 1)[1].strip()
+    assert text in c
+    for doc, new in (("39_l1_dma_contract_v3.md", "local ARBITRATION bounds under round robin"), ("30_l1_memory_subsystem.md", "Per LANE REQUEST it is")):
+        assert new not in D(doc)                                             # the contract documents are unchanged until the text is approved
+    assert "NOT MET" in a and "4 cycles" in a                                # the original failed result is preserved
+
+
+def test_every_lemma_cited_for_ob3_is_a_recorded_inductive_check():
+    rec = {}
+    for st in ("pe1_5f3",):
+        d = R("results", st, "formal")
+        for f in os.listdir(d):
+            if f.endswith(".json") and f != "revisions.json" and "_first_run_" not in f:
+                for r in json.load(open(os.path.join(d, f))).get("rows", []):
+                    rec[r["name"]] = r
+    doc = D("91_pe1_5_ob3_composition.md")
+    rows = re.findall(r"^\| `([a-z0-9_]+)` \| ([A-Z]+)", doc, re.M)
+    assert len(rows) >= 30
+    for n, cls in rows:
+        assert rec[n]["result_class"].startswith(cls), n
+        if n != "rdown_2_ports":
+            assert rec[n]["as_planned"] and rec[n]["bmc"] == "PASS" and rec[n]["induction"] == "PASS", n
+    assert rec["rdown_2_ports"]["result_class"] == "TIMEOUT"
+
+
+def test_candidate_configuration_and_unchanged_defaults():
+    c = yaml.safe_load(open(R("spec", "pe1_5", "candidate_configuration.yaml"))); run = c["set_by_the_recorded_run"]
+    assert (run["L1CFGV"], run["L1OWN"], run["L1OWNRC"], run["L1OWNPR"], run["L1OWNRB"], run["L1POL"], run["SARSRR"], run["SACRM"], run["L1RLAT"], run["L1ORG"]) == (1, 1, 1, 0, 0, 1, 1, 1, 1, 0)
+    top = open(R("rtl", "matrix_subsystem_top.sv")).read()
+    for p in ("L1CFGV", "L1OWN", "L1OWNRC", "L1OWNPR", "L1OWNRB", "SARSRR", "L1ORG", "SYSA"):
+        assert re.search(r"parameter\s+" + p + r"\s*=\s*0\b", top), p         # production defaults unchanged
+    # no design logic, no record and no model changed since the stage-f.3 pin
+    out = subprocess.run(["git", "diff", "--stat", "8f3f0ef", "--", "rtl", "model", "sim", "formal", "results", "synth", "config"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert out.strip() == "", out

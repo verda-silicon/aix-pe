@@ -263,3 +263,9 @@ OB-10 on the stage's records: docs/82. Every assumption of every formal block an
 and discharge: docs/88 (`spec/pe1_5/candidate_assumptions.yaml`; stage a's historical matrix is unchanged). The vacuity audit of every recorded check of
 stages d to f.3: docs/87 section 3. The five timed-out checks of stages d and e were not run; `rdown_2_ports` of this stage is a sixth timeout record.
 
+## 16. After the final review (docs/90)
+
+OB-3 is recorded as COMPOSITIONAL PROOF PROPOSED — MANUAL REVIEW PENDING; its presentation for review, with every lemma's quantification and record, is
+docs/91. OB-8 stays NOT ESTABLISHED; the missing cross-component invariant is docs/92 (a mandatory PE-2 integration entry gate). No formal run was made
+after stage f.3. Six timeout records are preserved (docs/95 section 2). Improvements of the verification infrastructure for PE-2: docs/94.
+
