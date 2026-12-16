@@ -39,9 +39,9 @@ def seeded(name, base, fn, old, new, what, row=None, depth=None, expect="FAIL"):
 
 # ---------------------------------------------------------------- seeded bugs of the region table (docs/61 section 4; docs/65 section 9)
 T = "own_table_r2_p2"
-seeded("own_acquire_without_overlap_check", T, "l1_own.v", "!p_manage[gq] ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;", "!p_manage[gq] ? 4'd8 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;",
+seeded("own_acquire_without_overlap_check", T, "l1_own.v", "(!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;", "(!p_manage[x_p] || !c_wrok) ? 4'd8 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;",
        "double ownership: ACQUIRE without the overlap check (FD1)", row="FD1")
-seeded("own_read_state_term_dropped", T, "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (rd_gen[gp*GW +: GW] != gen[rx])", "!r_own ? 4'd8 : (rd_gen[gp*GW +: GW] != gen[rx])",
+seeded("own_read_state_term_dropped", T, "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])", "!r_own ? 4'd8 : (g != gen[rx])",
        "permission escalation: the state term dropped from the read check, so a reader reads a WRITING region (FD2)", row="FD2")
 seeded("own_seal_with_write_outstanding", T, "l1_own.v", "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;", "(c_gen != gen[c_x]) ? 4'd10 : 4'd0;",
        "release before completion: a SEAL accepted while a write of the region is outstanding; also the seal at the first completion with another writer descriptor outstanding (FD3, FD18)", row="FD3,FD18")
@@ -59,15 +59,15 @@ seeded("own_counts_cleared_at_flush_start", T, "l1_own.v", "if (p_fldone[p]) beg
        "the counts cleared when the flush starts instead of when it is done: a granted write of the flushing port can still commit (FD20)", row="FD20")
 seeded("own_retiring_left_out_of_overlap", T, "l1_own.v", "if (st[b] != S_FREE && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;", "if ((st[b] == S_WR || st[b] == S_SEAL) && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;",
        "RETIRING left out of the overlap check: a range acquired again while its old generation retires (FD13)", row="FD13")
-seeded("own_seal_revives_retiring", T, "l1_own.v", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+seeded("own_seal_revives_retiring", T, "l1_own.v", "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout", "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
        "a SEAL (or a completion carrying the seal flag) accepted for a RETIRING region, which returns to SEALED (AQ-8, docs/65 section 3)", row="FD18")
-seeded("own_write_to_sealed", T, "l1_own.v", "(wrp[wx] != gp) ? 4'd8 : (st[wx] != S_WR) ? 4'd9 :", "(wrp[wx] != gp) ? 4'd8 : (st[wx] == S_RET) ? 4'd9 :",
+seeded("own_write_to_sealed", T, "l1_own.v", "(wrp[wx] != pp) ? 4'd8 : (st[wx] != S_WR) ? 4'd9 :", "(wrp[wx] != pp) ? 4'd8 : (st[wx] == S_RET) ? 4'd9 :",
        "a write accepted for a SEALED region (PM-4)", row="FD3")
-seeded("own_bounds_upper", T, "l1_own.v", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]}) || (wr_hi[gp*XW +: XW] > {{(XW-AW-1){1'b0}}, hi[wx]});", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]});",
+seeded("own_bounds_upper", T, "l1_own.v", "w_bnd = (l < {{(XW-AW-1){1'b0}}, lo[wx]}) || (h > {{(XW-AW-1){1'b0}}, hi[wx]});", "w_bnd = (l < {{(XW-AW-1){1'b0}}, lo[wx]});",
        "the upper bound of a write is not checked against the region (PM-1: the WHOLE range)", row="FD1")
-seeded("own_writer_index_not_checked", "own_table_r2_p3_gw1", "l1_own.v", "(!p_manage[gq] || !c_wrok) ? 4'd8 : c_ovl", "!p_manage[gq] ? 4'd8 : c_ovl",
+seeded("own_writer_index_not_checked", "own_table_r2_p3_gw1", "l1_own.v", "(!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl", "!p_manage[x_p] ? 4'd8 : c_ovl",
        "an ACQUIRE naming a writer that is no port is accepted (the behaviour of revision 3; AQ-1 of revision 4, docs/69 section 3.1)", row="FD1")
-seeded("own_release_by_non_manager", T, "l1_own.v", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != gq) ? 4'd8 :", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 :",
+seeded("own_release_by_non_manager", T, "l1_own.v", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != x_p) ? 4'd8 :", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 :",
        "a RELEASE accepted from a port that is not the manager", row="FD4")
 
 # ---------------------------------------------------------------- step D2: validated configuration (mechanism M1; FD8, FD17, FD21; finding F-1)
@@ -173,7 +173,7 @@ OWNL1 = ("BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_t
 C("own_l1_1r1w", "FD1,FD2,FD3,FD7,FD12,FD14", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(), 18, 0, OWNL1 + "1R1W banks, read latency 1", probes=[("p_lqa", "u_l1.lq_addr")], cover=22)
 C("own_l1_1rw_latency_2", "FD1,FD2,FD3,FD7,FD12,FD14", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(TP=0, RLAT=2), 18, 0, OWNL1 + "Single-port banks, read latency 2", probes=[("p_lqa", "u_l1.lq_addr")], cover=24)
 C("own_l1_l1_reset", "FD6", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(RESETS=1), 16, 0, OWNL1 + "With the L1's reset in any cycle", probes=[("p_lqa", "u_l1.lq_addr")], cover=22)
-seeded("own_l1_read_state_term_dropped", "own_l1_1r1w", "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (rd_gen[gp*GW +: GW] != gen[rx])", "!r_own ? 4'd8 : (rd_gen[gp*GW +: GW] != gen[rx])",
+seeded("own_l1_read_state_term_dropped", "own_l1_1r1w", "l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])", "!r_own ? 4'd8 : (g != gen[rx])",
        "permission escalation at the banks: a reader's request for a WRITING region is accepted and its bank read happens before the seal (FD2, FD7)", row="FD2,FD7", depth=16)
 seeded("own_l1_free_at_release", "own_l1_1r1w", "l1_own.v", "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;", "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
        "old-generation commit after reuse, at the banks: the entry is FREE at RELEASE, the range is acquired again for another writer, and the old writer's outstanding request commits into it (FD12, FD14)", row="FD12,FD14", depth=18)
@@ -190,3 +190,15 @@ for tag, par in (("1r1w", dict()), ("1rw_latency_2", dict(TP=0, RLAT=2)), ("l1_r
     C(f"own_l1_{tag}_bound_12", "FD1,FD2,FD3,FD7,FD12,FD14" if tag != "l1_reset" else "FD6", "ownl1", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, par, 12, 0,
       OWNL1 + "ADDED: bound 12 in the place of 16 or 18. " + {"1r1w": "1R1W banks, read latency 1", "1rw_latency_2": "Single-port banks, read latency 2", "l1_reset": "With the L1's reset in any cycle"}[tag],
       probes=[("p_lqa", "u_l1.lq_addr")], cover=14, informative=False)
+
+# ================================================================ PE-1.5d.1: the registered interfaces (docs/70 section 3, rows FR1 to FR13; docs/60 section 18.2)
+REF = ("INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with {m}. T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is "
+       "(no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is "
+       "cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). "
+       "REDUCED: {r} entries, {p} ports, generation width {g}. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)")
+MODES = {"pr": (dict(PR=1), "the registered permission check (PR = 1)"), "rc": (dict(RC=1), "registered control operations (RC = 1)"), "pr_rc": (dict(PR=1, RC=1), "both registered (PR = 1, RC = 1)")}
+for mt, (mp, mw) in MODES.items():
+    for tag, par in (("r2_p2", dict()), ("r2_p3_gw1", dict(NP=3, GW=1)), ("r4_p2", dict(R=4, CAPW=8))):
+        f = dict(dict(NP=2, R=2, GW=2), **par)
+        C(f"reg_table_{mt}_{tag}", "FR1-FR11", "reg", "own_ind", OWN, dict(par, **mp), 12, 1, REF.format(m=mw, r=f["R"], p=f["NP"], g=f["GW"]), rtl_defines=["FORMAL_OWN"], cover=26)
+C("reg_table_pr_rc_l1_reset", "FR2,FR6", "reg", "own_ind", OWN, dict(PR=1, RC=1, RESETS=1), 12, 1, REF.format(m="both registered and the L1's reset in any cycle (verdicts, the waiting operation and the answer are cleared)", r=2, p=2, g=2), rtl_defines=["FORMAL_OWN"], cover=26)

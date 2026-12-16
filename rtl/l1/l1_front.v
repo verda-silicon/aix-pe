@@ -11,9 +11,12 @@
 //              The end of a read request (its last word taken) is found by counting the words the client takes; of a write request it is the
 //              acknowledgment. Those events and the acceptances drive the outstanding counts of the table.
 //   OWN = 0    requests pass unchanged; the codes are the guard's; the control channel is never ready.
+// PE-1.5d.1 (docs/60 section 18.2): PR = 1, RC = 1 register the permission check and the control operations in rtl/l1/l1_own.v. The clients' `ready` is then
+// taken HERE (`rq_ready`, `wq_ready`): the guard's ready, lowered in a cycle without a valid verdict for the presented request (PR) and, for a write of an entry whose
+// SEAL is linearized in that cycle, for that one cycle (RC). With both 0 it is the guard's ready, unchanged. `rc_rvalid`: the answer of a control operation.
 // Codes are 4 bits here: 0 to 7 as docs/39, 8 OWNER, 9 STATE, 10 TOKEN, 11 BOUNDS.
 module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, parameter CAPW = 1024, parameter RQ = 4, parameter WQ = 4, parameter NI = 4,
-                  parameter CFGV = 0, parameter OWN = 0, parameter R = 8, parameter GW = 4,
+                  parameter CFGV = 0, parameter OWN = 0, parameter R = 8, parameter GW = 4, parameter PR = 0, parameter RC = 0,
                   parameter IW = $clog2(NI + 1), parameter RW = (R > 1) ? $clog2(R) : 1, parameter PW = (NP > 1) ? $clog2(NP) : 1, parameter TKW = RW + GW,
                   parameter RQF = RQ + 2,                                              // read requests not ended here: the channel's RQ and those whose end is still being counted
                   parameter FW = (RQF > 1) ? $clog2(RQF) : 1, parameter SW = 16 + FW + 2) (
@@ -25,6 +28,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   // requests: the client's (with tokens), what the guards get, what the guards answer
   input  wire [NP-1:0] rq_valid, input wire [NP*32-1:0] rq_addr, input wire [NP*16-1:0] rq_words, input wire [NP*TKW-1:0] rq_tok, output wire [NP-1:0] rq_err, output wire [NP*4-1:0] rq_code,
   input  wire [NP-1:0] wq_valid, input wire [NP*32-1:0] wq_addr, input wire [NP*16-1:0] wq_words, input wire [NP*TKW-1:0] wq_tok, output wire [NP-1:0] wq_err, output wire [NP*4-1:0] wq_code,
+  output wire [NP-1:0] rq_ready, output wire [NP-1:0] wq_ready, output wire [NP-1:0] rc_rvalid,
   output wire [NP-1:0] i_rq_valid, input wire [NP-1:0] i_rq_ready, input wire [NP-1:0] i_rq_err, input wire [NP*3-1:0] i_rq_code,
   output wire [NP-1:0] i_wq_valid, input wire [NP-1:0] i_wq_ready, input wire [NP-1:0] i_wq_err, input wire [NP*3-1:0] i_wq_code,
   input  wire [NP-1:0] o_open, input wire [NP-1:0] fl_done, input wire [NP-1:0] k_valid, input wire [NP*IW-1:0] ig_count, input wire [NP*IW-1:0] ig_take,
@@ -36,7 +40,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output wire [RW:0] o_used, output reg st_ovf
 );
   localparam SH = (WB > 1) ? $clog2(WB) : 0;
-  wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end; wire [NP*4-1:0] rd_oc, wr_oc;
+  wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end, rd_vld, wr_vld, wr_hold; wire [NP*4-1:0] rd_oc, wr_oc;
   wire [NP*33-1:0] rd_lo, rd_hi, wr_lo, wr_hi; wire [NP*RW-1:0] rd_ent, wr_ent; wire [NP*GW-1:0] rd_gen, wr_gen;
   reg [NP-1:0] ovf;
   genvar gp;
@@ -57,12 +61,14 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
       assign wr_ent[gp*RW +: RW] = wq_tok[gp*TKW +: RW]; assign wr_gen[gp*GW +: GW] = wq_tok[gp*TKW + RW +: GW];
       if (OWN != 0) begin : g_own
         wire r_leg = (i_rq_code[gp*3 +: 3] != 3'd0), w_leg = (i_wq_code[gp*3 +: 3] != 3'd0);       // the guard's verdict on what is offered: it does not depend on valid
-        wire r_den = rq_valid[gp] && i_rq_ready[gp] && !r_leg && !rd_ok[gp];
-        wire w_den = wq_valid[gp] && i_wq_ready[gp] && !w_leg && !wr_ok[gp];
-        assign i_rq_valid[gp] = rq_valid[gp] && (r_leg || rd_ok[gp]); assign i_wq_valid[gp] = wq_valid[gp] && (w_leg || wr_ok[gp]);
+        wire r_go = rd_vld[gp], w_go = wr_vld[gp] && !wr_hold[gp];                                   // the request can be answered in this cycle (always, with PR = 0 and RC = 0)
+        assign rq_ready[gp] = i_rq_ready[gp] && r_go; assign wq_ready[gp] = i_wq_ready[gp] && w_go;
+        wire r_den = rq_valid[gp] && i_rq_ready[gp] && r_go && !r_leg && !rd_ok[gp];
+        wire w_den = wq_valid[gp] && i_wq_ready[gp] && w_go && !w_leg && !wr_ok[gp];
+        assign i_rq_valid[gp] = rq_valid[gp] && r_go && (r_leg || rd_ok[gp]); assign i_wq_valid[gp] = wq_valid[gp] && w_go && (w_leg || wr_ok[gp]);
         assign rq_err[gp] = i_rq_err[gp] || r_den; assign wq_err[gp] = i_wq_err[gp] || w_den;
         assign rq_code[gp*4 +: 4] = r_leg ? {1'b0, i_rq_code[gp*3 +: 3]} : rd_oc[gp*4 +: 4]; assign wq_code[gp*4 +: 4] = w_leg ? {1'b0, i_wq_code[gp*3 +: 3]} : wr_oc[gp*4 +: 4];
-        assign rd_acc[gp] = rq_valid[gp] && i_rq_ready[gp] && !r_leg && rd_ok[gp]; assign wr_acc[gp] = wq_valid[gp] && i_wq_ready[gp] && !w_leg && wr_ok[gp];
+        assign rd_acc[gp] = rq_valid[gp] && i_rq_ready[gp] && r_go && !r_leg && rd_ok[gp]; assign wr_acc[gp] = wq_valid[gp] && i_wq_ready[gp] && w_go && !w_leg && wr_ok[gp];
         // the end of the oldest read request: stream positions (words accepted; words taken), both wrap; one end per cycle
         reg [SW-1:0] ce [0:RQF-1]; reg [FW-1:0] eh, et; reg [FW:0] en; reg [SW-1:0] acp, snt;
         wire [IW-1:0] tk = (ig_take[gp*IW +: IW] < ig_count[gp*IW +: IW]) ? ig_take[gp*IW +: IW] : ig_count[gp*IW +: IW];
@@ -81,19 +87,21 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         end
       end else begin : g_noown
         assign i_rq_valid[gp] = rq_valid[gp]; assign i_wq_valid[gp] = wq_valid[gp]; assign rq_err[gp] = i_rq_err[gp]; assign wq_err[gp] = i_wq_err[gp];
+        assign rq_ready[gp] = i_rq_ready[gp]; assign wq_ready[gp] = i_wq_ready[gp];
         assign rq_code[gp*4 +: 4] = {1'b0, i_rq_code[gp*3 +: 3]}; assign wq_code[gp*4 +: 4] = {1'b0, i_wq_code[gp*3 +: 3]};
         assign rd_acc[gp] = 1'b0; assign wr_acc[gp] = 1'b0; assign rd_end[gp] = 1'b0;
         always @(posedge clk or negedge rst_n) if (!rst_n) ovf[gp] <= 1'b0;
       end
     end
     if (OWN != 0) begin : g_tab
-      l1_own #(.NP(NP), .R(R), .GW(GW), .AW(AW), .CAPW(CAPW), .RQ(RQF), .WQ(WQ), .XW(33)) u_own (.clk(clk), .rst_n(rst_n), .p_open(o_open), .p_fldone(fl_done), .p_manage(manage),
+      l1_own #(.NP(NP), .R(R), .GW(GW), .AW(AW), .CAPW(CAPW), .RQ(RQF), .WQ(WQ), .XW(33), .PR(PR), .RC(RC)) u_own (.rd_vld(rd_vld), .wr_vld(wr_vld), .wr_hold(wr_hold), .rc_rvalid(rc_rvalid), .clk(clk), .rst_n(rst_n), .p_open(o_open), .p_fldone(fl_done), .p_manage(manage),
         .rd_ent(rd_ent), .rd_gen(rd_gen), .rd_lo(rd_lo), .rd_hi(rd_hi), .rd_ok(rd_ok), .rd_code(rd_oc), .rd_acc(rd_acc), .rd_end(rd_end),
         .wr_ent(wr_ent), .wr_gen(wr_gen), .wr_lo(wr_lo), .wr_hi(wr_hi), .wr_ok(wr_ok), .wr_code(wr_oc), .wr_acc(wr_acc), .wr_end(k_valid),
         .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen),
         .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used));
     end else begin : g_notab
       assign rd_ok = {NP{1'b1}}; assign wr_ok = {NP{1'b1}}; assign rd_oc = {(NP*4){1'b0}}; assign wr_oc = {(NP*4){1'b0}};
+      assign rd_vld = {NP{1'b1}}; assign wr_vld = {NP{1'b1}}; assign wr_hold = {NP{1'b0}}; assign rc_rvalid = {NP{1'b0}};
       assign rc_ready = {NP{1'b0}}; assign rc_err = {NP{1'b0}}; assign rc_code = {(NP*4){1'b0}}; assign rc_state = {(NP*2){1'b0}}; assign rc_gout = {(NP*GW){1'b0}};
       assign o_state = {(R*2){1'b0}}; assign o_gen = {(R*GW){1'b0}}; assign o_used = {(RW+1){1'b0}};
     end

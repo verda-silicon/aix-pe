@@ -27,7 +27,7 @@ module l0_dma_out_guard_b #(parameter NB = 4, parameter WB = 8, parameter DEPTH 
   output wire t_valid, input wire t_ready, input wire t_err, input wire d_valid, input wire [IDW-1:0] d_id, input wire x_valid, input wire [IDW-1:0] x_id,
   output wire c_valid, input wire c_ready, output wire [IDW-1:0] c_id, output wire [1:0] c_status, output wire c_sealed,
   // region control: SEAL with the token of the descriptor at the seal step
-  output wire rc_valid, input wire rc_ready, input wire rc_err, output wire [RW-1:0] rc_ent, output wire [GW-1:0] rc_gen,
+  output wire rc_valid, input wire rc_ready, input wire rc_rvalid, input wire rc_err, output wire [RW-1:0] rc_ent, output wire [GW-1:0] rc_gen,      // rc_rvalid: the answer (the acceptance itself, or later: docs/60 clause RC-5)
   // observation: descriptors accepted and not reported; sticky: the engine refused, completed or denied something the guard did not expect
   output wire [NTW:0] o_out, output reg st_mismatch
 );
@@ -73,14 +73,17 @@ module l0_dma_out_guard_b #(parameter NB = 4, parameter WB = 8, parameter DEPTH 
   // the seal step of the oldest finished descriptor that is not reportable yet
   wire pend = (n_fin != n_rdy);
   wire need = pend && qf[sp] && (qs[sp] == 2'd0);
-  assign rc_valid = need && link_up && !lkab; assign rc_ent = qk[sp][RW-1:0]; assign rc_gen = qk[sp][TKW-1:RW];
-  wire step = pend && (!need || (rc_valid && rc_ready));
+  reg sw;                                              // the seal was accepted and its answer is awaited (registered control operations)
+  assign rc_valid = need && !sw && link_up && !lkab; assign rc_ent = qk[sp][RW-1:0]; assign rc_gen = qk[sp][TKW-1:RW];
+  wire rsp = rc_rvalid && (sw || (rc_valid && rc_ready));
+  wire step = pend && (!need || rsp);
   wire fast = fin && !pend && (den_fin || !qf[fn]);      // nothing waits before it and it needs no seal: reportable at once
   integer e; reg [NTW-1:0] ex;
   always @(posedge clk or negedge rst_n) if (!rst_n) begin
     hd <= {NTW{1'b0}}; sp <= {NTW{1'b0}}; fn <= {NTW{1'b0}}; tl <= {NTW{1'b0}}; n_tot <= {(NTW+1){1'b0}}; n_fin <= {(NTW+1){1'b0}}; n_rdy <= {(NTW+1){1'b0}}; st_mismatch <= 1'b0;
-    qf <= {NT{1'b0}}; qd <= {NT{1'b0}}; qz <= {NT{1'b0}};
+    qf <= {NT{1'b0}}; qd <= {NT{1'b0}}; qz <= {NT{1'b0}}; sw <= 1'b0;
   end else begin
+    if (lkab || rsp) sw <= 1'b0; else if (rc_valid && rc_ready) sw <= 1'b1;
     if ((push && t_err) || (d_valid && (!live || d_id != qi[fn] || qd[fn])) || (x_valid && !x_hit)) st_mismatch <= 1'b1;
     if (pop) hd <= nxt(hd);
     if (lkab) begin
@@ -137,7 +140,8 @@ module l0_dma_out_guard_b #(parameter NB = 4, parameter WB = 8, parameter DEPTH 
     assert (!fin_ok || d_valid);                                                                                                           // Q4
     fx = fn; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot - n_fin) assert (qd[fx] == f_xq[fx]); fx = nxt(fx); end                     //     a live descriptor is marked denied exactly if the engine said so
     if (den_fin) assert (f_xq[fn]);
-    if (rc_valid) assert (pend && qf[sp] && qs[sp] == 2'd0 && link_up && !lkab);                                                           // Q5
+    if (rc_valid) assert (pend && qf[sp] && qs[sp] == 2'd0 && link_up && !lkab && !sw);
+    if (sw) assert (pend && qf[sp] && qs[sp] == 2'd0);                                                                                  //     one seal per descriptor: while its answer is awaited no second one is asked                                                           // Q5
     fx = hd; for (f = 0; f < NT; f = f + 1) begin if (f < n_rdy && qz[fx]) assert (qs[fx] == 2'd0 && qf[fx]); fx = nxt(fx); end
     fx = sp; for (f = 0; f < NT; f = f + 1) begin if (f < n_tot - n_rdy) assert (!qz[fx]); fx = nxt(fx); end                                //     nothing is sealed before its seal step
     if (c_valid && c_sealed) assert (c_status == 2'd0);

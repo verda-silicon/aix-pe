@@ -14,7 +14,7 @@
 //   B4  NO REUSE UNDER AN OLD REQUEST (OI-6, FD14): an entry is acquired again only when it is FREE; with B1 and B2: after a range is acquired again, no bank access
 //       of a port that the NEW generation does not name can touch it
 //   B5  the count of outstanding read requests in the front never overflows (the bound RQF of rtl/l1/l1_front.v)
-module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0) (input wire clk);
+module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, parameter PRM = 0, parameter RCM = 0) (input wire clk);
   localparam NP = 2, NB = 2, DEPTH = 2, AW = 2, CAPW = 4, WB = 1, NI = 1, NO = 1, NLR = 1, NLW = 1, RQ = 1, WQ = 2, RB = 2, WF = 2, IW = 1, OW = 1, TGW = 1, FPW = 1, MKW = 1, LBW = 1;
   localparam R = 2, GW = 2, RW = 1, PW = 1, TKW = RW + GW;
   (* anyseq *) reg rst_any; (* anyseq *) reg [NP-1:0] cfg_valid, cfg_manage, fl_req, rq_valid, wq_valid, rc_valid; (* anyseq *) reg [NP*(AW+1)-1:0] cfg_wlo, cfg_whi, rc_lo, rc_hi;
@@ -23,12 +23,13 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0) (
   (* anyconst *) reg [AW-1:0] fa; (* anyconst *) reg [NP*4-1:0] cfg_pri;
   reg f_init = 1'b1; always @(posedge clk) f_init <= 1'b0;
   wire rst_n = !f_init && !(RESETS != 0 && rst_any);
+  wire [NP-1:0] c_rq_ready, c_wq_ready, rc_rvalid; reg [NP-1:0] f_a1, f_a2; reg [NP*2-1:0] f_o1, f_o2; reg [NP*RW-1:0] f_e1, f_e2; reg [NP*(AW+1)-1:0] f_l1, f_l2, f_h1, f_h2; reg [NP*PW-1:0] f_w1, f_w2; reg [NP*NP-1:0] f_r1, f_r2;
   wire [NP-1:0] cfg_ok, cfg_err, f_fl_req, f_rq_valid, f_wq_valid, a_rq_err, a_wq_err, g_rq_err, g_wq_err, rq_ready, wq_ready, o_open, fl_done, k_valid, rc_ready, rc_err, st_illegal;
   wire [NP*(AW+1)-1:0] f_wlo, f_whi, a_wlo, a_whi; wire [NP*4-1:0] a_rq_code, a_wq_code, rc_code; wire [NP*3-1:0] g_rq_code, g_wq_code; wire [NP*IW-1:0] ig_count; wire [NP*NI*8-1:0] ig_data; wire [NP*OW-1:0] eg_take;
   wire [NP*8-1:0] k_id, o_rout, o_wout; wire [NP*2-1:0] k_epoch, p_epoch, rc_state; wire [NP*GW-1:0] rc_gout; wire [R*2-1:0] o_state; wire [R*GW-1:0] o_gen; wire [RW:0] o_used; wire st_ovf;
   wire [NP*(TGW+1)-1:0] o_rocc, o_rinfl; wire [NP*(FPW+1)-1:0] o_wfifo; wire [NP-1:0] o_rwwin, o_rwarb, o_rwlink, o_wwarb, es_fifo, es_nohdr;
   wire [NP*NLR-1:0] ob_rvalid, ob_rgrant; wire [NP*NLW-1:0] ob_wvalid, ob_wgrant; wire [NP*NLW*AW-1:0] ob_waddr; wire [NP*NLW*MKW-1:0] ob_wmask; wire [NB-1:0] b_rd, b_wr; wire [NB*2*NP-1:0] b_req, b_gnt;
-  l1_front #(.NP(NP), .WB(WB), .AW(AW), .CAPW(CAPW), .RQ(RQ), .WQ(WQ), .NI(NI), .CFGV(1), .OWN(1), .R(R), .GW(GW)) u_f (.clk(clk), .rst_n(rst_n),
+  l1_front #(.NP(NP), .WB(WB), .AW(AW), .CAPW(CAPW), .RQ(RQ), .WQ(WQ), .NI(NI), .CFGV(1), .OWN(1), .R(R), .GW(GW), .PR(PRM), .RC(RCM)) u_f (.rq_ready(c_rq_ready), .wq_ready(c_wq_ready), .rc_rvalid(rc_rvalid),.clk(clk), .rst_n(rst_n),
     .cfg_valid(cfg_valid), .cfg_wlo(cfg_wlo), .cfg_whi(cfg_whi), .cfg_manage(cfg_manage), .cfg_ok(cfg_ok), .cfg_err(cfg_err), .fl_req(fl_req), .i_fl_req(f_fl_req), .i_cfg_wlo(f_wlo), .i_cfg_whi(f_whi), .a_wlo(a_wlo), .a_whi(a_whi),
     .rq_valid(rq_valid), .rq_addr(rq_addr), .rq_words(rq_words), .rq_tok(rq_tok), .rq_err(a_rq_err), .rq_code(a_rq_code), .wq_valid(wq_valid), .wq_addr(wq_addr), .wq_words(wq_words), .wq_tok(wq_tok), .wq_err(a_wq_err), .wq_code(a_wq_code),
     .i_rq_valid(f_rq_valid), .i_rq_ready(rq_ready), .i_rq_err(g_rq_err), .i_rq_code(g_rq_code), .i_wq_valid(f_wq_valid), .i_wq_ready(wq_ready), .i_wq_err(g_wq_err), .i_wq_code(g_wq_code),
@@ -47,11 +48,17 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0) (
   // ---- the reference: what the accepted ACQUIREs said
   reg [AW:0] g_lo [0:R-1]; reg [AW:0] g_hi [0:R-1]; reg [PW-1:0] g_wr [0:R-1]; reg [NP-1:0] g_rd [0:R-1]; reg [1:0] f_st [0:R-1]; reg f_pv;
   integer i, p, n; reg hit_w, ok_w, hit_r, ok_r; reg [1:0] s;
-  initial f_pv = 1'b0;
+  initial begin f_pv = 1'b0; f_a1 = 0; f_a2 = 0; end
+  // an accepted ACQUIRE as the reference sees it: in the cycle of its answer, with the arguments it was given
+  wire [NP*RW-1:0] a_e = (RCM != 0) ? f_e2 : rc_ent; wire [NP*(AW+1)-1:0] a_l = (RCM != 0) ? f_l2 : rc_lo; wire [NP*(AW+1)-1:0] a_h = (RCM != 0) ? f_h2 : rc_hi; wire [NP*PW-1:0] a_w = (RCM != 0) ? f_w2 : rc_wr; wire [NP*NP-1:0] a_r = (RCM != 0) ? f_r2 : rc_rdm;
+  wire [NP*2-1:0] a_o = (RCM != 0) ? f_o2 : rc_op; reg [NP-1:0] a_ok; integer ap;
+  always @* for (ap = 0; ap < NP; ap = ap + 1) a_ok[ap] = rc_rvalid[ap] && !rc_err[ap] && a_o[ap*2 +: 2] == 2'd0;
   always @(posedge clk) begin
     f_pv <= rst_n;
-    for (p = 0; p < NP; p = p + 1) if (rst_n && rc_valid[p] && rc_ready[p] && !rc_err[p] && rc_op[p*2 +: 2] == 2'd0) begin
-      g_lo[rc_ent[p*RW +: RW]] <= rc_lo[p*(AW+1) +: AW+1]; g_hi[rc_ent[p*RW +: RW]] <= rc_hi[p*(AW+1) +: AW+1]; g_wr[rc_ent[p*RW +: RW]] <= rc_wr[p*PW +: PW]; g_rd[rc_ent[p*RW +: RW]] <= rc_rdm[p*NP +: NP];
+    // the arguments of the operations accepted in the last two cycles (registered control operations answer two cycles after the acceptance, clause RC-5)
+    f_a1 <= rst_n ? (rc_valid & rc_ready) : {NP{1'b0}}; f_a2 <= rst_n ? f_a1 : {NP{1'b0}}; f_o1 <= rc_op; f_o2 <= f_o1; f_e1 <= rc_ent; f_e2 <= f_e1; f_l1 <= rc_lo; f_l2 <= f_l1; f_h1 <= rc_hi; f_h2 <= f_h1; f_w1 <= rc_wr; f_w2 <= f_w1; f_r1 <= rc_rdm; f_r2 <= f_r1;
+    for (p = 0; p < NP; p = p + 1) if (rst_n && a_ok[p]) begin
+      g_lo[a_e[p*RW +: RW]] <= a_l[p*(AW+1) +: AW+1]; g_hi[a_e[p*RW +: RW]] <= a_h[p*(AW+1) +: AW+1]; g_wr[a_e[p*RW +: RW]] <= a_w[p*PW +: PW]; g_rd[a_e[p*RW +: RW]] <= a_r[p*NP +: NP];
     end
     for (n = 0; n < R; n = n + 1) f_st[n] <= o_state[n*2 +: 2];
   end
@@ -67,11 +74,11 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0) (
         if (s != 2'd0 && g_lo[n] <= {1'b0, fa} && {1'b0, fa} < g_hi[n] && ((s == 2'd1) ? (g_wr[n] == p) : (g_rd[n][p] || g_wr[n] == p))) ok_r = 1'b1; end
       if (hit_r) assert (ok_r);
       // B4: an accepted ACQUIRE finds its entry FREE
-      if (rc_valid[p] && rc_ready[p] && !rc_err[p] && rc_op[p*2 +: 2] == 2'd0) assert (o_state[rc_ent[p*RW +: RW]*2 +: 2] == 2'd0);
+      if (RCM == 0 && a_ok[p]) assert (o_state[a_e[p*RW +: RW]*2 +: 2] == 2'd0);      // (with registered operations the answer comes a cycle after the entry became WRITING: B3 and the table's T5 say the same)
       cover (hit_w && o_state[1:0] == 2'd1);                                                                         // a word is committed into a WRITING region
       cover (hit_r && o_state[1:0] == 2'd2 && g_wr[0] != p);                                                         // a reader reads a SEALED region
       cover (hit_r && o_state[1:0] == 2'd1);                                                                         // the writer reads its own WRITING region
-      cover (rq_valid[p] && rq_ready[p] && a_rq_err[p] && a_rq_code[p*4 +: 4] == 4'd9 && o_state[1:0] == 2'd1);      // a reader's request for a WRITING region is refused STATE
+      cover (rq_valid[p] && c_rq_ready[p] && a_rq_err[p] && a_rq_code[p*4 +: 4] == 4'd9 && o_state[1:0] == 2'd1);      // a reader's request for a WRITING region is refused STATE
       cover (hit_w && o_state[1:0] == 2'd3);                                                                         // a write commits into a RETIRING region (released, or its manager flushed, with the write outstanding)
       cover (hit_r && o_state[1:0] == 2'd3);
     end

@@ -106,6 +106,7 @@ int main(int argc, char** argv) {
   std::vector<char> iok(I.size(), 0);      // direction-0 descriptors whose OK outcome was seen (for the dependencies of read-out descriptors)
   std::vector<int> iq;                      // indices of the accepted direction-0 descriptors whose outcome is owed, in order
   bool n_it = false, n_ot = false, n_rst = true, n_l1rst = true, n_icr = true, n_ocr = true;
+  std::vector<int> gfl;      // control operations accepted and not answered
   int xi = 0, gi = 0, p1_q = 0, last_ev = 0, n_cfgv = 0, n_epoch = 0; bool n_x = false, n_g = false, n_fl = false; std::vector<Wq> wq; unsigned long long own_s = 0, own_g = 0;
   std::vector<long> k_lo(L1NP, 0), k_hi(L1NP, 0); std::vector<int> k_m(L1NP, 0);
   for (auto& k : K) if (k.cyc > last_ev) last_ev = k.cyc;
@@ -181,13 +182,15 @@ int main(int argc, char** argv) {
     { int tk = (int)G(t->xs_eg_take, 0, XOW); if (tk > 0) { std::fprintf(lg, "xw %d %d\n", cyc, tk); if (!wq.empty()) { wq[0].sent += tk; if (wq[0].sent >= wq[0].words) wq.erase(wq.begin()); } } }
     if (G(t->xs_k_valid, 0, 1)) std::fprintf(lg, "xk %d %d\n", cyc, (int)G(t->xs_k_id, 0, 8));
     { int n = (int)G(t->xs_ig_count, 0, XIW); for (int x = 0; x < n; x++) { std::fprintf(lg, "xd %d ", cyc); hexw(lg, getw(t->xs_ig_data, x * WBITS, L0WB)); std::fprintf(lg, "\n"); } }
-    if (n_g && G(t->xs_rc_ready, 0, 1)) { std::fprintf(lg, "rc %d %d %d %d %d %d\n", cyc, gi, (int)G(t->xs_rc_err, 0, 1), (int)G(t->xs_rc_code, 0, 4), (int)G(t->xs_rc_state, 0, 2), (int)G(t->xs_rc_gout, 0, L1OWNGW)); gi++; }
+    if (n_g && G(t->xs_rc_ready, 0, 1)) { std::fprintf(lg, "ra %d %d\n", cyc, gi); gfl.push_back(gi); gi++; }      // accepted; answered at xs_rc_rvalid (the same cycle, or two later: clause RC-5)
+    if (G(t->xs_rc_rvalid, 0, 1) && !gfl.empty()) { std::fprintf(lg, "rc %d %d %d %d %d %d\n", cyc, gfl[0], (int)G(t->xs_rc_err, 0, 1), (int)G(t->xs_rc_code, 0, 4), (int)G(t->xs_rc_state, 0, 2), (int)G(t->xs_rc_gout, 0, L1OWNGW)); gfl.erase(gfl.begin()); }
+    if (!G(t->l1_open, 1, 1) || !t->l1_rst_n) gfl.clear();      // an operation of a port that closed is cancelled: no answer (RC-3)
     { unsigned long long s_ = G(t->own_state, 0, L1OWNR * 2), g_ = G(t->own_gen, 0, L1OWNR * L1OWNGW); if (s_ != own_s || g_ != own_g) { own_s = s_; own_g = g_; std::fprintf(lg, "own %d %llx %llx\n", cyc, s_, g_); } }
     // ---- resets, end
     if (rst_left > 0) { rst_left--; if (rst_left == 0 && (rst_who & 1)) { iq.clear(); live_i = live_o = 0; up_q = 0; } if (rst_left == 0 && (rst_who & 2)) wq.clear(); }
     else if (ri < (int)R.size() && cyc + 1 >= R[ri].cyc) { rst_left = R[ri].len; rst_who = R[ri].who; std::fprintf(lg, "reset %d %d %d\n", cyc + 1, R[ri].len, R[ri].who); ri++; }
     else {
-      bool all = di == (int)I.size() && oi == (int)O.size() && ri == (int)R.size() && live_i == 0 && live_o == 0 && !t->dm_busy && !t->do_busy && (int)t->ig_level == 0 && t->lk_up && xi == (int)X.size() && gi == (int)Gs.size() && wq.empty() && cyc > last_ev;
+      bool all = di == (int)I.size() && oi == (int)O.size() && ri == (int)R.size() && live_i == 0 && live_o == 0 && !t->dm_busy && !t->do_busy && (int)t->ig_level == 0 && t->lk_up && xi == (int)X.size() && gi == (int)Gs.size() && gfl.empty() && wq.empty() && cyc > last_ev;
       idle = all ? idle + 1 : 0;
       if (idle >= settle) fin = true;
     }

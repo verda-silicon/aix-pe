@@ -16,13 +16,16 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__), ROOT]
 import gen_params as GP, pe_run as P  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "pe1_5d", "protocol")
+OUT = os.path.join(ROOT, "results", "pe1_5d1", "protocol")      # results/pe1_5d/protocol is the closed record of stage d (review stop 3)
 DEV = GP.load(os.path.join(ROOT, "config", "pe14c_dev.yaml"))["rtl"]
 OWN = dict(L1CFGV=1, L1OWN=1)
-POINTS = {
+BASE = {
     "dev_4_entries_gw2": dict(OWN, L1OWNR=4, L1OWNGW=2),                                                # the closed development point; a small generation width so that it wraps
     "1rw_latency_2_8_entries_bypass": dict(OWN, L1OWNR=8, L1OWNGW=2, L1TP=0, L1RLAT=2, L1NB=4, L1DEPTH=4096, DOBYP=1, DIOQ=4),
 }
+# PE-1.5d.1: every hardware point in the four combinations of the registered interfaces (docs/60 section 18.2); "comb" is the reference of stage d
+MODES = {"comb": {}, "pr": dict(L1OWNPR=1), "rc": dict(L1OWNRC=1), "pr_rc": dict(L1OWNPR=1, L1OWNRC=1)}
+POINTS = {f"{b}__{m}": dict(v, **mv) for b, v in BASE.items() for m, mv in MODES.items()}
 ACQ, SEAL, REL, QRY = 0, 1, 2, 3
 OWNER, STATE, TOKEN, BOUNDS, OVERLAP, BUSY, INUSE = 8, 9, 10, 11, 12, 13, 14
 FREE, WRITING, SEALED, RETIRING = 0, 1, 2, 3
@@ -43,8 +46,11 @@ class Log:
         self.L = [l.split() for l in lines]; self.hw = hw
     def ev(self, k):
         return [l for l in self.L if l[0] == k]
+    def ra(self, i):
+        """the cycle in which control operation i was accepted"""
+        return next(int(l[1]) for l in self.ev("ra") if int(l[2]) == i)
     def rc(self, i):
-        """(cycle, err, code, state, generation) of control operation i"""
+        """(cycle of the answer, err, code, state, generation) of control operation i"""
         r = [l for l in self.ev("rc") if int(l[2]) == i]
         return tuple(int(x) for x in (r[0][1], r[0][3], r[0][4], r[0][5], r[0][6])) if r else None
     def xq(self, i):
@@ -79,6 +85,7 @@ def scenarios(hw):
     lg = NB.bit_length() - 1
     CAP = hw["L1NB"] * hw["L1DEPTH"]
     RW = max(1, (hw["L1OWNR"] - 1).bit_length()); GW = hw["L1OWNGW"]
+    PR, RC = hw.get("L1OWNPR", 0), hw.get("L1OWNRC", 0)      # a request is accepted PR cycles after it is first offered; a control operation is linearized RC cycles after its acceptance
     tok = lambda e, g: e | ((g % (1 << GW)) << RW)
     pre = {a: bytes(((a * 5 + b * 3) & 0xFF) | 1 for b in range(WB)) for a in range(N)}      # all of L0 nonzero before the run
     S = {}
@@ -208,10 +215,10 @@ def scenarios(hw):
     add("seal_busy_and_same_cycle_release", "FD19, FD3; AQ-2, CT-1, CT-3, CT-6",
         "a SEAL while a refill of the arena is outstanding is refused BUSY and accepted after the acknowledgment. A RELEASE presented in the very cycle in which a new refill of the arena is accepted: both are "
         "accepted, the refill counts as outstanding, commits all its words, and the entry is FREE only after it",
-        G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(14, SEAL, 0, gen=0), G_(50, SEAL, 0, gen=0), G_(60, ACQ, 1, 64, 128, 1, 0b01), G_(70, REL, 1, gen=0)],
+        G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(14, SEAL, 0, gen=0), G_(50, SEAL, 0, gen=0), G_(60, ACQ, 1, 64, 128, 1, 0b01), G_(70 + PR - RC, REL, 1, gen=0)],
         X=[Xw(12, 0, 48, tok(0, 0), 2), Xw(70, 64, 40, tok(1, 0), 3)],
         checks=[("SEAL: BUSY while the refill is outstanding, accepted afterwards", lambda L: L.rc(1)[1:3] == (1, BUSY) and L.rc(2)[1] == 0 and L.rc(1)[0] < L.cyc("xk")[0] < L.rc(2)[0]),
-                ("the RELEASE and the refill are accepted in the same cycle", lambda L: L.rc(4)[1] == 0 and L.xq(1)[1] == 0 and L.rc(4)[0] == L.xq(1)[0]),
+                ("the RELEASE takes effect in the very cycle in which the refill is accepted, and both are accepted", lambda L: L.rc(4)[1] == 0 and L.xq(1)[1] == 0 and L.ra(4) + RC == L.xq(1)[0]),
                 ("entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment", lambda L: L.states(1) == [FREE, WRITING, RETIRING, FREE] and L.cyc("own")[-1] > L.cyc("xk")[1]),
                 ("the refill accepted with the RELEASE committed all its words", lambda L: all(L.l1(64 + i) == wdata(3, i, WB) for i in range(40))), no_fault, no_abort])
     # ---- 11
@@ -233,6 +240,36 @@ def scenarios(hw):
                 ("with the right: accepted (writer the PE)", lambda L: L.rc(3)[1] == 0), ("SEAL by a port that is not the writer: OWNER", lambda L: L.rc(4)[1:3] == (1, OWNER)), ("RELEASE with a wrong generation: TOKEN", lambda L: L.rc(5)[1:3] == (1, TOKEN)),
                 ("SEAL and RELEASE of a FREE entry: STATE", lambda L: L.rc(6)[1:3] == (1, STATE) and L.rc(7)[1:3] == (1, STATE)), ("ACQUIRE of an entry in use: INUSE", lambda L: L.rc(8)[1:3] == (1, INUSE)),
                 ("ACQUIRE, SEAL accepted; a second SEAL: STATE", lambda L: L.rc(9)[1] == 0 and L.rc(10)[1] == 0 and L.rc(11)[1:3] == (1, STATE)), ("both released", lambda L: L.rc(12)[1] == 0 and L.rc(13)[1] == 0), no_fault, no_abort])
+    # ---- 13 (PE-1.5d.1, FR1, FR3, FR4)
+    c0 = 40
+    add("release_in_the_cycle_a_request_is_first_offered", "FR1, FR3, FR4; RP-3, CT-3",
+        "a refill is first offered in the very cycle in which the RELEASE of its arena takes effect. Combinational check: the refill is accepted in that cycle and counted (CT-3). Registered check: its verdict is "
+        "computed in that cycle and is stale at once, the refill is NOT accepted on it and is refused STATE; the entry retires without it and is acquired again by ANOTHER writer; a request with the old "
+        "token is then refused",
+        G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(c0 - RC, REL, 0, gen=0), G_(c0 + 30, ACQ, 0, 0, 64, 0, 0b10), G_(c0 + 50, QRY, 0)],
+        X=[Xw(c0, 0, 8, tok(0, 0), 5), Xw(c0 + 40, 0, 8, tok(0, 0), 6)],
+        checks=[("the RELEASE is accepted", lambda L: L.rc(1)[1] == 0),
+                ("the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later", lambda L: L.xq(0) == ((c0 + 3, STATE) if PR else (c0, 0))),      # registered: the entry changes twice (RETIRING, then FREE with nothing outstanding), a verdict is computed after each, the third is valid
+                ("with the registered check nothing of the refill is committed", lambda L: (not PR) or all(L.l1(i) == bytes(WB) for i in range(8))),
+                ("the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)", lambda L: L.rc(2)[1] == 0 and L.rc(2)[4] == 1 and L.xq(1)[1] == OWNER),
+                ("QUERY: WRITING, generation 1", lambda L: L.rc(3)[3:] == (WRITING, 1)), no_fault, no_abort])
+    # ---- 14 (FR7)
+    add("seal_in_the_cycle_a_write_would_be_accepted", "FR7; RC-4, CT-3, OI-11",
+        "a SEAL takes effect in the very cycle in which a write of its arena would be accepted, with no write outstanding. Combinational control: the write is accepted and the SEAL is refused BUSY. Registered "
+        "control: the write is HELD for that cycle, the SEAL succeeds, and the write then meets a SEALED arena and is refused STATE. In both the arena is never SEALED with a write of it accepted",
+        G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(c0 + PR - RC, SEAL, 0, gen=0), G_(c0 + 40, QRY, 0)], X=[Xw(c0, 0, 8, tok(0, 0), 5)],
+        checks=[("the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)", lambda L: (L.rc(1)[1:3], L.xq(0)[1]) == (((0, 0), STATE) if RC else ((1, BUSY), 0))),
+                ("the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed", lambda L: (L.rc(2)[3] == SEALED and all(L.l1(i) == bytes(WB) for i in range(8))) if RC else (L.rc(2)[3] == WRITING and all(L.l1(i) == wdata(5, i, WB) for i in range(8)))),
+                ("with registered control the held write is answered one cycle after the SEAL took effect", lambda L: (not RC) or L.xq(0)[0] == L.ra(1) + RC + 1 + PR), no_fault, no_abort])
+    # ---- 15 (XR5: request-level measurements; the expectations are the contract's numbers RP-5 and RC-5)
+    add("request_and_control_rates", "XR5; RP-5, RC-5",
+        "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
+        G=[G_(8, ACQ, 0, 0, 64, 1, 0b11), G_(20, SEAL, 0, gen=0)] + [G_(60, QRY, 0)] * 4,
+        X=[Xr(30, 0, 1, tok(0, 0))] + [Xr(40, k, 1, tok(0, 0)) for k in range(1, 5)] + [Xr(50, 9, 1, tok(0, 0))] * 4,
+        checks=[("an isolated request is accepted PR cycles after it is first offered", lambda L: L.xq(0) == (30 + PR, 0)),
+                ("back-to-back distinct requests: one every 1 + PR cycles", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(2, 5)] == [1 + PR] * 3),
+                ("back-to-back identical requests: one per cycle after the first", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(6, 9)] == [1] * 3),
+                ("a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle", lambda L: all(L.rc(k)[0] - L.ra(k) == 2 * RC for k in range(6)) and [L.ra(k) - L.ra(k - 1) for k in range(3, 6)] == [1] * 3), no_fault, no_abort])
     return S
 
 
@@ -267,7 +304,7 @@ def build_sv(cfg):
 # Seeded bugs in simulation (docs/61 VD rows; docs/65 section 9): the changed text, and the scenario whose expectations must then fail. The same changes are refuted
 # formally (formal/pe1_5d/checks.py); here they are built into the C++ bench.
 BUGS = [
-    ("seal_revives_retiring", "rtl/l1/l1_own.v", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout", "(wrp[c_x] != gq) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+    ("seal_revives_retiring", "rtl/l1/l1_own.v", "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout", "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
      "result_arena_seal_by_completion", "a completion carrying the seal flag seals a RETIRING region"),
     ("request_accepted_with_a_release_not_counted", "rtl/l1/l1_own.v", "iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n);", "iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n) && !(c_do && c_op == OP_REL && c_x == n);",
      "seal_busy_and_same_cycle_release", "a RELEASE concurrent with a newly authorized request: the request is not counted, the entry is FREE under it"),
@@ -280,17 +317,30 @@ BUGS = [
     ("configuration_survives_the_l1_reset", "rtl/l1/l1_front.v", "l1_cfg #(.AW(AW), .CAPW(CAPW)) u_c (.clk(clk), .rst_n(rst_n),", "l1_cfg #(.AW(AW), .CAPW(CAPW)) u_c (.clk(clk), .rst_n(1'b1),",
      "l1_reset_while_the_pe_survives", "an L1 reset while a token-bearing PE survives: the pending configuration is not cleared, the ports open again without a new one"),
     ("invalid_update_closes_the_port", "rtl/l1/l1_cfg.v", "assign g_fl_req = fl_req || !pv;", "assign g_fl_req = fl_req || !pv || cfg_err;", "invalid_configuration_and_boundaries", "an invalid configuration update affects unrelated transactions"),
-    ("read_state_term_dropped", "rtl/l1/l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (rd_gen[gp*GW +: GW] != gen[rx])", "!r_own ? 4'd8 : (rd_gen[gp*GW +: GW] != gen[rx])", "arena_lifecycle", "permission escalation: a reader reads a WRITING region"),
+    ("read_state_term_dropped", "rtl/l1/l1_own.v", "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])", "!r_own ? 4'd8 : (g != gen[rx])", "arena_lifecycle", "permission escalation: a reader reads a WRITING region"),
     ("generation_not_incremented", "rtl/l1/l1_own.v", "begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end", "begin st[n] <= S_FREE; end", "generation_wraparound", "token reuse alias: the generation is not incremented"),
     ("seal_with_write_outstanding", "rtl/l1/l1_own.v", "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;", "(c_gen != gen[c_x]) ? 4'd10 : 4'd0;", "seal_with_another_writer_outstanding", "release before completion: a seal while a write is outstanding"),
-    ("acquire_without_managing_right", "rtl/l1/l1_own.v", "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : !p_manage[gq] ? 4'd8 : c_ovl", "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : c_ovl", "managing_right_and_control_refusals", "an ACQUIRE accepted from a port without the managing right"),
+    ("acquire_without_managing_right", "rtl/l1/l1_own.v", "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : (!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl", "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : c_ovl", "managing_right_and_control_refusals", "an ACQUIRE accepted from a port without the managing right"),
 ]
 
 
-def bugs(out=OUT):
-    pt = next(iter(POINTS)); hw = dict(DEV, **POINTS[pt]); cfg = P.config_for(hw); S = scenarios(hw)
+# PE-1.5d.1: seeded bugs of the registered interfaces, built at the point with both registered
+BUGS_REG = [
+    ("verdict_not_invalidated", "rtl/l1/l1_own.v", "      if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end", "      if (pw_v[p] && w_same[p]) begin end",
+     "release_in_the_cycle_a_request_is_first_offered", "time of check to time of use: a write verdict survives a change of its entry"),
+    ("verdict_valid_in_the_cycle_of_the_change", "rtl/l1/l1_own.v", "        pw_v[p] <= !({1'b0, wr_ent[p*RW +: RW]} < R && chg[wr_ent[p*RW +: RW]]); end", "        pw_v[p] <= 1'b1; end",
+     "release_in_the_cycle_a_request_is_first_offered", "a verdict computed in the cycle in which its entry changes is kept"),
+    ("seal_hold_removed", "rtl/l1/l1_own.v", "assign wr_hold[gp] = (RC != 0) && x_v && (c_op == OP_SEAL) && (wr_ent[gp*RW +: RW] == c_e);", "assign wr_hold[gp] = 1'b0;",
+     "seal_in_the_cycle_a_write_would_be_accepted", "SEAL pending while a write arrives: the write is not held, so the SEAL succeeds beside an accepted write"),
+    ("answer_one_cycle_early", "rtl/l1/l1_own.v", "assign rc_rvalid[gp] = rs_v[gp]; assign rc_err[gp] = rs_v[gp] && rs_err;", "assign rc_rvalid[gp] = x_v && (x_p == gp); assign rc_err[gp] = rs_v[gp] && rs_err;",
+     "request_and_control_rates", "the answer of a control operation is given in its linearization cycle with the registers of the operation before"),
+]
+
+
+def bugs(out=OUT, pt=None, only=None, name="seeded_bugs.json"):
+    pt = pt or next(iter(POINTS)); hw = dict(DEV, **POINTS[pt]); cfg = P.config_for(hw); S = scenarios(hw)
     rows = []
-    for name, fn, old, new, scen, what in BUGS:
+    for name, fn, old, new, scen, what in (only or BUGS):
         ov = os.path.join(P.BUILD, "ownproto_bugs", name); shutil.rmtree(ov, ignore_errors=True); os.makedirs(ov)
         txt = open(os.path.join(ROOT, fn)).read(); assert txt.count(old) == 1, (name, txt.count(old))
         open(os.path.join(ov, os.path.basename(fn)), "w").write(txt.replace(old, new))
@@ -313,7 +363,7 @@ def bugs(out=OUT):
         rows.append(dict(bug=name, file=fn, old=old, new=new, what=what, directed_scenario=scen, detected_by_the_directed_scenario=(scen in failed) if scen else None, scenarios_that_fail=sorted(failed), expectations_not_met={k: v[:3] for k, v in failed.items()}))
         print(("detected    " if failed else "NOT DETECTED"), name, "| directed:", scen, "->", "fails" if scen in failed else "passes" if scen else "-", "| all failing:", len(failed))
     json.dump(dict(evidence="RTL-SIMULATED (C++ bench): each change is built into rtl/ by an overlay; the expectations of the scenarios are evaluated on its log", point=pt, bugs=len(rows), detected=sum(1 for r in rows if r["scenarios_that_fail"]), rows=rows),
-              open(os.path.join(out, "seeded_bugs.json"), "w"), indent=1)
+              open(os.path.join(out, name), "w"), indent=1)
     return rows
 
 
@@ -374,7 +424,8 @@ def run(points=None, names=None, only_cpp=False, out=OUT, verbose=False):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "bugs":
-        rows = bugs()
+        os.makedirs(OUT, exist_ok=True)
+        rows = bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, name="seeded_bugs_registered.json")
         sys.exit(0 if all(r["scenarios_that_fail"] or r["directed_scenario"] is None for r in rows) and all(r["detected_by_the_directed_scenario"] is not False for r in rows) else 1)
     pts = [a[a.index("--point") + 1]] if "--point" in a else None
     names = [x for i, x in enumerate(a) if not x.startswith("-") and (i == 0 or a[i - 1] != "--point")]

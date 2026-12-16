@@ -1,0 +1,141 @@
+{
+ "evidence": "RTL-SIMULATED (C++ bench): each change is built into rtl/ by an overlay; the expectations of the scenarios are evaluated on its log",
+ "point": "dev_4_entries_gw2__pr_rc",
+ "bugs": 4,
+ "detected": 4,
+ "rows": [
+  {
+   "bug": "verdict_not_invalidated",
+   "file": "rtl/l1/l1_own.v",
+   "old": "      if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end",
+   "new": "      if (pw_v[p] && w_same[p]) begin end",
+   "what": "time of check to time of use: a write verdict survives a change of its entry",
+   "directed_scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "release_in_the_cycle_a_request_is_first_offered",
+    "seal_in_the_cycle_a_write_would_be_accepted"
+   ],
+   "expectations_not_met": {
+    "release_in_the_cycle_a_request_is_first_offered": [
+     "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)"
+    ],
+    "seal_in_the_cycle_a_write_would_be_accepted": [
+     "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "with registered control the held write is answered one cycle after the SEAL took effect"
+    ]
+   }
+  },
+  {
+   "bug": "verdict_valid_in_the_cycle_of_the_change",
+   "file": "rtl/l1/l1_own.v",
+   "old": "        pw_v[p] <= !({1'b0, wr_ent[p*RW +: RW]} < R && chg[wr_ent[p*RW +: RW]]); end",
+   "new": "        pw_v[p] <= 1'b1; end",
+   "what": "a verdict computed in the cycle in which its entry changes is kept",
+   "directed_scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "release_in_the_cycle_a_request_is_first_offered"
+   ],
+   "expectations_not_met": {
+    "release_in_the_cycle_a_request_is_first_offered": [
+     "the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later",
+     "with the registered check nothing of the refill is committed"
+    ]
+   }
+  },
+  {
+   "bug": "seal_hold_removed",
+   "file": "rtl/l1/l1_own.v",
+   "old": "assign wr_hold[gp] = (RC != 0) && x_v && (c_op == OP_SEAL) && (wr_ent[gp*RW +: RW] == c_e);",
+   "new": "assign wr_hold[gp] = 1'b0;",
+   "what": "SEAL pending while a write arrives: the write is not held, so the SEAL succeeds beside an accepted write",
+   "directed_scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "seal_in_the_cycle_a_write_would_be_accepted"
+   ],
+   "expectations_not_met": {
+    "seal_in_the_cycle_a_write_would_be_accepted": [
+     "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "with registered control the held write is answered one cycle after the SEAL took effect"
+    ]
+   }
+  },
+  {
+   "bug": "answer_one_cycle_early",
+   "file": "rtl/l1/l1_own.v",
+   "old": "assign rc_rvalid[gp] = rs_v[gp]; assign rc_err[gp] = rs_v[gp] && rs_err;",
+   "new": "assign rc_rvalid[gp] = x_v && (x_p == gp); assign rc_err[gp] = rs_v[gp] && rs_err;",
+   "what": "the answer of a control operation is given in its linearization cycle with the registers of the operation before",
+   "directed_scenario": "request_and_control_rates",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "arena_lifecycle",
+    "generation_wraparound",
+    "invalid_configuration_and_boundaries",
+    "l1_reset_while_the_pe_survives",
+    "manager_flush_with_the_pe_writing",
+    "managing_right_and_control_refusals",
+    "pe_reset_with_regions",
+    "release_in_the_cycle_a_request_is_first_offered",
+    "release_with_a_write_outstanding_and_reuse",
+    "request_and_control_rates",
+    "result_arena_seal_by_completion",
+    "seal_busy_and_same_cycle_release",
+    "seal_in_the_cycle_a_write_would_be_accepted",
+    "seal_with_another_writer_outstanding"
+   ],
+   "expectations_not_met": {
+    "arena_lifecycle": [
+     "QUERY: FREE, generation 1"
+    ],
+    "result_arena_seal_by_completion": [
+     "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)"
+    ],
+    "seal_with_another_writer_outstanding": [
+     "outcomes: OK not sealed; OK; OK sealed"
+    ],
+    "release_with_a_write_outstanding_and_reuse": [
+     "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "after the retirement both are accepted; entry 0 has generation 1"
+    ],
+    "manager_flush_with_the_pe_writing": [
+     "the read-out ends OK; its seal is refused (the arena was retiring)"
+    ],
+    "invalid_configuration_and_boundaries": [
+     "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1"
+    ],
+    "l1_reset_while_the_pe_survives": [
+     "the ACQUIRE after the reset returns generation 0"
+    ],
+    "generation_wraparound": [
+     "four generations 0 .. 3, then 0 again"
+    ],
+    "seal_busy_and_same_cycle_release": [
+     "SEAL: BUSY while the refill is outstanding, accepted afterwards"
+    ],
+    "pe_reset_with_regions": [
+     "the entry is still WRITING, generation 0, after the PE's reset"
+    ],
+    "managing_right_and_control_refusals": [
+     "without the managing right: OWNER",
+     "an empty range and a range beyond the capacity: RANGE",
+     "SEAL by a port that is not the writer: OWNER"
+    ],
+    "release_in_the_cycle_a_request_is_first_offered": [
+     "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "QUERY: WRITING, generation 1"
+    ],
+    "seal_in_the_cycle_a_write_would_be_accepted": [
+     "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed"
+    ],
+    "request_and_control_rates": [
+     "a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle"
+    ]
+   }
+  }
+ ]
+}

@@ -16,7 +16,8 @@
 //   O3   AQ-3: an outcome says `sealed` only with status OK
 //   O4   the sticky fault flags of the ownership logic stay clear (count overflow, guard mismatch)
 // Bounded: the claims hold for the first DEPTH cycles from reset of this small configuration (2 table entries, generation width 2, one port).
-module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, parameter RLAT = 1, parameter CQ = 2, parameter NE = 4) (input wire clk);
+module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter PRM = 0, parameter RCM = 0,      // PRM, RCM: the registered permission check and control operations (PE-1.5d.1)
+                      parameter TP = 1, parameter RLAT = 1, parameter CQ = 2, parameter NE = 4) (input wire clk);
   // the L0 side and the engine
   localparam NB0 = 2, D0 = 4, AWD = 3, NLO = 2, ORW = 4, NO = 2, TG0 = 2, DQ = 1, LW = 4, IDW = 2, WB = 1, LBW = 1, OW = 2;
   // the L1
@@ -35,6 +36,12 @@ module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, 
   // ---- link, transaction guard, engine
   wire f_fl_req, f_wq_valid, f_rq_valid, cfg_ok, cfg_err, a_wq_err, a_rq_err, st_ovf, x_valid, c_sealed, og_rc_valid, o_await; wire [AW:0] f_wlo, f_whi, a_wlo, a_whi; wire [3:0] a_wq_code, a_rq_code, rc_code; wire [IDW-1:0] x_id;
   wire [TKW-1:0] h_tok; wire [ORW_-1:0] og_rc_ent; wire [OG-1:0] og_rc_gen, rc_gout; wire rc_ready, rc_err; wire [1:0] rc_state; wire [OR*2-1:0] own_state; wire [OR*OG-1:0] own_gen; wire [ORW_:0] own_used;
+  wire cw_ready, rc_rvalid_;                                                         // the write request's ready as the PE sees it (the front's); an answer of the control channel
+  // one control channel for the guard's seal and the free manager (one port here). With registered operations the answers come two cycles after the acceptances: the
+  // harness keeps the two issuers apart (an operation of one is not offered while one of the other is in flight), so that each answer has one addressee
+  reg [1:0] og_fl, m_fl; initial begin og_fl = 2'b00; m_fl = 2'b00; end
+  wire og_go = og_rc_valid && (RCM == 0 || m_fl == 2'b00); wire m_go = m_valid && !og_rc_valid && (RCM == 0 || og_fl == 2'b00);
+  always @(posedge clk) begin og_fl <= {og_fl[0], og_go && rc_ready}; m_fl <= {m_fl[0], m_go && rc_ready}; end
   wire den = a_wq_err && a_wq_code[3];                                               // the refusal of this cycle is for ownership
   wire fl_req, fl_done, link_up, lkab, lrst_n, st_lkerr; wire [7:0] o_aborts;
   wire g_ready, g_err, e_tv, e_tr, e_te, d_valid, c_valid, st_mismatch; wire [2:0] g_code; wire [IDW-1:0] d_id, c_id, sr_id; wire [1:0] c_status; wire [2:0] o_out;
@@ -46,24 +53,24 @@ module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, 
   initial pv = {NLO{1'b0}};
   always @(posedge clk) begin pv <= rq_grant; pt <= rq_tag; pa <= rq_addr; end
   always @* for (l = 0; l < NLO; l = l + 1) rs_data[l*8 +: 8] = rom[pa[l*AWD +: AWD]*8 +: 8];
-  dma_link u_lk (.clk(clk), .rst_n(rst_pe), .fl_done(fl_done), .lk_err(h_valid && wq_ready && a_wq_err && !den), .fl_req(fl_req), .link_up(link_up), .lkab(lkab), .lrst_n(lrst_n), .st_lkerr(st_lkerr), .o_aborts(o_aborts));
+  dma_link u_lk (.clk(clk), .rst_n(rst_pe), .fl_done(fl_done), .lk_err(h_valid && cw_ready && a_wq_err && !den), .fl_req(fl_req), .link_up(link_up), .lkab(lkab), .lrst_n(lrst_n), .st_lkerr(st_lkerr), .o_aborts(o_aborts));
   l0_dma_out_guard_b #(.NB(NB0), .WB(WB), .DEPTH(D0), .AWD(AWD), .LW(LW), .MASKG(1), .IDW(IDW), .WAW(AW), .NT(DQ + CQ + 1), .RW(ORW_), .GW(OG)) u_og (.clk(clk), .rst_n(rst_pe), .link_up(link_up), .lkab(lkab), .cfg_wlo(a_wlo), .cfg_whi(a_whi),
     .g_valid(g_valid), .g_ready(g_ready), .g_err(g_err), .g_code(g_code), .g_base(g_base), .g_words(g_words), .g_last(g_last), .g_glg(g_glg), .g_g0(g_g0), .g_l1(g_l1), .g_id(g_id), .g_tok(g_tok), .g_seal(g_seal),
     .t_valid(e_tv), .t_ready(e_tr), .t_err(e_te), .d_valid(d_valid), .d_id(d_id), .x_valid(x_valid), .x_id(x_id), .c_valid(c_valid), .c_ready(c_ready), .c_id(c_id), .c_status(c_status), .c_sealed(c_sealed),
-    .rc_valid(og_rc_valid), .rc_ready(rc_ready && og_rc_valid), .rc_err(rc_err), .rc_ent(og_rc_ent), .rc_gen(og_rc_gen), .o_out(o_out), .st_mismatch(st_mismatch));
+    .rc_valid(og_rc_valid), .rc_ready(rc_ready && og_go), .rc_rvalid(rc_rvalid_ && (RCM == 0 ? og_go : og_fl[1])), .rc_err(rc_err), .rc_ent(og_rc_ent), .rc_gen(og_rc_gen), .o_out(o_out), .st_mismatch(st_mismatch));
   l0_dma_out_b #(.NB(NB0), .WB(WB), .DEPTH(D0), .AWD(AWD), .NLO(NLO), .ISS(0), .ORW(ORW), .EGQ(0), .NO(NO), .TGW(TG0), .DQ(DQ), .CQ(CQ), .LW(LW), .L1AW(32), .IDW(IDW), .EPW(2), .TKW(TKW), .BYP(BYP)) u_e (.clk(clk), .rst_n(lrst_n), .cfg_epoch(p_epoch),
     .t_valid(e_tv), .t_ready(e_tr), .t_err(e_te), .t_base(g_base), .t_words(g_words), .t_last(g_last), .t_glg(g_glg), .t_g0(g_g0), .t_l1(g_l1), .t_id(g_id), .t_tok(g_tok),
     .rq_valid(rq_valid), .rq_addr(rq_addr), .rq_tag(rq_tag), .rq_grant(rq_grant), .rs_valid(pv), .rs_tag(pt), .rs_data(rs_data),
-    .h_valid(h_valid), .h_ready(wq_ready), .h_addr(h_addr), .h_words(h_words), .h_last(h_last), .h_id(h_id), .h_epoch(h_epoch), .h_tok(h_tok), .h_ref(a_wq_err), .h_den(den), .x_valid(x_valid), .x_id(x_id),
+    .h_valid(h_valid), .h_ready(cw_ready), .h_addr(h_addr), .h_words(h_words), .h_last(h_last), .h_id(h_id), .h_epoch(h_epoch), .h_tok(h_tok), .h_ref(a_wq_err), .h_den(den), .x_valid(x_valid), .x_id(x_id),
     .e_count(e_count), .e_data(e_data), .e_take(eg_take),
     .k_valid(k_valid), .k_id(k_id[IDW-1:0]), .k_epoch(k_epoch), .d_valid(d_valid), .d_id(d_id), .sr_valid(sr_valid), .sr_id(sr_id), .busy(busy), .o_occ(o_occ), .o_resv(o_resv), .o_cwait(o_cwait), .o_drop(o_drop), .o_kerr(o_kerr), .o_eglevel(o_egl), .o_await(o_await));
   // ---- the front of the L1's port: validated configuration and the region table. The control channel: the transaction guard's seal, else the free manager
-  l1_front #(.NP(1), .WB(WB), .AW(AW), .CAPW(NB * DEPTH), .RQ(RQ), .WQ(WQ), .NI(NI), .CFGV(1), .OWN(1), .R(OR), .GW(OG)) u_f (.clk(clk), .rst_n(rst_l1),
+  l1_front #(.NP(1), .WB(WB), .AW(AW), .CAPW(NB * DEPTH), .RQ(RQ), .WQ(WQ), .NI(NI), .CFGV(1), .OWN(1), .R(OR), .GW(OG), .PR(PRM), .RC(RCM)) u_f (.rq_ready(), .wq_ready(cw_ready), .rc_rvalid(rc_rvalid_),.clk(clk), .rst_n(rst_l1),
     .cfg_valid(cfg_valid), .cfg_wlo(cfg_wlo), .cfg_whi(cfg_whi), .cfg_manage(cfg_manage), .cfg_ok(cfg_ok), .cfg_err(cfg_err), .fl_req(fl_req), .i_fl_req(f_fl_req), .i_cfg_wlo(f_wlo), .i_cfg_whi(f_whi), .a_wlo(a_wlo), .a_whi(a_whi),
     .rq_valid(1'b0), .rq_addr(32'd0), .rq_words(16'd0), .rq_tok({TKW{1'b0}}), .rq_err(a_rq_err), .rq_code(a_rq_code), .wq_valid(h_valid), .wq_addr(h_addr), .wq_words({{(16-LW){1'b0}}, h_words}), .wq_tok(h_tok), .wq_err(a_wq_err), .wq_code(a_wq_code),
     .i_rq_valid(f_rq_valid), .i_rq_ready(rq_ready), .i_rq_err(rq_err), .i_rq_code(rq_code), .i_wq_valid(f_wq_valid), .i_wq_ready(wq_ready), .i_wq_err(wq_err), .i_wq_code(wq_code),
     .o_open(o_open), .fl_done(fl_done), .k_valid(k_valid), .ig_count(ig_count), .ig_take(1'b0),
-    .rc_valid(og_rc_valid || m_valid), .rc_ready(rc_ready), .rc_op(og_rc_valid ? 2'd1 : m_op), .rc_ent(og_rc_valid ? og_rc_ent : m_ent), .rc_lo(m_lo), .rc_hi(m_hi), .rc_wr(m_wr), .rc_rdm(m_rdm), .rc_gen(og_rc_valid ? og_rc_gen : m_gen),
+    .rc_valid(og_go || m_go), .rc_ready(rc_ready), .rc_op(og_go ? 2'd1 : m_op), .rc_ent(og_go ? og_rc_ent : m_ent), .rc_lo(m_lo), .rc_hi(m_hi), .rc_wr(m_wr), .rc_rdm(m_rdm), .rc_gen(og_go ? og_rc_gen : m_gen),
     .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(own_state), .o_gen(own_gen), .o_used(own_used), .st_ovf(st_ovf));
   // ---- the L1, port 0
   wire rq_ready, rq_err, o_open, st_illegal; wire [IW-1:0] ig_count; wire [NI*8-1:0] ig_data; wire [7:0] o_rout, o_wout; wire [TGW:0] o_rocc, o_rinfl; wire [FPW:0] o_wfifo; wire o_rwwin, o_rwarb, o_rwlink, o_wwarb, es_fifo, es_nohdr;
@@ -88,7 +95,7 @@ module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, 
   reg [NE-1:0] ev_v, ev_w, ev_d; reg [NE*8-1:0] ev_x; reg [NE*8-1:0] ev_s;              // valid, written, dead (aborted); the expected word; the descriptor's number
   reg [7:0] nacc, ndone, nsr; reg pclosed; reg [2:0] abq;      // nacc: descriptors AUTHORIZED
   reg pd_v, pd_c; reg [7:0] pd_x; reg [7:0] nxd, ncd;                                 // the admitted descriptor whose request is not answered yet (the engine queues one); refusals for ownership, DENIED outcomes
-  wire h_fire = h_valid && wq_ready; wire h_acc = h_fire && !a_wq_err;                // the request is answered; AUTHORIZED
+  wire h_fire = h_valid && cw_ready; wire h_acc = h_fire && !a_wq_err;                // the request is answered; AUTHORIZED
   integer i, j; reg [NE-1:0] nv, nw, nd; reg [NE*8-1:0] nx, ns; reg hit; reg [7:0] wdat; reg wmsk; reg found; reg [7:0] na, ndn;
   reg wr_ok, done_ok, mem_ok, later;
   // the bank write to `fa` of this cycle, if any (one bank, so at most one)
@@ -135,7 +142,7 @@ module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, 
       assume (!(cov && ev_v[NE-2]));                                                   // the harness holds NE covering descriptors; the bound does not need more
       // ---- X1, X2, X3: what one block assumes of its neighbour, asserted at the boundary
       assert (!(e_tv && e_tr && e_te));                                                // X1
-      assert (!(h_valid && wq_ready && a_wq_err && !den));                             // X2: never refused for a reason of docs/39
+      assert (!(h_valid && cw_ready && a_wq_err && !den));                             // X2: never refused for a reason of docs/39
       // ---- O1 to O4
       if (abq == 3'b000 && nacc == ndone) assert (rq_valid == {NLO{1'b0}} && !sr_valid);  // O1: nothing is read and nothing released without an authorized descriptor
       assert (nsr <= nacc);                                                            //     source releases never exceed authorizations
@@ -172,9 +179,9 @@ module own_path_fv #(parameter RESETS = 0, parameter BYP = 0, parameter TP = 1, 
       cover (c_valid && c_ready && c_status == 2'd3);                                  // ... and its outcome DENIED reaches the issuer
       cover (c_valid && c_ready && c_status == 2'd3 && nacc != 8'd0);                  // ... after another descriptor was authorized on the same link (FD10)
       cover (c_valid && c_ready && c_sealed);                                          // a seal by completion
-      cover (og_rc_valid && rc_ready && rc_err);                                       // the seal by completion refused (the region released meanwhile, or another write outstanding)
+      cover (rc_rvalid_ && (RCM == 0 ? og_go : og_fl[1]) && rc_err);                                       // the seal by completion refused (the region released meanwhile, or another write outstanding)
       cover (d_valid && own_state[fa[0] ? 3 : 1] && own_state[fa[0] ? 2 : 0]);         // a descriptor completes while an entry is RETIRING (released with it outstanding: PM-6)
-      cover (sr_valid && h_valid && !wq_ready);                                        // a source released while the NEXT descriptor still waits for its authorization
+      cover (sr_valid && h_valid && !cw_ready);                                        // a source released while the NEXT descriptor still waits for its authorization
     end
   end
   // covers that exist only with resets (an abort caused by a reset of the L1 is raised IN the L1's reset cycle, so these are not restricted to cycles outside that reset)

@@ -204,8 +204,8 @@ struct Bench {
   // ---- PE-1.5d: region ownership (docs/60). The system side (port 1) is the manager: it acquires an arena generation before its first write, seals its own refills,
   // and releases a generation when its last reader is done. A result arena is sealed by the PE's last read-out of the generation (the seal flag). Software keeps the
   // tokens: the generation an ACQUIRE reports. An ACQUIRE refused INUSE or OVERLAP (the entry is still retiring) is tried again; every other refusal is an error.
-  struct RG { int entry = 0, lo = 0, hi = 0, writer = 0, rdm = 0, after = -1; vector<int> wops, rdma, rops, egs; int st = 0, gen = 0, want = -1, acq = -1, sealed = -1, rel_want = -1, rel = -1; };      // st: 0 not acquired, 1 WRITING, 2 SEALED, 3 released
-  vector<RG> rgs; bool own_on = false; int oc_n = 0;
+  struct RG { int entry = 0, lo = 0, hi = 0, writer = 0, rdm = 0, after = -1; vector<int> wops, rdma, rops, egs; int st = 0, gen = 0, want = -1, acq = -1, sealed = -1, rel_want = -1, rel = -1; bool busy = false; };      // st: 0 not acquired, 1 WRITING, 2 SEALED, 3 released
+  vector<RG> rgs; bool own_on = false; int oc_n = 0; std::deque<std::pair<int, int>> rc_fl;      // rc_fl: the control operations accepted and not answered (operation, region), in order
   ll own_ops = 0, own_acq_retry = 0, own_seal_retry = 0, own_ctl_wait = 0, own_w_refill = 0, own_w_drain = 0, own_w_dma = 0, own_w_readout = 0, own_acq_lat = 0, own_rel_lat = 0, own_used_max = 0, own_seal_pe = 0, own_await = 0, own_retire_cyc = 0;
   int tok(int g) const { return (g < 0) ? 0 : (rgs[g].entry | (rgs[g].gen << OWRW)); }
   bool own_st(int g, int st) const { return !own_on || g < 0 || rgs[g].st == st; }
@@ -738,10 +738,14 @@ void Bench::own_step() {
   for (int n = 0; n < L1OWNR; n++) if (G(t->own_state, n * 2, 2) == 3) own_retire_cyc++;
   own_await += t->do_await;
   if (t->own_ovf || t->og_mismatch) err("cycle %d: a sticky fault of the ownership logic (count overflow %d, guard mismatch %d)", cyc, (int)t->own_ovf, (int)t->og_mismatch);
-  if (cur.rc_valid && !G(t->xs_rc_ready, 0, 1)) { nx.rc_valid = true; nx.rc_op = cur.rc_op; nx.rc_ent = cur.rc_ent; nx.rc_lo = cur.rc_lo; nx.rc_hi = cur.rc_hi; nx.rc_wr = cur.rc_wr; nx.rc_rdm = cur.rc_rdm; nx.rc_gen = cur.rc_gen; nx.rc_rg = cur.rc_rg; own_ctl_wait++; return; }
-  if (cur.rc_valid) {
-    RG& r = rgs[cur.rc_rg]; int code = (int)G(t->xs_rc_code, 0, 4); bool e = G(t->xs_rc_err, 0, 1);
+  bool held = cur.rc_valid && !G(t->xs_rc_ready, 0, 1);
+  if (cur.rc_valid && !held) { rc_fl.push_back({cur.rc_op, cur.rc_rg}); rgs[cur.rc_rg].busy = true; }      // accepted: its answer comes with xs_rc_rvalid (this cycle, or two later with registered operations)
+  if (G(t->xs_rc_rvalid, 0, 1)) {
+    if (rc_fl.empty()) { err("cycle %d: an answer on the control channel that no operation expects", cyc); return; }
+    int op_ = rc_fl.front().first; RG& r = rgs[rc_fl.front().second]; rc_fl.pop_front(); r.busy = false;
+    int code = (int)G(t->xs_rc_code, 0, 4); bool e = G(t->xs_rc_err, 0, 1);
     own_ops++;
+    struct { int rc_op; } cur_ = {op_}; auto& cur = cur_;      // (the answered operation; the names below are those of the combinational case)
     if (cur.rc_op == 0) {
       if (!e) { r.st = 1; r.gen = (int)G(t->xs_rc_gout, 0, L1OWNGW); r.acq = cyc; own_acq_lat += cyc - r.want; }
       else if (code == 12 || code == 14) own_acq_retry++;
@@ -752,14 +756,15 @@ void Bench::own_step() {
       if (!e) { r.st = 3; r.rel = cyc; own_rel_lat += cyc - r.rel_want; } else err("cycle %d: RELEASE of entry %d refused with code %d", cyc, r.entry, code);
     }
   }
+  if (held) { nx.rc_valid = true; nx.rc_op = cur.rc_op; nx.rc_ent = cur.rc_ent; nx.rc_lo = cur.rc_lo; nx.rc_hi = cur.rc_hi; nx.rc_wr = cur.rc_wr; nx.rc_rdm = cur.rc_rdm; nx.rc_gen = cur.rc_gen; nx.rc_rg = cur.rc_rg; own_ctl_wait++; return; }
   if (!G(t->l1_open, 1, 1)) return;
-  // the next operation: a release first (it frees an entry), then a seal (it lets a reader start), then an acquisition
+  // the next operation (never a second one for a region whose operation is not answered yet): a release first (it frees an entry), then a seal (it lets a reader start), then an acquisition
   for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
-    if (r.st == 2 && rg_readers_done(r)) { if (r.rel_want < 0) r.rel_want = cyc; nx.rc_valid = true; nx.rc_op = 2; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
+    if (!r.busy && r.st == 2 && rg_readers_done(r)) { if (r.rel_want < 0) r.rel_want = cyc; nx.rc_valid = true; nx.rc_op = 2; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
   for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
-    if (r.st == 1 && r.writer != 0 && rg_written(r)) { nx.rc_valid = true; nx.rc_op = 1; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
+    if (!r.busy && r.st == 1 && r.writer != 0 && rg_written(r)) { nx.rc_valid = true; nx.rc_op = 1; nx.rc_ent = r.entry; nx.rc_gen = r.gen; nx.rc_rg = (int)g; return; } }
   for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g];
-    if (r.st == 0 && (r.after < 0 || rgs[r.after].st == 3)) { if (r.want < 0) r.want = cyc; nx.rc_valid = true; nx.rc_op = 0; nx.rc_ent = r.entry; nx.rc_lo = r.lo; nx.rc_hi = r.hi; nx.rc_wr = r.writer; nx.rc_rdm = r.rdm; nx.rc_gen = 0; nx.rc_rg = (int)g; return; } }
+    if (!r.busy && r.st == 0 && (r.after < 0 || rgs[r.after].st == 3)) { if (r.want < 0) r.want = cyc; nx.rc_valid = true; nx.rc_op = 0; nx.rc_ent = r.entry; nx.rc_lo = r.lo; nx.rc_hi = r.hi; nx.rc_wr = r.writer; nx.rc_rdm = r.rdm; nx.rc_gen = 0; nx.rc_rg = (int)g; return; } }
 }
 
 void Bench::bd_finish() {
@@ -1543,7 +1548,7 @@ void Bench::load(const Json& w, const Opts& o) {
     {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
     {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
     {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"L1ORG", L1ORG}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ},
-    {"L1CFGV", L1CFGV}, {"L1OWN", L1OWN}, {"L1OWNR", L1OWNR}, {"L1OWNGW", L1OWNGW}, {"DOBYP", DOBYP}};      // PE-1.5d: optional; a workload that does not name them wants the defaults
+    {"L1CFGV", L1CFGV}, {"L1OWN", L1OWN}, {"L1OWNR", L1OWNR}, {"L1OWNGW", L1OWNGW}, {"DOBYP", DOBYP}, {"L1OWNPR", L1OWNPR}, {"L1OWNRC", L1OWNRC}};      // PE-1.5d: optional; a workload that does not name them wants the defaults
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};

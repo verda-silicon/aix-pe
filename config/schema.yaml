@@ -82,6 +82,8 @@ rtl_pe1_5d:
   L1OWN:    {type: int, choices: [0, 1], default: 0, doc: "1: region ownership (docs/60): tokens, region control channels, DENIED; the read-out engine and guard are the variants B (needs L1CV = 2, DMAC = 1)"}
   L1OWNR:   {type: int, min: 1, max: 64, default: 8, doc: "entries of the region table (an entry is an arena); 8 is the working value of stage d, not a decision"}
   L1OWNGW:  {type: int, min: 1, max: 8, default: 4, doc: "generation width of a token; 4 is the working value of stage d, not a decision"}
+  L1OWNPR:  {type: int, choices: [0, 1], default: 0, doc: "PE-1.5d.1: 1 registered permission check (docs/60 clauses RP-1 to RP-5); needs L1OWN = 1"}
+  L1OWNRC:  {type: int, choices: [0, 1], default: 0, doc: "PE-1.5d.1: 1 registered control operations (docs/60 clauses RC-1 to RC-7); needs L1OWN = 1"}
   DOBYP:    {type: int, choices: [0, 1], default: 0, doc: "variant B read-out engine: 1 a descriptor authorized while the read stage is free starts in that cycle"}
 architecture:
   target_clock_ghz:        {type: number}

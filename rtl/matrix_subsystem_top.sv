@@ -61,6 +61,7 @@ module matrix_subsystem_top #(
   parameter L1OWN = 0,                     // 1: region ownership (rtl/l1/l1_own.v, rtl/l1/l1_front.v): tokens on every request, region control channels, DENIED; needs DMAC = 1; the read-out
                                            // engine and its guard are then the variants B (rtl/dma/l0_dma_out_b.v, rtl/dma/l0_dma_out_guard_b.v)
   parameter L1OWNR = 8, parameter L1OWNGW = 4,      // entries of the region table; generation width
+  parameter L1OWNPR = 0, parameter L1OWNRC = 0,     // PE-1.5d.1 (docs/60 section 18.2): registered permission check; registered control operations (both 0: the combinational reference)
   parameter DOBYP = 0,                     // variant B engine: 1 a descriptor authorized while the read stage is free starts in that cycle
   // derived (do not override)
   parameter LD = (KMAX > C) ? KMAX : C,
@@ -180,6 +181,7 @@ module matrix_subsystem_top #(
   , input wire [L1XP*OWTK-1:0] xs_rq_tok, input wire [L1XP*OWTK-1:0] xs_wq_tok, output wire [L1XP*4-1:0] xs_rq_code4, output wire [L1XP*4-1:0] xs_wq_code4
   , input wire [L1XP-1:0] xs_rc_valid, output wire [L1XP-1:0] xs_rc_ready, input wire [L1XP*2-1:0] xs_rc_op, input wire [L1XP*OWRW-1:0] xs_rc_ent, input wire [L1XP*(L1AWX+1)-1:0] xs_rc_lo,
     input wire [L1XP*(L1AWX+1)-1:0] xs_rc_hi, input wire [L1XP*OWPW-1:0] xs_rc_wr, input wire [L1XP*L1NP-1:0] xs_rc_rdm, input wire [L1XP*L1OWNGW-1:0] xs_rc_gen
+  , output wire [L1XP-1:0] xs_rc_rvalid      // the answer of a control operation of the ports 1 .. (with L1OWNRC = 0: its acceptance)
   , output wire [L1XP-1:0] xs_rc_err, output wire [L1XP*4-1:0] xs_rc_code, output wire [L1XP*2-1:0] xs_rc_state, output wire [L1XP*L1OWNGW-1:0] xs_rc_gout
   , output wire [L1OWNR*2-1:0] own_state, output wire [L1OWNR*L1OWNGW-1:0] own_gen, output wire [OWRW:0] own_used, output wire own_ovf, output wire og_mismatch, output wire do_await
 `ifdef PE_PROTOCOL_MONITORS
@@ -223,7 +225,7 @@ module matrix_subsystem_top #(
   wire di_rq_valid, di_lk_err, pe_fl_req, lk_lrst_n; wire [31:0] di_rq_addr; wire [15:0] di_rq_words; wire [DOLB-1:0] di_rq_last;
   wire p0_rq_ready, p0_rq_err, p0_wq_err, p0_fl_done; wire [1:0] p0_epoch;      // from port 0 of the L1
   // ---- PE-1.5d: port 0's refusals for ownership, its active window (what the PE's controllers validate against), its tokens and its region control channel
-  wire p0_rq_den, p0_wq_den; wire [L1AWX:0] p0_alo, p0_ahi; wire [OWTK-1:0] di_rq_tok, oh_tok; wire og_rc_valid, og_rc_ready, og_rc_err; wire [OWRW-1:0] og_rc_ent; wire [L1OWNGW-1:0] og_rc_gen;
+  wire p0_rq_den, p0_wq_den; wire [L1AWX:0] p0_alo, p0_ahi; wire [OWTK-1:0] di_rq_tok, oh_tok; wire og_rc_valid, og_rc_ready, og_rc_err, og_rc_rvalid; wire [OWRW-1:0] og_rc_ent; wire [L1OWNGW-1:0] og_rc_gen;
   wire [L1XP-1:0] s_fl_req; wire [L1XP*2-1:0] s_epoch_o;                         // ports 1 and above: the flush request as driven; the ports' epochs
   wire l1r_n = (L1CV == 2) ? l1_rst_n : rst_n;                                  // the L1's reset
   wire dl_rst_n = (DMAC != 0) ? lk_lrst_n : rst_n;                              // reset of the read-out engine and of the ingress buffer: with version 3 also low in the cycle after a link abort
@@ -245,15 +247,16 @@ module matrix_subsystem_top #(
       wire [L1NP-1:0] a_fl_req, a_fl_done, a_rq_err, a_wq_err; wire [L1NP*2-1:0] a_epoch; wire [L1NP*3-1:0] a_rq_code, a_wq_code;
       // PE-1.5d: between the clients (a_*) and the L1 (f_*: what its guards get; g_*: what they answer) the front rtl/l1/l1_front.v, if configured
       wire [L1NP-1:0] f_rq_valid, f_wq_valid, f_fl_req, g_rq_err, g_wq_err; wire [L1NP*3-1:0] g_rq_code, g_wq_code; wire [L1NP*(L1AWX+1)-1:0] f_wlo, f_whi, f_alo, f_ahi;
+      wire [L1NP-1:0] c_rq_ready, c_wq_ready, a_rc_rvalid;      // the clients' ready (the front's when it is there) and the answers of the control channel
       wire [L1NP*4-1:0] a_rq_code4, a_wq_code4, a_rc_code; wire [L1NP*OWTK-1:0] a_rq_tok, a_wq_tok; wire [L1NP-1:0] a_rc_valid, a_rc_ready, a_rc_err; wire [L1NP*2-1:0] a_rc_op, a_rc_state;
       wire [L1NP*OWRW-1:0] a_rc_ent; wire [L1NP*(L1AWX+1)-1:0] a_rc_lo, a_rc_hi; wire [L1NP*OWPW-1:0] a_rc_wr; wire [L1NP*L1NP-1:0] a_rc_rdm; wire [L1NP*L1OWNGW-1:0] a_rc_gen, a_rc_gout;
       assign a_rq_tok[0 +: OWTK] = di_rq_tok; assign a_wq_tok[0 +: OWTK] = oh_tok;
       assign a_rc_valid[0] = og_rc_valid; assign a_rc_op[1:0] = 2'd1; assign a_rc_ent[0 +: OWRW] = og_rc_ent; assign a_rc_lo[0 +: L1AWX+1] = '0; assign a_rc_hi[0 +: L1AWX+1] = '0; assign a_rc_wr[0 +: OWPW] = '0;
-      assign a_rc_rdm[0 +: L1NP] = '0; assign a_rc_gen[0 +: L1OWNGW] = og_rc_gen; assign og_rc_ready = a_rc_ready[0]; assign og_rc_err = a_rc_err[0];
+      assign a_rc_rdm[0 +: L1NP] = '0; assign a_rc_gen[0 +: L1OWNGW] = og_rc_gen; assign og_rc_ready = a_rc_ready[0]; assign og_rc_err = a_rc_err[0]; assign og_rc_rvalid = a_rc_rvalid[0];
       assign p0_rq_den = a_rq_err[0] && a_rq_code4[3]; assign p0_wq_den = a_wq_err[0] && a_wq_code4[3]; assign p0_alo = f_alo[L1AWX:0]; assign p0_ahi = f_ahi[L1AWX:0];
       if (L1OWN != 0 || L1CFGV != 0) begin : g_front
         if (L1CV != 2 || (L1OWN != 0 && DMAC == 0)) begin : g_illegal_o PE_ILLEGAL_PARAMETERS_L1OWN_L1CFGV_need_L1CV_2_and_L1OWN_needs_DMAC u(); end
-        l1_front #(.NP(L1NP), .WB(L0WB), .AW(L1AWX), .CAPW(L1NB * L1DEPTH), .RQ(L1RQ), .WQ(L1WQ), .NI(INGNI), .CFGV(L1CFGV), .OWN(L1OWN), .R(L1OWNR), .GW(L1OWNGW)) u_f (.clk(clk), .rst_n(l1r_n),
+        l1_front #(.NP(L1NP), .WB(L0WB), .AW(L1AWX), .CAPW(L1NB * L1DEPTH), .RQ(L1RQ), .WQ(L1WQ), .NI(INGNI), .CFGV(L1CFGV), .OWN(L1OWN), .R(L1OWNR), .GW(L1OWNGW), .PR(L1OWNPR), .RC(L1OWNRC)) u_f (.rq_ready(c_rq_ready), .wq_ready(c_wq_ready), .rc_rvalid(a_rc_rvalid),.clk(clk), .rst_n(l1r_n),
           .cfg_valid(cfg_l1v), .cfg_wlo(cfg_l1wlo), .cfg_whi(cfg_l1whi), .cfg_manage(cfg_l1m), .cfg_ok(cfg_l1ok), .cfg_err(cfg_l1err), .fl_req(a_fl_req), .i_fl_req(f_fl_req), .i_cfg_wlo(f_wlo), .i_cfg_whi(f_whi),
           .a_wlo(f_alo), .a_whi(f_ahi), .rq_valid(a_rq_valid), .rq_addr(a_rq_addr), .rq_words(a_rq_words), .rq_tok(a_rq_tok), .rq_err(a_rq_err), .rq_code(a_rq_code4),
           .wq_valid(a_wq_valid), .wq_addr(a_wq_addr), .wq_words(a_wq_words), .wq_tok(a_wq_tok), .wq_err(a_wq_err), .wq_code(a_wq_code4),
@@ -265,31 +268,32 @@ module matrix_subsystem_top #(
       end else begin : g_nofront
         assign f_rq_valid = a_rq_valid; assign f_wq_valid = a_wq_valid; assign f_fl_req = a_fl_req; assign f_wlo = cfg_l1wlo; assign f_whi = cfg_l1whi; assign f_alo = cfg_l1wlo; assign f_ahi = cfg_l1whi;
         assign a_rq_err = g_rq_err; assign a_wq_err = g_wq_err; assign a_rq_code = g_rq_code; assign a_wq_code = g_wq_code;
+        assign c_rq_ready = a_rq_ready; assign c_wq_ready = a_wq_ready; assign a_rc_rvalid = '0;
         assign a_rq_code4 = '0; assign a_wq_code4 = '0; assign a_rc_ready = '0; assign a_rc_err = '0; assign a_rc_code = '0; assign a_rc_state = '0; assign a_rc_gout = '0;
         assign cfg_l1ok = '0; assign cfg_l1err = '0; assign own_state = '0; assign own_gen = '0; assign own_used = '0; assign own_ovf = 1'b0;
       end
-      assign a_fl_req[0] = pe_fl_req; assign p0_rq_ready = a_rq_ready[0]; assign p0_rq_err = a_rq_err[0]; assign p0_wq_err = a_wq_err[0]; assign p0_fl_done = a_fl_done[0]; assign p0_epoch = a_epoch[1:0];
+      assign a_fl_req[0] = pe_fl_req; assign p0_rq_ready = c_rq_ready[0]; assign p0_rq_err = a_rq_err[0]; assign p0_wq_err = a_wq_err[0]; assign p0_fl_done = a_fl_done[0]; assign p0_epoch = a_epoch[1:0];
       // port 0's read request: the DMA-IN controller under contract version 3; otherwise the harness's (r_rq_*)
       assign a_rq_valid[0] = (DMAC != 0) ? di_rq_valid : r_rq_valid; assign a_rq_addr[0 +: 32] = (DMAC != 0) ? di_rq_addr : r_rq_addr; assign a_rq_words[0 +: 16] = (DMAC != 0) ? di_rq_words : r_rq_words;
       assign a_rq_last[0 +: DOLB] = (DMAC != 0) ? di_rq_last : r_rq_last; assign a_ig_take[0 +: IGW] = ig_take;
       assign a_wq_valid[0] = oh_valid; assign a_wq_addr[0 +: 32] = oh_addr; assign a_wq_words[0 +: 16] = oh_words; assign a_wq_last[0 +: DOLB] = oh_last; assign a_wq_id[0 +: 8] = oh_id; assign a_wq_epoch[0 +: 2] = oh_epoch;
       assign a_eg_count[0 +: DOOW] = eg_count; assign a_eg_data[0 +: DONO*L0WB*8] = eg_data;
-      assign r_rq_ready = a_rq_ready[0]; assign r_ig_count = a_ig_count[0 +: IGW]; assign r_ig_data = a_ig_data[0 +: INGNI*L0WB*8]; assign r_oh_ready = a_wq_ready[0]; assign r_eg_take = a_eg_take[0 +: DOOW];
+      assign r_rq_ready = c_rq_ready[0]; assign r_ig_count = a_ig_count[0 +: IGW]; assign r_ig_data = a_ig_data[0 +: INGNI*L0WB*8]; assign r_oh_ready = c_wq_ready[0]; assign r_eg_take = a_eg_take[0 +: DOOW];
       assign r_k_valid = a_k_valid[0]; assign r_k_id = a_k_id[0 +: 8]; assign r_k_epoch = a_k_epoch[0 +: 2];
       if (L1NP > 1) begin : g_xs
         assign a_rq_valid[L1NP-1:1] = s_rq_valid; assign a_rq_addr[L1NP*32-1:32] = s_rq_addr; assign a_rq_words[L1NP*16-1:16] = s_rq_words; assign a_rq_last[L1NP*DOLB-1:DOLB] = s_rq_last; assign a_ig_take[L1NP*IGW-1:IGW] = s_ig_take;
         assign a_wq_valid[L1NP-1:1] = s_wq_valid; assign a_wq_addr[L1NP*32-1:32] = s_wq_addr; assign a_wq_words[L1NP*16-1:16] = s_wq_words; assign a_wq_last[L1NP*DOLB-1:DOLB] = s_wq_last; assign a_wq_id[L1NP*8-1:8] = s_wq_id;
         assign a_wq_epoch[L1NP*2-1:2] = s_wq_epoch; assign a_eg_count[L1NP*DOOW-1:DOOW] = s_eg_count; assign a_eg_data[L1NP*DONO*L0WB*8-1:DONO*L0WB*8] = s_eg_data;
-        assign xs_rq_ready = a_rq_ready[L1NP-1:1]; assign xs_ig_count = a_ig_count[L1NP*IGW-1:IGW]; assign xs_ig_data = a_ig_data[L1NP*INGNI*L0WB*8-1:INGNI*L0WB*8]; assign xs_wq_ready = a_wq_ready[L1NP-1:1];
+        assign xs_rq_ready = c_rq_ready[L1NP-1:1]; assign xs_ig_count = a_ig_count[L1NP*IGW-1:IGW]; assign xs_ig_data = a_ig_data[L1NP*INGNI*L0WB*8-1:INGNI*L0WB*8]; assign xs_wq_ready = c_wq_ready[L1NP-1:1];
         assign xs_eg_take = a_eg_take[L1NP*DOOW-1:DOOW]; assign xs_k_valid = a_k_valid[L1NP-1:1]; assign xs_k_id = a_k_id[L1NP*8-1:8]; assign xs_k_epoch = a_k_epoch[L1NP*2-1:2];
         assign a_fl_req[L1NP-1:1] = s_fl_req; assign xs_fl_done = a_fl_done[L1NP-1:1]; assign xs_epoch = a_epoch[L1NP*2-1:2]; assign s_epoch_o = a_epoch[L1NP*2-1:2];
         assign xs_rq_err = a_rq_err[L1NP-1:1]; assign xs_rq_code = a_rq_code[L1NP*3-1:3]; assign xs_wq_err = a_wq_err[L1NP-1:1]; assign xs_wq_code = a_wq_code[L1NP*3-1:3];
         assign a_rq_tok[L1NP*OWTK-1:OWTK] = xs_rq_tok; assign a_wq_tok[L1NP*OWTK-1:OWTK] = xs_wq_tok; assign xs_rq_code4 = a_rq_code4[L1NP*4-1:4]; assign xs_wq_code4 = a_wq_code4[L1NP*4-1:4];
         assign a_rc_valid[L1NP-1:1] = xs_rc_valid; assign a_rc_op[L1NP*2-1:2] = xs_rc_op; assign a_rc_ent[L1NP*OWRW-1:OWRW] = xs_rc_ent; assign a_rc_lo[L1NP*(L1AWX+1)-1:L1AWX+1] = xs_rc_lo;
         assign a_rc_hi[L1NP*(L1AWX+1)-1:L1AWX+1] = xs_rc_hi; assign a_rc_wr[L1NP*OWPW-1:OWPW] = xs_rc_wr; assign a_rc_rdm[L1NP*L1NP-1:L1NP] = xs_rc_rdm; assign a_rc_gen[L1NP*L1OWNGW-1:L1OWNGW] = xs_rc_gen;
-        assign xs_rc_ready = a_rc_ready[L1NP-1:1]; assign xs_rc_err = a_rc_err[L1NP-1:1]; assign xs_rc_code = a_rc_code[L1NP*4-1:4]; assign xs_rc_state = a_rc_state[L1NP*2-1:2]; assign xs_rc_gout = a_rc_gout[L1NP*L1OWNGW-1:L1OWNGW];
+        assign xs_rc_ready = a_rc_ready[L1NP-1:1]; assign xs_rc_rvalid = a_rc_rvalid[L1NP-1:1]; assign xs_rc_err = a_rc_err[L1NP-1:1]; assign xs_rc_code = a_rc_code[L1NP*4-1:4]; assign xs_rc_state = a_rc_state[L1NP*2-1:2]; assign xs_rc_gout = a_rc_gout[L1NP*L1OWNGW-1:L1OWNGW];
       end else begin : g_noxs
-        assign xs_rq_code4 = '0; assign xs_wq_code4 = '0; assign xs_rc_ready = '0; assign xs_rc_err = '0; assign xs_rc_code = '0; assign xs_rc_state = '0; assign xs_rc_gout = '0;
+        assign xs_rq_code4 = '0; assign xs_wq_code4 = '0; assign xs_rc_ready = '0; assign xs_rc_rvalid = '0; assign xs_rc_err = '0; assign xs_rc_code = '0; assign xs_rc_state = '0; assign xs_rc_gout = '0;
         assign xs_rq_ready = '0; assign xs_ig_count = '0; assign xs_ig_data = '0; assign xs_wq_ready = '0; assign xs_eg_take = '0; assign xs_k_valid = '0; assign xs_k_id = '0; assign xs_k_epoch = '0;
         assign xs_fl_done = '0; assign xs_epoch = '0; assign s_epoch_o = '0; assign xs_rq_err = '0; assign xs_rq_code = '0; assign xs_wq_err = '0; assign xs_wq_code = '0;
       end
@@ -304,8 +308,8 @@ module matrix_subsystem_top #(
     end else begin : g_nol1
       assign p0_rq_ready = 1'b0; assign p0_rq_err = 1'b0; assign p0_wq_err = 1'b0; assign p0_fl_done = 1'b0; assign p0_epoch = 2'd0; assign l1_open = '0; assign xs_fl_done = '0; assign xs_epoch = '0; assign s_epoch_o = '0;
       assign xs_rq_err = '0; assign xs_rq_code = '0; assign xs_wq_err = '0; assign xs_wq_code = '0;
-      assign p0_rq_den = 1'b0; assign p0_wq_den = 1'b0; assign p0_alo = cfg_l1wlo[L1AWX:0]; assign p0_ahi = cfg_l1whi[L1AWX:0]; assign og_rc_ready = 1'b0; assign og_rc_err = 1'b0;
-      assign xs_rq_code4 = '0; assign xs_wq_code4 = '0; assign xs_rc_ready = '0; assign xs_rc_err = '0; assign xs_rc_code = '0; assign xs_rc_state = '0; assign xs_rc_gout = '0;
+      assign p0_rq_den = 1'b0; assign p0_wq_den = 1'b0; assign p0_alo = cfg_l1wlo[L1AWX:0]; assign p0_ahi = cfg_l1whi[L1AWX:0]; assign og_rc_ready = 1'b0; assign og_rc_err = 1'b0; assign og_rc_rvalid = 1'b0;
+      assign xs_rq_code4 = '0; assign xs_wq_code4 = '0; assign xs_rc_ready = '0; assign xs_rc_rvalid = '0; assign xs_rc_err = '0; assign xs_rc_code = '0; assign xs_rc_state = '0; assign xs_rc_gout = '0;
       assign cfg_l1ok = '0; assign cfg_l1err = '0; assign own_state = '0; assign own_gen = '0; assign own_used = '0; assign own_ovf = 1'b0;
       assign r_ig_count = '0; assign r_ig_data = '0; assign r_eg_take = '0; assign r_oh_ready = 1'b0; assign r_k_valid = 1'b0; assign r_rq_ready = 1'b0; assign r_k_id = '0; assign r_k_epoch = '0; assign l1_illegal = '0;
       assign xs_rq_ready = '0; assign xs_ig_count = '0; assign xs_ig_data = '0; assign xs_wq_ready = '0; assign xs_eg_take = '0; assign xs_k_valid = '0; assign xs_k_id = '0; assign xs_k_epoch = '0;
@@ -349,7 +353,7 @@ module matrix_subsystem_top #(
       // the commit observation and the statistics are counted outside this file (simulation only): sim/models/l1_rtl_obs.sv
       l1_rtl_obs #(.NP(L1NP), .NB(L1NB), .NLW(L1NLW), .AW((L1NB * L1DEPTH > 1) ? $clog2(L1NB * L1DEPTH) : 1), .MKW(L0WB / L1MASKG), .MASKG(L1MASKG), .WB(L0WB), .IW(IGW), .OW(DOOW), .TGW((L1RB > 1) ? $clog2(L1RB) : 1), .FPW((L1WF > 1) ? $clog2(L1WF) : 1)) u_obs (.clk(clk), .rst_n(rst_n),
         .wvalid(g_l1.ob_wvalid[L1NLW-1:0]), .wgrant(g_l1.ob_wgrant[L1NLW-1:0]), .waddr(g_l1.ob_waddr[L1NLW*g_l1.AW1-1:0]), .wmask(g_l1.ob_wmask[L1NLW*(L0WB/L1MASKG)-1:0]),
-        .ig_take(g_l1.a_ig_take), .eg_take(g_l1.a_eg_take), .rq_fire(g_l1.a_rq_valid & g_l1.a_rq_ready), .wq_fire(g_l1.a_wq_valid & g_l1.a_wq_ready), .k_valid(g_l1.a_k_valid),
+        .ig_take(g_l1.a_ig_take), .eg_take(g_l1.a_eg_take), .rq_fire(g_l1.a_rq_valid & g_l1.c_rq_ready), .wq_fire(g_l1.a_wq_valid & g_l1.c_wq_ready), .k_valid(g_l1.a_k_valid),
         .rwwin(g_l1.o_rwwin), .rwarb(g_l1.o_rwarb), .rwlink(g_l1.o_rwlink), .wwarb(g_l1.o_wwarb), .es_fifo(g_l1.es_fifo), .es_nohdr(g_l1.es_nohdr), .rocc(g_l1.o_rocc), .rinfl(g_l1.o_rinfl), .wfifo(g_l1.o_wfifo),
         .rout(g_l1.o_rout), .wout(g_l1.o_wout), .illegal(l1_illegal), .b_rd(g_l1.lb_rd), .b_wr(g_l1.lb_wr), .cm_count(l1_cm_count), .cm_addr(l1_cm_addr), .cm_bytes(l1_cm_bytes), .cnt(l1x_cnt));
       assign l1_es_unavail = 1'b0; assign l1_es_fifo = g_l1.es_fifo[0]; assign l1_es_nohdr = g_l1.es_nohdr[0]; assign l1_is_unavail = 1'b0; assign l1_is_credit = 1'b0;
@@ -359,8 +363,8 @@ module matrix_subsystem_top #(
         wire t_rq_valid, t_wq_valid; wire [31:0] t_rq_addr, t_wq_addr; wire [15:0] t_rq_words, t_wq_words; wire [DOLB-1:0] t_rq_last, t_wq_last; wire [7:0] t_wq_id; wire [1:0] t_wq_epoch;
         wire [IGW-1:0] t_ig_take; wire [DOOW-1:0] t_eg_count; wire [DONO*L0WB*8-1:0] t_eg_data;
         l1_sys_traffic #(.WB(L0WB), .NI(INGNI), .NO(DONO)) u_sys (.clk(clk), .rst_n(rst_n), .cfg_en(l1s_en), .cfg_rlen(l1s_rlen), .cfg_wlen(l1s_wlen), .cfg_gap(l1s_gap), .cfg_base(l1s_base), .cfg_span(l1s_span), .cfg_w(l1s_w),
-          .rq_valid(t_rq_valid), .rq_ready(g_l1.a_rq_ready[1]), .rq_addr(t_rq_addr), .rq_words(t_rq_words), .rq_last(t_rq_last), .ig_count(g_l1.a_ig_count[IGW +: IGW]), .ig_data(g_l1.a_ig_data[INGNI*L0WB*8 +: INGNI*L0WB*8]), .ig_take(t_ig_take),
-          .wq_valid(t_wq_valid), .wq_ready(g_l1.a_wq_ready[1]), .wq_addr(t_wq_addr), .wq_words(t_wq_words), .wq_last(t_wq_last), .wq_id(t_wq_id), .wq_epoch(t_wq_epoch), .eg_count(t_eg_count), .eg_data(t_eg_data), .eg_take(g_l1.a_eg_take[DOOW +: DOOW]),
+          .rq_valid(t_rq_valid), .rq_ready(g_l1.c_rq_ready[1]), .rq_addr(t_rq_addr), .rq_words(t_rq_words), .rq_last(t_rq_last), .ig_count(g_l1.a_ig_count[IGW +: IGW]), .ig_data(g_l1.a_ig_data[INGNI*L0WB*8 +: INGNI*L0WB*8]), .ig_take(t_ig_take),
+          .wq_valid(t_wq_valid), .wq_ready(g_l1.c_wq_ready[1]), .wq_addr(t_wq_addr), .wq_words(t_wq_words), .wq_last(t_wq_last), .wq_id(t_wq_id), .wq_epoch(t_wq_epoch), .eg_count(t_eg_count), .eg_data(t_eg_data), .eg_take(g_l1.a_eg_take[DOOW +: DOOW]),
           .k_valid(g_l1.a_k_valid[1]), .k_id(g_l1.a_k_id[8 +: 8]), .k_epoch(g_l1.a_k_epoch[2 +: 2]), .errors(l1s_errors), .n_reads(l1s_reads), .n_writes(l1s_writes), .w_read(l1s_wread), .w_written(l1s_wwritten));
         assign s_rq_valid = l1s_en ? L1XP'(t_rq_valid) : xs_rq_valid; assign s_rq_addr = l1s_en ? (L1XP*32)'(t_rq_addr) : xs_rq_addr; assign s_rq_words = l1s_en ? (L1XP*16)'(t_rq_words) : xs_rq_words;
         assign s_rq_last = l1s_en ? (L1XP*DOLB)'(t_rq_last) : xs_rq_last; assign s_ig_take = l1s_en ? (L1XP*IGW)'(t_ig_take) : xs_ig_take; assign s_wq_valid = l1s_en ? L1XP'(t_wq_valid) : xs_wq_valid;
@@ -454,7 +458,7 @@ module matrix_subsystem_top #(
         l0_dma_out_guard_b #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .LW(16), .MASKG(L1MASKG), .IDW(8), .WAW(L1AWX), .NT(DODQ + DOCQ + 1), .RW(OWRW), .GW(L1OWNGW)) u_og (.clk(clk), .rst_n(rst_n), .link_up(lk_up), .lkab(lk_abort),
           .cfg_wlo(p0_alo), .cfg_whi(p0_ahi), .g_valid(ot_valid), .g_ready(ot_ready), .g_err(ot_err), .g_code(ot_code), .g_base(ot_base), .g_words(ot_words), .g_last(ot_last), .g_glg(ot_glg), .g_g0(ot_g0),
           .g_l1(ot_l1), .g_id(ot_id), .g_tok(ot_tok), .g_seal(ot_seal), .t_valid(e_ot_valid), .t_ready(e_ot_ready), .t_err(e_ot_err), .d_valid(od_done), .d_id(od_id), .x_valid(ox_valid), .x_id(ox_id),
-          .c_valid(oc_valid), .c_ready(oc_ready), .c_id(oc_id), .c_status(oc_status), .c_sealed(oc_sealed), .rc_valid(og_rc_valid), .rc_ready(og_rc_ready), .rc_err(og_rc_err), .rc_ent(og_rc_ent), .rc_gen(og_rc_gen),
+          .c_valid(oc_valid), .c_ready(oc_ready), .c_id(oc_id), .c_status(oc_status), .c_sealed(oc_sealed), .rc_valid(og_rc_valid), .rc_ready(og_rc_ready), .rc_rvalid(og_rc_rvalid), .rc_err(og_rc_err), .rc_ent(og_rc_ent), .rc_gen(og_rc_gen),
           .o_out(), .st_mismatch(og_mismatch));
         l0_dma_out_b #(.NB(L0NB), .WB(L0WB), .DEPTH(L0DEPTH), .AWD(L0AWD), .NLO(DONL), .ISS(DOISS), .ORW(DORW), .EGQ(DOEGQ), .NO(DONO), .TGW(L0TGX), .DQ(DODQ), .CQ(DOCQ), .LW(16), .L1AW(32), .IDW(8), .EPW(2), .TKW(OWTK), .BYP(DOBYP)) u_dmao (.clk(clk), .rst_n(dl_rst_n),
           .cfg_epoch(oh_epoch_cfg), .t_valid(e_ot_valid), .t_ready(e_ot_ready), .t_err(e_ot_err), .t_base(ot_base), .t_words(ot_words), .t_last(ot_last), .t_glg(ot_glg), .t_g0(ot_g0), .t_l1(ot_l1), .t_id(ot_id), .t_tok(ot_tok),

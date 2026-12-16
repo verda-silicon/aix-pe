@@ -11,7 +11,7 @@ module tb_own;
   // PE-1.4: with L1 = 1 the L1 memory subsystem (RTL) is on the two links in the place of the behavioural model; of the L line only the widths and the outstanding limits apply
   parameter L1 = 0, L1NB = 8, L1DEPTH = 512, L1MASKG = 1, L1TP = 1, L1RLAT = 1, L1NP = 1, L1NLR = 4, L1NLW = 4, L1RQ = 4, L1WQ = 4, L1RB = 16, L1WF = 16, L1POL = 1, L1BND = 16;
   parameter L1CV = 2, DMAC = 1, DIDQ = 4, DIOQ = 2, L1ORG = 0;      // PE-1.4 closure: this bench is for the closed path only
-  parameter L1CFGV = 1, L1OWN = 1, L1OWNR = 8, L1OWNGW = 4, DOBYP = 0;      // PE-1.5d
+  parameter L1CFGV = 1, L1OWN = 1, L1OWNR = 8, L1OWNGW = 4, DOBYP = 0, L1OWNPR = 0, L1OWNRC = 0;      // PE-1.5d
   localparam OWRW = (L1OWNR > 1) ? $clog2(L1OWNR) : 1, OWTK = OWRW + L1OWNGW, OWPW = (L1NP > 1) ? $clog2(L1NP) : 1;
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
@@ -35,7 +35,7 @@ module tb_own;
   logic [L1XP-1:0] xs_fl_req = 0, xs_rq_valid = 0, xs_wq_valid = 0, xs_rc_valid = 0; logic [L1XP*32-1:0] xs_rq_addr = 0, xs_wq_addr = 0; logic [L1XP*16-1:0] xs_rq_words = 0, xs_wq_words = 0; logic [L1XP*OWTK-1:0] xs_rq_tok = 0, xs_wq_tok = 0;
   logic [L1XP*8-1:0] xs_wq_id = 0; logic [L1XP*2-1:0] xs_wq_epoch = 0, xs_rc_op = 0; logic [L1XP*DOOW-1:0] xs_eg_count = 0; logic [L1XP*DONO*L0WB*8-1:0] xs_eg_data = 0;
   logic [L1XP*OWRW-1:0] xs_rc_ent = 0; logic [L1XP*L1AW1-1:0] xs_rc_lo = 0, xs_rc_hi = 0; logic [L1XP*OWPW-1:0] xs_rc_wr = 0; logic [L1XP*L1NP-1:0] xs_rc_rdm = 0; logic [L1XP*L1OWNGW-1:0] xs_rc_gen = 0;
-  wire [L1XP-1:0] xs_rq_ready, xs_wq_ready, xs_rq_err, xs_wq_err, xs_k_valid, xs_rc_ready, xs_rc_err, xs_fl_done; wire [L1XP*3-1:0] xs_rq_code, xs_wq_code; wire [L1XP*4-1:0] xs_rq_code4, xs_wq_code4, xs_rc_code;
+  wire [L1XP-1:0] xs_rq_ready, xs_wq_ready, xs_rq_err, xs_wq_err, xs_k_valid, xs_rc_ready, xs_rc_err, xs_fl_done, xs_rc_rvalid; wire [L1XP*3-1:0] xs_rq_code, xs_wq_code; wire [L1XP*4-1:0] xs_rq_code4, xs_wq_code4, xs_rc_code;
   wire [L1XP*IGW-1:0] xs_ig_count; wire [L1XP*INGNI*L0WB*8-1:0] xs_ig_data; wire [L1XP*DOOW-1:0] xs_eg_take; wire [L1XP*8-1:0] xs_k_id; wire [L1XP*2-1:0] xs_k_epoch, xs_epoch, xs_rc_state; wire [L1XP*L1OWNGW-1:0] xs_rc_gout;
   wire [L1OWNR*2-1:0] own_state; wire [L1OWNR*L1OWNGW-1:0] own_gen; wire [OWRW:0] own_used; wire own_ovf, og_mismatch, do_await;
   wire [L1XP*IGW-1:0] xs_ig_take = xs_ig_count;      // port 1 takes every word it is offered
@@ -51,7 +51,7 @@ module tb_own;
     .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX),
     .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ),
     .L1(L1), .L1NB(L1NB), .L1DEPTH(L1DEPTH), .L1MASKG(L1MASKG), .L1TP(L1TP), .L1RLAT(L1RLAT), .L1NP(L1NP), .L1NLR(L1NLR), .L1NLW(L1NLW), .L1RQ(L1RQ), .L1WQ(L1WQ), .L1RB(L1RB), .L1WF(L1WF), .L1POL(L1POL), .L1BND(L1BND),
-    .L1CV(L1CV), .L1ORG(L1ORG), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ), .L1CFGV(L1CFGV), .L1OWN(L1OWN), .L1OWNR(L1OWNR), .L1OWNGW(L1OWNGW), .DOBYP(DOBYP)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
+    .L1CV(L1CV), .L1ORG(L1ORG), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ), .L1CFGV(L1CFGV), .L1OWN(L1OWN), .L1OWNR(L1OWNR), .L1OWNGW(L1OWNGW), .DOBYP(DOBYP), .L1OWNPR(L1OWNPR), .L1OWNRC(L1OWNRC)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
     .d_valid('0), .d_nw('0), .d_addr('0), .d_shift('0), .d_nbytes('0), .d_meta('0), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(1'b0), .dt_base('0), .dt_words('0), .dt_glg('0), .dt_g0('0), .ds_count('0), .ds_data('0),
@@ -68,7 +68,7 @@ module tb_own;
     .xs_k_valid(xs_k_valid), .xs_k_id(xs_k_id), .xs_k_epoch(xs_k_epoch), .xs_fl_done(xs_fl_done), .xs_epoch(xs_epoch), .xs_rq_err(xs_rq_err), .xs_rq_code(xs_rq_code), .xs_wq_err(xs_wq_err), .xs_wq_code(xs_wq_code),
     .cfg_l1v(cfg_l1v), .cfg_l1m(cfg_l1m), .cfg_l1ok(cfg_l1ok), .cfg_l1err(cfg_l1err), .it_tok(it_tok), .ot_tok(ot_tok), .ot_seal(ot_seal), .oc_sealed(oc_sealed),
     .xs_rq_tok(xs_rq_tok), .xs_wq_tok(xs_wq_tok), .xs_rq_code4(xs_rq_code4), .xs_wq_code4(xs_wq_code4), .xs_rc_valid(xs_rc_valid), .xs_rc_ready(xs_rc_ready), .xs_rc_op(xs_rc_op), .xs_rc_ent(xs_rc_ent), .xs_rc_lo(xs_rc_lo), .xs_rc_hi(xs_rc_hi),
-    .xs_rc_wr(xs_rc_wr), .xs_rc_rdm(xs_rc_rdm), .xs_rc_gen(xs_rc_gen), .xs_rc_err(xs_rc_err), .xs_rc_code(xs_rc_code), .xs_rc_state(xs_rc_state), .xs_rc_gout(xs_rc_gout),
+    .xs_rc_wr(xs_rc_wr), .xs_rc_rdm(xs_rc_rdm), .xs_rc_gen(xs_rc_gen), .xs_rc_rvalid(xs_rc_rvalid), .xs_rc_err(xs_rc_err), .xs_rc_code(xs_rc_code), .xs_rc_state(xs_rc_state), .xs_rc_gout(xs_rc_gout),
     .own_state(own_state), .own_gen(own_gen), .own_used(own_used), .own_ovf(own_ovf), .og_mismatch(og_mismatch), .do_await(do_await),
     .l1s_en(1'b0), .l1s_rlen('0), .l1s_wlen('0), .l1s_gap('0), .l1s_base('0), .l1s_span('0), .l1s_w('0),
     .l1_on(1'b1), .l1_rlat(8'd1), .l1_wlat(8'd1), .l1_klat(8'd1), .l1_clat(8'd1), .l1_iw(IGW'(INGNI)), .l1_ew(DOOW'(DONO)), .l1_cw(4'd4), .l1_shared(1'b0), .l1_sw(4'd4), .l1_rmax(8'd4), .l1_wmax(8'd4), .l1_wfifo(16'd64),
@@ -90,6 +90,7 @@ module tb_own;
   int x_nb [ND], x_w [ND], x_words [ND], x_tok [ND], x_id [ND]; longint x_addr [ND];
   int g_nb [ND], g_op [ND], g_ent [ND], g_wr [ND], g_rdm [ND], g_gen [ND]; longint g_lo [ND], g_hi [ND];
   int f_cyc [NR], f_len [NR];
+  int gfl [$];      // control operations accepted and not answered
   int wq_id [$], wq_words [$], wq_sent [$];      // the accepted writes of port 1 whose words are not all sent
   bit n_x = 0, n_g = 0; logic [63:0] own_s = 0, own_g = 0;
   int r_cyc [NR], r_len [NR], r_who [NR];
@@ -198,13 +199,15 @@ module tb_own;
       end
       if (xs_k_valid[0]) $fdisplay(lg, "xk %0d %0d", cyc, xs_k_id[7:0]);
       for (int x = 0; x < int'(xs_ig_count[IGW-1:0]); x++) $fdisplay(lg, "xd %0d %h", cyc, xs_ig_data[x*L0WB*8 +: L0WB*8]);
-      if (n_g && xs_rc_ready[0]) begin $fdisplay(lg, "rc %0d %0d %0d %0d %0d %0d", cyc, gi, xs_rc_err[0], xs_rc_code[3:0], xs_rc_state[1:0], xs_rc_gout[L1OWNGW-1:0]); gi++; end
+      if (n_g && xs_rc_ready[0]) begin $fdisplay(lg, "ra %0d %0d", cyc, gi); gfl.push_back(gi); gi++; end
+      if (xs_rc_rvalid[0] && gfl.size() != 0) begin $fdisplay(lg, "rc %0d %0d %0d %0d %0d %0d", cyc, gfl[0], xs_rc_err[0], xs_rc_code[3:0], xs_rc_state[1:0], xs_rc_gout[L1OWNGW-1:0]); void'(gfl.pop_front()); end
+      if (!l1_open[1] || !l1_rst_n) gfl.delete();
       if (64'(own_state) != own_s || 64'(own_gen) != own_g) begin own_s = 64'(own_state); own_g = 64'(own_gen); $fdisplay(lg, "own %0d %0h %0h", cyc, own_s, own_g); end
       if (rst_left > 0) begin rst_left--; if (rst_left == 0 && rst_who[0]) begin iq.delete(); live_i = 0; live_o = 0; up_q = 0; end
         if (rst_left == 0 && rst_who[1]) begin wq_id.delete(); wq_words.delete(); wq_sent.delete(); end end
       else if (ri < nr && cyc + 1 >= r_cyc[ri]) begin rst_left = r_len[ri]; rst_who = r_who[ri]; $fdisplay(lg, "reset %0d %0d %0d", cyc + 1, r_len[ri], r_who[ri]); ri++; end
       else begin
-        all = di == ni && oi == no && ri == nr && live_i == 0 && live_o == 0 && !dm_busy && !do_busy && int'(ig_level) == 0 && lk_up && xi == nx && gi == ng && wq_id.size() == 0 && cyc > last_ev;
+        all = di == ni && oi == no && ri == nr && live_i == 0 && live_o == 0 && !dm_busy && !do_busy && int'(ig_level) == 0 && lk_up && xi == nx && gi == ng && gfl.size() == 0 && wq_id.size() == 0 && cyc > last_ev;
         idle = all ? idle + 1 : 0;
         if (idle >= settle) fin = 1;
       end
