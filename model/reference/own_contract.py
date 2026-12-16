@@ -78,7 +78,7 @@ class Own:
             if not (0 <= lo < hi <= self.CAP):
                 return RANGE
             w = self.window[p]
-            if not self.open[p] or w is None or not w[2]:
+            if not self.open[p] or w is None or not w[2] or not 0 <= writer < self.NP:      # revision 4 (docs/69): the writer must be a port
                 return OWNER
             if any(y["state"] != FREE and y["lo"] < hi and lo < y["hi"] for y in self.e):
                 return OVERLAP

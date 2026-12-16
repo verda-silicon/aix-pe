@@ -65,6 +65,8 @@ seeded("own_write_to_sealed", T, "l1_own.v", "(wrp[wx] != gp) ? 4'd8 : (st[wx] !
        "a write accepted for a SEALED region (PM-4)", row="FD3")
 seeded("own_bounds_upper", T, "l1_own.v", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]}) || (wr_hi[gp*XW +: XW] > {{(XW-AW-1){1'b0}}, hi[wx]});", "wire w_bnd = (wr_lo[gp*XW +: XW] < {{(XW-AW-1){1'b0}}, lo[wx]});",
        "the upper bound of a write is not checked against the region (PM-1: the WHOLE range)", row="FD1")
+seeded("own_writer_index_not_checked", "own_table_r2_p3_gw1", "l1_own.v", "(!p_manage[gq] || !c_wrok) ? 4'd8 : c_ovl", "!p_manage[gq] ? 4'd8 : c_ovl",
+       "an ACQUIRE naming a writer that is no port is accepted (the behaviour of revision 3; AQ-1 of revision 4, docs/69 section 3.1)", row="FD1")
 seeded("own_release_by_non_manager", T, "l1_own.v", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != gq) ? 4'd8 :", "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 :",
        "a RELEASE accepted from a port that is not the manager", row="FD4")
 

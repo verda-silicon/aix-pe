@@ -169,7 +169,11 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-56, AC-58, AC-59 | **SATISFIED** (owner, docs/63) |
 | AC-57 | **PARTIALLY SATISFIED** (owner, docs/63): 614 plans of the reuse-unaware baseline policies break the waste rule C6 (no safety rule); the L0 planner is the imported one and is not re-planned in this phase. Carried into the final acceptance decision. Added requirement: a production-oriented reuse-aware policy passes every applicable safety and waste rule or reports explicit exceptions |
 | AC-60 | **APPROVED** by the owner at the contract-delta review (docs/65), on the condition that the final amendments are recorded consistently in the human-readable and machine-readable specification: recorded as docs/60 revision 3 and its YAML form at step D1 of stage d. The contract is approved; its implementation and verification are AC-61 to AC-66 |
-| AC-61 to AC-66 (stage d) | **executed; at review stop 3, awaiting the owner's decision.** Evidence: docs/67; what it supports and what it does not, criterion by criterion: docs/68 section 1. No status is set here before that decision |
+| AC-60, AC-61, AC-65 | **SATISFIED** (owner, docs/69) |
+| AC-62, AC-63 | **PARTIALLY SATISFIED** (owner, docs/69): the composed safety at the banks is bounded and reduced, three checks NOT ESTABLISHED (timeouts); assumption E-b not discharged inductively. Carried to stage f |
+| AC-64 | **PARTIALLY SATISFIED** (docs/69 section 1): satisfied within the approved reset-recovery and token-lifetime contract; the criterion's text asks that no stale token be honoured without condition, and two expected counterexamples show tokens kept against clause TK-2 being honoured |
+| AC-66 | **SATISFIED within the approved experiment scope** (owner, docs/69) |
+| stage d | ACCEPTED WITH OPEN OBLIGATIONS (docs/69). The refinement PE-1.5d.1 and stage e are authorized |
 | AC-67 to AC-82 | not started; not authorized |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.

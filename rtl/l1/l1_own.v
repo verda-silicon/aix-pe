@@ -73,6 +73,7 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   wire [1:0] c_op = rc_op[gq*2 +: 2]; wire [RW-1:0] c_e = rc_ent[gq*RW +: RW]; wire c_in = ({1'b0, c_e} < R); wire [RW-1:0] c_x = c_in ? c_e : {RW{1'b0}};
   wire [AW:0] c_lo = rc_lo[gq*(AW+1) +: AW+1]; wire [AW:0] c_hi = rc_hi[gq*(AW+1) +: AW+1]; wire [GW-1:0] c_gen = rc_gen[gq*GW +: GW];
   wire [AW:0] capw = CAPW;
+  wire c_wrok = ({1'b0, rc_wr[gq*PW +: PW]} < NP);
   reg c_ovl, c_wout, c_wsame; integer b, c;
   always @* begin
     c_ovl = 1'b0; for (b = 0; b < R; b = b + 1) if (st[b] != S_FREE && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;
@@ -84,7 +85,7 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     c_code = 4'd0;
     if (!c_in) c_code = 4'd9;
     else case (c_op)
-      OP_ACQ:  c_code = !(c_lo < c_hi && c_hi <= capw) ? 4'd4 : !p_manage[gq] ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;
+      OP_ACQ:  c_code = !(c_lo < c_hi && c_hi <= capw) ? 4'd4 : (!p_manage[gq] || !c_wrok) ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;      // c_wrok: the writer is a port (AQ-1, revision 4)
       OP_SEAL: c_code = (st[c_x] == S_FREE) ? 4'd9 : (wrp[c_x] != gq) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;
       OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != gq) ? 4'd8 : (st[c_x] == S_RET) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : 4'd0;
       default: c_code = 4'd0;
@@ -207,8 +208,7 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     assume ({1'b0, fp} < NP && {1'b0, fe} < R);
     // ---- T1
     for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
-      if (st[fa_] != S_FREE) begin assert (lo[fa_] < hi[fa_] && hi[fa_] <= capw); assert ({1'b0, mgr[fa_]} < NP); end      // (the WRITER index is not checked by ACQUIRE: with a port count that is not a
-      // power of two it can name no port; such a region is written by nobody and is released like any other. Reported in docs/67 as an open point of the contract)
+      if (st[fa_] != S_FREE) begin assert (lo[fa_] < hi[fa_] && hi[fa_] <= capw); assert ({1'b0, mgr[fa_]} < NP && {1'b0, wrp[fa_]} < NP); end      // the writer is a port (AQ-1, revision 4)
       for (fb_ = 0; fb_ < R; fb_ = fb_ + 1) if (fa_ < fb_ && st[fa_] != S_FREE && st[fb_] != S_FREE) assert (hi[fa_] <= lo[fb_] || hi[fb_] <= lo[fa_]);
     end
     // ---- T2: the outstanding requests of every port, in order, and the counts

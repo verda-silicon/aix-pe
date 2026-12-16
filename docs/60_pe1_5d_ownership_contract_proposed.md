@@ -1,4 +1,4 @@
-# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 3: APPROVED by the architecture owner (docs/65)
+# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 4 (revision 3 approved in docs/65; revision 4 by the owner's decisions of docs/69: section 18)
 
 > Status: **APPROVED.** The architecture owner approved the contract at the contract-delta review (docs/65) on the condition that the final
 > amendments of that review are recorded consistently here and in the machine-readable form `spec/pe1_5/ownership_contract_v1_proposed.yaml`
@@ -71,7 +71,7 @@ A port has a region control channel (`rc_*`), answered in the cycle of acceptanc
 
 | clause | operation | rule |
 |---|---|---|
-| AQ-1 | ACQUIRE(entry, lo, hi, writer, readers) | by a port with the managing right. FREE to WRITING. Refused: INUSE (the entry is not FREE: WRITING, SEALED or RETIRING), OVERLAP (RG-2), RANGE (RG-3), OWNER. Returns the generation |
+| AQ-1 | ACQUIRE(entry, lo, hi, writer, readers) | by a port with the managing right. FREE to WRITING. **(r4) `0 <= writer < NP`: an ACQUIRE that names a writer that is no port is refused OWNER** (the named owner cannot own; it is checked with the managing right and has its place in the order of codes), allocates nothing, changes no state, advances no generation and returns no valid token. Refused: RANGE (RG-3), OWNER (no managing right, or the writer is no port), OVERLAP (RG-2), INUSE (the entry is not FREE: WRITING, SEALED or RETIRING); the first that applies in this order. Returns the generation |
 | AQ-2 (r2) | SEAL(token) | by the writer port. WRITING to SEALED. Refused: OWNER, STATE, TOKEN, and BUSY while a write request of the region is outstanding. **Several legal writes are permitted while WRITING; none after SEALED under that generation; rewriting needs a new generation** |
 | AQ-3 (r2) | seal by completion | A read-out descriptor may carry a seal flag. When it ends OK, the region is sealed **if and only if that completion leaves the region with no outstanding write request**; the outcome reports whether it sealed (`sealed`). If another authorized writer descriptor of the region is still outstanding, nothing is sealed and software seals explicitly or flags the last descriptor. An outcome ABORTED or DENIED seals nothing |
 | AQ-4 (r2) | RELEASE(token) | by the manager port. **WRITING or SEALED to RETIRING, at once; never refused for outstanding work.** From that cycle no new request and no SEAL is accepted for the region (STATE) |
@@ -243,6 +243,47 @@ entry; **that understated it, and the description is withdrawn.** A contract for
 partial-word writes at the boundary; immutability of what has been published; reset and flush in the middle of a publication; noncontiguous
 placement and eviction; and the dependency and progress semantics of a reader that waits on a moving boundary. No larger per-block table and no
 sub-region scoreboard is approved.
+
+## 18. Revision 4 (docs/69): the writer index, the manager's flush, and the timing of registered interfaces
+
+### 18.1 Decisions
+
+| clause | revision 4 |
+|---|---|
+| AQ-1 | the writer index is checked (above). Found by the formal checks of stage d at port counts that are not powers of two (docs/67 section 9, finding 4) |
+| RS-3 | RETAINED as it is. A manager's flush retires every region it manages, also a flush made only to change the manager's window (CF-6 allows a window to change only on a flushed port). No ownership persists across a manager's flush or reset. **Software's duties after it:** (1) treat every token of a region of that manager as dead, in every port that holds one; (2) wait for the retirements (QUERY shows RETIRING, then FREE with the next generation); requests of other ports that were accepted complete as accepted; (3) send the new configuration if the window changes, open the port; (4) ACQUIRE again and distribute the new tokens; content that is still needed is written again: a retired region's words are physically there but nobody may read them. A manager that must keep regions across a window change should not hold the window it wants to change: the remedy today is a second manager port |
+| CT-3 | RETAINED: a SEAL never succeeds while an accepted writer can still modify the region. Section 18.2 defines how an implementation may REGISTER its interfaces without changing that |
+
+### 18.2 Registered interfaces (parameters `OWNPR`, `OWNRC`; both 0: the combinational reference of revision 3, which stays the reference)
+
+The clauses of revision 3 describe one cycle in which a request or a control operation is presented, checked against the state at the start of that cycle, and
+answered. A registered implementation moves the CHECK, or the ANSWER, across a clock edge. The rule for both variants is the same: **every request and every control
+operation still takes effect in exactly one cycle, its LINEARIZATION cycle, and in that cycle it is checked against the state at the start of the cycle, as CT-1
+says.** What is registered is prepared earlier or reported later; nothing is decided on old state.
+
+**RP: registered permission check (`OWNPR = 1`).**
+
+| | |
+|---|---|
+| RP-1 authorization boundary | unchanged: a request is authorized in the cycle the port guard accepts it (DA-1). That cycle is its linearization cycle |
+| RP-2 verdict | the permission of the request a port presents (token, port, whole range) is computed in one cycle and held in a register with the fields it was computed for. A request can be accepted, or refused for ownership, only in a cycle in which a VALID verdict for exactly the presented fields exists; in every other cycle the port's `ready` for that request is low (this replaces RF-4 for this variant: the check lowers `ready` for the cycles it needs, at least one for a new request; it never holds a request for a reason other than its own pending check or RC-4) |
+| RP-3 no time-of-check to time-of-use | a verdict is INVALIDATED at any clock edge at which the state of the entry it names changes (ACQUIRE, SEAL, RELEASE, a manager that is not open, the transition to FREE with its generation). So a verdict that is valid in a cycle is the verdict the combinational check would give on the state at the start of that cycle: a request that passed an earlier check is not accepted for a region that was released, retired, acquired again or sealed since, and one that failed is not refused on state that no longer holds. The comparison of the presented fields with the verdict's fields is made in the acceptance cycle, in hardware: no client behaviour is relied on |
+| RP-4 no reservation | a pending verdict is not a lease: it counts nowhere, holds no entry, delays no retirement and needs no cancellation. A flush, a reset or a withdrawn request leaves nothing behind. (A reservation at check time was considered and not adopted: it would move the authorization boundary ahead of the L1's acceptance, against DA-1, and would need a cancellation path for every request that is checked and never accepted: a lease table by another name) |
+| RP-5 cost in time | a new request waits at least one cycle for its verdict; a request identical to the last one checked, with the entry unchanged, does not. Sustained: one new request every two cycles per port and direction |
+
+**RC: registered control operations (`OWNRC = 1`).**
+
+| | |
+|---|---|
+| RC-1 acceptance | `rc_valid` / `rc_ready` as before: at most one operation per cycle in the whole L1 (CT-2), round robin over the open ports. Acceptance says only that the operation was taken |
+| RC-2 linearization | the cycle AFTER its acceptance. There the operation is checked against the state at the start of that cycle and takes effect, exactly as a combinational operation presented in that cycle would (CT-1, CT-7), with the one difference of RC-4. Operations are linearized in the order of their acceptance, one per cycle |
+| RC-3 pending state | one operation, for one cycle: accepted and not yet linearized. If its port is not open in its linearization cycle it is CANCELLED: no effect, no response (it belongs to a port whose every pending thing is cancelled by its flush, FL-2). The L1's reset cancels it |
+| RC-4 a write while a SEAL is pending | in the linearization cycle of a SEAL, a write request for the SAME entry is not accepted: its port's `ready` is low for that one cycle (the request is neither refused nor lost; it is checked in the next cycle against the state the SEAL left). The SEAL then succeeds exactly if no write of the region is outstanding at the start of that cycle; a write accepted in any earlier cycle is outstanding and makes it BUSY. **CT-3's safety is unchanged: a SEAL never succeeds while an accepted writer can still modify the region.** What changes is who wins a tie: in the reference a write presented with a SEAL is accepted and the SEAL is BUSY; here the SEAL is decided first and the write meets a SEALED region (STATE). Both are linearizations the contract allows; software that issues a SEAL while it still issues writes of the region gets one or the other |
+| RC-5 response | one per linearized operation, `rc_rvalid` for exactly one cycle, two cycles after the acceptance, from registers: error, code, state, generation. **There is no response backpressure**: the client takes it in that cycle (it knows the cycle: two after its acceptance). A port may have two operations in flight; their responses come in the order of acceptance. With `OWNRC = 0`, `rc_rvalid` is the acceptance itself |
+| RC-6 concurrency | RELEASE, a manager's flush or reset, a writer's completion and the final count decrement in the linearization cycle of an operation: CT-7 as written, applied to that cycle. A RELEASE and a request accepted in its linearization cycle: both happen, the request is counted (CT-3) |
+| RC-7 conservation | operations accepted = responses delivered + operations cancelled by RC-3. No operation is linearized twice or without having been accepted |
+
+The seal by completion of the read-out guard (CT-5) is a control operation of port 0 and follows RC-1 to RC-7 when `OWNRC = 1`: the descriptor's outcome is delivered after the response.
 
 ## 17. Changes against revision 2 (`cf856b3`), by the owner's contract-delta approval (docs/65)
 

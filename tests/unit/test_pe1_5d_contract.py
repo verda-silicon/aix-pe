@@ -23,13 +23,23 @@ def ctl(m, p, *a):
 
 
 def test_the_checker_agrees_with_the_machine_readable_contract():
-    assert SPEC["revision"] == 3 and SPEC["status"].startswith("approved")
+    assert SPEC["revision"] == 4 and SPEC["status"].startswith("approved")
     assert set(SPEC["states"]) == {O.FREE, O.WRITING, O.SEALED, O.RETIRING}
     codes = {v["name"]: k for k, v in SPEC["refusal_codes"].items()}
     assert codes == dict(OWNER=O.OWNER, STATE=O.STATE, TOKEN=O.TOKEN, BOUNDS=O.BOUNDS, OVERLAP=O.OVERLAP, BUSY=O.BUSY, INUSE=O.INUSE, CONFIG=O.CONFIG)
     assert SPEC["control_channel"]["operations"] == [O.ACQUIRE, O.SEAL, O.RELEASE, O.QUERY]
     assert "RELEASE" not in SPEC["refusal_codes"][13]["what"]                    # BUSY is a SEAL code only: no RELEASE is refused for outstanding work
     assert SPEC["parameters"]["OWNR"]["working_value"] == 8 and SPEC["descriptors"]["decided"].startswith("Option B")
+
+
+def test_an_acquire_naming_a_writer_that_is_no_port_is_refused_and_changes_nothing():      # AQ-1, revision 4 (docs/69 section 3.1)
+    m = O.Own(2, 3, 16)
+    m.step(cfg={p: (0, 16, True) for p in range(3)}); m.step(opening=[0, 1, 2])
+    before = [dict(x) for x in m.e]
+    r = m.step(ctl={0: (O.ACQUIRE, 0, 0, 8, 3, [1], 0)})
+    assert r["ctl"][0][0] == O.OWNER and [dict(x) for x in m.e] == before
+    assert SPEC["revision_4"]["acquire_refusal_order"] == ["RANGE", "OWNER", "OVERLAP", "INUSE"]
+    assert m.step(ctl={0: (O.ACQUIRE, 0, 0, 8, 2, [1], 0)})["ctl"][0][0] == 0
 
 
 def test_configuration_validity_and_the_window_boundaries():            # CF-1 to CF-7, FD17

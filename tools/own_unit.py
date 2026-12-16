@@ -83,7 +83,7 @@ def one(R, NP, seed, cycles=1500, overlay=None):
                 x = m.e[e] if e < R else None
                 lo = rng.randrange(CAP); hi = min(CAP + 3, lo + rng.choice([0, 1, 2, 4, 8, 12])) if rng.random() < 0.9 else rng.randrange(CAP + 2)
                 g = x["gen"] if x and rng.random() < 0.9 else rng.randrange(1 << GW)
-                wrp = rng.randrange(NP); rdm = [q for q in range(NP) if rng.random() < 0.6]
+                wrp = rng.randrange(1 << PW) if rng.random() < 0.3 else rng.randrange(NP); rdm = [q for q in range(NP) if rng.random() < 0.6]
                 kw["ctl"][p] = (o, e, lo, hi, wrp, rdm, g)
                 f["rc_op"][p], f["rc_ent"][p], f["rc_lo"][p], f["rc_hi"][p], f["rc_wr"][p], f["rc_rdm"][p], f["rc_gen"][p] = OPS.index(o), e, lo, hi, wrp, pk([1 if q in rdm else 0 for q in range(NP)], 1), g
                 rcv |= 1 << p

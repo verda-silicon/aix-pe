@@ -4,7 +4,7 @@
 # model/reference/own_contract.py is written. Approved is not implemented: the stage-d reports say what the RTL does.
 contract: aix-pe-ownership-contract
 version: 1
-revision: 3
+revision: 4
 status: "approved (docs/65); RTL implementation authorized subject to the Option B preflight (docs/66, passed)"
 document: docs/60_pe1_5d_ownership_contract_proposed.md
 extends: "memory contract version 3 (docs/39, spec/memory_contract_v3.yaml), which stays valid; with CFGV = 1 clause VA-3 of version 3 is replaced by CF-1 to CF-9 (finding F-1)"
@@ -152,3 +152,25 @@ hardware_guarantees_independent_of_tokens: [OI-1, OI-2, OI-5, OI-6, OI-7, OI-10]
 not_in_this_contract:
   sealed_up_to: "incremental visibility of a region that is still written; a future contract must settle out-of-order bank commits, holes in the published prefix, partial-word writes, immutability of published data, reset and flush, noncontiguous placement and eviction, dependency and progress semantics"
   fine_grained_caching: "whole-arena ownership is not claimed to support arbitrary fine-grained reuse-aware caching efficiently (docs/64: negative results preserved)"
+revision_4:      # docs/69; docs/60 section 18
+  AQ-1_writer_index: "0 <= writer < NP; an ACQUIRE naming a writer that is no port is refused OWNER (8): nothing allocated, no state changed, no generation advanced, no valid token"
+  acquire_refusal_order: [RANGE, OWNER, OVERLAP, INUSE]
+  RS-3: "retained: a manager's flush or reset retires all its regions, also a flush made to change its window; software re-acquires and redistributes tokens"
+  CT-3: "retained: a SEAL never succeeds while an accepted writer can still modify the region"
+  registered_interfaces:
+    reference: "OWNPR = 0, OWNRC = 0: revision 3, combinational"
+    rule: "every request and control operation takes effect in exactly one cycle (its linearization cycle) and is checked there against the state at the start of that cycle (CT-1)"
+    OWNPR:
+      RP-1: "authorization boundary unchanged: the cycle the port guard accepts the request"
+      RP-2: "a request is accepted or refused for ownership only in a cycle with a valid registered verdict for exactly the presented fields; otherwise ready is low (replaces RF-4 for this variant)"
+      RP-3: "a verdict is invalidated at any edge at which the state of its entry changes; the presented fields are compared with the verdict's in the acceptance cycle"
+      RP-4: "a pending verdict is not a lease: nothing is counted, held or cancelled"
+      RP-5: "one new request every two cycles per port and direction, sustained"
+    OWNRC:
+      RC-1: "acceptance as CT-2"
+      RC-2: "linearization in the cycle after acceptance, in acceptance order"
+      RC-3: "an operation whose port is not open at its linearization, or an L1 reset, cancels it: no effect, no response"
+      RC-4: "in the linearization cycle of a SEAL a write request for the same entry is held one cycle (ready low); the SEAL succeeds exactly if no write of the region is outstanding at the start of that cycle"
+      RC-5: "one response per linearized operation, rc_rvalid for one cycle, two cycles after acceptance; no response backpressure"
+      RC-6: "CT-7 applied to the linearization cycle"
+      RC-7: "accepted = responses + cancelled"
