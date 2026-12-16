@@ -17,7 +17,7 @@ gm = lambda v: math.exp(sum(math.log(a) for a in v) / len(v)) if v else float("n
 table = D.table
 I = lambda r, k: int(r.get(k) or 0)
 WL = ["rv_i_layered_g8_m8", "rv_iii_layered_g72_m4", "kx64_stream", "kx64_result_heavy"]
-GROUPS = [("agent", "the system-side agent"), ("ctl", "the control arbiter's waiting bound"), ("hint", "the table with the two-port L1, arbitration levels free in every cycle"), ("ebugs", "seeded bugs of stage e")]
+GROUPS = [("agent", "the system-side agent"), ("ctl", "the control arbiter's waiting bound"), ("hint", "the table with the two-port L1, arbitration levels free in every cycle"), ("own", "the region table on the file of stage e (the checks of stage d, group own)"), ("ebugs", "seeded bugs of stage e")]
 pct = lambda a, b: f"{(a / b - 1) * 100:+.2f} %"
 avg = lambda r, s, n: f"{I(r, s) / max(1, I(r, n)):.0f}"
 

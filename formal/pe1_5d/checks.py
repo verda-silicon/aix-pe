@@ -268,3 +268,9 @@ for tag, par in (("registered_control", dict(RCM=1)), ("combinational", dict()))
     C(f"hint_free_levels_1rw_{tag}_bound_12", "FE5", "hint", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, TP=0, RLAT=2, POL=4, PRIF=1), 12, 0,
       OWNL1 + f"STAGE E: single-port banks, read latency 2, the level arbiter R4 with the arbitration levels of every channel FREE IN EVERY CYCLE (any hint, right or wrong, is one such sequence); control operations {tag.replace('_', ' ')}. "
       "Bound 12", probes=[("p_lqa", "u_l1.lq_addr")], cover=16)
+# Both progress checks above TIMED OUT at their 3,600 s in their first (development) run, at bound 30: they are unresolved and are not run again. ADDED, recorded
+# before its run, by the precedent of stage d (the bound-12 checks beside the timed-out ones): the same property to a SHORTER bound, a shorter claim, reported as such.
+C("agent_progress_within_8_bound_16", "FE6", "agent", "sys_agent", AGT, dict(AG, OPQ=2, RSQ=2), 16, 0,
+  "BOUNDED, 16 cycles from reset. ADDED: bound 16 in the place of 30. Bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most 8 consecutive cycles pass without a "
+  "response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. NOT a liveness proof",
+  rtl_defines=["FORMAL_AGT", "FORMAL_AGT_PROG=8"], defines=["FORMAL"], cover=16)

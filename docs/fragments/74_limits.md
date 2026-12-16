@@ -10,8 +10,9 @@
 6. **XE1 ran on single-port banks**, the only place where the bank arbiter decides between ports; the scheduling model has no validated row for those runs.
 7. **The scheduling model is outside its validated domain** at an external request latency of 256 cycles, and is visibly off (within 10 %) under the gated
    interface and under binding fixed credits.
-8. **The table's proofs of the refinement (docs/71) are on the file before the hint output was added.** On the file of stage e the table was proved again
-   only in the configurations of the control-arbiter checks (2, 3 and 4 ports; 2 entries); the other groups of docs/71 were not repeated. The mechanisms-off
-   records, lint, the unit suite and the 115 workload runs are on the files of stage e.
+8. **The proofs of the refinement (docs/71) are on the files before the hint output was added.** On the files of stage e the table alone was proved again
+   (group `own` of stage d and the control-arbiter checks, section 6) and the two-port composition was checked again with free levels; the registered-mode
+   table checks, the guard, the engine, the DMA-IN controller and the DMA-OUT path groups of docs/71 were not repeated (their files, the front apart, did not
+   change; the front gained one output). The mechanisms-off records, lint, the unit suite and the 115 workload runs are on the files of stage e.
 9. **Structural figures are a mapper's levels, not timing** (docs/71 section 2).
 10. **AC-38 and AC-81: NO CI RESULT** (billing). No Docker-container validation was performed.
