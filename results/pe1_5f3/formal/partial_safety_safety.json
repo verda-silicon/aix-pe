@@ -1,0 +1,255 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:28:43",
+ "ended": "2026-12-16T06:40:23",
+ "group": "safety",
+ "whole_group": false,
+ "checks": 7,
+ "as_planned": 7,
+ "rows": [
+  {
+   "name": "s1_write_lane_ownership_2_lanes",
+   "row": "S1",
+   "group": "safety",
+   "top": "l1_wr_s1_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (requests of any address and length, the stream, the grants, the limits, the port's flush in any cycle): S1, the word address a write lane asks for lies inside the range of the request it belongs to, and that request is accepted and not acknowledged; with the counting invariant F3 to F5 of PE-1.4 as part of the induction. 2_lanes",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 442.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 152.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 289.3
+  },
+  {
+   "name": "s1_write_lane_ownership_4_lanes",
+   "row": "S1",
+   "group": "safety",
+   "top": "l1_wr_s1_ind",
+   "parameters": {
+    "NLW": 4,
+    "NO": 4,
+    "WF": 4,
+    "WQ": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (requests of any address and length, the stream, the grants, the limits, the port's flush in any cycle): S1, the word address a write lane asks for lies inside the range of the request it belongs to, and that request is accepted and not acknowledged; with the counting invariant F3 to F5 of PE-1.4 as part of the induction. 4_lanes",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 699.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 26.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 672.8
+  },
+  {
+   "name": "s2_read_lane_ownership_latency_1",
+   "row": "S2",
+   "group": "safety",
+   "top": "l1_rd_s2_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. latency_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 110.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 40.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 69.6
+  },
+  {
+   "name": "s2_read_lane_ownership_latency_2",
+   "row": "S2",
+   "group": "safety",
+   "top": "l1_rd_s2_ind",
+   "parameters": {
+    "FRLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 105.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 40.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 64.6
+  },
+  {
+   "name": "s2_read_lane_ownership_4_lanes",
+   "row": "S2",
+   "group": "safety",
+   "top": "l1_rd_s2_ind",
+   "parameters": {
+    "NLR": 4,
+    "NI": 2,
+    "RB": 4,
+    "RQ": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. 4_lanes",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 518.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 6,
+   "bmc_seconds": 1.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 516.6
+  },
+  {
+   "name": "s3_interconnect_grants_1r1w_latency_1",
+   "row": "S3",
+   "group": "safety",
+   "top": "l1_xbar4_fv",
+   "parameters": {
+    "TP": 1,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists. 1r1w_latency_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 4.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.7,
+   "induction": "PASS",
+   "induction_k": 3,
+   "induction_seconds": 0.3
+  },
+  {
+   "name": "s3_interconnect_grants_1rw_latency_2",
+   "row": "S3",
+   "group": "safety",
+   "top": "l1_xbar4_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists. 1rw_latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 4.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.8,
+   "induction": "PASS",
+   "induction_k": 4,
+   "induction_seconds": 0.5
+  }
+ ]
+}

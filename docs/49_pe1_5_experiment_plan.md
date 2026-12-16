@@ -328,3 +328,12 @@ Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS;
 | a to f | as section 4f; stage f reviewed by the owner (docs/80): AC-70, AC-75, AC-79 partially satisfied; the candidate configuration named |
 | f.2 | executed (`results/pe1_5f2/`): read latency 3 and 4 in the L1 (latency 1 and 2 unchanged against their records); integrated validation and bounded DSE of the candidate; `L1ORG = 1` (cycle-identical, not adopted); path attribution (L1 at 64-byte words, subsystem at 8 x 8; the 64 x 64 top did not complete); model V2 on holdout (not adopted); proof-obligation matrix: writes at the banks established by composition, the agent's progress bound machine-checked, reads NOT ESTABLISHED. 130 of 180 workload runs. STOPPED for the owner's closure review (docs/84) |
 | PE-2 | not started; not authorized |
+
+## 4h. State at review stop 7 (stage f.3 executed; docs/85 to docs/89)
+
+| stage | state |
+|---|---|
+| a to f.2 | as section 4g; stage f.2 reviewed by the owner (docs/85): positive results accepted; OB-3, OB-8, AC-70, AC-73, AC-76, AC-38, AC-81 kept open; no closure, conditional or not; Model V2 approved as the recommended model version |
+| f.3 | executed (`results/pe1_5f3/`), formal only, no design logic changed, no workload run: the read-side ownership proof by a joint invariant (OB-3: proposed established by composition; the monolithic two-port induction timed out); the audit of the flush assumption (it excluded a legal behaviour; corrected and proved of the guard); a vacuity audit (five vacuous records of stage f.2 found and the checks run correctly); the agent's progress bound with nonzero delays, the L1's service lemmas and the lane-grant bounds (OB-8: layers machine-checked, composition written, NOT ESTABLISHED end to end); the AC-70 amendment proposal; the candidate's assumption matrix (docs/88). **Stopped for the owner's final review (docs/89)** |
+| PE-2 | not started; not authorized |
+

@@ -177,6 +177,7 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-67 to AC-72 | conditionally ACCEPTED by the owner as proposed in docs/75 (docs/76): AC-67 (negative result), 68, 69, 71, 72 satisfied; AC-70 PARTIALLY SATISFIED. After stage f: AC-70 PROPOSED satisfied (docs/79), awaiting the owner |
 | AC-70, AC-75, AC-79 | PARTIALLY SATISFIED (owner, docs/80) |
 | AC-73, AC-74, AC-76, AC-78, AC-80, AC-82 | stage f.2 EXECUTED, at review stop 6; statuses PROPOSED in docs/84 section 1: AC-74 and AC-78 satisfied; AC-73, AC-76, AC-80 partially; AC-82 offered. AC-81 NO CI RESULT |
+| after stage f.3 (docs/85, docs/89) | NO criterion text is changed and none is upgraded. Owner (docs/85): AC-70 PARTIALLY SATISFIED (the amendment of docs/89 section 4 is a PROPOSAL); AC-73 and AC-76 partial, not reopened; AC-38 and AC-81 NO CI RESULT. PROPOSED for the final review: AC-62 and AC-63 re-read against docs/82 OB-2 and OB-3 (write side and read side established by composition, assumption E-b asserted); AC-74 unchanged in status, with its guard lemmas now actually proved (five stage-f.2 records were vacuous: docs/87 section 3) |
 | (superseded line, kept) AC-73 to AC-82 | the authorized part of stage f EXECUTED (docs/76 to docs/79), at review stop 5: AC-75 and AC-79 PROPOSED partially satisfied; AC-73, AC-74, AC-76, AC-78, AC-82 not started (not budgeted by docs/76); AC-81 NO CI RESULT |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.

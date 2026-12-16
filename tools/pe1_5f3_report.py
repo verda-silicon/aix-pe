@@ -14,7 +14,7 @@ RES = os.path.join(ROOT, "results", "pe1_5f3")
 table = D.table
 STAGE_COMMIT = None      # set to the stage's results commit when the stage is closed
 LINES = [("ob3", "OB-3 read-side ownership", 8), ("ob8", "OB-8 composed progress", 6), ("ac70", "AC-70 fairness verification", 2), ("regression", "candidate regression", 2), ("contingency", "contingency", 2)]
-G2L = {"rdown": "ob3", "gfl": "ob3", "progd": "ob8", "l1svc": "ob8", "lane": "ac70"}
+G2L = {"rdown": "ob3", "gfl": "ob3", "progd": "ob8", "l1svc": "ob8", "lane": "ac70", "ownpath": "contingency", "pathcfg": "contingency", "bugs": "regression (the `bug_rdown_*`, `bug_s2_*` rows: ob3)"}
 
 
 def line_of(check, group=None):
@@ -92,11 +92,13 @@ def build():
     A("")
     rev = {}
     for g, d in F.items():
-        files = {}
+        files = set(); ch = {}
         for r in d["rows"]:
-            files.update(r.get("files", {}))
-        ch = sorted(f for f, h in files.items() if fh(f) != h)
-        rev[g] = dict(files=len(files), changed=ch)
+            for f, h in r.get("files", {}).items():
+                files.add(f)
+                if fh(f) != h:
+                    ch.setdefault(f, []).append(r["name"])      # per ROW: a group recorded in several selections may hold rows on different file contents
+        rev[g] = dict(files=len(files), changed=[f"{f} (row{'s' if len(v) > 1 else ''} {', '.join('`' + n + '`' for n in v)})" for f, v in sorted(ch.items())])
     json.dump(dict(what="for each recorded group: the files its checks read whose content differs from " + (STAGE_COMMIT or "the working tree"), groups=rev), open(os.path.join(RES, "formal", "revisions.json"), "w"), indent=1)
     A(table(["group", "budget line", "run", "checks", "as planned", "INDUCTIVE", "BOUNDED", "EXPECTED COUNTEREXAMPLE", "other", "seconds", "files it read equal the stage's final files"],
             [[f"`{g}`", G2L.get(g, "regression"), f"{d.get('started')} to {d.get('ended')}", len(d["rows"]), sum(1 for r in d["rows"] if r["as_planned"]),
@@ -109,6 +111,12 @@ def build():
         A("Not as planned, each reported as it is:")
         A("")
         A(table(["check", "group", "result", "detail"], [[f"`{r['name']}`", g, r["result_class"], f"bmc {r.get('bmc')}, induction {r.get('induction', '-')}, covers {r.get('covers_reached', '-')}/{r.get('covers_total', '-')}; unreached: {', '.join(r.get('covers_unreached') or []) or '-'}"] for g, r in nap]))
+        A("")
+    spec = __import__("importlib.util").util.spec_from_file_location("pe1_5d_drv", os.path.join(ROOT, "formal", "pe1_5d.py")); DR = __import__("importlib.util").util.module_from_spec(spec); spec.loader.exec_module(DR); DR.load_checks()
+    have = {r["name"] for g, r in allr}
+    notrun = [c["name"] for c in DR.A.CHECKS if c["group"] in ("rdown", "gfl", "lane", "l1svc", "progd") and c["name"] not in have]
+    if notrun:
+        A("**Planned and NOT RUN** (docs/86 addition 7: the induction of `rdown_2_ports` timed out; these have the same model or a larger one and were not started; no result exists for them): " + ", ".join(f"`{n}`" for n in notrun) + ".")
         A("")
     if SUP:
         A("First recorded runs kept beside their reruns (not counted above; their solver time is in the ledger):")

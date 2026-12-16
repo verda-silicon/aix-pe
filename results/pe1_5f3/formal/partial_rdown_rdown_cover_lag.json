@@ -1,0 +1,74 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 1,
+ "started": "2026-12-16T07:09:26",
+ "ended": "2026-12-16T07:46:12",
+ "group": "rdown",
+ "whole_group": false,
+ "checks": 1,
+ "as_planned": 0,
+ "rows": [
+  {
+   "name": "rdown_cover_lag",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "WIDE": 1,
+    "NI": 3,
+    "RQ": 3,
+    "LAGCOV": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "BOUNDED, with a COVER: the tracker three requests behind the channel (three one-word requests taken in one cycle). Lemma JR of stage f.2 (\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ",
+   "expect": "PASS",
+   "result_class": "UNKNOWN",
+   "as_planned": false,
+   "seconds": 2205.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[0].u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[0].u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[0].u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[0].u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "UNKNOWN",
+   "bmc_depth": 14,
+   "bmc_seconds": 2203.8
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:47:12",
+ "ended": "2026-12-16T07:03:02",
+ "group": "ownl1",
+ "whole_group": false,
+ "checks": 3,
+ "as_planned": 3,
+ "rows": [
+  {
+   "name": "own_l1_1r1w_bound_12",
+   "row": "FD1,FD2,FD3,FD7,FD12,FD14",
+   "group": "ownl1",
+   "top": "own_l1_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. ADDED: bound 12 in the place of 16 or 18. 1R1W banks, read latency 1",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 599.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 596.1,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 4,
+    "own_l1_fv.sv:99.5-99.60": 6,
+    "own_l1_fv.sv:88.7-88.44": 6,
+    "own_l1_fv.sv:91.7-91.44": 6,
+    "own_l1_fv.sv:87.7-87.61": 6,
+    "own_l1_fv.sv:100.5-100.126": 6,
+    "own_l1_fv.sv:86.7-86.44": 7,
+    "own_l1_fv.sv:90.7-90.44": 7
+   },
+   "cover_depth": 14,
+   "cover_seconds": 2.0,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_l1_1rw_latency_2_bound_12",
+   "row": "FD1,FD2,FD3,FD7,FD12,FD14",
+   "group": "ownl1",
+   "top": "own_l1_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. ADDED: bound 12 in the place of 16 or 18. Single-port banks, read latency 2",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 738.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 735.4,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 4,
+    "own_l1_fv.sv:99.5-99.60": 6,
+    "own_l1_fv.sv:91.7-91.44": 6,
+    "own_l1_fv.sv:88.7-88.44": 6,
+    "own_l1_fv.sv:87.7-87.61": 6,
+    "own_l1_fv.sv:100.5-100.126": 6,
+    "own_l1_fv.sv:86.7-86.44": 7,
+    "own_l1_fv.sv:90.7-90.44": 7
+   },
+   "cover_depth": 14,
+   "cover_seconds": 1.6,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_l1_l1_reset_bound_12",
+   "row": "FD6",
+   "group": "ownl1",
+   "top": "own_l1_fv",
+   "parameters": {
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. ADDED: bound 12 in the place of 16 or 18. With the L1's reset in any cycle",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 950.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 947.1,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 4,
+    "own_l1_fv.sv:88.7-88.44": 6,
+    "own_l1_fv.sv:99.5-99.60": 6,
+    "own_l1_fv.sv:91.7-91.44": 6,
+    "own_l1_fv.sv:87.7-87.61": 6,
+    "own_l1_fv.sv:100.5-100.126": 6,
+    "own_l1_fv.sv:86.7-86.44": 7,
+    "own_l1_fv.sv:90.7-90.44": 7
+   },
+   "cover_depth": 14,
+   "cover_seconds": 2.2,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  }
+ ]
+}

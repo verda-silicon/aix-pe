@@ -255,3 +255,11 @@ remain NOT ESTABLISHED.
 The proof-obligation matrix of the candidate, requirement by requirement with the RTL files and hashes of every lemma: docs/82. The ledger by budget line,
 every group's classes and the checks not as planned: docs/83 section 6, records in `results/pe1_5f2/formal/`. The five timed-out checks of stages d and e
 were not run; what a compositional proof now establishes of their content, and what it does not, is docs/82 (OB-2, OB-3, OB-8).
+
+## 15. Stage f.3: where the results are (review stop 7)
+
+Results and ledger by budget line: docs/87 (records in `results/pe1_5f3/formal/`). The proof-obligation matrix, rewritten for OB-2, OB-3, OB-7, OB-8 and
+OB-10 on the stage's records: docs/82. Every assumption of every formal block and harness the candidate's obligations read, with provenance, justification
+and discharge: docs/88 (`spec/pe1_5/candidate_assumptions.yaml`; stage a's historical matrix is unchanged). The vacuity audit of every recorded check of
+stages d to f.3: docs/87 section 3. The five timed-out checks of stages d and e were not run; `rdown_2_ports` of this stage is a sixth timeout record.
+

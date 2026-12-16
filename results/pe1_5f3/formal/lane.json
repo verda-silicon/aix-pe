@@ -1,0 +1,354 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-16T07:22:29",
+ "ended": "2026-12-16T07:31:47",
+ "group": "lane",
+ "whole_group": true,
+ "checks": 6,
+ "as_planned": 6,
+ "rows": [
+  {
+   "name": "lane_wait_write_1r1w",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "RD": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real write channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. WRITE: wait + NC x (older lanes of the channel at the same bank) + (places from the bank's pointer) <= NLW x NC - 1; a lane request waits at most 3 cycles. Nothing is assumed of any client. lane_wait_write_1r1w",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 319.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_ptr[0:0]",
+     "dut.g_bank[0].g_tp.g_arb.g_r03.u_w.g_r012.ptr"
+    ],
+    [
+     "p_ptr[1:1]",
+     "dut.g_bank[1].g_tp.g_arb.g_r03.u_w.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 127.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 190.5,
+   "cover_steps": {
+    "lane_wait_fv.sv:74.9-74.29": 9
+   },
+   "cover_depth": 12,
+   "cover_seconds": 1.0,
+   "covers_reached": 1,
+   "covers_total": 2,
+   "covers_unreached": [
+    "lane_wait_fv.sv:75.9-75.39"
+   ]
+  },
+  {
+   "name": "lane_wait_write_1rw",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "TP": 0,
+    "RD": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real write channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. WRITE: wait + NC x (older lanes of the channel at the same bank) + (places from the bank's pointer) <= NLW x NC - 1; a lane request waits at most 7 cycles. Nothing is assumed of any client. lane_wait_write_1rw",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 421.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_ptr[1:0]",
+     "dut.g_bank[0].g_sp.g_r03.u_a.g_r012.ptr"
+    ],
+    [
+     "p_ptr[3:2]",
+     "dut.g_bank[1].g_sp.g_r03.u_a.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 198.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 222.5,
+   "cover_steps": {
+    "lane_wait_fv.sv:74.9-74.29": 9
+   },
+   "cover_depth": 12,
+   "cover_seconds": 0.6,
+   "covers_reached": 1,
+   "covers_total": 2,
+   "covers_unreached": [
+    "lane_wait_fv.sv:75.9-75.39"
+   ]
+  },
+  {
+   "name": "lane_wait_write_1r1w_4_lanes",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "NLW": 4,
+    "RD": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real write channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. WRITE: wait + NC x (older lanes of the channel at the same bank) + (places from the bank's pointer) <= NLW x NC - 1; a lane request waits at most 7 cycles. Nothing is assumed of any client. lane_wait_write_1r1w_4_lanes",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 557.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_ptr[0:0]",
+     "dut.g_bank[0].g_tp.g_arb.g_r03.u_w.g_r012.ptr"
+    ],
+    [
+     "p_ptr[1:1]",
+     "dut.g_bank[1].g_tp.g_arb.g_r03.u_w.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 257.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 299.0,
+   "cover_steps": {
+    "lane_wait_fv.sv:74.9-74.29": 9
+   },
+   "cover_depth": 12,
+   "cover_seconds": 0.8,
+   "covers_reached": 1,
+   "covers_total": 2,
+   "covers_unreached": [
+    "lane_wait_fv.sv:75.9-75.39"
+   ]
+  },
+  {
+   "name": "lane_wait_read_1r1w",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "RD": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real read channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. READ: two lanes of one channel never ask for the same bank (NLR divides NB); a lane request waits at most NC - 1 = 1 cycles. Nothing is assumed of any client. lane_wait_read_1r1w",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 90.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [
+    [
+     "p_ptr[0:0]",
+     "dut.g_bank[0].g_tp.g_arb.g_r03.u_r.g_r012.ptr"
+    ],
+    [
+     "p_ptr[1:1]",
+     "dut.g_bank[1].g_tp.g_arb.g_r03.u_r.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 33.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 56.0,
+   "cover_steps": {
+    "lane_wait_fv.sv:69.9-69.33": 5
+   },
+   "cover_depth": 12,
+   "cover_seconds": 0.1,
+   "covers_reached": 1,
+   "covers_total": 1,
+   "covers_unreached": []
+  },
+  {
+   "name": "lane_wait_read_1rw",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "TP": 0,
+    "RD": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real read channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. READ: two lanes of one channel never ask for the same bank (NLR divides NB); a lane request waits at most NC - 1 = 3 cycles. Nothing is assumed of any client. lane_wait_read_1rw",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 110.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [
+    [
+     "p_ptr[1:0]",
+     "dut.g_bank[0].g_sp.g_r03.u_a.g_r012.ptr"
+    ],
+    [
+     "p_ptr[3:2]",
+     "dut.g_bank[1].g_sp.g_r03.u_a.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 33.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 76.7,
+   "cover_steps": {
+    "lane_wait_fv.sv:69.9-69.33": 7
+   },
+   "cover_depth": 12,
+   "cover_seconds": 0.3,
+   "covers_reached": 1,
+   "covers_total": 1,
+   "covers_unreached": []
+  },
+  {
+   "name": "lane_wait_read_1rw_latency_2",
+   "row": "AC-70",
+   "group": "lane",
+   "top": "lane_wait_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2,
+    "RD": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real read channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. READ: two lanes of one channel never ask for the same bank (NLR divides NB); a lane request waits at most NC - 1 = 3 cycles. Nothing is assumed of any client. lane_wait_read_1rw_latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 133.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/lane_wait_fv.sv": "f3e3e679ab31b670",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [
+    [
+     "p_ptr[1:0]",
+     "dut.g_bank[0].g_sp.g_r03.u_a.g_r012.ptr"
+    ],
+    [
+     "p_ptr[3:2]",
+     "dut.g_bank[1].g_sp.g_r03.u_a.g_r012.ptr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 48.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 84.2,
+   "cover_steps": {
+    "lane_wait_fv.sv:69.9-69.33": 7
+   },
+   "cover_depth": 12,
+   "cover_seconds": 0.2,
+   "covers_reached": 1,
+   "covers_total": 1,
+   "covers_unreached": []
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 1,
+ "started": "2026-12-16T06:29:43",
+ "ended": "2026-12-16T06:34:57",
+ "group": "bugs",
+ "whole_group": false,
+ "checks": 1,
+ "as_planned": 0,
+ "rows": [
+  {
+   "name": "bug_rdown_lane_word_beyond_the_request_bound_14",
+   "row": "OB-3",
+   "group": "bugs",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rdown_1_port: the read channel issues one lane word beyond its request, searched to 14 cycles (docs/86 addition 4: within 10 cycles of the reset no request has all its words issued, so the 10-cycle check could not reach the bug)",
+   "expect": "FAIL",
+   "result_class": "NOT DETECTED from reset (the invariant is no longer inductive)",
+   "as_planned": false,
+   "seconds": 314.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[0].u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[0].u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[0].u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[0].u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_rd.v",
+     "old": "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});",
+     "new": "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});"
+    }
+   ],
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 309.5,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 1,
+   "induction_seconds": 3.0,
+   "induction_detail": [
+    "rdown_fv: l1_rd.v:225.7-225.44 ($flattenl1_rd.v:225$assert$12237)",
+    "rdown_fv: l1_rd.v:227.69-227.132 ($flattenl1_rd.v:227$assert$12259)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "what": "for each recorded group: the files its checks read whose content differs from the working tree",
+ "groups": {
+  "bugs": {
+   "files": 32,
+   "changed": [
+    "formal/pe1_5d/rdown_fv.sv (rows `bug_rdown_tracker_ends_one_word_early`, `bug_rdown_end_without_the_last_word`, `bug_rdown_lane_word_beyond_the_request`, `bug_rdown_read_count_not_raised`)"
+   ]
+  },
+  "cfg": {
+   "files": 5,
+   "changed": []
+  },
+  "ctl": {
+   "files": 2,
+   "changed": []
+  },
+  "ebugs": {
+   "files": 3,
+   "changed": []
+  },
+  "gfl": {
+   "files": 2,
+   "changed": []
+  },
+  "l1svc": {
+   "files": 4,
+   "changed": []
+  },
+  "lane": {
+   "files": 8,
+   "changed": []
+  },
+  "own": {
+   "files": 2,
+   "changed": []
+  },
+  "ownpath": {
+   "files": 19,
+   "changed": []
+  },
+  "agent": {
+   "files": 1,
+   "changed": []
+  },
+  "ownl1": {
+   "files": 15,
+   "changed": []
+  },
+  "rdown": {
+   "files": 8,
+   "changed": [
+    "formal/pe1_5d/rdown_fv.sv (row `rdown_2_ports`)"
+   ]
+  },
+  "reg": {
+   "files": 4,
+   "changed": []
+  },
+  "rlat4": {
+   "files": 18,
+   "changed": []
+  },
+  "safety": {
+   "files": 10,
+   "changed": []
+  },
+  "pathcfg": {
+   "files": 19,
+   "changed": []
+  },
+  "prog": {
+   "files": 1,
+   "changed": []
+  },
+  "progd": {
+   "files": 1,
+   "changed": []
+  },
+  "regression": {
+   "files": 2,
+   "changed": []
+  },
+  "regrst": {
+   "files": 2,
+   "changed": []
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:16:29",
+ "ended": "2026-12-16T07:22:29",
+ "group": "rdown",
+ "whole_group": false,
+ "checks": 1,
+ "as_planned": 0,
+ "rows": [
+  {
+   "name": "rdown_2_ports",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 2_ports",
+   "expect": "PASS",
+   "result_class": "TIMEOUT",
+   "as_planned": false,
+   "seconds": 3960.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "306aaad545cac0c8",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 180.7,
+   "induction": "TIMEOUT",
+   "induction_k": 1,
+   "induction_seconds": 3600.0,
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 11
+   },
+   "cover_depth": 20,
+   "cover_seconds": 178.1,
+   "covers_reached": 29,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50"
+   ],
+   "files_corrected_by_hand": "formal/pe1_5d/rdown_fv.sv: the driver takes a file's hash when the check ENDS; this check read the harness at 06:16 (the content of commit d56ad97) and ended at 07:22, after the harness had been edited (docs/86 addition 4). The hash recorded by the driver was afff5450951bb435 (the edited file); it is replaced here by the hash of the content the check actually read"
+  }
+ ],
+ "note": "the first recorded run of group rdown (2026-12-16T06:16), on formal/pe1_5d/rdown_fv.sv BEFORE the correction of docs/86 addition 4, written by the driver as partial_rdown_rdown.json and split by hand into two files, the rows unchanged: this file holds rdown_2_ports, whose induction TIMED OUT; it is a result of the stage and is not run again"
+}

@@ -1,0 +1,359 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:16:29",
+ "ended": "2026-12-16T07:22:29",
+ "group": "rdown",
+ "whole_group": false,
+ "checks": 6,
+ "as_planned": 0,
+ "rows": [
+  {
+   "name": "rdown_1_port",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 1_port",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": false,
+   "seconds": 808.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 32.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 743.4,
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 11
+   },
+   "cover_depth": 20,
+   "cover_seconds": 31.9,
+   "covers_reached": 28,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50",
+    "l1_own.v:426.5-426.116"
+   ]
+  },
+  {
+   "name": "rdown_1_port_latency_2",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 1_port_latency_2",
+   "expect": "PASS",
+   "result_class": "NOT ESTABLISHED",
+   "as_planned": false,
+   "seconds": 65.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "306aaad545cac0c8",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 30.4,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 1,
+   "induction_seconds": 1.0,
+   "induction_detail": [
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:165.26-165.57 ($l1_rd.v:165$assert$12359)",
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:189.5-189.24 ($l1_rd.v:189$assert$12458)",
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:228.54-228.116 ($l1_rd.v:228$assert$12595)"
+   ],
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 12
+   },
+   "cover_depth": 20,
+   "cover_seconds": 32.4,
+   "covers_reached": 28,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50",
+    "l1_own.v:426.5-426.116"
+   ]
+  },
+  {
+   "name": "rdown_1_port_latency_4",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "RLAT": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 1_port_latency_4",
+   "expect": "PASS",
+   "result_class": "NOT ESTABLISHED",
+   "as_planned": false,
+   "seconds": 74.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "306aaad545cac0c8",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 37.2,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 1,
+   "induction_seconds": 1.5,
+   "induction_detail": [
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:165.26-165.57 ($l1_rd.v:165$assert$12359)",
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:188.5-188.24 ($l1_rd.v:188$assert$12456)",
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:189.5-189.24 ($l1_rd.v:189$assert$12458)",
+    "rdown_fv.\\g_port[0].u_rd : l1_rd.v:228.54-228.116 ($l1_rd.v:228$assert$12595)"
+   ],
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 14
+   },
+   "cover_depth": 20,
+   "cover_seconds": 34.4,
+   "covers_reached": 27,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:163.5-163.30",
+    "l1_guard.v:168.5-168.50",
+    "l1_own.v:426.5-426.116"
+   ]
+  },
+  {
+   "name": "rdown_1_port_l1_reset",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 1_port_l1_reset",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": false,
+   "seconds": 836.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 44.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 753.2,
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 11
+   },
+   "cover_depth": 20,
+   "cover_seconds": 38.2,
+   "covers_reached": 28,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50",
+    "l1_own.v:426.5-426.116"
+   ]
+  },
+  {
+   "name": "rdown_1_port_2_words",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "NI": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. 1_port_2_words",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": false,
+   "seconds": 1138.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 30.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1078.7,
+   "cover_steps": {
+    ":": 3,
+    "rdown_fv.sv:122.7-122.58": 7,
+    "rdown_fv.sv:123.7-123.48": 8,
+    "rdown_fv.sv:124.7-124.28": 11,
+    "rdown_fv.sv:125.21-125.59": 11
+   },
+   "cover_depth": 20,
+   "cover_seconds": 27.4,
+   "covers_reached": 29,
+   "covers_total": 31,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50",
+    "l1_own.v:426.5-426.116"
+   ]
+  },
+  {
+   "name": "rdown_cover_lag",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_fv",
+   "parameters": {
+    "NP": 1,
+    "WIDE": 1,
+    "NI": 3,
+    "RQ": 3,
+    "LAGCOV": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "BOUNDED, with a COVER: the tracker three requests behind the channel (three one-word requests taken in one cycle). Lemma JR of stage f.2 (\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ",
+   "expect": "PASS",
+   "result_class": "ERROR",
+   "as_planned": false,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_fv.sv": "afff5450951bb435",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "ERROR",
+   "detail": "/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:112\nWarning: Replacing memory \\l_e with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:109\nWarning: Replacing memory \\l_d with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:109\nWarning: Replacing memory \\l_a with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:109\nWarning: Replacing memory \\fd with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:101\nWarning: Replacing memory \\qe with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:96\nWarning: Replacing memory \\qi with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:96\nWarning: Replacing memory \\ql with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:96\nWarning: Replacing memory \\qn with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:96\nWarning: Replacing memory \\qa with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:96\nWarning: Replacing memory \\q_rem with list of registers. See /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/rtl/l1/l1_wr.v:92\nERROR: Module `\\$pos' referenced in module `\\rdown_fv' in cell `\\pb_p_gs' is not part of the design.\n"
+  }
+ ],
+ "note": "the first recorded run of group rdown (2026-12-16T06:16), on formal/pe1_5d/rdown_fv.sv BEFORE the correction of docs/86 addition 4, written by the driver as partial_rdown_rdown.json and split by hand into two files, the rows unchanged: this file holds the other rows, every one of which was run again on the corrected harness (rdown_cover_lag ended in an ERROR here because the harness file was edited while the group was running)"
+}

@@ -1,0 +1,405 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T07:10:12",
+ "ended": "2026-12-16T07:36:34",
+ "group": "rdown",
+ "whole_group": false,
+ "checks": 4,
+ "as_planned": 4,
+ "rows": [
+  {
+   "name": "rdown_abs_port_1",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_abs_fv",
+   "parameters": {
+    "REALP": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. TWO ports at the table and the front, ONE of them real (its guard and channels, every invariant above); what the other port's guard and channels give is FREE within the statements the real port is shown to keep (ready only while open; a flush done only while not open; never more outstanding requests than the table counts places for). port_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 442.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_abs_fv.sv": "65a90f5dd13e2c86",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[1].g_r.u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[1].g_r.u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[1].g_r.u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[1].g_r.u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 45.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 369.4,
+   "cover_steps": {
+    "l1_own.v:362.7-362.36": 2,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_own.v:423.5-423.53": 5,
+    "l1_guard.v:167.5-167.47": 5,
+    "l1_own.v:361.7-361.70": 5,
+    "l1_own.v:420.5-420.91": 5,
+    "l1_guard.v:162.5-162.38": 6,
+    "l1_guard.v:166.75-166.108": 6,
+    "l1_own.v:418.5-418.36": 6,
+    "l1_own.v:419.5-419.36": 6,
+    "l1_own.v:422.5-422.73": 6,
+    "l1_own.v:425.5-425.86": 6,
+    "l1_own.v:426.5-426.116": 6,
+    "l1_own.v:424.5-424.73": 6,
+    "l1_own.v:363.7-363.81": 6,
+    "l1_own.v:364.7-364.56": 6,
+    "l1_own.v:416.5-416.58": 7,
+    "l1_guard.v:161.5-161.22": 7,
+    "rdown_abs_fv.sv:152.7-152.58": 7,
+    "l1_own.v:427.5-427.48": 8,
+    "rdown_abs_fv.sv:153.7-153.48": 8,
+    "l1_guard.v:169.5-169.56": 9,
+    "rdown_abs_fv.sv:154.7-154.28": 11,
+    "l1_guard.v:163.5-163.30": 13,
+    "l1_own.v:417.5-417.110": 16
+   },
+   "cover_depth": 20,
+   "cover_seconds": 25.9,
+   "covers_reached": 29,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50"
+   ]
+  },
+  {
+   "name": "rdown_abs_port_0_latency_4",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_abs_fv",
+   "parameters": {
+    "REALP": 0,
+    "RLAT": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. TWO ports at the table and the front, ONE of them real (its guard and channels, every invariant above); what the other port's guard and channels give is FREE within the statements the real port is shown to keep (ready only while open; a flush done only while not open; never more outstanding requests than the table counts places for). port_0_latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 541.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_abs_fv.sv": "65a90f5dd13e2c86",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[0].g_r.u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[0].g_r.u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[0].g_r.u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[0].g_r.u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 43.0,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 461.7,
+   "cover_steps": {
+    "l1_own.v:362.7-362.36": 2,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:167.5-167.47": 5,
+    "l1_own.v:423.5-423.53": 5,
+    "l1_own.v:361.7-361.70": 5,
+    "l1_own.v:420.5-420.91": 5,
+    "l1_own.v:419.5-419.36": 6,
+    "l1_own.v:364.7-364.56": 6,
+    "l1_own.v:424.5-424.73": 6,
+    "l1_own.v:422.5-422.73": 6,
+    "l1_own.v:363.7-363.81": 6,
+    "l1_own.v:418.5-418.36": 6,
+    "l1_own.v:425.5-425.86": 6,
+    "l1_own.v:426.5-426.116": 6,
+    "l1_guard.v:166.75-166.108": 6,
+    "l1_guard.v:162.5-162.38": 6,
+    "l1_own.v:416.5-416.58": 7,
+    "rdown_abs_fv.sv:152.7-152.58": 7,
+    "l1_guard.v:161.5-161.22": 7,
+    "l1_own.v:427.5-427.48": 8,
+    "rdown_abs_fv.sv:153.7-153.48": 8,
+    "l1_guard.v:169.5-169.56": 9,
+    "rdown_abs_fv.sv:154.7-154.28": 14,
+    "l1_own.v:417.5-417.110": 16
+   },
+   "cover_depth": 20,
+   "cover_seconds": 35.1,
+   "covers_reached": 28,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:163.5-163.30",
+    "l1_guard.v:168.5-168.50"
+   ]
+  },
+  {
+   "name": "rdown_abs_port_0_l1_reset",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_abs_fv",
+   "parameters": {
+    "REALP": 0,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. TWO ports at the table and the front, ONE of them real (its guard and channels, every invariant above); what the other port's guard and channels give is FREE within the statements the real port is shown to keep (ready only while open; a flush done only while not open; never more outstanding requests than the table counts places for). port_0_l1_reset",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1582.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_abs_fv.sv": "65a90f5dd13e2c86",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[0].g_r.u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[0].g_r.u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[0].g_r.u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[0].g_r.u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 80.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1446.9,
+   "cover_steps": {
+    "l1_own.v:362.7-362.36": 2,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_own.v:423.5-423.53": 5,
+    "l1_own.v:361.7-361.70": 5,
+    "l1_own.v:420.5-420.91": 5,
+    "l1_guard.v:167.5-167.47": 5,
+    "l1_own.v:424.5-424.73": 6,
+    "l1_own.v:422.5-422.73": 6,
+    "l1_own.v:363.7-363.81": 6,
+    "l1_own.v:364.7-364.56": 6,
+    "l1_guard.v:162.5-162.38": 6,
+    "l1_guard.v:166.75-166.108": 6,
+    "l1_own.v:418.5-418.36": 6,
+    "l1_own.v:426.5-426.116": 6,
+    "l1_own.v:419.5-419.36": 6,
+    "l1_own.v:425.5-425.86": 6,
+    "l1_own.v:416.5-416.58": 7,
+    "l1_guard.v:161.5-161.22": 7,
+    "rdown_abs_fv.sv:152.7-152.58": 7,
+    "l1_own.v:427.5-427.48": 8,
+    "rdown_abs_fv.sv:153.7-153.48": 8,
+    "l1_guard.v:169.5-169.56": 9,
+    "rdown_abs_fv.sv:154.7-154.28": 11,
+    "l1_guard.v:163.5-163.30": 13,
+    "l1_own.v:417.5-417.110": 16
+   },
+   "cover_depth": 20,
+   "cover_seconds": 53.5,
+   "covers_reached": 29,
+   "covers_total": 30,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50"
+   ]
+  },
+  {
+   "name": "rdown_abs_port_0_combinational_control",
+   "row": "OB-3",
+   "group": "rdown",
+   "top": "rdown_abs_fv",
+   "parameters": {
+    "REALP": 0,
+    "RCM": 0
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_ALIGN",
+    "FORMAL_OWN",
+    "FORMAL_RDJ",
+    "FORMAL_OWN_ENV_ASSERT",
+    "FORMAL_RD_FLUSH_ASSERT"
+   ],
+   "what": "INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, not assumed; the tracker's count never exceeds RQ. TWO ports at the table and the front, ONE of them real (its guard and channels, every invariant above); what the other port's guard and channels give is FREE within the statements the real port is shown to keep (ready only while open; a flush done only while not open; never more outstanding requests than the table counts places for). port_0_combinational_control",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 567.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/rdown_abs_fv.sv": "65a90f5dd13e2c86",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [
+    [
+     "p_gs[1:0]",
+     "g_port[0].g_r.u_g.st"
+    ],
+    [
+     "p_gs[3:2]",
+     "g_port[0].g_r.u_g.dr"
+    ],
+    [
+     "p_gs[6:4]",
+     "g_port[0].g_r.u_rd.f_flc"
+    ],
+    [
+     "p_gs[7:7]",
+     "g_port[0].g_r.u_rd.f_fr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 75.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 467.1,
+   "cover_steps": {
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_own.v:423.5-423.53": 4,
+    "l1_own.v:421.18-421.89": 4,
+    "l1_own.v:420.5-420.91": 4,
+    "l1_guard.v:167.5-167.47": 4,
+    "l1_own.v:426.5-426.116": 5,
+    "l1_own.v:418.5-418.36": 5,
+    "l1_own.v:422.5-422.73": 5,
+    "l1_own.v:424.5-424.73": 5,
+    "l1_own.v:419.5-419.36": 5,
+    "l1_own.v:425.5-425.86": 5,
+    "l1_guard.v:162.5-162.38": 5,
+    "l1_guard.v:166.75-166.108": 5,
+    "l1_own.v:416.5-416.58": 6,
+    "l1_guard.v:161.5-161.22": 6,
+    "rdown_abs_fv.sv:152.7-152.58": 6,
+    "rdown_abs_fv.sv:153.7-153.48": 7,
+    "l1_own.v:427.5-427.48": 7,
+    "l1_guard.v:169.5-169.56": 8,
+    "rdown_abs_fv.sv:154.7-154.28": 10,
+    "l1_guard.v:163.5-163.30": 13,
+    "l1_own.v:417.5-417.110": 15
+   },
+   "cover_depth": 20,
+   "cover_seconds": 22.7,
+   "covers_reached": 26,
+   "covers_total": 27,
+   "covers_unreached": [
+    "l1_guard.v:168.5-168.50"
+   ]
+  }
+ ]
+}

@@ -400,15 +400,21 @@ RDT = ("INDUCTIVE. The front with the region table and, per port, the guard, the
        "control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks "
        "while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, "
        "not assumed; the tracker's count never exceeds RQ. ")
+def rd_probes(np_):      # the guard's state and countdown, the read channel's flush monitor (docs/86 addition 4)
+    pr = []
+    for p in range(np_):
+        pr += [(f"p_gs[{p*8+1}:{p*8}]", f"g_port[{p}].u_g.st"), (f"p_gs[{p*8+3}:{p*8+2}]", f"g_port[{p}].u_g.dr"), (f"p_gs[{p*8+6}:{p*8+4}]", f"g_port[{p}].u_rd.f_flc"), (f"p_gs[{p*8+7}:{p*8+7}]", f"g_port[{p}].u_rd.f_fr")]
+    return pr
 for tag, par in (("1_port", dict(NP=1)), ("2_ports", dict()), ("2_ports_latency_2", dict(RLAT=2)), ("2_ports_latency_4", dict(RLAT=4)), ("2_ports_l1_reset", dict(RESETS=1)), ("2_ports_combinational_control", dict(RCM=0)),
                  ("1_port_wide", dict(NP=1, WIDE=1)),
                  # addition 2 of docs/86: one-port variants of the latency and reset checks, and two words per cycle on the narrow channel
                  ("1_port_latency_2", dict(NP=1, RLAT=2)), ("1_port_latency_4", dict(NP=1, RLAT=4)), ("1_port_l1_reset", dict(NP=1, RESETS=1)), ("1_port_2_words", dict(NP=1, NI=2))):
-    C(f"rdown_{tag}", "OB-3", "rdown", "rdown_fv", RDN, par, 10, 1, RDT + tag, rtl_defines=RDJ, cover=20,
-      cover_not_in_configuration=dict({cover_key(GRD, "f_wrapped && open"): "the epoch's wraparound needs more openings than the cover bound (a cover of the PE-1.4 closure, reached there)"},
+    C(f"rdown_{tag}", "OB-3", "rdown", "rdown_fv", RDN, par, 10, 1, RDT + tag, rtl_defines=RDJ, cover=20, probes=rd_probes(par.get("NP", 2)),
+      cover_not_in_configuration=dict({cover_key(GRD, "f_wrapped && open"): "the epoch's wraparound needs more openings than the cover bound (a cover of the PE-1.4 closure, reached there)",
+                                       cover_key(GRD, "whi == capw && cfg_whi > capw"): "with the validated configuration in front of the guard (CFGV = 1) a window beyond the capacity never reaches it (finding F-1, corrected in stage d)"},
                                       **({cover_key(R("rtl", "l1", "l1_own.v"), "mgr[fe] != fp"): "one port: there is no other port whose write could be outstanding at the manager's flush"} if par.get("NP", 2) == 1 else {})))
 C("rdown_cover_lag", "OB-3", "rdown", "rdown_fv", RDN, dict(NP=1, WIDE=1, NI=3, RQ=3, LAGCOV=1), 14, 0, "BOUNDED, with a COVER: the tracker three requests behind the channel (three one-word requests taken in one cycle). Lemma JR of stage f.2 "
-  "(\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ", rtl_defines=RDJ, cover=24)
+  "(\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ", rtl_defines=RDJ, cover=24, probes=rd_probes(1))
 for tag, par in (("latency_1", dict(RLAT=1)), ("latency_2", dict(RLAT=2)), ("latency_3", dict(RLAT=3)), ("latency_4", dict(RLAT=4))):
     C(f"guard_flush_length_{tag}", "OB-3,A-flush", "gfl", "l1_guard_ind", GI, par, 12, 1, "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it "
       "lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). " + tag, defines=["FORMAL"], rtl_defines=["FORMAL_L1", "FORMAL_GFL"], cover=16,
@@ -466,5 +472,18 @@ seeded("rdown_end_without_the_last_word", RD1, "l1_front.v", "assign rd_end[gp] 
        "the tracker ends its oldest request in every cycle, whether its words were taken or not: a pending read loses the table's protection", row="OB-3")
 seeded("rdown_lane_word_beyond_the_request", RD1, "l1_rd.v", "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});", "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});",
        "the read channel issues one lane word beyond its request: a bank read outside the authorized range", row="OB-3")
+seeded("rdown_lane_word_beyond_the_request_bound_14", RD1, "l1_rd.v", "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});", "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});",
+       "the read channel issues one lane word beyond its request, searched to 14 cycles (docs/86 addition 4: within 10 cycles of the reset no request has all its words issued, so the 10-cycle check could not reach the bug)", row="OB-3", depth=14)
 seeded("rdown_read_count_not_raised", RD1, "l1_own.v", "rqn[p] <= rqn[p] + (rd_acc[p] ? 1'b1 : 1'b0) - (r_end[p] ? 1'b1 : 1'b0);", "rqn[p] <= rqn[p] - (r_end[p] ? 1'b1 : 1'b0);",
        "the table does not count an accepted read: the entry could be freed under it", row="OB-3")
+seeded("s2_lane_word_beyond_the_request", "s2_read_lane_ownership_latency_1", "l1_rd.v", "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});", "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});",
+       "the read channel issues one lane word beyond its request (two lanes: a lane that has finished asks again while the other has not; docs/86 addition 5)", row="OB-3")
+
+# ---- stage f.3, addition 6 of docs/86: one REAL port beside an ABSTRACT one (the table and the front are those of two ports)
+RDA = [H("rdown_abs_fv.sv")] + FRONT + [GRD, RDF, WRF]
+for tag, par in (("port_0", dict(REALP=0)), ("port_1", dict(REALP=1)), ("port_0_latency_4", dict(REALP=0, RLAT=4)), ("port_0_l1_reset", dict(REALP=0, RESETS=1)), ("port_0_combinational_control", dict(REALP=0, RCM=0))):
+    rp = par["REALP"]
+    C(f"rdown_abs_{tag}", "OB-3", "rdown", "rdown_abs_fv", RDA, par, 10, 1, "INDUCTIVE. " + RDT[11:] + "TWO ports at the table and the front, ONE of them real (its guard and channels, every invariant above); what the other port's guard and channels give is FREE "
+      "within the statements the real port is shown to keep (ready only while open; a flush done only while not open; never more outstanding requests than the table counts places for). " + tag, rtl_defines=RDJ, cover=20,
+      probes=[("p_gs[1:0]", f"g_port[{rp}].g_r.u_g.st"), ("p_gs[3:2]", f"g_port[{rp}].g_r.u_g.dr"), ("p_gs[6:4]", f"g_port[{rp}].g_r.u_rd.f_flc"), ("p_gs[7:7]", f"g_port[{rp}].g_r.u_rd.f_fr")],
+      cover_not_in_configuration={cover_key(GRD, "f_wrapped && open"): "the epoch's wraparound needs more openings than the cover bound", cover_key(GRD, "whi == capw && cfg_whi > capw"): "CFGV = 1: a window beyond the capacity never reaches the guard"})

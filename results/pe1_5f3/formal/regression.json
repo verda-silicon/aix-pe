@@ -1,0 +1,83 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:16:28",
+ "ended": "2026-12-16T06:16:28",
+ "group": "regression",
+ "whole_group": true,
+ "checks": 2,
+ "as_planned": 2,
+ "rows": [
+  {
+   "name": "guard_invariant_latency_2",
+   "row": "G1-G5",
+   "group": "regression",
+   "top": "l1_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before can still return. latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "guard_invariant_latency_1_wq3",
+   "row": "G1-G5",
+   "group": "regression",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 1,
+    "WQ": 3,
+    "WB": 1,
+    "AW": 2,
+    "CAPW": 3
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before can still return. latency_1_wq3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  }
+ ]
+}

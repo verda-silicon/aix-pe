@@ -197,7 +197,17 @@ pe1_5f2:
 	python3 tools/pe1_5f2_report.py
 	python3 tools/pe1_5_obligations.py
 
+# Stage f.3 (docs/85 to docs/89) -> results/pe1_5f3/. Formal only; the groups and the order of the recorded pass are in docs/86 (additions 3 to 7) and docs/87 section 5
+pe1_5f3:
+	for g in gfl lane l1svc progd; do PE_FORMAL_OUT=$(CURDIR)/results/pe1_5f3/formal python3 formal/pe1_5d.py --group $$g --jobs 4; done
+	PE_FORMAL_OUT=$(CURDIR)/results/pe1_5f3/formal python3 formal/pe1_5d.py --only rdown_1_port --jobs 4
+	PE_FORMAL_OUT=$(CURDIR)/results/pe1_5f3/formal python3 formal/pe1_5d.py --only rdown_abs_port --jobs 4
+	python3 tools/pe1_5f3_vacuity.py pe1_5f3
+	python3 tools/pe1_5_obligations.py; python3 tools/pe1_5_assumptions.py; python3 tools/pe1_5f3_report.py
+
 pe1_5d-reports:
+	python3 tools/pe1_5f3_report.py --check
+	python3 tools/pe1_5_assumptions.py --check
 	python3 tools/pe1_5f2_report.py --check
 	python3 tools/pe1_5_obligations.py --check
 	python3 tools/pe1_5f_report.py --check

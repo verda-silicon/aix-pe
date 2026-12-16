@@ -1,0 +1,50 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 1,
+ "started": "2026-12-16T06:35:16",
+ "ended": "2026-12-16T06:35:17",
+ "group": "bugs",
+ "whole_group": false,
+ "checks": 1,
+ "as_planned": 1,
+ "rows": [
+  {
+   "name": "bug_s2_lane_word_beyond_the_request",
+   "row": "OB-3",
+   "group": "bugs",
+   "top": "l1_rd_s2_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by s2_read_lane_ownership_latency_1: the read channel issues one lane word beyond its request (two lanes: a lane that has finished asks again while the other has not; docs/86 addition 5)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_rd.v",
+     "old": "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});",
+     "new": "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l1_rd_s2_ind.dut: l1_rd.v:203.78-203.152 ($l1_rd.v:203$assert$2807)",
+   "failed_in_step": 3
+  }
+ ]
+}

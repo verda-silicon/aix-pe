@@ -20,6 +20,7 @@ files:      # every file with a formal block or harness that an obligation of th
   - rtl/memory/l0_warb.v
   - formal/pe1_4c/l1_guard_ind.sv
   - formal/pe1_5d/rdown_fv.sv
+  - formal/pe1_5d/rdown_abs_fv.sv
   - formal/pe1_5d/align_fv.sv
   - formal/pe1_5d/lane_wait_fv.sv
   - formal/pe1_5d/l1_rd_s2_ind.sv
@@ -65,7 +66,7 @@ assumptions:
     justification: "the write channel's counting invariant F3 to F5 (its ready is `wc < WQ`; an acknowledgment needs `wc != 0`), part of the induction of S1; and JW, asserted in the composed harness: the table's, the guard's and the channel's counts move on the same two events"
     discharged_by:
       - {check: s1_write_lane_ownership_2_lanes, how: "F3 to F5 of rtl/l1/l1_wr.v"}
-      - {check: rdown_2_ports, how: "JW in the composition"}
+      - {check: rdown_abs_port_0, how: "JW in the composition, two ports at the table"}
   - id: M-own-env
     kind: module
     file: rtl/l1/l1_own.v
@@ -75,7 +76,18 @@ assumptions:
     justification: "the wiring of rtl/l1/l1_front.v and the guard (E-a, E-c, E-d) and the counts (E-b: JW for writes; for reads the tracker's count never exceeds RQ, below the table's capacity RQ + 2). In stage f.3 all four are ASSERTED, not assumed, in the harness that contains the real front, guards and channels (FORMAL_OWN_ENV_ASSERT)"
     discharged_by:
       - {check: rdown_1_port}
-      - {check: rdown_2_ports}
+      - {check: rdown_abs_port_0}
+      - {check: rdown_abs_port_1}
+  - id: M-absport
+    kind: module
+    file: formal/pe1_5d/rdown_abs_fv.sv
+    text: ["assume (!(a_fldone[gp] && a_open[gp]));", "assume (!a_rq_ready[gp] || a_open[gp]);", "assume (!a_wq_ready[gp] || a_open[gp]);", "assume (!(fj_racc[gp] && f_rqn[gp*8 +: 8] == RQF));", "assume (!(a_wq_ready[gp] && f_wqn[gp*8 +: 8] >= WQ));"]
+    statement: "the ABSTRACT port of the two-port harness: a flush is done only while it is not open; it is ready only while open; it never has more outstanding requests than the table has places for"
+    provenance: "stage f.3 (docs/86 addition 6), after the monolithic two-port induction timed out"
+    justification: "each statement is asserted of the REAL port in the same harness (E-a, E-b, E-c of the table as assertions; JW with the channel's ready), with the roles exchanged in the second instance. The mutual dependence is closed by induction over time: a port's statement at a cycle depends on its own modules and on the table's state, i.e. on earlier cycles. That closing step is WRITTEN"
+    discharged_by:
+      - {check: rdown_abs_port_0, how: "port 0 real"}
+      - {check: rdown_abs_port_1, how: "port 1 real"}
   - id: M-lzero
     kind: module
     file: rtl/sys/sys_agent.v

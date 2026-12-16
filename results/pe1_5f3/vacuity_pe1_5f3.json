@@ -1,0 +1,1205 @@
+{
+ "what": "vacuity audit: assertions, assumptions and covers of each recorded check's model, rebuilt from the current files; no solver run",
+ "stage": "pe1_5f3",
+ "checks": 160,
+ "built": 99,
+ "without_any_assertion": [],
+ "rows": [
+  {
+   "name": "agent_fixed",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_progress_within_8_bound_16",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "BOUNDED",
+   "group": "agent"
+  },
+  {
+   "name": "agent_reserve_3_credits",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_shared",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_shared_4_credits_3_in_flight",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "bug_agent_credit_limit_ignored",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_credit_not_returned_at_abort",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_credit_taken_at_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_external_request_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_refusal_without_response",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_response_twice",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_active_copy_follows_pending",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_capacity_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_empty_window_beyond_capacity",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_invalid_update_closes_the_port",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_opening_without_configuration",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_stored_before_the_check",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_upper_bound_strict",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_ctl_pointer_not_advanced",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_dma_in_denied_is_a_link_error",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_engine_b_reads_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_engine_b_refusal_taken_as_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_denies_the_oldest",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_ok_without_completion",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_seals_whatever_the_status",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_acquire_without_overlap_check",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_bounds_upper",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_counts_cleared_at_flush_start",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_free_at_release",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_free_without_waiting",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_generation_not_incremented",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_free_at_release",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_read_end_at_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_read_state_term_dropped",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_refused_request_reaches_the_channel",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_denial_for_the_oldest",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_denied_aborts_the_link",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_reads_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_refusal_taken_as_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_write_permission_ignored",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_read_state_term_dropped",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_release_by_non_manager",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_retiring_left_out_of_overlap",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_beside_accepted_write",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_revives_retiring",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_with_write_outstanding",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_write_count_not_cleared_by_flush",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_write_to_sealed",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_writer_index_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_path_cfg_capacity_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_path_cfg_controllers_read_the_pins",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_rdown_end_without_the_last_word",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_rdown_lane_word_beyond_the_request",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_rdown_lane_word_beyond_the_request_bound_14",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_rdown_read_count_not_raised",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_rdown_tracker_ends_one_word_early",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_answer_to_the_wrong_port",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_cancelled_operation_takes_effect",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_fields_not_compared",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_guard_b_second_seal_while_waiting",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_operation_linearized_twice",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_overlap_change_not_seen",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_seal_hold_removed",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_verdict_loaded_valid_in_the_cycle_of_a_change",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_verdict_not_invalidated",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_s2_lane_word_beyond_the_request",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "cfg_guard_latency_1",
+   "built": true,
+   "asserts": 10,
+   "assumes": 0,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_guard_latency_2_cap8",
+   "built": true,
+   "asserts": 10,
+   "assumes": 0,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_invalid_changes_nothing",
+   "built": true,
+   "asserts": 3,
+   "assumes": 0,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_invalid_changes_nothing_with_traffic",
+   "built": true,
+   "asserts": 5,
+   "assumes": 0,
+   "covers": 4,
+   "recorded_class": "BOUNDED",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap1",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap6",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap8_power_of_two",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "ctl_wait_p2",
+   "built": true,
+   "asserts": 96,
+   "assumes": 13,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p2_registered",
+   "built": true,
+   "asserts": 100,
+   "assumes": 13,
+   "covers": 17,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p3_registered",
+   "built": true,
+   "asserts": 129,
+   "assumes": 19,
+   "covers": 18,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p4_registered",
+   "built": true,
+   "asserts": 158,
+   "assumes": 25,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "guard_flush_length_latency_1",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 16,
+   "recorded_class": "INDUCTIVE",
+   "group": "gfl"
+  },
+  {
+   "name": "guard_flush_length_latency_2",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 16,
+   "recorded_class": "INDUCTIVE",
+   "group": "gfl"
+  },
+  {
+   "name": "guard_flush_length_latency_3",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 16,
+   "recorded_class": "INDUCTIVE",
+   "group": "gfl"
+  },
+  {
+   "name": "guard_flush_length_latency_4",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 16,
+   "recorded_class": "INDUCTIVE",
+   "group": "gfl"
+  },
+  {
+   "name": "guard_invariant_latency_1_wq3",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "regression"
+  },
+  {
+   "name": "guard_invariant_latency_2",
+   "built": true,
+   "asserts": 18,
+   "assumes": 2,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "regression"
+  },
+  {
+   "name": "guard_invariant_latency_3",
+   "built": true,
+   "asserts": 18,
+   "assumes": 2,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  },
+  {
+   "name": "guard_invariant_latency_4",
+   "built": true,
+   "asserts": 18,
+   "assumes": 2,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  },
+  {
+   "name": "guard_invariant_latency_4_wq3",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  },
+  {
+   "name": "l1svc_rd_g1_latency_1",
+   "built": true,
+   "asserts": 43,
+   "assumes": 7,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "l1svc_rd_g3_latency_2",
+   "built": true,
+   "asserts": 43,
+   "assumes": 7,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "l1svc_rd_g3_latency_4",
+   "built": true,
+   "asserts": 43,
+   "assumes": 7,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "l1svc_wr_g1",
+   "built": true,
+   "asserts": 22,
+   "assumes": 4,
+   "covers": 3,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "l1svc_wr_g3",
+   "built": true,
+   "asserts": 22,
+   "assumes": 4,
+   "covers": 3,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "l1svc_wr_g7_4_lanes",
+   "built": true,
+   "asserts": 28,
+   "assumes": 6,
+   "covers": 3,
+   "recorded_class": "INDUCTIVE",
+   "group": "l1svc"
+  },
+  {
+   "name": "lane_wait_read_1r1w",
+   "built": true,
+   "asserts": 45,
+   "assumes": 5,
+   "covers": 1,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "lane_wait_read_1rw",
+   "built": true,
+   "asserts": 45,
+   "assumes": 5,
+   "covers": 1,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "lane_wait_read_1rw_latency_2",
+   "built": true,
+   "asserts": 45,
+   "assumes": 5,
+   "covers": 1,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "lane_wait_write_1r1w",
+   "built": true,
+   "asserts": 16,
+   "assumes": 1,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "lane_wait_write_1r1w_4_lanes",
+   "built": true,
+   "asserts": 22,
+   "assumes": 1,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "lane_wait_write_1rw",
+   "built": true,
+   "asserts": 16,
+   "assumes": 1,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "lane"
+  },
+  {
+   "name": "own_l1_1r1w_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_l1_1rw_latency_2_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_l1_l1_reset_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_path_1r1w",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_1r1w_bypass",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_1rw_latency_2",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_resets",
+   "built": true,
+   "asserts": 18,
+   "assumes": 1,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_table_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p1",
+   "built": true,
+   "asserts": 63,
+   "assumes": 7,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p2",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p3_gw1",
+   "built": true,
+   "asserts": 113,
+   "assumes": 19,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r3_p2_q3",
+   "built": true,
+   "asserts": 119,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r4_p2",
+   "built": true,
+   "asserts": 144,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_across_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_wraparound",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  },
+  {
+   "name": "path_cfg_1r1w",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 7,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "path_cfg_1rw_latency_2",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 7,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "path_cfg_resets",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 9,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "prog_fixed_order_starves_a_finished_operation",
+   "built": true,
+   "asserts": 47,
+   "assumes": 4,
+   "covers": 19,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_lemmas_round_robin",
+   "built": true,
+   "asserts": 47,
+   "assumes": 4,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_lemmas_round_robin_4_credits_3_in_flight",
+   "built": true,
+   "asserts": 49,
+   "assumes": 4,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_lemmas_round_robin_bound_3",
+   "built": true,
+   "asserts": 47,
+   "assumes": 4,
+   "covers": 19,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_lemmas_round_robin_data_phase",
+   "built": true,
+   "asserts": 49,
+   "assumes": 5,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_lemmas_round_robin_fixed_credits",
+   "built": true,
+   "asserts": 48,
+   "assumes": 4,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "prog"
+  },
+  {
+   "name": "prog_stall_reach_bound_14_rsrr0",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "COVERED 16 of 21",
+   "group": "prog"
+  },
+  {
+   "name": "prog_stall_reach_bound_14_rsrr1",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "COVERED 16 of 21",
+   "group": "prog"
+  },
+  {
+   "name": "progress_delay_d1",
+   "built": true,
+   "asserts": 65,
+   "assumes": 12,
+   "covers": 25,
+   "recorded_class": "COVERED 17 of 25",
+   "group": "progd"
+  },
+  {
+   "name": "progress_delay_d2",
+   "built": true,
+   "asserts": 65,
+   "assumes": 12,
+   "covers": 25,
+   "recorded_class": "COVERED 17 of 25",
+   "group": "progd"
+  },
+  {
+   "name": "progress_delay_d2_3_in_flight_6_credits",
+   "built": true,
+   "asserts": 69,
+   "assumes": 12,
+   "covers": 25,
+   "recorded_class": "COVERED 17 of 25",
+   "group": "progd"
+  },
+  {
+   "name": "progress_delay_d4",
+   "built": true,
+   "asserts": 65,
+   "assumes": 12,
+   "covers": 25,
+   "recorded_class": "COVERED 16 of 25",
+   "group": "progd"
+  },
+  {
+   "name": "rdown_1_port",
+   "built": true,
+   "asserts": 171,
+   "assumes": 5,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_1_port_2_words",
+   "built": true,
+   "asserts": 171,
+   "assumes": 5,
+   "covers": 31,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_1_port_l1_reset",
+   "built": true,
+   "asserts": 171,
+   "assumes": 5,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_1_port_latency_2",
+   "built": true,
+   "asserts": 171,
+   "assumes": 5,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_1_port_latency_4",
+   "built": true,
+   "asserts": 171,
+   "assumes": 5,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_1_port_wide",
+   "built": true,
+   "asserts": 183,
+   "assumes": 6,
+   "covers": 31,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_2_ports",
+   "built": true,
+   "asserts": 299,
+   "assumes": 9,
+   "covers": 45,
+   "recorded_class": "TIMEOUT",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_abs_port_0",
+   "built": true,
+   "asserts": 205,
+   "assumes": 10,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_abs_port_0_combinational_control",
+   "built": true,
+   "asserts": 201,
+   "assumes": 10,
+   "covers": 27,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_abs_port_0_l1_reset",
+   "built": true,
+   "asserts": 205,
+   "assumes": 10,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_abs_port_0_latency_4",
+   "built": true,
+   "asserts": 205,
+   "assumes": 10,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_abs_port_1",
+   "built": true,
+   "asserts": 205,
+   "assumes": 10,
+   "covers": 30,
+   "recorded_class": "INDUCTIVE",
+   "group": "rdown"
+  },
+  {
+   "name": "rdown_cover_lag",
+   "built": true,
+   "asserts": 187,
+   "assumes": 6,
+   "covers": 32,
+   "recorded_class": "UNKNOWN",
+   "group": "rdown"
+  },
+  {
+   "name": "reg_guard_b_late_answer",
+   "built": true,
+   "asserts": 26,
+   "assumes": 1,
+   "covers": 11,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_l1_reset",
+   "built": true,
+   "asserts": 92,
+   "assumes": 13,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "regrst"
+  },
+  {
+   "name": "reg_table_rc_r2_p2",
+   "built": true,
+   "asserts": 92,
+   "assumes": 13,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_r2_p3_gw1",
+   "built": true,
+   "asserts": 117,
+   "assumes": 19,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_r4_p2",
+   "built": true,
+   "asserts": 148,
+   "assumes": 13,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "rlat4_interconnect_data_1r1w",
+   "built": true,
+   "asserts": 27,
+   "assumes": 2,
+   "covers": 0,
+   "recorded_class": "BOUNDED",
+   "group": "rlat4"
+  },
+  {
+   "name": "rlat4_own_l1_candidate_1r1w_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "rlat4"
+  },
+  {
+   "name": "rlat4_own_l1_candidate_1rw_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "rlat4"
+  },
+  {
+   "name": "rlat4_own_l1_candidate_l1_reset_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "rlat4"
+  },
+  {
+   "name": "s1_write_lane_ownership_2_lanes",
+   "built": true,
+   "asserts": 17,
+   "assumes": 1,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s1_write_lane_ownership_4_lanes",
+   "built": true,
+   "asserts": 23,
+   "assumes": 1,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s2_read_lane_ownership_4_lanes",
+   "built": true,
+   "asserts": 53,
+   "assumes": 7,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s2_read_lane_ownership_latency_1",
+   "built": true,
+   "asserts": 39,
+   "assumes": 5,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s2_read_lane_ownership_latency_2",
+   "built": true,
+   "asserts": 39,
+   "assumes": 5,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s2_read_lane_ownership_latency_4",
+   "built": true,
+   "asserts": 39,
+   "assumes": 5,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  },
+  {
+   "name": "s3_interconnect_grants_1r1w_latency_1",
+   "built": true,
+   "asserts": 27,
+   "assumes": 2,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s3_interconnect_grants_1r1w_latency_4",
+   "built": true,
+   "asserts": 27,
+   "assumes": 2,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  },
+  {
+   "name": "s3_interconnect_grants_1rw_latency_2",
+   "built": true,
+   "asserts": 27,
+   "assumes": 2,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "safety"
+  },
+  {
+   "name": "s3_interconnect_grants_1rw_latency_4",
+   "built": true,
+   "asserts": 27,
+   "assumes": 2,
+   "covers": 0,
+   "recorded_class": "INDUCTIVE",
+   "group": "rlat4"
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "what": "vacuity audit: assertions, assumptions and covers of each recorded check's model, rebuilt from the current files; no solver run",
+ "stage": "pe1_5e",
+ "checks": 28,
+ "built": 21,
+ "without_any_assertion": [],
+ "rows": [
+  {
+   "name": "agent_fixed",
+   "built": true,
+   "asserts": 22,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_progress_within_7",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "TIMEOUT",
+   "group": "agent"
+  },
+  {
+   "name": "agent_progress_within_8",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "TIMEOUT",
+   "group": "agent"
+  },
+  {
+   "name": "agent_progress_within_8_bound_16",
+   "built": true,
+   "asserts": 22,
+   "assumes": 7,
+   "covers": 21,
+   "recorded_class": "BOUNDED",
+   "group": "agent"
+  },
+  {
+   "name": "agent_reserve_3_credits",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_shared",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "agent_shared_4_credits_3_in_flight",
+   "built": true,
+   "asserts": 21,
+   "assumes": 2,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "agent"
+  },
+  {
+   "name": "bug_agent_credit_limit_ignored",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_credit_not_returned_at_abort",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_credit_taken_at_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_external_request_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_refusal_without_response",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_agent_response_twice",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_ctl_pointer_not_advanced",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "ctl_wait_p2",
+   "built": true,
+   "asserts": 96,
+   "assumes": 13,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p2_registered",
+   "built": true,
+   "asserts": 100,
+   "assumes": 13,
+   "covers": 17,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p3_registered",
+   "built": true,
+   "asserts": 129,
+   "assumes": 19,
+   "covers": 18,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "ctl_wait_p4_registered",
+   "built": true,
+   "asserts": 158,
+   "assumes": 25,
+   "covers": 19,
+   "recorded_class": "INDUCTIVE",
+   "group": "ctl"
+  },
+  {
+   "name": "hint_free_levels_1rw_combinational_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "hint"
+  },
+  {
+   "name": "hint_free_levels_1rw_registered_control_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "hint"
+  },
+  {
+   "name": "own_table_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p1",
+   "built": true,
+   "asserts": 63,
+   "assumes": 7,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p2",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p3_gw1",
+   "built": true,
+   "asserts": 113,
+   "assumes": 19,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r3_p2_q3",
+   "built": true,
+   "asserts": 119,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r4_p2",
+   "built": true,
+   "asserts": 144,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_across_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_wraparound",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  }
+ ]
+}

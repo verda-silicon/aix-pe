@@ -1,0 +1,271 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-16T07:31:47",
+ "ended": "2026-12-16T07:47:35",
+ "group": "l1svc",
+ "whole_group": true,
+ "checks": 6,
+ "as_planned": 6,
+ "rows": [
+  {
+   "name": "l1svc_wr_g1",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_wr_s1_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_WR_SVC=1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (the flush in any cycle). ASSUMED: a lane that asks is granted within G = 1 cycles (L-grant). V1: an offered, expected stream word is taken within G + 1 cycles. V2: once the oldest request has received all its words it is acknowledged within (G + 2) WF + G + 1 = 8 cycles (a potential that falls in every cycle). Finite bounds; tightness is not claimed. g1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 411.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 144.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 266.1,
+   "cover_steps": {
+    "l1_wr.v:196.60-196.88": 5,
+    "l1_wr.v:196.40-196.58": 6,
+    "l1_wr.v:196.7-196.38": 6
+   },
+   "cover_depth": 30,
+   "cover_seconds": 0.2,
+   "covers_reached": 3,
+   "covers_total": 3,
+   "covers_unreached": []
+  },
+  {
+   "name": "l1svc_wr_g3",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_wr_s1_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_WR_SVC=3"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (the flush in any cycle). ASSUMED: a lane that asks is granted within G = 3 cycles (L-grant). V1: an offered, expected stream word is taken within G + 1 cycles. V2: once the oldest request has received all its words it is acknowledged within (G + 2) WF + G + 1 = 14 cycles (a potential that falls in every cycle). Finite bounds; tightness is not claimed. g3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 376.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 102.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 273.9,
+   "cover_steps": {
+    "l1_wr.v:196.60-196.88": 5,
+    "l1_wr.v:196.7-196.38": 8,
+    "l1_wr.v:196.40-196.58": 8
+   },
+   "cover_depth": 30,
+   "cover_seconds": 0.4,
+   "covers_reached": 3,
+   "covers_total": 3,
+   "covers_unreached": []
+  },
+  {
+   "name": "l1svc_wr_g7_4_lanes",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_wr_s1_ind",
+   "parameters": {
+    "NLW": 4,
+    "NO": 4,
+    "WF": 4,
+    "WQ": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_WR_SVC=7"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (the flush in any cycle). ASSUMED: a lane that asks is granted within G = 7 cycles (L-grant). V1: an offered, expected stream word is taken within G + 1 cycles. V2: once the oldest request has received all its words it is acknowledged within (G + 2) WF + G + 1 = 44 cycles (a potential that falls in every cycle). Finite bounds; tightness is not claimed. g7_4_lanes",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 948.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 8,
+   "bmc_seconds": 397.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 549.1,
+   "cover_steps": {
+    "l1_wr.v:196.60-196.88": 5,
+    "l1_wr.v:196.7-196.38": 12,
+    "l1_wr.v:196.40-196.58": 12
+   },
+   "cover_depth": 30,
+   "cover_seconds": 1.6,
+   "covers_reached": 3,
+   "covers_total": 3,
+   "covers_unreached": []
+  },
+  {
+   "name": "l1svc_rd_g1_latency_1",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_rd_s2_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_RD_SVC=1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (the flush in any cycle, as the guard gives it). ASSUMED: a lane that asks is granted within G = 1 cycles (L-grant), and of the memory that a granted read returns after the read latency. V3: while a request is outstanding the oldest stream word not taken is in the store within G + latency + 2 = 4 cycles (a potential that falls in every cycle). A finite bound; tightness is not claimed. g1_latency_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 116.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 47.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 69.3,
+   "cover_steps": {
+    "l1_rd.v:262.47-262.89": 3,
+    "l1_rd.v:262.5-262.45": 5
+   },
+   "cover_depth": 30,
+   "cover_seconds": 0.1,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  },
+  {
+   "name": "l1svc_rd_g3_latency_2",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_rd_s2_ind",
+   "parameters": {
+    "FRLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_RD_SVC=3"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (the flush in any cycle, as the guard gives it). ASSUMED: a lane that asks is granted within G = 3 cycles (L-grant), and of the memory that a granted read returns after the read latency. V3: while a request is outstanding the oldest stream word not taken is in the store within G + latency + 2 = 7 cycles (a potential that falls in every cycle). A finite bound; tightness is not claimed. g3_latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 163.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 60.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 102.2,
+   "cover_steps": {
+    "l1_rd.v:262.47-262.89": 3,
+    "l1_rd.v:262.5-262.45": 8
+   },
+   "cover_depth": 30,
+   "cover_seconds": 0.2,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  },
+  {
+   "name": "l1svc_rd_g3_latency_4",
+   "row": "OB-8",
+   "group": "l1svc",
+   "top": "l1_rd_s2_ind",
+   "parameters": {
+    "FRLAT": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_RD_SVC=3"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (the flush in any cycle, as the guard gives it). ASSUMED: a lane that asks is granted within G = 3 cycles (L-grant), and of the memory that a granted read returns after the read latency. V3: while a request is outstanding the oldest stream word not taken is in the store within G + latency + 2 = 9 cycles (a potential that falls in every cycle). A finite bound; tightness is not claimed. g3_latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 362.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 56.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 305.4,
+   "cover_steps": {
+    "l1_rd.v:262.47-262.89": 3,
+    "l1_rd.v:262.5-262.45": 10
+   },
+   "cover_depth": 30,
+   "cover_seconds": 0.2,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  }
+ ]
+}

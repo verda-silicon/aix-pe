@@ -1,0 +1,672 @@
+{
+ "what": "vacuity audit: assertions, assumptions and covers of each recorded check's model, rebuilt from the current files; no solver run",
+ "stage": "pe1_5d1",
+ "checks": 95,
+ "built": 47,
+ "without_any_assertion": [],
+ "rows": [
+  {
+   "name": "bug_cfg_active_copy_follows_pending",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_capacity_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_empty_window_beyond_capacity",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_invalid_update_closes_the_port",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_opening_without_configuration",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_stored_before_the_check",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_cfg_upper_bound_strict",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_dma_in_denied_is_a_link_error",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_engine_b_reads_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_engine_b_refusal_taken_as_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_denies_the_oldest",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_ok_without_completion",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_guard_b_seals_whatever_the_status",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_acquire_without_overlap_check",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_bounds_upper",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_counts_cleared_at_flush_start",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_free_at_release",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_free_without_waiting",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_generation_not_incremented",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_free_at_release",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_read_end_at_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_read_state_term_dropped",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_l1_refused_request_reaches_the_channel",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_denial_for_the_oldest",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_denied_aborts_the_link",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_reads_before_authorization",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_refusal_taken_as_acceptance",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_path_write_permission_ignored",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_read_state_term_dropped",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_release_by_non_manager",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_retiring_left_out_of_overlap",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_beside_accepted_write",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_revives_retiring",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_seal_with_write_outstanding",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_write_count_not_cleared_by_flush",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_write_to_sealed",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_own_writer_index_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_path_cfg_capacity_not_checked",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_path_cfg_controllers_read_the_pins",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_answer_to_the_wrong_port",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_cancelled_operation_takes_effect",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_fields_not_compared",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_guard_b_second_seal_while_waiting",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_operation_linearized_twice",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_overlap_change_not_seen",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_seal_hold_removed",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_verdict_loaded_valid_in_the_cycle_of_a_change",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "bug_reg_verdict_not_invalidated",
+   "built": false,
+   "why": "seeded bug (a mutated copy; its base check is audited)"
+  },
+  {
+   "name": "cfg_guard_latency_1",
+   "built": true,
+   "asserts": 10,
+   "assumes": 0,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_guard_latency_2_cap8",
+   "built": true,
+   "asserts": 10,
+   "assumes": 0,
+   "covers": 13,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_invalid_changes_nothing",
+   "built": true,
+   "asserts": 3,
+   "assumes": 0,
+   "covers": 2,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_invalid_changes_nothing_with_traffic",
+   "built": true,
+   "asserts": 5,
+   "assumes": 0,
+   "covers": 4,
+   "recorded_class": "BOUNDED",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap1",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap6",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "cfg_valid_cap8_power_of_two",
+   "built": true,
+   "asserts": 12,
+   "assumes": 0,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "cfg"
+  },
+  {
+   "name": "dma_in_own_invariant",
+   "built": true,
+   "asserts": 22,
+   "assumes": 1,
+   "covers": 17,
+   "recorded_class": "INDUCTIVE",
+   "group": "dmain"
+  },
+  {
+   "name": "dma_in_own_off_invariant",
+   "built": true,
+   "asserts": 21,
+   "assumes": 1,
+   "covers": 14,
+   "recorded_class": "INDUCTIVE",
+   "group": "dmain"
+  },
+  {
+   "name": "engine_b_ordered",
+   "built": true,
+   "asserts": 16,
+   "assumes": 3,
+   "covers": 4,
+   "recorded_class": "INDUCTIVE",
+   "group": "engb"
+  },
+  {
+   "name": "engine_b_ordered_bypass",
+   "built": true,
+   "asserts": 15,
+   "assumes": 3,
+   "covers": 4,
+   "recorded_class": "INDUCTIVE",
+   "group": "engb"
+  },
+  {
+   "name": "engine_b_tagged",
+   "built": true,
+   "asserts": 15,
+   "assumes": 3,
+   "covers": 4,
+   "recorded_class": "INDUCTIVE",
+   "group": "engb"
+  },
+  {
+   "name": "guard_b_invariant_3",
+   "built": true,
+   "asserts": 26,
+   "assumes": 1,
+   "covers": 11,
+   "recorded_class": "INDUCTIVE",
+   "group": "guardb"
+  },
+  {
+   "name": "guard_b_invariant_4_granule_2",
+   "built": true,
+   "asserts": 33,
+   "assumes": 1,
+   "covers": 11,
+   "recorded_class": "INDUCTIVE",
+   "group": "guardb"
+  },
+  {
+   "name": "own_l1_1r1w_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_l1_1rw_latency_2_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_l1_l1_reset_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownl1"
+  },
+  {
+   "name": "own_path_1r1w",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_1r1w_bypass",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_1rw_latency_2",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_path_resets",
+   "built": true,
+   "asserts": 18,
+   "assumes": 1,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "ownpath"
+  },
+  {
+   "name": "own_table_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p1",
+   "built": true,
+   "asserts": 63,
+   "assumes": 7,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p2",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r2_p3_gw1",
+   "built": true,
+   "asserts": 113,
+   "assumes": 19,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r3_p2_q3",
+   "built": true,
+   "asserts": 119,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_table_r4_p2",
+   "built": true,
+   "asserts": 144,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "INDUCTIVE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_across_l1_reset",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  },
+  {
+   "name": "own_token_wraparound",
+   "built": true,
+   "asserts": 88,
+   "assumes": 13,
+   "covers": 12,
+   "recorded_class": "EXPECTED COUNTEREXAMPLE",
+   "group": "own"
+  },
+  {
+   "name": "path_cfg_1r1w",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 7,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "path_cfg_1rw_latency_2",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 7,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "path_cfg_resets",
+   "built": true,
+   "asserts": 14,
+   "assumes": 1,
+   "covers": 9,
+   "recorded_class": "BOUNDED",
+   "group": "pathcfg"
+  },
+  {
+   "name": "reg_guard_b_late_answer",
+   "built": true,
+   "asserts": 26,
+   "assumes": 1,
+   "covers": 11,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_own_l1_pr_rc_1r1w_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "reg"
+  },
+  {
+   "name": "reg_own_l1_pr_rc_l1_reset_bound_12",
+   "built": true,
+   "asserts": 13,
+   "assumes": 0,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "reg"
+  },
+  {
+   "name": "reg_own_path_pr_rc",
+   "built": true,
+   "asserts": 19,
+   "assumes": 1,
+   "covers": 12,
+   "recorded_class": "BOUNDED",
+   "group": "reg"
+  },
+  {
+   "name": "reg_own_path_pr_rc_resets",
+   "built": true,
+   "asserts": 18,
+   "assumes": 1,
+   "covers": 14,
+   "recorded_class": "BOUNDED",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_r2_p2",
+   "built": true,
+   "asserts": 96,
+   "assumes": 17,
+   "covers": 20,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_r2_p3_gw1",
+   "built": true,
+   "asserts": 125,
+   "assumes": 25,
+   "covers": 24,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_r4_p2",
+   "built": true,
+   "asserts": 152,
+   "assumes": 17,
+   "covers": 20,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_rc_l1_reset",
+   "built": true,
+   "asserts": 100,
+   "assumes": 17,
+   "covers": 23,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_rc_r2_p2",
+   "built": true,
+   "asserts": 100,
+   "assumes": 17,
+   "covers": 23,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_rc_r2_p3_gw1",
+   "built": true,
+   "asserts": 129,
+   "assumes": 25,
+   "covers": 27,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_pr_rc_r4_p2",
+   "built": true,
+   "asserts": 156,
+   "assumes": 17,
+   "covers": 23,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_r2_p2",
+   "built": true,
+   "asserts": 92,
+   "assumes": 13,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_r2_p3_gw1",
+   "built": true,
+   "asserts": 117,
+   "assumes": 19,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  },
+  {
+   "name": "reg_table_rc_r4_p2",
+   "built": true,
+   "asserts": 148,
+   "assumes": 13,
+   "covers": 15,
+   "recorded_class": "INDUCTIVE",
+   "group": "reg"
+  }
+ ]
+}

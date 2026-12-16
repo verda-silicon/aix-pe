@@ -75,7 +75,9 @@ def test_formal_budget_and_statuses():
     assert all(r["bmc"] == "PASS" and r["induction"] == "PASS" for r in J("formal", "progress.json")["rows"])
     assert os.path.exists(R("results", "pe1_5f2", "formal", "safety_first_run_incomplete_flush_invariant.json"))
     import yaml
-    ob = {o["id"]: o["status"] for o in yaml.safe_load(open(R("spec", "pe1_5", "proof_obligations.yaml")))["obligations"]}
+    # the obligation list AS IT WAS at the end of stage f.2 (the list is a living file: stage f.3 rewrote OB-2, OB-3, OB-7, OB-8 and OB-10 on its own records)
+    at_f2 = subprocess.run(["git", "show", "945b0d3:spec/pe1_5/proof_obligations.yaml"], cwd=R(), capture_output=True, text=True).stdout
+    ob = {o["id"]: o["status"] for o in yaml.safe_load(at_f2)["obligations"]}
     assert ob["OB-2"] == "ESTABLISHED-COMPOSED" and ob["OB-3"] == "NOT ESTABLISHED"
 
 

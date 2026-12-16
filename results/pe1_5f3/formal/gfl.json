@@ -1,0 +1,245 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:16:28",
+ "ended": "2026-12-16T06:16:29",
+ "group": "gfl",
+ "whole_group": true,
+ "checks": 4,
+ "as_planned": 4,
+ "rows": [
+  {
+   "name": "guard_flush_length_latency_1",
+   "row": "OB-3,A-flush",
+   "group": "gfl",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_GFL"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). latency_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_guard.v:165.58-165.91": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:168.5-168.50": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:165.23-165.56": 3,
+    "l1_guard.v:167.5-167.47": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:162.5-162.38": 4,
+    "l1_guard.v:166.75-166.108": 4,
+    "l1_guard.v:169.5-169.56": 4,
+    "l1_guard.v:161.5-161.22": 5,
+    "l1_guard.v:154.5-154.37": 6,
+    "l1_guard.v:163.5-163.30": 13
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.4,
+   "covers_reached": 15,
+   "covers_total": 16,
+   "covers_unreached": [
+    "l1_guard.v:153.5-153.52"
+   ]
+  },
+  {
+   "name": "guard_flush_length_latency_2",
+   "row": "OB-3,A-flush",
+   "group": "gfl",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_GFL"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). latency_2",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_guard.v:165.58-165.91": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:168.5-168.50": 3,
+    "l1_guard.v:165.23-165.56": 3,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:167.5-167.47": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:169.5-169.56": 4,
+    "l1_guard.v:162.5-162.38": 4,
+    "l1_guard.v:166.75-166.108": 4,
+    "l1_guard.v:161.5-161.22": 5,
+    "l1_guard.v:154.5-154.37": 7
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.6,
+   "covers_reached": 14,
+   "covers_total": 16,
+   "covers_unreached": [
+    "l1_guard.v:153.5-153.52",
+    "l1_guard.v:163.5-163.30"
+   ]
+  },
+  {
+   "name": "guard_flush_length_latency_3",
+   "row": "OB-3,A-flush",
+   "group": "gfl",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 3
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_GFL"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). latency_3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_guard.v:153.5-153.52": 3,
+    "l1_guard.v:165.23-165.56": 3,
+    "l1_guard.v:167.5-167.47": 3,
+    "l1_guard.v:168.5-168.50": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:165.58-165.91": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:169.5-169.56": 4,
+    "l1_guard.v:166.75-166.108": 4,
+    "l1_guard.v:162.5-162.38": 4,
+    "l1_guard.v:161.5-161.22": 5,
+    "l1_guard.v:154.5-154.37": 8
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.5,
+   "covers_reached": 15,
+   "covers_total": 16,
+   "covers_unreached": [
+    "l1_guard.v:163.5-163.30"
+   ]
+  },
+  {
+   "name": "guard_flush_length_latency_4",
+   "row": "OB-3,A-flush",
+   "group": "gfl",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1",
+    "FORMAL_GFL"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_guard.v:153.5-153.52": 3,
+    "l1_guard.v:164.40-164.73": 3,
+    "l1_guard.v:167.5-167.47": 3,
+    "l1_guard.v:168.5-168.50": 3,
+    "l1_guard.v:165.58-165.91": 3,
+    "l1_guard.v:166.110-166.143": 3,
+    "l1_guard.v:166.40-166.73": 3,
+    "l1_guard.v:165.23-165.56": 3,
+    "l1_guard.v:164.5-164.38": 3,
+    "l1_guard.v:166.5-166.38": 3,
+    "l1_guard.v:166.75-166.108": 4,
+    "l1_guard.v:162.5-162.38": 4,
+    "l1_guard.v:169.5-169.56": 4,
+    "l1_guard.v:161.5-161.22": 5,
+    "l1_guard.v:154.5-154.37": 9
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.5,
+   "covers_reached": 15,
+   "covers_total": 16,
+   "covers_unreached": [
+    "l1_guard.v:163.5-163.30"
+   ]
+  }
+ ]
+}

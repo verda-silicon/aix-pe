@@ -1,0 +1,451 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:40:23",
+ "ended": "2026-12-16T06:45:58",
+ "group": "rlat4",
+ "whole_group": false,
+ "checks": 10,
+ "as_planned": 10,
+ "rows": [
+  {
+   "name": "s2_read_lane_ownership_latency_4",
+   "row": "S2",
+   "group": "rlat4",
+   "top": "l1_rd_s2_ind",
+   "parameters": {
+    "FRLAT": 4
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 153.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "b949979bca57f719"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 38.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 115.5
+  },
+  {
+   "name": "s3_interconnect_grants_1r1w_latency_4",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_xbar4_fv",
+   "parameters": {
+    "TP": 1,
+    "RLAT": 4,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists. 1r1w_latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 3.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 2.6,
+   "induction": "PASS",
+   "induction_k": 6,
+   "induction_seconds": 0.4
+  },
+  {
+   "name": "s3_interconnect_grants_1rw_latency_4",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_xbar4_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 4,
+    "DATA": 0
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [],
+   "what": "INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists. 1rw_latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 4.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.5,
+   "induction": "PASS",
+   "induction_k": 6,
+   "induction_seconds": 0.5
+  },
+  {
+   "name": "rlat4_interconnect_data_1r1w",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_xbar4_fv",
+   "parameters": {
+    "TP": 1,
+    "RLAT": 4,
+    "DATA": 1
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED, 12 cycles. INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists; DATA ALIGNMENT at read latency 4: the response of a read of a symbolic address carries the word last written there completely before the grant. 1r1w, latency 4",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 31.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 31.6
+  },
+  {
+   "name": "guard_invariant_latency_4",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 4
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before can still return. latency_4",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "guard_invariant_latency_4_wq3",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 4,
+    "WQ": 3,
+    "WB": 1,
+    "AW": 2,
+    "CAPW": 3
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before can still return. latency_4_wq3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "guard_invariant_latency_3",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "l1_guard_ind",
+   "parameters": {
+    "RLAT": 3
+   },
+   "defines": [
+    "FORMAL",
+    "FORMAL_L1"
+   ],
+   "rtl_defines": [
+    "FORMAL_L1"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before can still return. latency_3",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1
+  },
+  {
+   "name": "rlat4_own_l1_candidate_1r1w_bound_12",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "own_l1_fv",
+   "parameters": {
+    "RLAT": 4,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. 1r1w",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 224.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 221.6,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 5,
+    "own_l1_fv.sv:88.7-88.44": 7,
+    "own_l1_fv.sv:91.7-91.44": 7,
+    "own_l1_fv.sv:99.5-99.60": 7,
+    "own_l1_fv.sv:100.5-100.126": 7,
+    "own_l1_fv.sv:87.7-87.61": 7,
+    "own_l1_fv.sv:90.7-90.44": 8,
+    "own_l1_fv.sv:86.7-86.44": 8
+   },
+   "cover_depth": 18,
+   "cover_seconds": 2.1,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  },
+  {
+   "name": "rlat4_own_l1_candidate_1rw_bound_12",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "own_l1_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 4,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. 1rw",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 253.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 250.5,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 5,
+    "own_l1_fv.sv:88.7-88.44": 7,
+    "own_l1_fv.sv:99.5-99.60": 7,
+    "own_l1_fv.sv:91.7-91.44": 7,
+    "own_l1_fv.sv:100.5-100.126": 7,
+    "own_l1_fv.sv:87.7-87.61": 7,
+    "own_l1_fv.sv:86.7-86.44": 8,
+    "own_l1_fv.sv:90.7-90.44": 8
+   },
+   "cover_depth": 18,
+   "cover_seconds": 1.9,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  },
+  {
+   "name": "rlat4_own_l1_candidate_l1_reset_bound_12",
+   "row": "AC-74",
+   "group": "rlat4",
+   "top": "own_l1_fv",
+   "parameters": {
+    "RESETS": 1,
+    "RLAT": 4,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. l1_reset",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 303.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8",
+    "rtl/l1/l1_rd.v": "b949979bca57f719",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "60801d6157e737b4",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "915812e222ed83dd",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "82e617012bc2a7b7"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 299.3,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 5,
+    "own_l1_fv.sv:88.7-88.44": 7,
+    "own_l1_fv.sv:99.5-99.60": 7,
+    "own_l1_fv.sv:91.7-91.44": 7,
+    "own_l1_fv.sv:100.5-100.126": 7,
+    "own_l1_fv.sv:87.7-87.61": 7,
+    "own_l1_fv.sv:90.7-90.44": 8,
+    "own_l1_fv.sv:86.7-86.44": 8
+   },
+   "cover_depth": 18,
+   "cover_seconds": 3.4,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  }
+ ]
+}

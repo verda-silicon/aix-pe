@@ -36,6 +36,10 @@ module rdown_fv #(parameter NP = 2, parameter RLAT = 1, parameter RCM = 1, param
     .o_state(o_state), .o_gen(o_gen), .o_used(o_used), .st_ovf(st_ovf), .f_wqn(f_wqn), .f_rqn(f_rqn), .f_en(f_en),
     .fj_eh(fj_eh), .fj_et(fj_et), .fj_ce(fj_ce), .fj_snt(fj_snt), .fj_acp(fj_acp), .fj_rend(fj_rend), .fj_racc(fj_racc), .fj_fp(fj_fp), .fj_grv(fj_grv), .fj_pick(fj_pick), .fj_grpos(fj_grpos), .fj_grlo(fj_grlo), .fj_grhi(fj_grhi));
   always @* if (rst_n) assert (!st_ovf);
+  // Probed (read, not driven; formal/pe1_5a.py connects them after flattening): per port the guard's state and flush countdown and the read channel's flush
+  // monitor. They tie the monitor to the guard, which makes the channel's flush statement (asserted here, FORMAL_RD_FLUSH_ASSERT) inductive at read latency 2
+  // to 4: the first recorded run of this harness lacked this link and was NOT ESTABLISHED at latency 2 and 4 (kept: rdown_first_run_no_flush_link.json).
+  wire [NP*8-1:0] p_gs; (* anyseq *) reg [NP*8-1:0] pf_p_gs; \$pos #(.A_SIGNED(0), .A_WIDTH(NP*8), .Y_WIDTH(NP*8)) pb_p_gs (.A(pf_p_gs), .Y(p_gs));
   genvar gp;
   generate for (gp = 0; gp < NP; gp = gp + 1) begin : g_port
     wire c_rq_v, c_rq_r, c_wq_v, c_wq_r, flush; wire [NLR-1:0] lq_valid; wire [NLR*AW-1:0] lq_addr; wire [NLR*TGW-1:0] lq_tag; wire [NLW-1:0] lw_valid; wire [NLW*AW-1:0] lw_addr; wire [NLW*8-1:0] lw_data; wire [NLW*MKW-1:0] lw_mask; wire [FWW-1:0] lw_first;
@@ -70,7 +74,12 @@ module rdown_fv #(parameter NP = 2, parameter RLAT = 1, parameter RCM = 1, param
       else if (h_p && racc && h_b != 8'hff) h_b <= h_b + 8'd1;      // (saturating: after the watched request has ended the port may stay open for ever)
     end
     integer i, j, ix; reg [RQF*SW-1:0] Ev; reg [RQF*SW-1:0] uv; reg signed [RQF*24-1:0] cv; reg [SW-1:0] u; reg signed [23:0] su, c0, cc, lens, lk; reg [7:0] m, ecnt, idx; reg hit;
+    wire [1:0] g_st = p_gs[gp*8 +: 2], g_dr = p_gs[gp*8 + 2 +: 2]; wire [2:0] r_flc = p_gs[gp*8 + 4 +: 3]; wire r_fr = p_gs[gp*8 + 7];
     always @* if (rst_n) begin
+      // ---- the guard's flush and the read channel's monitor of it (HELD 0, OPEN 1, FLUSH 2, CLOSED 3)
+      if (g_st == 2'd0) assert (r_fr);
+      if (g_st == 2'd2) assert (!r_fr && ({1'b0, r_flc} + {2'd0, g_dr} == RLAT - 1));
+      if (g_st == 2'd3) assert (r_fr || r_flc >= RLAT);
       // ---- the tracker alone (TA to TF)
       for (i = 0; i < RQF; i = i + 1) begin ix = eh + i; if (ix >= RQF) ix = ix - RQF; Ev[i*SW +: SW] = fj_ce[(gp*RQF + ix)*SW +: SW]; end
       assert (en <= RQF && eh < RQF && et < RQF && ((eh + en) % RQF) == et);                                                     // TA

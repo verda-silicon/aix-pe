@@ -1,0 +1,363 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T06:18:33",
+ "ended": "2026-12-16T06:22:06",
+ "group": "cfg",
+ "whole_group": true,
+ "checks": 7,
+ "as_planned": 7,
+ "rows": [
+  {
+   "name": "cfg_valid_cap6",
+   "row": "FD8,FD17",
+   "group": "cfg",
+   "top": "cfg_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_cfg.v alone, every input free: K1 the pending configuration is valid; K2 an invalid update changes no register (CF-3); K3 no opening without a configuration (CF-5); K4 the active copy is valid (OI-8); and, written again in the harness, what a valid update IS, with its six boundary cases (docs/60 section 3). cap6",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "cfg_ind.sv:19.116-19.179": 1,
+    "l1_cfg.v:49.5-49.38": 1,
+    "l1_cfg.v:51.5-51.60": 1,
+    "cfg_ind.sv:20.63-20.101": 1,
+    "l1_cfg.v:49.40-49.76": 1,
+    "cfg_ind.sv:20.103-20.152": 1,
+    "l1_cfg.v:49.78-49.114": 1,
+    "l1_cfg.v:51.62-51.105": 1,
+    "cfg_ind.sv:19.59-19.114": 1,
+    "l1_cfg.v:49.116-49.168": 1,
+    "cfg_ind.sv:19.5-19.57": 1,
+    "l1_cfg.v:50.5-50.67": 1,
+    "cfg_ind.sv:20.5-20.61": 1,
+    "cfg_ind.sv:21.5-21.31": 2,
+    "l1_cfg.v:50.69-50.90": 2
+   },
+   "cover_depth": 10,
+   "cover_seconds": 0.1,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_valid_cap8_power_of_two",
+   "row": "FD8,FD17",
+   "group": "cfg",
+   "top": "cfg_ind",
+   "parameters": {
+    "CAPW": 8
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_cfg.v alone, every input free: K1 the pending configuration is valid; K2 an invalid update changes no register (CF-3); K3 no opening without a configuration (CF-5); K4 the active copy is valid (OI-8); and, written again in the harness, what a valid update IS, with its six boundary cases (docs/60 section 3). cap8_power_of_two",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "cfg_ind.sv:19.5-19.57": 1,
+    "l1_cfg.v:50.5-50.67": 1,
+    "cfg_ind.sv:20.5-20.61": 1,
+    "l1_cfg.v:49.5-49.38": 1,
+    "cfg_ind.sv:20.103-20.152": 1,
+    "l1_cfg.v:49.78-49.114": 1,
+    "l1_cfg.v:51.62-51.105": 1,
+    "cfg_ind.sv:20.63-20.101": 1,
+    "l1_cfg.v:49.40-49.76": 1,
+    "cfg_ind.sv:19.59-19.114": 1,
+    "l1_cfg.v:49.116-49.168": 1,
+    "cfg_ind.sv:19.116-19.179": 1,
+    "l1_cfg.v:51.5-51.60": 1,
+    "cfg_ind.sv:21.5-21.31": 2,
+    "l1_cfg.v:50.69-50.90": 2
+   },
+   "cover_depth": 10,
+   "cover_seconds": 0.1,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_valid_cap1",
+   "row": "FD8,FD17",
+   "group": "cfg",
+   "top": "cfg_ind",
+   "parameters": {
+    "AW": 1,
+    "CAPW": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_cfg.v alone, every input free: K1 the pending configuration is valid; K2 an invalid update changes no register (CF-3); K3 no opening without a configuration (CF-5); K4 the active copy is valid (OI-8); and, written again in the harness, what a valid update IS, with its six boundary cases (docs/60 section 3). cap1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "cfg_ind.sv:19.5-19.57": 1,
+    "l1_cfg.v:50.5-50.67": 1,
+    "cfg_ind.sv:20.5-20.61": 1,
+    "l1_cfg.v:49.5-49.38": 1,
+    "cfg_ind.sv:20.103-20.152": 1,
+    "l1_cfg.v:49.78-49.114": 1,
+    "l1_cfg.v:51.62-51.105": 1,
+    "cfg_ind.sv:20.63-20.101": 1,
+    "l1_cfg.v:49.40-49.76": 1,
+    "cfg_ind.sv:19.59-19.114": 1,
+    "l1_cfg.v:49.116-49.168": 1,
+    "cfg_ind.sv:19.116-19.179": 1,
+    "l1_cfg.v:51.5-51.60": 1,
+    "cfg_ind.sv:21.5-21.31": 2,
+    "l1_cfg.v:50.69-50.90": 2
+   },
+   "cover_depth": 10,
+   "cover_seconds": 0.1,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_guard_latency_1",
+   "row": "FD8,FD17",
+   "group": "cfg",
+   "top": "cfg_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_cfg.v in front of rtl/l1/l1_guard.v (unchanged), every input free: C1 the window of an open port is valid, so the guard never clips; C2 the active copy the PE's controllers read is the guard's window; C3 open only with a valid configuration; C4 an open port with the empty window accepts nothing. latency_1",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_cfg.v:49.78-49.114": 1,
+    "l1_cfg.v:49.116-49.168": 1,
+    "l1_cfg.v:50.5-50.67": 1,
+    "l1_cfg.v:49.5-49.38": 1,
+    "l1_cfg.v:49.40-49.76": 1,
+    "l1_cfg.v:51.5-51.60": 1,
+    "l1_cfg.v:51.62-51.105": 1,
+    "l1_cfg.v:50.69-50.90": 2,
+    "cfg_guard_ind.sv:30.5-30.71": 3,
+    "cfg_guard_ind.sv:29.5-29.30": 3,
+    "cfg_guard_ind.sv:27.5-27.90": 3,
+    "cfg_guard_ind.sv:31.5-31.62": 3,
+    "cfg_guard_ind.sv:28.5-28.87": 3
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.1,
+   "covers_reached": 13,
+   "covers_total": 13,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_guard_latency_2_cap8",
+   "row": "FD8,FD17",
+   "group": "cfg",
+   "top": "cfg_guard_ind",
+   "parameters": {
+    "RLAT": 2,
+    "CAPW": 8
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_cfg.v in front of rtl/l1/l1_guard.v (unchanged), every input free: C1 the window of an open port is valid, so the guard never clips; C2 the active copy the PE's controllers read is the guard's window; C3 open only with a valid configuration; C4 an open port with the empty window accepts nothing. latency_2_cap8",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "l1_cfg.v:49.40-49.76": 1,
+    "l1_cfg.v:49.5-49.38": 1,
+    "l1_cfg.v:51.5-51.60": 1,
+    "l1_cfg.v:49.78-49.114": 1,
+    "l1_cfg.v:49.116-49.168": 1,
+    "l1_cfg.v:50.5-50.67": 1,
+    "l1_cfg.v:51.62-51.105": 1,
+    "l1_cfg.v:50.69-50.90": 2,
+    "cfg_guard_ind.sv:30.5-30.71": 3,
+    "cfg_guard_ind.sv:29.5-29.30": 3,
+    "cfg_guard_ind.sv:27.5-27.90": 3,
+    "cfg_guard_ind.sv:31.5-31.62": 3,
+    "cfg_guard_ind.sv:28.5-28.87": 3
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.1,
+   "covers_reached": 13,
+   "covers_total": 13,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_invalid_changes_nothing",
+   "row": "FD21",
+   "group": "cfg",
+   "top": "cfg_miter",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "INDUCTIVE. Two copies of rtl/l1/l1_cfg.v with the same inputs; one is given invalid updates in addition, in any cycle: every output, and with it every register, of the two is equal in every cycle; the only difference is the error answer (CF-3, CF-7). Every other module sees the configuration only through these outputs",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 0.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_miter.sv": "cf7cb29fb47d4e78",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.1,
+   "cover_steps": {
+    "cfg_miter.sv:42.30-42.54": 1,
+    "cfg_miter.sv:42.5-42.28": 2
+   },
+   "cover_depth": 10,
+   "cover_seconds": 0.1,
+   "covers_reached": 2,
+   "covers_total": 2,
+   "covers_unreached": []
+  },
+  {
+   "name": "cfg_invalid_changes_nothing_with_traffic",
+   "row": "FD21",
+   "group": "cfg",
+   "top": "cfg_miter",
+   "parameters": {
+    "GUARD": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED with COVERS. The same with the port guard behind each copy and free traffic (requests, channel readies, acknowledgments, flushes): every output of the guard equal in every cycle of the bound, an invalid update beside an accepted write request and during a flush included",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 212.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_miter.sv": "cf7cb29fb47d4e78",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "5259df048cf0b6a8"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 24,
+   "bmc_seconds": 212.5,
+   "cover_steps": {
+    "cfg_miter.sv:42.30-42.54": 1,
+    "cfg_miter.sv:42.5-42.28": 2,
+    "cfg_miter.sv:39.7-39.55": 3,
+    "cfg_miter.sv:40.7-40.47": 4
+   },
+   "cover_depth": 24,
+   "cover_seconds": 0.1,
+   "covers_reached": 4,
+   "covers_total": 4,
+   "covers_unreached": []
+  }
+ ]
+}
