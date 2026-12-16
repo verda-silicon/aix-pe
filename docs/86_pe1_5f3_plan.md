@@ -254,3 +254,12 @@ induction over time (each statement at a cycle depends on that port's own module
 solver result. Order of the remaining OB-3 runs under the stop rule of addition 3: the abstract-port checks; then `rdown_2_ports` on the final harness
 (only if its first run terminated); then, while the line still covers 3,600 s each, the other planned two-port checks and `rdown_1_port_wide`. A check
 not started is reported NOT RUN (budget).
+
+**Addition 7 (2026-12-16), recorded before the runs it changes.** `rdown_2_ports` (first recorded run, the harness before addition 4): bmc PASS to 10,
+**induction TIMEOUT at 3,600 s**. It is a timeout record and is not run again (standing rule), also not on the corrected harness. Consequences for the
+remaining plan: the four other monolithic two-port checks (`rdown_2_ports_latency_2`, `_latency_4`, `_l1_reset`, `_combinational_control`) have the same
+model or a larger one; starting them would spend up to an hour of the line each with a timeout as the expected outcome. **They are NOT started and are
+reported NOT RUN**, each with this reason; this is a change of the plan of section 3 and of addition 6, made here before any of them ran. The multi-port
+case rests on the abstract-port checks of addition 6 (so far `rdown_abs_port_0`, `_port_1`, `_port_0_latency_4`, `_port_0_combinational_control`:
+INDUCTIVE at their first runs) with their written time-induction step, and on the bounded two-port compositions (`own_l1_*_bound_12`,
+`rlat4_own_l1_candidate_*_bound_12`). `rdown_1_port_wide` is run once as planned (its development run was aborted without a result).
