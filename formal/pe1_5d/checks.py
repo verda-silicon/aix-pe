@@ -366,7 +366,7 @@ GI = [R("formal", "pe1_4c", "l1_guard_ind.sv"), GRD]
 for tag, par in (("latency_4", dict(RLAT=4)), ("latency_4_wq3", dict(RLAT=4, WQ=3, WB=1, AW=2, CAPW=3)), ("latency_3", dict(RLAT=3)), ("latency_2", dict()), ("latency_1_wq3", dict(RLAT=1, WQ=3, WB=1, AW=2, CAPW=3))):
     C(f"guard_invariant_{tag}", "AC-74" if "latency_4" in tag or "latency_3" in tag else "G1-G5", "rlat4" if ("latency_4" in tag or "latency_3" in tag) else "regression", "l1_guard_ind", GI, par, 12, 1,
       "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before "
-      "can still return. " + tag, defines=["FORMAL", "FORMAL_L1"])
+      "can still return. " + tag, defines=["FORMAL", "FORMAL_L1"], rtl_defines=["FORMAL_L1"])      # rtl_defines ADDED in stage f.3: without it the guard's block was not compiled and the five stage-f.2 records of this check are VACUOUS (docs/86 addition 1)
 for tag, par in (("1r1w", dict(RLAT=4)), ("1rw", dict(TP=0, RLAT=4)), ("l1_reset", dict(RESETS=1, RLAT=4))):
     C(f"rlat4_own_l1_candidate_{tag}_bound_12", "AC-74", "rlat4", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1), 12, 0, OWNL1 + "STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. " + tag,
       probes=[("p_lqa", "u_l1.lq_addr")], cover=18)
@@ -391,3 +391,20 @@ for tag, par in (("latency_1", dict()), ("latency_2", dict(FRLAT=2)), ("latency_
 for tag, par in (("1r1w", dict()), ("1rw_latency_2", dict(TP=0, RLAT=2)), ("1r1w_latency_4", dict(RLAT=4))):
     C(f"org_own_l1_candidate_{tag}_bound_12", "AC-78", "org", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1, ORG=1), 12, 0, OWNL1 + "STAGE F.2, L1ORG = 1 with registered control operations: ownership at the bank accesses. Bound 12. " + tag,
       probes=[("p_lqa", "u_l1.lq_addr")], cover=16)
+
+
+# ================================================================ PE-1.5 stage f.3 (docs/86): read-side ownership (OB-3), the flush statement's discharge
+RDJ = ["FORMAL_L1", "FORMAL_ALIGN", "FORMAL_OWN", "FORMAL_RDJ", "FORMAL_OWN_ENV_ASSERT", "FORMAL_RD_FLUSH_ASSERT"]
+RDN = [H("rdown_fv.sv")] + FRONT + [GRD, RDF, WRF]
+RDT = ("INDUCTIVE. The front with the region table and, per port, the guard, the read channel and the write channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, "
+       "control operations, flushes, word taking free. The JOINT INVARIANT of the read channel, the front's read-end tracker and the table's watched read (formal/pe1_5d/rdown_fv.sv: TA to TF, JA to JE, W1 to W5) and B2r: a read lane that asks "
+       "while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, "
+       "not assumed; the tracker's count never exceeds RQ. ")
+for tag, par in (("1_port", dict(NP=1)), ("2_ports", dict()), ("2_ports_latency_2", dict(RLAT=2)), ("2_ports_latency_4", dict(RLAT=4)), ("2_ports_l1_reset", dict(RESETS=1)), ("2_ports_combinational_control", dict(RCM=0)),
+                 ("1_port_wide", dict(NP=1, WIDE=1))):
+    C(f"rdown_{tag}", "OB-3", "rdown", "rdown_fv", RDN, par, 10, 1, RDT + tag, rtl_defines=RDJ, cover=20)
+C("rdown_cover_lag", "OB-3", "rdown", "rdown_fv", RDN, dict(NP=1, WIDE=1, NI=3, RQ=3, LAGCOV=1), 14, 0, "BOUNDED, with a COVER: the tracker three requests behind the channel (three one-word requests taken in one cycle). Lemma JR of stage f.2 "
+  "(\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ", rtl_defines=RDJ, cover=24)
+for tag, par in (("latency_1", dict(RLAT=1)), ("latency_2", dict(RLAT=2)), ("latency_3", dict(RLAT=3)), ("latency_4", dict(RLAT=4))):
+    C(f"guard_flush_length_{tag}", "OB-3,A-flush", "gfl", "l1_guard_ind", GI, par, 12, 1, "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it "
+      "lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). " + tag, defines=["FORMAL"], rtl_defines=["FORMAL_L1", "FORMAL_GFL"], cover=16)

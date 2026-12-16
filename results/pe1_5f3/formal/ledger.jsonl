@@ -1,0 +1,12 @@
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_1", "mode": "bmc", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_3", "mode": "bmc", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_2", "mode": "bmc", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_4", "mode": "bmc", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_2", "mode": "induction", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_1", "mode": "induction", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_3", "mode": "induction", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:39", "check": "guard_flush_length_latency_4", "mode": "induction", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:40", "check": "guard_flush_length_latency_2", "mode": "cover", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:40", "check": "guard_flush_length_latency_1", "mode": "cover", "seconds": 0.1, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:40", "check": "guard_flush_length_latency_3", "mode": "cover", "seconds": 0.0, "budget": 3600, "result": "PASS", "dev": true}
+{"start": "2026-12-16T04:56:40", "check": "guard_flush_length_latency_4", "mode": "cover", "seconds": 0.0, "budget": 3600, "result": "PASS", "dev": true}

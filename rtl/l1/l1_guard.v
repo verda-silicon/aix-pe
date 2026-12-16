@@ -139,6 +139,21 @@ module l1_guard #(parameter WB = 8, parameter AW = 10, parameter CAPW = 1024, pa
       else assert (ep == f_ep && wlo == f_lo && whi == f_hi);
     end
   end
+`ifdef FORMAL_GFL
+  // PE-1.5 stage f.3 (docs/86 section 4): the DISCHARGE of the read channel's flush assumption. The monitor is the read channel's (rtl/l1/l1_rd.v, FORMAL_L1:
+  // f_flc, f_flq, f_fr), copied line by line and fed by this module's `flush`. ASSERTED: when a flush ends it lasted at least RLAT cycles, or `flush` has been
+  // high without interruption since the reset (HELD, then CLOSED: nothing was granted before a reset). The three lines below it tie the monitor to the state.
+  reg [2:0] g_flc; reg g_flq; reg g_fr;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin g_flc <= 3'd0; g_flq <= 1'b0; g_fr <= 1'b1; end else begin g_flq <= flush; g_flc <= !flush ? 3'd0 : (g_flc == 3'd7) ? 3'd7 : g_flc + 3'd1; if (!flush) g_fr <= 1'b0; end
+  always @* if (rst_n) begin
+    if (g_flq && !flush) assert (g_flc >= RLAT || g_fr);                                         // THE STATEMENT the read channel assumes
+    if (st == S_HELD) assert (g_fr);
+    if (st == S_FLUSH) assert (!g_fr && ({1'b0, g_flc} + {2'd0, dr} == RLAT - 1));
+    if (st == S_CLOSED) assert (g_fr || g_flc >= RLAT);
+    cover (g_flq && !flush && g_fr && g_flc < RLAT);                                              // the legal early opening after a reset (reachable with RLAT >= 3)
+    cover (g_flq && !flush && !g_fr);
+  end
+`endif
   // reachability (formal/pe1_4c.py, cover runs): the table full; a flush that finds write requests outstanding; the epoch wrapped; every refusal code; a
   // refusal and an acceptance side by side; the window latched as the capacity
   reg f_wrapped; always @(posedge clk or negedge rst_n) if (!rst_n) f_wrapped <= 1'b0; else if (f_pv && f_ep == {EPW{1'b1}} && ep == {EPW{1'b0}}) f_wrapped <= 1'b1;

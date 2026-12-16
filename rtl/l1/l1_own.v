@@ -51,6 +51,9 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
 `ifdef FORMAL_ALIGN
   , output wire [NP*8-1:0] f_wqn, output wire [NP*8-1:0] f_rqn      // formal only (stage f.2): the outstanding writes and reads the table counts per port
 `endif
+`ifdef FORMAL_RDJ
+  , output wire [PW-1:0] fj_fp, output wire fj_grv, output wire fj_pick, output wire [7:0] fj_grpos, output wire [AW:0] fj_grlo, output wire [AW:0] fj_grhi      // formal only (stage f.3): the watched read of T7
+`endif
 );
   generate if (R < 1 || NP < 1 || GW < 1 || RQ < 1 || WQ < 1 || CAPW < 1 || CAPW > (1 << AW) || XW < AW + 2) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_own u(); end endgenerate
   localparam [1:0] S_FREE = 2'd0, S_WR = 2'd1, S_SEAL = 2'd2, S_RET = 2'd3;
@@ -275,6 +278,10 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     else if (gr_v) begin if (r_end[fp]) begin if (gr_pos == {CRW{1'b0}}) gr_v <= 1'b0; else gr_pos <= gr_pos - 1'b1; end end
     else if (f_pickr && rd_acc[fp] && rd_ent[fp*RW +: RW] == fe) begin gr_v <= 1'b1; gr_pos <= rqn[fp] - (r_end[fp] ? 1'b1 : 1'b0); gr_gen <= gen[fe]; gr_lo <= lo[fe]; gr_hi <= hi[fe]; end
   end
+`ifdef FORMAL_RDJ
+  assign fj_fp = fp; assign fj_grv = gr_v; assign fj_grpos = gr_pos; assign fj_grlo = gr_lo; assign fj_grhi = gr_hi;
+  assign fj_pick = !p_fldone[fp] && !gr_v && f_pickr && rd_acc[fp] && rd_ent[fp*RW +: RW] == fe;      // the watched read is picked in this cycle
+`endif
   // the watched token: not reset with the L1 when TKRESET = 1 (its holder survives the reset and keeps it)
   initial begin tk_v = 1'b0; tk_rst = 1'b0; end
   always @(posedge clk) begin
@@ -285,10 +292,18 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   end
   always @* if (rst_n) begin
     for (fa_ = 0; fa_ < NP; fa_ = fa_ + 1) begin
+`ifdef FORMAL_OWN_ENV_ASSERT
+      // PE-1.5 stage f.3 (docs/86 section 3): in a harness that contains the real front, guards and channels, the four environment assumptions are ASSERTED
+      assert (!rd_acc[fa_] || (rd_ok[fa_] && p_open[fa_])); assert (!wr_acc[fa_] || (wr_ok[fa_] && p_open[fa_]));       // E-a
+      assert (!(rd_acc[fa_] && rqn[fa_] == RQ)); assert (!(wr_acc[fa_] && wqn[fa_] == WQ));                             // E-b
+      assert (!(p_fldone[fa_] && p_open[fa_]));                                                                         // E-c
+      assert (!(wr_acc[fa_] && wr_hold[fa_]));                                                                          // E-d
+`else
       assume (!rd_acc[fa_] || (rd_ok[fa_] && p_open[fa_])); assume (!wr_acc[fa_] || (wr_ok[fa_] && p_open[fa_]));       // E-a
       assume (!(rd_acc[fa_] && rqn[fa_] == RQ)); assume (!(wr_acc[fa_] && wqn[fa_] == WQ));                             // E-b
       assume (!(p_fldone[fa_] && p_open[fa_]));                                                                         // E-c
       assume (!(wr_acc[fa_] && wr_hold[fa_]));                                                                          // E-d (RC = 1): a write that is held is not accepted (the front's wiring)
+`endif
     end
     assume ({1'b0, fp} < NP && {1'b0, fe} < R);
     // ---- T1

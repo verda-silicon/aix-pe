@@ -46,6 +46,11 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
 `ifdef FORMAL_ALIGN
   , output wire [NP*8-1:0] f_wqn, output wire [NP*8-1:0] f_rqn, output wire [NP*8-1:0] f_en      // formal only (stage f.2): the table's counts and the read-end tracker's
 `endif
+`ifdef FORMAL_RDJ
+  // formal only (PE-1.5 stage f.3, docs/86 section 3): the read-end tracker and the table's watched read, observed; no logic
+  , output wire [NP*FW-1:0] fj_eh, output wire [NP*FW-1:0] fj_et, output wire [NP*RQF*SW-1:0] fj_ce, output wire [NP*SW-1:0] fj_snt, output wire [NP*SW-1:0] fj_acp, output wire [NP-1:0] fj_rend, output wire [NP-1:0] fj_racc,
+    output wire [PW-1:0] fj_fp, output wire fj_grv, output wire fj_pick, output wire [7:0] fj_grpos, output wire [AW:0] fj_grlo, output wire [AW:0] fj_grhi
+`endif
 );
   localparam SH = (WB > 1) ? $clog2(WB) : 0;
   wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end, rd_vld, wr_vld, wr_hold; wire [NP*4-1:0] rd_oc, wr_oc;
@@ -53,6 +58,9 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   wire [NP*48-1:0] rd_key, wr_key;      // the request as presented: byte address and length (the token is compared beside it)
   reg [NP-1:0] ovf;
   genvar gp;
+`ifdef FORMAL_RDJ
+  genvar gce;
+`endif
   generate
     for (gp = 0; gp < NP; gp = gp + 1) begin : g_p
       if (CFGV != 0) begin : g_cfg
@@ -103,6 +111,10 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];
 `ifdef FORMAL_ALIGN
         assign f_en[gp*8 +: 8] = en;
+`endif
+`ifdef FORMAL_RDJ
+        assign fj_eh[gp*FW +: FW] = eh; assign fj_et[gp*FW +: FW] = et; assign fj_snt[gp*SW +: SW] = snt; assign fj_acp[gp*SW +: SW] = acp; assign fj_rend[gp] = rd_end[gp]; assign fj_racc[gp] = rd_acc[gp];
+        for (gce = 0; gce < RQF; gce = gce + 1) begin : g_fjce assign fj_ce[(gp*RQF + gce)*SW +: SW] = ce[gce]; end
 `endif
         always @(posedge clk or negedge rst_n) if (!rst_n) begin eh <= {FW{1'b0}}; et <= {FW{1'b0}}; en <= {(FW+1){1'b0}}; acp <= {SW{1'b0}}; snt <= {SW{1'b0}}; ovf[gp] <= 1'b0; end
         else if (fl_done[gp]) begin eh <= {FW{1'b0}}; et <= {FW{1'b0}}; en <= {(FW+1){1'b0}}; acp <= {SW{1'b0}}; snt <= {SW{1'b0}}; end
@@ -164,6 +176,9 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used)
 `ifdef FORMAL_ALIGN
         , .f_wqn(f_wqn), .f_rqn(f_rqn)
+`endif
+`ifdef FORMAL_RDJ
+        , .fj_fp(fj_fp), .fj_grv(fj_grv), .fj_pick(fj_pick), .fj_grpos(fj_grpos), .fj_grlo(fj_grlo), .fj_grhi(fj_grhi)
 `endif
         );
     end else begin : g_notab

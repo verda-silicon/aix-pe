@@ -167,3 +167,19 @@ not compile. If a design correction becomes necessary, the directed runs for it 
 mechanisms-off comparison (1,200 records of stage b; not a workload run of this budget, as in stage f.2) is repeated on the final RTL.
 
 Not done in this stage (docs/85 items 5, 6, 8): no model change; no change of the candidate; no reduced-scale workloads; no 64 x 64 synthesis; no CI claim.
+
+## 8. Additions, each recorded before its execution
+
+**Addition 1 (2026-12-16): a vacuity audit, and a SECOND FINDING about stage f.2's records.** The first development run of `guard_flush_length_*` passed in
+0.3 s with no cover. Cause: the formal driver passes a check's `defines` to harness files only; a file under `rtl/` gets a define only through
+`rtl_defines` (deliberately, so that a module's formal block is never on by accident). The check had named the guard's define in `defines`. **The same
+mistake is in stage f.2's `guard_invariant_*` checks**: their five records (`guard_invariant_latency_1_wq3`, `_latency_2`, `_latency_3`, `_latency_4`,
+`_latency_4_wq3`; classed INDUCTIVE, 0.1 s each) were run on a model WITHOUT the guard's formal block, i.e. with no assertion. They prove nothing. What this
+does to stage f.2's statements: G1 to G5 of the guard at read latency 3 and 4 were NOT established in stage f.2 (OB-10 listed them as lemmas and its status
+ESTABLISHED was not supported for the guard); at latency 1 and 2 the PE-1.4 closure records (another driver, `formal/pe1_4c.py`) are not affected, but the
+stage-f.2 "regression" of them on the candidate's files was empty. The f.2 records are preserved and marked.
+New tool, no solver: `tools/pe1_5f3_vacuity.py <stage>` rebuilds the model of every recorded check from the current files and counts its assertions,
+assumptions and covers (`results/pe1_5f3/vacuity_<stage>.json`). Run on stage f.2 before this addition was written: 156 recorded checks, 101 built (the
+55 seeded-bug checks are mutated copies of audited checks), **5 without any assertion: exactly the five above**. It is run on stages d, d.1, e and f as
+well, and on this stage's records at its end; a unit test refuses a stage-f.3 record without an assertion.
+Planned: the five checks with the corrected declaration (`guard_invariant_*`, candidate regression line), in addition to `guard_flush_length_*`.

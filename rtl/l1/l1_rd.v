@@ -27,6 +27,11 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
   input  wire [NLR-1:0] ls_valid, input wire [NLR*TGW-1:0] ls_tag, input wire [NLR*WB*8-1:0] ls_data,
   // observation: requests outstanding, words stored, words in flight; why a lane or the link waits; sticky illegal-request flag
   output wire [7:0] o_rout, output reg [TGW:0] o_occ, output wire [TGW:0] o_infl, output wire o_wwin, output wire o_warb, output wire o_wlink, output reg st_illegal
+`ifdef FORMAL_RDJ
+  // formal only (PE-1.5 stage f.3, docs/86 section 3): observation for the joint invariant with the front's read-end tracker; no logic
+  , output wire [QPW:0] fj_qc, output wire [QPW-1:0] fj_qh, output wire [RQ*16-1:0] fj_qn, output wire [RQ*AW-1:0] fj_qa, output wire fj_cv, output wire [AW-1:0] fj_cb, output wire [15:0] fj_cw,
+    output wire signed [20:0] fj_fd, output wire [RB-1:0] fj_last, output wire fj_li, output wire fj_accq
+`endif
 );
   generate
     if (RB < 2 || RB < NLR || RB < NI || (RB & (RB - 1)) != 0 || RQ < 1 || RQ > 128 || NLR < 1 || NI < 1 || (WB & (WB - 1)) != 0) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_rd u(); end
@@ -146,12 +151,22 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
   integer f, fk; reg [RB-1:0] f_in; reg [7:0] f_n, f_p; reg signed [20:0] f_w; reg f_iss; reg [TGW-1:0] f_s; reg [SQ-1:0] f_x;
   // PE-1.5 stage f.2: the invariant is stated OUTSIDE a flush. ASSUMED of the port's guard (its property G4, formal/pe1_4c.py and stage f.2): a flush lasts at
   // least FRLAT cycles, so that no response of a read granted before it is still in flight when it ends. With `flush` low for ever this is the block of PE-1.4.
-  reg [2:0] f_flc; reg f_flq;
-  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_flc <= 3'd0; f_flq <= 1'b0; end else begin f_flq <= flush; f_flc <= !flush ? 3'd0 : (f_flc == 3'd7) ? 3'd7 : f_flc + 3'd1; end
+  // PE-1.5 stage f.3 (docs/86 section 4, an audit finding): the statement of stage f.2, `a flush that ends lasted at least FRLAT cycles`, EXCLUDED a legal
+  // behaviour at FRLAT 3 and 4: after a reset the guard may open after two cycles (HELD, CLOSED), and nothing was granted before a reset. Corrected to what the
+  // contract gives (FL-2, FL-3): a flush that ends lasted at least FRLAT cycles OR `flush` has been high without interruption since the reset (f_fr). The
+  // statement is PROVED of rtl/l1/l1_guard.v with this same monitor (formal/pe1_5d/guard_fl_ind.sv) and, with FORMAL_RD_FLUSH_ASSERT, ASSERTED here in the
+  // harnesses that contain the real guard.
+  reg [2:0] f_flc; reg f_flq; reg f_fr;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_flc <= 3'd0; f_flq <= 1'b0; f_fr <= 1'b1; end else begin f_flq <= flush; f_flc <= !flush ? 3'd0 : (f_flc == 3'd7) ? 3'd7 : f_flc + 3'd1; if (!flush) f_fr <= 1'b0; end
   always @* if (rst_n) begin
     assume (ls_valid == f_vl);
     for (f = 0; f < NLR; f = f + 1) if (f_vl[f]) assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);
-    if (f_flq && !flush) assume (f_flc >= FRLAT);
+`ifdef FORMAL_RD_FLUSH_ASSERT
+    if (f_flq && !flush) assert (f_flc >= FRLAT || f_fr);
+`else
+    if (f_flq && !flush) assume (f_flc >= FRLAT || f_fr);
+`endif
+    if (f_fr) assert (f_v1 == {NLR{1'b0}} && f_v2 == {NLR{1'b0}} && f_v3 == {NLR{1'b0}} && f_v4 == {NLR{1'b0}});      // nothing was granted since the reset
     if (flush) begin      // a flushed channel asks for no bank access, so what was granted before the flush leaves the memory's stages one by one
       assert (lq_valid == {NLR{1'b0}});
       if (f_flc >= 3'd1) assert (f_v1 == {NLR{1'b0}});
@@ -179,6 +194,7 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     assert (f_d[SQ-1:0] == f_x);
     assert (f_d <= RB && f_d >= -21'sd65535);
     assert (!c_valid || c_words != 16'd0);
+    assert (!c_valid || l_act != {NLR{1'b0}});      // (stage f.3) a request stays on the lanes only while a word of it is not issued
     // S2 (PE-1.5 stage f.2, docs/81 section 6): a lane asks for a word only of the request on the lanes (an accepted request), at an address inside that
     // request's range
 `ifdef FORMAL_S2C
@@ -211,5 +227,15 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     for (f = 0; f < NLR; f = f + 1) if (lq_valid[f] && lq_grant[f]) assert (!sr[lq_tag[f*TGW +: TGW]] && !sv[lq_tag[f*TGW +: TGW]]);
     for (f = 0; f < NLR; f = f + 1) if (ls_valid[f]) assert (sr[ls_tag[f*TGW +: TGW]] && !sv[ls_tag[f*TGW +: TGW]]);
   end
+`ifdef FORMAL_RDJ
+  genvar gj;
+  generate
+    for (gj = 0; gj < RQ; gj = gj + 1) begin : g_fjq assign fj_qn[gj*16 +: 16] = qn[gj]; assign fj_qa[gj*AW +: AW] = qa[gj]; end
+    for (gj = 0; gj < RB; gj = gj + 1) begin : g_fjl wire [TGW-1:0] fp_ = hs[TGW-1:0] + gj; assign fj_last[gj] = sl[fp_] && (sv[fp_] || sr[fp_]); end      // by window position: a last word stored or in flight
+  endgenerate
+  wire [16:0] fj_lw = l_w[(c_words - 16'd1) % NLR];
+  assign fj_qc = qc; assign fj_qh = qh; assign fj_cv = c_valid; assign fj_cb = c_base; assign fj_cw = c_words; assign fj_fd = f_d; assign fj_accq = acc_q;
+  assign fj_li = c_valid && ({3'd0, fj_lw} > {4'd0, c_words} - 20'd1);      // the last word of the request on the lanes is issued
+`endif
 `endif
 endmodule
