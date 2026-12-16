@@ -1,0 +1,218 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T19:52:14",
+ "ended": "2026-12-15T19:52:15",
+ "group": "rbbugs",
+ "whole_group": true,
+ "checks": 5,
+ "as_planned": 5,
+ "rows": [
+  {
+   "name": "bug_rb_commit_without_the_equality",
+   "row": "FB1,FB2",
+   "group": "rbbugs",
+   "top": "front_rb_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_RB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rb_front_own_rc: a request that changed since the cycle before is committed with the old address, length and token: a stale request (RB-3). NOT detectable in the simulation benches, whose clients hold their requests",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/front_rb_ind.sv": "31e9e01fd8d96baf",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign r_m = sr_v && rq_valid[gp] && (sr_a == rq_addr[gp*32 +: 32]) && (sr_n == rq_words[gp*16 +: 16]) && (sr_t == rq_tok[gp*TKW +: TKW]);",
+     "new": "assign r_m = sr_v && rq_valid[gp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in front_rb_ind.dut: l1_front.v:132.75-132.201 ($l1_front.v:132$assert$1877)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_rb_slot_stays_valid_after_a_handshake",
+   "row": "FB1,FB2",
+   "group": "rbbugs",
+   "top": "front_rb_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_RB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rb_front_own_rc: the slot stays valid after a handshake: a second handshake in the next cycle (RB-5)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/front_rb_ind.sv": "31e9e01fd8d96baf",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "sr_v <= rq_valid[gp] && !rq_ready[gp]; sw_v <= wq_valid[gp] && !wq_ready[gp];",
+     "new": "sr_v <= rq_valid[gp]; sw_v <= wq_valid[gp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in front_rb_ind.dut: l1_front.v:142.21-142.70 ($l1_front.v:142$assert$2144)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_rb_write_token_not_registered",
+   "row": "FB1,FB2",
+   "group": "rbbugs",
+   "top": "front_rb_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_RB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rb_front_own_rc: the table is given a token that is not the slot's nor the client's: a split decision between the guard and the table",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/front_rb_ind.sv": "31e9e01fd8d96baf",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = sw_t;",
+     "new": "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = wq_tok[gp*TKW +: TKW] ^ {{(TKW-1){1'b0}}, sw_n[0]};"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in front_rb_ind.dut: l1_front.v:133.75-133.201 ($l1_front.v:133$assert$1895)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_rb_guard_gets_the_clients_address",
+   "row": "FB1,FB2",
+   "group": "rbbugs",
+   "top": "front_rb_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_RB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rb_front_own_rc: the guard decides on a field that is not the slot's",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/front_rb_ind.sv": "31e9e01fd8d96baf",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign g_rq_addr[gp*32 +: 32] = e_ra;",
+     "new": "assign g_rq_addr[gp*32 +: 32] = rq_addr[gp*32 +: 32];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in front_rb_ind.dut: l1_front.v:134.11-134.154 ($l1_front.v:134$assert$1902)",
+   "failed_in_step": 1
+  },
+  {
+   "name": "bug_rb_valid_to_the_guard_without_the_boundary",
+   "row": "FB1,FB2",
+   "group": "rbbugs",
+   "top": "front_rb_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_RB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by rb_front_own_rc: a write reaches the guard in a cycle without a matching slot: decided on a stale or empty slot",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/front_rb_ind.sv": "31e9e01fd8d96baf",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp] && w_m;",
+     "new": "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in front_rb_ind.dut: l1_front.v:133.75-133.201 ($l1_front.v:133$assert$1893)",
+   "failed_in_step": 1
+  }
+ ]
+}

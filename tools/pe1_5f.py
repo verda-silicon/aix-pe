@@ -22,7 +22,7 @@ POL = {"round_robin": (dict(L1POL=1), {}), "pe_first": (dict(L1POL=4), dict(l1pr
 
 def lists():
     import pe1_5d as D
-    L = dict(XF4=[], XF6=[], XF7=[], XF8=[])
+    L = dict(XF4=[], XF6=[], XF6B=[], XF7=[], XF8=[])
     for x in D.perf1_list():
         if x["part"] in ("A", "H") and x["mode"] == "own_rc":
             L["XF4"].append(dict(id="XF4__" + x["id"].replace("__own_rc", "__own_rc_rb"), list="XF4", kind="ideal", base=x["base"], ext=x["external"], cfg=x["cfg"], mode="own_rc_rb", part=x["part"],
@@ -33,6 +33,15 @@ def lists():
         for pol, (hw, opt) in POL.items():
             L["XF6"].append(dict(id=f"XF6__{b}__saturating__{pol}", list="XF6", kind="agent", base=b, ext=STEADY, config=f"saturating, {pol}", hw=dict(AG, **SAT, **hw), opt=opt, scratch=True, sat=1,
                                  what=f"the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy {pol}"))
+    # XF6B: ADDITIONAL, recorded after XF6 ran and before its own runs. Why: threshold T6b was written for a LANE request, and XF6 measured 4 cycles for a write lane of
+    # port 1 under round robin. The arbiters' bound (NC - 1) is stated for a CHANNEL at one bank (rtl/l1/l1_xbar.v: inside the selected channel the lanes are served in
+    # the channel's own order, which adds to a lane's wait). T6b as written is NOT MET and stays so; these runs measure the quantity the bound is about, with a monitor
+    # at the arbiters' request and select signals: the two saturating round-robin runs and the two with static levels, for the comparison of bounded and unbounded.
+    for b in ("kx64_stream", "rv_iii_layered_g72_m4"):
+        for pol in ("round_robin", "system_first"):
+            hw, opt = POL[pol]
+            L["XF6B"].append(dict(id=f"XF6B__{b}__saturating__{pol}", list="XF6B", kind="agent", base=b, ext=STEADY, config=f"saturating, {pol}", hw=dict(AG, **SAT, **hw), opt=opt, scratch=True, sat=1,
+                                  what=f"ADDITIONAL: as XF6, with the channel-level wait monitor; bank policy {pol}"))
     for b in ("kx64_result_heavy", "kx64_stream"):
         for cond, hw, opt in (("1r1w", {}, {}), ("1rw_slow_responses", dict(L1TP=0, SARSQ=2), dict(sarslow=4))):
             for sw, o in (("patient", {}), ("eager_backoff_0", dict(saeager=1, sabackoff=0)), ("eager_backoff_16", dict(saeager=1, sabackoff=16)), ("eager_backoff_64", dict(saeager=1, sabackoff=64))):
@@ -41,7 +50,7 @@ def lists():
     for b in ("kx64_stream", "rv_i_layered_g8_m8"):
         for name, hw in (("fw4_cr8", dict(SAFW=4, SAFR=4, SACR=8)), ("fw8_cr16", dict(SAFW=8, SAFR=8, SACR=16)), ("fw4_cr8_q8", dict(SAFW=4, SAFR=4, SACR=8, SAOPQ=8, SARSQ=8)), ("fw8_cr16_q8", dict(SAFW=8, SAFR=8, SACR=16, SAOPQ=8, SARSQ=8))):
             L["XF8"].append(dict(id=f"XF8__{b}__{name}", list="XF8", kind="agent", base=b, ext=STEADY, config=name, hw=dict(AG, **hw), opt=dict(xlat=256, xshared=0), what=f"external request latency 256 cycles; {name}"))
-    assert [len(L[k]) for k in ("XF4", "XF6", "XF7", "XF8")] == [14, 8, 16, 8]
+    assert [len(L[k]) for k in ("XF4", "XF6", "XF6B", "XF7", "XF8")] == [14, 8, 4, 16, 8]
     return L
 
 
@@ -49,9 +58,10 @@ def manifest():
     import pe1_5b as B
     L = lists(); os.makedirs(RES, exist_ok=True)
     json.dump(dict(stage="PE-1.5f", plan="docs/77", evidence="RTL-SIMULATED (C++ harness pe_sim), 64 x 64, 512 KiB arena plans of stage d; the software and the external service are simulation models",
-                   recorded="before the first run of each list", cap="60 workload runs (docs/76 section 8)", runs=sum(len(v) for v in L.values()),
+                   recorded="before the first run of each list", cap="60 workload runs (docs/76 section 8)", runs=sum(len(v) for v in L.values()), development_runs_outside_the_lists=DEV_RUNS,
                    thresholds=dict(XF4="reported; the boundary is proposed only if the depth criterion of docs/77 section 1 holds AND the mean total-cycle cost is below 1 %",
                                    XF6="T6a lanes of port 1 ask in at least 80 % of the cycles of the saturating runs; T6b under round robin the largest wait of one lane request is at most 3 cycles (NC - 1, NC = 4 channels on single-port banks); T6c every content check passes",
+                                   XF6B="ADDITIONAL, 4 runs, recorded after XF6 and before its runs. T6b as written (a LANE request waits at most 3 cycles under round robin) was NOT MET in XF6: 4 cycles for a write lane of port 1; it stays not met. These runs measure the CHANNEL-level wait, the quantity of the proved bound: T6b-channel: under round robin a channel waits at most 3 cycles at a bank",
                                    XF7="T7a at least one DENIED in every eager run; T7b every content check and every drained byte; T7c external requests == data operations that ended OK; T7d every denied operation ends OK",
                                    XF8="none (investigation); the model's 10 % criterion decides the validated domain"),
                    sources_git_head=B.git_head(), lists=L), open(os.path.join(RES, "run_manifest.json"), "w"), indent=1)
@@ -64,7 +74,7 @@ def workload(x):
     if x["kind"] == "ideal":
         return D.arena_workload(x["base"], E.CAP, x["ext"], x["cfg"], x["mode"], 8)
     path, w, plan = D.arena_workload(x["base"], E.CAP, x["ext"], E.ARENA, "own", 8, tag="__f")
-    w["id"] = x["id"]; w["hardware"].update(L1OWNR=8, **x["hw"]); w["sim"]["options"].update(x["opt"])
+    w["id"] = x["id"]; w["hardware"].update(dict(dict(L1OWNR=8), **x["hw"])); w["sim"]["options"].update(x["opt"])
     if x.get("scratch"):      # XF6: the L1 twice as deep; the upper half is free of the plan; a scratch region of 1,024 words at its start, entry 15
         cap = w["hardware"]["L1NB"] * w["hardware"]["L1DEPTH"]; w["hardware"]["L1DEPTH"] *= 2
         w["sim"]["options"].update(l1swhi=2 * cap, sasat=x["sat"], sasat_lo=cap, sasat_hi=cap + 1024, sasat_ent=15, sasat_words=16, sasat_out=3)
@@ -88,6 +98,9 @@ def one(x):
                 l0_reference_wrong=r.get("l0_reference_wrong"), l1_reference_wrong=r.get("l1_reference_wrong"), proto_violations=r["proto_violations"], drain_bytes_wrong=l1s.get("xs_drain_bytes_wrong"),
                 wait_dma=(c.get("wait_dma_cycles_p0", 0) or 0) + (c.get("wait_dma_cycles_p1", 0) or 0), wait_read_out=bd.get("tile_wait_read_out_p0", 0) + bd.get("tile_wait_read_out_p1", 0),
                 **{k: v for k, v in l1s.items() if k.startswith(("own_", "sa_", "sat_", "p0_", "p1_")) or k in ("xs_last_done_cycle", "bank_reads", "bank_writes")})
+
+
+DEV_RUNS = ["tools/pe1_5d.py try kx64_stream own_rc", "tools/pe1_5d.py try kx64_stream own_rc_rb", "tools/pe1_5f.py try XF6__kx64_stream__saturating__round_robin"]      # development runs made outside the lists: they count against the 60
 
 
 def run(name, jobs):

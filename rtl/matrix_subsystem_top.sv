@@ -217,6 +217,7 @@ module matrix_subsystem_top #(
   // PE-1.4, simulation only: statistics of the L1 RTL (16 counters of 32 bits per port, then bank reads and bank writes; list at the counters below), and the
   // BEHAVIOURAL traffic source sim/models/l1_sys_traffic.sv on L1 port 1 (a proxy; with l1s_en = 0 port 1 is the xs_* ports)
   , output wire [L1NP*16*32+64-1:0] l1x_cnt
+  , output wire [L1NP*2*32-1:0] l1x_chan      // PE-1.5 stage f, simulation only: per port the longest wait of its read channel and of its write channel AT ONE BANK'S ARBITER (the level at which the arbiters' bounds are stated)
   , output wire [L1NP*4*32-1:0] l1x_lane      // PE-1.5 stage f, simulation only: per port the longest wait of one read lane, of one write lane, the cycles a lane of the port asks, its lane grants
   , input wire l1s_en, input wire [15:0] l1s_rlen, input wire [15:0] l1s_wlen, input wire [15:0] l1s_gap, input wire [31:0] l1s_base, input wire [31:0] l1s_span, input wire [3:0] l1s_w
   , output wire [31:0] l1s_errors, output wire [31:0] l1s_reads, output wire [31:0] l1s_writes, output wire [31:0] l1s_wread, output wire [31:0] l1s_wwritten
@@ -376,7 +377,7 @@ module matrix_subsystem_top #(
         .bd_we(l1_bd_we), .bd_addr(l1_bd_addr), .bd_wdata(l1_bd_wdata), .bd_rdata(l1_bd_rdata), .cm_count(l1_cm_count), .cm_addr(l1_cm_addr), .cm_bytes(l1_cm_bytes),
         .es_unavail(l1_es_unavail), .es_fifo(l1_es_fifo), .es_nohdr(l1_es_nohdr), .is_unavail(l1_is_unavail), .is_credit(l1_is_credit), .o_wfifo(l1_wfifo_o), .o_wout(l1_wout), .o_rout(l1_rout));
       assign s_fl_req = xs_fl_req;
-      assign l1x_cnt = '0; assign l1x_lane = '0; assign l1s_errors = 32'd0; assign l1s_reads = 32'd0; assign l1s_writes = 32'd0; assign l1s_wread = 32'd0; assign l1s_wwritten = 32'd0;
+      assign l1x_cnt = '0; assign l1x_lane = '0; assign l1x_chan = '0; assign l1s_errors = 32'd0; assign l1s_reads = 32'd0; assign l1s_writes = 32'd0; assign l1s_wread = 32'd0; assign l1s_wwritten = 32'd0;
       assign s_rq_valid = xs_rq_valid; assign s_rq_addr = xs_rq_addr; assign s_rq_words = xs_rq_words; assign s_rq_last = xs_rq_last; assign s_ig_take = xs_ig_take; assign s_wq_valid = xs_wq_valid; assign s_wq_addr = xs_wq_addr;
       assign s_wq_words = xs_wq_words; assign s_wq_last = xs_wq_last; assign s_wq_id = xs_wq_id; assign s_wq_epoch = xs_wq_epoch; assign s_eg_count = xs_eg_count; assign s_eg_data = xs_eg_data;
     end else begin : g_l1r
@@ -406,6 +407,18 @@ module matrix_subsystem_top #(
           for (li = 0; li < L1NLW; li = li + 1) begin ww_c[li] <= (wv[li] && !wg[li]) ? ww_c[li] + 16'd1 : 16'd0; if (wv[li] && !wg[li] && {16'd0, ww_c[li]} + 32'd1 > mw) mw <= {16'd0, ww_c[li]} + 32'd1; end
         end
         assign l1x_lane[gq*128 +: 128] = {gc, ac, mw, mr};
+      end
+      // PE-1.5 stage f (XF6B), simulation only: waiting of a CHANNEL (the client of a bank's arbiter): consecutive cycles in which port p's read (write) channel asks for bank b and is not selected
+      wire [L1NB*L1NP-1:0] cq_r, cq_w, cs_r, cs_w;
+      for (genvar gk = 0; gk < L1NB; gk++) begin : g_cq assign cq_r[gk*L1NP +: L1NP] = g_l1.u_l1.u_x.g_bank[gk].rreq; assign cq_w[gk*L1NP +: L1NP] = g_l1.u_l1.u_x.g_bank[gk].wreq; assign cs_r[gk*L1NP +: L1NP] = g_l1.u_l1.u_x.g_bank[gk].rsel; assign cs_w[gk*L1NP +: L1NP] = g_l1.u_l1.u_x.g_bank[gk].wsel; end
+      for (genvar gq = 0; gq < L1NP; gq++) begin : g_cw
+        reg [31:0] mr, mw; reg [15:0] cr_c [0:L1NB-1]; reg [15:0] cw_c [0:L1NB-1]; integer bi;
+        always @(posedge clk or negedge rst_n) if (!rst_n) begin mr <= 32'd0; mw <= 32'd0; for (bi = 0; bi < L1NB; bi = bi + 1) begin cr_c[bi] <= 16'd0; cw_c[bi] <= 16'd0; end end
+        else for (bi = 0; bi < L1NB; bi = bi + 1) begin
+          cr_c[bi] <= (cq_r[bi*L1NP + gq] && !cs_r[bi*L1NP + gq]) ? cr_c[bi] + 16'd1 : 16'd0; if (cq_r[bi*L1NP + gq] && !cs_r[bi*L1NP + gq] && {16'd0, cr_c[bi]} + 32'd1 > mr) mr <= {16'd0, cr_c[bi]} + 32'd1;
+          cw_c[bi] <= (cq_w[bi*L1NP + gq] && !cs_w[bi*L1NP + gq]) ? cw_c[bi] + 16'd1 : 16'd0; if (cq_w[bi*L1NP + gq] && !cs_w[bi*L1NP + gq] && {16'd0, cw_c[bi]} + 32'd1 > mw) mw <= {16'd0, cw_c[bi]} + 32'd1;
+        end
+        assign l1x_chan[gq*64 +: 64] = {mw, mr};
       end
       // the commit observation and the statistics are counted outside this file (simulation only): sim/models/l1_rtl_obs.sv
       l1_rtl_obs #(.NP(L1NP), .NB(L1NB), .NLW(L1NLW), .AW((L1NB * L1DEPTH > 1) ? $clog2(L1NB * L1DEPTH) : 1), .MKW(L0WB / L1MASKG), .MASKG(L1MASKG), .WB(L0WB), .IW(IGW), .OW(DOOW), .TGW((L1RB > 1) ? $clog2(L1RB) : 1), .FPW((L1WF > 1) ? $clog2(L1WF) : 1)) u_obs (.clk(clk), .rst_n(rst_n),

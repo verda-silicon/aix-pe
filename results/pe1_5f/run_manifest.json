@@ -4,14 +4,20 @@
  "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64, 512 KiB arena plans of stage d; the software and the external service are simulation models",
  "recorded": "before the first run of each list",
  "cap": "60 workload runs (docs/76 section 8)",
- "runs": 46,
+ "runs": 50,
+ "development_runs_outside_the_lists": [
+  "tools/pe1_5d.py try kx64_stream own_rc",
+  "tools/pe1_5d.py try kx64_stream own_rc_rb",
+  "tools/pe1_5f.py try XF6__kx64_stream__saturating__round_robin"
+ ],
  "thresholds": {
   "XF4": "reported; the boundary is proposed only if the depth criterion of docs/77 section 1 holds AND the mean total-cycle cost is below 1 %",
   "XF6": "T6a lanes of port 1 ask in at least 80 % of the cycles of the saturating runs; T6b under round robin the largest wait of one lane request is at most 3 cycles (NC - 1, NC = 4 channels on single-port banks); T6c every content check passes",
+  "XF6B": "ADDITIONAL, 4 runs, recorded after XF6 and before its runs. T6b as written (a LANE request waits at most 3 cycles under round robin) was NOT MET in XF6: 4 cycles for a write lane of port 1; it stays not met. These runs measure the CHANNEL-level wait, the quantity of the proved bound: T6b-channel: under round robin a channel waits at most 3 cycles at a bank",
   "XF7": "T7a at least one DENIED in every eager run; T7b every content check and every drained byte; T7c external requests == data operations that ended OK; T7d every denied operation ends OK",
   "XF8": "none (investigation); the model's 10 % criterion decides the validated domain"
  },
- "sources_git_head": "bb1b375",
+ "sources_git_head": "48a5a91",
  "lists": {
   "XF4": [
    {
@@ -473,6 +479,118 @@
     "scratch": true,
     "sat": 1,
     "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy system_first"
+   }
+  ],
+  "XF6B": [
+   {
+    "id": "XF6B__kx64_stream__saturating__round_robin",
+    "list": "XF6B",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "saturating, round_robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 1,
+    "what": "ADDITIONAL: as XF6, with the channel-level wait monitor; bank policy round_robin"
+   },
+   {
+    "id": "XF6B__kx64_stream__saturating__system_first",
+    "list": "XF6B",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "saturating, system_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 3,
+     "l1pw": 3,
+     "l1spr": 0,
+     "l1spw": 0
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "ADDITIONAL: as XF6, with the channel-level wait monitor; bank policy system_first"
+   },
+   {
+    "id": "XF6B__rv_iii_layered_g72_m4__saturating__round_robin",
+    "list": "XF6B",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "saturating, round_robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 1,
+    "what": "ADDITIONAL: as XF6, with the channel-level wait monitor; bank policy round_robin"
+   },
+   {
+    "id": "XF6B__rv_iii_layered_g72_m4__saturating__system_first",
+    "list": "XF6B",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "saturating, system_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 3,
+     "l1pw": 3,
+     "l1spr": 0,
+     "l1spw": 0
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "ADDITIONAL: as XF6, with the channel-level wait monitor; bank policy system_first"
    }
   ],
   "XF7": [
