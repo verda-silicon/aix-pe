@@ -1,0 +1,340 @@
+{
+ "evidence": "SYNTHESIZED, STRUCTURAL PROXY: levels of two-input functions after a depth-oriented generic mapping (yosys synth; abc -lut 2) of the flattened design; attribution by the hierarchical names of the start and end flip-flops; NOT timing",
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "name": "l1_wb64_org1",
+ "scope": "L1",
+ "what": "the same with L1ORG = 1 (lane-banked read store)",
+ "top": "l1_top",
+ "parameters": {
+  "NB": 8,
+  "DEPTH": 4,
+  "WB": 64,
+  "MASKG": 1,
+  "TP": 1,
+  "RLAT": 1,
+  "NP": 2,
+  "NI": 4,
+  "NO": 4,
+  "NLR": 4,
+  "NLW": 4,
+  "RQ": 4,
+  "WQ": 4,
+  "RB": 16,
+  "WF": 16,
+  "POL": 1,
+  "BND": 16,
+  "CV": 2,
+  "ORG": 1
+ },
+ "completed": true,
+ "flip_flops": 59455,
+ "two_input_functions": 744257,
+ "longest_path_levels": 99,
+ "crossing_groups": [
+  {
+   "start_module": "input port",
+   "end_module": "L1 write channel",
+   "depth": 99,
+   "start": "port: port wq_words",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[20]",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32,
+   "paths": 33868
+  },
+  {
+   "start_module": "input port",
+   "end_module": "L1 read channel",
+   "depth": 69,
+   "start": "port: port rq_words",
+   "end": "ff: g_port[0].g_rd_lb.u_rd.o_rout[7]",
+   "fan_out_of_the_start": 7,
+   "largest_fan_out_on_the_path": 7,
+   "paths": 1036
+  },
+  {
+   "start_module": "L1 write channel",
+   "end_module": "L1 write channel",
+   "depth": 68,
+   "start": "ff: g_port[1].g_wr_ref.u_wr.de[0]",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.dn[2]",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 29,
+   "paths": 9414
+  },
+  {
+   "start_module": "input port",
+   "end_module": "L1 port guard",
+   "depth": 61,
+   "start": "port: port wq_words",
+   "end": "ff: g_port[0].g_guard.u_g.ov[2]",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32,
+   "paths": 223
+  },
+  {
+   "start_module": "input port",
+   "end_module": "other: ill_x[]",
+   "depth": 58,
+   "start": "port: port wq_words",
+   "end": "ff: ill_x[0]",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32,
+   "paths": 4
+  },
+  {
+   "start_module": "input port",
+   "end_module": "output port",
+   "depth": 56,
+   "start": "port: port wq_words",
+   "end": "port: port wq_code",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 9,
+   "paths": 24
+  },
+  {
+   "start_module": "L1 read channel",
+   "end_module": "L1 read channel",
+   "depth": 51,
+   "start": "ff: g_port[0].g_rd_lb.u_rd.c_words[1]",
+   "end": "ff: g_port[1].g_rd_lb.u_rd.sb[0][0]",
+   "fan_out_of_the_start": 4,
+   "largest_fan_out_on_the_path": 14,
+   "paths": 33276
+  },
+  {
+   "start_module": "L1 read channel",
+   "end_module": "output port",
+   "depth": 42,
+   "start": "ff: g_port[0].g_rd_lb.u_rd.c_words[1]",
+   "end": "port: port o_rwarb",
+   "fan_out_of_the_start": 4,
+   "largest_fan_out_on_the_path": 8,
+   "paths": 4202
+  },
+  {
+   "start_module": "L1 read channel",
+   "end_module": "L1 interconnect and arbiters",
+   "depth": 41,
+   "start": "ff: g_port[0].g_rd_lb.u_rd.c_words[1]",
+   "end": "ff: u_x.bq_all[2048]",
+   "fan_out_of_the_start": 4,
+   "largest_fan_out_on_the_path": 2048,
+   "paths": 8230
+  },
+  {
+   "start_module": "L1 write channel",
+   "end_module": "L1 bank (macro boundary)",
+   "depth": 38,
+   "start": "ff: g_port[0].g_wr_ref.u_wr.l_a[1][2]",
+   "end": "ff: u_x.g_bank[7].u.mem[0][511]",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 1158,
+   "paths": 32768
+  },
+  {
+   "start_module": "L1 write channel",
+   "end_module": "output port",
+   "depth": 19,
+   "start": "ff: g_port[0].g_wr_ref.u_wr.l_a[1][2]",
+   "end": "port: port o_wwarb",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 1158,
+   "paths": 662
+  },
+  {
+   "start_module": "L1 write channel",
+   "end_module": "L1 port guard",
+   "depth": 12,
+   "start": "ff: g_port[0].g_wr_ref.u_wr.q_rem[0][3]",
+   "end": "ff: g_port[0].g_guard.u_g.oh[0]",
+   "fan_out_of_the_start": 3,
+   "largest_fan_out_on_the_path": 4,
+   "paths": 4
+  },
+  {
+   "start_module": "L1 interconnect and arbiters",
+   "end_module": "L1 read channel",
+   "depth": 10,
+   "start": "ff: u_x.g_lane[4].k[0]",
+   "end": "ff: g_port[1].g_rd_lb.u_rd.sd[14][0]",
+   "fan_out_of_the_start": 4096,
+   "largest_fan_out_on_the_path": 4096,
+   "paths": 256
+  },
+  {
+   "start_module": "L1 write channel",
+   "end_module": "L1 interconnect and arbiters",
+   "depth": 7,
+   "start": "ff: g_port[0].g_wr_ref.u_wr.l_a[1][2]",
+   "end": "ff: u_x.g_bank[7].g_tp.g_arb.g_r03.u_w.g_r012.ptr",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 5,
+   "paths": 16
+  },
+  {
+   "start_module": "L1 port guard",
+   "end_module": "L1 port guard",
+   "depth": 4,
+   "start": "ff: g_port[0].g_guard.u_g.ot[0]",
+   "end": "ff: g_port[0].g_guard.u_g.ot[1]",
+   "fan_out_of_the_start": 6,
+   "largest_fan_out_on_the_path": 6,
+   "paths": 54
+  },
+  {
+   "start_module": "L1 port guard",
+   "end_module": "output port",
+   "depth": 1,
+   "start": "ff: g_port[0].g_guard.u_g.st[0]",
+   "end": "port: port fl_done",
+   "fan_out_of_the_start": 6,
+   "largest_fan_out_on_the_path": 6,
+   "paths": 8
+  },
+  {
+   "start_module": "input port",
+   "end_module": "L1 interconnect and arbiters",
+   "depth": 0,
+   "start": "port: port rst_n",
+   "end": "ff: u_x.g_bank[7].g_tp.g_arb.g_r03.u_w.g_r012.ptr",
+   "fan_out_of_the_start": 16125,
+   "largest_fan_out_on_the_path": 16125,
+   "paths": 16
+  }
+ ],
+ "longest_paths": [
+  {
+   "depth": 99,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[20]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 98,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[19]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 97,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.exw[19]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 97,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.exw[20]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 96,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[18]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 95,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[17]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 95,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.exw[18]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 94,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.exw[17]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 93,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[0].g_wr_ref.u_wr.exw[16]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  },
+  {
+   "depth": 92,
+   "start": "port: port wq_words",
+   "start_module": "input port",
+   "end": "ff: g_port[1].g_wr_ref.u_wr.exw[16]",
+   "end_module": "L1 write channel",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 32
+  }
+ ],
+ "largest_fan_outs": [
+  {
+   "net": "g_port[0].g_guard.u_g.rst_n",
+   "fan_out": 16125,
+   "module": "L1 port guard"
+  },
+  {
+   "net": "u_x.g_lane[7].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "u_x.g_lane[5].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "u_x.g_lane[4].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "u_x.g_lane[3].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "u_x.g_lane[1].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "u_x.g_lane[0].k[0]",
+   "fan_out": 4096,
+   "module": "L1 interconnect and arbiters"
+  },
+  {
+   "net": "$abc$911293$new_n12383",
+   "fan_out": 2064,
+   "module": "other: $abc$911293$new_n12383"
+  }
+ ],
+ "seconds": 112.6
+}

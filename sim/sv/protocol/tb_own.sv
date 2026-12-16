@@ -85,7 +85,7 @@ module tb_own;
   int i_nb [ND], i_base [ND], i_words [ND], i_last [ND], i_glg [ND], i_g0 [ND], i_id [ND]; longint i_l1 [ND];
   int q_nb [ND], q_base [ND], q_words [ND], q_last [ND], q_glg [ND], q_g0 [ND], q_id [ND], q_dep [ND]; longint q_l1 [ND];
   int i_tok [ND], q_tok [ND], q_seal [ND];
-  int nk = 0, nx = 0, ng = 0, nf = 0, xi = 0, gi = 0, p1_q = 0, last_ev = 0;
+  int nk = 0, nx = 0, ng = 0, nf = 0, xi = 0, gi = 0, p1_q = 0, last_ev = 0; int x_seen = -1;
   int k_cyc [ND], k_port [ND], k_man [ND]; longint k_lo [ND], k_hi [ND];
   int x_nb [ND], x_w [ND], x_words [ND], x_tok [ND], x_id [ND]; longint x_addr [ND];
   int g_nb [ND], g_op [ND], g_ent [ND], g_wr [ND], g_rdm [ND], g_gen [ND]; longint g_lo [ND], g_hi [ND];
@@ -146,7 +146,8 @@ module tb_own;
       n_x = xi < nx && c1 >= x_nb[xi]; n_g = gi < ng && c1 >= g_nb[gi];
       xs_rq_valid[0] <= n_x && x_w[xi] == 0; xs_wq_valid[0] <= n_x && x_w[xi] == 1;
       if (n_x) begin
-        if (x_w[xi] == 0) begin xs_rq_addr[31:0] <= 32'(x_addr[xi]); xs_rq_words[15:0] <= 16'(x_words[xi]); xs_rq_tok[OWTK-1:0] <= OWTK'(x_tok[xi]); end
+        if (x_w[xi] == 0) begin xs_rq_addr[31:0] <= 32'(x_addr[xi] + ((x_id[xi] != 0 && x_seen != xi) ? L0WB : 0)); x_seen = xi;      // (stage f.2) a client that changes its request while it is offered
+        xs_rq_words[15:0] <= 16'(x_words[xi]); xs_rq_tok[OWTK-1:0] <= OWTK'(x_tok[xi]); end
         else begin xs_wq_addr[31:0] <= 32'(x_addr[xi]); xs_wq_words[15:0] <= 16'(x_words[xi]); xs_wq_tok[OWTK-1:0] <= OWTK'(x_tok[xi]); xs_wq_id[7:0] <= 8'(x_id[xi]); xs_wq_epoch[1:0] <= xs_epoch[1:0]; end
       end
       xs_rc_valid[0] <= n_g;

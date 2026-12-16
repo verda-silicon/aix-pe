@@ -1,0 +1,67 @@
+id,list,role,base,config,klass,rtl_cycles,v1_cycles,v1_error,v2_cycles,v2_error,v2_version
+XG4__kx64_stream__xlat32_fw2_cr2,XG4,HOLDOUT,kx64_stream,xlat32_fw2_cr2,"latency 32, credits binding (2)",19069,19040,-0.00152,19040,-0.00152,v2-proposed
+XG4__kx64_stream__xlat32_fw4_cr8,XG4,HOLDOUT,kx64_stream,xlat32_fw4_cr8,"latency 32, credits free (8)",19069,19040,-0.00152,19040,-0.00152,v2-proposed
+XG4__kx64_stream__xlat128_fw2_cr8,XG4,HOLDOUT,kx64_stream,xlat128_fw2_cr8,"latency 128, credits free (8)",19892,25630,0.28846,19982,0.00452,v2-proposed
+XG4__kx64_stream__xlat128_fw4_cr2,XG4,HOLDOUT,kx64_stream,xlat128_fw4_cr2,"latency 128, credits binding (2)",27898,25630,-0.0813,28738,0.03011,v2-proposed
+XG4__kx64_stream__xlat512_fw2_cr2,XG4,HOLDOUT,kx64_stream,xlat512_fw2_cr2,"latency 512, credits binding (2)",82927,99357,0.19813,83665,0.0089,v2-proposed
+XG4__kx64_stream__xlat512_fw4_cr8,XG4,HOLDOUT,kx64_stream,xlat512_fw4_cr8,"latency 512, credits free (8)",28902,99357,2.43772,29014,0.00388,v2-proposed
+XG4__kx64_stream__xlat128_shared_link,XG4,HOLDOUT,kx64_stream,xlat128_shared_link,"shared link, latency 128",22547,25718,0.14064,22954,0.01805,v2-proposed
+XG4__kx64_stream__xlat128_1rw,XG4,HOLDOUT,kx64_stream,xlat128_1rw,"single-port banks, latency 128",21928,25649,0.16969,21587,-0.01555,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat32_fw2_cr8,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat32_fw2_cr8,"latency 32, credits free (8)",41662,41664,5e-05,41635,-0.00065,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat32_fw4_cr2,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat32_fw4_cr2,"latency 32, credits binding (2)",41657,41664,0.00017,41635,-0.00053,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat128_fw2_cr2,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat128_fw2_cr2,"latency 128, credits binding (2)",53483,56349,0.05359,57995,0.08436,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat128_fw4_cr8,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat128_fw4_cr8,"latency 128, credits free (8)",41725,56349,0.35049,41696,-0.0007,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat512_fw2_cr8,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat512_fw2_cr8,"latency 512, credits free (8)",126082,222237,0.76264,126483,0.00318,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat512_fw4_cr2,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat512_fw4_cr2,"latency 512, credits binding (2)",175062,222237,0.26948,181921,0.03918,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat128_shared_link,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat128_shared_link,"shared link, latency 128",43970,56349,0.28153,43539,-0.0098,v2-proposed
+XG4__rv_iii_layered_g72_m4__xlat128_1rw,XG4,HOLDOUT,rv_iii_layered_g72_m4,xlat128_1rw,"single-port banks, latency 128",43346,56349,0.29998,43539,0.00445,v2-proposed
+XG4__kx64_result_heavy__xlat32_fw2_cr2,XG4,HOLDOUT,kx64_result_heavy,xlat32_fw2_cr2,"latency 32, credits binding (2)",9569,9552,-0.00178,9552,-0.00178,v2-proposed
+XG4__kx64_result_heavy__xlat32_fw4_cr8,XG4,HOLDOUT,kx64_result_heavy,xlat32_fw4_cr8,"latency 32, credits free (8)",9569,9552,-0.00178,9552,-0.00178,v2-proposed
+XG4__kx64_result_heavy__xlat128_fw2_cr8,XG4,HOLDOUT,kx64_result_heavy,xlat128_fw2_cr8,"latency 128, credits free (8)",9904,12707,0.28302,10040,0.01373,v2-proposed
+XG4__kx64_result_heavy__xlat128_fw4_cr2,XG4,HOLDOUT,kx64_result_heavy,xlat128_fw4_cr2,"latency 128, credits binding (2)",9878,12707,0.28639,10040,0.0164,v2-proposed
+XG4__kx64_result_heavy__xlat512_fw2_cr2,XG4,HOLDOUT,kx64_result_heavy,xlat512_fw2_cr2,"latency 512, credits binding (2)",27134,47267,0.74198,27320,0.00685,v2-proposed
+XG4__kx64_result_heavy__xlat512_fw4_cr8,XG4,HOLDOUT,kx64_result_heavy,xlat512_fw4_cr8,"latency 512, credits free (8)",14546,47267,2.24948,14622,0.00522,v2-proposed
+XG4__kx64_result_heavy__xlat128_shared_link,XG4,HOLDOUT,kx64_result_heavy,xlat128_shared_link,"shared link, latency 128",9904,12707,0.28302,10040,0.01373,v2-proposed
+XG4__kx64_result_heavy__xlat128_1rw,XG4,HOLDOUT,kx64_result_heavy,xlat128_1rw,"single-port banks, latency 128",9925,12708,0.2804,10042,0.01179,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat32_fw2_cr8,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat32_fw2_cr8,"latency 32, credits free (8)",21034,21036,0.0001,21007,-0.00128,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat32_fw4_cr2,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat32_fw4_cr2,"latency 32, credits binding (2)",21029,21036,0.00033,21007,-0.00105,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat128_fw2_cr2,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat128_fw2_cr2,"latency 128, credits binding (2)",26970,28485,0.05617,29275,0.08547,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat128_fw4_cr8,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat128_fw4_cr8,"latency 128, credits free (8)",21097,28485,0.35019,21068,-0.00137,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat512_fw2_cr8,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat512_fw2_cr8,"latency 512, credits free (8)",63334,111429,0.75939,63519,0.00292,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat512_fw4_cr2,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat512_fw4_cr2,"latency 512, credits binding (2)",87398,111429,0.27496,90715,0.03795,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat128_shared_link,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat128_shared_link,"shared link, latency 128",22262,28485,0.27953,22047,-0.00966,v2-proposed
+XG4__rv_ii_layered_g36_m4__xlat128_1rw,XG4,HOLDOUT,rv_ii_layered_g36_m4,xlat128_1rw,"single-port banks, latency 128",21962,28485,0.29701,22047,0.00387,v2-proposed
+XG1__rv_i_layered_g8_m8__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_i_layered_g8_m8,candidate,candidate,12526,12496,-0.0024,12496,-0.0024,v2-proposed
+XG1__rv_ii_layered_g36_m4__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_ii_layered_g36_m4,candidate,candidate,20972,20943,-0.00138,20943,-0.00138,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate,candidate,41600,41571,-0.0007,41571,-0.0007,v2-proposed
+XG1__rv_iii_grouped_g84_m4__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_grouped_g84_m4,candidate,candidate,48094,48065,-0.0006,48065,-0.0006,v2-proposed
+XG1__kx64_stream__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate,candidate,19038,19008,-0.00158,19008,-0.00158,v2-proposed
+XG1__kx64_result_heavy__candidate__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate,candidate,9538,9520,-0.00189,9520,-0.00189,v2-proposed
+XG1__kx64_stream__candidate+fw4__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+fw4,candidate+fw4,19038,19008,-0.00158,19008,-0.00158,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+fw4__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+fw4,candidate+fw4,41598,41568,-0.00072,41568,-0.00072,v2-proposed
+XG1__kx64_result_heavy__candidate+fw4__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+fw4,candidate+fw4,9538,9520,-0.00189,9520,-0.00189,v2-proposed
+XG1__kx64_stream__candidate+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+cr2,candidate+cr2,19038,19008,-0.00158,19008,-0.00158,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+cr2,candidate+cr2,41600,41571,-0.0007,41571,-0.0007,v2-proposed
+XG1__kx64_result_heavy__candidate+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+cr2,candidate+cr2,9538,9520,-0.00189,9520,-0.00189,v2-proposed
+XG1__kx64_stream__candidate+cr8__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+cr8,candidate+cr8,19038,19008,-0.00158,19008,-0.00158,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+cr8__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+cr8,candidate+cr8,41600,41571,-0.0007,41571,-0.0007,v2-proposed
+XG1__kx64_result_heavy__candidate+cr8__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+cr8,candidate+cr8,9538,9520,-0.00189,9520,-0.00189,v2-proposed
+XG1__kx64_stream__candidate+1rw__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+1rw,candidate+1rw,19066,19091,0.00131,19091,0.00131,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+1rw__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+1rw,candidate+1rw,41600,41572,-0.00067,41572,-0.00067,v2-proposed
+XG1__kx64_result_heavy__candidate+1rw__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+1rw,candidate+1rw,9538,9520,-0.00189,9520,-0.00189,v2-proposed
+XG1__kx64_stream__candidate+xlat64__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+xlat64,candidate+xlat64,19106,19080,-0.00136,19079,-0.00141,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+xlat64__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+xlat64,candidate+xlat64,41726,41760,0.00081,41699,-0.00065,v2-proposed
+XG1__kx64_result_heavy__candidate+xlat64__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+xlat64,candidate+xlat64,9601,9585,-0.00167,9584,-0.00177,v2-proposed
+XG1__kx64_stream__candidate+xlat256__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+xlat256,candidate+xlat256,32086,50205,0.5647,32247,0.00502,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+xlat256__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+xlat256,candidate+xlat256,70785,111645,0.57724,71187,0.00568,v2-proposed
+XG1__kx64_result_heavy__candidate+xlat256__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_result_heavy,candidate+xlat256,candidate+xlat256,15614,24227,0.55162,15800,0.01191,v2-proposed
+XG1__kx64_stream__candidate+xlat256+fw4__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+xlat256+fw4,candidate+xlat256+fw4,23536,50205,1.13312,23896,0.0153,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+xlat256+fw4__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+xlat256+fw4,candidate+xlat256+fw4,48961,111645,1.28028,49897,0.01912,v2-proposed
+XG1__kx64_stream__candidate+xlat256+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+xlat256+cr2,candidate+xlat256+cr2,46260,50205,0.08528,47005,0.0161,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+xlat256+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+xlat256+cr2,candidate+xlat256+cr2,94847,111645,0.17711,99327,0.04723,v2-proposed
+XG1__kx64_stream__candidate+xlat256+fw4+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+xlat256+fw4+cr2,candidate+xlat256+fw4+cr2,46010,50205,0.09118,47005,0.02163,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+xlat256+fw4+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+xlat256+fw4+cr2,candidate+xlat256+fw4+cr2,91998,111645,0.21356,99327,0.07966,v2-proposed
+XG1__kx64_stream__candidate+1rw+xlat256__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+1rw+xlat256,candidate+1rw+xlat256,33144,50205,0.51475,32706,-0.01322,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+1rw+xlat256__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+1rw+xlat256,candidate+1rw+xlat256,70836,111645,0.57611,71187,0.00496,v2-proposed
+XG1__kx64_stream__candidate+1rw+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),kx64_stream,candidate+1rw+cr2,candidate+1rw+cr2,19082,19091,0.00047,19008,-0.00388,v2-proposed
+XG1__rv_iii_layered_g72_m4__candidate+1rw+cr2__steady,XG1,integrated DSE (not holdout: the same workloads and levels as development runs),rv_iii_layered_g72_m4,candidate+1rw+cr2,candidate+1rw+cr2,41600,41572,-0.00067,41572,-0.00067,v2-proposed

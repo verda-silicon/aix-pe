@@ -16,7 +16,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__), ROOT]
 import gen_params as GP, pe_run as P  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "pe1_5f" if "--f" in sys.argv else "pe1_5d1", "protocol")      # results/pe1_5d/protocol is the closed record of stage d (review stop 3)
+OUT = os.path.join(ROOT, "results", "pe1_5f2" if "--f2" in sys.argv else "pe1_5f" if "--f" in sys.argv else "pe1_5d1", "protocol")      # results/pe1_5d/protocol is the closed record of stage d (review stop 3)
 DEV = GP.load(os.path.join(ROOT, "config", "pe14c_dev.yaml"))["rtl"]
 OWN = dict(L1CFGV=1, L1OWN=1)
 BASE = {
@@ -28,7 +28,12 @@ MODES = {"comb": {}, "pr": dict(L1OWNPR=1), "rc": dict(L1OWNRC=1), "pr_rc": dict
 STAGE_F = "--f" in sys.argv      # PE-1.5 stage f: the registered request boundary (docs/60 section 19), alone and with registered control -> results/pe1_5f/protocol
 if STAGE_F:
     MODES = {"rb": dict(L1OWNRB=1), "rc_rb": dict(L1OWNRC=1, L1OWNRB=1)}
+STAGE_F2 = "--f2" in sys.argv      # PE-1.5 stage f.2 (docs/81): the candidate (registered control) at the reduced scale, at read latency 4 and with L1ORG = 1; the boundary with a client that changes its request -> results/pe1_5f2/protocol
 POINTS = {f"{b}__{m}": dict(v, **mv) for b, v in BASE.items() for m, mv in MODES.items()}
+if STAGE_F2:
+    B0 = next(iter(BASE.values())); RCM = dict(L1OWNRC=1)
+    POINTS = {"candidate": dict(B0, **RCM), "candidate_latency_4": dict(B0, L1RLAT=4, **RCM), "candidate_1rw_latency_4": dict(B0, L1TP=0, L1RLAT=4, **RCM), "candidate_org1": dict(B0, L1ORG=1, **RCM),
+              "candidate_org1_latency_4": dict(B0, L1ORG=1, L1RLAT=4, **RCM), "boundary_rc_rb": dict(B0, L1OWNRB=1, **RCM), "boundary_rc_rb_latency_4": dict(B0, L1OWNRB=1, L1RLAT=4, **RCM)}
 ACQ, SEAL, REL, QRY = 0, 1, 2, 3
 OWNER, STATE, TOKEN, BOUNDS, OVERLAP, BUSY, INUSE = 8, 9, 10, 11, 12, 13, 14
 FREE, WRITING, SEALED, RETIRING = 0, 1, 2, 3
@@ -274,6 +279,16 @@ def scenarios(hw):
                 ("back-to-back distinct requests: one every 1 + PR cycles", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(2, 5)] == [1 + PR] * 3),
                 ("back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(6, 9)] == [1 + RBm] * 3),
                 ("a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle", lambda L: all(L.rc(k)[0] - L.ra(k) == 2 * RC for k in range(6)) and [L.ra(k) - L.ra(k - 1) for k in range(3, 6)] == [1] * 3), no_fault, no_abort])
+    # ---- stage f.2 (docs/80 item 3): the port contract (docs/39) has NO rule that a client keeps its request unchanged while it is offered, so a change is legal. With the
+    # combinational request path a changed request is simply another request, answered in its cycle; with the registered request boundary the slot must not answer
+    # the old one (RB-3, RB-4). Directed coverage at the boundary's points: the client presents the NEXT word's address in the first cycle, then its real request
+    if RBm:
+        add("request_changed_while_offered", "RB-3, RB-4",
+            "port 1, writer of a WRITING arena, has written four distinct words; it then offers a read that presents the address of word 2 in its first cycle and of word 1 from the second cycle on. Nothing is answered "
+            "in the cycle in which the slot holds the old address; the read is answered one cycle after its final form was first presented and returns word 1",
+            G=[G_(8, ACQ, 0, 0, 64, 1, 0b01)], X=[Xw(20, 0, 4, tok(0, 0), 5), (60, 0, 1 * WB, 1, tok(0, 0), 1)],
+            checks=[("the write is accepted", lambda L: L.xq(0)[1] == 0), ("the read is answered two cycles after it is first offered: one cycle after its final form", lambda L: L.xq(1) == (62, 0)),
+                    ("it returns the word of the address presented at the handshake, not of the address in the slot the cycle before", lambda L: [l[2] for l in L.ev("xd")] == [hexw(wdata(5, 1, WB))]), no_fault, no_abort])
     return S
 
 
@@ -332,7 +347,7 @@ BUGS = [
 # PE-1.5 stage f: seeded bugs of the registered request boundary (docs/77 section 1)
 BUGS_RB = [
     ("commit_without_the_equality", "rtl/l1/l1_front.v", "assign r_m = sr_v && rq_valid[gp] && (sr_a == rq_addr[gp*32 +: 32]) && (sr_n == rq_words[gp*16 +: 16]) && (sr_t == rq_tok[gp*TKW +: TKW]);", "assign r_m = sr_v && rq_valid[gp];",
-     "request_and_control_rates", "a request that changed since the cycle before is committed with the OLD address, length and token (a stale request: RB-3)"),
+     "request_changed_while_offered", "a request that changed since the cycle before is committed with the OLD address, length and token (a stale request: RB-3)"),
     ("slot_stays_valid_after_a_handshake", "rtl/l1/l1_front.v", "sr_v <= rq_valid[gp] && !rq_ready[gp]; sw_v <= wq_valid[gp] && !wq_ready[gp];", "sr_v <= rq_valid[gp]; sw_v <= wq_valid[gp];",
      "request_and_control_rates", "the slot stays valid after a handshake: identical requests are answered every cycle, against RB-5 (the rate the contract states)"),
     ("write_token_not_registered", "rtl/l1/l1_front.v", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = sw_t;", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = wq_tok[gp*TKW +: TKW] ^ {{(TKW-1){1'b0}}, !sw_v};",
@@ -440,7 +455,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "bugs":
         os.makedirs(OUT, exist_ok=True)
-        rows = bugs(pt="dev_4_entries_gw2__rc_rb", only=BUGS_RB, record="seeded_bugs_boundary.json") if STAGE_F else bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, record="seeded_bugs_registered.json")
+        rows = bugs(pt="boundary_rc_rb", only=BUGS_RB, record="seeded_bugs_boundary.json") if STAGE_F2 else bugs(pt="dev_4_entries_gw2__rc_rb", only=BUGS_RB, record="seeded_bugs_boundary.json") if STAGE_F else bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, record="seeded_bugs_registered.json")
         sys.exit(0 if all(r["scenarios_that_fail"] or r["directed_scenario"] is None for r in rows) and all(r["detected_by_the_directed_scenario"] is not False for r in rows) else 1)
     pts = [a[a.index("--point") + 1]] if "--point" in a else None
     names = [x for i, x in enumerate(a) if not x.startswith("-") and x != "bugs" and (i == 0 or a[i - 1] != "--point")]

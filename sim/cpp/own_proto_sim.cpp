@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
   std::vector<int> iq;                      // indices of the accepted direction-0 descriptors whose outcome is owed, in order
   bool n_it = false, n_ot = false, n_rst = true, n_l1rst = true, n_icr = true, n_ocr = true;
   std::vector<int> gfl;      // control operations accepted and not answered
-  int xi = 0, gi = 0, p1_q = 0, last_ev = 0, n_cfgv = 0, n_epoch = 0; bool n_x = false, n_g = false, n_fl = false; std::vector<Wq> wq; unsigned long long own_s = 0, own_g = 0;
+  int x_seen = -1; int xi = 0, gi = 0, p1_q = 0, last_ev = 0, n_cfgv = 0, n_epoch = 0; bool n_x = false, n_g = false, n_fl = false; std::vector<Wq> wq; unsigned long long own_s = 0, own_g = 0;
   std::vector<long> k_lo(L1NP, 0), k_hi(L1NP, 0); std::vector<int> k_m(L1NP, 0);
   for (auto& k : K) if (k.cyc > last_ev) last_ev = k.cyc;
   for (auto& x : Fs) if (x.cyc + x.len > last_ev) last_ev = x.cyc + x.len;
@@ -123,7 +123,9 @@ int main(int argc, char** argv) {
     S(t->xs_fl_req, 0, 1, n_fl);
     S(t->xs_rq_valid, 0, 1, n_x && X[xi].w == 0); S(t->xs_wq_valid, 0, 1, n_x && X[xi].w == 1);
     if (n_x) { const Xrq& x = X[xi];
-      if (x.w == 0) { S(t->xs_rq_addr, 0, 32, (uint64_t)x.addr); S(t->xs_rq_words, 0, 16, x.words); S(t->xs_rq_last, 0, clog2c(L0WB + 1), 0); S(t->xs_rq_tok, 0, OWTK, x.tok); }
+      // (stage f.2) a READ record with a nonzero identifier is a client that CHANGES its request while it is offered: in the first cycle it presents the next word's address
+      bool glitch = x.w == 0 && x.id != 0 && x_seen != xi; x_seen = xi;
+      if (x.w == 0) { S(t->xs_rq_addr, 0, 32, (uint64_t)(x.addr + (glitch ? L0WB : 0))); S(t->xs_rq_words, 0, 16, x.words); S(t->xs_rq_last, 0, clog2c(L0WB + 1), 0); S(t->xs_rq_tok, 0, OWTK, x.tok); }
       else { S(t->xs_wq_addr, 0, 32, (uint64_t)x.addr); S(t->xs_wq_words, 0, 16, x.words); S(t->xs_wq_last, 0, clog2c(L0WB + 1), 0); S(t->xs_wq_tok, 0, OWTK, x.tok); S(t->xs_wq_id, 0, 8, x.id); S(t->xs_wq_epoch, 0, 2, n_epoch); } }
     S(t->xs_rc_valid, 0, 1, n_g);
     if (n_g) { const Gop& g = Gs[gi]; S(t->xs_rc_op, 0, 2, g.op); S(t->xs_rc_ent, 0, OWRW, g.ent); S(t->xs_rc_lo, 0, L1AW1, g.lo); S(t->xs_rc_hi, 0, L1AW1, g.hi); S(t->xs_rc_wr, 0, OWPW, g.wr); S(t->xs_rc_rdm, 0, L1NP, g.rdm); S(t->xs_rc_gen, 0, L1OWNGW, g.gen); }
