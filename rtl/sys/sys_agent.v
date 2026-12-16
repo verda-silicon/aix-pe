@@ -280,5 +280,25 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     cover (s_any && s_w && w_st == ST_AB); cover (s_any && s_c && hc_s == ST_AB); cover (o_wcred); cover (o_wresp); cover (sweep_done && c_fl); cover (l1rst && !ab && wc_all != 0);
     cover (crw + crr == CR); cover (x_fire && w_last); cover (w_ack && ab);
   end
+`ifdef FORMAL_AGT_PROG
+  // BOUNDED PROGRESS under cooperation (docs/73 section 2.4: X1, S1, a cooperative port; a bounded check from reset, NOT a liveness proof): while the agent holds
+  // anything, a response is formed at least every PROGN + 1 cycles. The parties cooperate: the L1 answers every request in its cycle (accepting or refusing, free),
+  // has read words ready, takes write words, acknowledges a refill the cycle after its last word, answers a control operation two cycles after accepting it, a
+  // configuration at once, and completes a flush one cycle after the request; the external service grants at once and moves words at once; software takes responses.
+  localparam PROGN = `FORMAL_AGT_PROG;
+  reg f_flq, f_c1, f_c2; reg [5:0] f_stall;
+  always @(posedge clk) if (!rst_n) begin f_flq <= 1'b0; f_c1 <= 1'b0; f_c2 <= 1'b0; f_stall <= 6'd0; end else begin
+    f_flq <= fl_req; f_c1 <= c_acc; f_c2 <= f_c1; f_stall <= (f_held != 0 && !s_any) ? f_stall + 6'd1 : 6'd0;
+  end
+  always @(*) if (!f_init) begin
+    assume (rq_ready && wq_ready && rc_ready && x_ready && r_ready && !cfg_err && cfg_ok == cfg_valid);
+    assume (fl_done == f_flq && p_open == (!fl_req && !f_flq));
+    assume (rc_rvalid == f_c2 && k_valid == (wc_ak != wc_dt));
+    assume (xi_count != 0 && eg_take == eg_count && ig_count != 0 && xo_take == xo_count);
+    if (o_valid && o_kind <= 3'd1) assume (o_words >= 16'd1 && o_words <= 16'd3);
+    assert (f_stall <= PROGN);
+    cover (f_stall == PROGN);
+  end
+`endif
 `endif
 endmodule

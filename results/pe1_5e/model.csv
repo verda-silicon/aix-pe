@@ -1,0 +1,67 @@
+id,list,base,config,external,rtl_cycles,model_cycles,finished,error,role
+XE5__rv_i_layered_g8_m8__ideal,XE5,rv_i_layered_g8_m8,ideal,256 steady,12502,12496,True,-0.00048,validation
+XE5__rv_iii_layered_g72_m4__ideal,XE5,rv_iii_layered_g72_m4,ideal,256 steady,41574,41569,True,-0.00012,validation
+XE5__kx64_stream__ideal,XE5,kx64_stream,ideal,256 steady,19014,19008,True,-0.00032,validation
+XE5__kx64_result_heavy__ideal,XE5,kx64_result_heavy,ideal,256 steady,9526,9520,True,-0.00063,validation
+XE5__rv_i_layered_g8_m8__base,XE5,rv_i_layered_g8_m8,base,256 steady,12526,12496,True,-0.0024,FIT (the one constant AGENT_ISSUE)
+XE5__rv_iii_layered_g72_m4__base,XE5,rv_iii_layered_g72_m4,base,256 steady,41600,41571,True,-0.0007,validation
+XE5__kx64_stream__base,XE5,kx64_stream,base,256 steady,19038,19008,True,-0.00158,validation
+XE5__kx64_result_heavy__base,XE5,kx64_result_heavy,base,256 steady,9538,9520,True,-0.00189,validation
+XE5__rv_i_layered_g8_m8__latency_16,XE5,rv_i_layered_g8_m8,latency_16,256 steady,12541,12521,True,-0.00159,validation
+XE5__rv_iii_layered_g72_m4__latency_16,XE5,rv_iii_layered_g72_m4,latency_16,256 steady,41630,41616,True,-0.00034,validation
+XE5__kx64_stream__latency_16,XE5,kx64_stream,latency_16,256 steady,19053,19024,True,-0.00152,validation
+XE5__kx64_result_heavy__latency_16,XE5,kx64_result_heavy,latency_16,256 steady,9553,9536,True,-0.00178,validation
+XE5__rv_i_layered_g8_m8__latency_64,XE5,rv_i_layered_g8_m8,latency_64,256 steady,12594,12618,True,0.00191,validation
+XE5__rv_iii_layered_g72_m4__latency_64,XE5,rv_iii_layered_g72_m4,latency_64,256 steady,41726,41760,True,0.00081,validation
+XE5__kx64_stream__latency_64,XE5,kx64_stream,latency_64,256 steady,19106,19080,True,-0.00136,validation
+XE5__kx64_result_heavy__latency_64,XE5,kx64_result_heavy,latency_64,256 steady,9601,9585,True,-0.00167,validation
+XE5__rv_i_layered_g8_m8__latency_256,XE5,rv_i_layered_g8_m8,latency_256,256 steady,14463,25253,True,0.74604,validation
+XE5__rv_iii_layered_g72_m4__latency_256,XE5,rv_iii_layered_g72_m4,latency_256,256 steady,70785,111645,True,0.57724,validation
+XE5__kx64_stream__latency_256,XE5,kx64_stream,latency_256,256 steady,32086,50205,True,0.5647,validation
+XE5__kx64_result_heavy__latency_256,XE5,kx64_result_heavy,latency_256,256 steady,15614,24227,True,0.55162,validation
+XE5__rv_i_layered_g8_m8__credits_1,XE5,rv_i_layered_g8_m8,credits_1,256 steady,12528,12510,True,-0.00144,validation
+XE5__rv_iii_layered_g72_m4__credits_1,XE5,rv_iii_layered_g72_m4,credits_1,256 steady,41601,41589,True,-0.00029,validation
+XE5__kx64_stream__credits_1,XE5,kx64_stream,credits_1,256 steady,19041,19029,True,-0.00063,validation
+XE5__kx64_result_heavy__credits_1,XE5,kx64_result_heavy,credits_1,256 steady,9539,9527,True,-0.00126,validation
+XE5__rv_i_layered_g8_m8__credits_2,XE5,rv_i_layered_g8_m8,credits_2,256 steady,12526,12496,True,-0.0024,validation
+XE5__rv_iii_layered_g72_m4__credits_2,XE5,rv_iii_layered_g72_m4,credits_2,256 steady,41600,41571,True,-0.0007,validation
+XE5__kx64_stream__credits_2,XE5,kx64_stream,credits_2,256 steady,19038,19008,True,-0.00158,validation
+XE5__kx64_result_heavy__credits_2,XE5,kx64_result_heavy,credits_2,256 steady,9538,9520,True,-0.00189,validation
+XE5__rv_i_layered_g8_m8__credits_8,XE5,rv_i_layered_g8_m8,credits_8,256 steady,12526,12496,True,-0.0024,validation
+XE5__rv_iii_layered_g72_m4__credits_8,XE5,rv_iii_layered_g72_m4,credits_8,256 steady,41600,41571,True,-0.0007,validation
+XE5__kx64_stream__credits_8,XE5,kx64_stream,credits_8,256 steady,19038,19008,True,-0.00158,validation
+XE5__kx64_result_heavy__credits_8,XE5,kx64_result_heavy,credits_8,256 steady,9538,9520,True,-0.00189,validation
+XE5__rv_i_layered_g8_m8__shared_link_256,XE5,rv_i_layered_g8_m8,shared_link_256,256 steady,12526,12496,True,-0.0024,validation
+XE5__rv_iii_layered_g72_m4__shared_link_256,XE5,rv_iii_layered_g72_m4,shared_link_256,256 steady,41600,41571,True,-0.0007,validation
+XE5__kx64_stream__shared_link_256,XE5,kx64_stream,shared_link_256,256 steady,19276,19262,True,-0.00073,validation
+XE5__kx64_result_heavy__shared_link_256,XE5,kx64_result_heavy,shared_link_256,256 steady,9538,9520,True,-0.00189,validation
+XE5__rv_i_layered_g8_m8__shared_link_64,XE5,rv_i_layered_g8_m8,shared_link_64,64 steady,12766,12760,True,-0.00047,validation
+XE5__rv_iii_layered_g72_m4__shared_link_64,XE5,rv_iii_layered_g72_m4,shared_link_64,64 steady,62836,62914,True,0.00124,validation
+XE5__kx64_stream__shared_link_64,XE5,kx64_stream,shared_link_64,64 steady,73554,73594,True,0.00054,validation
+XE5__kx64_result_heavy__shared_link_64,XE5,kx64_result_heavy,shared_link_64,64 steady,23900,23867,True,-0.00138,validation
+XE5__rv_i_layered_g8_m8__split_link_64,XE5,rv_i_layered_g8_m8,split_link_64,64 steady,12766,12736,True,-0.00235,validation
+XE5__rv_iii_layered_g72_m4__split_link_64,XE5,rv_iii_layered_g72_m4,split_link_64,64 steady,59339,59310,True,-0.00049,validation
+XE5__kx64_stream__split_link_64,XE5,kx64_stream,split_link_64,64 steady,49979,49950,True,-0.00058,validation
+XE5__kx64_result_heavy__split_link_64,XE5,kx64_result_heavy,split_link_64,64 steady,23900,23867,True,-0.00138,validation
+XE5__rv_i_layered_g8_m8__gated,XE5,rv_i_layered_g8_m8,gated,"256, half of every 4,096",13347,13333,True,-0.00105,validation
+XE5__rv_iii_layered_g72_m4__gated,XE5,rv_iii_layered_g72_m4,gated,"256, half of every 4,096",48497,44332,True,-0.08588,validation
+XE5__kx64_stream__gated,XE5,kx64_stream,gated,"256, half of every 4,096",26147,25413,True,-0.02807,validation
+XE5__kx64_result_heavy__gated,XE5,kx64_result_heavy,gated,"256, half of every 4,096",16964,16951,True,-0.00077,validation
+XE3__symmetric__fixed__2,XE3,kx64_stream,"fixed, 2 credits",256 steady,25402,26734,True,0.05244,validation
+XE3__symmetric__fixed__4,XE3,kx64_stream,"fixed, 4 credits",256 steady,19106,19080,True,-0.00136,validation
+XE3__IN-heavy__fixed__2,XE3,rv_iii_layered_g72_m4,"fixed, 2 credits",256 steady,42923,45964,True,0.07085,validation
+XE3__IN-heavy__fixed__4,XE3,rv_iii_layered_g72_m4,"fixed, 4 credits",256 steady,41726,41760,True,0.00081,validation
+XE3__OUT-heavy__fixed__2,XE3,kx64_result_heavy,"fixed, 2 credits",256 steady,12520,13107,True,0.04688,validation
+XE3__OUT-heavy__fixed__4,XE3,kx64_result_heavy,"fixed, 4 credits",256 steady,9601,9585,True,-0.00167,validation
+XE3__symmetric__shared__2,XE3,kx64_stream,"shared, 2 credits",256 steady,19106,19080,True,-0.00136,validation
+XE3__symmetric__shared__4,XE3,kx64_stream,"shared, 4 credits",256 steady,19106,19080,True,-0.00136,validation
+XE3__IN-heavy__shared__2,XE3,rv_iii_layered_g72_m4,"shared, 2 credits",256 steady,41726,41760,True,0.00081,validation
+XE3__IN-heavy__shared__4,XE3,rv_iii_layered_g72_m4,"shared, 4 credits",256 steady,41726,41760,True,0.00081,validation
+XE3__OUT-heavy__shared__2,XE3,kx64_result_heavy,"shared, 2 credits",256 steady,9601,9585,True,-0.00167,validation
+XE3__OUT-heavy__shared__4,XE3,kx64_result_heavy,"shared, 4 credits",256 steady,9601,9585,True,-0.00167,validation
+XE3__symmetric__shared_with_reserve__2,XE3,kx64_stream,"shared_with_reserve, 2 credits",256 steady,25402,26734,True,0.05244,validation
+XE3__symmetric__shared_with_reserve__4,XE3,kx64_stream,"shared_with_reserve, 4 credits",256 steady,19106,19080,True,-0.00136,validation
+XE3__IN-heavy__shared_with_reserve__2,XE3,rv_iii_layered_g72_m4,"shared_with_reserve, 2 credits",256 steady,42923,45964,True,0.07085,validation
+XE3__IN-heavy__shared_with_reserve__4,XE3,rv_iii_layered_g72_m4,"shared_with_reserve, 4 credits",256 steady,41726,41760,True,0.00081,validation
+XE3__OUT-heavy__shared_with_reserve__2,XE3,kx64_result_heavy,"shared_with_reserve, 2 credits",256 steady,12520,13107,True,0.04688,validation
+XE3__OUT-heavy__shared_with_reserve__4,XE3,kx64_result_heavy,"shared_with_reserve, 4 credits",256 steady,9601,9585,True,-0.00167,validation

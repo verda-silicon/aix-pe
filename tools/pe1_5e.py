@@ -41,7 +41,7 @@ TRAFFIC = {"symmetric": "kx64_stream", "IN-heavy": "rv_iii_layered_g72_m4", "OUT
 
 
 def lists():
-    L = dict(XE5=[], XE1=[], XE3=[])
+    L = dict(XE5=[], XE1=[], XE3=[], XE3B=[])
     for name, c in cfgs_xe5().items():
         for b in WL:
             L["XE5"].append(dict(id=f"XE5__{b}__{name}", list="XE5", base=b, config=name, what=c["what"], hw=c["hw"], opt=c["opt"], ext=c["ext"]))
@@ -54,7 +54,14 @@ def lists():
             for cr in (2, 4):
                 L["XE3"].append(dict(id=f"XE3__{tr}__{mode}__{cr}", list="XE3", base=b, config=f"{mode}, {cr} credits", what=f"credit mode {mode}, {cr} credits, {tr} traffic; external request latency 64 so that the credits bind",
                                      hw=dict(BASE["hw"], SACR=cr, SACRM=crm), opt=dict(xlat=64, xshared=0), ext=STEADY, traffic=tr))
-    assert len(L["XE5"]) == 48 and len(L["XE1"]) == 40 and len(L["XE3"]) == 18
+    # XE3B: ADDITIONAL, recorded after XE3 ran and before its own runs (docs/72 section 7 rule). Why: in XE3 the in-flight limits (2 per direction) make 4 credits
+    # never bind, and with 2 credits FIXED and SHARED WITH A RESERVE are the same split (1 + 1), so XE3 cannot tell those two apart. 3 credits and 4 in flight per
+    # direction is the smallest point at which the three modes differ (fixed 1 + 2; reserve at most 2 for a direction while the other holds none; shared 3).
+    for mode, crm in CRED.items():
+        for tr, b in TRAFFIC.items():
+            L["XE3B"].append(dict(id=f"XE3B__{tr}__{mode}__3", list="XE3B", base=b, config=f"{mode}, 3 credits, 4 in flight", what=f"ADDITIONAL: credit mode {mode}, 3 credits, 4 in flight per direction, {tr} traffic; external request latency 64",
+                                  hw=dict(BASE["hw"], SACR=3, SACRM=crm, SAFW=4, SAFR=4), opt=dict(xlat=64, xshared=0), ext=STEADY, traffic=tr))
+    assert len(L["XE5"]) == 48 and len(L["XE1"]) == 40 and len(L["XE3"]) == 18 and len(L["XE3B"]) == 9
     return L
 
 
@@ -65,7 +72,8 @@ def manifest():
                    recorded="before the first run of each list", cap="150 RTL workload runs at 64 x 64", runs=sum(len(v) for v in L.values()), capacity=CAP, arena_plan=ARENA,
                    provisional_interface_configuration=dict(L1OWNPR=0, L1OWNRC=1, selected_by="docs/70 section 2 on the evidence of docs/71; not the product default"),
                    notes=dict(XE1="single-port (1RW) banks, where the L1's bank arbiter decides between the ports' channels; with 1R1W banks reads and writes of the two ports rarely meet",
-                              XE3="external request latency 64 cycles: with latency 0 an external request is outstanding for a few cycles and a credit limit of 2 or 4 never binds"),
+                              XE3="external request latency 64 cycles: with latency 0 an external request is outstanding for a few cycles and a credit limit of 2 or 4 never binds",
+                              XE3B="ADDITIONAL experiment, 9 runs, recorded after XE3 ran and before its own runs: 3 credits with 4 in flight per direction, the smallest point at which the three credit modes differ (in XE3, 4 credits never bind behind 2 in flight per direction, and at 2 credits FIXED and the RESERVE are the same split)"),
                    sources_git_head=B.git_head(), lists=L), open(os.path.join(RES, "run_manifest.json"), "w"), indent=1)
     print("stage e:", {k: len(v) for k, v in L.items()}, "runs listed")
     return 0
@@ -120,11 +128,42 @@ def run(name, jobs):
     return 0 if len(ran) == len(rows) and all(str(r["passed"]) == "True" for r in ran) else 1
 
 
+def model():
+    """the scheduling model (frozen, with the extension model/cycle/sched_e.py) on every run of XE5 and XE3 that has an RTL result"""
+    import pe1_5b as B, pe1_5c as C
+    from model.cycle import sched_e as SE
+    rows = []
+    for name in ("XE5", "XE3", "XE3B"):
+        rtl = {r["id"]: r for r in csv.DictReader(open(os.path.join(RES, name.lower() + ".csv")))}
+        for x in lists()[name]:
+            r = rtl[x["id"]]
+            if r.get("run") != "run":
+                continue
+            p, w, plan = workload(x)
+            m = SE.cycles(w, x["hw"], x["opt"], C.EXT[x["ext"]], B.KL)
+            fit = x["id"] == "XE5__rv_i_layered_g8_m8__base"
+            rows.append(dict(id=x["id"], list=name, base=x["base"], config=x["config"], external=x["ext"], rtl_cycles=int(r["cycles"]), model_cycles=m["total_cycles"] if m["finished"] else "", finished=m["finished"],
+                             error=round(m["total_cycles"] / int(r["cycles"]) - 1, 5) if m["finished"] else "", role="FIT (the one constant AGENT_ISSUE)" if fit else "validation"))
+    with open(os.path.join(RES, "model.csv"), "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
+    v = [abs(r["error"]) for r in rows if r["error"] != "" and r["role"] == "validation"]
+    print(f"model: {len(rows)} runs; validation runs {len(v)}: mean absolute error {sum(v) / len(v) * 100:.2f} %, largest {max(v) * 100:.1f} %, above 10 %: {sum(1 for e in v if e > 0.1)}")
+    cf = {}
+    for r in rows:
+        if r["error"] != "":
+            cf.setdefault((r["list"], r["config"]), []).append(r["error"])
+    for k, e in cf.items():
+        print("  ", k, " ".join(f"{x * 100:+.1f}%" for x in e))
+    return 0
+
+
 def main():
     a = sys.argv[1:]
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
     if a and a[0] == "manifest":
         return manifest()
+    if a and a[0] == "model":
+        return model()
     if a and a[0] == "run":
         return run(a[1], jobs)
     print(__doc__); return 2

@@ -2,21 +2,26 @@
  "evidence": "RTL-SIMULATED: rtl/sys/sys_agent.v between a random software, L1 port and external service; the rules P1 to P7 of docs/72 section 1 checked in every cycle",
  "runs": 120,
  "passed": 120,
- "operations": 157402,
+ "operations": 152650,
  "coverage": {
-  "aborted": 7355,
-  "configurations": 3776,
-  "control_aborted": 58,
-  "control_operations": 37890,
-  "denied": 12562,
-  "external_requests": 94353,
-  "flushes": 1871,
-  "l1_resets": 868,
-  "refused": 4602,
-  "response_ABORTED": 7413,
-  "response_DENIED": 12562,
-  "response_OK": 120474,
-  "response_REFUSED": 16953
+  "aborted": 7187,
+  "configurations": 3299,
+  "control_aborted": 65,
+  "control_operations": 32655,
+  "denied": 12475,
+  "external_requests": 95642,
+  "flushes": 1673,
+  "l1_resets": 931,
+  "refused": 4621,
+  "response_ABORTED": 7252,
+  "response_DENIED": 12475,
+  "response_OK": 117545,
+  "response_REFUSED": 15378,
+  "retried_operation_ends_ABORTED": 1045,
+  "retried_operation_ends_DENIED": 1885,
+  "retried_operation_ends_OK": 13395,
+  "retried_operation_ends_REFUSED": 684,
+  "software_retries": 17009
  },
  "rows": [
   {
@@ -25,8 +30,8 @@
    "control_answer_cycles_later": 0,
    "seed": 0,
    "ok": true,
-   "operations": 1360,
-   "responses": 1360
+   "operations": 1323,
+   "responses": 1323
   },
   {
    "credit_mode": "fixed",
@@ -34,8 +39,8 @@
    "control_answer_cycles_later": 0,
    "seed": 1,
    "ok": true,
-   "operations": 1373,
-   "responses": 1373
+   "operations": 1318,
+   "responses": 1318
   },
   {
    "credit_mode": "fixed",
@@ -43,8 +48,8 @@
    "control_answer_cycles_later": 0,
    "seed": 2,
    "ok": true,
-   "operations": 1339,
-   "responses": 1339
+   "operations": 1252,
+   "responses": 1252
   },
   {
    "credit_mode": "fixed",
@@ -52,8 +57,8 @@
    "control_answer_cycles_later": 0,
    "seed": 3,
    "ok": true,
-   "operations": 1333,
-   "responses": 1333
+   "operations": 1343,
+   "responses": 1343
   },
   {
    "credit_mode": "fixed",
@@ -61,8 +66,8 @@
    "control_answer_cycles_later": 0,
    "seed": 4,
    "ok": true,
-   "operations": 1406,
-   "responses": 1406
+   "operations": 1336,
+   "responses": 1336
   },
   {
    "credit_mode": "fixed",
@@ -70,8 +75,8 @@
    "control_answer_cycles_later": 0,
    "seed": 5,
    "ok": true,
-   "operations": 1384,
-   "responses": 1384
+   "operations": 1286,
+   "responses": 1286
   },
   {
    "credit_mode": "fixed",
@@ -79,8 +84,8 @@
    "control_answer_cycles_later": 0,
    "seed": 6,
    "ok": true,
-   "operations": 1363,
-   "responses": 1363
+   "operations": 1320,
+   "responses": 1320
   },
   {
    "credit_mode": "fixed",
@@ -88,8 +93,8 @@
    "control_answer_cycles_later": 0,
    "seed": 7,
    "ok": true,
-   "operations": 1353,
-   "responses": 1353
+   "operations": 1320,
+   "responses": 1320
   },
   {
    "credit_mode": "fixed",
@@ -97,8 +102,8 @@
    "control_answer_cycles_later": 0,
    "seed": 8,
    "ok": true,
-   "operations": 1413,
-   "responses": 1413
+   "operations": 1370,
+   "responses": 1370
   },
   {
    "credit_mode": "fixed",
@@ -106,8 +111,8 @@
    "control_answer_cycles_later": 0,
    "seed": 9,
    "ok": true,
-   "operations": 1458,
-   "responses": 1458
+   "operations": 1318,
+   "responses": 1318
   },
   {
    "credit_mode": "fixed",
@@ -115,8 +120,8 @@
    "control_answer_cycles_later": 0,
    "seed": 10,
    "ok": true,
-   "operations": 1402,
-   "responses": 1402
+   "operations": 1392,
+   "responses": 1392
   },
   {
    "credit_mode": "fixed",
@@ -124,8 +129,8 @@
    "control_answer_cycles_later": 0,
    "seed": 11,
    "ok": true,
-   "operations": 1348,
-   "responses": 1348
+   "operations": 1300,
+   "responses": 1300
   },
   {
    "credit_mode": "fixed",
@@ -133,8 +138,8 @@
    "control_answer_cycles_later": 0,
    "seed": 12,
    "ok": true,
-   "operations": 1312,
-   "responses": 1312
+   "operations": 1369,
+   "responses": 1369
   },
   {
    "credit_mode": "fixed",
@@ -142,8 +147,8 @@
    "control_answer_cycles_later": 0,
    "seed": 13,
    "ok": true,
-   "operations": 1428,
-   "responses": 1428
+   "operations": 1343,
+   "responses": 1343
   },
   {
    "credit_mode": "fixed",
@@ -151,8 +156,8 @@
    "control_answer_cycles_later": 0,
    "seed": 14,
    "ok": true,
-   "operations": 1353,
-   "responses": 1353
+   "operations": 1367,
+   "responses": 1367
   },
   {
    "credit_mode": "fixed",
@@ -160,8 +165,8 @@
    "control_answer_cycles_later": 0,
    "seed": 15,
    "ok": true,
-   "operations": 1327,
-   "responses": 1327
+   "operations": 1335,
+   "responses": 1335
   },
   {
    "credit_mode": "fixed",
@@ -169,8 +174,8 @@
    "control_answer_cycles_later": 0,
    "seed": 16,
    "ok": true,
-   "operations": 1349,
-   "responses": 1349
+   "operations": 1346,
+   "responses": 1346
   },
   {
    "credit_mode": "fixed",
@@ -178,8 +183,8 @@
    "control_answer_cycles_later": 0,
    "seed": 17,
    "ok": true,
-   "operations": 1462,
-   "responses": 1462
+   "operations": 1285,
+   "responses": 1285
   },
   {
    "credit_mode": "fixed",
@@ -187,8 +192,8 @@
    "control_answer_cycles_later": 0,
    "seed": 18,
    "ok": true,
-   "operations": 1423,
-   "responses": 1423
+   "operations": 1354,
+   "responses": 1354
   },
   {
    "credit_mode": "fixed",
@@ -196,14 +201,50 @@
    "control_answer_cycles_later": 0,
    "seed": 19,
    "ok": true,
-   "operations": 1410,
-   "responses": 1410
+   "operations": 1317,
+   "responses": 1317
   },
   {
    "credit_mode": "fixed",
    "credits": 2,
    "control_answer_cycles_later": 2,
    "seed": 0,
+   "ok": true,
+   "operations": 1278,
+   "responses": 1278
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1237,
+   "responses": 1237
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1245,
+   "responses": 1245
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1228,
+   "responses": 1228
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
    "ok": true,
    "operations": 1257,
    "responses": 1257
@@ -212,43 +253,52 @@
    "credit_mode": "fixed",
    "credits": 2,
    "control_answer_cycles_later": 2,
-   "seed": 1,
-   "ok": true,
-   "operations": 1205,
-   "responses": 1205
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 2,
-   "ok": true,
-   "operations": 1291,
-   "responses": 1291
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 3,
-   "ok": true,
-   "operations": 1269,
-   "responses": 1269
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 4,
-   "ok": true,
-   "operations": 1249,
-   "responses": 1249
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
    "seed": 5,
+   "ok": true,
+   "operations": 1278,
+   "responses": 1278
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1237,
+   "responses": 1237
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1212,
+   "responses": 1212
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1221,
+   "responses": 1221
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1157,
+   "responses": 1157
+  },
+  {
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
    "ok": true,
    "operations": 1211,
    "responses": 1211
@@ -257,55 +307,10 @@
    "credit_mode": "fixed",
    "credits": 2,
    "control_answer_cycles_later": 2,
-   "seed": 6,
-   "ok": true,
-   "operations": 1267,
-   "responses": 1267
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 7,
-   "ok": true,
-   "operations": 1301,
-   "responses": 1301
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 8,
-   "ok": true,
-   "operations": 1297,
-   "responses": 1297
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 9,
-   "ok": true,
-   "operations": 1230,
-   "responses": 1230
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 10,
-   "ok": true,
-   "operations": 1274,
-   "responses": 1274
-  },
-  {
-   "credit_mode": "fixed",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
    "seed": 11,
    "ok": true,
-   "operations": 1290,
-   "responses": 1290
+   "operations": 1132,
+   "responses": 1132
   },
   {
    "credit_mode": "fixed",
@@ -313,8 +318,8 @@
    "control_answer_cycles_later": 2,
    "seed": 12,
    "ok": true,
-   "operations": 1184,
-   "responses": 1184
+   "operations": 1176,
+   "responses": 1176
   },
   {
    "credit_mode": "fixed",
@@ -322,8 +327,8 @@
    "control_answer_cycles_later": 2,
    "seed": 13,
    "ok": true,
-   "operations": 1256,
-   "responses": 1256
+   "operations": 1247,
+   "responses": 1247
   },
   {
    "credit_mode": "fixed",
@@ -331,8 +336,8 @@
    "control_answer_cycles_later": 2,
    "seed": 14,
    "ok": true,
-   "operations": 1261,
-   "responses": 1261
+   "operations": 1223,
+   "responses": 1223
   },
   {
    "credit_mode": "fixed",
@@ -340,8 +345,8 @@
    "control_answer_cycles_later": 2,
    "seed": 15,
    "ok": true,
-   "operations": 1259,
-   "responses": 1259
+   "operations": 1211,
+   "responses": 1211
   },
   {
    "credit_mode": "fixed",
@@ -349,8 +354,8 @@
    "control_answer_cycles_later": 2,
    "seed": 16,
    "ok": true,
-   "operations": 1238,
-   "responses": 1238
+   "operations": 1218,
+   "responses": 1218
   },
   {
    "credit_mode": "fixed",
@@ -358,8 +363,8 @@
    "control_answer_cycles_later": 2,
    "seed": 17,
    "ok": true,
-   "operations": 1270,
-   "responses": 1270
+   "operations": 1175,
+   "responses": 1175
   },
   {
    "credit_mode": "fixed",
@@ -367,8 +372,8 @@
    "control_answer_cycles_later": 2,
    "seed": 18,
    "ok": true,
-   "operations": 1222,
-   "responses": 1222
+   "operations": 1204,
+   "responses": 1204
   },
   {
    "credit_mode": "fixed",
@@ -376,8 +381,8 @@
    "control_answer_cycles_later": 2,
    "seed": 19,
    "ok": true,
-   "operations": 1293,
-   "responses": 1293
+   "operations": 1268,
+   "responses": 1268
   },
   {
    "credit_mode": "shared",
@@ -385,149 +390,14 @@
    "control_answer_cycles_later": 0,
    "seed": 0,
    "ok": true,
-   "operations": 1344,
-   "responses": 1344
+   "operations": 1324,
+   "responses": 1324
   },
   {
    "credit_mode": "shared",
    "credits": 4,
    "control_answer_cycles_later": 0,
    "seed": 1,
-   "ok": true,
-   "operations": 1424,
-   "responses": 1424
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 2,
-   "ok": true,
-   "operations": 1371,
-   "responses": 1371
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 3,
-   "ok": true,
-   "operations": 1358,
-   "responses": 1358
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 4,
-   "ok": true,
-   "operations": 1307,
-   "responses": 1307
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 5,
-   "ok": true,
-   "operations": 1362,
-   "responses": 1362
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 6,
-   "ok": true,
-   "operations": 1321,
-   "responses": 1321
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 7,
-   "ok": true,
-   "operations": 1415,
-   "responses": 1415
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 8,
-   "ok": true,
-   "operations": 1303,
-   "responses": 1303
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 9,
-   "ok": true,
-   "operations": 1382,
-   "responses": 1382
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 10,
-   "ok": true,
-   "operations": 1321,
-   "responses": 1321
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 11,
-   "ok": true,
-   "operations": 1402,
-   "responses": 1402
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 12,
-   "ok": true,
-   "operations": 1493,
-   "responses": 1493
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 13,
-   "ok": true,
-   "operations": 1399,
-   "responses": 1399
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 14,
-   "ok": true,
-   "operations": 1436,
-   "responses": 1436
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 15,
-   "ok": true,
-   "operations": 1383,
-   "responses": 1383
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 16,
    "ok": true,
    "operations": 1353,
    "responses": 1353
@@ -536,10 +406,145 @@
    "credit_mode": "shared",
    "credits": 4,
    "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1314,
+   "responses": 1314
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1363,
+   "responses": 1363
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1321,
+   "responses": 1321
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1399,
+   "responses": 1399
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1282,
+   "responses": 1282
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1318,
+   "responses": 1318
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1315,
+   "responses": 1315
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1387,
+   "responses": 1387
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1341,
+   "responses": 1341
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1370,
+   "responses": 1370
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1349,
+   "responses": 1349
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1352,
+   "responses": 1352
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1306,
+   "responses": 1306
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1311,
+   "responses": 1311
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1317,
+   "responses": 1317
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
    "seed": 17,
    "ok": true,
-   "operations": 1408,
-   "responses": 1408
+   "operations": 1319,
+   "responses": 1319
   },
   {
    "credit_mode": "shared",
@@ -547,8 +552,8 @@
    "control_answer_cycles_later": 0,
    "seed": 18,
    "ok": true,
-   "operations": 1405,
-   "responses": 1405
+   "operations": 1398,
+   "responses": 1398
   },
   {
    "credit_mode": "shared",
@@ -556,8 +561,8 @@
    "control_answer_cycles_later": 0,
    "seed": 19,
    "ok": true,
-   "operations": 1333,
-   "responses": 1333
+   "operations": 1270,
+   "responses": 1270
   },
   {
    "credit_mode": "shared",
@@ -565,8 +570,8 @@
    "control_answer_cycles_later": 2,
    "seed": 0,
    "ok": true,
-   "operations": 1286,
-   "responses": 1286
+   "operations": 1201,
+   "responses": 1201
   },
   {
    "credit_mode": "shared",
@@ -574,8 +579,8 @@
    "control_answer_cycles_later": 2,
    "seed": 1,
    "ok": true,
-   "operations": 1251,
-   "responses": 1251
+   "operations": 1292,
+   "responses": 1292
   },
   {
    "credit_mode": "shared",
@@ -583,8 +588,8 @@
    "control_answer_cycles_later": 2,
    "seed": 2,
    "ok": true,
-   "operations": 1212,
-   "responses": 1212
+   "operations": 1194,
+   "responses": 1194
   },
   {
    "credit_mode": "shared",
@@ -592,8 +597,8 @@
    "control_answer_cycles_later": 2,
    "seed": 3,
    "ok": true,
-   "operations": 1219,
-   "responses": 1219
+   "operations": 1123,
+   "responses": 1123
   },
   {
    "credit_mode": "shared",
@@ -601,8 +606,8 @@
    "control_answer_cycles_later": 2,
    "seed": 4,
    "ok": true,
-   "operations": 1249,
-   "responses": 1249
+   "operations": 1217,
+   "responses": 1217
   },
   {
    "credit_mode": "shared",
@@ -610,8 +615,8 @@
    "control_answer_cycles_later": 2,
    "seed": 5,
    "ok": true,
-   "operations": 1244,
-   "responses": 1244
+   "operations": 1284,
+   "responses": 1284
   },
   {
    "credit_mode": "shared",
@@ -619,14 +624,86 @@
    "control_answer_cycles_later": 2,
    "seed": 6,
    "ok": true,
-   "operations": 1247,
-   "responses": 1247
+   "operations": 1185,
+   "responses": 1185
   },
   {
    "credit_mode": "shared",
    "credits": 2,
    "control_answer_cycles_later": 2,
    "seed": 7,
+   "ok": true,
+   "operations": 1164,
+   "responses": 1164
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1221,
+   "responses": 1221
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1151,
+   "responses": 1151
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1205,
+   "responses": 1205
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1155,
+   "responses": 1155
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1171,
+   "responses": 1171
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1182,
+   "responses": 1182
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1164,
+   "responses": 1164
+  },
+  {
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
    "ok": true,
    "operations": 1192,
    "responses": 1192
@@ -635,82 +712,10 @@
    "credit_mode": "shared",
    "credits": 2,
    "control_answer_cycles_later": 2,
-   "seed": 8,
-   "ok": true,
-   "operations": 1215,
-   "responses": 1215
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 9,
-   "ok": true,
-   "operations": 1323,
-   "responses": 1323
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 10,
-   "ok": true,
-   "operations": 1233,
-   "responses": 1233
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 11,
-   "ok": true,
-   "operations": 1257,
-   "responses": 1257
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 12,
-   "ok": true,
-   "operations": 1157,
-   "responses": 1157
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 13,
-   "ok": true,
-   "operations": 1236,
-   "responses": 1236
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 14,
-   "ok": true,
-   "operations": 1229,
-   "responses": 1229
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 15,
-   "ok": true,
-   "operations": 1325,
-   "responses": 1325
-  },
-  {
-   "credit_mode": "shared",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
    "seed": 16,
    "ok": true,
-   "operations": 1196,
-   "responses": 1196
+   "operations": 1194,
+   "responses": 1194
   },
   {
    "credit_mode": "shared",
@@ -718,8 +723,8 @@
    "control_answer_cycles_later": 2,
    "seed": 17,
    "ok": true,
-   "operations": 1225,
-   "responses": 1225
+   "operations": 1207,
+   "responses": 1207
   },
   {
    "credit_mode": "shared",
@@ -727,8 +732,8 @@
    "control_answer_cycles_later": 2,
    "seed": 18,
    "ok": true,
-   "operations": 1193,
-   "responses": 1193
+   "operations": 1226,
+   "responses": 1226
   },
   {
    "credit_mode": "shared",
@@ -736,8 +741,8 @@
    "control_answer_cycles_later": 2,
    "seed": 19,
    "ok": true,
-   "operations": 1233,
-   "responses": 1233
+   "operations": 1198,
+   "responses": 1198
   },
   {
    "credit_mode": "shared with reserve",
@@ -745,140 +750,14 @@
    "control_answer_cycles_later": 0,
    "seed": 0,
    "ok": true,
-   "operations": 1372,
-   "responses": 1372
+   "operations": 1218,
+   "responses": 1218
   },
   {
    "credit_mode": "shared with reserve",
    "credits": 4,
    "control_answer_cycles_later": 0,
    "seed": 1,
-   "ok": true,
-   "operations": 1445,
-   "responses": 1445
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 2,
-   "ok": true,
-   "operations": 1381,
-   "responses": 1381
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 3,
-   "ok": true,
-   "operations": 1392,
-   "responses": 1392
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 4,
-   "ok": true,
-   "operations": 1402,
-   "responses": 1402
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 5,
-   "ok": true,
-   "operations": 1396,
-   "responses": 1396
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 6,
-   "ok": true,
-   "operations": 1391,
-   "responses": 1391
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 7,
-   "ok": true,
-   "operations": 1375,
-   "responses": 1375
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 8,
-   "ok": true,
-   "operations": 1319,
-   "responses": 1319
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 9,
-   "ok": true,
-   "operations": 1402,
-   "responses": 1402
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 10,
-   "ok": true,
-   "operations": 1322,
-   "responses": 1322
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 11,
-   "ok": true,
-   "operations": 1386,
-   "responses": 1386
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 12,
-   "ok": true,
-   "operations": 1316,
-   "responses": 1316
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 13,
-   "ok": true,
-   "operations": 1402,
-   "responses": 1402
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 14,
-   "ok": true,
-   "operations": 1375,
-   "responses": 1375
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 4,
-   "control_answer_cycles_later": 0,
-   "seed": 15,
    "ok": true,
    "operations": 1408,
    "responses": 1408
@@ -887,10 +766,136 @@
    "credit_mode": "shared with reserve",
    "credits": 4,
    "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1345,
+   "responses": 1345
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1329,
+   "responses": 1329
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1312,
+   "responses": 1312
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1291,
+   "responses": 1291
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1296,
+   "responses": 1296
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1423,
+   "responses": 1423
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1384,
+   "responses": 1384
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1339,
+   "responses": 1339
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1364,
+   "responses": 1364
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1328,
+   "responses": 1328
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1225,
+   "responses": 1225
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1298,
+   "responses": 1298
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1396,
+   "responses": 1396
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1369,
+   "responses": 1369
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
    "seed": 16,
    "ok": true,
-   "operations": 1402,
-   "responses": 1402
+   "operations": 1352,
+   "responses": 1352
   },
   {
    "credit_mode": "shared with reserve",
@@ -898,8 +903,8 @@
    "control_answer_cycles_later": 0,
    "seed": 17,
    "ok": true,
-   "operations": 1321,
-   "responses": 1321
+   "operations": 1336,
+   "responses": 1336
   },
   {
    "credit_mode": "shared with reserve",
@@ -907,8 +912,8 @@
    "control_answer_cycles_later": 0,
    "seed": 18,
    "ok": true,
-   "operations": 1362,
-   "responses": 1362
+   "operations": 1328,
+   "responses": 1328
   },
   {
    "credit_mode": "shared with reserve",
@@ -916,8 +921,8 @@
    "control_answer_cycles_later": 0,
    "seed": 19,
    "ok": true,
-   "operations": 1435,
-   "responses": 1435
+   "operations": 1263,
+   "responses": 1263
   },
   {
    "credit_mode": "shared with reserve",
@@ -925,50 +930,14 @@
    "control_answer_cycles_later": 2,
    "seed": 0,
    "ok": true,
-   "operations": 1209,
-   "responses": 1209
+   "operations": 1274,
+   "responses": 1274
   },
   {
    "credit_mode": "shared with reserve",
    "credits": 2,
    "control_answer_cycles_later": 2,
    "seed": 1,
-   "ok": true,
-   "operations": 1252,
-   "responses": 1252
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 2,
-   "ok": true,
-   "operations": 1223,
-   "responses": 1223
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 3,
-   "ok": true,
-   "operations": 1232,
-   "responses": 1232
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 4,
-   "ok": true,
-   "operations": 1279,
-   "responses": 1279
-  },
-  {
-   "credit_mode": "shared with reserve",
-   "credits": 2,
-   "control_answer_cycles_later": 2,
-   "seed": 5,
    "ok": true,
    "operations": 1266,
    "responses": 1266
@@ -977,10 +946,46 @@
    "credit_mode": "shared with reserve",
    "credits": 2,
    "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1212,
+   "responses": 1212
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1176,
+   "responses": 1176
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1250,
+   "responses": 1250
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1206,
+   "responses": 1206
+  },
+  {
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
    "seed": 6,
    "ok": true,
-   "operations": 1283,
-   "responses": 1283
+   "operations": 1240,
+   "responses": 1240
   },
   {
    "credit_mode": "shared with reserve",
@@ -988,8 +993,8 @@
    "control_answer_cycles_later": 2,
    "seed": 7,
    "ok": true,
-   "operations": 1238,
-   "responses": 1238
+   "operations": 1280,
+   "responses": 1280
   },
   {
    "credit_mode": "shared with reserve",
@@ -997,8 +1002,8 @@
    "control_answer_cycles_later": 2,
    "seed": 8,
    "ok": true,
-   "operations": 1187,
-   "responses": 1187
+   "operations": 1158,
+   "responses": 1158
   },
   {
    "credit_mode": "shared with reserve",
@@ -1006,8 +1011,8 @@
    "control_answer_cycles_later": 2,
    "seed": 9,
    "ok": true,
-   "operations": 1204,
-   "responses": 1204
+   "operations": 1192,
+   "responses": 1192
   },
   {
    "credit_mode": "shared with reserve",
@@ -1024,8 +1029,8 @@
    "control_answer_cycles_later": 2,
    "seed": 11,
    "ok": true,
-   "operations": 1231,
-   "responses": 1231
+   "operations": 1181,
+   "responses": 1181
   },
   {
    "credit_mode": "shared with reserve",
@@ -1033,8 +1038,8 @@
    "control_answer_cycles_later": 2,
    "seed": 12,
    "ok": true,
-   "operations": 1299,
-   "responses": 1299
+   "operations": 1162,
+   "responses": 1162
   },
   {
    "credit_mode": "shared with reserve",
@@ -1042,8 +1047,8 @@
    "control_answer_cycles_later": 2,
    "seed": 13,
    "ok": true,
-   "operations": 1301,
-   "responses": 1301
+   "operations": 1220,
+   "responses": 1220
   },
   {
    "credit_mode": "shared with reserve",
@@ -1051,8 +1056,8 @@
    "control_answer_cycles_later": 2,
    "seed": 14,
    "ok": true,
-   "operations": 1205,
-   "responses": 1205
+   "operations": 1241,
+   "responses": 1241
   },
   {
    "credit_mode": "shared with reserve",
@@ -1060,8 +1065,8 @@
    "control_answer_cycles_later": 2,
    "seed": 15,
    "ok": true,
-   "operations": 1287,
-   "responses": 1287
+   "operations": 1228,
+   "responses": 1228
   },
   {
    "credit_mode": "shared with reserve",
@@ -1069,8 +1074,8 @@
    "control_answer_cycles_later": 2,
    "seed": 16,
    "ok": true,
-   "operations": 1226,
-   "responses": 1226
+   "operations": 1142,
+   "responses": 1142
   },
   {
    "credit_mode": "shared with reserve",
@@ -1078,8 +1083,8 @@
    "control_answer_cycles_later": 2,
    "seed": 17,
    "ok": true,
-   "operations": 1173,
-   "responses": 1173
+   "operations": 1253,
+   "responses": 1253
   },
   {
    "credit_mode": "shared with reserve",
@@ -1087,8 +1092,8 @@
    "control_answer_cycles_later": 2,
    "seed": 18,
    "ok": true,
-   "operations": 1244,
-   "responses": 1244
+   "operations": 1284,
+   "responses": 1284
   },
   {
    "credit_mode": "shared with reserve",
@@ -1096,8 +1101,8 @@
    "control_answer_cycles_later": 2,
    "seed": 19,
    "ok": true,
-   "operations": 1248,
-   "responses": 1248
+   "operations": 1188,
+   "responses": 1188
   }
  ]
 }

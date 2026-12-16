@@ -1,0 +1,924 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T17:03:04",
+ "ended": "2026-12-15T17:14:24",
+ "group": "reg",
+ "whole_group": true,
+ "checks": 15,
+ "as_planned": 13,
+ "rows": [
+  {
+   "name": "reg_table_pr_r2_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with the registered permission check (PR = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 38.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 33.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.5,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:328.7-328.114": 3,
+    "l1_own.v:329.7-329.115": 3,
+    "l1_own.v:400.18-400.89": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:330.7-330.93": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.4,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_r2_p3_gw1",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1,
+    "PR": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with the registered permission check (PR = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 3 ports, generation width 1. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 151.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 144.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 4.3,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:328.7-328.114": 3,
+    "l1_own.v:329.7-329.115": 3,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:400.18-400.89": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:330.7-330.93": 5,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 7
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.2,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_r4_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "R": 4,
+    "CAPW": 8,
+    "PR": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with the registered permission check (PR = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 4 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 351.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 335.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 10.4,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:329.7-329.115": 3,
+    "l1_own.v:328.7-328.114": 3,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:400.18-400.89": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:330.7-330.93": 5,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 26,
+   "cover_seconds": 5.0,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_rc_r2_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with registered control operations (RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 84.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 80.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.2,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:343.7-343.56": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:342.7-342.81": 4,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:396.5-396.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 1.6,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_rc_r2_p3_gw1",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with registered control operations (RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 3 ports, generation width 1. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 34.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 30.4,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 2.1,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:343.7-343.56": 4,
+    "l1_own.v:342.7-342.81": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:396.5-396.110": 8
+   },
+   "cover_depth": 26,
+   "cover_seconds": 0.8,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_rc_r4_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "R": 4,
+    "CAPW": 8,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with registered control operations (RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 4 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 91.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 84.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 2.9,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:399.5-399.91": 3,
+    "l1_own.v:342.7-342.81": 4,
+    "l1_own.v:343.7-343.56": 4,
+    "l1_own.v:397.5-397.36": 4,
+    "l1_own.v:398.5-398.36": 4,
+    "l1_own.v:404.5-404.86": 4,
+    "l1_own.v:405.5-405.116": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:396.5-396.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 3.3,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_rc_r2_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with both registered (PR = 1, RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 57.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 52.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.8,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:329.7-329.115": 4,
+    "l1_own.v:328.7-328.114": 4,
+    "l1_own.v:399.5-399.91": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:343.7-343.56": 5,
+    "l1_own.v:398.5-398.36": 5,
+    "l1_own.v:342.7-342.81": 5,
+    "l1_own.v:397.5-397.36": 5,
+    "l1_own.v:404.5-404.86": 5,
+    "l1_own.v:405.5-405.116": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:330.7-330.93": 6,
+    "l1_own.v:396.5-396.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.0,
+   "covers_reached": 19,
+   "covers_total": 19,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_rc_r2_p3_gw1",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1,
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with both registered (PR = 1, RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 3 ports, generation width 1. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 95.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 86.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 6.3,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:328.7-328.114": 4,
+    "l1_own.v:329.7-329.115": 4,
+    "l1_own.v:399.5-399.91": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:343.7-343.56": 5,
+    "l1_own.v:342.7-342.81": 5,
+    "l1_own.v:397.5-397.36": 5,
+    "l1_own.v:405.5-405.116": 5,
+    "l1_own.v:398.5-398.36": 5,
+    "l1_own.v:404.5-404.86": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:330.7-330.93": 6,
+    "l1_own.v:396.5-396.110": 8
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.2,
+   "covers_reached": 19,
+   "covers_total": 19,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_rc_r4_p2",
+   "row": "FR1-FR11",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "R": 4,
+    "CAPW": 8,
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with both registered (PR = 1, RC = 1). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 4 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 246.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 227.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 12.3,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:329.7-329.115": 4,
+    "l1_own.v:328.7-328.114": 4,
+    "l1_own.v:399.5-399.91": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:343.7-343.56": 5,
+    "l1_own.v:342.7-342.81": 5,
+    "l1_own.v:398.5-398.36": 5,
+    "l1_own.v:404.5-404.86": 5,
+    "l1_own.v:405.5-405.116": 5,
+    "l1_own.v:397.5-397.36": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:330.7-330.93": 6,
+    "l1_own.v:396.5-396.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 5.7,
+   "covers_reached": 19,
+   "covers_total": 19,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_table_pr_rc_l1_reset",
+   "row": "FR2,FR6",
+   "group": "reg",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with both registered and the L1's reset in any cycle (verdicts, the waiting operation and the answer are cleared). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 65.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 58.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.8,
+   "cover_steps": {
+    "l1_own.v:341.7-341.36": 2,
+    "l1_own.v:340.7-340.70": 3,
+    "l1_own.v:331.7-331.94": 3,
+    "l1_own.v:402.5-402.53": 3,
+    "l1_own.v:328.7-328.114": 4,
+    "l1_own.v:329.7-329.115": 4,
+    "l1_own.v:403.5-403.73": 4,
+    "l1_own.v:401.5-401.73": 4,
+    "l1_own.v:399.5-399.91": 4,
+    "l1_own.v:398.5-398.36": 5,
+    "l1_own.v:404.5-404.86": 5,
+    "l1_own.v:405.5-405.116": 5,
+    "l1_own.v:397.5-397.36": 5,
+    "l1_own.v:395.5-395.58": 5,
+    "l1_own.v:343.7-343.56": 5,
+    "l1_own.v:342.7-342.81": 5,
+    "l1_own.v:406.5-406.48": 6,
+    "l1_own.v:330.7-330.93": 6,
+    "l1_own.v:396.5-396.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 4.2,
+   "covers_reached": 19,
+   "covers_total": 19,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_guard_b_late_answer",
+   "row": "FR9",
+   "group": "reg",
+   "top": "guard_b_ind",
+   "parameters": {
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v with the seal's answer in ANY later cycle or never (free): Q1 to Q5 of stage d, and one seal per descriptor while its answer is awaited. (The guard waits for `rc_rvalid`; with registered control operations it comes two cycles after the acceptance, clause RC-5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 1.7,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 1.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.2,
+   "cover_steps": {
+    "l0_dma_out_guard_b.v:148.26-148.56": 2,
+    "l0_dma_out_guard_b.v:152.5-152.27": 2,
+    "l0_dma_out_guard_b.v:149.93-149.131": 3,
+    "l0_dma_out_guard_b.v:148.58-148.78": 3,
+    "l0_dma_out_guard_b.v:150.5-150.40": 3,
+    "l0_dma_out_guard_b.v:152.52-152.98": 3,
+    "l0_dma_out_guard_b.v:149.5-149.51": 3,
+    "l0_dma_out_guard_b.v:149.53-149.91": 4,
+    "l0_dma_out_guard_b.v:148.5-148.24": 4,
+    "l0_dma_out_guard_b.v:152.29-152.50": 4,
+    "l0_dma_out_guard_b.v:151.5-151.28": 4
+   },
+   "cover_depth": 16,
+   "cover_seconds": 0.2,
+   "covers_reached": 11,
+   "covers_total": 11,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_own_path_pr_rc",
+   "row": "FR12",
+   "group": "reg",
+   "top": "own_path_fv",
+   "parameters": {
+    "PRM": 1,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. The composed DMA-OUT path under region ownership: rtl/dma/l0_dma_out_b.v behind rtl/dma/l0_dma_out_guard_b.v, rtl/dma/dma_link.v, rtl/l1/l1_front.v (CFGV = 1, OWN = 1) and rtl/l1/l1_top.v, wired as in the subsystem top with L1OWN = 1; REDUCED: 2 table entries, generation width 2, one port. Free in every cycle: descriptors with any token and seal flag, configuration updates, region control operations of a manager. The reference of stage a counted from AUTHORIZATION: X1, X3, D1 to D5; X2 no refusal for a reason of docs/39; O1 nothing read and no source released without an authorized descriptor (DA-2); O2 a refusal for ownership aborts nothing and DENIED outcomes never exceed such refusals (RF-3); O3 sealed only with OK; O4 no sticky fault. BOTH INTERFACES REGISTERED (PE-1.5d.1): the write request of a descriptor is accepted only on a valid verdict; the seal by completion is answered two cycles later",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 309.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "a5c29b41cdd263fa",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 220.4,
+   "cover_steps": {
+    "own_path_fv.sv:178.7-178.22": 5,
+    "own_path_fv.sv:179.7-179.53": 7,
+    "own_path_fv.sv:180.7-180.69": 8,
+    "own_path_fv.sv:175.7-175.35": 9,
+    "own_path_fv.sv:177.7-177.22": 9,
+    "own_path_fv.sv:184.7-184.47": 9,
+    "own_path_fv.sv:173.7-173.32": 13,
+    "own_path_fv.sv:174.7-174.80": 14,
+    "own_path_fv.sv:183.7-183.78": 14,
+    "own_path_fv.sv:176.7-176.53": 15,
+    "own_path_fv.sv:182.7-182.68": 17,
+    "own_path_fv.sv:181.7-181.45": 18
+   },
+   "cover_depth": 24,
+   "cover_seconds": 88.3,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_own_path_pr_rc_resets",
+   "row": "FR12,FR2",
+   "group": "reg",
+   "top": "own_path_fv",
+   "parameters": {
+    "PRM": 1,
+    "RCM": 1,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. The composed DMA-OUT path under region ownership: rtl/dma/l0_dma_out_b.v behind rtl/dma/l0_dma_out_guard_b.v, rtl/dma/dma_link.v, rtl/l1/l1_front.v (CFGV = 1, OWN = 1) and rtl/l1/l1_top.v, wired as in the subsystem top with L1OWN = 1; REDUCED: 2 table entries, generation width 2, one port. Free in every cycle: descriptors with any token and seal flag, configuration updates, region control operations of a manager. The reference of stage a counted from AUTHORIZATION: X1, X3, D1 to D5; X2 no refusal for a reason of docs/39; O1 nothing read and no source released without an authorized descriptor (DA-2); O2 a refusal for ownership aborts nothing and DENIED outcomes never exceed such refusals (RF-3); O3 sealed only with OK; O4 no sticky fault. Both interfaces registered, with resets of the PE side and of the L1 in any cycle",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 303.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "a5c29b41cdd263fa",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 107.7,
+   "cover_steps": {
+    "own_path_fv.sv:178.7-178.22": 5,
+    "own_path_fv.sv:179.7-179.53": 7,
+    "own_path_fv.sv:189.27-189.62": 7,
+    "own_path_fv.sv:180.7-180.69": 8,
+    "own_path_fv.sv:175.7-175.35": 9,
+    "own_path_fv.sv:184.7-184.47": 9,
+    "own_path_fv.sv:177.7-177.22": 9,
+    "own_path_fv.sv:173.7-173.32": 13,
+    "own_path_fv.sv:174.7-174.80": 14,
+    "own_path_fv.sv:183.7-183.78": 14,
+    "own_path_fv.sv:190.37-190.85": 14,
+    "own_path_fv.sv:176.7-176.53": 15,
+    "own_path_fv.sv:182.7-182.68": 17,
+    "own_path_fv.sv:181.7-181.45": 18
+   },
+   "cover_depth": 24,
+   "cover_seconds": 194.0,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  },
+  {
+   "name": "reg_own_l1_pr_rc_1r1w_bound_12",
+   "row": "FR12",
+   "group": "reg",
+   "top": "own_l1_fv",
+   "parameters": {
+    "PRM": 1,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. BOTH INTERFACES REGISTERED, bound 12. 1r1w",
+   "expect": "PASS",
+   "result_class": "COUNTEREXAMPLE",
+   "as_planned": false,
+   "seconds": 1.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "7f99a2bd83a8f88c",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "a5c29b41cdd263fa",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:87.7-87.61 ($own_l1_fv.sv:87$assert$7959)",
+   "failed_in_step": 5
+  },
+  {
+   "name": "reg_own_l1_pr_rc_l1_reset_bound_12",
+   "row": "FR12",
+   "group": "reg",
+   "top": "own_l1_fv",
+   "parameters": {
+    "RESETS": 1,
+    "PRM": 1,
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. BOTH INTERFACES REGISTERED, bound 12. l1_reset",
+   "expect": "PASS",
+   "result_class": "COUNTEREXAMPLE",
+   "as_planned": false,
+   "seconds": 1.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "7f99a2bd83a8f88c",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "a5c29b41cdd263fa",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:87.7-87.61 ($own_l1_fv.sv:87$assert$8312)",
+   "failed_in_step": 5
+  }
+ ]
+}

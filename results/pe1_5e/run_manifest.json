@@ -4,7 +4,7 @@
  "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64; the software and the external service model are simulation only; the agent is RTL",
  "recorded": "before the first run of each list",
  "cap": "150 RTL workload runs at 64 x 64",
- "runs": 106,
+ "runs": 115,
  "capacity": "512 KiB",
  "arena_plan": {
   "operand_arenas": 6,
@@ -19,9 +19,10 @@
  },
  "notes": {
   "XE1": "single-port (1RW) banks, where the L1's bank arbiter decides between the ports' channels; with 1R1W banks reads and writes of the two ports rarely meet",
-  "XE3": "external request latency 64 cycles: with latency 0 an external request is outstanding for a few cycles and a credit limit of 2 or 4 never binds"
+  "XE3": "external request latency 64 cycles: with latency 0 an external request is outstanding for a few cycles and a credit limit of 2 or 4 never binds",
+  "XE3B": "ADDITIONAL experiment, 9 runs, recorded after XE3 ran and before its own runs: 3 credits with 4 in flight per direction, the smallest point at which the three credit modes differ (in XE3, 4 credits never bind behind 2 in flight per direction, and at 2 credits FIXED and the RESERVE are the same split)"
  },
- "sources_git_head": "d15e203",
+ "sources_git_head": "3253fa7",
  "lists": {
   "XE5": [
    {
@@ -2270,6 +2271,215 @@
      "SYSA": 1,
      "SACR": 4,
      "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   }
+  ],
+  "XE3B": [
+   {
+    "id": "XE3B__symmetric__fixed__3",
+    "list": "XE3B",
+    "base": "kx64_stream",
+    "config": "fixed, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode fixed, 3 credits, 4 in flight per direction, symmetric traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 0,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3B__IN-heavy__fixed__3",
+    "list": "XE3B",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "fixed, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode fixed, 3 credits, 4 in flight per direction, IN-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 0,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3B__OUT-heavy__fixed__3",
+    "list": "XE3B",
+    "base": "kx64_result_heavy",
+    "config": "fixed, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode fixed, 3 credits, 4 in flight per direction, OUT-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 0,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3B__symmetric__shared__3",
+    "list": "XE3B",
+    "base": "kx64_stream",
+    "config": "shared, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared, 3 credits, 4 in flight per direction, symmetric traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3B__IN-heavy__shared__3",
+    "list": "XE3B",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared, 3 credits, 4 in flight per direction, IN-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3B__OUT-heavy__shared__3",
+    "list": "XE3B",
+    "base": "kx64_result_heavy",
+    "config": "shared, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared, 3 credits, 4 in flight per direction, OUT-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3B__symmetric__shared_with_reserve__3",
+    "list": "XE3B",
+    "base": "kx64_stream",
+    "config": "shared_with_reserve, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared_with_reserve, 3 credits, 4 in flight per direction, symmetric traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 2,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3B__IN-heavy__shared_with_reserve__3",
+    "list": "XE3B",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared_with_reserve, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared_with_reserve, 3 credits, 4 in flight per direction, IN-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 2,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3B__OUT-heavy__shared_with_reserve__3",
+    "list": "XE3B",
+    "base": "kx64_result_heavy",
+    "config": "shared_with_reserve, 3 credits, 4 in flight",
+    "what": "ADDITIONAL: credit mode shared_with_reserve, 3 credits, 4 in flight per direction, OUT-heavy traffic; external request latency 64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 3,
+     "SACRM": 2,
+     "SAFW": 4,
+     "SAFR": 4
     },
     "opt": {
      "xlat": 64,

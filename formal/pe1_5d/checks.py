@@ -154,14 +154,14 @@ seeded("engine_b_reads_before_authorization", "engine_b_ordered", "l0_dma_out_b.
 seeded("engine_b_refusal_taken_as_acceptance", "engine_b_ordered", "l0_dma_out_b.v", "wire h_acc = h_fire && !h_ref;", "wire h_acc = h_fire;", "a refused descriptor is executed all the same (FD16)", row="FD16")
 seeded("dma_in_denied_is_a_link_error", "dma_in_own_invariant", "l0_dma_in.v", "assign lk_err = issue && rq_err && !den;", "assign lk_err = issue && rq_err;",
        "a refusal for ownership aborts the link: every outstanding descriptor of both directions ends ABORTED (FD10)", row="FD10")
-seeded("own_path_denied_aborts_the_link", "own_path_1r1w", "own_path_fv.sv", ".lk_err(h_valid && wq_ready && a_wq_err && !den),", ".lk_err(h_valid && wq_ready && a_wq_err),",
+seeded("own_path_denied_aborts_the_link", "own_path_1r1w", "own_path_fv.sv", ".lk_err(h_valid && cw_ready && a_wq_err && !den),", ".lk_err(h_valid && cw_ready && a_wq_err),",
        "the read-out side raises a link error for a refusal for ownership (FD10)", row="FD10", depth=14)
 seeded("own_path_reads_before_authorization", "own_path_1r1w", "l0_dma_out_b.v", "wire start = rfree && (av || (BYP != 0 && h_acc));", "wire start = rfree && (av || (qc != 0 && !av));",
        "source release before authorization, in the composition (FD15)", row="FD15", depth=14)
 seeded("own_path_refusal_taken_as_acceptance", "own_path_1r1w", "l0_dma_out_b.v", "wire h_acc = h_fire && !h_ref;", "wire h_acc = h_fire;", "a descriptor the L1 refused is read out and its source released, in the composition (FD15, FD16)", row="FD15,FD16", depth=14)
 seeded("own_path_denial_for_the_oldest", "own_path_1r1w", "l0_dma_out_guard_b.v", "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin", "if (xe == 0 && n_tot != n_fin && x_valid) begin",
        "DENIED after a committed effect: the outcome DENIED is given to the oldest live descriptor, which is authorized and writing (FD16)", row="FD16", depth=16)
-seeded("own_path_write_permission_ignored", "own_path_1r1w", "l1_front.v", "assign i_wq_valid[gp] = wq_valid[gp] && (w_leg || wr_ok[gp]);", "assign i_wq_valid[gp] = wq_valid[gp];",
+seeded("own_path_write_permission_ignored", "own_path_1r1w", "l1_front.v", "assign i_wq_valid[gp] = wq_valid[gp] && w_go && ((PR != 0) ? wr_ok[gp] : (w_leg || wr_ok[gp]));", "assign i_wq_valid[gp] = wq_valid[gp] && w_go;",
        "the front passes a write request the table does not permit (the descriptor is reported DENIED and written all the same)", row="FD1,FD16", depth=14)
 
 # ---------------------------------------------------------------- the region table composed with the L1 (FD1, FD2, FD3, FD7, FD12, FD14 at the banks)
@@ -177,7 +177,7 @@ seeded("own_l1_read_state_term_dropped", "own_l1_1r1w", "l1_own.v", "!r_own ? 4'
        "permission escalation at the banks: a reader's request for a WRITING region is accepted and its bank read happens before the seal (FD2, FD7)", row="FD2,FD7", depth=16)
 seeded("own_l1_free_at_release", "own_l1_1r1w", "l1_own.v", "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;", "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
        "old-generation commit after reuse, at the banks: the entry is FREE at RELEASE, the range is acquired again for another writer, and the old writer's outstanding request commits into it (FD12, FD14)", row="FD12,FD14", depth=18)
-seeded("own_l1_refused_request_reaches_the_channel", "own_l1_1r1w", "l1_front.v", "assign i_rq_valid[gp] = rq_valid[gp] && (r_leg || rd_ok[gp]);", "assign i_rq_valid[gp] = rq_valid[gp];",
+seeded("own_l1_refused_request_reaches_the_channel", "own_l1_1r1w", "l1_front.v", "assign i_rq_valid[gp] = rq_valid[gp] && r_go && ((PR != 0) ? rd_ok[gp] : (r_leg || rd_ok[gp])); assign", "assign i_rq_valid[gp] = rq_valid[gp] && r_go; assign",
        "a read request the table refuses still reaches the channel: it is reported refused and served (FD2: a refusal must cause no bank access)", row="FD2", depth=16)
 seeded("own_l1_read_end_at_acceptance", "own_l1_1r1w", "l1_front.v", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !fl_done[gp];",
        "a read request is counted as ended one cycle after its acceptance instead of when its last word is taken: the region retires and is reused under an outstanding read (FD4, FD14)", row="FD4,FD14", depth=18)
@@ -249,3 +249,9 @@ seeded("agent_external_request_before_authorization", AT, "sys_agent.v", "  wire
        "an external request is issued for a refill that is only queued: an external effect before authorization", row="FE6")
 seeded("agent_refusal_without_response", AT, "sys_agent.v", "    if (w_fire && wq_err) begin hw_v <= 1'b1;", "    if (w_fire && wq_err && wq_code[3]) begin hw_v <= 1'b1;", "a refill refused with a code of docs/39 gets no response: an operation is lost (FE6)", row="FE6")
 seeded("agent_response_twice", AT, "sys_agent.v", "      if (s_hw) hw_v <= 1'b0;", "      if (s_hw && !r_pop) hw_v <= 1'b0;", "a refusal is answered twice when a response is taken in the same cycle (FE6)", row="FE6")
+
+for n, exp in ((7, "FAIL"), (8, "PASS")):
+    C(f"agent_progress_within_{n}", "FE6", "agent", "sys_agent", AGT, dict(AG, OPQ=2, RSQ=2), 30, 0,
+      ("BOUNDED, 30 cycles from reset, " if exp == "PASS" else "EXPECTED COUNTEREXAMPLE (the bound is tight): ") + f"bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most {n} "
+      "consecutive cycles pass without a response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. "
+      "NOT a liveness proof and not a statement about the composed system", rtl_defines=["FORMAL_AGT", f"FORMAL_AGT_PROG={n}"], defines=["FORMAL"], expect=exp, cover=30)

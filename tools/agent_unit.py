@@ -56,7 +56,7 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
     ops = {}                                   # tag -> record of an accepted operation
     order = {0: [], 1: [], 2: []}              # per class: tags in the order given; l1[cls]: next index to reach the L1; rs[cls]: next index to be answered
     l1i = {0: 0, 1: 0, 2: 0}
-    pend = None; free_tags = list(range(256)); rng.shuffle(free_tags)
+    pend = None; free_tags = list(range(256)); rng.shuffle(free_tags); retry = []
     rdq, wrq = [], []                          # L1 port: accepted reads (tag, words, given); accepted writes (tag, words, taken)
     acks = []                                  # writes whose words are all taken: [tag, cycles until the acknowledgment]
     xin, xout = [], []                         # external: accepted requests per direction (tag, words, moved)
@@ -71,6 +71,8 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
             d = dict(rst_n=1, p_epoch=1)
             held0 = sum(1 for q in xin + xout if q[2] < q[1])      # external requests outstanding at the start of the cycle: what the agent's credit registers show in it
             # ---- software
+            if pend is None and retry and free_tags and not quiet and rng.random() < 0.3:      # SOFTWARE RETRY (docs/60 RF-2): a denied or refused data operation is given again, as a new operation with a new tag
+                pend = dict(retry.pop(0), tag=free_tags.pop()); cnt("software_retries")
             if pend is None and not quiet and rng.random() < 0.5 and free_tags:
                 k = rng.choices([0, 1, 2, 3, 4, 5, 6, 7], [30, 30, 5, 5, 5, 5, 1, 2])[0]
                 pend = dict(kind=k, addr=rng.randrange(1 << 16), words=rng.randint(1, 9), tok=rng.randrange(1 << TKW), tag=free_tags.pop(), lo=rng.randrange(1 << AW1), hi=rng.randrange(1 << AW1), wr=rng.randrange(2), rdm=rng.randrange(4))
@@ -230,6 +232,10 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
                 if (o["r_status"], o["r_code"]) != tuple(r["exp"][:2]) and not (r["exp"][0] == OK and r["cls"] == 2 and o["r_status"] == OK) or (len(r["exp"]) == 4 and (o["r_state"], o["r_gen"]) != tuple(r["exp"][2:])):
                     return fail(c, f"response {o['r_status']} code {o['r_code']} for tag {o['r_tag']}, expected {r['exp']} (P2)")
                 cls = r["cls"]; cnt(f"response_{('OK', 'ABORTED', 'REFUSED', 'DENIED')[o['r_status']]}")
+                if r.get("again"):
+                    cnt(f"retried_operation_ends_{('OK', 'ABORTED', 'REFUSED', 'DENIED')[o['r_status']]}")
+                if cls < 2 and o["r_status"] >= 2 and len(retry) < 4 and r.get("again", 0) < 3:
+                    retry.append({k: r[k] for k in ("kind", "addr", "words", "tok", "lo", "hi", "wr", "rdm")} | dict(again=r.get("again", 0) + 1))
                 del ops[o["r_tag"]]; free_tags.insert(0, o["r_tag"]); n_resp += 1
         left = [r for r in ops.values()]
         if left or pend:
