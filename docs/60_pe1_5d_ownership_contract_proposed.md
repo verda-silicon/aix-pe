@@ -1,4 +1,4 @@
-# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 4 (revision 3 approved in docs/65; revision 4 by the owner's decisions of docs/69: section 18)
+# 60. PE-1.5d: memory-region ownership contract, version 1, REVISION 5 (section 19: the registered request boundary, docs/76; revision 3 approved in docs/65; revision 4 by the owner's decisions of docs/69: section 18)
 
 > Status: **APPROVED.** The architecture owner approved the contract at the contract-delta review (docs/65) on the condition that the final
 > amendments of that review are recorded consistently here and in the machine-readable form `spec/pe1_5/ownership_contract_v1_proposed.yaml`
@@ -284,6 +284,26 @@ says.** What is registered is prepared earlier or reported later; nothing is dec
 | RC-7 conservation | operations accepted = responses delivered + operations cancelled by RC-3. No operation is linearized twice or without having been accepted |
 
 The seal by completion of the read-out guard (CT-5) is a control operation of port 0 and follows RC-1 to RC-7 when `OWNRC = 1`: the descriptor's outcome is delivered after the response.
+
+## 19. Revision 5 (docs/76): the registered request boundary (parameter `OWNRB`; 0: unchanged). Recorded BEFORE its RTL
+
+The complete request-to-decision-to-commit boundary of a port, registered: the port guard's checks (docs/39) and the table's permission check are both
+evaluated from a REGISTERED copy of the request. Experimental, behind a parameter that defaults to 0; with 0 every clause of revisions 3 and 4 is unchanged.
+`OWNRB = 1` is not combined with `OWNPR = 1` (the registered verdict of 18.2 is then superfluous: see RB-3).
+
+| clause | statement |
+|---|---|
+| RB-1 pipeline boundary | per port and direction ONE request register (the slot) between the client and the port's guard. In every cycle it takes the request the client presents: `slot_valid(t+1) = valid(t) and not handshake(t)`; `slot(t+1) = {byte address, length, token}(t)`. Nothing else is stored: no verdict, no permission, no count |
+| RB-2 transaction metadata | registered: byte address, length in words, token (entry, generation). NOT registered, taken from the client in the commit cycle as before: the write identifier and epoch (they are not operands of a range or permission check). The request is identified by its content: there is no tag |
+| RB-3 decision and commit in ONE cycle | a request can be answered (accepted or refused: the handshake, `ready` with `err` and code as in docs/39 and section 12) only in a cycle in which the slot is valid and equal to the request the client presents in that cycle. In that cycle the guard's checks and the table's check are evaluated from the slot against the state at the START OF THAT CYCLE, and that cycle is the commit: the authorization boundary DA-1 is unchanged. **No permission is carried from one cycle to another, so there is nothing that can go stale**: an ownership-state change (RELEASE, SEAL, a manager's flush or reset, retirement, reuse, a generation change) in any earlier cycle, the one before the commit included, is seen by the decision |
+| RB-4 when a previously evaluated permission remains valid | never: none is kept. What is kept is the REQUEST, and it is used only while the client still presents the identical request (RB-3). A client that changes or withdraws its request before the handshake loses nothing and commits nothing: the slot follows it one cycle later |
+| RB-5 latency and throughput | a request is answered at the earliest ONE cycle after it is first presented. After a handshake the slot is empty for one cycle: back-to-back requests of one port and direction, identical or not, are answered at most every SECOND cycle. Words, acknowledgments and the control channel are not delayed |
+| RB-6 SEAL ordering (with `OWNRC = 1`) | unchanged from RC-4: a write whose slot names the entry of a SEAL in that SEAL's linearization cycle is held for that cycle (`ready` low) and is decided in the next, where it is refused STATE. A write that committed in an earlier cycle is outstanding and makes the SEAL BUSY (CT-3). With `OWNRC = 0`: CT-3 as in revision 3, on the slot |
+| RB-7 backpressure | `ready` to the client is the guard's ready AND the condition of RB-3 (AND not held, RB-6). While the guard is not ready (its queue full, the port not open, a flush in progress) the request waits in front of the boundary, with the client, as before: the slot is not a queue place |
+| RB-8 denial and retry | a refusal is a handshake with `err`: the request is finished, enters no queue, takes no slot of the channel, causes no bank access and no count (RF-1). A retry is a new request (RF-2) and passes the boundary again: one cycle |
+| RB-9 reset and flush | the slot has no meaning of its own: after a reset of the L1, a flush of the port or its reopening, a stale slot content can only be used if the client presents the identical request, and then the decision is made on the state of that cycle (RB-3). The slot is cleared by reset; it need not be cleared by a flush |
+| RB-10 exactly one commit, in order | the handshake seen by the client and the handshake seen by the guard and the table are the same event in the same cycle, with the same address, length and token. So: no duplicate commit, no lost request, and the order of a port's requests per direction is the client's (one slot per port and direction) |
+| RB-11 new dependency | `ready` to the client depends combinationally on the client's request (the equality of RB-3), as with `OWNPR` (RP-5): a client must not make its `valid` depend combinationally on that `ready` |
 
 ## 17. Changes against revision 2 (`cf856b3`), by the owner's contract-delta approval (docs/65)
 

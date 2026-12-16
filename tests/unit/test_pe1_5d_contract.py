@@ -23,7 +23,7 @@ def ctl(m, p, *a):
 
 
 def test_the_checker_agrees_with_the_machine_readable_contract():
-    assert SPEC["revision"] == 4 and SPEC["status"].startswith("approved")
+    assert SPEC["revision"] == 5 and SPEC["status"].startswith("approved")
     assert set(SPEC["states"]) == {O.FREE, O.WRITING, O.SEALED, O.RETIRING}
     codes = {v["name"]: k for k, v in SPEC["refusal_codes"].items()}
     assert codes == dict(OWNER=O.OWNER, STATE=O.STATE, TOKEN=O.TOKEN, BOUNDS=O.BOUNDS, OVERLAP=O.OVERLAP, BUSY=O.BUSY, INUSE=O.INUSE, CONFIG=O.CONFIG)
