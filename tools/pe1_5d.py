@@ -49,7 +49,7 @@ def off(jobs):
                 n_same += 1
         out["sets"][s] = dict(listed=len(L), run=n_run, identical_records=n_same)
     out["differences"] = bad
-    os.makedirs(RES1, exist_ok=True); json.dump(out, open(os.path.join(RES1, "off.json"), "w"), indent=1)      # results/pe1_5d/off.json is the closed record of stage d
+    od = os.environ.get("PE_OFF_OUT", RES1); os.makedirs(od, exist_ok=True); json.dump(out, open(os.path.join(od, "off.json"), "w"), indent=1)      # results/pe1_5d/off.json is the closed record of stage d
     print({k: v for k, v in out["sets"].items()}, "differences:", len(bad))
     for b in bad[:5]:
         print("  ", b)

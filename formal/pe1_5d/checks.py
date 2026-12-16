@@ -255,3 +255,16 @@ for n, exp in ((7, "FAIL"), (8, "PASS")):
       ("BOUNDED, 30 cycles from reset, " if exp == "PASS" else "EXPECTED COUNTEREXAMPLE (the bound is tight): ") + f"bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most {n} "
       "consecutive cycles pass without a response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. "
       "NOT a liveness proof and not a statement about the composed system", rtl_defines=["FORMAL_AGT", f"FORMAL_AGT_PROG={n}"], defines=["FORMAL"], expect=exp, cover=30)
+
+# ---- FE1: the control arbiter's waiting bound (rtl/l1/l1_own.v, FORMAL_OWN_CTLW), with every property of the table on the file of stage e (the hint output added)
+for tag, par in (("p2", dict()), ("p2_registered", dict(RC=1)), ("p3_registered", dict(NP=3, GW=1, RC=1)), ("p4_registered", dict(NP=4, GW=1, RC=1))):
+    n = par.get("NP", 2)
+    C(f"ctl_wait_{tag}", "FE1", "ctl", "own_ind", OWN, par, 12, 1, f"INDUCTIVE. rtl/l1/l1_own.v alone, every input free, {n} ports, control operations {'registered' if par.get('RC') else 'combinational'}: a port that offers a control "
+      f"operation and is open is accepted after at most {n - 1} cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency "
+      "hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e", rtl_defines=["FORMAL_OWN", "FORMAL_OWN_CTLW"], cover=26)
+seeded("ctl_pointer_not_advanced", "ctl_wait_p3_registered", "l1_own.v", "    if (gv) rr <= (gq == NP - 1) ? {PW{1'b0}} : gq + 1'b1;", "", "the control arbiter's pointer never moves: a fixed order, in which the last port waits without bound", row="FE1")
+# ---- FE5: hints cannot break safety. The bounded composition of the table with the two-port L1 on single-port banks with the level arbiter (R4) and the levels FREE in every cycle
+for tag, par in (("registered_control", dict(RCM=1)), ("combinational", dict())):
+    C(f"hint_free_levels_1rw_{tag}_bound_12", "FE5", "hint", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, TP=0, RLAT=2, POL=4, PRIF=1), 12, 0,
+      OWNL1 + f"STAGE E: single-port banks, read latency 2, the level arbiter R4 with the arbitration levels of every channel FREE IN EVERY CYCLE (any hint, right or wrong, is one such sequence); control operations {tag.replace('_', ' ')}. "
+      "Bound 12", probes=[("p_lqa", "u_l1.lq_addr")], cover=16)

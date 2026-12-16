@@ -5,7 +5,7 @@
 # and workload hashes) is generated from this file and committed BEFORE the stage runs, as in the PE-1.4 closure (results/pe1_4_closure/e_manifest.json).
 # A change of this file after approval is a change of scope and goes to the owner.
 manifest: pe1_5_experiments
-version: 6
+version: 7
 status: approved with amendments (docs/54, docs/56, docs/63, docs/65); stages a, b, c executed and decided; the ownership contract approved (docs/60 revision 3); stage d RTL authorized (docs/65) and in execution; stages e and f not authorized; the stage-f scope of version 3 approved in principle, its execution not
 history: "version 6 (docs/69 section 9; recorded BEFORE stage e runs): the concrete stage-e lists, configurations, caps, formal budget (24 h; 3,600 s per check) and acceptance traceability are docs/72; run lists in results/pe1_5e/run_manifest.json before their runs. version 5 (docs/69; recorded BEFORE execution): stage d1, the interface refinement PE-1.5d.1 (XR1 to XR5, rows FR1 to FR13, budgets: docs/70); the stage-e list is recorded separately before stage e runs. version 4 (stage d, labelled additions recorded BEFORE their runs; within the approved budgets of docs/61 section 4 and docs/65 section 9): XD6, the list of arena plans on the RTL with the mechanisms off and on (96 runs at 64 x 64 of the 100 approved; results/pe1_5d/run_manifest.json); XD1 run at ports 1, 2, 4 and regions 2, 4, 8, 16 with 20 seeds (the factor `tokens` of version 3 is the generation, exercised in every run and not a separate level); XD3 run on the RTL runs of DV and H2 of stage b (1,180 runs) in the place of CAL: the same closed-path hardware points, more workloads; the formal checks of the stage are formal/pe1_5d/checks.py. version 3 (docs/63): XD00 (arena feasibility, model only, executed: docs/64), XF9, XF10, XF11 and the stage-e priorities added as approved FUTURE experiments with proposed budgets; stage-d verification extended by FD12 to FD21 (docs/61); nothing removed, no historical result changed. Version 2 at 3c01dcb. Version 1 at 27e7407. Version 2 (docs/56 section 7): XB0 extended, XB9, XC0, XC5, XD0 and XF8 added; nothing removed; the mandatory RTL scope is not widened"
 basis:
@@ -240,6 +240,7 @@ stages:
         what: "the resource-dependency graph with ownership and the system port"
         output: "every cycle of the graph with the rule that breaks it, or reported as unbroken; no global deadlock-freedom claim"
     cap: "RTL runs: at most 600 on the reduced scale and 150 at 64 x 64"
+    additional_version_7: "XE3B, 9 runs at 64 x 64 (3 credit modes x 3 traffic shapes; 3 credits, 4 in flight per direction): ADDITIONAL, recorded in results/pe1_5e/run_manifest.json with its reason after XE3 ran and before its own runs (in XE3 4 credits never bind behind 2 in flight, and at 2 credits FIXED and the RESERVE are the same split). 115 of the cap of 150"
     concrete_plan_version_6: "docs/72: XE5 48 runs, XE1 40 runs, XE3 / XE4 18 runs (106 of 150 at 64 x 64; no reduced-scale set exists); formal: 24 h, FE1, FE4, FE5, FE6 and bounded progress scenarios; synthesis at most 12 jobs"
   f:
     name: integrated verification and architecture design-space exploration

@@ -77,6 +77,28 @@ def jobs_d1():
     return J
 
 
+AG_IN = dict(software=("o_valid", "o_kind", "o_addr", "o_words", "o_tok", "o_tag", "o_lo", "o_hi", "o_wr", "o_rdm", "r_ready"),
+             l1=("rq_ready", "rq_err", "rq_code", "ig_count", "ig_data", "wq_ready", "wq_err", "wq_code", "eg_take", "k_valid", "rc_ready", "rc_rvalid", "rc_err", "rc_code", "rc_state", "rc_gout", "cfg_ok", "cfg_err", "fl_done", "p_open", "p_epoch"),
+             external=("x_ready", "xi_count", "xi_data", "xo_take"))
+AG_OUT = dict(software=("o_ready", "r_valid", "r_tag", "r_status", "r_code", "r_state", "r_gen"),
+              l1=("rq_valid", "rq_addr", "rq_words", "rq_tok", "ig_take", "wq_valid", "wq_addr", "wq_words", "wq_tok", "wq_id", "wq_epoch", "eg_count", "eg_data", "rc_valid", "rc_op", "rc_ent", "rc_lo", "rc_hi", "rc_wr", "rc_rdm", "rc_gen", "cfg_valid", "cfg_wlo", "cfg_whi", "cfg_manage", "fl_req"),
+              external=("x_valid", "x_dir", "x_words", "x_tag", "x_flush", "xi_take", "xo_count", "xo_data"))
+
+
+def jobs_e():
+    """PE-1.5 stage e (docs/72 section 6; at most 12 jobs): the system-side agent in its credit modes and sizes; the urgency hint logic of the table"""
+    J = []; c = GP.generics(GP.load(os.path.join(ROOT, "config", "pe14c_candidate.yaml")))
+    ag = dict(WB=c["L0WB"], NI=c.get("INGNI", 4), NO=c.get("DONO", 4), OPQ=4, RSQ=4, FW=2, FR=2, CR=4, CRM=1, TKW=7, RW=3, GW=4, AW1=16, PW=1, NP=2, TGW=8)
+    for name, par, what in (("agent_shared", dict(), "4 credits shared, 2 in flight per direction, queues of 4"), ("agent_fixed", dict(CRM=0), "the same, FIXED credits"), ("agent_reserve", dict(CRM=2), "the same, SHARED WITH A RESERVE"),
+                            ("agent_fw4", dict(FW=4, FR=4, CR=8), "8 credits shared, 4 in flight per direction"), ("agent_q8", dict(OPQ=8, RSQ=8), "queues of 8"), ("agent_q2", dict(OPQ=2, RSQ=2), "queues of 2")):
+        J.append(dict(name=name, group="agent", top="sys_agent", sources=["rtl/sys/sys_agent.v"], params=dict(ag, **par), what="system-side agent: " + what, starts=AG_IN, ends=AG_OUT))
+    for r in (8, 16):
+        J.append(dict(name=f"table_r{r}_p2_rc", group="table", top="l1_own", sources=["rtl/l1/l1_own.v"], params=dict(NP=2, R=r, GW=4, AW=15, CAPW=32768, RQ=6, WQ=4, XW=33, PR=0, RC=1), what=f"the region table with the urgency hint output, {r} entries, 2 ports, registered control (the hint: registers -> o_urg)"))
+    J.append(dict(name="port_r8_rc", group="port", top="l1_port_own", sources=["synth/tops/l1_port_own.v"] + L1F, params=dict(PORT, CFGV=1, OWN=1, R=8, GW=4, PR=0, RC=1), what="acceptance logic of two ports, 8 entries, the provisional configuration, on the files of stage e (hint output left open)"))
+    assert len(J) <= 12
+    return J
+
+
 def one(job, timeout=3000):
     tmp = tempfile.mkdtemp(); t0 = time.time()
     paths = SR._prepared(job, tmp)
@@ -125,7 +147,9 @@ def one(job, timeout=3000):
     ports = mod["ports"]
     pb = lambda names: {b for n in names if n in ports for b in ports[n]["bits"] if isinstance(b, int)}
     starts = dict(request=pb(RQ_IN), control=pb(RC_IN), registers=regq)
-    ends = dict(request_answer=pb(RQ_OUT), control_answer=pb(RC_OUT), client_ready=pb(RDY_OUT), registers=regd)
+    ends = dict(request_answer=pb(RQ_OUT), control_answer=pb(RC_OUT), client_ready=pb(RDY_OUT), hint=pb(("o_urg",)), registers=regd)
+    if "starts" in job:      # a block with its own path groups (the agent)
+        starts = dict({k: pb(v) for k, v in job["starts"].items()}, registers=regq); ends = dict({k: pb(v) for k, v in job["ends"].items()}, registers=regd)
     paths_ = {}
     for sn, sb in starts.items():
         if not sb:
@@ -149,7 +173,8 @@ def main():
     a = sys.argv[1:]
     only = a[a.index("--only") + 1] if "--only" in a else None
     d1 = "--d1" in a      # the refinement's list -> results/pe1_5d1/synthesis.json
-    J = [j for j in (jobs_d1() if d1 else jobs()) if not only or j["name"].startswith(only)]
+    se = "--e" in a       # stage e -> results/pe1_5e/synthesis.json
+    J = [j for j in (jobs_e() if se else jobs_d1() if d1 else jobs()) if not only or j["name"].startswith(only)]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(one, J))
@@ -158,9 +183,9 @@ def main():
         print(f"{r['name']:18s} ff {r.get('flip_flops')}  logic {r.get('logic_nand2_equivalents', r.get('two_input_functions'))}  depth {r.get('depth_nand2_levels', r.get('depth_two_input_levels'))}  {r.get('depth_by_path') or r.get('error')}")
     if not only:
         ver = subprocess.run(["yosys", "-V"], capture_output=True, text=True).stdout.strip()
-        assert d1, "results/pe1_5d/synthesis.json is the closed record of stage d (review stop 3): run with --d1"
-        os.makedirs(os.path.join(ROOT, "results", "pe1_5d1"), exist_ok=True)
-        json.dump(dict(evidence=("SYNTHESIZED: depth-optimal mapping into 2-input lookup tables (yosys synth; abc -lut 2): levels of two-input functions; structural, not timing" if DEPTH_FLOW else "SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires"), tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", "pe1_5d1", "synthesis_depth.json" if DEPTH_FLOW else "synthesis.json"), "w"), indent=1)
+        assert d1 or (se and DEPTH_FLOW), "results/pe1_5d/synthesis.json is the closed record of stage d (review stop 3): run with --d1, or --e --depth"
+        od = "pe1_5e" if se else "pe1_5d1"; os.makedirs(os.path.join(ROOT, "results", od), exist_ok=True)
+        json.dump(dict(evidence=("SYNTHESIZED: depth-optimal mapping into 2-input lookup tables (yosys synth; abc -lut 2): levels of two-input functions; structural, not timing" if DEPTH_FLOW else "SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires"), tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", od, "synthesis.json" if se else "synthesis_depth.json" if DEPTH_FLOW else "synthesis.json"), "w"), indent=1)
     return 0 if all("error" not in r for r in rows) else 1
 
 

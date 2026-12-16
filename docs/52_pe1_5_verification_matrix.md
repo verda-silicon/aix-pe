@@ -235,3 +235,10 @@ The rows FD1 to FD21 and VD1 to VD3 of this matrix are a plan. Their results, by
 TIMEOUT, NOT ESTABLISHED), every check with its configuration and its seconds, the two expected counterexamples of FD5 and every seeded bug: docs/67 sections 2 to 6.
 The mapping of rows to check groups and the limits of each kind of evidence: docs/68 section 1. No inductive composition is claimed: the modules are inductive each
 alone, every composition is bounded.
+
+## 12. Refinement PE-1.5d.1 and stage e: where the results are (review stop 4)
+
+Rows FR1 to FR13 (docs/70): docs/71 section 4, records in `results/pe1_5d1/`. Rows FE1, FE4, FE5, FE6 and the bounded progress check (docs/72): docs/74 section 6,
+records in `results/pe1_5e/formal/`; FE2 and FE3 (the bank arbiters' bounds) are the proofs of PE-1.4 on files unchanged since the tag `pe1_4-closure`, cited and
+not run again (docs/74 section 3). VE1 (fairness): docs/74 sections 2 and 3; VE2 (dependencies): docs/73 section 2. The classes are never merged; every
+composition is bounded; the three checks that timed out in stage d remain NOT ESTABLISHED and were not run.

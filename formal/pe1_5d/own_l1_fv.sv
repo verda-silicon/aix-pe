@@ -14,13 +14,13 @@
 //   B4  NO REUSE UNDER AN OLD REQUEST (OI-6, FD14): an entry is acquired again only when it is FREE; with B1 and B2: after a range is acquired again, no bank access
 //       of a port that the NEW generation does not name can touch it
 //   B5  the count of outstanding read requests in the front never overflows (the bound RQF of rtl/l1/l1_front.v)
-module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, parameter PRM = 0, parameter RCM = 0) (input wire clk);
+module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, parameter PRM = 0, parameter RCM = 0, parameter POL = 1, parameter PRIF = 0) (input wire clk);
   localparam NP = 2, NB = 2, DEPTH = 2, AW = 2, CAPW = 4, WB = 1, NI = 1, NO = 1, NLR = 1, NLW = 1, RQ = 1, WQ = 2, RB = 2, WF = 2, IW = 1, OW = 1, TGW = 1, FPW = 1, MKW = 1, LBW = 1;
   localparam R = 2, GW = 2, RW = 1, PW = 1, TKW = RW + GW;
   (* anyseq *) reg rst_any; (* anyseq *) reg [NP-1:0] cfg_valid, cfg_manage, fl_req, rq_valid, wq_valid, rc_valid; (* anyseq *) reg [NP*(AW+1)-1:0] cfg_wlo, cfg_whi, rc_lo, rc_hi;
   (* anyseq *) reg [NP*32-1:0] rq_addr, wq_addr; (* anyseq *) reg [NP*16-1:0] rq_words, wq_words; (* anyseq *) reg [NP*TKW-1:0] rq_tok, wq_tok; (* anyseq *) reg [NP*8-1:0] wq_id; (* anyseq *) reg [NP*2-1:0] wq_epoch, rc_op;
   (* anyseq *) reg [NP*IW-1:0] ig_take; (* anyseq *) reg [NP*OW-1:0] eg_count; (* anyseq *) reg [NP*NO*8-1:0] eg_data; (* anyseq *) reg [NP*RW-1:0] rc_ent; (* anyseq *) reg [NP*PW-1:0] rc_wr; (* anyseq *) reg [NP*NP-1:0] rc_rdm; (* anyseq *) reg [NP*GW-1:0] rc_gen;
-  (* anyconst *) reg [AW-1:0] fa; (* anyconst *) reg [NP*4-1:0] cfg_pri;
+  (* anyconst *) reg [AW-1:0] fa; (* anyconst *) reg [NP*4-1:0] cfg_pri; (* anyseq *) reg [NP*4-1:0] cfg_pri_s;      // PRIF (stage e, FE5): the arbitration levels FREE IN EVERY CYCLE, which covers every hint
   reg f_init = 1'b1; always @(posedge clk) f_init <= 1'b0;
   wire rst_n = !f_init && !(RESETS != 0 && rst_any);
   wire [NP-1:0] c_rq_ready, c_wq_ready, rc_rvalid; reg [NP-1:0] f_a1, f_a2; reg [NP*2-1:0] f_o1, f_o2; reg [NP*RW-1:0] f_e1, f_e2; reg [NP*(AW+1)-1:0] f_l1, f_l2, f_h1, f_h2; reg [NP*PW-1:0] f_w1, f_w2; reg [NP*NP-1:0] f_r1, f_r2;
@@ -36,9 +36,9 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, p
     .o_open(o_open), .fl_done(fl_done), .k_valid(k_valid), .ig_count(ig_count), .ig_take(ig_take),
     .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen), .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout),
     .o_state(o_state), .o_gen(o_gen), .o_used(o_used), .st_ovf(st_ovf));
-  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(1), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(1), .BND(4), .CV(2)) u_l1 (.clk(clk), .rst_n(rst_n),
+  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(1), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(POL), .BND(4), .CV(2)) u_l1 (.clk(clk), .rst_n(rst_n),
     .fl_req(f_fl_req), .fl_done(fl_done), .p_epoch(p_epoch), .cfg_wlo(f_wlo), .cfg_whi(f_whi), .rq_err(g_rq_err), .rq_code(g_rq_code), .wq_err(g_wq_err), .wq_code(g_wq_code), .o_open(o_open),
-    .cfg_iw({NP{1'b1}}), .cfg_ew({NP{1'b1}}), .cfg_rmax({NP{8'd1}}), .cfg_wmax({NP{8'd2}}), .cfg_pri(cfg_pri), .rq_valid(f_rq_valid), .rq_ready(rq_ready), .rq_addr(rq_addr), .rq_words(rq_words), .rq_last({NP{1'b0}}),
+    .cfg_iw({NP{1'b1}}), .cfg_ew({NP{1'b1}}), .cfg_rmax({NP{8'd1}}), .cfg_wmax({NP{8'd2}}), .cfg_pri(PRIF ? cfg_pri_s : cfg_pri), .rq_valid(f_rq_valid), .rq_ready(rq_ready), .rq_addr(rq_addr), .rq_words(rq_words), .rq_last({NP{1'b0}}),
     .ig_count(ig_count), .ig_data(ig_data), .ig_take(ig_take), .wq_valid(f_wq_valid), .wq_ready(wq_ready), .wq_addr(wq_addr), .wq_words(wq_words), .wq_last({NP{1'b0}}), .wq_id(wq_id), .wq_epoch(wq_epoch),
     .eg_count(eg_count), .eg_data(eg_data), .eg_take(eg_take), .k_valid(k_valid), .k_id(k_id), .k_epoch(k_epoch), .st_illegal(st_illegal), .o_rout(o_rout), .o_wout(o_wout), .o_rocc(o_rocc), .o_rinfl(o_rinfl), .o_wfifo(o_wfifo),
     .o_rwwin(o_rwwin), .o_rwarb(o_rwarb), .o_rwlink(o_rwlink), .o_wwarb(o_wwarb), .es_fifo(es_fifo), .es_nohdr(es_nohdr), .ob_rvalid(ob_rvalid), .ob_rgrant(ob_rgrant), .ob_wvalid(ob_wvalid), .ob_wgrant(ob_wgrant), .ob_waddr(ob_waddr),

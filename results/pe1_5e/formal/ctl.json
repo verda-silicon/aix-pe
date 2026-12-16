@@ -1,0 +1,240 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 2,
+ "started": "2026-12-15T18:38:58",
+ "ended": "2026-12-15T18:42:39",
+ "group": "ctl",
+ "whole_group": true,
+ "checks": 4,
+ "as_planned": 4,
+ "rows": [
+  {
+   "name": "ctl_wait_p2",
+   "row": "FE1",
+   "group": "ctl",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN",
+    "FORMAL_OWN_CTLW"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 2 ports, control operations combinational: a port that offers a control operation and is open is accepted after at most 1 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 18.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "114870423565712b"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 16.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.9,
+   "cover_steps": {
+    "l1_own.v:425.5-425.42": 2,
+    "l1_own.v:407.5-407.53": 2,
+    "l1_own.v:404.5-404.91": 2,
+    "l1_own.v:405.18-405.89": 2,
+    "l1_own.v:408.5-408.73": 3,
+    "l1_own.v:406.5-406.73": 3,
+    "l1_own.v:402.5-402.36": 3,
+    "l1_own.v:403.5-403.36": 3,
+    "l1_own.v:409.5-409.86": 3,
+    "l1_own.v:410.5-410.116": 3,
+    "l1_own.v:400.5-400.58": 4,
+    "l1_own.v:411.5-411.48": 5,
+    "l1_own.v:401.5-401.110": 13
+   },
+   "cover_depth": 26,
+   "cover_seconds": 1.1,
+   "covers_reached": 13,
+   "covers_total": 13,
+   "covers_unreached": []
+  },
+  {
+   "name": "ctl_wait_p2_registered",
+   "row": "FE1",
+   "group": "ctl",
+   "top": "own_ind",
+   "parameters": {
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN",
+    "FORMAL_OWN_CTLW"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 2 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 1 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 22.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "114870423565712b"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 19.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.2,
+   "cover_steps": {
+    "l1_own.v:346.7-346.36": 2,
+    "l1_own.v:425.5-425.42": 2,
+    "l1_own.v:407.5-407.53": 3,
+    "l1_own.v:404.5-404.91": 3,
+    "l1_own.v:345.7-345.70": 3,
+    "l1_own.v:347.7-347.81": 4,
+    "l1_own.v:348.7-348.56": 4,
+    "l1_own.v:403.5-403.36": 4,
+    "l1_own.v:406.5-406.73": 4,
+    "l1_own.v:408.5-408.73": 4,
+    "l1_own.v:402.5-402.36": 4,
+    "l1_own.v:409.5-409.86": 4,
+    "l1_own.v:410.5-410.116": 4,
+    "l1_own.v:400.5-400.58": 5,
+    "l1_own.v:411.5-411.48": 6,
+    "l1_own.v:401.5-401.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 1.2,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  },
+  {
+   "name": "ctl_wait_p3_registered",
+   "row": "FE1",
+   "group": "ctl",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN",
+    "FORMAL_OWN_CTLW"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 3 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 2 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 53.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "114870423565712b"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 47.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 3.5,
+   "cover_steps": {
+    "l1_own.v:346.7-346.36": 2,
+    "l1_own.v:425.5-425.42": 3,
+    "l1_own.v:407.5-407.53": 3,
+    "l1_own.v:404.5-404.91": 3,
+    "l1_own.v:345.7-345.70": 3,
+    "l1_own.v:408.5-408.73": 4,
+    "l1_own.v:403.5-403.36": 4,
+    "l1_own.v:406.5-406.73": 4,
+    "l1_own.v:409.5-409.86": 4,
+    "l1_own.v:410.5-410.116": 4,
+    "l1_own.v:402.5-402.36": 4,
+    "l1_own.v:348.7-348.56": 4,
+    "l1_own.v:347.7-347.81": 4,
+    "l1_own.v:400.5-400.58": 5,
+    "l1_own.v:411.5-411.48": 6,
+    "l1_own.v:401.5-401.110": 8
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.1,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  },
+  {
+   "name": "ctl_wait_p4_registered",
+   "row": "FE1",
+   "group": "ctl",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 4,
+    "GW": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN",
+    "FORMAL_OWN_CTLW"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 4 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 3 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 198.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "114870423565712b"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 190.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 4.6,
+   "cover_steps": {
+    "l1_own.v:346.7-346.36": 2,
+    "l1_own.v:404.5-404.91": 3,
+    "l1_own.v:345.7-345.70": 3,
+    "l1_own.v:407.5-407.53": 3,
+    "l1_own.v:348.7-348.56": 4,
+    "l1_own.v:347.7-347.81": 4,
+    "l1_own.v:403.5-403.36": 4,
+    "l1_own.v:408.5-408.73": 4,
+    "l1_own.v:409.5-409.86": 4,
+    "l1_own.v:425.5-425.42": 4,
+    "l1_own.v:410.5-410.116": 4,
+    "l1_own.v:402.5-402.36": 4,
+    "l1_own.v:406.5-406.73": 4,
+    "l1_own.v:400.5-400.58": 5,
+    "l1_own.v:411.5-411.48": 6,
+    "l1_own.v:401.5-401.110": 8
+   },
+   "cover_depth": 26,
+   "cover_seconds": 2.1,
+   "covers_reached": 16,
+   "covers_total": 16,
+   "covers_unreached": []
+  }
+ ]
+}

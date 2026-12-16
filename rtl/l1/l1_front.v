@@ -37,7 +37,8 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   input  wire [NP*PW-1:0] rc_wr, input wire [NP*NP-1:0] rc_rdm, input wire [NP*GW-1:0] rc_gen,
   output wire [NP-1:0] rc_err, output wire [NP*4-1:0] rc_code, output wire [NP*2-1:0] rc_state, output wire [NP*GW-1:0] rc_gout,
   // observation: the table; sticky: more read requests not ended than the counting has places for (cannot happen: the bound is argued at RQF)
-  output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output wire [RW:0] o_used, output reg st_ovf
+  output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output wire [RW:0] o_used, output reg st_ovf,
+  output wire [NP-1:0] o_urg      // PE-1.5 stage e: the table's urgency hint (rtl/l1/l1_own.v); 0 without ownership
 );
   localparam SH = (WB > 1) ? $clog2(WB) : 0;
   wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end, rd_vld, wr_vld, wr_hold; wire [NP*4-1:0] rd_oc, wr_oc;
@@ -102,12 +103,12 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         .rd_ent(rd_ent), .rd_gen(rd_gen), .rd_lo(rd_lo), .rd_hi(rd_hi), .rd_ok(rd_ok), .rd_code(rd_oc), .rd_acc(rd_acc), .rd_end(rd_end),
         .wr_ent(wr_ent), .wr_gen(wr_gen), .wr_lo(wr_lo), .wr_hi(wr_hi), .wr_ok(wr_ok), .wr_code(wr_oc), .wr_acc(wr_acc), .wr_end(k_valid),
         .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen),
-        .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used));
+        .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used), .o_urg(o_urg));
     end else begin : g_notab
       assign rd_ok = {NP{1'b1}}; assign wr_ok = {NP{1'b1}}; assign rd_oc = {(NP*4){1'b0}}; assign wr_oc = {(NP*4){1'b0}};
       assign rd_vld = {NP{1'b1}}; assign wr_vld = {NP{1'b1}}; assign wr_hold = {NP{1'b0}}; assign rc_rvalid = {NP{1'b0}};
       assign rc_ready = {NP{1'b0}}; assign rc_err = {NP{1'b0}}; assign rc_code = {(NP*4){1'b0}}; assign rc_state = {(NP*2){1'b0}}; assign rc_gout = {(NP*GW){1'b0}};
-      assign o_state = {(R*2){1'b0}}; assign o_gen = {(R*GW){1'b0}}; assign o_used = {(RW+1){1'b0}};
+      assign o_state = {(R*2){1'b0}}; assign o_gen = {(R*GW){1'b0}}; assign o_used = {(RW+1){1'b0}}; assign o_urg = {NP{1'b0}};
     end
   endgenerate
   always @* st_ovf = |ovf;

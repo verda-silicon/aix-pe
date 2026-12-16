@@ -261,7 +261,7 @@ module matrix_subsystem_top #(
       wire [L1NP-1:0] a_fl_req, a_fl_done, a_rq_err, a_wq_err; wire [L1NP*2-1:0] a_epoch; wire [L1NP*3-1:0] a_rq_code, a_wq_code;
       // PE-1.5d: between the clients (a_*) and the L1 (f_*: what its guards get; g_*: what they answer) the front rtl/l1/l1_front.v, if configured
       wire [L1NP-1:0] f_rq_valid, f_wq_valid, f_fl_req, g_rq_err, g_wq_err; wire [L1NP*3-1:0] g_rq_code, g_wq_code; wire [L1NP*(L1AWX+1)-1:0] f_wlo, f_whi, f_alo, f_ahi;
-      wire [L1NP-1:0] c_rq_ready, c_wq_ready, a_rc_rvalid;      // the clients' ready (the front's when it is there) and the answers of the control channel
+      wire [L1NP-1:0] c_rq_ready, c_wq_ready, a_rc_rvalid; wire [L1NP-1:0] own_urg; wire [L1NP*4-1:0] l1_pri_e;      // the clients' ready (the front's when it is there) and the answers of the control channel
       wire [L1NP*4-1:0] a_rq_code4, a_wq_code4, a_rc_code; wire [L1NP*OWTK-1:0] a_rq_tok, a_wq_tok; wire [L1NP-1:0] a_rc_valid, a_rc_ready, a_rc_err; wire [L1NP*2-1:0] a_rc_op, a_rc_state;
       wire [L1NP*OWRW-1:0] a_rc_ent; wire [L1NP*(L1AWX+1)-1:0] a_rc_lo, a_rc_hi; wire [L1NP*OWPW-1:0] a_rc_wr; wire [L1NP*L1NP-1:0] a_rc_rdm; wire [L1NP*L1OWNGW-1:0] a_rc_gen, a_rc_gout;
       assign a_rq_tok[0 +: OWTK] = di_rq_tok; assign a_wq_tok[0 +: OWTK] = oh_tok;
@@ -306,11 +306,10 @@ module matrix_subsystem_top #(
           .i_rq_valid(f_rq_valid), .i_rq_ready(a_rq_ready), .i_rq_err(g_rq_err), .i_rq_code(g_rq_code), .i_wq_valid(f_wq_valid), .i_wq_ready(a_wq_ready), .i_wq_err(g_wq_err), .i_wq_code(g_wq_code),
           .o_open(l1_open), .fl_done(a_fl_done), .k_valid(a_k_valid), .ig_count(a_ig_count), .ig_take(a_ig_take),
           .rc_valid(a_rc_valid), .rc_ready(a_rc_ready), .rc_op(a_rc_op), .rc_ent(a_rc_ent), .rc_lo(a_rc_lo), .rc_hi(a_rc_hi), .rc_wr(a_rc_wr), .rc_rdm(a_rc_rdm), .rc_gen(a_rc_gen),
-          .rc_err(a_rc_err), .rc_code(a_rc_code), .rc_state(a_rc_state), .rc_gout(a_rc_gout), .o_state(own_state), .o_gen(own_gen), .o_used(own_used), .st_ovf(own_ovf));
+          .rc_err(a_rc_err), .rc_code(a_rc_code), .rc_state(a_rc_state), .rc_gout(a_rc_gout), .o_state(own_state), .o_gen(own_gen), .o_used(own_used), .st_ovf(own_ovf), .o_urg(own_urg));
         assign a_rq_code = g_rq_code; assign a_wq_code = g_wq_code;
-        assign l1_urg = '0;
       end else begin : g_nofront
-        assign l1_urg = '0;
+        assign own_urg = '0;
         assign f_rq_valid = a_rq_valid; assign f_wq_valid = a_wq_valid; assign f_fl_req = a_fl_req; assign f_wlo = cfg_l1wlo; assign f_whi = cfg_l1whi; assign f_alo = cfg_l1wlo; assign f_ahi = cfg_l1whi;
         assign a_rq_err = g_rq_err; assign a_wq_err = g_wq_err; assign a_rq_code = g_rq_code; assign a_wq_code = g_wq_code;
         assign c_rq_ready = a_rq_ready; assign c_wq_ready = a_wq_ready; assign a_rc_rvalid = '0;
@@ -342,9 +341,22 @@ module matrix_subsystem_top #(
         assign xs_rq_ready = '0; assign xs_ig_count = '0; assign xs_ig_data = '0; assign xs_wq_ready = '0; assign xs_eg_take = '0; assign xs_k_valid = '0; assign xs_k_id = '0; assign xs_k_epoch = '0;
         assign xs_fl_done = '0; assign xs_epoch = '0; assign s_epoch_o = '0; assign xs_rq_err = '0; assign xs_rq_code = '0; assign xs_wq_err = '0; assign xs_wq_code = '0;
       end
+      // PE-1.5 stage e (docs/72 section 3): the urgency hint. L1URG 0: the configured levels. Otherwise the levels of a port's two channels are 0 (first) while its
+      // REGISTERED hint is set and 1 while it is not: 1 the table's hint (retirement-aware), 2 its inverse, 3 pseudo-random bits (2 and 3: wrong on purpose, for
+      // the safety experiments). The hint reaches nothing but the bank arbiters' level inputs.
+      reg [L1NP-1:0] urg_q; reg [15:0] urg_lf;
+      always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin urg_q <= '0; urg_lf <= 16'hACE1; end else begin
+        urg_lf <= {urg_lf[14:0], urg_lf[15] ^ urg_lf[13] ^ urg_lf[12] ^ urg_lf[10]};
+        urg_q <= (L1URG == 1) ? own_urg : (L1URG == 2) ? ~own_urg : (L1URG == 3) ? urg_lf[L1NP-1:0] : '0;
+      end
+      assign l1_urg = urg_q;
+      for (genvar gu = 0; gu < L1NP; gu++) begin : g_urg
+        assign l1_pri_e[2*gu +: 2] = (L1URG != 0) ? (urg_q[gu] ? 2'd0 : 2'd1) : cfg_l1pri[2*gu +: 2];
+        assign l1_pri_e[2*(L1NP + gu) +: 2] = (L1URG != 0) ? (urg_q[gu] ? 2'd0 : 2'd1) : cfg_l1pri[2*(L1NP + gu) +: 2];
+      end
       l1_top #(.NB(L1NB), .DEPTH(L1DEPTH), .WB(L0WB), .MASKG(L1MASKG), .TP(L1TP), .RLAT(L1RLAT), .NP(L1NP), .NI(INGNI), .NO(DONO), .NLR(L1NLR), .NLW(L1NLW), .RQ(L1RQ), .WQ(L1WQ), .RB(L1RB), .WF(L1WF), .POL(L1POL), .BND(L1BND), .CV(L1CV), .ORG(L1ORG)) u_l1
         (.clk(clk), .rst_n(l1r_n), .fl_req(f_fl_req), .fl_done(a_fl_done), .p_epoch(a_epoch), .cfg_wlo(f_wlo), .cfg_whi(f_whi), .rq_err(g_rq_err), .rq_code(g_rq_code), .wq_err(g_wq_err), .wq_code(g_wq_code), .o_open(l1_open),
-         .cfg_iw(cfg_l1iw), .cfg_ew(cfg_l1ew), .cfg_rmax(cfg_l1rmax), .cfg_wmax(cfg_l1wmax), .cfg_pri(cfg_l1pri),
+         .cfg_iw(cfg_l1iw), .cfg_ew(cfg_l1ew), .cfg_rmax(cfg_l1rmax), .cfg_wmax(cfg_l1wmax), .cfg_pri(l1_pri_e),
          .rq_valid(f_rq_valid), .rq_ready(a_rq_ready), .rq_addr(a_rq_addr), .rq_words(a_rq_words), .rq_last(a_rq_last), .ig_count(a_ig_count), .ig_data(a_ig_data), .ig_take(a_ig_take),
          .wq_valid(f_wq_valid), .wq_ready(a_wq_ready), .wq_addr(a_wq_addr), .wq_words(a_wq_words), .wq_last(a_wq_last), .wq_id(a_wq_id), .wq_epoch(a_wq_epoch),
          .eg_count(a_eg_count), .eg_data(a_eg_data), .eg_take(a_eg_take), .k_valid(a_k_valid), .k_id(a_k_id), .k_epoch(a_k_epoch), .st_illegal(l1_illegal),

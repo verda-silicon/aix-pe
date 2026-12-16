@@ -146,14 +146,34 @@ distclean: clean
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
 
 # PE-1.5 stage d (docs/65, docs/67): validated configuration and region ownership. The formal groups take hours: python3 formal/pe1_5d.py --group GROUP
+# results/pe1_5d/ is the CLOSED record of stage d (review stop 3): it is checked, not written again.
 pe1_5d:
+	python3 tools/pe1_5d_report.py --check
+
+# The refinement PE-1.5d.1 (docs/70, docs/71) -> results/pe1_5d1/
+pe1_5d1:
 	python3 tools/own_unit.py
 	python3 tools/pe1_5d_protocol.py
 	python3 tools/pe1_5d_protocol.py bugs
 	python3 tools/pe1_5d.py off
-	python3 synth/pe1_5d.py
-	python3 tools/pe1_5d.py perf
-	python3 tools/pe1_5d_report.py
+	python3 synth/pe1_5d.py --d1
+	python3 synth/pe1_5d.py --d1 --depth
+	python3 tools/pe1_5d.py perf1
+	python3 tools/pe1_5d1_report.py
+
+# Stage e (docs/72 to docs/75) -> results/pe1_5e/. Formal: PE_FORMAL_OUT=results/pe1_5e/formal python3 formal/pe1_5d.py --group agent|ctl|hint|ebugs
+pe1_5e:
+	python3 tools/agent_unit.py
+	python3 tools/pe1_5e.py run XE5
+	python3 tools/pe1_5e.py run XE1
+	python3 tools/pe1_5e.py run XE3
+	python3 tools/pe1_5e.py run XE3B
+	python3 tools/pe1_5e.py model
+	python3 synth/pe1_5d.py --e --depth
+	PE_OFF_OUT=$(CURDIR)/results/pe1_5e python3 tools/pe1_5d.py off
+	python3 tools/pe1_5e_report.py
 
 pe1_5d-reports:
 	python3 tools/pe1_5d_report.py --check
+	python3 tools/pe1_5d1_report.py --check
+	python3 tools/pe1_5e_report.py --check

@@ -302,3 +302,12 @@ that kind for steady interfaces), and a negative result with its evidence is a v
 | e, f | not started, not authorized. docs/68 section 3 updates the stage-e integration plan |
 
 Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS; AC-57 stays PARTIALLY SATISFIED; AC-38 and AC-81 have NO CI RESULT.
+
+## 4e. State at review stop 4 (refinement PE-1.5d.1 and stage e executed; docs/71, docs/73, docs/74, docs/75)
+
+| stage | state |
+|---|---|
+| a to d | as section 4d; stage d ACCEPTED WITH OPEN OBLIGATIONS by the owner (docs/69). Their records are unchanged (`results/pe1_5d/` is the closed record of stage d) |
+| d.1 | executed (docs/70 plan, docs/71 report, `results/pe1_5d1/`): both registered interfaces built behind parameters that default to the combinational reference; provisional integration configuration `L1OWNRC = 1`, `L1OWNPR = 0`; not frozen |
+| e | executed (docs/72 plan, docs/73, docs/74, `results/pe1_5e/`): E1 the system-side agent, E2 the dependency graph, E3 urgency (negative result, not adopted), E4 shared credits (no mode adopted). One additional list (XE3B, 9 runs) recorded with its reason before its runs. STOPPED for the owner's review |
+| f, PE-2 | not started; not authorized |

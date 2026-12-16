@@ -47,7 +47,8 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   input  wire [NP*PW-1:0] rc_wr, input wire [NP*NP-1:0] rc_rdm, input wire [NP*GW-1:0] rc_gen,
   output wire [NP-1:0] rc_err, output wire [NP*4-1:0] rc_code, output wire [NP*2-1:0] rc_state, output wire [NP*GW-1:0] rc_gout, output wire [NP-1:0] rc_rvalid,
   // observation: state and generation of every entry; entries that are not FREE
-  output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output reg [RW:0] o_used
+  output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output reg [RW:0] o_used,
+  output reg [NP-1:0] o_urg      // PE-1.5 stage e: a HINT (see below); never an input of any check, state or answer of this module
 );
   generate if (R < 1 || NP < 1 || GW < 1 || RQ < 1 || WQ < 1 || CAPW < 1 || CAPW > (1 << AW) || XW < AW + 2) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_own u(); end endgenerate
   localparam [1:0] S_FREE = 2'd0, S_WR = 2'd1, S_SEAL = 2'd2, S_RET = 2'd3;
@@ -153,6 +154,10 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     czero = 1'b1; for (cp = 0; cp < NP; cp = cp + 1) if (cr[cn*NP + cp] != {CRW{1'b0}} || cw[cn*NP + cp] != {CWW{1'b0}}) czero = 1'b0;
     chg[cn] = ((st[cn] == S_WR || st[cn] == S_SEAL) && !p_open[mgr[cn]]) || (c_do && c_op != OP_QRY && c_x == cn) || (st[cn] == S_RET && czero);
   end
+  // PE-1.5 stage e, retirement-aware urgency (docs/72 section 3). A HINT for an arbiter outside: port p has a request outstanding on an entry that is RETIRING,
+  // so the retirement, and with it the reuse of the entry and its range, waits for that request to end. It is a function of this module's registers, read by
+  // nothing in here: authorization, the states and the answers are the same whatever is done with it.
+  integer ue, up; always @* begin o_urg = {NP{1'b0}}; for (ue = 0; ue < R; ue = ue + 1) for (up = 0; up < NP; up = up + 1) if (st[ue] == S_RET && (cr[ue*NP + up] != {CRW{1'b0}} || cw[ue*NP + up] != {CWW{1'b0}})) o_urg[up] = 1'b1; end
   integer u; always @* begin o_used = 0; for (u = 0; u < R; u = u + 1) o_used = o_used + ((st[u] != S_FREE) ? 1'b1 : 1'b0); end
   // ---------------------------------------------------------------- state
   integer n, p; reg zero; reg ir, dr_, iw, dw_;
@@ -405,5 +410,20 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     cover (f_pv && f_st[fe] == S_WR && st[fe] == S_RET && !p_open[mgr[fe]] && cw[fe*NP + fp] != 0 && mgr[fe] != fp);      // manager flush with another port's write outstanding (FD12)
     cover (tk_v && tk_f != 0 && st[fe] == S_WR);                                                     // the entry lives again while an old token exists
   end
+`ifdef FORMAL_OWN_CTLW
+  // PE-1.5 stage e, FE1: the waiting bound of the control arbiter. A port that offers a control operation and is open is accepted after at most NP - 1 cycles
+  // of waiting, whatever the other ports do (round robin; one acceptance per cycle in both control modes). Helper: the distance from the pointer to a waiting
+  // port shrinks by at least one per cycle it waits.
+  reg [PW:0] f_cw [0:NP-1]; integer fw_; reg [PW:0] f_ds;
+  integer fv_; always @(posedge clk) for (fv_ = 0; fv_ < NP; fv_ = fv_ + 1) f_cw[fv_] <= (rst_n && rc_valid[fv_] && p_open[fv_] && !rc_ready[fv_]) ? f_cw[fv_] + 1'b1 : {(PW+1){1'b0}};
+  always @(*) if (rst_n) for (fw_ = 0; fw_ < NP; fw_ = fw_ + 1) begin
+    f_ds = (fw_ >= {1'b0, rr}) ? (fw_ - {1'b0, rr}) : (fw_ + NP - {1'b0, rr});
+    assert (rr < NP);
+    assert (f_cw[fw_] <= NP - 1);
+    if (f_cw[fw_] != 0) assert ({1'b0, f_ds} + {1'b0, f_cw[fw_]} <= NP - 1);
+    if (rc_valid[fw_] && p_open[fw_] && !rc_ready[fw_]) assert (f_cw[fw_] < NP - 1);      // it is not made to wait an NP-th cycle
+    cover (f_cw[fw_] == NP - 1 && NP > 1);
+  end
+`endif
 `endif
 endmodule
