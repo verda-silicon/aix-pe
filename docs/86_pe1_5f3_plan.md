@@ -234,3 +234,9 @@ channel (G1 of the guard; listed in docs/88); `progress_delay_d1` after the corr
   is accepted and issued completely only around cycle 10, so the bug (one word beyond the request) cannot show in 10. The record is kept. ADDED:
   `bug_rdown_lane_word_beyond_the_request_bound_14`, the same mutation searched to 14 cycles. If that one does not detect it either, the bug is reported
   as not detected in bounded search (the lane lemma S2, which states the property, is inductive on the unmutated file).
+
+**Addition 5 (2026-12-16), recorded before its run.** `bug_rdown_lane_word_beyond_the_request_bound_14`: NOT DETECTED to 14 cycles either. By reading the
+mutation again: with ONE lane (the narrow harness) a request leaves the lanes in the very cycle its last word is granted, so the mutated comparison never
+makes the lane ask again: the mutation is BENIGN in that configuration, and the two records say correctly that nothing is reachable there. It needs two
+lanes (a lane that has finished while the other has not). Both records are kept. ADDED: `bug_s2_lane_word_beyond_the_request`, the same mutation against
+the lane lemma S2 in its two-lane harness (`s2_read_lane_ownership_latency_1`), bound 10.
