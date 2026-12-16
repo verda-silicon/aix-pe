@@ -24,6 +24,7 @@ def build():
     P = list(csv.DictReader(open(os.path.join(RES, "perf.csv")))) if os.path.exists(os.path.join(RES, "perf.csv")) else []
     P0 = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "results", "pe1_5d", "perf.csv")))}
     F = {g: J("formal", g + ".json") for g, _ in GROUPS}
+    F["ownl1"] = J("formal", "partial_ownl1_ownl1.json")      # run with --skip of the three checks that timed out in stage d: a partial record of the group
     led = [json.loads(l) for l in open(os.path.join(RES, "formal", "ledger.jsonl")) if l.strip()] if os.path.exists(os.path.join(RES, "formal", "ledger.jsonl")) else []
     L = []; A = L.append
     A("# 71. PE-1.5d.1: timing-oriented interface refinement. Registered permission check and registered control operations against the combinational reference")

@@ -190,7 +190,37 @@ Sums over the 4 workloads and both interfaces:
 | inverted | 17,463 | 47,290 | 16,756 | 17,704 | 614 | 0 | 4,468 | 0 |
 | random | 19,114 | 45,485 | 15,803 | 16,185 | 614 | 0 | 4,519 | 0 |
 
-*(no fragment 74_urgency.md)*
+**Result: negative. Retirement-aware urgency shows no benefit, and it is not adopted.** Nothing is selected as a default; round robin remains the reference.
+
+- **The candidate changes nothing measurable**: total cycles, every wait counter, the retirement time and the reuse delay are identical to round robin in all 8
+  runs. The reason is in the last table: an entry is RETIRING for 614 cycles in all, summed over 8 runs of 9,500 to 48,500 cycles, and that is the UPPER bound
+  of the cycles in which a hint could be set (how often it actually was set was not counted). With registered control operations a RELEASE is answered two
+  cycles after its acceptance and the retirement is over by then: 0 ACQUIRE retries under every policy. Retirement does not wait on bank arbitration in these
+  workloads, so there is nothing for an arbitration hint to speed up. The benefit docs/68 hoped for does not exist with arena-granularity regions and the
+  planner's residency order; it might with long drains across a slow external link and a reuse-heavy plan, which was not constructed here.
+- **Inverted hints are also identical to round robin**: nearly always both ports are "urgent", and R4 with every client urgent is round robin (the arbiter's
+  own statement, `rtl/l1/l1_arb4.v`). Random hints move the total by -0.15 % to +0.01 %.
+- **Static levels (the PE first) are worse than round robin** on the symmetric workload: +1.2 % steady and +11.6 % under the gated interface. The PE's bank
+  waits fall from 16,756 to 196 cycles, but the system port's refills wait behind it, operands arrive later, and the matrix waits 40 % longer for operands.
+  On the three other workloads the policies do not differ. Static priority for the PE is therefore not a free improvement either.
+- **Wrong hints break nothing** (AC-67): the 16 runs with inverted and random hints pass every content check of the L0 and the L1, every drained byte and
+  every protocol monitor, with the same ownership statistics. Structurally the hint is a function of the table's registers that nothing in the table, the
+  front, the guards or a controller reads; it reaches only the level inputs of the bank arbiters, through one register per port. Formally (FE5, section 6):
+  the bounded composition of the table with the two-port L1 on single-port banks under R4, with the level of every channel FREE in every cycle.
+- **Waiting bounds per policy** (AC-68):
+
+  | arbiter | bound | status |
+  |---|---|---|
+  | the control arbiter of the table (one operation per cycle in the whole L1, round robin) | a port that keeps its operation offered and stays open waits at most NP - 1 cycles | INDUCTIVE at 2, 3 and 4 ports, in both control modes (FE1, section 6); the seeded bug (pointer never moves) refuted |
+  | bank arbiter, round robin (`L1POL = 1`) | NC - 1 grants of the bank | proved in PE-1.4 (`formal/pe1_4.py`, `rtl/memory/l0_rarb.v`); the file is unchanged since the tag `pe1_4-closure`; not run again |
+  | bank arbiter R4 with any levels, static or hinted (`L1POL = 4`) | a channel that asks and is urgent: NC - 1 cycles from becoming urgent. **A channel that is not urgent has NO bound while urgent channels keep asking** | proved in the PE-1.4 closure with the levels free in every cycle, and the starvation counterexample recorded there (`formal/pe1_4c.py`: `arb4_urgent_wait_*`, the expected failure with `FNU`); `rtl/l1/l1_arb4.v` unchanged since the tag; not run again |
+
+  Consequence for a hint: under the retirement-aware hint a port without a hint can wait as long as the hinted port keeps asking AND stays hinted, which ends
+  when the hinted port's requests on the retiring entry end (finite if they complete: docs/73, assumptions X1 and P1 to P3). Under static levels the
+  low-level port has no bound at all. All assumptions are the arbiters' own: the bank is used in every cycle in which somebody asks, and a request persists.
+- **Cost of the hint logic** (section 5): a function of the entry states and outstanding counts, 11 levels of two-input functions at 8 entries and 19 at 16, from
+  registers to the hint, plus one flip-flop per port in the top. No path from a request or a control operation into the hint.
+- **Control-channel contention:** 0 wait cycles in every run (one manager port; the PE's seal by completion and the agent's operations rarely coincide).
 
 ## 4. The scheduling model against the RTL agent (MODEL; docs/72 section 5)
 
@@ -237,11 +267,36 @@ By workload: `rv_i_layered_g8_m8` mean 6.93 %, largest 74.6 % (11 runs); `rv_iii
 
 ## 5. Structural cost (SYNTHESIZED, structural proxy only)
 
-*(no fragment 74_structure.md)*
+SYNTHESIZED: depth-optimal mapping into 2-input lookup tables (yosys synth; abc -lut 2): levels of two-input functions; structural, not timing. 9 jobs (cap 12).
+
+| block | what | flip-flops | two-input functions | longest path (levels) | by path group |
+|---|---|---|---|---|---|
+| `agent_shared` | system-side agent: 4 credits shared, 2 in flight per direction, queues of 4 | 1,070 | 3,431 | 28 | software -> software 12; software -> registers 18; l1 -> l1 14; l1 -> external 8; l1 -> registers 27; external -> l1 9; external -> external 15; external -> registers 28; registers -> software 7; registers -> l1 15; registers -> external 15; registers -> registers 28 |
+| `agent_fixed` | system-side agent: the same, FIXED credits | 1,070 | 3,412 | 28 | software -> software 12; software -> registers 18; l1 -> l1 14; l1 -> external 8; l1 -> registers 27; external -> l1 8; external -> external 14; external -> registers 27; registers -> software 7; registers -> l1 15; registers -> external 15; registers -> registers 28 |
+| `agent_reserve` | system-side agent: the same, SHARED WITH A RESERVE | 1,070 | 3,441 | 28 | software -> software 12; software -> registers 18; l1 -> l1 14; l1 -> external 8; l1 -> registers 27; external -> l1 8; external -> external 14; external -> registers 27; registers -> software 7; registers -> l1 15; registers -> external 15; registers -> registers 28 |
+| `agent_fw4` | system-side agent: 8 credits shared, 4 in flight per direction | 1,183 | 4,063 | 29 | software -> software 12; software -> registers 18; l1 -> l1 15; l1 -> external 9; l1 -> registers 29; external -> l1 8; external -> external 14; external -> registers 28; registers -> software 7; registers -> l1 15; registers -> external 15; registers -> registers 29 |
+| `agent_q8` | system-side agent: queues of 8 | 1,878 | 5,165 | 28 | software -> software 11; software -> registers 20; l1 -> l1 14; l1 -> external 8; l1 -> registers 27; external -> l1 8; external -> external 14; external -> registers 27; registers -> software 8; registers -> l1 15; registers -> external 15; registers -> registers 28 |
+| `agent_q2` | system-side agent: queues of 2 | 622 | 2,116 | 28 | software -> software 10; software -> registers 15; l1 -> l1 14; l1 -> external 8; l1 -> registers 27; external -> l1 8; external -> external 14; external -> registers 27; registers -> software 5; registers -> l1 15; registers -> external 15; registers -> registers 28 |
+| `table_r8_p2_rc` | the region table with the urgency hint output, 8 entries, 2 ports, registered control (the hint: registers -> o_urg) | 584 | 6,881 | 37 | request -> request_answer 37; request -> client_ready 3; request -> registers 10; control -> control_answer 4; control -> registers 5; registers -> request_answer 33; registers -> control_answer 3; registers -> client_ready 6; registers -> hint 11; registers -> registers 36 |
+| `table_r16_p2_rc` | the region table with the urgency hint output, 16 entries, 2 ports, registered control (the hint: registers -> o_urg) | 1,037 | 12,112 | 43 | request -> request_answer 43; request -> client_ready 4; request -> registers 10; control -> control_answer 4; control -> registers 5; registers -> request_answer 40; registers -> control_answer 3; registers -> client_ready 5; registers -> hint 19; registers -> registers 37 |
+| `port_r8_rc` | acceptance logic of two ports, 8 entries, the provisional configuration, on the files of stage e (hint output left open) | 1,235 | 9,858 | 61 | request -> request_answer 54; request -> client_ready 5; request -> registers 61; control -> control_answer 4; control -> registers 6; registers -> request_answer 36; registers -> control_answer 4; registers -> client_ready 7; registers -> registers 42 |
+
+- **The agent is about 1,070 flip-flops and 3,400 two-input functions** at queues of 4 and 2 operations in flight per direction; the queues dominate (622
+  flip-flops at depth 2, 1,878 at depth 8: an operation record is about 100 bits and there are three queues). The credit mode costs nothing visible (within 1 %
+  of logic, no depth). Four in flight per direction and 8 credits: +113 flip-flops.
+- **Its longest path group is 28 levels, register to register**, far below the port's acceptance logic (61). It is not on the PE's critical path.
+- **Combinational paths THROUGH the agent, reported as dependencies:** L1 to L1 (14 levels: a refusal or an acceptance of the L1 in the cycle of the request
+  steers the next request), L1 to external and external to L1 (8 to 9 levels: the data is passed through, `take` and `count` in the same cycle, with no buffer of
+  the agent's own), external to external (14 to 15), software to software (10 to 12: the class of the offered operation selects the queue whose space gives
+  `o_ready`). The pass-through of data means the external link and the L1's word interface are in one combinational path group; a real external interface
+  would put a register or a FIFO there, and this stand-in does not.
+- **The table with the hint output** is the table of docs/71 (584 flip-flops at 8 entries with registered control); the hint adds no state and a path of 11
+  levels (19 at 16 entries) from registers only. The port's acceptance logic in the provisional configuration on the files of stage e: request to registers 61
+  levels, request to answer 54 (docs/71 measured 63 and 56 on the files of the refinement; the difference is the mapper's, nothing on those paths changed).
 
 ## 6. Formal
 
-`formal/pe1_5d.py`, records in `results/pe1_5e/formal/`: **10 checks recorded, 10 as planned.** By class: EXPECTED COUNTEREXAMPLE 6; INDUCTIVE 4. Budget 3,600 s per check, 24 h for the stage: recorded runs 0.02 h in 18 invocations, development runs 0.08 h in 42; together 0.10 h. Timeouts: 0.
+`formal/pe1_5d.py`, records in `results/pe1_5e/formal/`: **14 checks recorded, 14 as planned.** By class: EXPECTED COUNTEREXAMPLE 6; INDUCTIVE 8. Budget 3,600 s per check, 24 h for the stage: recorded runs 0.21 h in 32 invocations, development runs 0.12 h in 55; together 0.32 h. Timeouts: 0.
 
 **Formal, the system-side agent** (4 checks, 4 as planned):
 
@@ -251,6 +306,15 @@ By workload: `rv_i_layered_g8_m8` mean 6.93 %, largest 74.6 % (11 runs); `rv_iii
 | `agent_fixed` | FE4,FE6 | **INDUCTIVE** | 14; k = 1 | 13 of 13 | 16 | yes | INDUCTIVE. rtl/sys/sys_agent.v alone, EVERY input free (the software, the L1 port with any refusal, word rate, acknowledgment, control answer, flush and reset pattern, the external service): A1 credit conservation (FE4: the credits held are exactly the external requests granted whose words have not all moved; never more than CR; none during an abort); A2 the stages in order; A3 operation conservation (FE6: taken = answered + queued + in flight + waiting for a response place); A4 authorization before external effect, a refused operation takes no credit; A5 the queues. REDUCED: queues of 2, 2 in flight per direction, 2 credits, credit mode fixed |
 | `agent_reserve_3_credits` | FE4,FE6 | **INDUCTIVE** | 14; k = 1 | 13 of 13 | 19 | yes | INDUCTIVE. rtl/sys/sys_agent.v alone, EVERY input free (the software, the L1 port with any refusal, word rate, acknowledgment, control answer, flush and reset pattern, the external service): A1 credit conservation (FE4: the credits held are exactly the external requests granted whose words have not all moved; never more than CR; none during an abort); A2 the stages in order; A3 operation conservation (FE6: taken = answered + queued + in flight + waiting for a response place); A4 authorization before external effect, a refused operation takes no credit; A5 the queues. REDUCED: queues of 2, 2 in flight per direction, 3 credits, credit mode shared with a reserve |
 | `agent_shared_4_credits_3_in_flight` | FE4,FE6 | **INDUCTIVE** | 14; k = 1 | 13 of 13 | 24 | yes | INDUCTIVE. rtl/sys/sys_agent.v alone, EVERY input free (the software, the L1 port with any refusal, word rate, acknowledgment, control answer, flush and reset pattern, the external service): A1 credit conservation (FE4: the credits held are exactly the external requests granted whose words have not all moved; never more than CR; none during an abort); A2 the stages in order; A3 operation conservation (FE6: taken = answered + queued + in flight + waiting for a response place); A4 authorization before external effect, a refused operation takes no credit; A5 the queues. REDUCED: queues of 2, 2 in flight per direction, 4 credits, credit mode shared |
+
+**Formal, the control arbiter's waiting bound** (4 checks, 4 as planned):
+
+| check | rows | result class | bound; induction | covers reached | seconds | as planned | what is shown, and its configuration |
+|---|---|---|---|---|---|---|---|
+| `ctl_wait_p2` | FE1 | **INDUCTIVE** | 12; k = 1 | 13 of 13 | 19 | yes | INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 2 ports, control operations combinational: a port that offers a control operation and is open is accepted after at most 1 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e |
+| `ctl_wait_p2_registered` | FE1 | **INDUCTIVE** | 12; k = 1 | 16 of 16 | 22 | yes | INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 2 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 1 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e |
+| `ctl_wait_p3_registered` | FE1 | **INDUCTIVE** | 12; k = 1 | 16 of 16 | 54 | yes | INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 3 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 2 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e |
+| `ctl_wait_p4_registered` | FE1 | **INDUCTIVE** | 12; k = 1 | 16 of 16 | 199 | yes | INDUCTIVE. rtl/l1/l1_own.v alone, every input free, 4 ports, control operations registered: a port that offers a control operation and is open is accepted after at most 3 cycle(s) of waiting, whatever the other ports do. With it, every property of the table (T1 to T8, R1, R2) on the file of stage e, to which the urgency hint output was added. ASSUMED: the port keeps its operation offered and stays open (else the count starts again), and E-a to E-e |
 
 | rows | seeded bug | result | refuted in step |
 |---|---|---|---|
@@ -263,9 +327,27 @@ By workload: `rv_i_layered_g8_m8` mean 6.93 %, largest 74.6 % (11 runs); `rv_iii
 
 *(no fragment 74_formal.md)*
 
+**The mechanisms off on the files of stage e**: DV: 600 of 600 records identical to stage b; H2: 600 of 600 records identical to stage b; differences: 0.
+
 ## 7. Limits
 
-*(no fragment 74_limits.md)*
+1. **The agent is a stand-in.** Its software and its external service are simulation models. No production NoC, HBM controller or external memory controller
+   exists or is claimed; the latencies, link widths, gaps and credit limits are parameters with no source in a real component.
+2. **No global deadlock-freedom claim.** docs/73 lists the cycles of the dependency graph, with the rule that breaks each or the statement that it is not broken
+   (a reader that never takes its words; software that stops taking responses; a plan whose order is cyclic).
+3. **Bounded and inductive evidence are kept apart.** Inductive: the agent's conservation properties (alone, inputs free), the control arbiter's bound and the
+   table (alone). Bounded: every composition, the free-hint check, the agent's progress under cooperation. The three two-port checks that timed out in stage d
+   remain NOT ESTABLISHED and were not run.
+4. **Denial and retry at workload level were not exercised through the agent** (0 DENIED in 115 workload runs); only in the unit bench.
+5. **In-flight limits bound the agent before credits do** at the default sizes; credits were made to bind by an external request latency of 64 cycles.
+6. **XE1 ran on single-port banks**, the only place where the bank arbiter decides between ports; the scheduling model has no validated row for those runs.
+7. **The scheduling model is outside its validated domain** at an external request latency of 256 cycles, and is visibly off (within 10 %) under the gated
+   interface and under binding fixed credits.
+8. **The table's proofs of the refinement (docs/71) are on the file before the hint output was added.** On the file of stage e the table was proved again
+   only in the configurations of the control-arbiter checks (2, 3 and 4 ports; 2 entries); the other groups of docs/71 were not repeated. The mechanisms-off
+   records, lint, the unit suite and the 115 workload runs are on the files of stage e.
+9. **Structural figures are a mapper's levels, not timing** (docs/71 section 2).
+10. **AC-38 and AC-81: NO CI RESULT** (billing). No Docker-container validation was performed.
 
 ## 8. Reproduction
 

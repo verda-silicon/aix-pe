@@ -1,0 +1,318 @@
+{
+ "evidence": "RTL-SIMULATED (C++ bench): each change is built into rtl/ by an overlay; the expectations of the scenarios are evaluated on its log",
+ "point": "dev_4_entries_gw2__comb",
+ "bugs": 13,
+ "detected": 13,
+ "rows": [
+  {
+   "bug": "seal_revives_retiring",
+   "file": "rtl/l1/l1_own.v",
+   "old": "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+   "new": "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+   "what": "a completion carrying the seal flag seals a RETIRING region",
+   "directed_scenario": "result_arena_seal_by_completion",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "manager_flush_with_the_pe_writing",
+    "result_arena_seal_by_completion"
+   ],
+   "expectations_not_met": {
+    "result_arena_seal_by_completion": [
+     "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "the entry: W, S, R, F, W, R, F: never SEALED in the second generation"
+    ],
+    "manager_flush_with_the_pe_writing": [
+     "the read-out ends OK; its seal is refused (the arena was retiring)",
+     "the entry: WRITING, RETIRING, FREE, WRITING",
+     "the second ACQUIRE is accepted with generation 1"
+    ]
+   }
+  },
+  {
+   "bug": "request_accepted_with_a_release_not_counted",
+   "file": "rtl/l1/l1_own.v",
+   "old": "iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n);",
+   "new": "iw = wr_acc[p] && (wr_ent[p*RW +: RW] == n) && !(c_do && c_op == OP_REL && c_x == n);",
+   "what": "a RELEASE concurrent with a newly authorized request: the request is not counted, the entry is FREE under it",
+   "directed_scenario": "seal_busy_and_same_cycle_release",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "seal_busy_and_same_cycle_release"
+   ],
+   "expectations_not_met": {
+    "seal_busy_and_same_cycle_release": [
+     "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment"
+    ]
+   }
+  },
+  {
+   "bug": "free_without_waiting",
+   "file": "rtl/l1/l1_own.v",
+   "old": "else if (st[n] == S_RET && zero) begin",
+   "new": "else if (st[n] == S_RET) begin",
+   "what": "a RETIRING entry becomes FREE whatever is outstanding (the final count decrement is not waited for)",
+   "directed_scenario": "release_with_a_write_outstanding_and_reuse",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "manager_flush_with_the_pe_writing",
+    "release_with_a_write_outstanding_and_reuse",
+    "result_arena_seal_by_completion",
+    "seal_busy_and_same_cycle_release"
+   ],
+   "expectations_not_met": {
+    "result_arena_seal_by_completion": [
+     "the entry is FREE only after read-out 3 completed"
+    ],
+    "release_with_a_write_outstanding_and_reuse": [
+     "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "after the retirement both are accepted; entry 0 has generation 1",
+     "the entry is FREE only after the refill's acknowledgment"
+    ],
+    "manager_flush_with_the_pe_writing": [
+     "FREE only after the PE's completion"
+    ],
+    "seal_busy_and_same_cycle_release": [
+     "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment"
+    ]
+   }
+  },
+  {
+   "bug": "retiring_left_out_of_overlap",
+   "file": "rtl/l1/l1_own.v",
+   "old": "if (st[b] != S_FREE && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;",
+   "new": "if ((st[b] == S_WR || st[b] == S_SEAL) && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;",
+   "what": "reuse of a range while old requests can still complete: RETIRING left out of the overlap check",
+   "directed_scenario": "release_with_a_write_outstanding_and_reuse",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "release_with_a_write_outstanding_and_reuse"
+   ],
+   "expectations_not_met": {
+    "release_with_a_write_outstanding_and_reuse": [
+     "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "after the retirement both are accepted; entry 0 has generation 1"
+    ]
+   }
+  },
+  {
+   "bug": "reads_before_authorization",
+   "file": "rtl/dma/l0_dma_out_b.v",
+   "old": "wire start = rfree && (av || (BYP != 0 && h_acc));",
+   "new": "wire start = rfree && (av || (qc != 0 && !av));",
+   "what": "source release before successful authorization",
+   "directed_scenario": "denied_is_isolated",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "denied_is_isolated"
+   ],
+   "expectations_not_met": {
+    "denied_is_isolated": [
+     "the run ends",
+     "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs",
+     "source releases: read-outs 11 and 13 only"
+    ]
+   }
+  },
+  {
+   "bug": "denial_for_the_oldest",
+   "file": "rtl/dma/l0_dma_out_guard_b.v",
+   "old": "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin",
+   "new": "if (xe == 0 && n_tot != n_fin && x_valid) begin",
+   "what": "DENIED after a committed effect: the outcome DENIED for a descriptor that is writing",
+   "directed_scenario": "denied_is_isolated",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "denied_is_isolated"
+   ],
+   "expectations_not_met": {
+    "denied_is_isolated": [
+     "the run ends",
+     "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "no sticky fault, no monitor violation"
+    ]
+   }
+  },
+  {
+   "bug": "denied_is_a_link_error",
+   "file": "rtl/dma/l0_dma_in.v",
+   "old": "assign lk_err = issue && rq_err && !den;",
+   "new": "assign lk_err = issue && rq_err;",
+   "what": "a refusal for ownership aborts the link",
+   "directed_scenario": "denied_is_isolated",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "arena_lifecycle",
+    "denied_is_isolated",
+    "l1_reset_while_the_pe_survives"
+   ],
+   "expectations_not_met": {
+    "arena_lifecycle": [
+     "the link never aborts and has no error"
+    ],
+    "denied_is_isolated": [
+     "transfers: OK, DENIED (TOKEN), OK, DENIED (the PE is no reader of entry 1), DENIED (BOUNDS: outside entry 0)",
+     "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs"
+    ],
+    "l1_reset_while_the_pe_survives": [
+     "the link aborted once, without a link error"
+    ]
+   }
+  },
+  {
+   "bug": "configuration_survives_the_l1_reset",
+   "file": "rtl/l1/l1_front.v",
+   "old": "l1_cfg #(.AW(AW), .CAPW(CAPW)) u_c (.clk(clk), .rst_n(rst_n),",
+   "new": "l1_cfg #(.AW(AW), .CAPW(CAPW)) u_c (.clk(clk), .rst_n(1'b1),",
+   "what": "an L1 reset while a token-bearing PE survives: the pending configuration is not cleared, the ports open again without a new one",
+   "directed_scenario": "l1_reset_while_the_pe_survives",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "l1_reset_while_the_pe_survives"
+   ],
+   "expectations_not_met": {
+    "l1_reset_while_the_pe_survives": [
+     "no port opens between the reset and the new configuration"
+    ]
+   }
+  },
+  {
+   "bug": "invalid_update_closes_the_port",
+   "file": "rtl/l1/l1_cfg.v",
+   "old": "assign g_fl_req = fl_req || !pv;",
+   "new": "assign g_fl_req = fl_req || !pv || cfg_err;",
+   "what": "an invalid configuration update affects unrelated transactions",
+   "directed_scenario": "invalid_configuration_and_boundaries",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "invalid_configuration_and_boundaries"
+   ],
+   "expectations_not_met": {
+    "invalid_configuration_and_boundaries": [
+     "the transfer during the invalid updates ends OK",
+     "the arena retired when the manager's port closed, not at the invalid updates",
+     "L0 words 0 .. 31 hold the words of write 7"
+    ]
+   }
+  },
+  {
+   "bug": "read_state_term_dropped",
+   "file": "rtl/l1/l1_own.v",
+   "old": "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])",
+   "new": "!r_own ? 4'd8 : (g != gen[rx])",
+   "what": "permission escalation: a reader reads a WRITING region",
+   "directed_scenario": "arena_lifecycle",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "arena_lifecycle",
+    "result_arena_seal_by_completion"
+   ],
+   "expectations_not_met": {
+    "arena_lifecycle": [
+     "the PE's transfer before the seal ends DENIED, the one after it OK",
+     "no L0 write before the seal",
+     "L0 words 0 .. 15 are unchanged"
+    ],
+    "result_arena_seal_by_completion": [
+     "the drain before the seal is refused STATE, after it accepted",
+     "the drain returns the L0 words"
+    ]
+   }
+  },
+  {
+   "bug": "generation_not_incremented",
+   "file": "rtl/l1/l1_own.v",
+   "old": "begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
+   "new": "begin st[n] <= S_FREE; end",
+   "what": "token reuse alias: the generation is not incremented",
+   "directed_scenario": "generation_wraparound",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "arena_lifecycle",
+    "generation_wraparound",
+    "invalid_configuration_and_boundaries",
+    "l1_reset_while_the_pe_survives",
+    "manager_flush_with_the_pe_writing",
+    "release_in_the_cycle_a_request_is_first_offered",
+    "release_with_a_write_outstanding_and_reuse",
+    "result_arena_seal_by_completion"
+   ],
+   "expectations_not_met": {
+    "arena_lifecycle": [
+     "QUERY: FREE, generation 1"
+    ],
+    "result_arena_seal_by_completion": [
+     "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "the RELEASE of the second generation is accepted while read-out 3 is outstanding",
+     "the entry: W, S, R, F, W, R, F: never SEALED in the second generation"
+    ],
+    "release_with_a_write_outstanding_and_reuse": [
+     "after the retirement both are accepted; entry 0 has generation 1",
+     "a write with the old token: STATE while the entry is FREE, TOKEN after it was acquired again; with the new token accepted"
+    ],
+    "manager_flush_with_the_pe_writing": [
+     "the second ACQUIRE is accepted with generation 1"
+    ],
+    "invalid_configuration_and_boundaries": [
+     "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1"
+    ],
+    "l1_reset_while_the_pe_survives": [
+     "the transfer in progress ends ABORTED; with the stale token DENIED twice; EXPECTED ALIAS: the generation-0 token is accepted"
+    ],
+    "generation_wraparound": [
+     "four generations 0 .. 3, then 0 again"
+    ],
+    "release_in_the_cycle_a_request_is_first_offered": [
+     "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "QUERY: WRITING, generation 1"
+    ]
+   }
+  },
+  {
+   "bug": "seal_with_write_outstanding",
+   "file": "rtl/l1/l1_own.v",
+   "old": "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;",
+   "new": "(c_gen != gen[c_x]) ? 4'd10 : 4'd0;",
+   "what": "release before completion: a seal while a write is outstanding",
+   "directed_scenario": "seal_with_another_writer_outstanding",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "seal_busy_and_same_cycle_release",
+    "seal_in_the_cycle_a_write_would_be_accepted",
+    "seal_with_another_writer_outstanding"
+   ],
+   "expectations_not_met": {
+    "seal_with_another_writer_outstanding": [
+     "outcomes: OK not sealed; OK; OK sealed",
+     "L1 words 400 .. 403 hold L0 words 100 .."
+    ],
+    "seal_busy_and_same_cycle_release": [
+     "SEAL: BUSY while the refill is outstanding, accepted afterwards"
+    ],
+    "seal_in_the_cycle_a_write_would_be_accepted": [
+     "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed"
+    ]
+   }
+  },
+  {
+   "bug": "acquire_without_managing_right",
+   "file": "rtl/l1/l1_own.v",
+   "old": "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : (!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl",
+   "new": "!(c_lo < c_hi && c_hi <= capw) ? 4'd4 : c_ovl",
+   "what": "an ACQUIRE accepted from a port without the managing right",
+   "directed_scenario": "managing_right_and_control_refusals",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "managing_right_and_control_refusals"
+   ],
+   "expectations_not_met": {
+    "managing_right_and_control_refusals": [
+     "without the managing right: OWNER",
+     "RELEASE with a wrong generation: TOKEN",
+     "ACQUIRE of an entry in use: INUSE"
+    ]
+   }
+  }
+ ]
+}

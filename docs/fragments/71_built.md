@@ -21,3 +21,8 @@ section 1): it would move the boundary ahead of the L1's acceptance and need a c
 2. *The stage-d ledger.* Four development runs of the writer-index correction were first appended to `results/pe1_5d/formal/ledger.jsonl`, the closed record of
    stage d; the file was restored from `df7ac65` and the formal driver now writes to `results/pe1_5d1/formal/`. Those four runs (the table at 1, 2 and 3 ports and
    the writer-index seeded bug, about 40 s of solver time) are therefore in no ledger; the same checks are in the recorded run below.
+3. *The record of the seeded bugs in simulation.* The tool wrote its two records under the name of the last seeded bug instead of `seeded_bugs.json` and
+   `seeded_bugs_registered.json` (a shadowed variable), and those records were of the first variant of the registered check. They are kept, renamed
+   `seeded_bugs_first_variant.json` and `seeded_bugs_registered_first_variant.json` (13 of 13 and 4 of 4 detected). The tool was corrected and the seeded bugs
+   were run again; that run was made after stage e had added the urgency hint output to `rtl/l1/l1_own.v` and `rtl/l1/l1_front.v` (an output and a formal
+   block; no logic of the refinement changed), so the record in section 4 is on those files.

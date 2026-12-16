@@ -337,7 +337,7 @@ BUGS_REG = [
 ]
 
 
-def bugs(out=OUT, pt=None, only=None, name="seeded_bugs.json"):
+def bugs(out=OUT, pt=None, only=None, record="seeded_bugs.json"):
     pt = pt or next(iter(POINTS)); hw = dict(DEV, **POINTS[pt]); cfg = P.config_for(hw); S = scenarios(hw)
     rows = []
     for name, fn, old, new, scen, what in (only or BUGS):
@@ -363,7 +363,7 @@ def bugs(out=OUT, pt=None, only=None, name="seeded_bugs.json"):
         rows.append(dict(bug=name, file=fn, old=old, new=new, what=what, directed_scenario=scen, detected_by_the_directed_scenario=(scen in failed) if scen else None, scenarios_that_fail=sorted(failed), expectations_not_met={k: v[:3] for k, v in failed.items()}))
         print(("detected    " if failed else "NOT DETECTED"), name, "| directed:", scen, "->", "fails" if scen in failed else "passes" if scen else "-", "| all failing:", len(failed))
     json.dump(dict(evidence="RTL-SIMULATED (C++ bench): each change is built into rtl/ by an overlay; the expectations of the scenarios are evaluated on its log", point=pt, bugs=len(rows), detected=sum(1 for r in rows if r["scenarios_that_fail"]), rows=rows),
-              open(os.path.join(out, name), "w"), indent=1)
+              open(os.path.join(out, record), "w"), indent=1)
     return rows
 
 
@@ -425,7 +425,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "bugs":
         os.makedirs(OUT, exist_ok=True)
-        rows = bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, name="seeded_bugs_registered.json")
+        rows = bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, record="seeded_bugs_registered.json")
         sys.exit(0 if all(r["scenarios_that_fail"] or r["directed_scenario"] is None for r in rows) and all(r["detected_by_the_directed_scenario"] is not False for r in rows) else 1)
     pts = [a[a.index("--point") + 1]] if "--point" in a else None
     names = [x for i, x in enumerate(a) if not x.startswith("-") and (i == 0 or a[i - 1] != "--point")]
