@@ -217,6 +217,7 @@ module matrix_subsystem_top #(
   // PE-1.4, simulation only: statistics of the L1 RTL (16 counters of 32 bits per port, then bank reads and bank writes; list at the counters below), and the
   // BEHAVIOURAL traffic source sim/models/l1_sys_traffic.sv on L1 port 1 (a proxy; with l1s_en = 0 port 1 is the xs_* ports)
   , output wire [L1NP*16*32+64-1:0] l1x_cnt
+  , output wire [L1NP*4*32-1:0] l1x_lane      // PE-1.5 stage f, simulation only: per port the longest wait of one read lane, of one write lane, the cycles a lane of the port asks, its lane grants
   , input wire l1s_en, input wire [15:0] l1s_rlen, input wire [15:0] l1s_wlen, input wire [15:0] l1s_gap, input wire [31:0] l1s_base, input wire [31:0] l1s_span, input wire [3:0] l1s_w
   , output wire [31:0] l1s_errors, output wire [31:0] l1s_reads, output wire [31:0] l1s_writes, output wire [31:0] l1s_wread, output wire [31:0] l1s_wwritten
 `endif
@@ -375,7 +376,7 @@ module matrix_subsystem_top #(
         .bd_we(l1_bd_we), .bd_addr(l1_bd_addr), .bd_wdata(l1_bd_wdata), .bd_rdata(l1_bd_rdata), .cm_count(l1_cm_count), .cm_addr(l1_cm_addr), .cm_bytes(l1_cm_bytes),
         .es_unavail(l1_es_unavail), .es_fifo(l1_es_fifo), .es_nohdr(l1_es_nohdr), .is_unavail(l1_is_unavail), .is_credit(l1_is_credit), .o_wfifo(l1_wfifo_o), .o_wout(l1_wout), .o_rout(l1_rout));
       assign s_fl_req = xs_fl_req;
-      assign l1x_cnt = '0; assign l1s_errors = 32'd0; assign l1s_reads = 32'd0; assign l1s_writes = 32'd0; assign l1s_wread = 32'd0; assign l1s_wwritten = 32'd0;
+      assign l1x_cnt = '0; assign l1x_lane = '0; assign l1s_errors = 32'd0; assign l1s_reads = 32'd0; assign l1s_writes = 32'd0; assign l1s_wread = 32'd0; assign l1s_wwritten = 32'd0;
       assign s_rq_valid = xs_rq_valid; assign s_rq_addr = xs_rq_addr; assign s_rq_words = xs_rq_words; assign s_rq_last = xs_rq_last; assign s_ig_take = xs_ig_take; assign s_wq_valid = xs_wq_valid; assign s_wq_addr = xs_wq_addr;
       assign s_wq_words = xs_wq_words; assign s_wq_last = xs_wq_last; assign s_wq_id = xs_wq_id; assign s_wq_epoch = xs_wq_epoch; assign s_eg_count = xs_eg_count; assign s_eg_data = xs_eg_data;
     end else begin : g_l1r
@@ -394,6 +395,18 @@ module matrix_subsystem_top #(
       end
       wire [L0WB*8-1:0] bdword = bdq[(L1NB == 1) ? 0 : bdw[L1BWD-1:0]];
       assign l1_bd_rdata = (L0WB == 1) ? bdword[7:0] : bdword[l1_bd_addr[((L0WB > 1) ? $clog2(L0WB) : 1)-1:0]*8 +: 8];
+      // PE-1.5 stage f (XF6), simulation only: waiting at the bank arbiters, lane by lane (a lane asks while its valid is up and is served by a grant)
+      for (genvar gq = 0; gq < L1NP; gq++) begin : g_lw
+        reg [31:0] mr, mw, ac, gc; reg [15:0] wr_c [0:L1NLR-1]; reg [15:0] ww_c [0:L1NLW-1]; integer li;
+        wire [L1NLR-1:0] rv = g_l1.ob_rvalid[gq*L1NLR +: L1NLR], rg = g_l1.ob_rgrant[gq*L1NLR +: L1NLR]; wire [L1NLW-1:0] wv = g_l1.ob_wvalid[gq*L1NLW +: L1NLW], wg = g_l1.ob_wgrant[gq*L1NLW +: L1NLW];
+        always @(posedge clk or negedge rst_n) if (!rst_n) begin mr <= 32'd0; mw <= 32'd0; ac <= 32'd0; gc <= 32'd0; for (li = 0; li < L1NLR; li = li + 1) wr_c[li] <= 16'd0; for (li = 0; li < L1NLW; li = li + 1) ww_c[li] <= 16'd0; end
+        else begin
+          ac <= ac + (((|rv) || (|wv)) ? 32'd1 : 32'd0); gc <= gc + 32'($countones(rv & rg)) + 32'($countones(wv & wg));
+          for (li = 0; li < L1NLR; li = li + 1) begin wr_c[li] <= (rv[li] && !rg[li]) ? wr_c[li] + 16'd1 : 16'd0; if (rv[li] && !rg[li] && {16'd0, wr_c[li]} + 32'd1 > mr) mr <= {16'd0, wr_c[li]} + 32'd1; end
+          for (li = 0; li < L1NLW; li = li + 1) begin ww_c[li] <= (wv[li] && !wg[li]) ? ww_c[li] + 16'd1 : 16'd0; if (wv[li] && !wg[li] && {16'd0, ww_c[li]} + 32'd1 > mw) mw <= {16'd0, ww_c[li]} + 32'd1; end
+        end
+        assign l1x_lane[gq*128 +: 128] = {gc, ac, mw, mr};
+      end
       // the commit observation and the statistics are counted outside this file (simulation only): sim/models/l1_rtl_obs.sv
       l1_rtl_obs #(.NP(L1NP), .NB(L1NB), .NLW(L1NLW), .AW((L1NB * L1DEPTH > 1) ? $clog2(L1NB * L1DEPTH) : 1), .MKW(L0WB / L1MASKG), .MASKG(L1MASKG), .WB(L0WB), .IW(IGW), .OW(DOOW), .TGW((L1RB > 1) ? $clog2(L1RB) : 1), .FPW((L1WF > 1) ? $clog2(L1WF) : 1)) u_obs (.clk(clk), .rst_n(rst_n),
         .wvalid(g_l1.ob_wvalid[L1NLW-1:0]), .wgrant(g_l1.ob_wgrant[L1NLW-1:0]), .waddr(g_l1.ob_waddr[L1NLW*g_l1.AW1-1:0]), .wmask(g_l1.ob_wmask[L1NLW*(L0WB/L1MASKG)-1:0]),

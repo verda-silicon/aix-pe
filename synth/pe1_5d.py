@@ -77,6 +77,22 @@ def jobs_d1():
     return J
 
 
+def jobs_f():
+    """PE-1.5 stage f (docs/77 section 1): the registered request boundary against the combinational reference and the baseline with registered control"""
+    J = []; P1 = ["synth/tops/l1_port_own.v"] + L1F
+    M = (("comb", 0, 0), ("rc", 1, 0), ("rb", 0, 1), ("rc_rb", 1, 1))
+    for m, rc, rb in M:
+        J.append(dict(name=f"port_r8_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=1, R=8, GW=4, PR=0, RC=rc, RB=rb), what=f"acceptance logic of two ports, 8 entries, {m}"))
+    for m, rc, rb in (M[1], M[3]):
+        for r in (2, 16):
+            J.append(dict(name=f"port_r{r}_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=1, R=r, GW=4, PR=0, RC=rc, RB=rb), what=f"acceptance logic of two ports, {r} entries, {m}"))
+        for np_ in (1, 4):
+            J.append(dict(name=f"port_r8_p{np_}_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, NP=np_, CFGV=1, OWN=1, R=8, GW=4, PR=0, RC=rc, RB=rb), what=f"acceptance logic of {np_} port(s), 8 entries, {m}"))
+    J.append(dict(name="port_off", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=0, OWN=0), what="acceptance logic of two ports, mechanisms off (the guards of the tag)"))
+    J.append(dict(name="port_cfgv_rb", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=0, RB=1), what="acceptance logic of two ports, validated configuration and the boundary, no table (the guards alone behind a slot)"))
+    return J
+
+
 AG_IN = dict(software=("o_valid", "o_kind", "o_addr", "o_words", "o_tok", "o_tag", "o_lo", "o_hi", "o_wr", "o_rdm", "r_ready"),
              l1=("rq_ready", "rq_err", "rq_code", "ig_count", "ig_data", "wq_ready", "wq_err", "wq_code", "eg_take", "k_valid", "rc_ready", "rc_rvalid", "rc_err", "rc_code", "rc_state", "rc_gout", "cfg_ok", "cfg_err", "fl_done", "p_open", "p_epoch"),
              external=("x_ready", "xi_count", "xi_data", "xo_take"))
@@ -174,7 +190,8 @@ def main():
     only = a[a.index("--only") + 1] if "--only" in a else None
     d1 = "--d1" in a      # the refinement's list -> results/pe1_5d1/synthesis.json
     se = "--e" in a       # stage e -> results/pe1_5e/synthesis.json
-    J = [j for j in (jobs_e() if se else jobs_d1() if d1 else jobs()) if not only or j["name"].startswith(only)]
+    sf = "--f" in a       # stage f -> results/pe1_5f/synthesis.json, synthesis_depth.json
+    J = [j for j in (jobs_f() if sf else jobs_e() if se else jobs_d1() if d1 else jobs()) if not only or j["name"].startswith(only)]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(one, J))
@@ -183,8 +200,8 @@ def main():
         print(f"{r['name']:18s} ff {r.get('flip_flops')}  logic {r.get('logic_nand2_equivalents', r.get('two_input_functions'))}  depth {r.get('depth_nand2_levels', r.get('depth_two_input_levels'))}  {r.get('depth_by_path') or r.get('error')}")
     if not only:
         ver = subprocess.run(["yosys", "-V"], capture_output=True, text=True).stdout.strip()
-        assert d1 or (se and DEPTH_FLOW), "results/pe1_5d/synthesis.json is the closed record of stage d (review stop 3): run with --d1, or --e --depth"
-        od = "pe1_5e" if se else "pe1_5d1"; os.makedirs(os.path.join(ROOT, "results", od), exist_ok=True)
+        assert d1 or sf or (se and DEPTH_FLOW), "results/pe1_5d/synthesis.json is the closed record of stage d (review stop 3): run with --d1, or --e --depth"
+        od = "pe1_5f" if sf else "pe1_5e" if se else "pe1_5d1"; os.makedirs(os.path.join(ROOT, "results", od), exist_ok=True)
         json.dump(dict(evidence=("SYNTHESIZED: depth-optimal mapping into 2-input lookup tables (yosys synth; abc -lut 2): levels of two-input functions; structural, not timing" if DEPTH_FLOW else "SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires"), tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", od, "synthesis.json" if se else "synthesis_depth.json" if DEPTH_FLOW else "synthesis.json"), "w"), indent=1)
     return 0 if all("error" not in r for r in rows) else 1
 

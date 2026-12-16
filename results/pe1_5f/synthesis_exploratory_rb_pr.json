@@ -1,0 +1,42 @@
+{
+ "evidence": "SYNTHESIZED, EXPLORATORY: a variant that is NOT implemented or verified (the boundary's slot with the registered permission check of PE-1.5d.1 behind it: decision of the table one cycle before the commit, two cycles per request); a copy of rtl/l1/l1_front.v with the parameter check that forbids RB with PR removed; depth-oriented proxy",
+ "job": {
+  "name": "port_r8_rc_rb_pr",
+  "group": "port",
+  "top": "l1_port_own",
+  "params": {
+   "NP": 2,
+   "WB": 64,
+   "AW": 15,
+   "CAPW": 32768,
+   "RQ": 4,
+   "WQ": 4,
+   "NI": 4,
+   "CFGV": 1,
+   "OWN": 1,
+   "R": 8,
+   "GW": 4,
+   "PR": 1,
+   "RC": 1,
+   "RB": 1
+  },
+  "what": "acceptance logic of two ports, 8 entries, rc_rb"
+ },
+ "result": {
+  "flip_flops": 1695,
+  "two_input_functions": 11377,
+  "depth_two_input_levels": 58,
+  "depth_by_path": {
+   "request -> request_answer": 15,
+   "request -> client_ready": 9,
+   "request -> registers": 24,
+   "control -> control_answer": 4,
+   "control -> registers": 6,
+   "registers -> request_answer": 50,
+   "registers -> control_answer": 4,
+   "registers -> client_ready": 14,
+   "registers -> registers": 58
+  },
+  "seconds": 3.8
+ }
+}

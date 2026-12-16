@@ -1,0 +1,1057 @@
+{
+ "stage": "PE-1.5f",
+ "plan": "docs/77",
+ "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64, 512 KiB arena plans of stage d; the software and the external service are simulation models",
+ "recorded": "before the first run of each list",
+ "cap": "60 workload runs (docs/76 section 8)",
+ "runs": 46,
+ "thresholds": {
+  "XF4": "reported; the boundary is proposed only if the depth criterion of docs/77 section 1 holds AND the mean total-cycle cost is below 1 %",
+  "XF6": "T6a lanes of port 1 ask in at least 80 % of the cycles of the saturating runs; T6b under round robin the largest wait of one lane request is at most 3 cycles (NC - 1, NC = 4 channels on single-port banks); T6c every content check passes",
+  "XF7": "T7a at least one DENIED in every eager run; T7b every content check and every drained byte; T7c external requests == data operations that ended OK; T7d every denied operation ends OK",
+  "XF8": "none (investigation); the model's 10 % criterion decides the validated domain"
+ },
+ "sources_git_head": "bb1b375",
+ "lists": {
+  "XF4": [
+   {
+    "id": "XF4__A__rv_i_layered_g8_m8__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_i_layered_g8_m8__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_i_layered_g8_m8__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_ii_layered_g36_m4__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_ii_layered_g36_m4__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_iii_layered_g72_m4__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_iii_layered_g72_m4__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_iii_grouped_g84_m4__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_iii_grouped_g84_m4__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__kx64_stream__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__kx64_stream__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__kx64_stream__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "kx64_stream",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__kx64_stream__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__kx64_result_heavy__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__kx64_result_heavy__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__A__kx64_result_heavy__256halfofevery4096__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "kx64_result_heavy",
+    "ext": "256, half of every 4,096",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "A",
+    "reference_rc": "A__kx64_result_heavy__256halfofevery4096__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__H__h264_03_fresh__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "h264_03_fresh",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "H",
+    "reference_rc": "H__h264_03_fresh__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   },
+   {
+    "id": "XF4__H__h264_07_weight__256steady__8__own_rc_rb",
+    "list": "XF4",
+    "kind": "ideal",
+    "base": "h264_07_weight",
+    "ext": "256 steady",
+    "cfg": {
+     "operand_arenas": 6,
+     "operand_tiles": 2,
+     "result_arenas": 2,
+     "result_readouts": 4
+    },
+    "mode": "own_rc_rb",
+    "part": "H",
+    "reference_rc": "H__h264_07_weight__256steady__8__own_rc",
+    "what": "registered control + the registered request boundary; the harness's ideal agent, as XR4"
+   }
+  ],
+  "XF6": [
+   {
+    "id": "XF6__kx64_stream__plan_only__round_robin",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "plan only, round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 0,
+    "what": "reference: the plan's system traffic only (the scratch region exists and is idle); round robin"
+   },
+   {
+    "id": "XF6__kx64_stream__saturating__round_robin",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "saturating, round_robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy round_robin"
+   },
+   {
+    "id": "XF6__kx64_stream__saturating__pe_first",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "saturating, pe_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy pe_first"
+   },
+   {
+    "id": "XF6__kx64_stream__saturating__system_first",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "saturating, system_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 3,
+     "l1pw": 3,
+     "l1spr": 0,
+     "l1spw": 0
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy system_first"
+   },
+   {
+    "id": "XF6__rv_iii_layered_g72_m4__plan_only__round_robin",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "plan only, round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 0,
+    "what": "reference: the plan's system traffic only (the scratch region exists and is idle); round robin"
+   },
+   {
+    "id": "XF6__rv_iii_layered_g72_m4__saturating__round_robin",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "saturating, round_robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {},
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy round_robin"
+   },
+   {
+    "id": "XF6__rv_iii_layered_g72_m4__saturating__pe_first",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "saturating, pe_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy pe_first"
+   },
+   {
+    "id": "XF6__rv_iii_layered_g72_m4__saturating__system_first",
+    "list": "XF6",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "saturating, system_first",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1OWNR": 16,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "l1pr": 3,
+     "l1pw": 3,
+     "l1spr": 0,
+     "l1spw": 0
+    },
+    "scratch": true,
+    "sat": 1,
+    "what": "the plan's traffic and scratch refills and drains without gaps (3 in flight per direction, 16 words each); bank policy system_first"
+   }
+  ],
+  "XF7": [
+   {
+    "id": "XF7__kx64_result_heavy__1r1w__patient",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1r1w, patient",
+    "cond": "1r1w",
+    "software": "patient",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {},
+    "what": "software patient; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1r1w__eager_backoff_0",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_0",
+    "cond": "1r1w",
+    "software": "eager_backoff_0",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 0
+    },
+    "what": "software eager_backoff_0; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1r1w__eager_backoff_16",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_16",
+    "cond": "1r1w",
+    "software": "eager_backoff_16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 16
+    },
+    "what": "software eager_backoff_16; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1r1w__eager_backoff_64",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_64",
+    "cond": "1r1w",
+    "software": "eager_backoff_64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 64
+    },
+    "what": "software eager_backoff_64; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1rw_slow_responses__patient",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, patient",
+    "cond": "1rw_slow_responses",
+    "software": "patient",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4
+    },
+    "what": "software patient; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1rw_slow_responses__eager_backoff_0",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_0",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_0",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 0
+    },
+    "what": "software eager_backoff_0; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1rw_slow_responses__eager_backoff_16",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_16",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 16
+    },
+    "what": "software eager_backoff_16; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_result_heavy__1rw_slow_responses__eager_backoff_64",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_64",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 64
+    },
+    "what": "software eager_backoff_64; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_stream__1r1w__patient",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1r1w, patient",
+    "cond": "1r1w",
+    "software": "patient",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {},
+    "what": "software patient; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_stream__1r1w__eager_backoff_0",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_0",
+    "cond": "1r1w",
+    "software": "eager_backoff_0",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 0
+    },
+    "what": "software eager_backoff_0; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_stream__1r1w__eager_backoff_16",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_16",
+    "cond": "1r1w",
+    "software": "eager_backoff_16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 16
+    },
+    "what": "software eager_backoff_16; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_stream__1r1w__eager_backoff_64",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1r1w, eager_backoff_64",
+    "cond": "1r1w",
+    "software": "eager_backoff_64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "saeager": 1,
+     "sabackoff": 64
+    },
+    "what": "software eager_backoff_64; 1R1W banks, responses taken at once"
+   },
+   {
+    "id": "XF7__kx64_stream__1rw_slow_responses__patient",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, patient",
+    "cond": "1rw_slow_responses",
+    "software": "patient",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4
+    },
+    "what": "software patient; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_stream__1rw_slow_responses__eager_backoff_0",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_0",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_0",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 0
+    },
+    "what": "software eager_backoff_0; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_stream__1rw_slow_responses__eager_backoff_16",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_16",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 16
+    },
+    "what": "software eager_backoff_16; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   },
+   {
+    "id": "XF7__kx64_stream__1rw_slow_responses__eager_backoff_64",
+    "list": "XF7",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "1rw_slow_responses, eager_backoff_64",
+    "cond": "1rw_slow_responses",
+    "software": "eager_backoff_64",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "SARSQ": 2
+    },
+    "opt": {
+     "sarslow": 4,
+     "saeager": 1,
+     "sabackoff": 64
+    },
+    "what": "software eager_backoff_64; single-port banks (contention), response queue of 2, a response taken every 4th cycle (backpressure)"
+   }
+  ],
+  "XF8": [
+   {
+    "id": "XF8__kx64_stream__fw4_cr8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "fw4_cr8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw4_cr8"
+   },
+   {
+    "id": "XF8__kx64_stream__fw8_cr16",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "fw8_cr16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 16,
+     "SACRM": 1,
+     "SAFW": 8,
+     "SAFR": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw8_cr16"
+   },
+   {
+    "id": "XF8__kx64_stream__fw4_cr8_q8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "fw4_cr8_q8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "SAOPQ": 8,
+     "SARSQ": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw4_cr8_q8"
+   },
+   {
+    "id": "XF8__kx64_stream__fw8_cr16_q8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "fw8_cr16_q8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 16,
+     "SACRM": 1,
+     "SAFW": 8,
+     "SAFR": 8,
+     "SAOPQ": 8,
+     "SARSQ": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw8_cr16_q8"
+   },
+   {
+    "id": "XF8__rv_i_layered_g8_m8__fw4_cr8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "fw4_cr8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw4_cr8"
+   },
+   {
+    "id": "XF8__rv_i_layered_g8_m8__fw8_cr16",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "fw8_cr16",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 16,
+     "SACRM": 1,
+     "SAFW": 8,
+     "SAFR": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw8_cr16"
+   },
+   {
+    "id": "XF8__rv_i_layered_g8_m8__fw4_cr8_q8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "fw4_cr8_q8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1,
+     "SAFW": 4,
+     "SAFR": 4,
+     "SAOPQ": 8,
+     "SARSQ": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw4_cr8_q8"
+   },
+   {
+    "id": "XF8__rv_i_layered_g8_m8__fw8_cr16_q8",
+    "list": "XF8",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "fw8_cr16_q8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 16,
+     "SACRM": 1,
+     "SAFW": 8,
+     "SAFR": 8,
+     "SAOPQ": 8,
+     "SARSQ": 8
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "external request latency 256 cycles; fw8_cr16_q8"
+   }
+  ]
+ }
+}

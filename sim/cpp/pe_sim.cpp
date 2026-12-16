@@ -13,6 +13,7 @@
 //
 // A cycle is identified by the number of rising clock edges since the end of reset; an event at cycle c happened in the
 // clock cycle that ended at edge c.
+#include <algorithm>
 #include <chrono>
 #include <cinttypes>
 #include <cstdarg>
@@ -202,6 +203,7 @@ struct Bench {
     if (o.aeg >= 0 && eob[o.aeg].done < 0) return false;
     return cyc >= o.at;
   }
+  bool sat_stop() const { for (auto& o : sob) if (o.done < 0) return false; return true; }      // the plan's data operations are all answered: the scratch traffic stops
   bool sys_all_done() const { if (!sys_on) return true; if (agent_on && !sa_tags.empty()) return false; for (auto& o : sob) if (o.done < 0) return false; for (auto& r : rgs) if (own_on && r.st != 3) return false; return true; }
   // ---- PE-1.5d: region ownership (docs/60). The system side (port 1) is the manager: it acquires an arena generation before its first write, seals its own refills,
   // and releases a generation when its last reader is done. A result arena is sealed by the PE's last read-out of the generation (the seal flag). Software keeps the
@@ -222,6 +224,11 @@ struct Bench {
   // hold, with the retry of an ACQUIRE) and the EXTERNAL SERVICE MODEL (simulation only: request latency o_xlat, the availability pattern and width of the external
   // interface, one link for both directions if o_xshared). Neither is hardware.
   int o_s_wlo = 0, o_s_whi = 0;
+  // PE-1.5 stage f (docs/77 sections 2, 3; SOFTWARE MODELS, simulation only). o_sasat: a scratch region of port 1 (words [o_sat_lo, o_sat_hi), entry o_sat_ent) on which the
+  // software keeps refills and drains outstanding without gaps (XF6). o_saeager: a drain is given before its region is SEALED, as soon as its read-out is accepted, and is
+  // given again o_sabackoff cycles after a DENIED (XF7). o_sarslow: the software takes a response only every o_sarslow-th cycle.
+  int o_sasat = 0, o_sat_lo = 0, o_sat_hi = 0, o_sat_ent = 0, o_sat_words = 16, o_sat_out = 3, o_saeager = 0, o_sabackoff = 0, o_sarslow = 1, sat_st = 0, sat_gen = 0, sat_fl[2] = {0, 0}, sat_dir = 0;
+  ll sat_ops[2] = {0, 0}, sat_wrd[2] = {0, 0}, sa_retries = 0, sa_ok_data = 0, sa_denied_then_ok = 0; std::deque<std::pair<int, int>> sa_rt; std::vector<char> sa_was_denied; unsigned sat_rng = 12345;
   bool agent_on = false; int o_xlat = 0, o_xshared = 0, sa_next_tag = 1, sa_cfg = 0, sw_sub = 0, sr_sub = 0; bool sa_pref = false;
   struct XE { int tag, sob, words, moved, t_ready; };
   std::deque<XE> sa_xin, sa_xout; std::map<int, std::pair<int, int>> sa_tags; std::map<int, int> sa_t0;      // tag -> (0 refill, 1 drain, 2 control, 3 configure; index); tag -> cycle given
@@ -282,7 +289,7 @@ struct Bench {
       S(t->xs_eg_count, 0, XOW, i.xe_count); S(t->xs_ig_take, 0, IGW, 0);
       if (agent_on) {
         t->sa_o_valid = i.sa_valid; t->sa_o_kind = i.sa_kind; t->sa_o_addr = (uint32_t)i.sa_addr; t->sa_o_words = i.sa_words; t->sa_o_tok = i.sa_tok; t->sa_o_tag = i.sa_tag; t->sa_o_lo = i.sa_lo; t->sa_o_hi = i.sa_hi; t->sa_o_wr = i.sa_wr; t->sa_o_rdm = i.sa_rdm;
-        t->sa_r_ready = 1; t->sa_x_ready = 1; S(t->sa_xi_count, 0, XOW, i.sa_xi_count); S(t->sa_xo_take, 0, IGW, 0);
+        t->sa_r_ready = (o_sarslow <= 1) || (cyc % o_sarslow == 0); t->sa_x_ready = 1; S(t->sa_xi_count, 0, XOW, i.sa_xi_count); S(t->sa_xo_take, 0, IGW, 0);
         for (int x = 0; x < DONO; x++) setw(t->sa_xi_data, x * WBITS, L0WB, (x < i.sa_xi_count && i.sa_xi_base >= 0 && i.sa_xi_base + x < dwtot) ? ddw[i.sa_xi_base + x] : Word());
       }
       S(t->xs_wq_tok, 0, OWTK, i.xw_tok); S(t->xs_rq_tok, 0, OWTK, i.xr_tok); S(t->xs_rc_valid, 0, 1, i.rc_valid); S(t->xs_rc_op, 0, 2, i.rc_op); S(t->xs_rc_ent, 0, OWRW, i.rc_ent); S(t->xs_rc_lo, 0, OWAW, i.rc_lo); S(t->xs_rc_hi, 0, OWAW, i.rc_hi);
@@ -769,14 +776,24 @@ void Bench::sa_step() {
   own_await += t->do_await; sa_wcred += (t->sa_obs >> 6) & 1; sa_wresp += (t->sa_obs >> 7) & 1;
   if (t->own_ovf || t->og_mismatch) err("cycle %d: a sticky fault of the ownership logic (count overflow %d, guard mismatch %d)", cyc, (int)t->own_ovf, (int)t->og_mismatch);
   // ---- responses
-  if (t->sa_r_valid) {
+  if (t->sa_r_valid && t->sa_r_ready) {
     int tg = (int)t->sa_r_tag, stt = (int)t->sa_r_status, code = (int)t->sa_r_code;
     auto it = sa_tags.find(tg);
     if (it == sa_tags.end()) err("cycle %d: the agent answers tag %d, which no operation has", cyc, tg);
+    else if (it->second.first >= 6) {      // the scratch traffic of XF6: 7 its ACQUIRE, 6 a refill (index 0) or a drain (index 1)
+      if (stt != 0) err("cycle %d: an operation on the scratch region ended with status %d code %d", cyc, stt, code);
+      if (it->second.first == 7) { sat_gen = (int)t->sa_r_gen; sat_st = 2; } else { int d = it->second.second; sat_ops[d]++; sat_wrd[d] += o_sat_words; sat_fl[d]--; }
+      sa_tags.erase(it); sa_t0.erase(tg);
+    }
+    else if (it->second.first == 1 && stt == 3 && o_saeager) {      // XF7: a drain given early was DENIED: it is given again after the backoff (docs/60 RF-2)
+      int ix = it->second.second; sa_denied++; sa_ops[1]++; if (code != 9) err("cycle %d: an early drain was denied with code %d, not STATE", cyc, code);
+      sa_rt.push_back({ix, cyc + o_sabackoff}); if ((int)sa_was_denied.size() <= ix) sa_was_denied.resize(ix + 1, 0); sa_was_denied[ix] = 1;
+      sa_tags.erase(it); sa_t0.erase(tg);
+    }
     else {
       int ty = it->second.first, ix = it->second.second, cls = ty >= 2 ? 2 : ty; ll lat = cyc - sa_t0[tg];
       sa_ops[cls]++; sa_lat[cls] += lat; if (lat > sa_latmax[cls]) sa_latmax[cls] = lat;
-      if (ty <= 1) { SO& o = sob[ix]; if (stt != 0) { if (stt == 3) sa_denied++; err("cycle %d: %s %d ended with status %d code %d", cyc, ty ? "drain" : "refill", o.id, stt, code); } o.done = cyc; xs_last = cyc; if (ty == 0) sw_ack++; }
+      if (ty <= 1) { SO& o = sob[ix]; if (stt != 0) { if (stt == 3) sa_denied++; err("cycle %d: %s %d ended with status %d code %d", cyc, ty ? "drain" : "refill", o.id, stt, code); } o.done = cyc; xs_last = cyc; if (ty == 0) sw_ack++; if (stt == 0) { sa_ok_data++; if (ix < (int)sa_was_denied.size() && sa_was_denied[ix]) sa_denied_then_ok++; } }
       else if (ty == 2) { RG& r = rgs[ix >> 2]; r.busy = false; if (stt == 1 || stt == 3) err("cycle %d: a control operation ended with status %d", cyc, stt); else own_answer(ix & 3, r, stt == 2, code, (int)t->sa_r_gen); }
       else { if (stt != 0) err("cycle %d: the configuration of port 1 was refused", cyc); sa_cfg = 2; }
       sa_tags.erase(it); sa_t0.erase(tg);
@@ -785,16 +802,17 @@ void Bench::sa_step() {
   // ---- the operation offered in the cycle that ends
   bool held = cur.sa_valid && !t->sa_o_ready;
   if (cur.sa_valid && !held) {
-    if (cur.sa_type == 0) { sob[cur.sa_idx].acc = cyc; sw_sub++; sw_acc++; } else if (cur.sa_type == 1) { sob[cur.sa_idx].acc = cyc; sr_sub++; sr_acc++; } else if (cur.sa_type == 3) sa_cfg = 1;
+    if (cur.sa_type == 0) { sob[cur.sa_idx].acc = cyc; sw_sub++; sw_acc++; } else if (cur.sa_type == 1) { sob[cur.sa_idx].acc = cyc; sr_sub++; sr_acc++; } else if (cur.sa_type == 5) sa_retries++; else if (cur.sa_type == 6) sat_fl[cur.sa_idx]++; else if (cur.sa_type == 3) sa_cfg = 1;
   }
   if (held) sa_qwait++;
   // ---- the external service model: a request is served o_xlat cycles after it was taken
   if (t->sa_x_valid) { int tg = (int)t->sa_x_tag; auto it = sa_tags.find(tg); sa_xreq++;
-    if (it == sa_tags.end() || it->second.first > 1 || (int)t->sa_x_dir != it->second.first || (int)t->sa_x_words != sob[it->second.second].words) err("cycle %d: an external request (tag %d) that is no data operation of the software", cyc, tg);
+    if (it != sa_tags.end() && it->second.first == 6) { if ((int)t->sa_x_dir != it->second.second || (int)t->sa_x_words != o_sat_words) err("cycle %d: a wrong external request for the scratch traffic", cyc); (t->sa_x_dir ? sa_xout : sa_xin).push_back(XE{tg, -1, (int)t->sa_x_words, 0, cyc + o_xlat}); }
+    else if (it == sa_tags.end() || it->second.first > 1 || (int)t->sa_x_dir != it->second.first || (int)t->sa_x_words != sob[it->second.second].words) err("cycle %d: an external request (tag %d) that is no data operation of the software", cyc, tg);
     else (t->sa_x_dir ? sa_xout : sa_xin).push_back(XE{tg, it->second.second, (int)t->sa_x_words, 0, cyc + o_xlat}); }
   { int tk = (int)G(t->sa_xi_take, 0, XOW);
     if (tk > cur.sa_xi_count) err("cycle %d: the agent took %d external words, %d were offered", cyc, tk, cur.sa_xi_count);
-    if (tk && !sa_xin.empty()) { XE& x = sa_xin.front(); x.moved += tk; sob[x.sob].sent += tk; xs_wwords += tk; if (x.moved >= x.words) { sa_xin.pop_front(); sw_str++; } } }
+    if (tk && !sa_xin.empty()) { XE& x = sa_xin.front(); x.moved += tk; if (x.sob >= 0) { sob[x.sob].sent += tk; xs_wwords += tk; } if (x.moved >= x.words) { sa_xin.pop_front(); sw_str++; } } }
   // the two directions on the external interface in this and the next cycle: its width and availability; one link: the directions take turns when both have words
   auto dir_ok = [&](int c, int dir) { if (!xs_avail(c)) return false; if (!o_xshared) return true; bool in_rdy = !sa_xin.empty() && c >= sa_xin.front().t_ready, out_rdy = !sa_xout.empty() && c >= sa_xout.front().t_ready;
                                       return !(in_rdy && out_rdy) || ((c & 1) == dir); };
@@ -802,15 +820,17 @@ void Bench::sa_step() {
     if (cnt && !sa_xout.empty()) { XE& x = sa_xout.front();
       if (cyc < x.t_ready) sa_xwait_lat++; else if (!dir_ok(cyc, 1)) sa_xwait_bw++;
       else { tk = cnt < o_xsw ? cnt : o_xsw; if (tk > INGNI) tk = INGNI; if (tk > x.words - x.moved) tk = x.words - x.moved;
+        if (x.sob < 0) { x.moved += tk; if (x.moved >= x.words) sa_xout.pop_front(); S(t->sa_xo_take, 0, IGW, tk); t->eval(); goto xo_done; }
         SO& o = sob[x.sob];
         for (int i = 0; i < tk; i++) { Word wd = getw(t->sa_xo_data, i * WBITS, L0WB);
           for (int m = 0; m < L0WB; m++) { auto it = l1exp.find((int)(o.addr + (long long)o.got * L0WB + m)); if (it != l1exp.end() && it->second != wd.b[m]) xs_mis++; }
           o.data.push_back(wd); o.got++; xs_rwords++; }
         x.moved += tk; if (x.moved >= x.words) { sa_xout.pop_front(); sr_str++; } } }
     S(t->sa_xo_take, 0, IGW, tk); t->eval(); }
+  xo_done:
   if (!sa_xin.empty()) { XE& x = sa_xin.front();
     if (cyc + 1 < x.t_ready) sa_xwait_lat++; else if (!dir_ok(cyc + 1, 0)) sa_xwait_bw++;
-    else { int rem = x.words - x.moved, w = o_xsw < DONO ? o_xsw : DONO; nx.sa_xi_count = rem < w ? rem : w; nx.sa_xi_base = sob[x.sob].off + x.moved; } }
+    else { int rem = x.words - x.moved, w = o_xsw < DONO ? o_xsw : DONO; nx.sa_xi_count = rem < w ? rem : w; nx.sa_xi_base = (x.sob < 0) ? -1 : sob[x.sob].off + x.moved; } }
   // ---- the live working set (as the ideal agent's)
   { ll live = 0;
     for (auto& o : sob) { if (o.kind == 0) { if (o.acc >= 0 && (o.dma < 0 || dcur <= o.dma)) live += o.words; } else if (o.eg >= 0 && eob[o.eg].acc >= 0 && o.done < 0) live += o.words; }
@@ -829,11 +849,18 @@ void Bench::sa_step() {
     if (pass == 0 && r.st == 2 && rg_readers_done(r)) { if (r.rel_want < 0) r.rel_want = cyc; r.busy = true; give(4, 2, (int)(g << 2) | 2, 0, 0, tok((int)g), 0, 0, 0, 0); return; }
     if (pass == 1 && r.st == 1 && r.writer != 0 && rg_written(r)) { r.busy = true; give(3, 2, (int)(g << 2) | 1, 0, 0, tok((int)g), 0, 0, 0, 0); return; }
     if (pass == 2 && r.st == 0 && (r.after < 0 || rgs[r.after].st == 3)) { if (r.want < 0) r.want = cyc; r.busy = true; give(2, 2, (int)(g << 2) | 0, 0, 0, r.entry, r.lo, r.hi, r.writer, r.rdm); return; } }
+  if (o_sasat && sat_st == 0) { sat_st = 1; give(2, 7, 0, 0, 0, o_sat_ent, o_sat_lo, o_sat_hi, 1, 2); return; }      // XF6: the scratch region, port 1 its writer and its reader
+  if (!sa_rt.empty() && sa_rt.front().second <= cyc) { int ix = sa_rt.front().first; sa_rt.pop_front(); SO& o = sob[ix]; give(1, 1, ix, o.addr, o.words, tok(o.rg), 0, 0, 0, 0); nx.sa_type = 5; return; }
   bool cw = false, cr_ = false;
   if (sw_sub < (int)sw_list.size()) { SO& o = sob[sw_list[sw_sub]]; if (sys_ready(o)) { if (own_st(o.rg, 1)) cw = true; else own_w_refill++; } else if (!o.adma.empty() || !o.aops.empty()) xs_full_wait++; }
-  if (sr_sub < (int)sr_list.size()) { SO& o = sob[sr_list[sr_sub]]; if (sys_ready(o)) { if (own_st(o.rg, 2)) cr_ = true; else own_w_drain++; } }
+  if (sr_sub < (int)sr_list.size()) { SO& o = sob[sr_list[sr_sub]]; if (sys_ready(o)) { if (own_st(o.rg, 2) || (o_saeager && o.rg >= 0 && rgs[o.rg].st == 1)) cr_ = true; else own_w_drain++; }
+    else if (o_saeager && o.rg >= 0 && rgs[o.rg].st == 1 && o.aeg >= 0 && eob[o.aeg].acc >= 0 && cyc >= o.at) { bool rest = true; for (int d : o.adma) if (dcur <= d) rest = false; for (int x : o.aops) if (sob[x].done < 0) rest = false; if (rest) cr_ = true; } }
   if (cw && (!cr_ || !sa_pref)) { SO& o = sob[sw_list[sw_sub]]; give(0, 0, sw_list[sw_sub], o.addr, o.words, tok(o.rg), 0, 0, 0, 0); sa_pref = true; }
   else if (cr_) { SO& o = sob[sr_list[sr_sub]]; give(1, 1, sr_list[sr_sub], o.addr, o.words, tok(o.rg), 0, 0, 0, 0); sa_pref = false; }
+  else if (o_sasat && sat_st == 2 && !sat_stop()) {      // XF6: nothing of the plan to give in this cycle: the scratch traffic, both directions in turn, never more than o_sat_out in flight per direction
+    int d = sat_dir; if (sat_fl[d] >= o_sat_out) d ^= 1;
+    if (sat_fl[d] < o_sat_out) { sat_rng = sat_rng * 1103515245u + 12345u; int span = o_sat_hi - o_sat_lo - o_sat_words; long long a = (long long)(o_sat_lo + (span > 0 ? (int)((sat_rng >> 8) % (unsigned)span) : 0)) * L0WB;
+      give(d, 6, d, a, o_sat_words, o_sat_ent | (sat_gen << OWRW), 0, 0, 0, 0); sat_dir = d ^ 1; } }
 }
 
 void Bench::own_step() {
@@ -866,6 +893,7 @@ void Bench::bd_finish() {
     static const char* SN[16] = {"read_words", "write_words", "read_requests", "write_requests", "acknowledgments", "read_window_wait_cycles", "read_bank_wait_cycles", "read_link_wait_cycles", "write_bank_wait_cycles",
                                  "write_fifo_full_cycles", "write_no_request_cycles", "read_store_max", "write_fifo_max", "read_outstanding_max", "write_outstanding_max", "illegal_request_flag"};
     for (int p = 0; p < L1NP; p++) for (int k = 0; k < 16; k++) std::printf("L1S p%d_%s %llu\n", p, SN[k], (unsigned long long)G(t->l1x_cnt, (p * 16 + k) * 32, 32));
+    { static const char* LN[4] = {"read_lane_wait_max", "write_lane_wait_max", "lane_asking_cycles", "lane_grants"}; for (int p = 0; p < L1NP; p++) for (int k = 0; k < 4; k++) std::printf("L1S p%d_%s %llu\n", p, LN[k], (unsigned long long)G(t->l1x_lane, (p * 4 + k) * 32, 32)); }
     std::printf("L1S bank_reads %llu\nL1S bank_writes %llu\n", (unsigned long long)G(t->l1x_cnt, L1NP * 16 * 32, 32), (unsigned long long)G(t->l1x_cnt, L1NP * 16 * 32 + 32, 32));
     std::printf("L1S sys_enabled %d\nL1S sys_errors %u\nL1S sys_reads %u\nL1S sys_writes %u\nL1S sys_words_read %u\nL1S sys_words_written %u\n", (int)t->l1s_en, (unsigned)t->l1s_errors, (unsigned)t->l1s_reads, (unsigned)t->l1s_writes, (unsigned)t->l1s_wread, (unsigned)t->l1s_wwritten);
     if (t->l1s_errors) { errors++; std::printf("ERROR: L1 port 1: the traffic source saw %u errors\n", (unsigned)t->l1s_errors); }
@@ -889,6 +917,7 @@ void Bench::bd_finish() {
         std::printf("L1S sa_refills %lld\nL1S sa_drains %lld\nL1S sa_control_operations %lld\nL1S sa_refill_latency_cycles %lld\nL1S sa_drain_latency_cycles %lld\nL1S sa_control_latency_cycles %lld\n", sa_ops[0], sa_ops[1], sa_ops[2], sa_lat[0], sa_lat[1], sa_lat[2]);
         std::printf("L1S sa_refill_latency_max %lld\nL1S sa_drain_latency_max %lld\nL1S sa_control_latency_max %lld\nL1S sa_external_requests %lld\nL1S sa_wait_credit_cycles %lld\nL1S sa_wait_response_place_cycles %lld\n", sa_latmax[0], sa_latmax[1], sa_latmax[2], sa_xreq, sa_wcred, sa_wresp);
         std::printf("L1S sa_operation_queue_full_cycles %lld\nL1S sa_external_wait_latency_cycles %lld\nL1S sa_external_wait_link_cycles %lld\nL1S sa_denied %lld\n", sa_qwait, sa_xwait_lat, sa_xwait_bw, sa_denied);
+        std::printf("L1S sa_retries %lld\nL1S sa_data_operations_ok %lld\nL1S sa_denied_then_ok %lld\nL1S sa_denied_operations %d\nL1S sat_refills %lld\nL1S sat_drains %lld\nL1S sat_words_written %lld\nL1S sat_words_read %lld\n", sa_retries, sa_ok_data, sa_denied_then_ok, (int)std::count(sa_was_denied.begin(), sa_was_denied.end(), 1), sat_ops[0], sat_ops[1], sat_wrd[0], sat_wrd[1]);
       }
       if (own_on) {
         int nrel = 0; for (auto& r : rgs) nrel += (r.st == 3);
@@ -1895,7 +1924,8 @@ int main(int argc, char** argv) {
     b.sys_on = (L1 != 0 && L1NP > 1 && DMAC != 0 && o.get("l1cap", 0) != 0 && !b.sob.empty());
     b.own_on = b.sys_on && L1OWN != 0 && !b.rgs.empty();
     b.o_s_wlo = o.get("l1swlo", 0); b.o_s_whi = o.get("l1swhi", (int)((ll)L1NB * L1DEPTH));
-    b.agent_on = b.own_on && SYSA != 0; b.o_xlat = o.get("xlat", 0); b.o_xshared = o.get("xshared", 0);
+    b.agent_on = b.own_on && SYSA != 0; b.o_xlat = o.get("xlat", 0); b.o_xshared = o.get("xshared", 0); b.o_sasat = o.get("sasat", 0); b.o_sat_lo = o.get("sasat_lo", 0); b.o_sat_hi = o.get("sasat_hi", 0); b.o_sat_ent = o.get("sasat_ent", 0); b.o_sat_words = o.get("sasat_words", 16); b.o_sat_out = o.get("sasat_out", 3);
+    b.o_saeager = o.get("saeager", 0); b.o_sabackoff = o.get("sabackoff", 0); b.o_sarslow = o.get("sarslow", 1);
     if (SYSA != 0 && !b.agent_on) { std::printf("ERROR: SYSA = 1 needs a workload with regions and the capacity agent (l1cap)\n"); return 2; }
     if (L1OWN != 0 && b.sys_on && b.rgs.empty()) { std::printf("ERROR: L1OWN = 1 needs a workload with regions (l1_regions)\n"); return 2; }
     b.o_xsw = o.get("xsw", 4); b.o_xson = o.get("xson", 0); b.o_xsper = o.get("xsper", 0); b.o_xswmax = o.get("xswmax", 2); b.o_xsrmax = o.get("xsrmax", 2);
