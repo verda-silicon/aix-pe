@@ -162,8 +162,8 @@ def main():
             cov[k] = cov.get(k, 0) + v
     doc = dict(evidence="RTL-SIMULATED: rtl/l1/l1_own.v against the reference checker model/reference/own_contract.py, compared in every cycle", parameters=dict(AW=AW, CAP=CAP, GW=GW, RQ=RQ, WQ=WQ), runs=len(rows), passed=ok, coverage=dict(sorted(cov.items())),
                requests=sum(r.get("requests", 0) for r in rows), requests_refused=sum(r.get("refused", 0) for r in rows), control_operations=sum(r.get("control_operations", 0) for r in rows), cycles=sum(r.get("cycles", 0) for r in rows), rows=rows)
-    os.makedirs(os.path.join(ROOT, "results", "pe1_5d"), exist_ok=True)
-    json.dump(doc, open(os.path.join(ROOT, "results", "pe1_5d", "own_unit.json"), "w"), indent=1)
+    out = os.path.join(ROOT, "results", os.environ.get("PE_OWN_UNIT_OUT", "pe1_5d1")); os.makedirs(out, exist_ok=True)      # results/pe1_5d/own_unit.json is the closed record of stage d
+    json.dump(doc, open(os.path.join(out, "own_unit.json"), "w"), indent=1)
     print(f"{ok} of {len(rows)} runs agree with the contract in every cycle; {doc['requests']} requests ({doc['requests_refused']} refused), {doc['control_operations']} control operations, {doc['cycles']} cycles")
     return 0 if ok == len(rows) else 1
 

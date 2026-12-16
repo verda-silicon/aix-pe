@@ -14,7 +14,8 @@ import importlib.util, json, os, shutil, sys, tempfile, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 R = lambda *p: os.path.join(ROOT, *p)
 _s = importlib.util.spec_from_file_location("pe1_5a_driver", R("formal", "pe1_5a.py")); A = importlib.util.module_from_spec(_s); _s.loader.exec_module(A)
-A.OUT = R("results", "pe1_5d", "formal")
+# the records of stage d (results/pe1_5d/formal, review stop 3) are closed; runs since then go to the refinement's directory unless PE_FORMAL_OUT names another
+A.OUT = os.environ.get("PE_FORMAL_OUT") or R("results", "pe1_5d1", "formal")
 H = lambda f: R("formal", "pe1_5d", f)
 
 
