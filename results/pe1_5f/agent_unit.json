@@ -1,0 +1,2428 @@
+{
+ "evidence": "RTL-SIMULATED: rtl/sys/sys_agent.v between a random software, L1 port and external service; the rules P1 to P7 of docs/72 section 1 checked in every cycle",
+ "runs": 240,
+ "passed": 240,
+ "operations": 305024,
+ "coverage": {
+  "aborted": 14114,
+  "configurations": 6612,
+  "control_aborted": 124,
+  "control_operations": 65253,
+  "denied": 24944,
+  "external_requests": 191260,
+  "flushes": 3290,
+  "l1_resets": 1819,
+  "refused": 9162,
+  "response_ABORTED": 14238,
+  "response_DENIED": 24944,
+  "response_OK": 235252,
+  "response_REFUSED": 30590,
+  "retried_operation_ends_ABORTED": 1998,
+  "retried_operation_ends_DENIED": 3703,
+  "retried_operation_ends_OK": 26856,
+  "retried_operation_ends_REFUSED": 1367,
+  "software_retries": 33924
+ },
+ "rows": [
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1323,
+   "responses": 1323
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1318,
+   "responses": 1318
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1252,
+   "responses": 1252
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1343,
+   "responses": 1343
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1336,
+   "responses": 1336
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1286,
+   "responses": 1286
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1320,
+   "responses": 1320
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1320,
+   "responses": 1320
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1370,
+   "responses": 1370
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1318,
+   "responses": 1318
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1392,
+   "responses": 1392
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1300,
+   "responses": 1300
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1369,
+   "responses": 1369
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1343,
+   "responses": 1343
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1367,
+   "responses": 1367
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1335,
+   "responses": 1335
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1346,
+   "responses": 1346
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1285,
+   "responses": 1285
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1354,
+   "responses": 1354
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1317,
+   "responses": 1317
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1278,
+   "responses": 1278
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1237,
+   "responses": 1237
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1245,
+   "responses": 1245
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1228,
+   "responses": 1228
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1257,
+   "responses": 1257
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1278,
+   "responses": 1278
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1237,
+   "responses": 1237
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1212,
+   "responses": 1212
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1221,
+   "responses": 1221
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1157,
+   "responses": 1157
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1211,
+   "responses": 1211
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1132,
+   "responses": 1132
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1176,
+   "responses": 1176
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1247,
+   "responses": 1247
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1223,
+   "responses": 1223
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1211,
+   "responses": 1211
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1218,
+   "responses": 1218
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1175,
+   "responses": 1175
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1204,
+   "responses": 1204
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1268,
+   "responses": 1268
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1324,
+   "responses": 1324
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1353,
+   "responses": 1353
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1314,
+   "responses": 1314
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1363,
+   "responses": 1363
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1321,
+   "responses": 1321
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1399,
+   "responses": 1399
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1282,
+   "responses": 1282
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1318,
+   "responses": 1318
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1315,
+   "responses": 1315
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1387,
+   "responses": 1387
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1341,
+   "responses": 1341
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1370,
+   "responses": 1370
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1349,
+   "responses": 1349
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1352,
+   "responses": 1352
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1306,
+   "responses": 1306
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1311,
+   "responses": 1311
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1317,
+   "responses": 1317
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1319,
+   "responses": 1319
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1398,
+   "responses": 1398
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1270,
+   "responses": 1270
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1201,
+   "responses": 1201
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1292,
+   "responses": 1292
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1194,
+   "responses": 1194
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1123,
+   "responses": 1123
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1217,
+   "responses": 1217
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1284,
+   "responses": 1284
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1185,
+   "responses": 1185
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1164,
+   "responses": 1164
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1221,
+   "responses": 1221
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1151,
+   "responses": 1151
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1205,
+   "responses": 1205
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1155,
+   "responses": 1155
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1171,
+   "responses": 1171
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1182,
+   "responses": 1182
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1164,
+   "responses": 1164
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1192,
+   "responses": 1192
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1194,
+   "responses": 1194
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1207,
+   "responses": 1207
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1226,
+   "responses": 1226
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1198,
+   "responses": 1198
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1218,
+   "responses": 1218
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1408,
+   "responses": 1408
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1345,
+   "responses": 1345
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1329,
+   "responses": 1329
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1312,
+   "responses": 1312
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1291,
+   "responses": 1291
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1296,
+   "responses": 1296
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1423,
+   "responses": 1423
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1384,
+   "responses": 1384
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1339,
+   "responses": 1339
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1364,
+   "responses": 1364
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1328,
+   "responses": 1328
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1225,
+   "responses": 1225
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1298,
+   "responses": 1298
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1396,
+   "responses": 1396
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1369,
+   "responses": 1369
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1352,
+   "responses": 1352
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1336,
+   "responses": 1336
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1328,
+   "responses": 1328
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1263,
+   "responses": 1263
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1274,
+   "responses": 1274
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1266,
+   "responses": 1266
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1212,
+   "responses": 1212
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1176,
+   "responses": 1176
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1250,
+   "responses": 1250
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1206,
+   "responses": 1206
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1240,
+   "responses": 1240
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1280,
+   "responses": 1280
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1158,
+   "responses": 1158
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1192,
+   "responses": 1192
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1249,
+   "responses": 1249
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1181,
+   "responses": 1181
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1162,
+   "responses": 1162
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1220,
+   "responses": 1220
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1241,
+   "responses": 1241
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1228,
+   "responses": 1228
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1142,
+   "responses": 1142
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1253,
+   "responses": 1253
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1284,
+   "responses": 1284
+  },
+  {
+   "response_stage": "fixed order",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1188,
+   "responses": 1188
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1330,
+   "responses": 1330
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1264,
+   "responses": 1264
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1353,
+   "responses": 1353
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1366,
+   "responses": 1366
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1288,
+   "responses": 1288
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1301,
+   "responses": 1301
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1325,
+   "responses": 1325
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1347,
+   "responses": 1347
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1308,
+   "responses": 1308
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1310,
+   "responses": 1310
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1377,
+   "responses": 1377
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1415,
+   "responses": 1415
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1226,
+   "responses": 1226
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1336,
+   "responses": 1336
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1311,
+   "responses": 1311
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1310,
+   "responses": 1310
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1300,
+   "responses": 1300
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1363,
+   "responses": 1363
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1326,
+   "responses": 1326
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1372,
+   "responses": 1372
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1256,
+   "responses": 1256
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1169,
+   "responses": 1169
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1260,
+   "responses": 1260
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1165,
+   "responses": 1165
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1275,
+   "responses": 1275
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1230,
+   "responses": 1230
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1199,
+   "responses": 1199
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1174,
+   "responses": 1174
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1188,
+   "responses": 1188
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1222,
+   "responses": 1222
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1194,
+   "responses": 1194
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1194,
+   "responses": 1194
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1202,
+   "responses": 1202
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1187,
+   "responses": 1187
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1203,
+   "responses": 1203
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1274,
+   "responses": 1274
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1206,
+   "responses": 1206
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1249,
+   "responses": 1249
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1200,
+   "responses": 1200
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "fixed",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1213,
+   "responses": 1213
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1302,
+   "responses": 1302
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1338,
+   "responses": 1338
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1256,
+   "responses": 1256
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1394,
+   "responses": 1394
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1392,
+   "responses": 1392
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1362,
+   "responses": 1362
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1356,
+   "responses": 1356
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1342,
+   "responses": 1342
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1345,
+   "responses": 1345
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1328,
+   "responses": 1328
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1368,
+   "responses": 1368
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1320,
+   "responses": 1320
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1324,
+   "responses": 1324
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1293,
+   "responses": 1293
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1360,
+   "responses": 1360
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1338,
+   "responses": 1338
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1282,
+   "responses": 1282
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1312,
+   "responses": 1312
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1327,
+   "responses": 1327
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1314,
+   "responses": 1314
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1232,
+   "responses": 1232
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1207,
+   "responses": 1207
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1151,
+   "responses": 1151
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1196,
+   "responses": 1196
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1219,
+   "responses": 1219
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1200,
+   "responses": 1200
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1134,
+   "responses": 1134
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1172,
+   "responses": 1172
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1192,
+   "responses": 1192
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1170,
+   "responses": 1170
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1214,
+   "responses": 1214
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1155,
+   "responses": 1155
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1273,
+   "responses": 1273
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1147,
+   "responses": 1147
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1191,
+   "responses": 1191
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1191,
+   "responses": 1191
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1237,
+   "responses": 1237
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1159,
+   "responses": 1159
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1238,
+   "responses": 1238
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1215,
+   "responses": 1215
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 0,
+   "ok": true,
+   "operations": 1397,
+   "responses": 1397
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 1,
+   "ok": true,
+   "operations": 1319,
+   "responses": 1319
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 2,
+   "ok": true,
+   "operations": 1284,
+   "responses": 1284
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 3,
+   "ok": true,
+   "operations": 1377,
+   "responses": 1377
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 4,
+   "ok": true,
+   "operations": 1353,
+   "responses": 1353
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 5,
+   "ok": true,
+   "operations": 1316,
+   "responses": 1316
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 6,
+   "ok": true,
+   "operations": 1286,
+   "responses": 1286
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 7,
+   "ok": true,
+   "operations": 1422,
+   "responses": 1422
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 8,
+   "ok": true,
+   "operations": 1355,
+   "responses": 1355
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 9,
+   "ok": true,
+   "operations": 1330,
+   "responses": 1330
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 10,
+   "ok": true,
+   "operations": 1351,
+   "responses": 1351
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 11,
+   "ok": true,
+   "operations": 1321,
+   "responses": 1321
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 12,
+   "ok": true,
+   "operations": 1317,
+   "responses": 1317
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 13,
+   "ok": true,
+   "operations": 1373,
+   "responses": 1373
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 14,
+   "ok": true,
+   "operations": 1362,
+   "responses": 1362
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 15,
+   "ok": true,
+   "operations": 1348,
+   "responses": 1348
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 16,
+   "ok": true,
+   "operations": 1227,
+   "responses": 1227
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 17,
+   "ok": true,
+   "operations": 1360,
+   "responses": 1360
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 18,
+   "ok": true,
+   "operations": 1312,
+   "responses": 1312
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 4,
+   "control_answer_cycles_later": 0,
+   "seed": 19,
+   "ok": true,
+   "operations": 1287,
+   "responses": 1287
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 0,
+   "ok": true,
+   "operations": 1204,
+   "responses": 1204
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 1,
+   "ok": true,
+   "operations": 1271,
+   "responses": 1271
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 2,
+   "ok": true,
+   "operations": 1205,
+   "responses": 1205
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 3,
+   "ok": true,
+   "operations": 1232,
+   "responses": 1232
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 4,
+   "ok": true,
+   "operations": 1250,
+   "responses": 1250
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 5,
+   "ok": true,
+   "operations": 1288,
+   "responses": 1288
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 6,
+   "ok": true,
+   "operations": 1272,
+   "responses": 1272
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 7,
+   "ok": true,
+   "operations": 1179,
+   "responses": 1179
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 8,
+   "ok": true,
+   "operations": 1225,
+   "responses": 1225
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 9,
+   "ok": true,
+   "operations": 1190,
+   "responses": 1190
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 10,
+   "ok": true,
+   "operations": 1179,
+   "responses": 1179
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 11,
+   "ok": true,
+   "operations": 1182,
+   "responses": 1182
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 12,
+   "ok": true,
+   "operations": 1180,
+   "responses": 1180
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 13,
+   "ok": true,
+   "operations": 1184,
+   "responses": 1184
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 14,
+   "ok": true,
+   "operations": 1190,
+   "responses": 1190
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 15,
+   "ok": true,
+   "operations": 1247,
+   "responses": 1247
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 16,
+   "ok": true,
+   "operations": 1240,
+   "responses": 1240
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 17,
+   "ok": true,
+   "operations": 1231,
+   "responses": 1231
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 18,
+   "ok": true,
+   "operations": 1174,
+   "responses": 1174
+  },
+  {
+   "response_stage": "round robin",
+   "credit_mode": "shared with reserve",
+   "credits": 2,
+   "control_answer_cycles_later": 2,
+   "seed": 19,
+   "ok": true,
+   "operations": 1220,
+   "responses": 1220
+  }
+ ]
+}

@@ -31,21 +31,21 @@ OUT = ("o_ready r_valid r_tag r_status r_code r_state r_gen rq_valid rq_addr rq_
        "cfg_valid cfg_wlo cfg_whi cfg_manage fl_req x_valid x_dir x_words x_tag x_flush xi_take xo_count xo_data o_crw o_crr o_fw o_fr o_wcred o_wresp").split()
 
 
-def build(CR, CRM, FW, FR, OPQ, RSQ, overlay=None):
-    d = os.path.join(BUILD, "agent_unit", f"c{CR}m{CRM}f{FW}{FR}q{OPQ}{RSQ}" + ("_" + os.path.basename(overlay) if overlay else "")); os.makedirs(d, exist_ok=True)
+def build(CR, CRM, FW, FR, OPQ, RSQ, overlay=None, RSRR=0):
+    d = os.path.join(BUILD, "agent_unit", f"c{CR}m{CRM}f{FW}{FR}q{OPQ}{RSQ}" + ("rr" if RSRR else "") + ("_" + os.path.basename(overlay) if overlay else "")); os.makedirs(d, exist_ok=True)
     exe = os.path.join(d, "Vsys_agent"); src = os.path.join(overlay, "sys_agent.v") if overlay else os.path.join(ROOT, "rtl", "sys", "sys_agent.v"); cpp = os.path.join(ROOT, "sim", "cpp", "agent_sim.cpp")
     if not os.path.exists(exe) or os.path.getmtime(exe) < max(os.path.getmtime(src), os.path.getmtime(cpp)):
         r = subprocess.run(["verilator", "--cc", "--exe", "--build", "-j", "2", "-Wno-fatal", "-Wno-WIDTH", "-Wno-BLKSEQ", "-Wno-UNUSED", "-CFLAGS", "-std=gnu++17", "--top-module", "sys_agent", "-GWB=1", f"-GNI={NI}", f"-GNO={NO}",
-                            f"-GOPQ={OPQ}", f"-GRSQ={RSQ}", f"-GFW={FW}", f"-GFR={FR}", f"-GCR={CR}", f"-GCRM={CRM}", f"-GTKW={TKW}", f"-GRW={RW}", f"-GGW={GW}", f"-GAW1={AW1}", f"-GPW={PW}", f"-GNP={NP}", f"-GTGW={TGW}",
+                            f"-GOPQ={OPQ}", f"-GRSQ={RSQ}", f"-GFW={FW}", f"-GFR={FR}", f"-GCR={CR}", f"-GCRM={CRM}", f"-GRSRR={RSRR}", f"-GTKW={TKW}", f"-GRW={RW}", f"-GGW={GW}", f"-GAW1={AW1}", f"-GPW={PW}", f"-GNP={NP}", f"-GTGW={TGW}",
                             "--Mdir", d, src, cpp], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(r.stdout[-1500:] + r.stderr[-1500:])
     return exe
 
 
-def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, overlay=None):
+def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, overlay=None, RSRR=0):
     rng = random.Random(seed * 7919 + CR * 31 + CRM)
-    proc = subprocess.Popen([build(CR, CRM, FW, FR, OPQ, RSQ, overlay)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    proc = subprocess.Popen([build(CR, CRM, FW, FR, OPQ, RSQ, overlay, RSRR)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
 
     def io(flag, d):
         proc.stdin.write(" ".join(f"{(flag if k == 'flag' else d.get(k, 0)):x}" for k in IN) + "\n"); proc.stdin.flush()
@@ -254,20 +254,22 @@ def main():
     cycles = int(a[a.index("--cycles") + 1]) if "--cycles" in a else 4000
     rows = []
     from concurrent.futures import ThreadPoolExecutor
-    for CRM in (0, 1, 2):
+    STAGE_F = "--f" in a      # stage f: both response stages (RSRR 0 the fixed order of stage e, 1 round robin) -> results/pe1_5f/agent_unit.json
+    for RSRR in ((0, 1) if STAGE_F else (0,)):
+      for CRM in (0, 1, 2):
         for CR, late in ((4, 0), (2, 2)):
-            build(CR, CRM, 2, 2, 4, 4)
+            build(CR, CRM, 2, 2, 4, 4, RSRR=RSRR)
             with ThreadPoolExecutor(6) as ex:
-                res = list(ex.map(lambda s_: one(s_, cycles, CR=CR, CRM=CRM, rc_late=late), range(seeds)))
+                res = list(ex.map(lambda s_: one(s_, cycles, CR=CR, CRM=CRM, rc_late=late, RSRR=RSRR), range(seeds)))
             for s_, r in enumerate(res):
-                rows.append(dict(credit_mode=("fixed", "shared", "shared with reserve")[CRM], credits=CR, control_answer_cycles_later=late, seed=s_, **r))
+                rows.append(dict(response_stage=("fixed order", "round robin")[RSRR], credit_mode=("fixed", "shared", "shared with reserve")[CRM], credits=CR, control_answer_cycles_later=late, seed=s_, **r))
                 if not r["ok"]:
-                    print("FAIL", CRM, CR, s_, r["why"])
+                    print("FAIL", RSRR, CRM, CR, s_, r["why"])
     ok = sum(1 for r in rows if r["ok"]); cov = {}
     for r in rows:
         for k, v in r.pop("coverage", {}).items():
             cov[k] = cov.get(k, 0) + v
-    out = os.path.join(ROOT, "results", "pe1_5e"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(ROOT, "results", "pe1_5f" if STAGE_F else "pe1_5e"); os.makedirs(out, exist_ok=True)
     json.dump(dict(evidence="RTL-SIMULATED: rtl/sys/sys_agent.v between a random software, L1 port and external service; the rules P1 to P7 of docs/72 section 1 checked in every cycle", runs=len(rows), passed=ok,
                    operations=sum(r.get("operations", 0) for r in rows), coverage=dict(sorted(cov.items())), rows=rows), open(os.path.join(out, "agent_unit.json"), "w"), indent=1)
     print(f"{ok} of {len(rows)} runs keep P1 to P7; {sum(r.get('operations', 0) for r in rows)} operations; {dict(sorted(cov.items()))}")

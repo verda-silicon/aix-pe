@@ -64,7 +64,7 @@ module matrix_subsystem_top #(
   parameter L1OWNPR = 0, parameter L1OWNRC = 0, parameter L1OWNRB = 0,     // PE-1.5d.1 (docs/60 section 18.2): registered permission check; registered control operations (both 0: the combinational reference)
   // PE-1.5 stage e (docs/72, docs/73; EXPERIMENTAL): SYSA = 1 puts the system-side agent rtl/sys/sys_agent.v on L1 port 1 (needs L1NP = 2, L1OWN = 1): the xs_* request pins
   // of port 1 are then not used and the sa_* pins are its software side and its external side.
-  parameter SYSA = 0, parameter SAOPQ = 4, parameter SARSQ = 4, parameter SAFW = 2, parameter SAFR = 2, parameter SACR = 4, parameter SACRM = 1,
+  parameter SYSA = 0, parameter SAOPQ = 4, parameter SARSQ = 4, parameter SAFW = 2, parameter SAFR = 2, parameter SACR = 4, parameter SACRM = 1, parameter SARSRR = 0,
   parameter DOBYP = 0,                     // variant B engine: 1 a descriptor authorized while the read stage is free starts in that cycle
   // derived (do not override)
   parameter LD = (KMAX > C) ? KMAX : C,
@@ -276,7 +276,7 @@ module matrix_subsystem_top #(
       if (SYSA != 0) begin : g_sysa
         if (L1NP != 2 || L1OWN == 0) begin : g_illegal_s PE_ILLEGAL_PARAMETERS_SYSA_needs_L1NP_2_and_L1OWN u(); end
         wire [$clog2(SACR+1)-1:0] ob_crw, ob_crr; wire [((SAFW > 1) ? $clog2(SAFW) : 1):0] ob_fw; wire [((SAFR > 1) ? $clog2(SAFR) : 1):0] ob_fr; wire ob_wc, ob_wr;
-        sys_agent #(.WB(L0WB), .NI(INGNI), .NO(DONO), .OPQ(SAOPQ), .RSQ(SARSQ), .FW(SAFW), .FR(SAFR), .CR(SACR), .CRM(SACRM), .TKW(OWTK), .RW(OWRW), .GW(L1OWNGW), .AW1(L1AWX + 1), .PW(OWPW), .NP(L1NP), .TGW(8)) u_sa (.clk(clk), .rst_n(rst_n),
+        sys_agent #(.WB(L0WB), .NI(INGNI), .NO(DONO), .OPQ(SAOPQ), .RSQ(SARSQ), .FW(SAFW), .FR(SAFR), .CR(SACR), .CRM(SACRM), .RSRR(SARSRR), .TKW(OWTK), .RW(OWRW), .GW(L1OWNGW), .AW1(L1AWX + 1), .PW(OWPW), .NP(L1NP), .TGW(8)) u_sa (.clk(clk), .rst_n(rst_n),
           .o_valid(sa_o_valid), .o_ready(sa_o_ready), .o_kind(sa_o_kind), .o_addr(sa_o_addr), .o_words(sa_o_words), .o_tok(sa_o_tok), .o_tag(sa_o_tag), .o_lo(sa_o_lo), .o_hi(sa_o_hi), .o_wr(sa_o_wr), .o_rdm(sa_o_rdm),
           .r_valid(sa_r_valid), .r_ready(sa_r_ready), .r_tag(sa_r_tag), .r_status(sa_r_status), .r_code(sa_r_code), .r_state(sa_r_state), .r_gen(sa_r_gen),
           .rq_valid(sg_rq_valid), .rq_ready(c_rq_ready[1]), .rq_err(a_rq_err[1]), .rq_code(a_rq_code4[4 +: 4]), .rq_addr(sg_rq_addr), .rq_words(sg_rq_words), .rq_tok(sg_rq_tok),

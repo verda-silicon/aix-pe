@@ -22,7 +22,7 @@
 //   abort           a FLUSH operation, or the L1's reset seen on the port (its flush done without a request of this agent): every operation in flight is
 //                   answered ABORTED (one that had completed: OK), the credits are returned, `x_flush` is raised, and the port's flush handshake is done.
 // Nothing here orders operations by content, predicts, or retries: a DENIED or REFUSED operation is answered and forgotten; retrying is software's (docs/60 RF-2).
-module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, parameter OPQ = 4, parameter RSQ = 4, parameter FW = 2, parameter FR = 2, parameter CR = 4, parameter CRM = 1,
+module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, parameter OPQ = 4, parameter RSQ = 4, parameter FW = 2, parameter FR = 2, parameter CR = 4, parameter CRM = 1, parameter RSRR = 0,
                    parameter TKW = 7, parameter RW = 3, parameter GW = 4, parameter AW1 = 16, parameter PW = 1, parameter NP = 2, parameter TGW = 8,
                    parameter IW = $clog2(NI + 1), parameter OW = $clog2(NO + 1), parameter QW = (OPQ > 1) ? $clog2(OPQ) : 1, parameter SW = (RSQ > 1) ? $clog2(RSQ) : 1,
                    parameter FWW = (FW > 1) ? $clog2(FW) : 1, parameter FRW = (FR > 1) ? $clog2(FR) : 1, parameter CW = $clog2(CR + 1)) (
@@ -129,8 +129,18 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
   wire w_done_head = (wc_all != 0) && (ab || wc_ak != 0);            // the oldest refill in flight can be answered: acknowledged, or aborted
   wire r_done_head = (rc_all != 0) && (ab || rc_dt != 0);
   // priority: control answer, refusals, refill, drain
-  wire s_c = hc_v, s_hw = !s_c && hw_v, s_hr = !s_c && !s_hw && hr_v, s_w = !s_c && !s_hw && !s_hr && w_done_head, s_r = !s_c && !s_hw && !s_hr && !s_w && r_done_head;
-  wire s_any = rs_room && (s_c || s_hw || s_hr || s_w || s_r);
+  // RSRR = 0 (stage e, the reference): a fixed order: control answer, refusals, refill, drain. A stream of control answers and refusals can then keep a finished
+  //   refill's or drain's response waiting without bound (found by the progress lemmas of stage f: formal/pe1_5d.py, group prog).
+  // RSRR = 1 (stage f): round robin over the five sources from the one after the source served last: a source that is ready waits at most 4 cycles with room.
+  reg [2:0] s_p; wire [4:0] s_av = {r_done_head, w_done_head, hr_v, hw_v, hc_v};
+  reg [4:0] s_oh; integer si; reg [3:0] sx;
+  always @* begin
+    s_oh = 5'd0;
+    if (RSRR != 0) begin for (si = 4; si >= 0; si = si - 1) begin sx = {1'b0, s_p} + si[3:0]; if (sx >= 4'd5) sx = sx - 4'd5; if (s_av[sx[2:0]]) s_oh = 5'd1 << sx[2:0]; end end
+    else s_oh = s_av[0] ? 5'd1 : s_av[1] ? 5'd2 : s_av[2] ? 5'd4 : s_av[3] ? 5'd8 : s_av[4] ? 5'd16 : 5'd0;
+  end
+  wire s_c = s_oh[0], s_hw = s_oh[1], s_hr = s_oh[2], s_w = s_oh[3], s_r = s_oh[4];
+  wire s_any = rs_room && (|s_oh);
   wire [1:0] w_st = (wc_ak != 0 || w_ack) ? ST_OK : ST_AB,      // (an acknowledgment of this very cycle counts)
              r_st = (rc_dt != 0) ? ST_OK : ST_AB;
   wire [TGW+2+4+2+GW-1:0] s_rec = s_c ? {hc_g, hc_st, hc_c, hc_s, hc_t} : s_hw ? {{GW{1'b0}}, 2'd0, hw_c, hw_s, hw_t} : s_hr ? {{GW{1'b0}}, 2'd0, hr_c, hr_s, hr_t} :
@@ -145,7 +155,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     for (i = 0; i < 3; i = i + 1) begin qh[i] <= {QW{1'b0}}; qt[i] <= {QW{1'b0}}; qn[i] <= {(QW+1){1'b0}}; end
     w_rs <= 0; w_ak <= 0; w_dt <= 0; w_xr <= 0; w_tl <= 0; wc_all <= 0; wc_ak <= 0; wc_dt <= 0; wc_xr <= 0; r_rs <= 0; r_dt <= 0; r_xr <= 0; r_tl <= 0; rc_all <= 0; rc_dt <= 0; rc_xr <= 0;
     w_rem <= 16'd0; r_rem <= 16'd0; crw <= {CW{1'b0}}; crr <= {CW{1'b0}}; ab <= 1'b0; hw_v <= 1'b0; hr_v <= 1'b0; hc_v <= 1'b0; c_wait <= 1'b0; c_fl <= 1'b0; xrr <= 1'b0; fq <= 1'b0; opq_ <= 1'b0;
-    rsh <= {SW{1'b0}}; rst_ <= {SW{1'b0}}; rsn <= {(SW+1){1'b0}};
+    rsh <= {SW{1'b0}}; rst_ <= {SW{1'b0}}; rsn <= {(SW+1){1'b0}}; s_p <= 3'd0;
   end else begin
     opq_ <= p_open;
     // the operation queues
@@ -206,6 +216,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
       if (s_hw) hw_v <= 1'b0;
       if (s_hr) hr_v <= 1'b0;
     end
+    if (s_any) s_p <= s_oh[0] ? 3'd1 : s_oh[1] ? 3'd2 : s_oh[2] ? 3'd3 : s_oh[3] ? 3'd4 : 3'd0;
     if (r_pop) rsh <= (rsh == RSQ - 1) ? {SW{1'b0}} : rsh + 1'b1;
     rsn <= rsn + (s_any ? 1'b1 : 1'b0) - (r_pop ? 1'b1 : 1'b0);
     // abort: a FLUSH operation, or the L1's reset
@@ -270,7 +281,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     // A5
     assert (qn[0] <= OPQ && qn[1] <= OPQ && qn[2] <= OPQ && rsn <= RSQ && qh[0] < OPQ && qh[1] < OPQ && qh[2] < OPQ && rsh < RSQ && rst_ < RSQ);
     assert ((({4'd0, rsh} + {4'd0, rsn}) % RSQ) == {4'd0, rst_});
-    assert (!(c_wait && hc_v));
+    assert (!(c_wait && hc_v)); assert (s_p < 3'd5);
     for (i = 0; i < 3; i = i + 1) assert ((({4'd0, qh[i]} + {4'd0, qn[i]}) % OPQ) == {4'd0, qt[i]} && qt[i] < OPQ);
     if (c_wait) assert (qn[2] != 0 && c_is_rc && !ab);          // a control answer is awaited only for the control operation at the head, and not during an abort
     if (c_fl) assert (ab && qn[2] != 0 && ck == 3'd6 && !c_wait && !hc_v);      // an abort a FLUSH operation started: that operation is at the head until the sweep is done
@@ -298,6 +309,69 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     if (o_valid && o_kind <= 3'd1) assume (o_words >= 16'd1 && o_words <= 16'd3);
     assert (f_stall <= PROGN);
     cover (f_stall == PROGN);
+    cover (f_stall == 6'd1); cover (f_stall == 6'd2); cover (f_stall == 6'd3); cover (f_stall == 6'd4); cover (f_stall == 6'd5); cover (f_stall == 6'd6); cover (f_stall == 6'd7);      // stage f: which stalls are reachable at all
+  end
+`endif
+`ifdef FORMAL_AGT_LEM
+  // PE-1.5 stage f (docs/77 section 5; formal/pe1_5d.py, group prog): LOCAL PROGRESS LEMMAS of the agent, each by induction. They are CONDITIONAL statements: every
+  // lemma names the environmental assumption it needs (none, for most), and the assumptions are switched on one by one by FORMAL_AGT_LEM bits so that no lemma is
+  // proved under an assumption it does not name. Unconditional SAFETY is the block above (A1 to A5) and assumes nothing.
+  //   G1  (L-zero) a data phase can always move: while a refill (drain) is in its data phase and there is no abort, words remain to be moved
+  //   G2  (no assumption) the external request alternates: a direction that can go and whose request the service would take is not passed over twice running
+  //   G3  (X-data, L-data) in its data phase a refill (drain) moves at least one word per cycle: its data phase lasts at most its length in cycles
+  //   G5  (no assumption; RSRR = 1) responses: a finished refill, a finished drain, a refusal or a control answer is passed over in at most GB = 4 cycles in which the
+  //       response queue has room. With RSRR = 0 (the fixed order) there is NO such bound for a refill or a drain: the expected counterexample
+  //   G7  (no assumption) the abort sweep forms one response in every cycle with room while anything is in flight or held, and nothing new is authorized during it
+  localparam GL = `FORMAL_AGT_LEM;      // bit 0: assume X-data and L-data (for G3)
+  localparam GB = `FORMAL_AGT_GB;       // the bound tried for G5
+  reg [15:0] f_wph, f_rph; reg [3:0] f_g [0:4]; reg f_xpw, f_xpr; integer fg;
+  function [FWW-1:0] f_wi; input integer j; integer t; begin t = w_rs + j; if (t >= FW) t = t - FW; f_wi = t[FWW-1:0]; end endfunction      // the j-th refill in flight, from the oldest
+  function [FRW-1:0] f_ri; input integer j; integer t; begin t = r_rs + j; if (t >= FR) t = t - FR; f_ri = t[FRW-1:0]; end endfunction
+  function [3:0] f_dist; input [2:0] src; begin f_dist = (src >= s_p) ? {1'b0, src} - {1'b0, s_p} : {1'b0, src} + 4'd5 - {1'b0, s_p}; end endfunction      // places from the pointer to a source
+  always @(posedge clk) if (!rst_n) begin f_wph <= 16'd0; f_rph <= 16'd0; for (fg = 0; fg < 5; fg = fg + 1) f_g[fg] <= 4'd0; f_xpw <= 1'b0; f_xpr <= 1'b0; end else begin
+    f_wph <= (w_data && !ab && !w_last) ? f_wph + 16'd1 : 16'd0; f_rph <= (r_data && !ab && !r_last) ? f_rph + 16'd1 : 16'd0;      // cycles of the current data phase so far
+    for (fg = 0; fg < 5; fg = fg + 1) f_g[fg] <= (s_av[fg] && rs_room && !s_oh[fg]) ? ((f_g[fg] == 4'd15) ? 4'd15 : f_g[fg] + 4'd1) : 4'd0;      // cycles with room in which a ready source was passed over
+    f_xpw <= w_can && x_ready && !(x_fire && !x_sel); f_xpr <= r_can && x_ready && !(x_fire && x_sel);      // passed over although it could go
+  end
+  always @(*) if (!f_init) begin
+    if (GL & 1) assume (xi_count != 0 && eg_take == eg_count && ig_count != 0 && xo_take == xo_count);
+    // L-zero, ASSUMED for G1 (a guarantee of the L1's guard, docs/39 code 1): the L1 never accepts a request of zero words. Without it a zero-length operation is
+    // authorized and its data phase never ends: the agent does not check the length itself
+    if (w_fire && wq_words == 16'd0) assume (wq_err);
+    if (r_fire && rq_words == 16'd0) assume (rq_err);
+    // G1
+    if (w_data && !ab) assert (w_rem != 16'd0);
+    if (r_data && !ab) assert (r_rem != 16'd0);
+    // what makes G1 inductive: outside an abort the stage pointers are the oldest entry plus the stage counts, and every operation in flight has a length
+    if (!ab) begin
+      assert (f_wi(wc_xr) == w_xr);
+      assert (f_wi(wc_dt) == w_dt);
+      assert (f_wi(wc_all) == w_tl && w_rs < FW);
+      assert (f_ri(rc_xr) == r_xr && f_ri(rc_dt) == r_dt && f_ri(rc_all) == r_tl && r_rs < FR);
+      for (fg = 0; fg < FW; fg = fg + 1) if (fg < wc_all) assert (wn[f_wi(fg)] != 16'd0);
+      for (fg = 0; fg < FR; fg = fg + 1) if (fg < rc_all) assert (rn[f_ri(fg)] != 16'd0);
+    end
+    else begin      // during an abort the stage pointers stand at the end of the table (nothing more moves); the table's end is still the oldest entry plus the number in flight
+      assert (w_xr == w_tl && w_dt == w_tl && f_wi(wc_all) == w_tl && w_rs < FW);
+      assert (r_xr == r_tl && r_dt == r_tl && f_ri(rc_all) == r_tl && r_rs < FR);
+    end
+    // G2
+    if (f_xpw && w_can && x_ready) assert (x_fire && !x_sel);
+    if (f_xpr && r_can && x_ready) assert (x_fire && x_sel);
+    // G3
+    if (GL & 1) begin
+      if (w_data && !ab) assert (xi_take != 0);
+      if (r_data && !ab) assert (ig_take != 0);
+    end
+    // G5
+    for (fg = 0; fg < 5; fg = fg + 1) begin
+      assert (f_g[fg] <= GB);
+      if (RSRR != 0 && f_g[fg] != 4'd0) assert (f_g[fg] + f_dist(fg[2:0]) <= 4'd4);      // what makes the bound inductive: a passed-over source is that much nearer to the pointer
+    end
+    // G7
+    if (ab && rs_room && (wc_all != 0 || rc_all != 0 || hw_v || hr_v || hc_v)) assert (s_any);
+    if (ab) assert (!wq_valid && !rq_valid && !rc_valid && !x_valid && !cfg_valid);
+    cover (f_g[3] == GB); cover (f_g[4] == GB); cover (f_g[0] == GB); cover (ab && s_any); cover (f_xpw); cover (f_xpr);
   end
 `endif
 `endif

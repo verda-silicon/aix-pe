@@ -299,3 +299,24 @@ seeded_rb("rb_write_token_not_registered", "assign e_wa = sw_a; assign e_wn = sw
           "the table is given a token that is not the slot's nor the client's: a split decision between the guard and the table")
 seeded_rb("rb_guard_gets_the_clients_address", "assign g_rq_addr[gp*32 +: 32] = e_ra;", "assign g_rq_addr[gp*32 +: 32] = rq_addr[gp*32 +: 32];", "the guard decides on a field that is not the slot's")
 seeded_rb("rb_valid_to_the_guard_without_the_boundary", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp] && w_m;", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp];", "a write reaches the guard in a cycle without a matching slot: decided on a stale or empty slot")
+
+
+# ================================================================ PE-1.5 stage f (docs/77 section 5): the agent's forward progress; budget line "progress"
+LEM = ("{c}. rtl/sys/sys_agent.v alone, local progress lemmas (the file's block FORMAL_AGT_LEM), response stage {rs}: G1 a data phase always has words to move; G2 the external request alternates between the "
+       "directions; G5 a response source that is ready (control answer, refill refusal, drain refusal, finished refill, finished drain) is passed over in at most {g} cycles with room in the response queue; G7 the abort sweep "
+       "answers one operation per cycle with room and authorizes nothing. {a}. With the conservation invariants A1 to A5 as part of the induction. REDUCED: queues of 2, {fw} in flight per direction, {cr} credits")
+def lem(name, par, g, exp, a="ASSUMED: L-zero only (the L1 accepts no request of zero words: its guard's code 1); every other input free", gl=0, c=None, depth=14, k=1):
+    f = dict(AG, **par)
+    C(name, "FE6", "prog", "sys_agent", AGT, f, depth, k, LEM.format(c=c or ("INDUCTIVE" if exp == "PASS" else "EXPECTED COUNTEREXAMPLE"), rs="ROUND ROBIN (RSRR = 1)" if f.get("RSRR") else "FIXED ORDER (RSRR = 0, stage e)", g=g, a=a, fw=f["FW"], cr=f["CR"]),
+      rtl_defines=["FORMAL_AGT", f"FORMAL_AGT_LEM={gl}", f"FORMAL_AGT_GB={g}"], defines=["FORMAL"], expect=exp, cover=24)
+lem("prog_lemmas_round_robin", dict(RSRR=1), 4, "PASS")
+lem("prog_lemmas_round_robin_bound_3", dict(RSRR=1), 3, "FAIL", c="EXPECTED COUNTEREXAMPLE (the bound of 4 is tight)")
+lem("prog_lemmas_round_robin_data_phase", dict(RSRR=1), 4, "PASS", a="ASSUMED: L-zero, and (X-data, L-data): the external side offers a word and takes a word in every cycle, and so does the L1. Then G3: in a data phase at least one word moves per cycle", gl=1)
+lem("prog_lemmas_round_robin_fixed_credits", dict(RSRR=1, CRM=0), 4, "PASS")
+lem("prog_lemmas_round_robin_4_credits_3_in_flight", dict(RSRR=1, CR=4, FW=3, FR=3), 4, "PASS")
+lem("prog_fixed_order_starves_a_finished_operation", dict(RSRR=0), 10, "FAIL", c="EXPECTED COUNTEREXAMPLE, 30 cycles from reset: with the FIXED order of stage e a finished refill's or drain's response is passed over for more than 10 cycles with room, "
+    "by control answers and refusals that keep coming (the finding that led to RSRR = 1)", depth=30, k=0)
+# the covers of the bounded progress check under cooperation: which stalls are reachable (docs/76 section 6: no tightness claimed without evidence)
+for rs in (0, 1):
+    C(f"prog_stall_reach_bound_14_rsrr{rs}", "FE6", "prog", "sys_agent", AGT, dict(AG, OPQ=2, RSQ=2, RSRR=rs), 14, 0, "BOUNDED, 14 cycles from reset; the purpose is the COVERS: under the cooperation assumptions of the bounded progress check, which lengths of a stall "
+      f"(consecutive cycles without a response while something is held) are reachable within 14 cycles. The assertion is the bound of 8. Response stage RSRR = {rs}", rtl_defines=["FORMAL_AGT", "FORMAL_AGT_PROG=8"], defines=["FORMAL"], cover=14, informative=True)

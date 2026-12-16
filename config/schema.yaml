@@ -92,6 +92,7 @@ rtl_pe1_5d:
   SAFR:     {type: int, min: 1, max: 16, default: 2, doc: "agent: drains in flight"}
   SACR:     {type: int, min: 1, max: 32, default: 4, doc: "agent: credits (external requests outstanding)"}
   SACRM:    {type: int, choices: [0, 1, 2], default: 1, doc: "agent: credit mode: 0 fixed per direction, 1 shared, 2 shared with one reserved per direction"}
+  SARSRR:   {type: int, choices: [0, 1], default: 0, doc: "PE-1.5 stage f: the agent's response stage: 0 the fixed order of stage e (control answer, refusals, refill, drain); 1 round robin over the five sources (a ready source waits at most 4 cycles with room)"}
   DOBYP:    {type: int, choices: [0, 1], default: 0, doc: "variant B read-out engine: 1 a descriptor authorized while the read stage is free starts in that cycle"}
 architecture:
   target_clock_ghz:        {type: number}

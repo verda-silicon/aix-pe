@@ -1,0 +1,254 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T20:10:48",
+ "ended": "2026-12-15T20:26:32",
+ "group": "pathcfg",
+ "whole_group": true,
+ "checks": 3,
+ "as_planned": 3,
+ "rows": [
+  {
+   "name": "path_cfg_1r1w",
+   "row": "C4,FD8",
+   "group": "pathcfg",
+   "top": "path_cfg_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. The composed DMA-OUT path of stage a (formal/pe1_5a/dmao_path_fv.sv: the engine behind its transaction guard, the link controller, rtl/l1/l1_top.v under port contract version 2; one symbolic L1 word address; X1 to X3, D1 to D5 unchanged) with rtl/l1/l1_front.v, CFGV = 1, between the PE side and the L1 as in the subsystem top. The environmental assumption E1 of stage a (the window's upper limit inside the capacity) is REMOVED: a configuration update, valid or not, is free in every cycle. X2 (the L1 never refuses a write request the transaction guard passed) was false at the tag without E1 (finding F-1). 1R1W banks, read latency 1",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 944.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 941.2,
+   "cover_steps": {
+    "path_cfg_fv.sv:146.7-146.57": 1,
+    "path_cfg_fv.sv:145.7-145.55": 5,
+    "path_cfg_fv.sv:144.7-144.22": 7,
+    "path_cfg_fv.sv:142.7-142.35": 7,
+    "path_cfg_fv.sv:140.7-140.32": 11,
+    "path_cfg_fv.sv:141.7-141.80": 12,
+    "path_cfg_fv.sv:143.7-143.53": 13
+   },
+   "cover_depth": 18,
+   "cover_seconds": 2.0,
+   "covers_reached": 7,
+   "covers_total": 7,
+   "covers_unreached": []
+  },
+  {
+   "name": "path_cfg_1rw_latency_2",
+   "row": "C4,FD8",
+   "group": "pathcfg",
+   "top": "path_cfg_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. The composed DMA-OUT path of stage a (formal/pe1_5a/dmao_path_fv.sv: the engine behind its transaction guard, the link controller, rtl/l1/l1_top.v under port contract version 2; one symbolic L1 word address; X1 to X3, D1 to D5 unchanged) with rtl/l1/l1_front.v, CFGV = 1, between the PE side and the L1 as in the subsystem top. The environmental assumption E1 of stage a (the window's upper limit inside the capacity) is REMOVED: a configuration update, valid or not, is free in every cycle. X2 (the L1 never refuses a write request the transaction guard passed) was false at the tag without E1 (finding F-1). Single-port banks, read latency 2",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 758.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 754.6,
+   "cover_steps": {
+    "path_cfg_fv.sv:146.7-146.57": 1,
+    "path_cfg_fv.sv:145.7-145.55": 5,
+    "path_cfg_fv.sv:142.7-142.35": 7,
+    "path_cfg_fv.sv:144.7-144.22": 7,
+    "path_cfg_fv.sv:140.7-140.32": 11,
+    "path_cfg_fv.sv:141.7-141.80": 12,
+    "path_cfg_fv.sv:143.7-143.53": 13
+   },
+   "cover_depth": 19,
+   "cover_seconds": 2.4,
+   "covers_reached": 7,
+   "covers_total": 7,
+   "covers_unreached": []
+  },
+  {
+   "name": "path_cfg_resets",
+   "row": "C4,FD8,FD21",
+   "group": "pathcfg",
+   "top": "path_cfg_fv",
+   "parameters": {
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. The composed DMA-OUT path of stage a (formal/pe1_5a/dmao_path_fv.sv: the engine behind its transaction guard, the link controller, rtl/l1/l1_top.v under port contract version 2; one symbolic L1 word address; X1 to X3, D1 to D5 unchanged) with rtl/l1/l1_front.v, CFGV = 1, between the PE side and the L1 as in the subsystem top. The environmental assumption E1 of stage a (the window's upper limit inside the capacity) is REMOVED: a configuration update, valid or not, is free in every cycle. X2 (the L1 never refuses a write request the transaction guard passed) was false at the tag without E1 (finding F-1). With a reset of the PE side and, independently, of the L1 in any cycle: after an L1 reset the port opens again only after a new valid update (RS-8)",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 41.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 14,
+   "bmc_seconds": 31.2,
+   "cover_steps": {
+    "path_cfg_fv.sv:146.7-146.57": 1,
+    "path_cfg_fv.sv:145.7-145.55": 5,
+    "path_cfg_fv.sv:151.27-151.62": 5,
+    "path_cfg_fv.sv:142.7-142.35": 7,
+    "path_cfg_fv.sv:144.7-144.22": 7,
+    "path_cfg_fv.sv:140.7-140.32": 11,
+    "path_cfg_fv.sv:141.7-141.80": 12,
+    "path_cfg_fv.sv:152.37-152.85": 12,
+    "path_cfg_fv.sv:143.7-143.53": 13
+   },
+   "cover_depth": 18,
+   "cover_seconds": 9.1,
+   "covers_reached": 9,
+   "covers_total": 9,
+   "covers_unreached": []
+  }
+ ]
+}
