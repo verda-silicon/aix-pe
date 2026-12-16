@@ -74,7 +74,11 @@ def test_the_rtl_is_that_of_the_closure_tag():
     new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "rtl"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     at_tag = set(subprocess.run(["git", "ls-tree", "-r", "--name-only", "pe1_4-closure", "--", "rtl"], cwd=ROOT, capture_output=True, text=True).stdout.split())
     stage_d = {"rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_front.v", "rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_dma_out_guard_b.v", "rtl/sys/sys_agent.v"}      # (the last: stage e)
-    assert {f for f in changed if f in at_tag} == {"rtl/dma/l0_dma_in.v", "rtl/matrix_subsystem_top.sv", "rtl/files.f"}
+    # stage f.2 (docs/80, AC-74: read latency 4) is the first to change files of the L1 itself: two more read stages in the bank, the guard's and the interconnect's
+    # parameter checks, and the formal memory assumption of the two read channels; latency 1 and 2 are unchanged (results/pe1_5f2: the unit grid's historical points
+    # identical, the mechanisms-off records identical)
+    rlat4 = {"rtl/l1/l1_bank.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v"}
+    assert {f for f in changed if f in at_tag} == {"rtl/dma/l0_dma_in.v", "rtl/matrix_subsystem_top.sv", "rtl/files.f"} | rlat4
     assert {f for f in set(changed) | set(new) if f not in at_tag} == stage_d
     assert not stage_d & at_tag
 

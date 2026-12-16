@@ -133,10 +133,10 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
   // place reserved and empty; a granted read's place is free; the places in use are exactly the stream positions that were issued and not yet
   // taken, all less than RB ahead of the oldest; so stored + in flight never exceeds the store and the memory is never back-pressured.
   parameter FRLAT = 1;
-  reg [NLR-1:0] f_v1, f_v2; reg [NLR*TGW-1:0] f_t1, f_t2;
-  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_v1 <= {NLR{1'b0}}; f_v2 <= {NLR{1'b0}}; end else begin f_v1 <= lq_valid & lq_grant; f_v2 <= f_v1; end
-  always @(posedge clk) begin f_t1 <= lq_tag; f_t2 <= f_t1; end
-  wire [NLR-1:0] f_vl = (FRLAT == 1) ? f_v1 : f_v2; wire [NLR*TGW-1:0] f_tl = (FRLAT == 1) ? f_t1 : f_t2;
+  reg [NLR-1:0] f_v1, f_v2, f_v3, f_v4; reg [NLR*TGW-1:0] f_t1, f_t2, f_t3, f_t4;      // (FRLAT 3 and 4: PE-1.5 stage f.2, AC-74)
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_v1 <= {NLR{1'b0}}; f_v2 <= {NLR{1'b0}}; f_v3 <= {NLR{1'b0}}; f_v4 <= {NLR{1'b0}}; end else begin f_v1 <= lq_valid & lq_grant; f_v2 <= f_v1; f_v3 <= f_v2; f_v4 <= f_v3; end
+  always @(posedge clk) begin f_t1 <= lq_tag; f_t2 <= f_t1; f_t3 <= f_t2; f_t4 <= f_t3; end
+  wire [NLR-1:0] f_vl = (FRLAT == 1) ? f_v1 : (FRLAT == 2) ? f_v2 : (FRLAT == 3) ? f_v3 : f_v4; wire [NLR*TGW-1:0] f_tl = (FRLAT == 1) ? f_t1 : (FRLAT == 2) ? f_t2 : (FRLAT == 3) ? f_t3 : f_t4;
   // f_d: the stream position of word 0 of the request on the lanes (or, with none there, of the next request) minus the position of the oldest word not
   // taken, as a number (the design keeps both positions modulo 4 RB only; negative while words of the request on the lanes are being taken)
   reg signed [20:0] f_d;
@@ -151,6 +151,8 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     for (f = 0; f < NLR; f = f + 1) begin
       if (f_v1[f]) begin f_in[f_t1[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
       if (FRLAT != 1 && f_v2[f]) begin f_in[f_t2[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
+      if (FRLAT >= 3 && f_v3[f]) begin f_in[f_t3[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
+      if (FRLAT >= 4 && f_v4[f]) begin f_in[f_t4[f*TGW +: TGW]] = 1'b1; f_n = f_n + 8'd1; end
     end
     for (f = 0; f < RB; f = f + 1) f_p = f_p + f_in[f];
     assert (f_p == f_n);

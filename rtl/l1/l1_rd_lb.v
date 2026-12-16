@@ -155,10 +155,10 @@ module l1_rd_lb #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, paramet
   // response finds its place reserved; the memory is never back-pressured); the responses in flight for a store are exactly its reserved and not
   // yet filled places; the outstanding count covers the queue, the request on the lanes and the last words stored or in flight.
   parameter FRLAT = 1;
-  reg [NLR-1:0] f_v1, f_v2; reg [NLR*TGW-1:0] f_t1, f_t2;
-  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_v1 <= {NLR{1'b0}}; f_v2 <= {NLR{1'b0}}; end else begin f_v1 <= lq_valid & lq_grant; f_v2 <= f_v1; end
-  always @(posedge clk) begin f_t1 <= lq_tag; f_t2 <= f_t1; end
-  wire [NLR-1:0] f_vl = (FRLAT == 1) ? f_v1 : f_v2; wire [NLR*TGW-1:0] f_tl = (FRLAT == 1) ? f_t1 : f_t2;
+  reg [NLR-1:0] f_v1, f_v2, f_v3, f_v4; reg [NLR*TGW-1:0] f_t1, f_t2, f_t3, f_t4;      // (FRLAT 3 and 4: PE-1.5 stage f.2, AC-74)
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_v1 <= {NLR{1'b0}}; f_v2 <= {NLR{1'b0}}; f_v3 <= {NLR{1'b0}}; f_v4 <= {NLR{1'b0}}; end else begin f_v1 <= lq_valid & lq_grant; f_v2 <= f_v1; f_v3 <= f_v2; f_v4 <= f_v3; end
+  always @(posedge clk) begin f_t1 <= lq_tag; f_t2 <= f_t1; f_t3 <= f_t2; f_t4 <= f_t3; end
+  wire [NLR-1:0] f_vl = (FRLAT == 1) ? f_v1 : (FRLAT == 2) ? f_v2 : (FRLAT == 3) ? f_v3 : f_v4; wire [NLR*TGW-1:0] f_tl = (FRLAT == 1) ? f_t1 : (FRLAT == 2) ? f_t2 : (FRLAT == 3) ? f_t3 : f_t4;
   integer f, g; reg [DPW+1:0] f_c; reg [7:0] f_n; reg [DPW:0] f_fa, f_fg;
   always @* if (rst_n) begin
     assume (ls_valid == f_vl);
@@ -170,6 +170,8 @@ module l1_rd_lb #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, paramet
       for (g = 0; g < NLR; g = g + 1) begin
         if (f_v1[g] && f_t1[g*TGW +: LNW] == f) f_c = f_c + 1'b1;
         if (FRLAT != 1 && f_v2[g] && f_t2[g*TGW +: LNW] == f) f_c = f_c + 1'b1;
+        if (FRLAT >= 3 && f_v3[g] && f_t3[g*TGW +: LNW] == f) f_c = f_c + 1'b1;
+        if (FRLAT >= 4 && f_v4[g] && f_t4[g*TGW +: LNW] == f) f_c = f_c + 1'b1;
       end
       assert ({1'b0, f_fg - f_fa} == f_c);
     end
@@ -180,6 +182,8 @@ module l1_rd_lb #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, paramet
     for (f = 0; f < NLR; f = f + 1) for (g = 0; g < NLR; g = g + 1) if (f != g) begin
       assert (!(f_v1[f] && f_v1[g] && f_t1[f*TGW +: LNW] == f_t1[g*TGW +: LNW]));
       if (FRLAT != 1) assert (!(f_v2[f] && f_v2[g] && f_t2[f*TGW +: LNW] == f_t2[g*TGW +: LNW]));
+      if (FRLAT >= 3) assert (!(f_v3[f] && f_v3[g] && f_t3[f*TGW +: LNW] == f_t3[g*TGW +: LNW]));
+      if (FRLAT >= 4) assert (!(f_v4[f] && f_v4[g] && f_t4[f*TGW +: LNW] == f_t4[g*TGW +: LNW]));
     end
     // the outstanding count: the queued requests, the request on the lanes while its last word is not granted, and the last words in reserved places
     f_n = {{(7-QPW){1'b0}}, qc};

@@ -26,7 +26,7 @@ module l1_xbar #(parameter NB = 4, parameter WB = 8, parameter DEPTH = 64, param
   output wire [NB-1:0] b_rd, output wire [NB-1:0] b_wr, output wire [NB*NCA-1:0] b_req, output wire [NB*NCA-1:0] b_gnt
 );
   generate
-    if (NB < 1 || (NB & (NB - 1)) != 0 || DEPTH < 1 || (DEPTH & (DEPTH - 1)) != 0 || (TP != 0 && TP != 1) || (RLAT != 1 && RLAT != 2) || NP < 1 || NLR < 1 || NLW < 1
+    if (NB < 1 || (NB & (NB - 1)) != 0 || DEPTH < 1 || (DEPTH & (DEPTH - 1)) != 0 || (TP != 0 && TP != 1) || (RLAT < 1 || RLAT > 4) || NP < 1 || NLR < 1 || NLW < 1
         || (NLW & (NLW - 1)) != 0 || (WB % MASKG) != 0 || POL < 0 || POL > 4) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_xbar u(); end
   endgenerate
   wire [NB*TR-1:0] rg_all; wire [NB*TW-1:0] wg_all;            // per bank: the read lane and the write lane granted (one hot or none)

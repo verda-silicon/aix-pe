@@ -196,6 +196,10 @@ def main():
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 6
     out = a[a.index("--out") + 1] if "--out" in a else None
     pts = [(n, h) for n, h in POINTS if not quick or n in QUICK]
+    if "--rlat4" in a:      # PE-1.5 stage f.2 (AC-74): the grid of the closure and, added, points at read latency 3 and 4 (data alignment, order, backpressure with a small store, single-port banks, two and three ports, resets and flushes)
+        pts = pts + [("RLAT4", dict(RLAT=4)), ("RLAT3", dict(RLAT=3)), ("TP0_RLAT4", dict(TP=0, RLAT=4)), ("RLAT4_RB4", dict(RLAT=4, RB=4)), ("RLAT4_NI1_NO1", dict(RLAT=4, NI=1, NO=1)), ("RLAT4_NI8_NO8", dict(RLAT=4, NI=8, NO=8, NLR=8, NLW=8)),
+                     ("NP2_RLAT4", dict(NP=2, RLAT=4)), ("NP2_TP0_RLAT4_NB2", dict(NP=2, TP=0, RLAT=4, NB=2, DEPTH=128)), ("NP3_TP0_RLAT4", dict(NP=3, TP=0, RLAT=4)), ("RLAT4_min", dict(RLAT=4, NB=1, DEPTH=64, NI=1, NO=1, NLR=1, NLW=1, RQ=1, WQ=1, RB=2, WF=2)),
+                     ("RLAT4_target_like", dict(RLAT=4, NB=8, DEPTH=512, WB=64)), ("RLAT4_ORG1", dict(RLAT=4, ORG=1))]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max(1, jobs // 2)) as ex:
         list(ex.map(lambda p: [U._try_build(dict(p[1], CV=v)) for v in (1, 2)], pts))

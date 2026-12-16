@@ -1,0 +1,4403 @@
+{
+ "stage": "PE-1.5f.2",
+ "plan": "docs/81",
+ "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64, 512 KiB arena plans of stage d; the software and the external service are simulation models",
+ "recorded": "before the first run of each list",
+ "budget": {
+  "XG1": 80,
+  "XG2": 24,
+  "XG3": 24,
+  "XG4": 32,
+  "contingency": 20,
+  "total": 180
+ },
+ "candidate": {
+  "L1CFGV": 1,
+  "L1OWN": 1,
+  "L1OWNRC": 1,
+  "L1OWNPR": 0,
+  "L1OWNRB": 0,
+  "L1POL": 1,
+  "SYSA": 1,
+  "SARSRR": 1,
+  "SACRM": 1,
+  "SACR": 4,
+  "SAFW": 2,
+  "SAFR": 2,
+  "L1ORG": 0,
+  "L1RLAT": 1,
+  "L1TP": 1
+ },
+ "runs": 130,
+ "development_runs_outside_the_lists": [],
+ "thresholds": {
+  "XG1": "AC-73: every content check of the L0 and the L1, every drained byte and no protocol violation in every run; the DSE selects nothing",
+  "XG2": "AC-74: every content check at read latency 4; latency 1 and 2 cycle-identical to their records (the mechanisms-off pass and the unit grid's historical points)",
+  "XG3": "AC-78: every content check; L1ORG = 1 reported against the L1ORG = 0 rows of XG1 and XG2 with equal workloads, plans, interface and capacity; not adopted whatever the result",
+  "XG4": "AC-53: at most 10 % per run; V2 is proposed valid for a configuration class only if every run of the class is within 10 %; no refit"
+ },
+ "sources_git_head": "5896cb1",
+ "lists": {
+  "XG1": [
+   {
+    "id": "XG1__rv_i_layered_g8_m8__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_i_layered_g8_m8__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_ii_layered_g36_m4__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_ii_layered_g36_m4__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_iii_grouped_g84_m4__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__rv_iii_grouped_g84_m4__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate__gated",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256, half of every 4,096",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate",
+    "part": "A"
+   },
+   {
+    "id": "XG1__h264_03_fresh__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "h264_03_fresh",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate, held-out workload",
+    "part": "A"
+   },
+   {
+    "id": "XG1__h264_07_weight__candidate__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "h264_07_weight",
+    "ext": "256 steady",
+    "config": "candidate",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "integrated validation of the candidate, held-out workload",
+    "part": "A"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+rlat2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+rlat4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+fw4",
+    "levels": [
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+fw4",
+    "levels": [
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+fw4",
+    "levels": [
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+cr2",
+    "levels": [
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+cr2",
+    "levels": [
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+cr2",
+    "levels": [
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+cr8__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+cr8",
+    "levels": [
+     "cr8"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+cr8__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+cr8",
+    "levels": [
+     "cr8"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+cr8__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+cr8",
+    "levels": [
+     "cr8"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+1rw__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+1rw__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+1rw__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+1rw_pe_first__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+1rw_pe_first",
+    "levels": [
+     "1rw_pe_first"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 4,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+1rw_pe_first__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+1rw_pe_first",
+    "levels": [
+     "1rw_pe_first"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 4,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+1rw_pe_first__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+1rw_pe_first",
+    "levels": [
+     "1rw_pe_first"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 4,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+xlat64__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+xlat64",
+    "levels": [
+     "xlat64"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+xlat64__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+xlat64",
+    "levels": [
+     "xlat64"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+xlat64__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+xlat64",
+    "levels": [
+     "xlat64"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+xlat256",
+    "levels": [
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+xlat256",
+    "levels": [
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_result_heavy__candidate+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+xlat256",
+    "levels": [
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "one factor away from the candidate",
+    "part": "D1"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat4+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+xlat256",
+    "levels": [
+     "rlat4",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat4+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+xlat256",
+    "levels": [
+     "rlat4",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat4+1rw__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+1rw",
+    "levels": [
+     "rlat4",
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat4+1rw__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+1rw",
+    "levels": [
+     "rlat4",
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat4+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+fw4",
+    "levels": [
+     "rlat4",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat4+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+fw4",
+    "levels": [
+     "rlat4",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+xlat256+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+fw4",
+    "levels": [
+     "xlat256",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+xlat256+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+fw4",
+    "levels": [
+     "xlat256",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+xlat256+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+cr2",
+    "levels": [
+     "xlat256",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+xlat256+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+cr2",
+    "levels": [
+     "xlat256",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+xlat256+fw4+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+fw4+cr2",
+    "levels": [
+     "xlat256",
+     "fw4",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+xlat256+fw4+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+xlat256+fw4+cr2",
+    "levels": [
+     "xlat256",
+     "fw4",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+1rw+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+1rw+xlat256",
+    "levels": [
+     "1rw",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+1rw+xlat256__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+1rw+xlat256",
+    "levels": [
+     "1rw",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+1rw+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+1rw+cr2",
+    "levels": [
+     "1rw",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+1rw+cr2__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+1rw+cr2",
+    "levels": [
+     "1rw",
+     "cr2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__kx64_stream__candidate+rlat4+1rw+xlat256+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+1rw+xlat256+fw4",
+    "levels": [
+     "rlat4",
+     "1rw",
+     "xlat256",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   },
+   {
+    "id": "XG1__rv_iii_layered_g72_m4__candidate+rlat4+1rw+xlat256+fw4__steady",
+    "list": "XG1",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4+1rw+xlat256+fw4",
+    "levels": [
+     "rlat4",
+     "1rw",
+     "xlat256",
+     "fw4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "interaction",
+    "part": "D2"
+   }
+  ],
+  "XG2": [
+   {
+    "id": "XG2__rv_i_layered_g8_m8__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__rv_ii_layered_g36_m4__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__rv_iii_layered_g72_m4__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__rv_iii_grouped_g84_m4__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__kx64_stream__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__kx64_result_heavy__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "the candidate at read latency 4"
+   },
+   {
+    "id": "XG2__kx64_stream__candidate+rlat4__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, gated interface"
+   },
+   {
+    "id": "XG2__kx64_stream__candidate+1rw+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+1rw+rlat4",
+    "levels": [
+     "1rw",
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, single-port banks"
+   },
+   {
+    "id": "XG2__kx64_stream__candidate+rlat2__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 2, gated interface (latency 2 through the candidate; steady is in XG1)"
+   },
+   {
+    "id": "XG2__rv_iii_layered_g72_m4__candidate+rlat4__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, gated interface"
+   },
+   {
+    "id": "XG2__rv_iii_layered_g72_m4__candidate+1rw+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+1rw+rlat4",
+    "levels": [
+     "1rw",
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, single-port banks"
+   },
+   {
+    "id": "XG2__rv_iii_layered_g72_m4__candidate+rlat2__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 2, gated interface (latency 2 through the candidate; steady is in XG1)"
+   },
+   {
+    "id": "XG2__kx64_result_heavy__candidate+rlat4__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, gated interface"
+   },
+   {
+    "id": "XG2__kx64_result_heavy__candidate+1rw+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+1rw+rlat4",
+    "levels": [
+     "1rw",
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, single-port banks"
+   },
+   {
+    "id": "XG2__kx64_result_heavy__candidate+rlat2__gated",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+rlat2",
+    "levels": [
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 2, gated interface (latency 2 through the candidate; steady is in XG1)"
+   },
+   {
+    "id": "XG2__rv_i_layered_g8_m8__candidate+rlat4__steady__ideal_agent",
+    "list": "XG2",
+    "kind": "ideal",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4 behind the harness's ideal agent (registered control), against the XR4 row at latency 1"
+   },
+   {
+    "id": "XG2__rv_iii_layered_g72_m4__candidate+rlat4__steady__ideal_agent",
+    "list": "XG2",
+    "kind": "ideal",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4 behind the harness's ideal agent (registered control), against the XR4 row at latency 1"
+   },
+   {
+    "id": "XG2__kx64_stream__candidate+rlat4__steady__ideal_agent",
+    "list": "XG2",
+    "kind": "ideal",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4 behind the harness's ideal agent (registered control), against the XR4 row at latency 1"
+   },
+   {
+    "id": "XG2__kx64_result_heavy__candidate+rlat4__steady__ideal_agent",
+    "list": "XG2",
+    "kind": "ideal",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4 behind the harness's ideal agent (registered control), against the XR4 row at latency 1"
+   },
+   {
+    "id": "XG2__h264_03_fresh__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "h264_03_fresh",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, held-out workload"
+   },
+   {
+    "id": "XG2__h264_07_weight__candidate+rlat4__steady",
+    "list": "XG2",
+    "kind": "agent",
+    "base": "h264_07_weight",
+    "ext": "256 steady",
+    "config": "candidate+rlat4",
+    "levels": [
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "read latency 4, held-out workload"
+   }
+  ],
+  "XG3": [
+   {
+    "id": "XG3__rv_i_layered_g8_m8__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__rv_ii_layered_g36_m4__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__rv_iii_grouped_g84_m4__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_grouped_g84_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__kx64_result_heavy__candidate+org1__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1__gated",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, gated interface"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1+1rw__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+org1+1rw",
+    "levels": [
+     "org1",
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, single-port banks"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1__gated",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, gated interface"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1+1rw__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1+1rw",
+    "levels": [
+     "org1",
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, single-port banks"
+   },
+   {
+    "id": "XG3__kx64_result_heavy__candidate+org1__gated",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256, half of every 4,096",
+    "config": "candidate+org1",
+    "levels": [
+     "org1"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, gated interface"
+   },
+   {
+    "id": "XG3__kx64_result_heavy__candidate+org1+1rw__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "candidate+org1+1rw",
+    "levels": [
+     "org1",
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, single-port banks"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1+rlat2__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+org1+rlat2",
+    "levels": [
+     "org1",
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, read latency 2"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1+rlat4__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+org1+rlat4",
+    "levels": [
+     "org1",
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, read latency 4"
+   },
+   {
+    "id": "XG3__kx64_stream__candidate+org1+xlat256__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "candidate+org1+xlat256",
+    "levels": [
+     "org1",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, external request latency 256"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1+rlat2__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1+rlat2",
+    "levels": [
+     "org1",
+     "rlat2"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, read latency 2"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1+rlat4__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1+rlat4",
+    "levels": [
+     "org1",
+     "rlat4"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, read latency 4"
+   },
+   {
+    "id": "XG3__rv_iii_layered_g72_m4__candidate+org1+xlat256__steady",
+    "list": "XG3",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "candidate+org1+xlat256",
+    "levels": [
+     "org1",
+     "xlat256"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 1,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "what": "L1ORG = 1, external request latency 256"
+   }
+  ],
+  "XG4": [
+   {
+    "id": "XG4__kx64_stream__xlat32_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat32_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 2 in flight per direction, 2 credits",
+    "klass": "latency 32, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat32_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat32_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 4 in flight per direction, 8 credits",
+    "klass": "latency 32, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat128_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat128_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 2 in flight per direction, 8 credits",
+    "klass": "latency 128, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat128_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat128_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 4 in flight per direction, 2 credits",
+    "klass": "latency 128, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat512_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat512_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 2 in flight per direction, 2 credits",
+    "klass": "latency 512, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat512_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat512_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 4 in flight per direction, 8 credits",
+    "klass": "latency 512, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat128_shared_link",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat128_shared_link",
+    "levels": [
+     "xshared"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 1
+    },
+    "what": "holdout, contention: one external link for both directions, latency 128",
+    "klass": "shared link, latency 128"
+   },
+   {
+    "id": "XG4__kx64_stream__xlat128_1rw",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "xlat128_1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout, contention: single-port banks, latency 128",
+    "klass": "single-port banks, latency 128"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat32_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat32_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 2 in flight per direction, 8 credits",
+    "klass": "latency 32, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat32_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat32_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 4 in flight per direction, 2 credits",
+    "klass": "latency 32, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat128_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat128_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 2 in flight per direction, 2 credits",
+    "klass": "latency 128, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat128_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat128_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 4 in flight per direction, 8 credits",
+    "klass": "latency 128, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat512_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat512_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 2 in flight per direction, 8 credits",
+    "klass": "latency 512, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat512_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat512_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 4 in flight per direction, 2 credits",
+    "klass": "latency 512, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat128_shared_link",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat128_shared_link",
+    "levels": [
+     "xshared"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 1
+    },
+    "what": "holdout, contention: one external link for both directions, latency 128",
+    "klass": "shared link, latency 128"
+   },
+   {
+    "id": "XG4__rv_iii_layered_g72_m4__xlat128_1rw",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "xlat128_1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout, contention: single-port banks, latency 128",
+    "klass": "single-port banks, latency 128"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat32_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat32_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 2 in flight per direction, 2 credits",
+    "klass": "latency 32, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat32_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat32_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 4 in flight per direction, 8 credits",
+    "klass": "latency 32, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat128_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat128_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 2 in flight per direction, 8 credits",
+    "klass": "latency 128, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat128_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat128_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 4 in flight per direction, 2 credits",
+    "klass": "latency 128, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat512_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat512_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 2 in flight per direction, 2 credits",
+    "klass": "latency 512, credits binding (2)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat512_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat512_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 4 in flight per direction, 8 credits",
+    "klass": "latency 512, credits free (8)"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat128_shared_link",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat128_shared_link",
+    "levels": [
+     "xshared"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 1
+    },
+    "what": "holdout, contention: one external link for both directions, latency 128",
+    "klass": "shared link, latency 128"
+   },
+   {
+    "id": "XG4__kx64_result_heavy__xlat128_1rw",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "xlat128_1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout, contention: single-port banks, latency 128",
+    "klass": "single-port banks, latency 128"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat32_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat32_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 2 in flight per direction, 8 credits",
+    "klass": "latency 32, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat32_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat32_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 32,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 32, 4 in flight per direction, 2 credits",
+    "klass": "latency 32, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat128_fw2_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat128_fw2_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 2 in flight per direction, 2 credits",
+    "klass": "latency 128, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat128_fw4_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat128_fw4_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 128, 4 in flight per direction, 8 credits",
+    "klass": "latency 128, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat512_fw2_cr8",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat512_fw2_cr8",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 8,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 2 in flight per direction, 8 credits",
+    "klass": "latency 512, credits free (8)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat512_fw4_cr2",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat512_fw4_cr2",
+    "levels": [],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 2,
+     "SAFW": 4,
+     "SAFR": 4,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 512,
+     "xshared": 0
+    },
+    "what": "holdout: external latency 512, 4 in flight per direction, 2 credits",
+    "klass": "latency 512, credits binding (2)"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat128_shared_link",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat128_shared_link",
+    "levels": [
+     "xshared"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 1
+    },
+    "what": "holdout, contention: one external link for both directions, latency 128",
+    "klass": "shared link, latency 128"
+   },
+   {
+    "id": "XG4__rv_ii_layered_g36_m4__xlat128_1rw",
+    "list": "XG4",
+    "kind": "agent",
+    "base": "rv_ii_layered_g36_m4",
+    "ext": "256 steady",
+    "config": "xlat128_1rw",
+    "levels": [
+     "1rw"
+    ],
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "L1OWNPR": 0,
+     "L1OWNRB": 0,
+     "L1POL": 1,
+     "SYSA": 1,
+     "SARSRR": 1,
+     "SACRM": 1,
+     "SACR": 4,
+     "SAFW": 2,
+     "SAFR": 2,
+     "L1ORG": 0,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "opt": {
+     "xlat": 128,
+     "xshared": 0
+    },
+    "what": "holdout, contention: single-port banks, latency 128",
+    "klass": "single-port banks, latency 128"
+   }
+  ]
+ }
+}

@@ -37,7 +37,7 @@ module l1_guard #(parameter WB = 8, parameter AW = 10, parameter CAPW = 1024, pa
   output wire o_open, output wire [AW:0] o_wlo, output wire [AW:0] o_whi, output reg st_refused
 );
   generate
-    if (RLAT < 1 || RLAT > 2 || WQ < 1 || WQ > 128 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0 || CAPW < 1 || CAPW > (1 << AW)) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_guard u(); end
+    if (RLAT < 1 || RLAT > 4 || WQ < 1 || WQ > 128 || (WB & (WB - 1)) != 0 || (WB % MASKG) != 0 || CAPW < 1 || CAPW > (1 << AW)) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_guard u(); end
   endgenerate
   localparam [1:0] S_HELD = 2'd0, S_OPEN = 2'd1, S_FLUSH = 2'd2, S_CLOSED = 2'd3;
   reg [1:0] st; reg [1:0] dr; reg [EPW-1:0] ep; reg [AW:0] wlo, whi;

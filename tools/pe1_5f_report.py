@@ -26,6 +26,14 @@ GNAME = dict(rb="the registered request boundary", rbbugs="seeded bugs of the bo
 SHA = lambda p: subprocess.run(["git", "hash-object", p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
+STAGE_COMMIT = "95d27bb"      # the final commit of stage f: its records are compared with ITS files
+
+
+def sha_at(f):
+    import hashlib
+    return hashlib.sha256(subprocess.run(["git", "show", f"{STAGE_COMMIT}:{f}"], cwd=ROOT, capture_output=True).stdout).hexdigest()[:16]
+
+
 def checks():
     sys.argv, keep = ["x", "--list"], sys.argv
     sp = importlib.util.spec_from_file_location("d", os.path.join(ROOT, "formal", "pe1_5d.py")); m = importlib.util.module_from_spec(sp)
@@ -55,7 +63,7 @@ def build():
             files = {}
             for r in d["rows"]:
                 files.update(r.get("files", {}))
-            cur = {f: A.sha(os.path.join(ROOT, f)) for f in files}
+            cur = {f: sha_at(f) for f in files}      # the files of the stage's final commit (later stages change some of them)
             rev[g] = dict(budget_line=line_of[g], started=d.get("started"), ended=d.get("ended"), files=files, files_equal_to_the_working_tree=all(files[f] == cur[f] for f in files),
                           files_changed_since=[f for f in files if files[f] != cur[f]])
     json.dump(dict(note="for every recorded formal group of stage f: the source files it read, by content hash (sha256, as formal/pe1_5a.py records them), and whether they equal the files of the commit this report is generated on",
