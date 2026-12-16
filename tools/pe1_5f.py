@@ -22,7 +22,7 @@ POL = {"round_robin": (dict(L1POL=1), {}), "pe_first": (dict(L1POL=4), dict(l1pr
 
 def lists():
     import pe1_5d as D
-    L = dict(XF4=[], XF6=[], XF6B=[], XF7=[], XF8=[])
+    L = dict(XF4=[], XF6=[], XF6B=[], XF7=[], XF8=[], XF9=[])
     for x in D.perf1_list():
         if x["part"] in ("A", "H") and x["mode"] == "own_rc":
             L["XF4"].append(dict(id="XF4__" + x["id"].replace("__own_rc", "__own_rc_rb"), list="XF4", kind="ideal", base=x["base"], ext=x["external"], cfg=x["cfg"], mode="own_rc_rb", part=x["part"],
@@ -50,7 +50,13 @@ def lists():
     for b in ("kx64_stream", "rv_i_layered_g8_m8"):
         for name, hw in (("fw4_cr8", dict(SAFW=4, SAFR=4, SACR=8)), ("fw8_cr16", dict(SAFW=8, SAFR=8, SACR=16)), ("fw4_cr8_q8", dict(SAFW=4, SAFR=4, SACR=8, SAOPQ=8, SARSQ=8)), ("fw8_cr16_q8", dict(SAFW=8, SAFR=8, SACR=16, SAOPQ=8, SARSQ=8))):
             L["XF8"].append(dict(id=f"XF8__{b}__{name}", list="XF8", kind="agent", base=b, ext=STEADY, config=name, hw=dict(AG, **hw), opt=dict(xlat=256, xshared=0), what=f"external request latency 256 cycles; {name}"))
-    assert [len(L[k]) for k in ("XF4", "XF6", "XF6B", "XF7", "XF8")] == [14, 8, 4, 16, 8]
+    # XF9: ADDITIONAL, recorded before its runs. Why: the progress lemmas found that the agent's fixed response order can starve a finished operation's response, and a
+    # round-robin response stage was added (SARSRR = 1). Every workload run of stages e and f used the fixed order. These four runs put the candidate agent (round robin)
+    # through the base configuration of XE5 on the four workloads, to be compared with the recorded XE5 rows of the fixed order.
+    for b in E.WL:
+        L["XF9"].append(dict(id=f"XF9__{b}__round_robin_responses", list="XF9", kind="agent", base=b, ext=STEADY, config="base, round-robin responses", hw=dict(AG, SARSRR=1), opt=dict(xlat=0, xshared=0),
+                             what="ADDITIONAL: the base configuration of XE5 with the round-robin response stage of the candidate agent"))
+    assert [len(L[k]) for k in ("XF4", "XF6", "XF6B", "XF7", "XF8", "XF9")] == [14, 8, 4, 16, 8, 4]
     return L
 
 
@@ -62,6 +68,7 @@ def manifest():
                    thresholds=dict(XF4="reported; the boundary is proposed only if the depth criterion of docs/77 section 1 holds AND the mean total-cycle cost is below 1 %",
                                    XF6="T6a lanes of port 1 ask in at least 80 % of the cycles of the saturating runs; T6b under round robin the largest wait of one lane request is at most 3 cycles (NC - 1, NC = 4 channels on single-port banks); T6c every content check passes",
                                    XF6B="ADDITIONAL, 4 runs, recorded after XF6 and before its runs. T6b as written (a LANE request waits at most 3 cycles under round robin) was NOT MET in XF6: 4 cycles for a write lane of port 1; it stays not met. These runs measure the CHANNEL-level wait, the quantity of the proved bound: T6b-channel: under round robin a channel waits at most 3 cycles at a bank",
+                                   XF9="ADDITIONAL, 4 runs, recorded before its runs: the candidate agent with the round-robin response stage on the base configuration of XE5; every content check passes; cycles reported against the XE5 rows of the fixed order",
                                    XF7="T7a at least one DENIED in every eager run; T7b every content check and every drained byte; T7c external requests == data operations that ended OK; T7d every denied operation ends OK",
                                    XF8="none (investigation); the model's 10 % criterion decides the validated domain"),
                    sources_git_head=B.git_head(), lists=L), open(os.path.join(RES, "run_manifest.json"), "w"), indent=1)

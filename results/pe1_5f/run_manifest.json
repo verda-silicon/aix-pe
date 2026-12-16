@@ -4,7 +4,7 @@
  "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64, 512 KiB arena plans of stage d; the software and the external service are simulation models",
  "recorded": "before the first run of each list",
  "cap": "60 workload runs (docs/76 section 8)",
- "runs": 50,
+ "runs": 54,
  "development_runs_outside_the_lists": [
   "tools/pe1_5d.py try kx64_stream own_rc",
   "tools/pe1_5d.py try kx64_stream own_rc_rb",
@@ -14,10 +14,11 @@
   "XF4": "reported; the boundary is proposed only if the depth criterion of docs/77 section 1 holds AND the mean total-cycle cost is below 1 %",
   "XF6": "T6a lanes of port 1 ask in at least 80 % of the cycles of the saturating runs; T6b under round robin the largest wait of one lane request is at most 3 cycles (NC - 1, NC = 4 channels on single-port banks); T6c every content check passes",
   "XF6B": "ADDITIONAL, 4 runs, recorded after XF6 and before its runs. T6b as written (a LANE request waits at most 3 cycles under round robin) was NOT MET in XF6: 4 cycles for a write lane of port 1; it stays not met. These runs measure the CHANNEL-level wait, the quantity of the proved bound: T6b-channel: under round robin a channel waits at most 3 cycles at a bank",
+  "XF9": "ADDITIONAL, 4 runs, recorded before its runs: the candidate agent with the round-robin response stage on the base configuration of XE5; every content check passes; cycles reported against the XE5 rows of the fixed order",
   "XF7": "T7a at least one DENIED in every eager run; T7b every content check and every drained byte; T7c external requests == data operations that ended OK; T7d every denied operation ends OK",
   "XF8": "none (investigation); the model's 10 % criterion decides the validated domain"
  },
- "sources_git_head": "48a5a91",
+ "sources_git_head": "31ce805",
  "lists": {
   "XF4": [
    {
@@ -1169,6 +1170,96 @@
      "xshared": 0
     },
     "what": "external request latency 256 cycles; fw8_cr16_q8"
+   }
+  ],
+  "XF9": [
+   {
+    "id": "XF9__rv_i_layered_g8_m8__round_robin_responses",
+    "list": "XF9",
+    "kind": "agent",
+    "base": "rv_i_layered_g8_m8",
+    "ext": "256 steady",
+    "config": "base, round-robin responses",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "SARSRR": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "ADDITIONAL: the base configuration of XE5 with the round-robin response stage of the candidate agent"
+   },
+   {
+    "id": "XF9__rv_iii_layered_g72_m4__round_robin_responses",
+    "list": "XF9",
+    "kind": "agent",
+    "base": "rv_iii_layered_g72_m4",
+    "ext": "256 steady",
+    "config": "base, round-robin responses",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "SARSRR": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "ADDITIONAL: the base configuration of XE5 with the round-robin response stage of the candidate agent"
+   },
+   {
+    "id": "XF9__kx64_stream__round_robin_responses",
+    "list": "XF9",
+    "kind": "agent",
+    "base": "kx64_stream",
+    "ext": "256 steady",
+    "config": "base, round-robin responses",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "SARSRR": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "ADDITIONAL: the base configuration of XE5 with the round-robin response stage of the candidate agent"
+   },
+   {
+    "id": "XF9__kx64_result_heavy__round_robin_responses",
+    "list": "XF9",
+    "kind": "agent",
+    "base": "kx64_result_heavy",
+    "ext": "256 steady",
+    "config": "base, round-robin responses",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "SARSRR": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "what": "ADDITIONAL: the base configuration of XE5 with the round-robin response stage of the candidate agent"
    }
   ]
  }
