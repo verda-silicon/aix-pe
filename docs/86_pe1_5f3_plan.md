@@ -240,3 +240,17 @@ mutation again: with ONE lane (the narrow harness) a request leaves the lanes in
 makes the lane ask again: the mutation is BENIGN in that configuration, and the two records say correctly that nothing is reachable there. It needs two
 lanes (a lane that has finished while the other has not). Both records are kept. ADDED: `bug_s2_lane_word_beyond_the_request`, the same mutation against
 the lane lemma S2 in its two-lane harness (`s2_read_lane_ownership_latency_1`), bound 10.
+
+**Addition 6 (2026-12-16), recorded before the runs it adds.** State: on the corrected harness `rdown_1_port`, `rdown_1_port_latency_2` and
+`rdown_1_port_latency_4` are INDUCTIVE as planned; the first recorded `rdown_2_ports` (old harness) has been in its induction for more than 40 minutes
+and may end in a TIMEOUT. The OB-3 line (8 h) cannot hold five two-port inductions of up to an hour each after the reruns that addition 4 made
+necessary. ADDED, to establish the multi-port case at a cost near the one-port checks: a second harness `formal/pe1_5d/rdown_abs_fv.sv`, generated from
+`rdown_fv.sv`: the table and the front are those of TWO ports; ONE port is real (its guard and channels, every invariant of the harness); what the other
+port's guard and channels give the front and the table is FREE within three assumed statements (ready only while open; a flush done only while not open;
+never more outstanding requests than the table has places for), each of which the same harness ASSERTS of the real port. Checks: `rdown_abs_port_0`,
+`rdown_abs_port_1`, `rdown_abs_port_0_latency_4`, `rdown_abs_port_0_l1_reset`, `rdown_abs_port_0_combinational_control`. What this gives and does not:
+the real port's read-side ownership beside ANY other port that keeps the three statements, in both roles; that all ports keep them together is an
+induction over time (each statement at a cycle depends on that port's own modules and on the table's state, i.e. on earlier cycles), WRITTEN, not a
+solver result. Order of the remaining OB-3 runs under the stop rule of addition 3: the abstract-port checks; then `rdown_2_ports` on the final harness
+(only if its first run terminated); then, while the line still covers 3,600 s each, the other planned two-port checks and `rdown_1_port_wide`. A check
+not started is reported NOT RUN (budget).
