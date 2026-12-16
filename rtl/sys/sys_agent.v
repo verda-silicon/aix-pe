@@ -388,6 +388,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
   //   software           S-take: it takes a response in the cycle it is offered; S-noflush: it gives no FLUSH operation (the abort sweep has its own lemma, G7)
   //   sizing             CR >= FW + FR: then credits cannot bind (PROVED below, not assumed)
   localparam NM = `FORMAL_AGT_POT;
+  function [QW-1:0] f_qi; input integer c; input integer j; integer t; begin t = qh[c] + j; if (t >= OPQ) t = t - OPQ; f_qi = t[QW-1:0]; end endfunction      // the j-th queued operation of a class
   localparam BW_ = NM + 8, BR_ = NM + 7;
   reg [7:0] f_wage, f_rage;
   wire [7:0] f_px_w = (r_can && xrr) ? 8'd2 : 8'd1, f_px_r = (w_can && !xrr) ? 8'd2 : 8'd1;
@@ -408,6 +409,11 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     for (fg = 0; fg < FW; fg = fg + 1) if (fg < wc_all) assert (wn[f_wi(fg)] <= NM);
     for (fg = 0; fg < FR; fg = fg + 1) if (fg < rc_all) assert (rn[f_ri(fg)] <= NM);
     assert (w_rem <= NM && r_rem <= NM);
+    for (fg = 0; fg < OPQ; fg = fg + 1) begin      // the queued refills and drains have legal lengths (A-len held when they were given)
+      if (fg < qn[0]) assert (q[0*OPQ + f_qi(0, fg)][50:35] >= 16'd1 && q[0*OPQ + f_qi(0, fg)][50:35] <= NM);
+      if (fg < qn[1]) assert (q[1*OPQ + f_qi(1, fg)][50:35] >= 16'd1 && q[1*OPQ + f_qi(1, fg)][50:35] <= NM);
+      if (fg < qn[2]) assert (q[2*OPQ + f_qi(2, fg)][2:0] != 3'd6);      // no FLUSH operation is queued (S-noflush held when they were given)
+    end
     if (CR >= FW + FR && CRM == 1) begin if (w_want) assert (w_cok); if (r_want) assert (r_cok); end      // credits cannot bind in this sizing
     // the composed bound
     if (wc_all != 0) assert (f_wage + f_phi_w <= BW_);

@@ -73,7 +73,7 @@
   },
   {
    "start_module": "input port",
-   "end_module": "other: ill_x[]",
+   "end_module": "L1 sticky flags",
    "depth": 57,
    "start": "port: port wq_words",
    "end": "ff: ill_x[0]",
@@ -336,5 +336,5 @@
    "module": "L1 interconnect and arbiters"
   }
  ],
- "seconds": 165.4
+ "seconds": 158.9
 }

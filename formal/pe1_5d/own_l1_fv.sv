@@ -14,7 +14,7 @@
 //   B4  NO REUSE UNDER AN OLD REQUEST (OI-6, FD14): an entry is acquired again only when it is FREE; with B1 and B2: after a range is acquired again, no bank access
 //       of a port that the NEW generation does not name can touch it
 //   B5  the count of outstanding read requests in the front never overflows (the bound RQF of rtl/l1/l1_front.v)
-module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, parameter PRM = 0, parameter RCM = 0, parameter POL = 1, parameter PRIF = 0, parameter RBM = 0) (input wire clk);
+module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, parameter PRM = 0, parameter RCM = 0, parameter POL = 1, parameter PRIF = 0, parameter RBM = 0, parameter ORG = 0) (input wire clk);
   localparam NP = 2, NB = 2, DEPTH = 2, AW = 2, CAPW = 4, WB = 1, NI = 1, NO = 1, NLR = 1, NLW = 1, RQ = 1, WQ = 2, RB = 2, WF = 2, IW = 1, OW = 1, TGW = 1, FPW = 1, MKW = 1, LBW = 1;
   localparam R = 2, GW = 2, RW = 1, PW = 1, TKW = RW + GW;
   (* anyseq *) reg rst_any; (* anyseq *) reg [NP-1:0] cfg_valid, cfg_manage, fl_req, rq_valid, wq_valid, rc_valid; (* anyseq *) reg [NP*(AW+1)-1:0] cfg_wlo, cfg_whi, rc_lo, rc_hi;
@@ -37,7 +37,7 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, p
     .o_open(o_open), .fl_done(fl_done), .k_valid(k_valid), .ig_count(ig_count), .ig_take(ig_take),
     .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen), .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout),
     .o_state(o_state), .o_gen(o_gen), .o_used(o_used), .st_ovf(st_ovf));
-  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(1), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(POL), .BND(4), .CV(2)) u_l1 (.clk(clk), .rst_n(rst_n),
+  l1_top #(.NB(NB), .DEPTH(DEPTH), .WB(WB), .MASKG(1), .TP(TP), .RLAT(RLAT), .NP(NP), .NI(NI), .NO(NO), .NLR(NLR), .NLW(NLW), .RQ(RQ), .WQ(WQ), .RB(RB), .WF(WF), .POL(POL), .BND(4), .CV(2), .ORG(ORG)) u_l1 (.clk(clk), .rst_n(rst_n),
     .fl_req(f_fl_req), .fl_done(fl_done), .p_epoch(p_epoch), .cfg_wlo(f_wlo), .cfg_whi(f_whi), .rq_err(g_rq_err), .rq_code(g_rq_code), .wq_err(g_wq_err), .wq_code(g_wq_code), .o_open(o_open),
     .cfg_iw({NP{1'b1}}), .cfg_ew({NP{1'b1}}), .cfg_rmax({NP{8'd1}}), .cfg_wmax({NP{8'd2}}), .cfg_pri(PRIF ? cfg_pri_s : cfg_pri), .rq_valid(f_rq_valid), .rq_ready(rq_ready), .rq_addr(g_rq_addr), .rq_words(g_rq_words), .rq_last({NP{1'b0}}),
     .ig_count(ig_count), .ig_data(ig_data), .ig_take(ig_take), .wq_valid(f_wq_valid), .wq_ready(wq_ready), .wq_addr(g_wq_addr), .wq_words(g_wq_words), .wq_last({NP{1'b0}}), .wq_id(wq_id), .wq_epoch(wq_epoch),

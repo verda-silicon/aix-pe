@@ -152,7 +152,13 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     assume (ls_valid == f_vl);
     for (f = 0; f < NLR; f = f + 1) if (f_vl[f]) assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);
     if (f_flq && !flush) assume (f_flc >= FRLAT);
-    if (flush) assert (lq_valid == {NLR{1'b0}} || f_flc == 3'd0);      // a flushed channel asks for no bank access after the first cycle of the flush
+    if (flush) begin      // a flushed channel asks for no bank access, so what was granted before the flush leaves the memory's stages one by one
+      assert (lq_valid == {NLR{1'b0}});
+      if (f_flc >= 3'd1) assert (f_v1 == {NLR{1'b0}});
+      if (f_flc >= 3'd2) assert (f_v2 == {NLR{1'b0}});
+      if (f_flc >= 3'd3) assert (f_v3 == {NLR{1'b0}});
+      if (f_flc >= 3'd4) assert (f_v4 == {NLR{1'b0}});
+    end
   end
   always @* if (rst_n && !flush) begin
     // the reads in flight hold distinct places, and those are exactly the reserved ones

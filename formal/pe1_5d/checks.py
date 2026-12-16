@@ -367,3 +367,24 @@ for tag, par in (("latency_4", dict(RLAT=4)), ("latency_4_wq3", dict(RLAT=4, WQ=
 for tag, par in (("1r1w", dict(RLAT=4)), ("1rw", dict(TP=0, RLAT=4)), ("l1_reset", dict(RESETS=1, RLAT=4))):
     C(f"rlat4_own_l1_candidate_{tag}_bound_12", "AC-74", "rlat4", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1), 12, 0, OWNL1 + "STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. " + tag,
       probes=[("p_lqa", "u_l1.lq_addr")], cover=18)
+
+# ---- stage f.2: composed forward progress of the agent, machine-checked by a potential function; budget line "progress"
+POT = ("{c}. rtl/sys/sys_agent.v alone in the CANDIDATE's response stage (round robin) and credit sizing (SHARED, {cr} credits, {fw} in flight per direction), data operations of 1 to {nm} words. A potential (an upper bound, "
+       "computed from the state, on the cycles until the oldest refill / drain in flight is answered: external request, data, acknowledgment, response) falls by at least one per cycle; hence, by INDUCTION (unbounded time): the "
+       "oldest refill in flight is answered within {bw} cycles of becoming the oldest, the oldest drain within {br}. CONDITIONAL on the named service assumptions (the file's block FORMAL_AGT_POT): X-req, X-data, L-data, L-ack, "
+       "L-open, L-req, S-take, S-noflush, A-len, L-zero. That credits cannot bind in this sizing is proved, not assumed. {x}")
+def pot(name, par, nm, c="INDUCTIVE", exp="PASS", x=""):
+    f = dict(dict(AG, RSRR=1, CRM=1, CR=4), **par)
+    C(name, "FP", "progress", "sys_agent", AGT, f, 14, 1, POT.format(c=c, cr=f["CR"], fw=f["FW"], nm=nm, bw=nm + 8, br=nm + 7, x=x), rtl_defines=["FORMAL_AGT", "FORMAL_AGT_LEM=1", "FORMAL_AGT_GB=4", f"FORMAL_AGT_POT={nm}"], defines=["FORMAL"], expect=exp, cover=16, informative=True)      # the covers of the file's other blocks that need an abort are excluded by the assumptions: a measurement
+pot("progress_potential_3_words", dict(), 3)
+pot("progress_potential_6_words", dict(), 6)
+pot("progress_potential_3_in_flight_6_credits", dict(FW=3, FR=3, CR=6), 3)
+
+# ---- stage f.2: L1ORG = 1 (AC-78); budget line "org". The organisation's own invariant (PE-1.4 closure) on the files of this stage, at latency 1, 2 and 4; the two-port composition under ownership
+RDLB = [R("formal", "pe1_4", "l1_rd_ind.sv"), R("rtl", "l1", "l1_rd_lb.v")]
+for tag, par in (("latency_1", dict()), ("latency_2", dict(FRLAT=2)), ("latency_4", dict(FRLAT=4))):
+    C(f"org_rd_invariant_{tag}", "AC-78", "org", "l1_rd_ind", RDLB, par, 10, 1, "INDUCTIVE. rtl/l1/l1_rd_lb.v (L1ORG = 1, the lane-banked read store) alone, two lanes, a store of 4 words, 2 requests, every input free (no flush, as in PE-1.4): the invariant "
+      "stated in the module (per store: taken <= filled <= issued; a response finds its place; stored + in flight never exceeds the store). " + tag, rtl_defines=["FORMAL_L1"], variant=[("l1_rd_ind.sv", "  l1_rd #(", "  l1_rd_lb #(")])
+for tag, par in (("1r1w", dict()), ("1rw_latency_2", dict(TP=0, RLAT=2)), ("1r1w_latency_4", dict(RLAT=4))):
+    C(f"org_own_l1_candidate_{tag}_bound_12", "AC-78", "org", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1, ORG=1), 12, 0, OWNL1 + "STAGE F.2, L1ORG = 1 with registered control operations: ownership at the bank accesses. Bound 12. " + tag,
+      probes=[("p_lqa", "u_l1.lq_addr")], cover=16)

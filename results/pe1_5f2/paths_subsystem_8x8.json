@@ -100,58 +100,58 @@
  "longest_path_levels": 213,
  "crossing_groups": [
   {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.ea_max[][]",
+   "start_module": "L0 readers",
+   "end_module": "matrix engine",
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
    "end": "ff: dut.ea_max[0][0]",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63,
-   "paths": 256
+   "paths": 29952
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: u_fwd.mem[][]",
+   "start_module": "matrix engine",
+   "end_module": "result forwarding",
    "depth": 187,
    "start": "ff: dut.dsl[1]",
    "end": "ff: u_fwd.mem[1][86]",
    "fan_out_of_the_start": 31,
    "largest_fan_out_on_the_path": 307,
-   "paths": 2096
+   "paths": 2100
   },
   {
-   "start_module": "other: dut.dsl[]",
+   "start_module": "matrix engine",
    "end_module": "output port",
    "depth": 187,
    "start": "ff: dut.dsl[1]",
    "end": "port: port out1_data",
    "fan_out_of_the_start": 31,
    "largest_fan_out_on_the_path": 307,
-   "paths": 275
+   "paths": 288
   },
   {
    "start_module": "input port",
-   "end_module": "other: dm_addr[]",
+   "end_module": "L0 write-back and top registers",
    "depth": 150,
    "start": "port: port cfg_resglg",
    "end": "ff: dm_addr[19]",
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 138,
-   "paths": 35
+   "paths": 767
   },
   {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.acc_w[][]",
+   "start_module": "matrix engine",
+   "end_module": "matrix engine",
    "depth": 146,
    "start": "ff: dut.hk[1][0]",
    "end": "ff: dut.acc_w[32][47]",
    "fan_out_of_the_start": 647,
    "largest_fan_out_on_the_path": 647,
-   "paths": 96
+   "paths": 12614
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "L0 readers",
+   "end_module": "DMA-OUT engine (L0 to L1)",
    "depth": 145,
    "start": "ff: g_rd[0].u_rd.head[2]",
    "end": "ff: g_dmao.g_b.u_dmao.left[11]",
@@ -160,88 +160,8 @@
    "paths": 284
   },
   {
-   "start_module": "other: dut.g_bfeed[]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 145,
-   "start": "ff: dut.g_bfeed[7].g_stage.s1k[2]",
-   "end": "ff: dut.acc_w[39][47]",
-   "fan_out_of_the_start": 684,
-   "largest_fan_out_on_the_path": 684,
-   "paths": 336
-  },
-  {
-   "start_module": "other: dut.bufB0[][]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 145,
-   "start": "ff: dut.bufB0[166][10]",
-   "end": "ff: dut.acc_w[38][47]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 9,
-   "paths": 288
-  },
-  {
-   "start_module": "other: dut.bufB1[][]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 145,
-   "start": "ff: dut.bufB1[17][10]",
-   "end": "ff: dut.acc_w[33][47]",
-   "fan_out_of_the_start": 1,
-   "largest_fan_out_on_the_path": 9,
-   "paths": 48
-  },
-  {
-   "start_module": "other: dut.bufA[][]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 144,
-   "start": "ff: dut.bufA[118][13]",
-   "end": "ff: dut.acc_w[56][47]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 10,
-   "paths": 144
-  },
-  {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 144,
-   "start": "ff: dut.g_row[6].g_stage.sk_[2]",
-   "end": "ff: dut.acc_w[48][47]",
-   "fan_out_of_the_start": 599,
-   "largest_fan_out_on_the_path": 599,
-   "paths": 144
-  },
-  {
    "start_module": "input port",
-   "end_module": "other: dm_valid[]",
-   "depth": 138,
-   "start": "port: port cfg_resglg",
-   "end": "ff: dm_valid[3]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 138,
-   "paths": 12
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dm_data[]",
-   "depth": 138,
-   "start": "port: port cfg_resglg",
-   "end": "ff: dm_data[192]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 138,
-   "paths": 448
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dm_mask[]",
-   "depth": 138,
-   "start": "port: port cfg_resglg",
-   "end": "ff: dm_mask[24]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 138,
-   "paths": 56
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: g_dma.g_v3",
+   "end_module": "DMA-IN controller (L1 to L0)",
    "depth": 134,
    "start": "port: port cfg_resglg",
    "end": "ff: g_dma.g_v3.u_dma.left[13]",
@@ -250,74 +170,64 @@
    "paths": 826
   },
   {
-   "start_module": "other: dut.b_o[][]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 131,
-   "start": "ff: dut.b_o[55][10]",
-   "end": "ff: dut.acc_w[63][47]",
-   "fan_out_of_the_start": 8,
-   "largest_fan_out_on_the_path": 8,
-   "paths": 2016
-  },
-  {
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end_module": "output port",
    "depth": 131,
    "start": "ff: g_rd[0].u_rd.head[2]",
    "end": "port: port b_conf",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 328,
-   "paths": 411
+   "paths": 109
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "L0",
+   "start_module": "L0 readers",
+   "end_module": "L0 banks and interconnect",
    "depth": 129,
    "start": "ff: g_rd[0].u_rd.head[2]",
    "end": "ff: g_l0.u_l0.b_q[0][0]",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 512,
-   "paths": 2830
+   "paths": 762
   },
   {
    "start_module": "input port",
-   "end_module": "L0",
+   "end_module": "L0 ingress buffer",
    "depth": 126,
    "start": "port: port cfg_resglg",
    "end": "ff: g_ing.u_ing.genblk1.g_cd.u.cnt[4]",
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 30,
-   "paths": 5125
+   "paths": 15
   },
   {
    "start_module": "input port",
-   "end_module": "other: g_gv.u_gv",
+   "end_module": "vector unit",
    "depth": 123,
    "start": "port: port cfg_resglg",
    "end": "ff: g_gv.u_gv.wleft[13]",
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 438,
-   "paths": 1291
+   "paths": 1450
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "L1 read channel",
+   "start_module": "L0 readers",
+   "end_module": "vector unit",
    "depth": 121,
    "start": "ff: g_rd[0].u_rd.head[2]",
    "end": "ff: g_gv.u_gv.u_rd.sent[0][4]",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 328,
-   "paths": 5038
+   "paths": 35
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "other: g_gv.u_gv",
-   "depth": 116,
+   "start_module": "L0 readers",
+   "end_module": "L0 readers",
+   "depth": 120,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: g_gv.u_gv.rs_valid[4]",
+   "end": "ff: g_rd[0].u_rd.sent[5][0]",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 328,
-   "paths": 319
+   "paths": 592
   },
   {
    "start_module": "input port",
@@ -351,26 +261,16 @@
   },
   {
    "start_module": "input port",
-   "end_module": "L1 read channel",
-   "depth": 110,
+   "end_module": "L0 banks and interconnect",
+   "depth": 111,
    "start": "port: port cfg_resglg",
-   "end": "ff: g_gv.u_gv.u_rd.sv[2]",
+   "end": "ff: g_l0.u_l0.g_bank[1].u.mem[2][0]",
    "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 42,
-   "paths": 945
+   "largest_fan_out_on_the_path": 517,
+   "paths": 5107
   },
   {
-   "start_module": "input port",
-   "end_module": "other: u_wb.qc[][]",
-   "depth": 110,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.qc[1][2]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 12
-  },
-  {
-   "start_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-OUT engine (L0 to L1)",
    "end_module": "L1 write channel",
    "depth": 107,
    "start": "ff: g_dmao.g_b.u_dmao.qr",
@@ -381,33 +281,23 @@
   },
   {
    "start_module": "input port",
-   "end_module": "other: u_wb.pend[]",
+   "end_module": "other: l0_valid",
    "depth": 106,
    "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.pend[0]",
+   "end": "ff: l0_valid",
    "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 12
+   "largest_fan_out_on_the_path": 268,
+   "paths": 3
   },
   {
    "start_module": "input port",
-   "end_module": "other: u_wb.qr[][]",
-   "depth": 105,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.qr[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 8
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_fwd.rp[]",
+   "end_module": "result forwarding",
    "depth": 105,
    "start": "port: port cfg_resglg",
    "end": "ff: u_fwd.rp[0]",
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 268,
-   "paths": 4
+   "paths": 7
   },
   {
    "start_module": "input port",
@@ -440,114 +330,34 @@
    "paths": 2
   },
   {
-   "start_module": "input port",
-   "end_module": "other: o_part",
-   "depth": 105,
-   "start": "port: port cfg_resglg",
-   "end": "ff: o_part",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 268,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.run[][]",
-   "depth": 104,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.run[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.busy",
-   "depth": 104,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.busy",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.base[]",
-   "depth": 103,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.base[0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 10
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.c_part",
-   "depth": 103,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.c_part",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.last",
-   "depth": 103,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.last",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.nby[]",
-   "depth": 103,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.nby[0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 10
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.first[]",
-   "depth": 103,
-   "start": "port: port cfg_resglg",
-   "end": "ff: u_wb.first[0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 4
-  },
-  {
-   "start_module": "DMA-OUT (L0 to L1)",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-OUT engine (L0 to L1)",
+   "end_module": "DMA-OUT guard (L0 to L1)",
    "depth": 97,
    "start": "ff: g_dmao.g_b.u_dmao.qr",
    "end": "ff: g_dmao.g_b.u_og.qs[0][1]",
    "fan_out_of_the_start": 163,
    "largest_fan_out_on_the_path": 163,
-   "paths": 1666
+   "paths": 50
   },
   {
    "start_module": "system-side agent",
-   "end_module": "L1 wiring / DMA link in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 85,
    "start": "ff: g_l1.g_sysa.u_sa.qh[0][0]",
    "end": "ff: g_l1.o_wout[15]",
    "fan_out_of_the_start": 5,
    "largest_fan_out_on_the_path": 126,
-   "paths": 42
+   "paths": 41
   },
   {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "L1 wiring / DMA link in the top",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 83,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
    "end": "ff: g_l1.o_rout[7]",
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 61,
-   "paths": 9
+   "paths": 8
   },
   {
    "start_module": "system-side agent",
@@ -570,8 +380,8 @@
    "paths": 71
   },
   {
-   "start_module": "DMA-OUT (L0 to L1)",
-   "end_module": "L1 wiring / DMA link in the top",
+   "start_module": "DMA-OUT engine (L0 to L1)",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 76,
    "start": "ff: g_dmao.g_b.u_dmao.qr",
    "end": "ff: g_l1.o_wout[7]",
@@ -600,7 +410,7 @@
    "paths": 174
   },
   {
-   "start_module": "other: g_dma.g_v3",
+   "start_module": "DMA-IN controller (L1 to L0)",
    "end_module": "L1 read channel",
    "depth": 75,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
@@ -610,7 +420,7 @@
    "paths": 206
   },
   {
-   "start_module": "other: g_dma.g_v3",
+   "start_module": "DMA-IN controller (L1 to L0)",
    "end_module": "L1 front: region table",
    "depth": 73,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
@@ -618,6 +428,16 @@
    "fan_out_of_the_start": 6,
    "largest_fan_out_on_the_path": 61,
    "paths": 54
+  },
+  {
+   "start_module": "system-side agent",
+   "end_module": "L1 sticky flags",
+   "depth": 73,
+   "start": "ff: g_l1.g_sysa.u_sa.qh[0][0]",
+   "end": "ff: g_l1.u_l1.ill_x[1]",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 126,
+   "paths": 1
   },
   {
    "start_module": "system-side agent",
@@ -631,7 +451,7 @@
   },
   {
    "start_module": "system-side agent",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 71,
    "start": "ff: g_l1.g_sysa.u_sa.qh[1][0]",
    "end": "ff: g_l1.g_front.u_f.g_p[1].g_own.en[3]",
@@ -640,8 +460,8 @@
    "paths": 305
   },
   {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "other: g_dma.g_v3",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "DMA-IN controller (L1 to L0)",
    "depth": 71,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
    "end": "ff: g_dma.g_v3.u_dma.qs[3][1]",
@@ -650,8 +470,8 @@
    "paths": 27
   },
   {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 71,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
    "end": "ff: g_l1.g_front.u_f.g_p[0].g_own.en[3]",
@@ -660,17 +480,27 @@
    "paths": 302
   },
   {
-   "start_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "L1 sticky flags",
+   "depth": 69,
+   "start": "ff: g_dma.g_v3.u_dma.is[0]",
+   "end": "ff: g_l1.u_l1.ill_x[0]",
+   "fan_out_of_the_start": 6,
+   "largest_fan_out_on_the_path": 61,
+   "paths": 1
+  },
+  {
+   "start_module": "DMA-OUT engine (L0 to L1)",
    "end_module": "L1 front: region table",
    "depth": 68,
    "start": "ff: g_dmao.g_b.u_dmao.qr",
    "end": "ff: g_l1.g_front.u_f.g_tab.u_own.cw[0][2]",
    "fan_out_of_the_start": 163,
    "largest_fan_out_on_the_path": 163,
-   "paths": 106
+   "paths": 53
   },
   {
-   "start_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-OUT engine (L0 to L1)",
    "end_module": "L1 port guard",
    "depth": 67,
    "start": "ff: g_dmao.g_b.u_dmao.qr",
@@ -680,7 +510,7 @@
    "paths": 70
   },
   {
-   "start_module": "other: g_dma.g_v3",
+   "start_module": "DMA-IN controller (L1 to L0)",
    "end_module": "L1 port guard",
    "depth": 67,
    "start": "ff: g_dma.g_v3.u_dma.is[0]",
@@ -701,7 +531,7 @@
   },
   {
    "start_module": "L1 read channel",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 62,
    "start": "ff: g_l1.u_l1.g_port[0].g_rd_ref.u_rd.hs[0]",
    "end": "ff: g_l1.g_front.u_f.g_p[0].g_own.snt[19]",
@@ -710,8 +540,38 @@
    "paths": 42
   },
   {
+   "start_module": "DMA-OUT engine (L0 to L1)",
+   "end_module": "DMA-OUT engine (L0 to L1)",
+   "depth": 55,
+   "start": "ff: g_dmao.g_b.u_dmao.g_o.g_out[0].lo[1]",
+   "end": "ff: g_dmao.g_b.u_dmao.sent[19]",
+   "fan_out_of_the_start": 7,
+   "largest_fan_out_on_the_path": 152,
+   "paths": 1307
+  },
+  {
+   "start_module": "DMA-OUT guard (L0 to L1)",
+   "end_module": "DMA-OUT guard (L0 to L1)",
+   "depth": 54,
+   "start": "ff: g_dmao.g_b.u_og.hd[2]",
+   "end": "ff: g_dmao.g_b.u_og.qz[0]",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 20,
+   "paths": 144
+  },
+  {
+   "start_module": "L1 read channel",
+   "end_module": "L1 read channel",
+   "depth": 53,
+   "start": "ff: g_l1.u_l1.g_port[1].g_rd_ref.u_rd.c_words[1]",
+   "end": "ff: g_l1.u_l1.g_port[0].g_rd_ref.u_rd.sb[0][0]",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 8,
+   "paths": 4410
+  },
+  {
    "start_module": "L1 write channel",
-   "end_module": "L1 wiring / DMA link in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 52,
    "start": "ff: g_l1.u_l1.g_port[0].g_wr_ref.u_wr.de[0]",
    "end": "ff: g_l1.o_wfifo[4]",
@@ -720,34 +580,44 @@
    "paths": 165
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.eb_max1[][]",
-   "depth": 50,
-   "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: dut.eb_max1[1][0]",
-   "fan_out_of_the_start": 18,
-   "largest_fan_out_on_the_path": 59,
-   "paths": 256
+   "start_module": "DMA-OUT guard (L0 to L1)",
+   "end_module": "DMA-OUT engine (L0 to L1)",
+   "depth": 52,
+   "start": "ff: g_dmao.g_b.u_og.hd[2]",
+   "end": "ff: g_dmao.g_b.u_dmao.qk[0][0]",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 81,
+   "paths": 165
   },
   {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.eb_max0[][]",
-   "depth": 50,
-   "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: dut.eb_max0[14][0]",
-   "fan_out_of_the_start": 18,
-   "largest_fan_out_on_the_path": 65,
-   "paths": 256
+   "start_module": "vector unit",
+   "end_module": "output port",
+   "depth": 52,
+   "start": "ff: g_gv.u_gv.u_rd.head[2]",
+   "end": "port: port b_rreq",
+   "fan_out_of_the_start": 21,
+   "largest_fan_out_on_the_path": 275,
+   "paths": 360
   },
   {
-   "start_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-OUT guard (L0 to L1)",
    "end_module": "output port",
    "depth": 50,
    "start": "ff: g_dmao.g_b.u_og.hd[2]",
    "end": "port: port ot_code",
    "fan_out_of_the_start": 5,
    "largest_fan_out_on_the_path": 11,
-   "paths": 402
+   "paths": 18
+  },
+  {
+   "start_module": "vector unit",
+   "end_module": "L0 banks and interconnect",
+   "depth": 47,
+   "start": "ff: g_gv.u_gv.u_rd.head[2]",
+   "end": "ff: g_l0.u_l0.g_lane[5].k[0][0]",
+   "fan_out_of_the_start": 21,
+   "largest_fan_out_on_the_path": 275,
+   "paths": 10
   },
   {
    "start_module": "L1 read channel",
@@ -760,24 +630,14 @@
    "paths": 1062
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.scd[][]",
-   "depth": 42,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.scd[1][7]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 44
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.sel[][]",
-   "depth": 41,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.sel[2][1]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 61,
-   "paths": 20
+   "start_module": "L1 read channel",
+   "end_module": "L0 ingress buffer",
+   "depth": 39,
+   "start": "ff: g_l1.u_l1.g_port[0].g_rd_ref.u_rd.hs[0]",
+   "end": "ff: g_ing.u_ing.genblk1.g_cd.u.mem[8][0]",
+   "fan_out_of_the_start": 79,
+   "largest_fan_out_on_the_path": 79,
+   "paths": 2058
   },
   {
    "start_module": "L1 read channel",
@@ -790,7 +650,7 @@
    "paths": 38
   },
   {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "L1 front: configuration and read-end tracker",
    "end_module": "L1 front: region table",
    "depth": 38,
    "start": "ff: g_l1.g_front.u_f.g_p[0].g_own.eh[2]",
@@ -800,8 +660,8 @@
    "paths": 6
   },
   {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "L1 front: configuration and read-end tracker",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 37,
    "start": "ff: g_l1.g_front.u_f.g_p[0].g_own.eh[2]",
    "end": "ff: g_l1.g_front.u_f.g_p[0].g_own.eh[0]",
@@ -810,7 +670,7 @@
    "paths": 20
   },
   {
-   "start_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 wiring and observation in the top",
    "end_module": "L1 bank (macro boundary)",
    "depth": 37,
    "start": "ff: g_l1.ob_waddr[7]",
@@ -820,27 +680,17 @@
    "paths": 4096
   },
   {
-   "start_module": "L0",
+   "start_module": "L0 banks and interconnect",
    "end_module": "output port",
    "depth": 37,
    "start": "ff: g_l0.u_l0.g_warb.g_b[0].ag[9]",
    "end": "port: port w_age",
    "fan_out_of_the_start": 8,
    "largest_fan_out_on_the_path": 14,
-   "paths": 635
+   "paths": 622
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hk[][]",
-   "depth": 34,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hk[0][1]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 24
-  },
-  {
-   "start_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-OUT guard (L0 to L1)",
    "end_module": "system-side agent",
    "depth": 34,
    "start": "ff: g_dmao.g_b.u_og.sp[0]",
@@ -850,264 +700,34 @@
    "paths": 28
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.sv[]",
-   "depth": 34,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.sv[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 4
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.stag[][]",
+   "start_module": "DMA-OUT engine (L0 to L1)",
+   "end_module": "output port",
    "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.stag[1][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 40
+   "start": "ff: g_dmao.g_b.u_dmao.cr[0]",
+   "end": "port: port do_kerr",
+   "fan_out_of_the_start": 5,
+   "largest_fan_out_on_the_path": 29,
+   "paths": 384
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.sn[][]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.sn[1][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.sm[][]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.sm[1][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.seb[][]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.seb[15][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 256
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.sea[][]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.sea[15][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 256
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hv[]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hv[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 4
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.pv[]",
-   "depth": 33,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.pv[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 4
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hm[][]",
+   "start_module": "vector unit",
+   "end_module": "vector unit",
    "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hm[0][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 10
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hkl[][]",
-   "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hkl[0][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 12
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hbc[]",
-   "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hbc[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hac[]",
-   "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hac[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.slot_w0[]",
-   "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.slot_w0[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.own[]",
-   "depth": 32,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.own[7]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 16
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 31,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.flg_w[63][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 192
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 31,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.acc_w[63][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 3072
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.slot_w1[]",
-   "depth": 31,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.slot_w1[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 89,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.hsh",
-   "depth": 31,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.hsh",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 89,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.g_row[]",
-   "depth": 31,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.g_row[4].g_stage.sc_",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 89
-  },
-  {
-   "start_module": "other: dut.g_bfeed[]",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 31,
-   "start": "ff: dut.g_bfeed[3].g_stage.s1c",
-   "end": "ff: dut.b_o[35][4]",
+   "start": "ff: g_gv.u_gv.u_rd.head[2]",
+   "end": "ff: g_gv.u_gv.rs_tag[0]",
    "fan_out_of_the_start": 21,
-   "largest_fan_out_on_the_path": 154,
-   "paths": 115
+   "largest_fan_out_on_the_path": 275,
+   "paths": 4734
   },
   {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.b_o[][]",
+   "start_module": "L1 read channel",
+   "end_module": "output port",
    "depth": 31,
-   "start": "ff: dut.hk[1][0]",
-   "end": "ff: dut.b_o[32][4]",
-   "fan_out_of_the_start": 647,
-   "largest_fan_out_on_the_path": 647,
-   "paths": 34
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "matrix engine and feeder",
-   "depth": 30,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.g_row[7].g_col[6].u_cell.v_q",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 56
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.f_h[]",
-   "depth": 30,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.f_h[70]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 56
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 30,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.a_h[64][1]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 1008
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 30,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.b_o[39][1]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 1008
-  },
-  {
-   "start_module": "other: dut.bufB0[][]",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 30,
-   "start": "ff: dut.bufB0[58][2]",
-   "end": "ff: dut.b_o[34][4]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 93
+   "start": "ff: g_l1.u_l1.g_port[0].g_rd_ref.u_rd.hs[0]",
+   "end": "port: port ig_take",
+   "fan_out_of_the_start": 79,
+   "largest_fan_out_on_the_path": 79,
+   "paths": 267
   },
   {
    "start_module": "L1 front: region table",
@@ -1120,157 +740,7 @@
    "paths": 361
   },
   {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 29,
-   "start": "ff: dut.g_row[4].pp",
-   "end": "ff: dut.a_h[37][4]",
-   "fan_out_of_the_start": 321,
-   "largest_fan_out_on_the_path": 1218,
-   "paths": 86
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 28,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.g_bfeed[1].g_stage.s0c",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 1228,
-   "paths": 105
-  },
-  {
-   "start_module": "other: dut.bufB1[][]",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 28,
-   "start": "ff: dut.bufB1[148][2]",
-   "end": "ff: dut.b_o[36][4]",
-   "fan_out_of_the_start": 1,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 46
-  },
-  {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 27,
-   "start": "ff: dut.hk[0][1]",
-   "end": "ff: dut.a_h[1][4]",
-   "fan_out_of_the_start": 27,
-   "largest_fan_out_on_the_path": 432,
-   "paths": 18
-  },
-  {
-   "start_module": "other: dut.bufA[][]",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 26,
-   "start": "ff: dut.bufA[63][2]",
-   "end": "ff: dut.a_h[28][4]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 40
-  },
-  {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.bufB0[][]",
-   "depth": 26,
-   "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: dut.bufB0[129][2]",
-   "fan_out_of_the_start": 18,
-   "largest_fan_out_on_the_path": 59,
-   "paths": 9728
-  },
-  {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.bufA[][]",
-   "depth": 26,
-   "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: dut.bufA[1][2]",
-   "fan_out_of_the_start": 18,
-   "largest_fan_out_on_the_path": 59,
-   "paths": 9728
-  },
-  {
-   "start_module": "L1 read channel",
-   "end_module": "other: dut.bufB1[][]",
-   "depth": 26,
-   "start": "ff: g_rd[0].u_rd.head[2]",
-   "end": "ff: dut.bufB1[241][2]",
-   "fan_out_of_the_start": 18,
-   "largest_fan_out_on_the_path": 59,
-   "paths": 9728
-  },
-  {
-   "start_module": "other: dut.bufA[][]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 25,
-   "start": "ff: dut.bufA[227][11]",
-   "end": "ff: dut.flg_w[40][0]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 10,
-   "paths": 15
-  },
-  {
-   "start_module": "other: g_gv.u_gv",
-   "end_module": "L1 read channel",
-   "depth": 25,
-   "start": "ff: g_gv.u_gv.a1[0]",
-   "end": "ff: g_gv.u_gv.u_rd.addr[8][4]",
-   "fan_out_of_the_start": 7,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 4233
-  },
-  {
-   "start_module": "other: dut.bufB0[][]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 24,
-   "start": "ff: dut.bufB0[166][10]",
-   "end": "ff: dut.flg_w[38][0]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 18
-  },
-  {
-   "start_module": "other: dut.bufB1[][]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 24,
-   "start": "ff: dut.bufB1[17][10]",
-   "end": "ff: dut.flg_w[33][0]",
-   "fan_out_of_the_start": 1,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 3
-  },
-  {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 24,
-   "start": "ff: dut.g_row[4].pp",
-   "end": "ff: dut.flg_w[32][0]",
-   "fan_out_of_the_start": 321,
-   "largest_fan_out_on_the_path": 1218,
-   "paths": 6
-  },
-  {
-   "start_module": "other: dut.g_bfeed[]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 23,
-   "start": "ff: dut.g_bfeed[7].g_stage.s1k[1]",
-   "end": "ff: dut.flg_w[39][0]",
-   "fan_out_of_the_start": 648,
-   "largest_fan_out_on_the_path": 648,
-   "paths": 21
-  },
-  {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 22,
-   "start": "ff: dut.hk[0][1]",
-   "end": "ff: dut.flg_w[0][0]",
-   "fan_out_of_the_start": 27,
-   "largest_fan_out_on_the_path": 432,
-   "paths": 3
-  },
-  {
-   "start_module": "other: u_fwd.rp[]",
+   "start_module": "result forwarding",
    "end_module": "other: o_data[]",
    "depth": 22,
    "start": "ff: u_fwd.rp[0]",
@@ -1281,13 +751,23 @@
   },
   {
    "start_module": "L1 front: region table",
-   "end_module": "L1 wiring / DMA link in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 22,
    "start": "ff: g_l1.g_front.u_f.g_tab.u_own.c_hi[0]",
    "end": "ff: g_l1.a_rc_code[2]",
    "fan_out_of_the_start": 11,
    "largest_fan_out_on_the_path": 17,
    "paths": 21
+  },
+  {
+   "start_module": "DMA-OUT guard (L0 to L1)",
+   "end_module": "L1 front: region table",
+   "depth": 20,
+   "start": "ff: g_dmao.g_b.u_og.sp[0]",
+   "end": "ff: g_l1.g_front.u_f.g_tab.u_own.c_e[0]",
+   "fan_out_of_the_start": 16,
+   "largest_fan_out_on_the_path": 33,
+   "paths": 53
   },
   {
    "start_module": "input port",
@@ -1300,27 +780,17 @@
    "paths": 1443
   },
   {
-   "start_module": "other: o_part",
-   "end_module": "other: u_wb.run[][]",
+   "start_module": "L0 write-back and top registers",
+   "end_module": "L0 write-back and top registers",
    "depth": 20,
    "start": "ff: o_part",
    "end": "ff: u_wb.run[1][4]",
    "fan_out_of_the_start": 33,
    "largest_fan_out_on_the_path": 33,
-   "paths": 10
+   "paths": 163
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.dsl[]",
-   "depth": 19,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.dsl[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 4
-  },
-  {
-   "start_module": "other: dut.dsl[]",
+   "start_module": "matrix engine",
    "end_module": "other: done[]",
    "depth": 19,
    "start": "ff: dut.dsl[1]",
@@ -1330,38 +800,8 @@
    "paths": 2
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.rr",
-   "depth": 19,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.rr",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: dut.dr[][]",
-   "depth": 18,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: dut.dr[0][0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 20
-  },
-  {
-   "start_module": "other: g_gv.u_gv",
-   "end_module": "other: g_gv.u_gv",
-   "depth": 17,
-   "start": "ff: g_gv.u_gv.ad[0]",
-   "end": "ff: g_gv.u_gv.la[1][4]",
-   "fan_out_of_the_start": 13,
-   "largest_fan_out_on_the_path": 13,
-   "paths": 181
-  },
-  {
-   "start_module": "L0",
-   "end_module": "L1 read channel",
+   "start_module": "L0 banks and interconnect",
+   "end_module": "L0 readers",
    "depth": 17,
    "start": "ff: g_l0.u_l0.g_lane[3].t[0][1]",
    "end": "ff: g_rd[0].u_rd.data[29][4]",
@@ -1370,44 +810,14 @@
    "paths": 3840
   },
   {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: u_fwd.rr",
-   "depth": 16,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: u_fwd.rr",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 2
-  },
-  {
-   "start_module": "other: u_wb.base[]",
+   "start_module": "L0 write-back and top registers",
    "end_module": "output port",
    "depth": 16,
    "start": "ff: u_wb.base[1]",
    "end": "port: port wr_addr",
    "fan_out_of_the_start": 9,
    "largest_fan_out_on_the_path": 9,
-   "paths": 9
-  },
-  {
-   "start_module": "other: dut.dsl[]",
-   "end_module": "other: u_fwd.wp[]",
-   "depth": 15,
-   "start": "ff: dut.dsl[1]",
-   "end": "ff: u_fwd.wp[0]",
-   "fan_out_of_the_start": 31,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "output port",
-   "depth": 14,
-   "start": "ff: dut.g_row[1].g_stage.sm_[4]",
-   "end": "port: port a_use",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 3
+   "paths": 353
   },
   {
    "start_module": "L1 interconnect and arbiters",
@@ -1420,24 +830,14 @@
    "paths": 256
   },
   {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "other: dm_addr[]",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "L0 write-back and top registers",
    "depth": 13,
    "start": "ff: g_dma.g_v3.u_dma.glg[3]",
    "end": "ff: dm_addr[4]",
    "fan_out_of_the_start": 3,
    "largest_fan_out_on_the_path": 4,
-   "paths": 5
-  },
-  {
-   "start_module": "other: o_part",
-   "end_module": "other: u_wb.base[]",
-   "depth": 12,
-   "start": "ff: o_part",
-   "end": "ff: u_wb.base[0]",
-   "fan_out_of_the_start": 33,
-   "largest_fan_out_on_the_path": 33,
-   "paths": 5
+   "paths": 45
   },
   {
    "start_module": "L1 write channel",
@@ -1450,8 +850,8 @@
    "paths": 4
   },
   {
-   "start_module": "L1 wiring / DMA link in the top",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "L1 wiring and observation in the top",
+   "end_module": "DMA-OUT engine (L0 to L1)",
    "depth": 12,
    "start": "ff: g_l1.o_wout[1]",
    "end": "ff: g_dmao.g_b.u_dmao.qr",
@@ -1460,7 +860,7 @@
    "paths": 1
   },
   {
-   "start_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 wiring and observation in the top",
    "end_module": "output port",
    "depth": 12,
    "start": "ff: g_l1.o_wout[1]",
@@ -1490,54 +890,14 @@
    "paths": 4
   },
   {
-   "start_module": "other: o_part",
-   "end_module": "other: u_wb.nby[]",
-   "depth": 11,
-   "start": "ff: o_part",
-   "end": "ff: u_wb.nby[0]",
-   "fan_out_of_the_start": 33,
-   "largest_fan_out_on_the_path": 33,
-   "paths": 5
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.g_row[]",
-   "depth": 10,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.g_row[1].g_stage.sv_",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 30,
-   "paths": 8
-  },
-  {
-   "start_module": "other: o_part",
-   "end_module": "L0",
+   "start_module": "L0 write-back and top registers",
+   "end_module": "L0 banks and interconnect",
    "depth": 10,
    "start": "ff: o_part",
    "end": "ff: g_l0.u_l0.wr_mask[31]",
    "fan_out_of_the_start": 33,
    "largest_fan_out_on_the_path": 33,
    "paths": 1
-  },
-  {
-   "start_module": "other: dut.hm[][]",
-   "end_module": "output port",
-   "depth": 10,
-   "start": "ff: dut.hm[0][4]",
-   "end": "port: port a_use",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 2
-  },
-  {
-   "start_module": "other: g_gv.u_gv",
-   "end_module": "output port",
-   "depth": 10,
-   "start": "ff: g_gv.u_gv.gapc[0]",
-   "end": "port: port gv_sdesc",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 34,
-   "paths": 325
   },
   {
    "start_module": "L1 write channel",
@@ -1550,34 +910,24 @@
    "paths": 11
   },
   {
-   "start_module": "L0",
-   "end_module": "other: dm_data[]",
+   "start_module": "L0 ingress buffer",
+   "end_module": "output port",
+   "depth": 9,
+   "start": "ff: g_ing.u_ing.genblk1.g_cd.u.cnt[4]",
+   "end": "port: port dq_count",
+   "fan_out_of_the_start": 3,
+   "largest_fan_out_on_the_path": 5,
+   "paths": 12
+  },
+  {
+   "start_module": "L0 ingress buffer",
+   "end_module": "L0 write-back and top registers",
    "depth": 8,
    "start": "ff: g_ing.u_ing.genblk1.g_cd.u.ri[3][0]",
    "end": "ff: dm_data[0]",
    "fan_out_of_the_start": 258,
    "largest_fan_out_on_the_path": 258,
    "paths": 64
-  },
-  {
-   "start_module": "other: dut.hbc[]",
-   "end_module": "output port",
-   "depth": 8,
-   "start": "ff: dut.hbc[0]",
-   "end": "port: port b_use",
-   "fan_out_of_the_start": 20,
-   "largest_fan_out_on_the_path": 20,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.hsh",
-   "end_module": "output port",
-   "depth": 8,
-   "start": "ff: dut.hsh",
-   "end": "port: port b_use",
-   "fan_out_of_the_start": 32,
-   "largest_fan_out_on_the_path": 32,
-   "paths": 2
   },
   {
    "start_module": "L1 port guard",
@@ -1591,17 +941,17 @@
   },
   {
    "start_module": "input port",
-   "end_module": "L1 wiring / DMA link in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 7,
    "start": "port: port cfg_l1whi",
    "end": "ff: g_l1.f_whi[0]",
    "fan_out_of_the_start": 4,
    "largest_fan_out_on_the_path": 14,
-   "paths": 104
+   "paths": 102
   },
   {
    "start_module": "input port",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 7,
    "start": "port: port cfg_l1whi",
    "end": "ff: g_l1.g_front.u_f.g_p[0].g_cfg.u_c.o_has",
@@ -1611,7 +961,7 @@
   },
   {
    "start_module": "L1 port guard",
-   "end_module": "other: g_dma.g_v3",
+   "end_module": "DMA-IN controller (L1 to L0)",
    "depth": 7,
    "start": "ff: g_l1.u_l1.g_port[0].g_guard.u_g.st[0]",
    "end": "ff: g_dma.g_v3.u_dma.is[0]",
@@ -1620,28 +970,8 @@
    "paths": 6
   },
   {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "matrix engine and feeder",
-   "depth": 7,
-   "start": "ff: dut.g_row[4].pp",
-   "end": "ff: dut.g_row[6].g_col[0].u_cell.v_q",
-   "fan_out_of_the_start": 321,
-   "largest_fan_out_on_the_path": 321,
-   "paths": 7
-  },
-  {
-   "start_module": "L0",
-   "end_module": "L0",
-   "depth": 7,
-   "start": "ff: g_l0.u_l0.acc[3][0]",
-   "end": "ff: g_l0.u_l0.acc[3][0]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 12,
-   "paths": 44
-  },
-  {
    "start_module": "L1 port guard",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "end_module": "DMA-OUT guard (L0 to L1)",
    "depth": 7,
    "start": "ff: g_l1.u_l1.g_port[0].g_guard.u_g.st[0]",
    "end": "ff: g_dmao.g_b.u_og.fn[0]",
@@ -1650,7 +980,17 @@
    "paths": 13
   },
   {
-   "start_module": "L1 wiring / DMA link in the top",
+   "start_module": "L0 banks and interconnect",
+   "end_module": "L0 banks and interconnect",
+   "depth": 7,
+   "start": "ff: g_l0.u_l0.acc[3][0]",
+   "end": "ff: g_l0.u_l0.acc[3][0]",
+   "fan_out_of_the_start": 3,
+   "largest_fan_out_on_the_path": 12,
+   "paths": 28
+  },
+  {
+   "start_module": "L1 wiring and observation in the top",
    "end_module": "L1 interconnect and arbiters",
    "depth": 7,
    "start": "ff: g_l1.ob_waddr[0]",
@@ -1660,8 +1000,8 @@
    "paths": 16
   },
   {
-   "start_module": "L0",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "L0 banks and interconnect",
+   "end_module": "DMA-OUT engine (L0 to L1)",
    "depth": 7,
    "start": "ff: g_l0.u_l0.g_lane[12].k[0][0]",
    "end": "ff: g_dmao.g_b.u_dmao.g_o.mem[9][63]",
@@ -1670,37 +1010,7 @@
    "paths": 1024
   },
   {
-   "start_module": "other: dut.g_bfeed[]",
-   "end_module": "output port",
-   "depth": 7,
-   "start": "ff: dut.g_bfeed[5].g_stage.s0c",
-   "end": "port: port b_use",
-   "fan_out_of_the_start": 13,
-   "largest_fan_out_on_the_path": 13,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.a_h[][]",
-   "end_module": "other: dut.flg_w[][]",
-   "depth": 6,
-   "start": "ff: dut.a_h[70][2]",
-   "end": "ff: dut.flg_w[63][0]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 126
-  },
-  {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "other: dut.f_h[]",
-   "depth": 6,
-   "start": "ff: dut.g_row[4].pp",
-   "end": "ff: dut.f_h[37]",
-   "fan_out_of_the_start": 321,
-   "largest_fan_out_on_the_path": 321,
-   "paths": 7
-  },
-  {
-   "start_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 wiring and observation in the top",
    "end_module": "L1 port guard",
    "depth": 6,
    "start": "ff: g_l1.f_whi[8]",
@@ -1710,77 +1020,7 @@
    "paths": 24
   },
   {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.ptag[][]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.ptag[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.pn[][]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.pn[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 10
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.pk[][]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.pk[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 12
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.pm[][]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.pm[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 10
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.psh",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.psh",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.pbc[]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.pbc[1]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "other: dut.pac[]",
-   "depth": 6,
-   "start": "ff: dut.sv[3]",
-   "end": "ff: dut.pac[1]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 31,
-   "paths": 2
-  },
-  {
-   "start_module": "other: u_fwd.rp[]",
+   "start_module": "result forwarding",
    "end_module": "other: o_row[]",
    "depth": 6,
    "start": "ff: u_fwd.rp[0]",
@@ -1790,7 +1030,7 @@
    "paths": 4
   },
   {
-   "start_module": "other: u_fwd.rp[]",
+   "start_module": "result forwarding",
    "end_module": "other: o_last",
    "depth": 6,
    "start": "ff: u_fwd.rp[0]",
@@ -1800,8 +1040,8 @@
    "paths": 1
   },
   {
-   "start_module": "other: u_fwd.rp[]",
-   "end_module": "other: o_part",
+   "start_module": "result forwarding",
+   "end_module": "L0 write-back and top registers",
    "depth": 6,
    "start": "ff: u_fwd.rp[0]",
    "end": "ff: o_part",
@@ -1810,7 +1050,7 @@
    "paths": 1
   },
   {
-   "start_module": "other: g_dma.g_v3",
+   "start_module": "DMA-IN controller (L1 to L0)",
    "end_module": "output port",
    "depth": 6,
    "start": "ff: g_dma.g_v3.u_dma.hd[0]",
@@ -1820,17 +1060,7 @@
    "paths": 22
   },
   {
-   "start_module": "other: u_wb.nby[]",
-   "end_module": "output port",
-   "depth": 6,
-   "start": "ff: u_wb.nby[1]",
-   "end": "port: port wr_mask",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 5,
-   "paths": 23
-  },
-  {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "L1 front: configuration and read-end tracker",
    "end_module": "L1 port guard",
    "depth": 5,
    "start": "ff: g_l1.g_front.u_f.g_p[0].g_cfg.u_c.o_has",
@@ -1840,58 +1070,8 @@
    "paths": 32
   },
   {
-   "start_module": "other: dut.hm[][]",
-   "end_module": "matrix engine and feeder",
-   "depth": 5,
-   "start": "ff: dut.hm[0][4]",
-   "end": "ff: dut.g_row[0].g_col[0].u_cell.v_q",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 1
-  },
-  {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "other: dm_mask[]",
-   "depth": 5,
-   "start": "ff: g_dma.g_v3.u_dma.lastb[3]",
-   "end": "ff: dm_mask[0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 9,
-   "paths": 40
-  },
-  {
-   "start_module": "other: u_wb.qc[][]",
-   "end_module": "other: u_wb.qn[][]",
-   "depth": 5,
-   "start": "ff: u_wb.qc[1][0]",
-   "end": "ff: u_wb.qn[4][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 16,
-   "paths": 48
-  },
-  {
-   "start_module": "other: u_wb.qc[][]",
-   "end_module": "other: u_wb.qs[][]",
-   "depth": 5,
-   "start": "ff: u_wb.qc[1][0]",
-   "end": "ff: u_wb.qs[4][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 16,
-   "paths": 40
-  },
-  {
-   "start_module": "other: u_wb.qc[][]",
-   "end_module": "other: u_wb.qb[][]",
-   "depth": 5,
-   "start": "ff: u_wb.qc[1][0]",
-   "end": "ff: u_wb.qb[4][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 16,
-   "paths": 40
-  },
-  {
    "start_module": "L1 port guard",
-   "end_module": "L1 wiring / DMA link in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 5,
    "start": "ff: g_l1.u_l1.g_port[1].g_guard.u_g.st[3]",
    "end": "ff: g_l1.a_fl_req[1]",
@@ -1900,44 +1080,14 @@
    "paths": 1
   },
   {
-   "start_module": "other: dut.pbc[]",
-   "end_module": "other: dut.seb[][]",
-   "depth": 5,
-   "start": "ff: dut.pbc[1]",
-   "end": "ff: dut.seb[27][0]",
-   "fan_out_of_the_start": 147,
-   "largest_fan_out_on_the_path": 147,
-   "paths": 256
-  },
-  {
-   "start_module": "other: dut.sv[]",
-   "end_module": "output port",
-   "depth": 5,
-   "start": "ff: dut.sv[3]",
-   "end": "port: port ready",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 4
-  },
-  {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
-   "end_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 front: configuration and read-end tracker",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 4,
    "start": "ff: g_l1.g_front.u_f.g_p[1].g_cfg.u_c.o_has",
    "end": "ff: g_l1.a_epoch[2]",
    "fan_out_of_the_start": 1,
    "largest_fan_out_on_the_path": 14,
    "paths": 2
-  },
-  {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.f_h[]",
-   "depth": 4,
-   "start": "ff: dut.hk[0][5]",
-   "end": "ff: dut.f_h[1]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 52,
-   "paths": 1
   },
   {
    "start_module": "L1 port guard",
@@ -1950,8 +1100,8 @@
    "paths": 12
   },
   {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "L1 front: configuration and read-end tracker",
+   "end_module": "DMA-OUT engine (L0 to L1)",
    "depth": 4,
    "start": "ff: g_l1.g_front.u_f.g_p[0].g_cfg.u_c.o_has",
    "end": "ff: g_dmao.g_b.u_dmao.cfg_epoch[0]",
@@ -1971,7 +1121,7 @@
   },
   {
    "start_module": "L1 front: region table",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "end_module": "DMA-OUT guard (L0 to L1)",
    "depth": 4,
    "start": "ff: g_l1.g_front.u_f.g_tab.u_own.lz_p",
    "end": "ff: g_dmao.g_b.u_og.rc_rvalid",
@@ -1980,28 +1130,8 @@
    "paths": 1
   },
   {
-   "start_module": "other: u_wb.qc[][]",
-   "end_module": "other: u_wb.qw[][]",
-   "depth": 3,
-   "start": "ff: u_wb.qc[1][0]",
-   "end": "ff: u_wb.qw[1][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 4
-  },
-  {
-   "start_module": "other: o_part",
-   "end_module": "other: u_wb.first[]",
-   "depth": 3,
-   "start": "ff: o_part",
-   "end": "ff: u_wb.first[0]",
-   "fan_out_of_the_start": 33,
-   "largest_fan_out_on_the_path": 33,
-   "paths": 2
-  },
-  {
    "start_module": "L1 port guard",
-   "end_module": "L1 front: configuration, slots, read-end tracker",
+   "end_module": "L1 front: configuration and read-end tracker",
    "depth": 3,
    "start": "ff: g_l1.u_l1.g_port[0].g_guard.u_g.st[0]",
    "end": "ff: g_l1.g_front.u_f.g_p[0].g_own.eh[0]",
@@ -2010,38 +1140,18 @@
    "paths": 4
   },
   {
-   "start_module": "other: dut.hm[][]",
-   "end_module": "other: dut.g_row[]",
+   "start_module": "input port",
+   "end_module": "L0 readers",
    "depth": 2,
-   "start": "ff: dut.hm[1][4]",
-   "end": "ff: dut.g_row[5].g_stage.sm_[4]",
-   "fan_out_of_the_start": 1,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 6
+   "start": "port: port d_nw",
+   "end": "ff: g_rd[0].u_rd.need[0][0]",
+   "fan_out_of_the_start": 9,
+   "largest_fan_out_on_the_path": 9,
+   "paths": 316
   },
   {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.g_row[]",
-   "depth": 2,
-   "start": "ff: dut.hk[1][5]",
-   "end": "ff: dut.g_row[5].g_stage.sk_[5]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 7
-  },
-  {
-   "start_module": "other: dut.g_row[]",
-   "end_module": "other: dut.g_row[]",
-   "depth": 2,
-   "start": "ff: dut.g_row[4].pp",
-   "end": "ff: dut.g_row[5].g_stage.sc_",
-   "fan_out_of_the_start": 321,
-   "largest_fan_out_on_the_path": 321,
-   "paths": 68
-  },
-  {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "L0",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "L0 ingress buffer",
    "depth": 2,
    "start": "ff: g_dma.g_v3.u_lk.ab_q",
    "end": "ff: g_ing.u_ing.genblk1.g_cd.u.ri[3][0]",
@@ -2050,8 +1160,8 @@
    "paths": 25
   },
   {
-   "start_module": "other: g_dma.g_v3",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "start_module": "DMA-IN controller (L1 to L0)",
+   "end_module": "DMA-OUT engine (L0 to L1)",
    "depth": 2,
    "start": "ff: g_dma.g_v3.u_lk.ab_q",
    "end": "ff: g_dmao.g_b.u_dmao.av",
@@ -2060,38 +1170,8 @@
    "paths": 139
   },
   {
-   "start_module": "other: dut.pac[]",
-   "end_module": "other: dut.sea[][]",
-   "depth": 2,
-   "start": "ff: dut.pac[1]",
-   "end": "ff: dut.sea[31][0]",
-   "fan_out_of_the_start": 131,
-   "largest_fan_out_on_the_path": 131,
-   "paths": 250
-  },
-  {
-   "start_module": "other: dut.ea_max[][]",
-   "end_module": "other: dut.sea[][]",
-   "depth": 2,
-   "start": "ff: dut.ea_max[12][7]",
-   "end": "ff: dut.sea[28][7]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 6
-  },
-  {
-   "start_module": "other: u_wb.qc[][]",
-   "end_module": "output port",
-   "depth": 2,
-   "start": "ff: u_wb.qc[0][0]",
-   "end": "port: port wd_ready",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 2
-  },
-  {
-   "start_module": "L1 wiring / DMA link in the top",
-   "end_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 wiring and observation in the top",
+   "end_module": "L1 wiring and observation in the top",
    "depth": 1,
    "start": "ff: g_l1.a_epoch[2]",
    "end": "ff: g_l1.a_epoch[2]",
@@ -2100,77 +1180,27 @@
    "paths": 2
   },
   {
-   "start_module": "other: dut.slot_w0[]",
-   "end_module": "other: dut.slot_w0[]",
+   "start_module": "L0 ingress buffer",
+   "end_module": "L0 ingress buffer",
    "depth": 1,
-   "start": "ff: dut.slot_w0[0]",
-   "end": "ff: dut.slot_w0[0]",
-   "fan_out_of_the_start": 55,
-   "largest_fan_out_on_the_path": 55,
-   "paths": 1
+   "start": "ff: g_ing.u_ing.genblk1.g_cd.u.ri[3][0]",
+   "end": "ff: g_ing.u_ing.genblk1.g_cd.u.ri[3][0]",
+   "fan_out_of_the_start": 258,
+   "largest_fan_out_on_the_path": 258,
+   "paths": 16
   },
   {
-   "start_module": "other: dut.slot_w1[]",
-   "end_module": "other: dut.slot_w1[]",
-   "depth": 1,
-   "start": "ff: dut.slot_w1[0]",
-   "end": "ff: dut.slot_w1[0]",
-   "fan_out_of_the_start": 54,
-   "largest_fan_out_on_the_path": 54,
-   "paths": 1
-  },
-  {
-   "start_module": "other: u_wb.qw[][]",
-   "end_module": "other: u_wb.qw[][]",
-   "depth": 1,
-   "start": "ff: u_wb.qw[1][0]",
-   "end": "ff: u_wb.qw[1][0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 4
-  },
-  {
-   "start_module": "other: u_wb.qr[][]",
-   "end_module": "other: u_wb.qr[][]",
-   "depth": 1,
-   "start": "ff: u_wb.qr[1][0]",
-   "end": "ff: u_wb.qr[1][0]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 3,
-   "paths": 4
-  },
-  {
-   "start_module": "other: u_fwd.rp[]",
-   "end_module": "other: u_fwd.rp[]",
+   "start_module": "result forwarding",
+   "end_module": "result forwarding",
    "depth": 1,
    "start": "ff: u_fwd.rp[0]",
    "end": "ff: u_fwd.rp[0]",
    "fan_out_of_the_start": 5,
    "largest_fan_out_on_the_path": 5,
-   "paths": 2
+   "paths": 4
   },
   {
-   "start_module": "other: u_fwd.wp[]",
-   "end_module": "other: u_fwd.wp[]",
-   "depth": 1,
-   "start": "ff: u_fwd.wp[0]",
-   "end": "ff: u_fwd.wp[0]",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 2
-  },
-  {
-   "start_module": "other: u_wb.busy",
-   "end_module": "output port",
-   "depth": 1,
-   "start": "ff: u_wb.busy",
-   "end": "port: port wr_valid",
-   "fan_out_of_the_start": 9,
-   "largest_fan_out_on_the_path": 9,
-   "paths": 5
-  },
-  {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "L1 front: configuration and read-end tracker",
    "end_module": "output port",
    "depth": 1,
    "start": "ff: g_l1.g_front.u_f.ovf[0]",
@@ -2181,393 +1211,23 @@
   },
   {
    "start_module": "input port",
-   "end_module": "DMA-OUT (L0 to L1)",
+   "end_module": "DMA-OUT guard (L0 to L1)",
    "depth": 0,
    "start": "port: port rst_n",
    "end": "ff: g_dmao.g_b.u_og.tl[2]",
    "fan_out_of_the_start": 7069,
    "largest_fan_out_on_the_path": 7069,
-   "paths": 321
+   "paths": 153
   },
   {
    "start_module": "input port",
-   "end_module": "other: dut.flg_w[][]",
+   "end_module": "matrix engine",
    "depth": 0,
    "start": "port: port rst_n",
    "end": "ff: dut.flg_w[63][0]",
    "fan_out_of_the_start": 7069,
    "largest_fan_out_on_the_path": 7069,
-   "paths": 192
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.acc_w[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.acc_w[63][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 3072
-  },
-  {
-   "start_module": "input port",
-   "end_module": "matrix engine and feeder",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.g_row[7].g_col[6].u_cell.v_q",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 56
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.f_h[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.f_h[70]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 56
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.stag[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.stag[3][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 40
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.sn[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.sn[3][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.sm[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.sm[3][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.dr[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.dr[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 10
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hm[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hm[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 10
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hkl[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hkl[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 12
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hk[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hk[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 12
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.ptag[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.ptag[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 40
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pn[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pn[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pk[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pk[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 24
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pm[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pm[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.own[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.own[7]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 8
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.dsl[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.dsl[1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.slot_w0[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.slot_w0[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.slot_w1[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.slot_w1[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hsh",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hsh",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hbc[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hbc[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hac[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hac[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.hv[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.hv[1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.psh",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.psh",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pbc[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pbc[1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 4
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pac[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pac[1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 4
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.pv[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.pv[1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.g_row[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.g_row[4].pp",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 91
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.rr",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.rr",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.g_bfeed[1].g_stage.s0c",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 105
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.qw[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: u_wb.qw[1][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 4
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_fwd.rr",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: u_fwd.rr",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_fwd.wp[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: u_fwd.wp[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 2
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.a_h[64][1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1008
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.b_o[7][1]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 1008
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.sel[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.sel[3][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 20
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.scd[][]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.scd[3][0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 44
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: dut.sv[]",
-   "depth": 0,
-   "start": "port: port rst_n",
-   "end": "ff: dut.sv[0]",
-   "fan_out_of_the_start": 7069,
-   "largest_fan_out_on_the_path": 7069,
-   "paths": 4
+   "paths": 5916
   },
   {
    "start_module": "input port",
@@ -2581,6 +1241,16 @@
   },
   {
    "start_module": "input port",
+   "end_module": "DMA-OUT engine (L0 to L1)",
+   "depth": 0,
+   "start": "port: port rst_n",
+   "end": "ff: g_dmao.g_b.u_dmao.rs_valid[3]",
+   "fan_out_of_the_start": 7069,
+   "largest_fan_out_on_the_path": 7069,
+   "paths": 168
+  },
+  {
+   "start_module": "input port",
    "end_module": "L1 port guard",
    "depth": 0,
    "start": "port: port l1_rst_n",
@@ -2588,6 +1258,26 @@
    "fan_out_of_the_start": 2416,
    "largest_fan_out_on_the_path": 2416,
    "paths": 51
+  },
+  {
+   "start_module": "input port",
+   "end_module": "L1 read channel",
+   "depth": 0,
+   "start": "port: port l1_rst_n",
+   "end": "ff: g_l1.u_l1.g_port[1].g_rd_ref.u_rd.qh[0]",
+   "fan_out_of_the_start": 2416,
+   "largest_fan_out_on_the_path": 2416,
+   "paths": 470
+  },
+  {
+   "start_module": "input port",
+   "end_module": "L1 sticky flags",
+   "depth": 0,
+   "start": "port: port l1_rst_n",
+   "end": "ff: g_l1.u_l1.ill_x[1]",
+   "fan_out_of_the_start": 2416,
+   "largest_fan_out_on_the_path": 2416,
+   "paths": 2
   },
   {
    "start_module": "input port",
@@ -2620,168 +1310,8 @@
    "paths": 16
   },
   {
-   "start_module": "matrix engine and feeder",
-   "end_module": "matrix engine and feeder",
-   "depth": 0,
-   "start": "ff: dut.g_row[7].g_col[5].u_cell.v_q",
-   "end": "ff: dut.g_row[7].g_col[6].u_cell.v_q",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 48
-  },
-  {
-   "start_module": "other: dut.f_h[]",
-   "end_module": "other: dut.f_h[]",
-   "depth": 0,
-   "start": "ff: dut.f_h[69]",
-   "end": "ff: dut.f_h[70]",
-   "fan_out_of_the_start": 52,
-   "largest_fan_out_on_the_path": 52,
-   "paths": 48
-  },
-  {
-   "start_module": "other: dut.ptag[][]",
-   "end_module": "other: dut.stag[][]",
-   "depth": 0,
-   "start": "ff: dut.ptag[1][0]",
-   "end": "ff: dut.stag[3][0]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 40
-  },
-  {
-   "start_module": "other: dut.pn[][]",
-   "end_module": "other: dut.sn[][]",
-   "depth": 0,
-   "start": "ff: dut.pn[1][0]",
-   "end": "ff: dut.sn[3][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dut.pm[][]",
-   "end_module": "other: dut.sm[][]",
-   "depth": 0,
-   "start": "ff: dut.pm[1][0]",
-   "end": "ff: dut.sm[3][0]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 3,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dut.pm[][]",
-   "end_module": "other: dut.hm[][]",
-   "depth": 0,
-   "start": "ff: dut.pm[1][0]",
-   "end": "ff: dut.hm[1][0]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 3,
-   "paths": 10
-  },
-  {
-   "start_module": "other: dut.pk[][]",
-   "end_module": "other: dut.hkl[][]",
-   "depth": 0,
-   "start": "ff: dut.pk[1][0]",
-   "end": "ff: dut.hkl[1][0]",
-   "fan_out_of_the_start": 3,
-   "largest_fan_out_on_the_path": 3,
-   "paths": 12
-  },
-  {
-   "start_module": "other: dut.psh",
-   "end_module": "other: dut.hsh",
-   "depth": 0,
-   "start": "ff: dut.psh",
-   "end": "ff: dut.hsh",
-   "fan_out_of_the_start": 133,
-   "largest_fan_out_on_the_path": 133,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.pbc[]",
-   "end_module": "other: dut.hbc[]",
-   "depth": 0,
-   "start": "ff: dut.pbc[0]",
-   "end": "ff: dut.hbc[0]",
-   "fan_out_of_the_start": 75,
-   "largest_fan_out_on_the_path": 75,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.pac[]",
-   "end_module": "other: dut.hac[]",
-   "depth": 0,
-   "start": "ff: dut.pac[0]",
-   "end": "ff: dut.hac[0]",
-   "fan_out_of_the_start": 131,
-   "largest_fan_out_on_the_path": 131,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.hac[]",
-   "end_module": "other: dut.g_row[]",
-   "depth": 0,
-   "start": "ff: dut.hac[0]",
-   "end": "ff: dut.g_row[1].g_stage.sc_",
-   "fan_out_of_the_start": 59,
-   "largest_fan_out_on_the_path": 59,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.hk[][]",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "ff: dut.hk[0][0]",
-   "end": "ff: dut.g_bfeed[1].g_stage.s0k[0]",
-   "fan_out_of_the_start": 105,
-   "largest_fan_out_on_the_path": 105,
-   "paths": 10
-  },
-  {
-   "start_module": "other: dut.hbc[]",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "ff: dut.hbc[0]",
-   "end": "ff: dut.g_bfeed[1].g_stage.s0c",
-   "fan_out_of_the_start": 20,
-   "largest_fan_out_on_the_path": 20,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.hv[]",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "ff: dut.hv[0]",
-   "end": "ff: dut.g_bfeed[1].g_stage.s0v",
-   "fan_out_of_the_start": 11,
-   "largest_fan_out_on_the_path": 11,
-   "paths": 2
-  },
-  {
-   "start_module": "other: dut.hsh",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "ff: dut.hsh",
-   "end": "ff: dut.g_bfeed[1].g_stage.s1s",
-   "fan_out_of_the_start": 32,
-   "largest_fan_out_on_the_path": 32,
-   "paths": 1
-  },
-  {
-   "start_module": "other: dut.g_bfeed[]",
-   "end_module": "other: dut.g_bfeed[]",
-   "depth": 0,
-   "start": "ff: dut.g_bfeed[1].g_stage.s0c",
-   "end": "ff: dut.g_bfeed[2].g_stage.s0c",
-   "fan_out_of_the_start": 13,
-   "largest_fan_out_on_the_path": 13,
-   "paths": 90
-  },
-  {
-   "start_module": "L1 wiring / DMA link in the top",
-   "end_module": "other: g_dma.g_v3",
+   "start_module": "L1 wiring and observation in the top",
+   "end_module": "DMA-IN controller (L1 to L0)",
    "depth": 0,
    "start": "ff: g_l1.f_wlo[0]",
    "end": "ff: g_dma.g_v3.u_dma.cfg_wlo[0]",
@@ -2790,38 +1320,8 @@
    "paths": 12
   },
   {
-   "start_module": "input port",
-   "end_module": "other: u_wb.qn[][]",
-   "depth": 0,
-   "start": "port: port wd_nbytes",
-   "end": "ff: u_wb.qn[4][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 48
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.qs[][]",
-   "depth": 0,
-   "start": "port: port wd_stride",
-   "end": "ff: u_wb.qs[7][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 40
-  },
-  {
-   "start_module": "input port",
-   "end_module": "other: u_wb.qb[][]",
-   "depth": 0,
-   "start": "port: port wd_base",
-   "end": "ff: u_wb.qb[7][0]",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 40
-  },
-  {
    "start_module": "other: o_data[]",
-   "end_module": "L0",
+   "end_module": "L0 banks and interconnect",
    "depth": 0,
    "start": "ff: o_data[128]",
    "end": "ff: g_l0.u_l0.wr_data[128]",
@@ -2830,18 +1330,8 @@
    "paths": 144
   },
   {
-   "start_module": "other: o_part",
-   "end_module": "other: u_wb.c_part",
-   "depth": 0,
-   "start": "ff: o_part",
-   "end": "ff: u_wb.c_part",
-   "fan_out_of_the_start": 33,
-   "largest_fan_out_on_the_path": 33,
-   "paths": 1
-  },
-  {
    "start_module": "other: o_last",
-   "end_module": "other: u_wb.last",
+   "end_module": "L0 write-back and top registers",
    "depth": 0,
    "start": "ff: o_last",
    "end": "ff: u_wb.last",
@@ -2850,7 +1340,7 @@
    "paths": 1
   },
   {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
+   "start_module": "L1 front: configuration and read-end tracker",
    "end_module": "system-side agent",
    "depth": 0,
    "start": "ff: g_l1.g_front.u_f.g_p[1].g_cfg.u_c.g_open",
@@ -2860,8 +1350,8 @@
    "paths": 1
   },
   {
-   "start_module": "L1 front: configuration, slots, read-end tracker",
-   "end_module": "other: g_dma.g_v3",
+   "start_module": "L1 front: configuration and read-end tracker",
+   "end_module": "DMA-IN controller (L1 to L0)",
    "depth": 0,
    "start": "ff: g_l1.g_front.u_f.g_p[0].g_cfg.u_c.g_open",
    "end": "ff: g_dma.g_v3.u_dma.cfg_wlo[0]",
@@ -2870,7 +1360,7 @@
    "paths": 12
   },
   {
-   "start_module": "L1 wiring / DMA link in the top",
+   "start_module": "L1 wiring and observation in the top",
    "end_module": "L1 write channel",
    "depth": 0,
    "start": "ff: g_l1.a_epoch[2]",
@@ -2880,28 +1370,8 @@
    "paths": 8
   },
   {
-   "start_module": "other: dut.a_h[][]",
-   "end_module": "other: dut.a_h[][]",
-   "depth": 0,
-   "start": "ff: dut.a_h[64][1]",
-   "end": "ff: dut.a_h[65][1]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 864
-  },
-  {
-   "start_module": "other: dut.b_o[][]",
-   "end_module": "other: dut.b_o[][]",
-   "depth": 0,
-   "start": "ff: dut.b_o[7][1]",
-   "end": "ff: dut.b_o[15][1]",
-   "fan_out_of_the_start": 2,
-   "largest_fan_out_on_the_path": 2,
-   "paths": 720
-  },
-  {
-   "start_module": "DMA-OUT (L0 to L1)",
-   "end_module": "L0",
+   "start_module": "DMA-OUT engine (L0 to L1)",
+   "end_module": "L0 banks and interconnect",
    "depth": 0,
    "start": "ff: g_dmao.g_b.u_dmao.la[0][0]",
    "end": "ff: g_l0.u_l0.g_lane[10].k[0][0]",
@@ -2920,53 +1390,13 @@
    "paths": 2
   },
   {
-   "start_module": "other: dm_valid[]",
+   "start_module": "other: l0_valid",
    "end_module": "output port",
    "depth": 0,
-   "start": "ff: dm_valid[0]",
-   "end": "port: port wr_valid",
-   "fan_out_of_the_start": 6,
-   "largest_fan_out_on_the_path": 6,
-   "paths": 4
-  },
-  {
-   "start_module": "other: dm_addr[]",
-   "end_module": "output port",
-   "depth": 0,
-   "start": "ff: dm_addr[0]",
-   "end": "port: port wr_addr",
-   "fan_out_of_the_start": 12,
-   "largest_fan_out_on_the_path": 12,
-   "paths": 20
-  },
-  {
-   "start_module": "other: dm_data[]",
-   "end_module": "output port",
-   "depth": 0,
-   "start": "ff: dm_data[0]",
-   "end": "port: port wr_data",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 256
-  },
-  {
-   "start_module": "other: dm_mask[]",
-   "end_module": "output port",
-   "depth": 0,
-   "start": "ff: dm_mask[0]",
-   "end": "port: port wr_mask",
-   "fan_out_of_the_start": 4,
-   "largest_fan_out_on_the_path": 4,
-   "paths": 32
-  },
-  {
-   "start_module": "other: o_part",
-   "end_module": "output port",
-   "depth": 0,
-   "start": "ff: o_part",
-   "end": "port: port o_part",
-   "fan_out_of_the_start": 33,
-   "largest_fan_out_on_the_path": 33,
+   "start": "ff: l0_valid",
+   "end": "port: port l0_valid",
+   "fan_out_of_the_start": 2,
+   "largest_fan_out_on_the_path": 2,
    "paths": 1
   },
   {
@@ -3008,106 +1438,96 @@
    "fan_out_of_the_start": 3,
    "largest_fan_out_on_the_path": 3,
    "paths": 4
-  },
-  {
-   "start_module": "other: u_wb.c_part",
-   "end_module": "output port",
-   "depth": 0,
-   "start": "ff: u_wb.c_part",
-   "end": "port: port wk_cpart",
-   "fan_out_of_the_start": 0,
-   "largest_fan_out_on_the_path": 0,
-   "paths": 1
   }
  ],
  "longest_paths": [
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[0][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[1][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[2][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[3][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[4][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[5][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[6][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[7][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[8][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   },
   {
    "depth": 213,
    "start": "ff: g_rd[0].u_rd.head[2]",
-   "start_module": "L1 read channel",
+   "start_module": "L0 readers",
    "end": "ff: dut.ea_max[9][0]",
-   "end_module": "other: dut.ea_max[][]",
+   "end_module": "matrix engine",
    "fan_out_of_the_start": 18,
    "largest_fan_out_on_the_path": 63
   }
@@ -3116,43 +1536,43 @@
   {
    "net": "dut.g_row[0].g_col[0].u_cell.rst_n",
    "fan_out": 7069,
-   "module": "matrix engine and feeder"
+   "module": "matrix engine"
   },
   {
    "net": "g_rd[0].u_rd.head[0]",
    "fan_out": 3977,
-   "module": "L1 read channel"
+   "module": "L0 readers"
   },
   {
    "net": "g_gv.u_gv.u_rd.head[0]",
    "fan_out": 3913,
-   "module": "L1 read channel"
+   "module": "vector unit"
   },
   {
    "net": "g_l1.g_front.u_f.g_p[0].g_cfg.u_c.rst_n",
    "fan_out": 2416,
-   "module": "L1 front: configuration, slots, read-end tracker"
+   "module": "L1 front: configuration and read-end tracker"
   },
   {
    "net": "g_gv.u_gv.u_rd.head[1]",
    "fan_out": 1810,
-   "module": "L1 read channel"
+   "module": "vector unit"
   },
   {
    "net": "g_rd[0].u_rd.head[1]",
    "fan_out": 1807,
-   "module": "L1 read channel"
+   "module": "L0 readers"
   },
   {
    "net": "g_l0.u_l0.b_wx[0][0]",
    "fan_out": 1269,
-   "module": "L0"
+   "module": "L0 banks and interconnect"
   },
   {
    "net": "g_l0.u_l0.b_wx[2][0]",
    "fan_out": 1265,
-   "module": "L0"
+   "module": "L0 banks and interconnect"
   }
  ],
- "seconds": 150.2
+ "seconds": 158.6
 }
