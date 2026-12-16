@@ -2,12 +2,12 @@
  "tools": "yosys + yosys-smtbmc + z3",
  "per_check_budget_seconds": 3600,
  "concurrent_checks": 3,
- "started": "2026-12-15T17:03:04",
- "ended": "2026-12-15T17:14:24",
+ "started": "2026-12-15T18:10:57",
+ "ended": "2026-12-15T18:23:14",
  "group": "reg",
  "whole_group": true,
  "checks": 15,
- "as_planned": 13,
+ "as_planned": 15,
  "rows": [
   {
    "name": "reg_table_pr_r2_p2",
@@ -27,7 +27,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 38.6,
+   "seconds": 38.7,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -37,10 +37,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 33.9,
+   "bmc_seconds": 34.4,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 1.5,
+   "induction_seconds": 1.4,
    "cover_steps": {
     "l1_own.v:402.5-402.53": 2,
     "l1_own.v:403.5-403.73": 3,
@@ -60,7 +60,7 @@
     "l1_own.v:396.5-396.110": 13
    },
    "cover_depth": 26,
-   "cover_seconds": 2.4,
+   "cover_seconds": 2.1,
    "covers_reached": 16,
    "covers_total": 16,
    "covers_unreached": []
@@ -85,7 +85,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 151.7,
+   "seconds": 83.6,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -95,10 +95,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 144.1,
+   "bmc_seconds": 76.4,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 4.3,
+   "induction_seconds": 4.2,
    "cover_steps": {
     "l1_own.v:402.5-402.53": 2,
     "l1_own.v:328.7-328.114": 3,
@@ -118,7 +118,7 @@
     "l1_own.v:396.5-396.110": 7
    },
    "cover_depth": 26,
-   "cover_seconds": 2.2,
+   "cover_seconds": 1.9,
    "covers_reached": 16,
    "covers_total": 16,
    "covers_unreached": []
@@ -143,7 +143,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 351.9,
+   "seconds": 315.0,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -153,10 +153,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 335.5,
+   "bmc_seconds": 296.9,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 10.4,
+   "induction_seconds": 11.3,
    "cover_steps": {
     "l1_own.v:402.5-402.53": 2,
     "l1_own.v:329.7-329.115": 3,
@@ -176,7 +176,7 @@
     "l1_own.v:396.5-396.110": 13
    },
    "cover_depth": 26,
-   "cover_seconds": 5.0,
+   "cover_seconds": 5.8,
    "covers_reached": 16,
    "covers_total": 16,
    "covers_unreached": []
@@ -199,7 +199,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 84.8,
+   "seconds": 19.2,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -209,10 +209,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 80.5,
+   "bmc_seconds": 15.9,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 1.2,
+   "induction_seconds": 1.1,
    "cover_steps": {
     "l1_own.v:341.7-341.36": 2,
     "l1_own.v:402.5-402.53": 3,
@@ -231,7 +231,7 @@
     "l1_own.v:396.5-396.110": 14
    },
    "cover_depth": 26,
-   "cover_seconds": 1.6,
+   "cover_seconds": 1.5,
    "covers_reached": 15,
    "covers_total": 15,
    "covers_unreached": []
@@ -256,7 +256,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 34.4,
+   "seconds": 34.1,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -266,7 +266,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 30.4,
+   "bmc_seconds": 30.3,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 2.1,
@@ -313,7 +313,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 91.8,
+   "seconds": 75.9,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -323,10 +323,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 84.5,
+   "bmc_seconds": 68.2,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 2.9,
+   "induction_seconds": 3.1,
    "cover_steps": {
     "l1_own.v:341.7-341.36": 2,
     "l1_own.v:402.5-402.53": 3,
@@ -345,7 +345,7 @@
     "l1_own.v:396.5-396.110": 14
    },
    "cover_depth": 26,
-   "cover_seconds": 3.3,
+   "cover_seconds": 3.7,
    "covers_reached": 15,
    "covers_total": 15,
    "covers_unreached": []
@@ -369,7 +369,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 57.6,
+   "seconds": 39.4,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -379,7 +379,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 52.9,
+   "bmc_seconds": 34.5,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 1.8,
@@ -405,7 +405,7 @@
     "l1_own.v:396.5-396.110": 14
    },
    "cover_depth": 26,
-   "cover_seconds": 2.0,
+   "cover_seconds": 2.2,
    "covers_reached": 19,
    "covers_total": 19,
    "covers_unreached": []
@@ -431,7 +431,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 95.7,
+   "seconds": 80.0,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -441,10 +441,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 86.1,
+   "bmc_seconds": 71.4,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 6.3,
+   "induction_seconds": 5.1,
    "cover_steps": {
     "l1_own.v:341.7-341.36": 2,
     "l1_own.v:331.7-331.94": 3,
@@ -467,7 +467,7 @@
     "l1_own.v:396.5-396.110": 8
    },
    "cover_depth": 26,
-   "cover_seconds": 2.2,
+   "cover_seconds": 2.4,
    "covers_reached": 19,
    "covers_total": 19,
    "covers_unreached": []
@@ -493,7 +493,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 246.7,
+   "seconds": 310.3,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -503,10 +503,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 227.7,
+   "bmc_seconds": 291.0,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 12.3,
+   "induction_seconds": 12.2,
    "cover_steps": {
     "l1_own.v:341.7-341.36": 2,
     "l1_own.v:331.7-331.94": 3,
@@ -529,7 +529,7 @@
     "l1_own.v:396.5-396.110": 14
    },
    "cover_depth": 26,
-   "cover_seconds": 5.7,
+   "cover_seconds": 6.0,
    "covers_reached": 19,
    "covers_total": 19,
    "covers_unreached": []
@@ -554,7 +554,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 65.6,
+   "seconds": 120.2,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
@@ -564,10 +564,10 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 58.9,
+   "bmc_seconds": 108.9,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 1.8,
+   "induction_seconds": 2.8,
    "cover_steps": {
     "l1_own.v:341.7-341.36": 2,
     "l1_own.v:340.7-340.70": 3,
@@ -590,7 +590,7 @@
     "l1_own.v:396.5-396.110": 14
    },
    "cover_depth": 26,
-   "cover_seconds": 4.2,
+   "cover_seconds": 7.6,
    "covers_reached": 19,
    "covers_total": 19,
    "covers_unreached": []
@@ -613,7 +613,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 1.7,
+   "seconds": 1.9,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
@@ -623,7 +623,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 1.1,
+   "bmc_seconds": 1.2,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 0.2,
@@ -663,7 +663,7 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 309.8,
+   "seconds": 311.2,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
@@ -711,7 +711,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 16,
-   "bmc_seconds": 220.4,
+   "bmc_seconds": 221.5,
    "cover_steps": {
     "own_path_fv.sv:178.7-178.22": 5,
     "own_path_fv.sv:179.7-179.53": 7,
@@ -727,7 +727,7 @@
     "own_path_fv.sv:181.7-181.45": 18
    },
    "cover_depth": 24,
-   "cover_seconds": 88.3,
+   "cover_seconds": 88.4,
    "covers_reached": 12,
    "covers_total": 12,
    "covers_unreached": []
@@ -750,7 +750,7 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 303.2,
+   "seconds": 316.8,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
@@ -798,7 +798,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 107.7,
+   "bmc_seconds": 116.1,
    "cover_steps": {
     "own_path_fv.sv:178.7-178.22": 5,
     "own_path_fv.sv:179.7-179.53": 7,
@@ -816,7 +816,7 @@
     "own_path_fv.sv:181.7-181.45": 18
    },
    "cover_depth": 24,
-   "cover_seconds": 194.0,
+   "cover_seconds": 198.7,
    "covers_reached": 14,
    "covers_total": 14,
    "covers_unreached": []
@@ -836,12 +836,12 @@
    "rtl_defines": [],
    "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. BOTH INTERFACES REGISTERED, bound 12. 1r1w",
    "expect": "PASS",
-   "result_class": "COUNTEREXAMPLE",
-   "as_planned": false,
-   "seconds": 1.4,
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 155.8,
    "budget": 3600,
    "files": {
-    "formal/pe1_5d/own_l1_fv.sv": "7f99a2bd83a8f88c",
+    "formal/pe1_5d/own_l1_fv.sv": "9cb65439c3658497",
     "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
     "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
     "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
@@ -864,11 +864,24 @@
     ]
    ],
    "changed_text": [],
-   "bmc": "FAIL",
+   "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 0.3,
-   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:87.7-87.61 ($own_l1_fv.sv:87$assert$7959)",
-   "failed_in_step": 5
+   "bmc_seconds": 152.8,
+   "cover_steps": {
+    "own_l1_fv.sv:88.7-88.113": 5,
+    "own_l1_fv.sv:98.5-98.60": 7,
+    "own_l1_fv.sv:99.5-99.126": 7,
+    "own_l1_fv.sv:87.7-87.44": 8,
+    "own_l1_fv.sv:90.7-90.44": 8,
+    "own_l1_fv.sv:86.7-86.61": 8,
+    "own_l1_fv.sv:85.7-85.44": 9,
+    "own_l1_fv.sv:89.7-89.44": 9
+   },
+   "cover_depth": 16,
+   "cover_seconds": 1.9,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
   },
   {
    "name": "reg_own_l1_pr_rc_l1_reset_bound_12",
@@ -886,12 +899,12 @@
    "rtl_defines": [],
    "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. BOTH INTERFACES REGISTERED, bound 12. l1_reset",
    "expect": "PASS",
-   "result_class": "COUNTEREXAMPLE",
-   "as_planned": false,
-   "seconds": 1.8,
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 111.1,
    "budget": 3600,
    "files": {
-    "formal/pe1_5d/own_l1_fv.sv": "7f99a2bd83a8f88c",
+    "formal/pe1_5d/own_l1_fv.sv": "9cb65439c3658497",
     "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
     "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
     "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
@@ -914,11 +927,24 @@
     ]
    ],
    "changed_text": [],
-   "bmc": "FAIL",
+   "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 0.3,
-   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:87.7-87.61 ($own_l1_fv.sv:87$assert$8312)",
-   "failed_in_step": 5
+   "bmc_seconds": 105.2,
+   "cover_steps": {
+    "own_l1_fv.sv:88.7-88.113": 5,
+    "own_l1_fv.sv:98.5-98.60": 7,
+    "own_l1_fv.sv:99.5-99.126": 7,
+    "own_l1_fv.sv:90.7-90.44": 8,
+    "own_l1_fv.sv:87.7-87.44": 8,
+    "own_l1_fv.sv:86.7-86.61": 8,
+    "own_l1_fv.sv:85.7-85.44": 9,
+    "own_l1_fv.sv:89.7-89.44": 9
+   },
+   "cover_depth": 16,
+   "cover_seconds": 4.8,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
   }
  ]
 }
