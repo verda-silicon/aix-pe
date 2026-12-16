@@ -221,3 +221,16 @@ channel (G1 of the guard; listed in docs/88); `progress_delay_d1` after the corr
 - **Contingency (2 h), use documented here before execution:** the regression exceeds its 2 h line by about 0.7 h. The composed DMA-OUT path groups `pathcfg`
   and `ownpath` (0.86 h in stage f.2) are run ON CONTINGENCY (`results/pe1_5f3/contingency.json`). No other contingency use is planned.
 - **Vacuity audit** of the records of stages d, d.1, e, f and of this stage's records at its end (no solver).
+
+**Addition 4 (2026-12-16), recorded before the reruns it describes.** From the first recorded pass, while it was still running:
+- **`rdown_1_port_latency_2` and `rdown_1_port_latency_4`: NOT ESTABLISHED (bmc PASS to 10; induction fails).** Cause: in this harness the read channel's
+  flush statement is ASSERTED, and at latency 2 and more its induction needs the link between the channel's flush monitor and the guard's state (in which
+  flush cycle the guard is). The harness had no such link; at latency 1 the statement is trivially inductive, which is why development (latency 1) did
+  not show it. An unreachable-state induction failure: the statement itself is proved of the guard (`guard_flush_length_*`, inductive). **Correction: the
+  harness only.** Three invariants are added to `formal/pe1_5d/rdown_fv.sv`, over the guard's state and countdown and the channel's monitor, read through
+  the driver's probe mechanism (no RTL file is touched, so the regression that is running stays valid). Every `rdown_*` check is then run again on the
+  changed harness; the whole first record of the group is kept as `rdown_first_run_no_flush_link.json`. The stop rule of addition 3 applies to the reruns.
+- **`bug_rdown_lane_word_beyond_the_request`: NOT DETECTED within its 10 cycles.** By reading: after a reset the port opens, a region is acquired and a read
+  is accepted and issued completely only around cycle 10, so the bug (one word beyond the request) cannot show in 10. The record is kept. ADDED:
+  `bug_rdown_lane_word_beyond_the_request_bound_14`, the same mutation searched to 14 cycles. If that one does not detect it either, the bug is reported
+  as not detected in bounded search (the lane lemma S2, which states the property, is inductive on the unmutated file).
