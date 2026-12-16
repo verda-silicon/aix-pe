@@ -35,3 +35,27 @@ def cycles(w, hw, opt, ext, kl, agent_issue=AGENT_ISSUE):
     k = dict(SC.K); k["xs_issue"] = SC.K["xs_issue"] + (agent_issue if hw.get("SYSA") else 0)
     e = SC.Ext(width=ext["width"], on=ext.get("on", 0), period=ext.get("period", 0), latency=opt.get("xlat", 0), shared=bool(opt.get("xshared", 0)), write_outstanding=wo, read_outstanding=ro)
     return SC.run(w, ext=e, k=k, kl=kl)
+
+
+class _Overlapped(SC.Sched):
+    """DIAGNOSTIC VARIANT, NOT ADOPTED (PE-1.5 stage f, docs/77 section 4). The frozen model starts the external request latency of an operation only when that
+    operation is the oldest not yet issued of its direction, so the latencies of consecutive operations of a direction follow one another (SERIALIZED). The RTL
+    agent has up to `in flight` requests of a direction outstanding at once, so their latencies OVERLAP. This variant changes that one thing: the latency of
+    each of the next `limit` operations of a direction starts as soon as its own dependencies hold. Nothing is fitted; it exists to test the diagnosis."""
+    def _agent(self, c):
+        e = self.ext
+        for lst, name, lim in ((self.sw, "swn", e.write_outstanding), (self.sr, "srn", e.read_outstanding)):
+            n = getattr(self, name)
+            out = sum(1 for x in lst[:n] if x["done"] < 0)
+            for o in lst[n + 1:n + max(0, lim - out)]:
+                if o["ready"] < 0 and self._sys_ready(o, c):
+                    o["ready"] = c
+        return super()._agent(c)
+
+
+def cycles_overlapped(w, hw, opt, ext, kl, agent_issue=AGENT_ISSUE):
+    """the diagnostic variant; same arguments as cycles()"""
+    wo, ro = outstanding(hw)
+    k = dict(SC.K); k["xs_issue"] = SC.K["xs_issue"] + (agent_issue if hw.get("SYSA") else 0)
+    e = SC.Ext(width=ext["width"], on=ext.get("on", 0), period=ext.get("period", 0), latency=opt.get("xlat", 0), shared=bool(opt.get("xshared", 0)), write_outstanding=wo, read_outstanding=ro)
+    return _Overlapped(w, ext=e, k=k, kl=kl).run(None)

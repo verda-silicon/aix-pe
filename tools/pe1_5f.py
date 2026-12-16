@@ -129,11 +129,37 @@ def run(name, jobs):
     return 0 if len(ran) == len(rows) and all(str(r["passed"]) == "True" for r in ran) else 1
 
 
+def model():
+    """docs/77 section 4: the frozen model with the extension, and the DIAGNOSTIC variant with overlapped latencies (not adopted), on the long-latency runs of
+    stage e (XE5: latency 16, 64, 256 at 2 in flight) and of XF8 (latency 256 at 4 and 8 in flight)"""
+    import pe1_5b as B, pe1_5c as C
+    from model.cycle import sched_e as SE
+    rows = []
+    e5 = {r["id"]: r for r in csv.DictReader(open(os.path.join(E.RES, "xe5.csv")))}
+    todo = [(x, e5[x["id"]], E.workload) for x in E.lists()["XE5"] if x["config"] in ("base", "latency_16", "latency_64", "latency_256")]
+    f8 = {r["id"]: r for r in csv.DictReader(open(os.path.join(RES, "xf8.csv")))}
+    todo += [(x, f8[x["id"]], workload) for x in lists()["XF8"]]
+    for x, r, wl in todo:
+        p, w, plan = wl(x)
+        a = SE.cycles(w, x["hw"], x["opt"], C.EXT[x["ext"]], B.KL); d = SE.cycles_overlapped(w, x["hw"], x["opt"], C.EXT[x["ext"]], B.KL)
+        rtl = int(r["cycles"]); fw = x["hw"].get("SAFW", 2); lat = x["opt"].get("xlat", 0)
+        rows.append(dict(id=x["id"], base=x["base"], config=x["config"], external_latency=lat, in_flight_per_direction=fw, rtl_cycles=rtl, model_cycles=a["total_cycles"], model_error=round(a["total_cycles"] / rtl - 1, 5),
+                         diagnostic_overlapped_cycles=d["total_cycles"], diagnostic_error=round(d["total_cycles"] / rtl - 1, 5), validated_domain="in" if lat <= 64 else "OUT",
+                         rtl_wait_credit_cycles=r["sa_wait_credit_cycles"], rtl_queue_full_cycles=r["sa_operation_queue_full_cycles"], rtl_external_latency_wait_cycles=r["sa_external_wait_latency_cycles"], rtl_matrix_wait_dma=r["wait_dma"]))
+    with open(os.path.join(RES, "model.csv"), "w", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=list(rows[0])); wr.writeheader(); wr.writerows(rows)
+    for r in rows:
+        print(f"{r['base'][:12]:12s} {r['config']:14s} lat {r['external_latency']:3d} fw {r['in_flight_per_direction']} rtl {r['rtl_cycles']:6d}  model {r['model_error'] * 100:+6.1f}%  diagnostic {r['diagnostic_error'] * 100:+6.1f}%  {r['validated_domain']}")
+    return 0
+
+
 def main():
     a = sys.argv[1:]
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 3
     if a and a[0] == "manifest":
         return manifest()
+    if a and a[0] == "model":
+        return model()
     if a and a[0] == "run":
         return run(a[1], jobs)
     if a and a[0] == "try":      # development: one listed run by id, nothing written
