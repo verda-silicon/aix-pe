@@ -345,3 +345,11 @@ Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS;
 | open | OB-3 (compositional proof proposed, manual review pending: docs/91); OB-8 (not established; mandatory PE-2 integration entry gate: docs/92); AC-70 (amendment text pending approval: docs/93); AC-73; AC-76; AC-38 and AC-81 (no CI result); Docker validation; the carried partial criteria and C obligations (docs/95 section 9) |
 | PE-2 | not started; not authorized |
 
+## 4j. After the closure package review (docs/96)
+
+| item | state |
+|---|---|
+| PE-1.5 | **CONDITIONAL ARCHITECTURAL CLOSURE; VERIFICATION OBLIGATIONS OPEN**, unchanged. Package `be36f63` and tag `pe1_5-conditional-closure` accepted and preserved. No stage f.4; nothing run |
+| gates | docs/96 section 2: OB-2 and OB-3 before PE-2 integrated RTL implementation; OB-8 mandatory PE-2 integration entry gate; AC-70 before the PE-2 scheduler and arbitration contract is final; AC-73 with the PE-2 regression framework; AC-76 before the PE-2 physical feasibility review; AC-38 and AC-81 before unconditional PE-1.5 verification closure; Docker before the first formal PE-2 RTL regression; the infrastructure improvements before the first formal PE-2 proof campaign |
+| PE-2 | architecture PLANNING may begin as a separate activity; a proposal is submitted (docs/98) and awaits review. **RTL implementation not authorized; nothing of PE-2 is started** |
+

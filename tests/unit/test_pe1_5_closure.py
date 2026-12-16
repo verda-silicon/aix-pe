@@ -53,3 +53,15 @@ def test_candidate_configuration_and_unchanged_defaults():
     # no design logic, no record and no model changed since the stage-f.3 pin
     out = subprocess.run(["git", "diff", "--stat", "8f3f0ef", "--", "rtl", "model", "sim", "formal", "results", "synth", "config"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == "", out
+
+
+def test_after_the_package_review_nothing_is_upgraded_and_nothing_of_pe2_exists():
+    """docs/96: OB-2 qualified, OB-3 pending, OB-8 not established; the amendment still not applied; no PE-2 implementation in the repository."""
+    ob = {o["id"]: o["status"] for o in yaml.safe_load(open(R("spec", "pe1_5", "proof_obligations.yaml")))["obligations"]}
+    assert ob["OB-2"].startswith("ESTABLISHED-COMPOSED — QUALIFIED") and ob["OB-3"].startswith("COMPOSITIONAL PROOF PROPOSED") and ob["OB-8"] == "NOT ESTABLISHED"
+    assert "NOT authorized" in D("98_pe2_planning_proposal.md") and "Nothing of PE-2 is started" in D("98_pe2_planning_proposal.md")
+    tag = subprocess.run(["git", "rev-parse", "--short", "pe1_5-conditional-closure^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    assert tag == "be36f63"                                                  # the reproducibility pin is where it was accepted
+    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "docs/93_pe1_5_ac70_amendment.md",
+                          "docs/30_l1_memory_subsystem.md", "docs/39_l1_dma_contract_v3.md", "docs/60_pe1_5d_ownership_contract_proposed.md"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert out.strip() == "", out

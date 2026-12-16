@@ -213,6 +213,9 @@ Python 3.11. Not done: one final pass reproducing EVERY PE-1.5 record on the fin
 
 ## 9. Remaining obligations (none satisfied, none waived) and PE-2 entry gates
 
+> RECONCILIATION (added after the package review, the only change to this document since the tag `pe1_5-conditional-closure`): the owner's review
+> (docs/96) replaces the PROPOSED milestones of the table below by the gates of docs/96 section 2 and adds OB-2 to the review of the composition.
+
 Roles: OWNER = the architecture owner; REVIEWER = an independent reviewer named by the owner; VERIF = the implementer of verification; INFRA = whoever
 administers the repository account. **The milestone of OB-8 is the owner's (docs/90); every other milestone below is PROPOSED here for the owner's
 confirmation.**
