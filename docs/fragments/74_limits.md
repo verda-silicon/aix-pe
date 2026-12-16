@@ -3,8 +3,8 @@
 2. **No global deadlock-freedom claim.** docs/73 lists the cycles of the dependency graph, with the rule that breaks each or the statement that it is not broken
    (a reader that never takes its words; software that stops taking responses; a plan whose order is cyclic).
 3. **Bounded and inductive evidence are kept apart.** Inductive: the agent's conservation properties (alone, inputs free), the control arbiter's bound and the
-   table (alone). Bounded: every composition, the free-hint check, the agent's progress under cooperation. The three two-port checks that timed out in stage d
-   remain NOT ESTABLISHED and were not run.
+   table (alone). Bounded: every composition, the free-hint check. **Two new timeouts**: the agent's progress checks at bound 30 are NOT ESTABLISHED (a bound-16 check holds,
+   with covers missing). The three two-port checks that timed out in stage d remain NOT ESTABLISHED and were not run.
 4. **Denial and retry at workload level were not exercised through the agent** (0 DENIED in 115 workload runs); only in the unit bench.
 5. **In-flight limits bound the agent before credits do** at the default sizes; credits were made to bind by an external request latency of 64 cycles.
 6. **XE1 ran on single-port banks**, the only place where the bank arbiter decides between ports; the scheduling model has no validated row for those runs.

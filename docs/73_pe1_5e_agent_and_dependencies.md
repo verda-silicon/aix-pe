@@ -119,5 +119,5 @@ particular choice (named). No global deadlock-freedom claim is made: for each cy
 | M1 | the manager's port stays open (a control operation of a port that closes is cancelled) | control answers |
 
 **Checked** (docs/74): conservation of credits and of operations by induction on the agent with every input free; the control arbiter's waiting bound by induction;
-bounded progress of the agent under X1, S1 and a cooperative port (a bounded check: while anything is held, a response is formed within a stated number of
-cycles); the unit bench's end condition (every operation answered once the three parties cooperate). **Not claimed:** freedom from deadlock of the composed system.
+bounded progress of the agent under X1, S1 and a cooperative port was ATTEMPTED and is NOT ESTABLISHED at the planned bound (two timeouts; a shorter bound
+holds: docs/74 sections 1 and 6); the unit bench's end condition (every operation answered once the three parties cooperate). **Not claimed:** freedom from deadlock of the composed system.

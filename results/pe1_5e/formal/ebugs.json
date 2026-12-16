@@ -1,13 +1,13 @@
 {
  "tools": "yosys + yosys-smtbmc + z3",
  "per_check_budget_seconds": 3600,
- "concurrent_checks": 2,
- "started": "2026-12-15T18:00:01",
- "ended": "2026-12-15T18:00:04",
+ "concurrent_checks": 4,
+ "started": "2026-12-15T19:06:40",
+ "ended": "2026-12-15T19:06:42",
  "group": "ebugs",
  "whole_group": true,
- "checks": 6,
- "as_planned": 6,
+ "checks": 7,
+ "as_planned": 7,
  "rows": [
   {
    "name": "bug_agent_credit_not_returned_at_abort",
@@ -45,7 +45,7 @@
    "seconds": 0.7,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -98,7 +98,7 @@
    "seconds": 0.7,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -151,7 +151,7 @@
    "seconds": 1.4,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -204,7 +204,7 @@
    "seconds": 0.7,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -257,7 +257,7 @@
    "seconds": 0.7,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -310,7 +310,7 @@
    "seconds": 0.8,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [
@@ -326,6 +326,48 @@
    "bmc_seconds": 0.2,
    "detail": "Assert failed in sys_agent: sys_agent.v:266.5-266.36 ($sys_agent.v:266$assert$15076)",
    "failed_in_step": 5
+  },
+  {
+   "name": "bug_ctl_pointer_not_advanced",
+   "row": "FE1",
+   "group": "ebugs",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN",
+    "FORMAL_OWN_CTLW"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by ctl_wait_p3_registered: the control arbiter's pointer never moves: a fixed order, in which the last port waits without bound",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "114870423565712b"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "    if (gv) rr <= (gq == NP - 1) ? {PW{1'b0}} : gq + 1'b1;",
+     "new": ""
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:423.25-423.76 ($l1_own.v:423$assert$9427)",
+   "failed_in_step": 2
   }
  ]
 }

@@ -11,5 +11,8 @@
   provokes a denial. Denial AND retry through the agent are exercised in the unit bench only (the table above: operations given again after DENIED or REFUSED,
   and how they end); denial at the system level is in the protocol scenarios of stage d, which use the ideal agent. A workload-level software that issues early
   and retries was not built.
-- **Bounded progress under cooperation** is the last row group of the agent's formal table (section 6): a measured bound from reset for 30 cycles, not a liveness
-  proof.
+- **Bounded progress under cooperation is NOT ESTABLISHED at the bound planned.** The two checks at 30 cycles from reset (at most 8, and the tightness check
+  at most 7, cycles without a response while anything is held) TIMED OUT at 3,600 s and were not run again. A shorter check, recorded before its run, holds to
+  16 cycles with 4 of its 14 covers not reached: three are situations the cooperation assumptions exclude (aborts), the fourth is the stall of 8 cycles itself,
+  so the bound is not shown to be tight and little is shown beyond the first operations. What stands for progress is the unit bench's end condition: in all
+  120 runs every operation is answered once the three parties cooperate.

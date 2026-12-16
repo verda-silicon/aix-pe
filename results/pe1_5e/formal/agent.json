@@ -1,12 +1,12 @@
 {
  "tools": "yosys + yosys-smtbmc + z3",
  "per_check_budget_seconds": 3600,
- "concurrent_checks": 2,
- "started": "2026-12-15T17:59:18",
- "ended": "2026-12-15T18:00:01",
+ "concurrent_checks": 3,
+ "started": "2026-12-15T19:01:06",
+ "ended": "2026-12-15T19:02:26",
  "group": "agent",
  "whole_group": true,
- "checks": 4,
+ "checks": 7,
  "as_planned": 4,
  "rows": [
   {
@@ -42,19 +42,19 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 18.3,
+   "seconds": 17.5,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 16.2,
+   "bmc_seconds": 15.4,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 1.3,
+   "induction_seconds": 1.2,
    "cover_steps": {
     "sys_agent.v:280.145-280.180": 3,
     "sys_agent.v:279.83-279.122": 3,
@@ -109,19 +109,19 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 16.0,
+   "seconds": 15.4,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 14.2,
+   "bmc_seconds": 13.6,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 1.0,
+   "induction_seconds": 0.9,
    "cover_steps": {
     "sys_agent.v:280.145-280.180": 3,
     "sys_agent.v:279.83-279.122": 3,
@@ -176,19 +176,19 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 18.7,
+   "seconds": 17.9,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 14.7,
+   "bmc_seconds": 14.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 3.1,
+   "induction_seconds": 3.0,
    "cover_steps": {
     "sys_agent.v:280.117-280.143": 3,
     "sys_agent.v:280.44-280.81": 3,
@@ -243,16 +243,16 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 24.4,
+   "seconds": 23.2,
    "budget": 3600,
    "files": {
-    "rtl/sys/sys_agent.v": "0c30ed8d818beef0"
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 14,
-   "bmc_seconds": 21.9,
+   "bmc_seconds": 20.8,
    "induction": "PASS",
    "induction_k": 1,
    "induction_seconds": 1.5,
@@ -276,6 +276,165 @@
    "covers_reached": 13,
    "covers_total": 13,
    "covers_unreached": []
+  },
+  {
+   "name": "agent_progress_within_8_bound_16",
+   "row": "FE6",
+   "group": "agent",
+   "top": "sys_agent",
+   "parameters": {
+    "WB": 1,
+    "NI": 2,
+    "NO": 2,
+    "OPQ": 2,
+    "RSQ": 2,
+    "FW": 2,
+    "FR": 2,
+    "CR": 2,
+    "CRM": 1,
+    "TKW": 3,
+    "RW": 1,
+    "GW": 2,
+    "AW1": 3,
+    "PW": 1,
+    "NP": 2,
+    "TGW": 3
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_AGT",
+    "FORMAL_AGT_PROG=8"
+   ],
+   "what": "BOUNDED, 16 cycles from reset. ADDED: bound 16 in the place of 30. Bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most 8 consecutive cycles pass without a response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. NOT a liveness proof",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": false,
+   "seconds": 62.2,
+   "budget": 3600,
+   "files": {
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 16,
+   "bmc_seconds": 54.6,
+   "cover_steps": {
+    "sys_agent.v:279.124-279.163": 3,
+    "sys_agent.v:279.83-279.122": 3,
+    "sys_agent.v:280.117-280.143": 4,
+    "sys_agent.v:281.30-281.54": 4,
+    "sys_agent.v:280.5-280.42": 4,
+    "sys_agent.v:279.5-279.42": 5,
+    "sys_agent.v:281.56-281.75": 5,
+    "sys_agent.v:279.44-279.81": 5,
+    "sys_agent.v:280.83-280.98": 5,
+    "sys_agent.v:281.5-281.28": 5
+   },
+   "cover_depth": 16,
+   "cover_seconds": 7.0,
+   "covers_reached": 10,
+   "covers_total": 14,
+   "covers_unreached": [
+    "sys_agent.v:280.100-280.115",
+    "sys_agent.v:280.145-280.180",
+    "sys_agent.v:280.44-280.81",
+    "sys_agent.v:300.5-300.29"
+   ]
+  },
+  {
+   "name": "agent_progress_within_7",
+   "row": "FE6",
+   "group": "agent",
+   "top": "sys_agent",
+   "parameters": {
+    "WB": 1,
+    "NI": 2,
+    "NO": 2,
+    "OPQ": 2,
+    "RSQ": 2,
+    "FW": 2,
+    "FR": 2,
+    "CR": 2,
+    "CRM": 1,
+    "TKW": 3,
+    "RW": 1,
+    "GW": 2,
+    "AW1": 3,
+    "PW": 1,
+    "NP": 2,
+    "TGW": 3
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_AGT",
+    "FORMAL_AGT_PROG=7"
+   ],
+   "what": "EXPECTED COUNTEREXAMPLE (the bound is tight): bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most 7 consecutive cycles pass without a response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. NOT a liveness proof and not a statement about the composed system",
+   "expect": "FAIL",
+   "result_class": "TIMEOUT",
+   "as_planned": false,
+   "seconds": 3600.0,
+   "budget": 3600,
+   "files": {
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "TIMEOUT",
+   "bmc_depth": 30,
+   "bmc_seconds": 3600.0,
+   "not_run_again": "timed out at 2026-12-15T18:00:46 in its first run (a development run, in the ledger); a timed-out check is not restarted"
+  },
+  {
+   "name": "agent_progress_within_8",
+   "row": "FE6",
+   "group": "agent",
+   "top": "sys_agent",
+   "parameters": {
+    "WB": 1,
+    "NI": 2,
+    "NO": 2,
+    "OPQ": 2,
+    "RSQ": 2,
+    "FW": 2,
+    "FR": 2,
+    "CR": 2,
+    "CRM": 1,
+    "TKW": 3,
+    "RW": 1,
+    "GW": 2,
+    "AW1": 3,
+    "PW": 1,
+    "NP": 2,
+    "TGW": 3
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_AGT",
+    "FORMAL_AGT_PROG=8"
+   ],
+   "what": "BOUNDED, 30 cycles from reset, bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most 8 consecutive cycles pass without a response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. NOT a liveness proof and not a statement about the composed system",
+   "expect": "PASS",
+   "result_class": "TIMEOUT",
+   "as_planned": false,
+   "seconds": 3600.0,
+   "budget": 3600,
+   "files": {
+    "rtl/sys/sys_agent.v": "cbade043cbc1c6c9"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "TIMEOUT",
+   "bmc_depth": 30,
+   "bmc_seconds": 3600.0,
+   "not_run_again": "timed out at 2026-12-15T18:00:46 in its first run (a development run, in the ledger); a timed-out check is not restarted"
   }
  ]
 }
