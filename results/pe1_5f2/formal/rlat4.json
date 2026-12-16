@@ -1,13 +1,13 @@
 {
  "tools": "yosys + yosys-smtbmc + z3",
  "per_check_budget_seconds": 3600,
- "concurrent_checks": 3,
- "started": "2026-12-15T23:38:17",
- "ended": "2026-12-15T23:44:08",
+ "concurrent_checks": 4,
+ "started": "2026-12-16T00:41:35",
+ "ended": "2026-12-16T00:49:30",
  "group": "rlat4",
  "whole_group": true,
  "checks": 11,
- "as_planned": 9,
+ "as_planned": 11,
  "rows": [
   {
    "name": "s2_read_lane_ownership_latency_4",
@@ -25,28 +25,22 @@
    ],
    "what": "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. latency_4",
    "expect": "PASS",
-   "result_class": "NOT ESTABLISHED",
-   "as_planned": false,
-   "seconds": 37.9,
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 277.8,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
-    "rtl/l1/l1_rd.v": "8b2ebb1b9242feaa"
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 37.5,
-   "induction": "NOT ESTABLISHED",
+   "bmc_seconds": 38.2,
+   "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.1,
-   "induction_detail": [
-    "l1_rd_s2_ind.dut: l1_rd.v:167.5-167.24 ($l1_rd.v:167$assert$2755)",
-    "l1_rd_s2_ind.dut: l1_rd.v:168.5-168.24 ($l1_rd.v:168$assert$2757)",
-    "l1_rd_s2_ind.dut: l1_rd.v:206.54-206.116 ($l1_rd.v:206$assert$2956)",
-    "l1_rd_s2_ind.dut: l1_rd.v:206.54-206.116 ($l1_rd.v:206$assert$2961)"
-   ]
+   "induction_seconds": 239.4
   },
   {
    "name": "align_writes_2_ports_latency_4",
@@ -65,9 +59,9 @@
    ],
    "what": "INDUCTIVE. The front with the region table and, per port, the guard, the write channel and the read channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); clients, tokens, control operations, flushes free. JW: the table's outstanding WRITE count of a port equals the write channel's own count of accepted, unacknowledged requests whenever the port is open, and is never below it (both change on the same two events, the guard's acceptance and the acknowledgment; a flush empties the channel first and the table at its end). Also: the table's read count equals the front's read-end tracker. With the modules' own invariants as part of the induction. 2_ports_latency_4",
    "expect": "PASS",
-   "result_class": "NOT ESTABLISHED",
-   "as_planned": false,
-   "seconds": 24.8,
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 405.5,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/align_fv.sv": "047b38ed05b83fc5",
@@ -75,22 +69,17 @@
     "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
     "rtl/l1/l1_own.v": "10b8c37dc604f2ca",
     "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
-    "rtl/l1/l1_rd.v": "8b2ebb1b9242feaa",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
     "rtl/l1/l1_wr.v": "0f650e2b4055bb2f"
    },
    "probes": [],
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 23.8,
-   "induction": "NOT ESTABLISHED",
+   "bmc_seconds": 25.2,
+   "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.4,
-   "induction_detail": [
-    "align_fv.\\g_port[0].u_rd : l1_rd.v:167.5-167.24 ($l1_rd.v:167$assert$6434)",
-    "align_fv.\\g_port[0].u_rd : l1_rd.v:168.5-168.24 ($l1_rd.v:168$assert$6436)",
-    "align_fv.\\g_port[0].u_rd : l1_rd.v:206.54-206.116 ($l1_rd.v:206$assert$6569)"
-   ]
+   "induction_seconds": 379.7
   },
   {
    "name": "s3_interconnect_grants_1r1w_latency_4",
@@ -111,7 +100,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 2.2,
+   "seconds": 2.1,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
@@ -125,7 +114,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 1.6,
+   "bmc_seconds": 1.5,
    "induction": "PASS",
    "induction_k": 6,
    "induction_seconds": 0.3
@@ -149,7 +138,7 @@
    "expect": "PASS",
    "result_class": "INDUCTIVE",
    "as_planned": true,
-   "seconds": 4.5,
+   "seconds": 4.2,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
@@ -163,7 +152,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 10,
-   "bmc_seconds": 3.8,
+   "bmc_seconds": 3.6,
    "induction": "PASS",
    "induction_k": 6,
    "induction_seconds": 0.4
@@ -187,7 +176,7 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 38.6,
+   "seconds": 34.4,
    "budget": 3600,
    "files": {
     "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
@@ -201,7 +190,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 38.3
+   "bmc_seconds": 34.1
   },
   {
    "name": "guard_invariant_latency_4",
@@ -233,7 +222,7 @@
    "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.1
+   "induction_seconds": 0.0
   },
   {
    "name": "guard_invariant_latency_4_wq3",
@@ -269,7 +258,7 @@
    "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.1
+   "induction_seconds": 0.0
   },
   {
    "name": "guard_invariant_latency_3",
@@ -301,7 +290,7 @@
    "bmc_seconds": 0.1,
    "induction": "PASS",
    "induction_k": 1,
-   "induction_seconds": 0.1
+   "induction_seconds": 0.0
   },
   {
    "name": "rlat4_own_l1_candidate_1r1w_bound_12",
@@ -320,13 +309,13 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 228.8,
+   "seconds": 207.9,
    "budget": 3600,
    "files": {
-    "formal/pe1_5d/own_l1_fv.sv": "f11981c516a548ea",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
     "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
     "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
-    "rtl/l1/l1_rd.v": "8b2ebb1b9242feaa",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
     "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
     "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
     "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
@@ -348,7 +337,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 225.5,
+   "bmc_seconds": 204.8,
    "cover_steps": {
     "own_l1_fv.sv:89.7-89.113": 5,
     "own_l1_fv.sv:88.7-88.44": 7,
@@ -360,7 +349,7 @@
     "own_l1_fv.sv:86.7-86.44": 8
    },
    "cover_depth": 18,
-   "cover_seconds": 2.3,
+   "cover_seconds": 2.0,
    "covers_reached": 8,
    "covers_total": 8,
    "covers_unreached": []
@@ -383,13 +372,13 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 260.2,
+   "seconds": 236.6,
    "budget": 3600,
    "files": {
-    "formal/pe1_5d/own_l1_fv.sv": "f11981c516a548ea",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
     "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
     "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
-    "rtl/l1/l1_rd.v": "8b2ebb1b9242feaa",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
     "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
     "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
     "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
@@ -411,7 +400,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 257.1,
+   "bmc_seconds": 233.9,
    "cover_steps": {
     "own_l1_fv.sv:89.7-89.113": 5,
     "own_l1_fv.sv:88.7-88.44": 7,
@@ -446,10 +435,10 @@
    "expect": "PASS",
    "result_class": "BOUNDED",
    "as_planned": true,
-   "seconds": 305.6,
+   "seconds": 261.9,
    "budget": 3600,
    "files": {
-    "formal/pe1_5d/own_l1_fv.sv": "f11981c516a548ea",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
     "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
     "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
     "rtl/l1/l1_rd.v": "290ad5bcfe501096",
@@ -474,7 +463,7 @@
    "changed_text": [],
    "bmc": "PASS",
    "bmc_depth": 12,
-   "bmc_seconds": 301.2,
+   "bmc_seconds": 258.0,
    "cover_steps": {
     "own_l1_fv.sv:89.7-89.113": 5,
     "own_l1_fv.sv:88.7-88.44": 7,
@@ -486,7 +475,7 @@
     "own_l1_fv.sv:86.7-86.44": 8
    },
    "cover_depth": 18,
-   "cover_seconds": 3.2,
+   "cover_seconds": 2.9,
    "covers_reached": 8,
    "covers_total": 8,
    "covers_unreached": []

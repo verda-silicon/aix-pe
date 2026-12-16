@@ -41,10 +41,20 @@ def formal_records():
     """every recorded group of the stage -> rows"""
     d = os.path.join(RES, "formal"); out = {}
     for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        if f.endswith(".json") and f not in ("revisions.json",):
+        if f.endswith(".json") and f not in ("revisions.json",) and "_first_run_" not in f:
             g = json.load(open(os.path.join(d, f)))
             if "rows" in g:
                 out[g.get("group") or f[:-5]] = g
+    return out
+
+
+def superseded_records():
+    """first recorded runs that were kept beside the rerun (never deleted): file -> rows not as planned"""
+    d = os.path.join(RES, "formal"); out = {}
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith(".json") and "_first_run_" in f:
+            g = json.load(open(os.path.join(d, f)))
+            out[f] = (g, [r for r in g.get("rows", []) if not r["as_planned"]])
     return out
 
 
@@ -241,6 +251,13 @@ def build():
             A("Not as planned, each reported as it is:")
             A("")
             A(table(["check", "group", "result", "what"], [[f"`{r['name']}`", g, r["result_class"], (r["what"][:260] + " ...") if len(r["what"]) > 260 else r["what"]] for g, r in nap]))
+            A("")
+        SUP = superseded_records()
+        if SUP:
+            A("**First recorded runs kept beside their reruns** (not counted in the table above; their solver time IS in the ledger). The read channel's formal block had an incomplete invariant for a flush in progress; "
+              "the block was completed (assertions on the emptiness of the stages during a flush; no change to the design's logic) and the groups were run again on the final files:")
+            A("")
+            A(table(["file", "run", "checks", "not as planned in that first run"], [[f"`results/pe1_5f2/formal/{f}`", f"{g.get('started')} to {g.get('ended')}", len(g["rows"]), ", ".join(f"`{r['name']}` {r['result_class']}" for r in nap_)] for f, (g, nap_) in SUP.items()]))
             A("")
         D_F = D.FORMAL_GROUPS; D.FORMAL_GROUPS = [(g, g) for g in F]
         for g in ("safety", "progress", "rlat4", "org"):

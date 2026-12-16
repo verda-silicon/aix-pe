@@ -1,0 +1,2164 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T01:36:42",
+ "ended": "2026-12-16T01:36:54",
+ "group": "bugs",
+ "whole_group": true,
+ "checks": 48,
+ "as_planned": 48,
+ "rows": [
+  {
+   "name": "bug_own_acquire_without_overlap_check",
+   "row": "FD1",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: double ownership: ACQUIRE without the overlap check (FD1)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl ? 4'd12 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;",
+     "new": "(!p_manage[x_p] || !c_wrok) ? 4'd8 : (st[c_x] != S_FREE) ? 4'd14 : 4'd0;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:356.68-356.111 ($l1_own.v:356$assert$8104)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_read_state_term_dropped",
+   "row": "FD2",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: permission escalation: the state term dropped from the read check, so a reader reads a WRITING region (FD2)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])",
+     "new": "!r_own ? 4'd8 : (g != gen[rx])"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:322.23-323.178 ($l1_own.v:322$assert$8063)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_seal_with_write_outstanding",
+   "row": "FD3,FD18",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: release before completion: a SEAL accepted while a write of the region is outstanding; also the seal at the first completion with another writer descriptor outstanding (FD3, FD18)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;",
+     "new": "(c_gen != gen[c_x]) ? 4'd10 : 4'd0;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:360.94-360.148 ($l1_own.v:360$assert$8137)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_seal_beside_accepted_write",
+   "row": "FD19",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a SEAL accepted in the cycle in which a write of its region is accepted (FD19, CT-3)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(c_gen != gen[c_x]) ? 4'd10 : (c_wout || c_wsame) ? 4'd13 : 4'd0;",
+     "new": "(c_gen != gen[c_x]) ? 4'd10 : c_wout ? 4'd13 : 4'd0;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:360.94-360.148 ($l1_own.v:360$assert$8148)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_free_at_release",
+   "row": "FD4,FD12,FD14",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: the entry FREE at once at RELEASE and at the manager's flush, the generation incremented then (the behaviour of contract revision 1): a range reusable while old requests can complete (FD4, FD12, FD14)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;",
+     "new": "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:313.30-313.105 ($l1_own.v:313$assert$7922)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_own_free_without_waiting",
+   "row": "FD4,FD20",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a RETIRING entry becomes FREE in the next cycle whatever is outstanding (FD4, FD20)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "else if (st[n] == S_RET && zero) begin",
+     "new": "else if (st[n] == S_RET) begin"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.6,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:313.30-313.105 ($l1_own.v:313$assert$7887)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_own_generation_not_incremented",
+   "row": "FD5",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: token reuse alias: the generation is not incremented when the entry becomes FREE (FD5)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end",
+     "new": "begin st[n] <= S_FREE; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:371.11-371.78 ($l1_own.v:371$assert$8229)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_own_write_count_not_cleared_by_flush",
+   "row": "FD9",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a count not cleared by its port's flush (FD9)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end",
+     "new": "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.5,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:306.9-306.86 ($l1_own.v:306$assert$7672)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_own_counts_cleared_at_flush_start",
+   "row": "FD20",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: the counts cleared when the flush starts instead of when it is done: a granted write of the flushing port can still commit (FD20)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "if (p_fldone[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end",
+     "new": "if (!p_open[p]) begin cr[n*NP + p] <= {CRW{1'b0}}; cw[n*NP + p] <= {CWW{1'b0}}; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.4,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:306.9-306.86 ($l1_own.v:306$assert$7832)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_own_retiring_left_out_of_overlap",
+   "row": "FD13",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: RETIRING left out of the overlap check: a range acquired again while its old generation retires (FD13)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "if (st[b] != S_FREE && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;",
+     "new": "if ((st[b] == S_WR || st[b] == S_SEAL) && lo[b] < c_hi && c_lo < hi[b]) c_ovl = 1'b1;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:356.68-356.111 ($l1_own.v:356$assert$8126)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_own_seal_revives_retiring",
+   "row": "FD18",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a SEAL (or a completion carrying the seal flag) accepted for a RETIRING region, which returns to SEALED (AQ-8, docs/65 section 3)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] != S_WR) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout",
+     "new": "(wrp[c_x] != x_p) ? 4'd8 : (st[c_x] == S_SEAL) ? 4'd9 : (c_gen != gen[c_x]) ? 4'd10 : (c_wout"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:359.7-359.71 ($l1_own.v:359$assert$8130)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_own_write_to_sealed",
+   "row": "FD3",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a write accepted for a SEALED region (PM-4)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(wrp[wx] != pp) ? 4'd8 : (st[wx] != S_WR) ? 4'd9 :",
+     "new": "(wrp[wx] != pp) ? 4'd8 : (st[wx] == S_RET) ? 4'd9 :"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:320.23-321.130 ($l1_own.v:320$assert$8034)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_own_bounds_upper",
+   "row": "FD1",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: the upper bound of a write is not checked against the region (PM-1: the WHOLE range)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "w_bnd = (l < {{(XW-AW-1){1'b0}}, lo[wx]}) || (h > {{(XW-AW-1){1'b0}}, hi[wx]});",
+     "new": "w_bnd = (l < {{(XW-AW-1){1'b0}}, lo[wx]});"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:320.23-321.130 ($l1_own.v:320$assert$8020)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_writer_index_not_checked",
+   "row": "FD1",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p3_gw1: an ACQUIRE naming a writer that is no port is accepted (the behaviour of revision 3; AQ-1 of revision 4, docs/69 section 3.1)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "(!p_manage[x_p] || !c_wrok) ? 4'd8 : c_ovl",
+     "new": "!p_manage[x_p] ? 4'd8 : c_ovl"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:355.7-355.102 ($l1_own.v:355$assert$8698)",
+   "failed_in_step": 1
+  },
+  {
+   "name": "bug_own_release_by_non_manager",
+   "row": "FD4",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_table_r2_p2: a RELEASE accepted from a port that is not the manager",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.9,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 : (mgr[c_x] != x_p) ? 4'd8 :",
+     "new": "OP_REL:  c_code = (st[c_x] == S_FREE) ? 4'd9 :"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:362.33-362.120 ($l1_own.v:362$assert$8148)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_cfg_stored_before_the_check",
+   "row": "FD8",
+   "group": "bugs",
+   "top": "cfg_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_valid_cap6: activation before the check: an invalid update becomes the pending configuration (FD8)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "    if (cfg_valid && ok) begin pv <= 1'b1;",
+     "new": "    if (cfg_valid) begin pv <= 1'b1;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_ind.dut: l1_cfg.v:43.5-43.39 ($l1_cfg.v:43$assert$158)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_cfg_capacity_not_checked",
+   "row": "FD8",
+   "group": "bugs",
+   "top": "cfg_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_guard_latency_1: clipping instead of an error: a limit beyond the capacity is accepted and left to the guard to clip (the behaviour of the tag; finding F-1) (FD8)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);",
+     "new": "wire ok = (cfg_wlo <= cfg_whi);"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_guard_ind.u_c: l1_cfg.v:43.5-43.39 ($l1_cfg.v:43$assert$396)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_cfg_upper_bound_strict",
+   "row": "FD17",
+   "group": "bugs",
+   "top": "cfg_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_valid_cap6: `<` in place of `<=` at the upper bound: the whole capacity is refused (FD17)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);",
+     "new": "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi < capw);"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_ind: cfg_ind.sv:12.5-12.80 ($cfg_ind.sv:12$assert$13)",
+   "failed_in_step": 1
+  },
+  {
+   "name": "bug_cfg_empty_window_beyond_capacity",
+   "row": "FD17",
+   "group": "bugs",
+   "top": "cfg_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_valid_cap6: the empty window at CAP + 1 accepted (FD17)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);",
+     "new": "wire ok = ((cfg_wlo <= cfg_whi) && (cfg_whi <= capw)) || (cfg_wlo == cfg_whi);"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_ind: cfg_ind.sv:12.5-12.80 ($cfg_ind.sv:12$assert$13)",
+   "failed_in_step": 1
+  },
+  {
+   "name": "bug_cfg_opening_without_configuration",
+   "row": "FD8",
+   "group": "bugs",
+   "top": "cfg_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_guard_latency_1: a port opens without a valid configuration (CF-5)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "assign g_fl_req = fl_req || !pv;",
+     "new": "assign g_fl_req = fl_req;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_guard_ind.u_c: l1_cfg.v:46.5-46.28 ($l1_cfg.v:46$assert$416)",
+   "failed_in_step": 1
+  },
+  {
+   "name": "bug_cfg_invalid_update_closes_the_port",
+   "row": "FD21",
+   "group": "bugs",
+   "top": "cfg_miter",
+   "parameters": {
+    "GUARD": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_invalid_changes_nothing_with_traffic: an invalid update that closes its port: the outstanding transactions of that port are flushed (FD21)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_miter.sv": "cf7cb29fb47d4e78",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "assign g_fl_req = fl_req || !pv;",
+     "new": "assign g_fl_req = fl_req || !pv || cfg_err;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 24,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_miter: cfg_miter.sv:33.5-33.234 ($cfg_miter.sv:33$assert$247)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_cfg_active_copy_follows_pending",
+   "row": "FD8",
+   "group": "bugs",
+   "top": "cfg_guard_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_CFG"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by cfg_guard_latency_1: the window the PE's controllers read follows the pending configuration of an open port: they and the guard disagree again",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "    if (!g_open) begin a_manage <= pm; a_wlo <= plo; a_whi <= phi; end",
+     "new": "    begin a_manage <= pm; a_wlo <= plo; a_whi <= phi; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in cfg_guard_ind: cfg_guard_ind.sv:23.7-23.48 ($cfg_guard_ind.sv:23$assert$26)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_path_cfg_capacity_not_checked",
+   "row": "C4,FD8",
+   "group": "bugs",
+   "top": "path_cfg_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by path_cfg_1r1w: the configuration check without its capacity term: the tag's behaviour, finding F-1 itself (the L1 refuses late what the transaction guard passed)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_cfg.v",
+     "old": "wire ok = (cfg_wlo <= cfg_whi) && (cfg_whi <= capw);",
+     "new": "wire ok = (cfg_wlo <= cfg_whi);"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in path_cfg_fv: path_cfg_fv.sv:118.7-118.50 ($path_cfg_fv.sv:118$assert$146)",
+   "failed_in_step": 6
+  },
+  {
+   "name": "bug_path_cfg_controllers_read_the_pins",
+   "row": "C4,FD8",
+   "group": "bugs",
+   "top": "path_cfg_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by path_cfg_1r1w: the transaction guard validates against the configuration INPUTS instead of the active window (the wiring of the tag): the two sides disagree whenever an update is pending or invalid",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "path_cfg_fv.sv",
+     "old": ".link_up(link_up), .lkab(lkab), .cfg_wlo(a_wlo), .cfg_whi(a_whi),",
+     "new": ".link_up(link_up), .lkab(lkab), .cfg_wlo(cfg_wlo), .cfg_whi(cfg_whi),"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in path_cfg_fv: path_cfg_fv.sv:118.7-118.50 ($path_cfg_fv.sv:118$assert$146)",
+   "failed_in_step": 6
+  },
+  {
+   "name": "bug_guard_b_denies_the_oldest",
+   "row": "FD16",
+   "group": "bugs",
+   "top": "guard_b_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by guard_b_invariant_3: the denial is given to the OLDEST live descriptor instead of the one the engine names: DENIED for a descriptor that may have committed words (FD16)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_guard_b.v",
+     "old": "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin",
+     "new": "if (xe == 0 && n_tot != n_fin && x_valid) begin"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in guard_b_ind.dut: l0_dma_out_guard_b.v:141.74-141.101 ($l0_dma_out_guard_b.v:141$assert$3512)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_guard_b_seals_whatever_the_status",
+   "row": "FD18",
+   "group": "bugs",
+   "top": "guard_b_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by guard_b_invariant_3: a seal is issued for a descriptor that ended ABORTED or DENIED (AQ-3)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_guard_b.v",
+     "old": "wire need = pend && qf[sp] && (qs[sp] == 2'd0);",
+     "new": "wire need = pend && qf[sp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in guard_b_ind.dut: l0_dma_out_guard_b.v:143.19-143.87 ($l0_dma_out_guard_b.v:143$assert$3593)",
+   "failed_in_step": 5
+  },
+  {
+   "name": "bug_guard_b_ok_without_completion",
+   "row": "FD16",
+   "group": "bugs",
+   "top": "guard_b_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by guard_b_invariant_3: an outcome OK without the engine's completion (FD16)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_guard_b.v",
+     "old": "wire fin_ok = d_valid && live && !qd[fn];",
+     "new": "wire fin_ok = live && !qd[fn];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in guard_b_ind.dut: l0_dma_out_guard_b.v:140.5-140.32 ($l0_dma_out_guard_b.v:140$assert$3565)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_engine_b_reads_before_authorization",
+   "row": "FD15",
+   "group": "bugs",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 2,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 2,
+    "CQ": 2,
+    "LW": 4,
+    "IDW": 2,
+    "WB": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAO"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by engine_b_ordered: source release before authorization: the reads of a descriptor start as soon as it is queued (the behaviour of the original engine) (FD15)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_b.v",
+     "old": "wire start = rfree && (av || (BYP != 0 && h_acc));",
+     "new": "wire start = rfree && (av || (qc != 0 && !av));"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_dma_out_b: l0_dma_out_b.v:337.5-337.39 ($l0_dma_out_b.v:337$assert$9644)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_engine_b_refusal_taken_as_acceptance",
+   "row": "FD16",
+   "group": "bugs",
+   "top": "l0_dma_out_b",
+   "parameters": {
+    "NB": 2,
+    "DEPTH": 4,
+    "AWD": 3,
+    "NLO": 2,
+    "ORW": 4,
+    "NO": 2,
+    "TGW": 2,
+    "DQ": 2,
+    "CQ": 2,
+    "LW": 4,
+    "IDW": 2,
+    "WB": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAO"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by engine_b_ordered: a refused descriptor is executed all the same (FD16)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.5,
+   "budget": 3600,
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_b.v",
+     "old": "wire h_acc = h_fire && !h_ref;",
+     "new": "wire h_acc = h_fire;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in l0_dma_out_b: l0_dma_out_b.v:340.5-340.33 ($l0_dma_out_b.v:340$assert$9607)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_dma_in_denied_is_a_link_error",
+   "row": "FD10",
+   "group": "bugs",
+   "top": "dma_in_own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAI"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by dma_in_own_invariant: a refusal for ownership aborts the link: every outstanding descriptor of both directions ends ABORTED (FD10)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/dma_in_own_ind.sv": "76429f9896adcd80",
+    "rtl/dma/l0_dma_in.v": "4c59df5548fba08f"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_in.v",
+     "old": "assign lk_err = issue && rq_err && !den;",
+     "new": "assign lk_err = issue && rq_err;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in dma_in_own_ind: dma_in_own_ind.sv:21.5-21.67 ($dma_in_own_ind.sv:21$assert$30)",
+   "failed_in_step": 2
+  },
+  {
+   "name": "bug_own_path_denied_aborts_the_link",
+   "row": "FD10",
+   "group": "bugs",
+   "top": "own_path_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_path_1r1w: the read-out side raises a link error for a refusal for ownership (FD10)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "own_path_fv.sv",
+     "old": ".lk_err(h_valid && cw_ready && a_wq_err && !den),",
+     "new": ".lk_err(h_valid && cw_ready && a_wq_err),"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_path_fv: own_path_fv.sv:149.24-149.60 ($own_path_fv.sv:149$assert$199)",
+   "failed_in_step": 6
+  },
+  {
+   "name": "bug_own_path_reads_before_authorization",
+   "row": "FD15",
+   "group": "bugs",
+   "top": "own_path_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_path_1r1w: source release before authorization, in the composition (FD15)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_b.v",
+     "old": "wire start = rfree && (av || (BYP != 0 && h_acc));",
+     "new": "wire start = rfree && (av || (qc != 0 && !av));"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_path_fv: own_path_fv.sv:147.43-147.88 ($own_path_fv.sv:147$assert$195)",
+   "failed_in_step": 7
+  },
+  {
+   "name": "bug_own_path_refusal_taken_as_acceptance",
+   "row": "FD15,FD16",
+   "group": "bugs",
+   "top": "own_path_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_path_1r1w: a descriptor the L1 refused is read out and its source released, in the composition (FD15, FD16)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.6,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_b.v",
+     "old": "wire h_acc = h_fire && !h_ref;",
+     "new": "wire h_acc = h_fire;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.4,
+   "detail": "Assert failed in own_path_fv: own_path_fv.sv:147.43-147.88 ($own_path_fv.sv:147$assert$195)",
+   "failed_in_step": 8
+  },
+  {
+   "name": "bug_own_path_denial_for_the_oldest",
+   "row": "FD16",
+   "group": "bugs",
+   "top": "own_path_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_path_1r1w: DENIED after a committed effect: the outcome DENIED is given to the oldest live descriptor, which is authorized and writing (FD16)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 4.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_guard_b.v",
+     "old": "if (xe < n_tot - n_fin && x_valid && qi[xx] == x_id) begin",
+     "new": "if (xe == 0 && n_tot != n_fin && x_valid) begin"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 16,
+   "bmc_seconds": 2.9,
+   "detail": "Assert failed in own_path_fv: own_path_fv.sv:145.7-145.58 ($own_path_fv.sv:145$assert$186)",
+   "failed_in_step": 11
+  },
+  {
+   "name": "bug_own_path_write_permission_ignored",
+   "row": "FD1,FD16",
+   "group": "bugs",
+   "top": "own_path_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_path_1r1w: the front passes a write request the table does not permit (the descriptor is reported DENIED and written all the same)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 2.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lwd",
+     "u_l1.lw_data"
+    ],
+    [
+     "p_mem[7:0]",
+     "u_l1.u_x.g_bank[0].u.mem[0]"
+    ],
+    [
+     "p_mem[15:8]",
+     "u_l1.u_x.g_bank[0].u.mem[1]"
+    ],
+    [
+     "p_mem[23:16]",
+     "u_l1.u_x.g_bank[1].u.mem[0]"
+    ],
+    [
+     "p_mem[31:24]",
+     "u_l1.u_x.g_bank[1].u.mem[1]"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign i_wq_valid[gp] = wq_valid[gp] && w_go && ((PR != 0) ? wr_ok[gp] : (w_leg || wr_ok[gp]));",
+     "new": "assign i_wq_valid[gp] = wq_valid[gp] && w_go;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 14,
+   "bmc_seconds": 0.9,
+   "detail": "Assert failed in own_path_fv: own_path_fv.sv:145.7-145.58 ($own_path_fv.sv:145$assert$186)",
+   "failed_in_step": 9
+  },
+  {
+   "name": "bug_own_l1_read_state_term_dropped",
+   "row": "FD2,FD7",
+   "group": "bugs",
+   "top": "own_l1_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_l1_1r1w: permission escalation at the banks: a reader's request for a WRITING region is accepted and its bank read happens before the seal (FD2, FD7)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "!r_own ? 4'd8 : !r_st ? 4'd9 : (g != gen[rx])",
+     "new": "!r_own ? 4'd8 : (g != gen[rx])"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.5,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:83.18-83.31 ($own_l1_fv.sv:83$assert$187)",
+   "failed_in_step": 6
+  },
+  {
+   "name": "bug_own_l1_free_at_release",
+   "row": "FD12,FD14",
+   "group": "bugs",
+   "top": "own_l1_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_l1_1r1w: old-generation commit after reuse, at the banks: the entry is FREE at RELEASE, the range is acquired again for another writer, and the old writer's outstanding request commits into it (FD12, FD14)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "|| (c_do && c_op == OP_REL && c_x == n)) st[n] <= S_RET;",
+     "new": "|| (c_do && c_op == OP_REL && c_x == n)) begin st[n] <= S_FREE; gen[n] <= gen[n] + 1'b1; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 18,
+   "bmc_seconds": 0.4,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:83.18-83.31 ($own_l1_fv.sv:83$assert$187)",
+   "failed_in_step": 6
+  },
+  {
+   "name": "bug_own_l1_refused_request_reaches_the_channel",
+   "row": "FD2",
+   "group": "bugs",
+   "top": "own_l1_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_l1_1r1w: a read request the table refuses still reaches the channel: it is reported refused and served (FD2: a refusal must cause no bank access)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign i_rq_valid[gp] = rq_valid[gp] && r_go && ((PR != 0) ? rd_ok[gp] : (r_leg || rd_ok[gp])); assign",
+     "new": "assign i_rq_valid[gp] = rq_valid[gp] && r_go; assign"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 16,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:83.18-83.31 ($own_l1_fv.sv:83$assert$187)",
+   "failed_in_step": 5
+  },
+  {
+   "name": "bug_own_l1_read_end_at_acceptance",
+   "row": "FD4,FD14",
+   "group": "bugs",
+   "top": "own_l1_fv",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by own_l1_1r1w: a read request is counted as ended one cycle after its acceptance instead of when its last word is taken: the region retires and is reused under an outstanding read (FD4, FD14)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 2.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_front.v",
+     "old": "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];",
+     "new": "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !fl_done[gp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 18,
+   "bmc_seconds": 1.0,
+   "detail": "Assert failed in own_l1_fv: own_l1_fv.sv:83.18-83.31 ($own_l1_fv.sv:83$assert$187)",
+   "failed_in_step": 7
+  },
+  {
+   "name": "bug_reg_verdict_not_invalidated",
+   "row": "FR1-FR4",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: time of check to time of use: a write verdict survives a change of its entry (a check that succeeded, then RELEASE, a manager flush, reuse or a generation change before admission)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "      if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end",
+     "new": "      if (pw_v[p] && w_same[p]) begin end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:328.22-328.108 ($l1_own.v:328$assert$8568)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_verdict_loaded_valid_in_the_cycle_of_a_change",
+   "row": "FR1",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: a read verdict computed in the cycle in which its entry changes is kept as valid",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "        pr_v[p] <= !({1'b0, rd_ent[p*RW +: RW]} < R && chg[rd_ent[p*RW +: RW]]); end",
+     "new": "        pr_v[p] <= 1'b1; end"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:327.22-327.108 ($l1_own.v:327$assert$8522)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_fields_not_compared",
+   "row": "FR11",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: the presented fields are not compared with the verdict's: a client that changes its request is accepted on the other request's verdict",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "assign wr_vld[gp] = pw_v[gp] && w_same[gp];",
+     "new": "assign wr_vld[gp] = pw_v[gp];"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:333.24-333.73 ($l1_own.v:333$assert$8590)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_overlap_change_not_seen",
+   "row": "FR3",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: only a RELEASE invalidates verdicts: an ACQUIRE or a SEAL of the entry leaves a stale verdict (region reuse while a request is pending)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "|| (c_do && c_op != OP_QRY && c_x == cn) ||",
+     "new": "|| (c_do && c_op == OP_REL && c_x == cn) ||"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:327.22-327.108 ($l1_own.v:327$assert$8530)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_seal_hold_removed",
+   "row": "FR7",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: SEAL pending while new writes arrive: no write is held, the SEAL succeeds beside an accepted write of its region (the long path removed without its safety)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "assign wr_hold[gp] = (RC != 0) && x_v && (c_op == OP_SEAL) && (wr_ent[gp*RW +: RW] == c_e);",
+     "new": "assign wr_hold[gp] = 1'b0;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.3,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:360.94-360.148 ($l1_own.v:360$assert$8944)",
+   "failed_in_step": 4
+  },
+  {
+   "name": "bug_reg_answer_to_the_wrong_port",
+   "row": "FR9",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: the answer of a control operation goes to the port that is granted NOW, not to the one that issued it",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "    if (RC != 0 && x_v) begin rs_v[x_p] <= 1'b1;",
+     "new": "    if (RC != 0 && x_v) begin rs_v[gq] <= 1'b1;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:343.17-343.61 ($l1_own.v:343$assert$8850)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_cancelled_operation_takes_effect",
+   "row": "FR6,FR8",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: an operation whose port closed before its linearization still takes effect (RC-3)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "wire x_v = (RC != 0) ? (lz_v && p_open[lz_p]) : gv;",
+     "new": "wire x_v = (RC != 0) ? lz_v : gv;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:345.7-345.109 ($l1_own.v:345$assert$8857)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_operation_linearized_twice",
+   "row": "FR6",
+   "group": "bugs",
+   "top": "own_ind",
+   "parameters": {
+    "PR": 1,
+    "RC": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_table_pr_rc_r2_p2: a waiting operation stays for a second cycle: linearized and answered twice (RC-7)",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.1,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l1_own.v",
+     "old": "    lz_v <= (RC != 0) && gv;",
+     "new": "    lz_v <= (RC != 0) && (gv || lz_v && c_op == OP_QRY);"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 12,
+   "bmc_seconds": 0.2,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:344.17-344.65 ($l1_own.v:344$assert$8859)",
+   "failed_in_step": 3
+  },
+  {
+   "name": "bug_reg_guard_b_second_seal_while_waiting",
+   "row": "FR9",
+   "group": "bugs",
+   "top": "guard_b_ind",
+   "parameters": {
+    "RCM": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OGB"
+   ],
+   "what": "SEEDED BUG (expect a counterexample from reset), refuted by reg_guard_b_late_answer: the guard asks for the seal again in every cycle in which its answer has not come",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 0.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "probes": [],
+   "changed_text": [
+    {
+     "kind": "mutate",
+     "file": "l0_dma_out_guard_b.v",
+     "old": "  assign rc_valid = need && !sw && link_up && !lkab;",
+     "new": "  assign rc_valid = need && link_up && !lkab;"
+    }
+   ],
+   "bmc": "FAIL",
+   "bmc_depth": 10,
+   "bmc_seconds": 0.1,
+   "detail": "Assert failed in guard_b_ind.dut: l0_dma_out_guard_b.v:143.19-143.87 ($l0_dma_out_guard_b.v:143$assert$3629)",
+   "failed_in_step": 4
+  }
+ ]
+}

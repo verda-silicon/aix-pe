@@ -185,7 +185,21 @@ pe1_5f:
 	PE_OFF_OUT=$(CURDIR)/results/pe1_5f python3 tools/pe1_5d.py off
 	python3 tools/pe1_5f_report.py
 
+# Stage f.2 (docs/80 to docs/84) -> results/pe1_5f2/. Formal: PE_FORMAL_OUT=results/pe1_5f2/formal python3 formal/pe1_5d.py --group GROUP
+pe1_5f2:
+	python3 tools/l1_unit_v2.py --rlat4 --out results/pe1_5f2/l1_unit_v2.json
+	python3 tools/pe1_5d_protocol.py --f2
+	python3 tools/pe1_5d_protocol.py bugs --f2
+	for l in XG1 XG2 XG3 XG4; do python3 tools/pe1_5f2.py run $$l; done
+	python3 tools/pe1_5f2.py model
+	python3 synth/pe1_5f2.py
+	PE_OFF_OUT=$(CURDIR)/results/pe1_5f2 python3 tools/pe1_5d.py off
+	python3 tools/pe1_5f2_report.py
+	python3 tools/pe1_5_obligations.py
+
 pe1_5d-reports:
+	python3 tools/pe1_5f2_report.py --check
+	python3 tools/pe1_5_obligations.py --check
 	python3 tools/pe1_5f_report.py --check
 	python3 tools/pe1_5d_report.py --check
 	python3 tools/pe1_5d1_report.py --check

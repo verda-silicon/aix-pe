@@ -249,3 +249,9 @@ Boundary checks FB1 to FB4 and its seeded bugs, the agent's lemmas G1 to G7 and 
 of sections 11 and 12 on the candidate RTL: docs/78 section 6, records in `results/pe1_5f/formal/`, by budget line, each with the hashes of the files it read
 (`revisions.json`). Classes are never merged. The three two-port checks of stage d and the two progress checks of stage e that timed out were not run and
 remain NOT ESTABLISHED.
+
+## 14. Stage f.2: where the results are (review stop 6)
+
+The proof-obligation matrix of the candidate, requirement by requirement with the RTL files and hashes of every lemma: docs/82. The ledger by budget line,
+every group's classes and the checks not as planned: docs/83 section 6, records in `results/pe1_5f2/formal/`. The five timed-out checks of stages d and e
+were not run; what a compositional proof now establishes of their content, and what it does not, is docs/82 (OB-2, OB-3, OB-8).

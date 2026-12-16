@@ -320,3 +320,11 @@ Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS;
 | f, authorized part | executed (`results/pe1_5f/`): the registered request boundary (built, verified, NOT proposed), system-port saturation, denial and retry at workload level, the agent's progress lemmas (a starvation defect found and fixed behind `SARSRR`), the model investigation at long latency (serialization; no refit), the regression of every formal group on the candidate RTL. 57 of 60 workload runs; 3.8 of 24 solver-hours; no timeout. STOPPED for the owner's review |
 | f, not budgeted by docs/76 | AC-73, AC-74, AC-76 at subsystem scale, AC-78, the final reproduction pass and report: NOT STARTED |
 | PE-2 | not started; not authorized |
+
+## 4g. State at review stop 6 (stage f.2 executed; docs/80 to docs/84)
+
+| stage | state |
+|---|---|
+| a to f | as section 4f; stage f reviewed by the owner (docs/80): AC-70, AC-75, AC-79 partially satisfied; the candidate configuration named |
+| f.2 | executed (`results/pe1_5f2/`): read latency 3 and 4 in the L1 (latency 1 and 2 unchanged against their records); integrated validation and bounded DSE of the candidate; `L1ORG = 1` (cycle-identical, not adopted); path attribution (L1 at 64-byte words, subsystem at 8 x 8; the 64 x 64 top did not complete); model V2 on holdout (not adopted); proof-obligation matrix: writes at the banks established by composition, the agent's progress bound machine-checked, reads NOT ESTABLISHED. 130 of 180 workload runs. STOPPED for the owner's closure review (docs/84) |
+| PE-2 | not started; not authorized |

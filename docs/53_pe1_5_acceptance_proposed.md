@@ -175,7 +175,9 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-66 | **SATISFIED within the approved experiment scope** (owner, docs/69) |
 | stage d | ACCEPTED WITH OPEN OBLIGATIONS (docs/69). The refinement PE-1.5d.1 and stage e are authorized |
 | AC-67 to AC-72 | conditionally ACCEPTED by the owner as proposed in docs/75 (docs/76): AC-67 (negative result), 68, 69, 71, 72 satisfied; AC-70 PARTIALLY SATISFIED. After stage f: AC-70 PROPOSED satisfied (docs/79), awaiting the owner |
-| AC-73 to AC-82 | the authorized part of stage f EXECUTED (docs/76 to docs/79), at review stop 5: AC-75 and AC-79 PROPOSED partially satisfied; AC-73, AC-74, AC-76, AC-78, AC-82 not started (not budgeted by docs/76); AC-81 NO CI RESULT |
+| AC-70, AC-75, AC-79 | PARTIALLY SATISFIED (owner, docs/80) |
+| AC-73, AC-74, AC-76, AC-78, AC-80, AC-82 | stage f.2 EXECUTED, at review stop 6; statuses PROPOSED in docs/84 section 1: AC-74 and AC-78 satisfied; AC-73, AC-76, AC-80 partially; AC-82 offered. AC-81 NO CI RESULT |
+| (superseded line, kept) AC-73 to AC-82 | the authorized part of stage f EXECUTED (docs/76 to docs/79), at review stop 5: AC-75 and AC-79 PROPOSED partially satisfied; AC-73, AC-74, AC-76, AC-78, AC-82 not started (not budgeted by docs/76); AC-81 NO CI RESULT |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.
 Finding F-1 is decided as REJECT INVALID CONFIGURATION (docs/56 section 3); it enters AC-60 through the contract and stage f through FF8.

@@ -1,0 +1,356 @@
+{
+ "note": "for every recorded formal group of stage f.2: the source files it read, by content hash, and whether they equal the files of the stage's final commit (the working tree until the stage is closed)",
+ "compared_with": "the working tree",
+ "groups": {
+  "bugs": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:36:42",
+   "ended": "2026-12-16T01:36:54",
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca",
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "formal/pe1_5d/cfg_miter.sv": "cf7cb29fb47d4e78",
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "formal/pe1_5d/dma_in_own_ind.sv": "76429f9896adcd80",
+    "rtl/dma/l0_dma_in.v": "4c59df5548fba08f",
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "cfg": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:02:14",
+   "ended": "2026-12-16T01:05:06",
+   "files": {
+    "formal/pe1_5d/cfg_ind.sv": "d0c5eb61f282d0e3",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "formal/pe1_5d/cfg_guard_ind.sv": "6f93a45087fd7bc9",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "formal/pe1_5d/cfg_miter.sv": "cf7cb29fb47d4e78"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "ctl": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:32:47",
+   "ended": "2026-12-16T01:33:38",
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "dmain": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:05:12",
+   "ended": "2026-12-16T01:05:17",
+   "files": {
+    "formal/pe1_5d/dma_in_own_ind.sv": "76429f9896adcd80",
+    "rtl/dma/l0_dma_in.v": "4c59df5548fba08f",
+    "formal/pe1_4c/l0_dma_in_ind.sv": "d93860da6486d86b"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "ebugs": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:36:41",
+   "ended": "2026-12-16T01:36:42",
+   "files": {
+    "rtl/sys/sys_agent.v": "dc7a19e7cd70fcb8",
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "engb": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:05:10",
+   "ended": "2026-12-16T01:05:12",
+   "files": {
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "guardb": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:05:06",
+   "ended": "2026-12-16T01:05:10",
+   "files": {
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "org": {
+   "budget_line": "org",
+   "started": "2026-12-16T00:49:30",
+   "ended": "2026-12-16T00:53:19",
+   "files": {
+    "formal/pe1_4/l1_rd_ind.sv": "17b84252d0cc0d21",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "own": {
+   "budget_line": "regression",
+   "started": "2026-12-16T00:53:20",
+   "ended": "2026-12-16T00:54:39",
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "ownpath": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:20:11",
+   "ended": "2026-12-16T01:32:47",
+   "files": {
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "agent": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:36:54",
+   "ended": "2026-12-16T01:38:00",
+   "files": {
+    "rtl/sys/sys_agent.v": "dc7a19e7cd70fcb8"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "ownl1": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:38:00",
+   "ended": "2026-12-16T01:49:36",
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "pathcfg": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:05:17",
+   "ended": "2026-12-16T01:20:11",
+   "files": {
+    "formal/pe1_5d/path_cfg_fv.sv": "a7a30e1cfab370da",
+    "rtl/dma/l0_dma_out.v": "1f334ddb294dcfae",
+    "rtl/dma/l0_dma_out_guard.v": "dcdf44dbaef819ac",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "prog": {
+   "budget_line": "progress",
+   "started": "2026-12-16T01:33:39",
+   "ended": "2026-12-16T01:36:41",
+   "files": {
+    "rtl/sys/sys_agent.v": "dc7a19e7cd70fcb8"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "progress": {
+   "budget_line": "progress",
+   "started": "2026-12-15T23:53:36",
+   "ended": "2026-12-16T00:10:00",
+   "files": {
+    "rtl/sys/sys_agent.v": "dc7a19e7cd70fcb8"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "reg": {
+   "budget_line": "regression",
+   "started": "2026-12-16T00:54:39",
+   "ended": "2026-12-16T01:02:14",
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca",
+    "formal/pe1_5d/guard_b_ind.sv": "b25862f8663cb44b",
+    "rtl/dma/l0_dma_out_guard_b.v": "0d73a4a9af638f2e",
+    "formal/pe1_5d/own_path_fv.sv": "d413b65c6d3a6816",
+    "rtl/dma/l0_dma_out_b.v": "aba8ff58f032f87c",
+    "rtl/dma/dma_link.v": "fbf76cf832a9d33d",
+    "rtl/dma/l0_ingress_lanes.v": "b297c4fbbbfc93ec",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "regression": {
+   "budget_line": "regression",
+   "started": "2026-12-16T00:53:19",
+   "ended": "2026-12-16T00:53:20",
+   "files": {
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "rlat4": {
+   "budget_line": "rlat4",
+   "started": "2026-12-16T00:41:35",
+   "ended": "2026-12-16T00:49:30",
+   "files": {
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "formal/pe1_5d/align_fv.sv": "047b38ed05b83fc5",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "formal/pe1_4c/l1_guard_ind.sv": "f5fadb4b72274a7d",
+    "formal/pe1_5d/own_l1_fv.sv": "c291c85bdf0435aa",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_rd_lb.v": "966f898f238decc6",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
+  "safety": {
+   "budget_line": "safety",
+   "started": "2026-12-16T00:18:10",
+   "ended": "2026-12-16T00:41:35",
+   "files": {
+    "formal/pe1_5d/l1_wr_s1_ind.sv": "79f0a6ebbb98afd3",
+    "rtl/l1/l1_wr.v": "0f650e2b4055bb2f",
+    "formal/pe1_5d/l1_rd_s2_ind.sv": "9eb0d572359eee62",
+    "rtl/l1/l1_rd.v": "290ad5bcfe501096",
+    "formal/pe1_5d/align_fv.sv": "047b38ed05b83fc5",
+    "rtl/l1/l1_front.v": "f0b75130b8f7eb8f",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca",
+    "rtl/l1/l1_guard.v": "32112ca9a79c64d8",
+    "formal/pe1_5d/l1_xbar4_fv.sv": "1929fac316378aae",
+    "rtl/l1/l1_xbar.v": "7365e32c1c968c52",
+    "rtl/l1/l1_bank.v": "8a71e9cd17653837",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  }
+ }
+}

@@ -126,6 +126,8 @@ files): requirement, candidate configuration, RTL revision (file hashes of the r
 
 The five timed-out checks are not run. Their records stay as they are; a compositional discharge, where achieved, is recorded as a NEW result beside them.
 
+**Addition 1 (recorded before execution, 2026-12-16; integrated regression line, no contingency).** While the obligation matrix was assembled, obligation OB-4 (SEAL and pending-write ordering) named a check that does not exist: the table's invariants with the L1's reset in any cycle were proved in stage d for the combinational mode (`own_table_l1_reset`) and in stage d.1 for `PR = 1, RC = 1` (`reg_table_pr_rc_l1_reset`), never for the candidate's mode `RC = 1, PR = 0`. One check is added: `reg_table_rc_l1_reset` (group `regrst`; the harness, properties and reduced sizes of `reg_table_pr_rc_l1_reset` with `PR = 0`), planned INDUCTIVE at k = 1, bound 12, 3,600 s. If it is not inductive it is reported NOT ESTABLISHED and OB-4 states the gap; nothing is tuned and it is not run twice.
+
 ## 7. Smaller items
 
 - **AC-70 and channel-level fairness (docs/80 item 1):** an analysis of whether the architectural contract needs a bound per lane or per channel, and, if

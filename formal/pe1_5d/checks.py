@@ -202,6 +202,9 @@ for mt, (mp, mw) in MODES.items():
         f = dict(dict(NP=2, R=2, GW=2), **par)
         C(f"reg_table_{mt}_{tag}", "FR1-FR11", "reg", "own_ind", OWN, dict(par, **mp), 12, 1, REF.format(m=mw, r=f["R"], p=f["NP"], g=f["GW"]), rtl_defines=["FORMAL_OWN"], cover=26)
 C("reg_table_pr_rc_l1_reset", "FR2,FR6", "reg", "own_ind", OWN, dict(PR=1, RC=1, RESETS=1), 12, 1, REF.format(m="both registered and the L1's reset in any cycle (verdicts, the waiting operation and the answer are cleared)", r=2, p=2, g=2), rtl_defines=["FORMAL_OWN"], cover=26)
+# stage f.2 (docs/81 section 6, addition 1, recorded before execution): the CANDIDATE's mode (RC = 1, PR = 0) with the L1's reset in any cycle. Its own group, so that
+# the recorded group `reg` is not run again.
+C("reg_table_rc_l1_reset", "FR2,FR6", "regrst", "own_ind", OWN, dict(RC=1, RESETS=1), 12, 1, REF.format(m="registered control operations (RC = 1, the candidate) and the L1's reset in any cycle (the waiting operation and the answer are cleared)", r=2, p=2, g=2), rtl_defines=["FORMAL_OWN"], cover=26)
 C("reg_guard_b_late_answer", "FR9", "reg", "guard_b_ind", [H("guard_b_ind.sv"), OGB], dict(RCM=1), 10, 1, "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v with the seal's answer in ANY later cycle or never (free): Q1 to Q5 of stage d, and one seal per "
   "descriptor while its answer is awaited. (The guard waits for `rc_rvalid`; with registered control operations it comes two cycles after the acceptance, clause RC-5)", rtl_defines=["FORMAL_OGB"], cover=16)
 C("reg_own_path_pr_rc", "FR12", "reg", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(PRM=1, RCM=1), 16, 0, PATHO + "BOTH INTERFACES REGISTERED (PE-1.5d.1): the write request of a descriptor is accepted only on a valid "
