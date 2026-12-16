@@ -1,0 +1,120 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T17:21:23",
+ "ended": "2026-12-15T17:21:28",
+ "group": "dmain",
+ "whole_group": true,
+ "checks": 2,
+ "as_planned": 2,
+ "rows": [
+  {
+   "name": "dma_in_own_invariant",
+   "row": "FD10,FD15,FD16",
+   "group": "dmain",
+   "top": "dma_in_own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. rtl/dma/l0_dma_in.v with OWN = 1, every input free: I1 to I4 of the closure (table, identifier uniqueness, word conservation; the descriptor being written has no status, so a DENIED descriptor writes nothing), N1 a refusal for ownership is not a link error",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 4.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/dma_in_own_ind.sv": "76429f9896adcd80",
+    "rtl/dma/l0_dma_in.v": "4c59df5548fba08f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.7,
+   "cover_steps": {
+    "l0_dma_in.v:204.71-204.102": 1,
+    "l0_dma_in.v:204.38-204.69": 1,
+    "dma_in_own_ind.sv:22.5-22.53": 2,
+    "l0_dma_in.v:204.5-204.36": 2,
+    "l0_dma_in.v:201.5-201.17": 3,
+    "l0_dma_in.v:203.53-203.99": 3,
+    "l0_dma_in.v:202.5-202.76": 4,
+    "l0_dma_in.v:199.23-199.42": 4,
+    "l0_dma_in.v:199.44-199.76": 4,
+    "l0_dma_in.v:198.5-198.24": 4,
+    "dma_in_own_ind.sv:22.55-22.101": 4,
+    "dma_in_own_ind.sv:23.5-23.59": 4,
+    "l0_dma_in.v:203.101-203.147": 4,
+    "l0_dma_in.v:205.5-205.36": 5,
+    "l0_dma_in.v:200.5-200.29": 5,
+    "l0_dma_in.v:199.78-199.112": 5,
+    "l0_dma_in.v:203.5-203.51": 6
+   },
+   "cover_depth": 14,
+   "cover_seconds": 0.4,
+   "covers_reached": 17,
+   "covers_total": 17,
+   "covers_unreached": []
+  },
+  {
+   "name": "dma_in_own_off_invariant",
+   "row": "FD11",
+   "group": "dmain",
+   "top": "l0_dma_in_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_DMAI"
+   ],
+   "what": "INDUCTIVE. The closure's check dma_in_invariant on the file as it is now with OWN = 0 (the default): the stage-d edit of rtl/dma/l0_dma_in.v leaves I1 to I4 inductive",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 5.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_4c/l0_dma_in_ind.sv": "d93860da6486d86b",
+    "rtl/dma/l0_dma_in.v": "4c59df5548fba08f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 10,
+   "bmc_seconds": 3.8,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.7,
+   "cover_steps": {
+    "l0_dma_in.v:204.71-204.102": 1,
+    "l0_dma_in.v:204.38-204.69": 1,
+    "l0_dma_in.v:204.5-204.36": 2,
+    "l0_dma_in.v:201.5-201.17": 3,
+    "l0_dma_in.v:203.53-203.99": 3,
+    "l0_dma_in.v:202.5-202.76": 4,
+    "l0_dma_in.v:198.5-198.24": 4,
+    "l0_dma_in.v:199.23-199.42": 4,
+    "l0_dma_in.v:199.44-199.76": 4,
+    "l0_dma_in.v:203.101-203.147": 4,
+    "l0_dma_in.v:205.5-205.36": 5,
+    "l0_dma_in.v:199.78-199.112": 5,
+    "l0_dma_in.v:200.5-200.29": 5,
+    "l0_dma_in.v:203.5-203.51": 6
+   },
+   "cover_depth": 10,
+   "cover_seconds": 0.3,
+   "covers_reached": 14,
+   "covers_total": 14,
+   "covers_unreached": []
+  }
+ ]
+}

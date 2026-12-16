@@ -114,7 +114,7 @@ def bench_generics(cfg):
     nc = g.pop("NC"); g.pop("TW")
     for k in ("L0RX", "L0RPOL", "DMAO", "DOISS", "DONL", "DORW", "DOEGQ", "DONO", "DMADQ", "DODQ", "DOCQ"):      # PE-1.3: not parameters of the imported bench
         g.pop(k, None)
-    for k in [k for k in g if k == "L1" or k.startswith("L1")] + ["DMAC", "DIDQ", "DIOQ", "DOBYP"]:      # PE-1.4 and its closure: not parameters of the imported bench
+    for k in [k for k in g if k == "L1" or k.startswith("L1")] + ["DMAC", "DIDQ", "DIOQ", "DOBYP", "SYSA", "SAOPQ", "SARSQ", "SAFW", "SAFR", "SACR", "SACRM"]:      # PE-1.4 and its closure: not parameters of the imported bench
         g.pop(k, None)
     g.pop("INGORG", None)      # the bench instantiates l0_ingress by name; another organisation is given to it as a module of that name (tools/pe_run.py ingress_overlay)
     g.update(OVL=nc, WBK=1)

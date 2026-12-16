@@ -49,7 +49,7 @@ def off(jobs):
                 n_same += 1
         out["sets"][s] = dict(listed=len(L), run=n_run, identical_records=n_same)
     out["differences"] = bad
-    save("off.json", out)
+    os.makedirs(RES1, exist_ok=True); json.dump(out, open(os.path.join(RES1, "off.json"), "w"), indent=1)      # results/pe1_5d/off.json is the closed record of stage d
     print({k: v for k, v in out["sets"].items()}, "differences:", len(bad))
     for b in bad[:5]:
         print("  ", b)
@@ -61,7 +61,14 @@ MODES = {      # name -> (hardware parameters on top of the closed path, what)
     "cfgv": (dict(L1CFGV=1), "validated configuration only"),
     "own": (dict(L1CFGV=1, L1OWN=1), "validated configuration and region ownership; the read-out engine and guard are the variants B"),
     "own_byp": (dict(L1CFGV=1, L1OWN=1, DOBYP=1), "as own, a descriptor authorized while the read stage is free starts in that cycle"),
+    # PE-1.5d.1 (docs/70): the registered interfaces
+    "own_pr": (dict(L1CFGV=1, L1OWN=1, L1OWNPR=1), "ownership with the registered permission check"),
+    "own_rc": (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1), "ownership with registered control operations"),
+    "own_pr_rc": (dict(L1CFGV=1, L1OWN=1, L1OWNPR=1, L1OWNRC=1), "ownership with both registered"),
 }
+MODES["agent"] = (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1, SYSA=1), "stage e: the system-side agent in RTL on port 1; registered control operations (the provisional integration configuration)")
+MODES["ideal"] = (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1), "stage e reference: the harness's ideal agent, registered control operations")
+RES1 = os.path.join(ROOT, "results", "pe1_5d1")
 
 
 def arena_workload(base, cap, ext, cfg, mode, entries, tag=""):
@@ -206,6 +213,51 @@ def perf(jobs, part=None):
     return 0 if all(r["passed"] for r in ran) else 1
 
 
+# ---------------------------------------------------------------- XR4 (docs/70 section 2): the registered interfaces on the RTL workloads of XD6
+def perf1_list():
+    L = []
+    for b in PERF_A:
+        for e in PERF_EXT:
+            for m in ("own_pr", "own_rc", "own_pr_rc"):
+                L.append(dict(part="A", base=b, external=e, plan="stream arenas, 6 operand + 2 result", entries=8, cfg=STREAM8, mode=m))
+    for b in ("kx64_result_heavy", "rv_i_layered_g8_m8"):
+        L.append(dict(part="B", base=b, external=PERF_EXT[0], plan="stream arenas, 1 operand + 1 result", entries=2, cfg=SIZES[2], mode="own_pr_rc"))
+    for b in ("h264_03_fresh", "h264_07_weight"):
+        for m in ("own_pr", "own_rc", "own_pr_rc"):
+            L.append(dict(part="H", base=b, external=PERF_EXT[0], plan="stream arenas, 6 operand + 2 result (held-out workload, short)", entries=8, cfg=STREAM8, mode=m))
+    for x in L:
+        x["id"] = f"{x['part']}__{x['base']}__{x['external'].replace(' ', '').replace(',', '')}__{x['entries']}__{x['mode']}"
+    assert len({x["id"] for x in L}) == len(L) == 44
+    return L
+
+
+def perf1(jobs):
+    import pe1_5b as B
+    L = perf1_list(); os.makedirs(RES1, exist_ok=True)
+    json.dump(dict(experiment="XR4", stage="PE-1.5d.1", listed_in="docs/70 section 2 (committed before execution)", runs=len(L), capacity=CAP, reference="the rows of results/pe1_5d/perf.csv with mode off and own (XD6), not run again", list=L),
+              open(os.path.join(RES1, "run_manifest.json"), "w"), indent=1)
+    have = {r["id"]: r for r in csv.DictReader(open(os.path.join(RES1, "perf.csv")))} if os.path.exists(os.path.join(RES1, "perf.csv")) else {}
+    todo = [x for x in L if have.get(x["id"], {}).get("run") != "run"]      # a run that executed is not run again; one that did not (a build that failed to configure) is
+    new = dict(zip([x["id"] for x in todo], B.pool_map(perf_one, todo, jobs)))
+    again = [x for x in todo if new[x["id"]].get("run") == "not run"]
+    for x in again:
+        new[x["id"]] = dict(perf_one(x), repeated_alone_after_a_harness_failure=True)
+    rows = [new.get(x["id"]) or have[x["id"]] for x in L]
+    keys = []
+    for r in rows:
+        keys += [k for k in r if k not in keys]
+    with open(os.path.join(RES1, "perf.csv"), "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=keys); wr.writeheader(); wr.writerows(rows)
+    ran = [r for r in rows if r.get("run") == "run"]
+    for r in ran:
+        r["passed"] = str(r["passed"]) == "True"
+    print(f"XR4: {len(rows)} listed, {len(ran)} run, {sum(1 for r in ran if r['passed'])} pass, {len(again)} repeated alone")
+    for r in ran:
+        if not r["passed"]:
+            print("  FAIL", r["id"], str(r.get("errors"))[:200])
+    return 0 if all(r["passed"] for r in ran) and len(ran) == len(rows) else 1
+
+
 def try_one(a):
     base, cap, ext = a[0], a[1], a[2]
     cfg = dict(operand_arenas=int(a[3]), operand_tiles=int(a[4]), result_arenas=int(a[5]), result_readouts=int(a[6]))
@@ -220,6 +272,10 @@ def main():
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 8
     if a and a[0] == "off":
         return off(jobs)
+    if a and a[0] == "perf1":
+        return perf1(jobs)
+    if a and a[0] == "off":
+        pass
     if a and a[0] == "perf-manifest":
         return perf_manifest()
     if a and a[0] == "perf":

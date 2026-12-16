@@ -47,7 +47,7 @@ def main():
             print("   ", m)
     for p in sorted(glob.glob(os.path.join(ROOT, "config", "pe14c_*.yaml"))):      # PE-1.5d: validated configuration and region ownership on the closed-path configurations (docs/60)
         c = GP.load(p)
-        for extra in (dict(L1CFGV=1), dict(L1CFGV=1, L1OWN=1), dict(L1OWN=1, L1OWNR=2, L1OWNGW=2, DOBYP=1)):
+        for extra in (dict(L1CFGV=1), dict(L1CFGV=1, L1OWN=1), dict(L1OWN=1, L1OWNR=2, L1OWNGW=2, DOBYP=1), dict(L1CFGV=1, L1OWN=1, L1OWNPR=1, L1OWNRC=1), dict(L1CFGV=1, L1OWN=1, L1OWNRC=1, SYSA=1, SACRM=2, L1URG=1)):
             rc, msgs = lint("matrix_subsystem_top", "rtl/files.f", dict(GP.generics(c), **extra))
             print(f"matrix_subsystem_top {c['name']:16s} {' '.join(f'{k}={v}' for k, v in extra.items())}: {'clean' if not rc and not msgs else 'FAIL'}")
             bad += bool(rc or msgs)

@@ -73,6 +73,8 @@ struct In {
   bool it_valid = false; int it_l1 = 0, it_id = 0;      // PE-1.4 closure, contract version 3 (DMAC = 1): the direction-0 descriptor, whole (the L0 fields are dt_*); the harness issues no L1 read request
   // PE-1.4 closure, capacity experiments (option l1cap; docs/44): the system-side agent on L1 port 1 (the xs_* pins): refill writes and drain reads
   // PE-1.5d (L1OWN = 1): tokens of the descriptors and of the system side's requests, the seal flag of a read-out, one region control operation of port 1
+  // PE-1.5 stage e (SYSA = 1): one operation offered to the system-side agent; the external data stream into it
+  bool sa_valid = false; int sa_kind = 0, sa_words = 0, sa_tok = 0, sa_tag = 0, sa_lo = 0, sa_hi = 0, sa_wr = 0, sa_rdm = 0, sa_type = 0, sa_idx = 0, sa_xi_count = 0, sa_xi_base = -1; long long sa_addr = 0;
   int it_tok = 0, ot_tok = 0, xw_tok = 0, xr_tok = 0; bool ot_seal = false, rc_valid = false; int rc_op = 0, rc_ent = 0, rc_lo = 0, rc_hi = 0, rc_wr = 0, rc_rdm = 0, rc_gen = 0, rc_rg = -1;
   bool xw_valid = false, xr_valid = false; long long xw_addr = 0, xr_addr = 0; int xw_words = 0, xr_words = 0, xw_id = 0, xw_epoch = 0, xe_count = 0, xe_base = -1;
   int ds_count = 0, ds_base = 0, ig_count = 0, ig_base = 0;
@@ -200,7 +202,7 @@ struct Bench {
     if (o.aeg >= 0 && eob[o.aeg].done < 0) return false;
     return cyc >= o.at;
   }
-  bool sys_all_done() const { if (!sys_on) return true; for (auto& o : sob) if (o.done < 0) return false; for (auto& r : rgs) if (own_on && r.st != 3) return false; return true; }
+  bool sys_all_done() const { if (!sys_on) return true; if (agent_on && !sa_tags.empty()) return false; for (auto& o : sob) if (o.done < 0) return false; for (auto& r : rgs) if (own_on && r.st != 3) return false; return true; }
   // ---- PE-1.5d: region ownership (docs/60). The system side (port 1) is the manager: it acquires an arena generation before its first write, seals its own refills,
   // and releases a generation when its last reader is done. A result arena is sealed by the PE's last read-out of the generation (the seal flag). Software keeps the
   // tokens: the generation an ACQUIRE reports. An ACQUIRE refused INUSE or OVERLAP (the entry is still retiring) is tried again; every other refusal is an error.
@@ -216,6 +218,16 @@ struct Bench {
   }
   bool rg_written(const RG& r) const { for (int x : r.wops) if (sob[x].done < 0) return false; return true; }
   void own_step();
+  // ---- PE-1.5 stage e: the system side through the RTL agent (rtl/sys/sys_agent.v). The harness is the SOFTWARE (it gives the plan's operations when their dependencies
+  // hold, with the retry of an ACQUIRE) and the EXTERNAL SERVICE MODEL (simulation only: request latency o_xlat, the availability pattern and width of the external
+  // interface, one link for both directions if o_xshared). Neither is hardware.
+  int o_s_wlo = 0, o_s_whi = 0;
+  bool agent_on = false; int o_xlat = 0, o_xshared = 0, sa_next_tag = 1, sa_cfg = 0, sw_sub = 0, sr_sub = 0; bool sa_pref = false;
+  struct XE { int tag, sob, words, moved, t_ready; };
+  std::deque<XE> sa_xin, sa_xout; std::map<int, std::pair<int, int>> sa_tags; std::map<int, int> sa_t0;      // tag -> (0 refill, 1 drain, 2 control, 3 configure; index); tag -> cycle given
+  ll sa_ops[3] = {0, 0, 0}, sa_lat[3] = {0, 0, 0}, sa_latmax[3] = {0, 0, 0}, sa_xreq = 0, sa_wcred = 0, sa_wresp = 0, sa_qwait = 0, sa_xwait_lat = 0, sa_xwait_bw = 0, sa_denied = 0;
+  void sa_step();
+  void own_answer(int op_, RG& r, bool e, int code, int gen);
   void sys_step();
 
   const char* CLS[14] = {"COMPUTE", "IDLE", "DRAIN_TAIL", "UNUSED", "WAIT_OPERAND", "WAIT_ACC_CONTEXT", "WAIT_OUTPUT_BUFFER", "DOWNSTREAM_BACKPRESSURE",
@@ -268,6 +280,11 @@ struct Bench {
       S(t->xs_wq_valid, 0, 1, i.xw_valid); S(t->xs_wq_addr, 0, 32, (uint64_t)i.xw_addr); S(t->xs_wq_words, 0, 16, i.xw_words); S(t->xs_wq_last, 0, XLBW, 0); S(t->xs_wq_id, 0, 8, i.xw_id); S(t->xs_wq_epoch, 0, 2, i.xw_epoch);
       S(t->xs_rq_valid, 0, 1, i.xr_valid); S(t->xs_rq_addr, 0, 32, (uint64_t)i.xr_addr); S(t->xs_rq_words, 0, 16, i.xr_words); S(t->xs_rq_last, 0, XLBW, 0);
       S(t->xs_eg_count, 0, XOW, i.xe_count); S(t->xs_ig_take, 0, IGW, 0);
+      if (agent_on) {
+        t->sa_o_valid = i.sa_valid; t->sa_o_kind = i.sa_kind; t->sa_o_addr = (uint32_t)i.sa_addr; t->sa_o_words = i.sa_words; t->sa_o_tok = i.sa_tok; t->sa_o_tag = i.sa_tag; t->sa_o_lo = i.sa_lo; t->sa_o_hi = i.sa_hi; t->sa_o_wr = i.sa_wr; t->sa_o_rdm = i.sa_rdm;
+        t->sa_r_ready = 1; t->sa_x_ready = 1; S(t->sa_xi_count, 0, XOW, i.sa_xi_count); S(t->sa_xo_take, 0, IGW, 0);
+        for (int x = 0; x < DONO; x++) setw(t->sa_xi_data, x * WBITS, L0WB, (x < i.sa_xi_count && i.sa_xi_base >= 0 && i.sa_xi_base + x < dwtot) ? ddw[i.sa_xi_base + x] : Word());
+      }
       S(t->xs_wq_tok, 0, OWTK, i.xw_tok); S(t->xs_rq_tok, 0, OWTK, i.xr_tok); S(t->xs_rc_valid, 0, 1, i.rc_valid); S(t->xs_rc_op, 0, 2, i.rc_op); S(t->xs_rc_ent, 0, OWRW, i.rc_ent); S(t->xs_rc_lo, 0, OWAW, i.rc_lo); S(t->xs_rc_hi, 0, OWAW, i.rc_hi);
       S(t->xs_rc_wr, 0, OWPW, i.rc_wr); S(t->xs_rc_rdm, 0, L1NP, i.rc_rdm); S(t->xs_rc_gen, 0, L1OWNGW, i.rc_gen);
       for (int x = 0; x < DONO; x++) setw(t->xs_eg_data, x * WBITS, L0WB, (x < i.xe_count && i.xe_base >= 0 && i.xe_base + x < dwtot) ? ddw[i.xe_base + x] : Word());
@@ -731,6 +748,94 @@ void Bench::sys_step() {
 }
 
 // PE-1.5d: the region control operations of the system side, one at a time on the control channel of port 1 (docs/60 section 5)
+void Bench::own_answer(int op_, RG& r, bool e, int code, int gen) {
+  own_ops++;
+  if (op_ == 0) {
+    if (!e) { r.st = 1; r.gen = gen; r.acq = cyc; own_acq_lat += cyc - r.want; }
+    else if (code == 12 || code == 14) own_acq_retry++;
+    else err("cycle %d: ACQUIRE of entry %d [%d, %d) refused with code %d", cyc, r.entry, r.lo, r.hi, code);
+  } else if (op_ == 1) {
+    if (!e) { r.st = 2; r.sealed = cyc; } else if (code == 13) own_seal_retry++; else err("cycle %d: SEAL of entry %d refused with code %d", cyc, r.entry, code);
+  } else if (op_ == 2) {
+    if (!e) { r.st = 3; r.rel = cyc; own_rel_lat += cyc - r.rel_want; } else err("cycle %d: RELEASE of entry %d refused with code %d", cyc, r.entry, code);
+  }
+}
+
+// PE-1.5 stage e: the system side through the RTL agent. See the declaration: software and the external service model are played here; the agent is the hardware.
+void Bench::sa_step() {
+  nx.sa_valid = false; nx.sa_xi_count = 0;
+  { int u = (int)t->own_used; if (u > own_used_max) own_used_max = u; }
+  for (int n = 0; n < L1OWNR; n++) if (G(t->own_state, n * 2, 2) == 3) own_retire_cyc++;
+  own_await += t->do_await; sa_wcred += (t->sa_obs >> 6) & 1; sa_wresp += (t->sa_obs >> 7) & 1;
+  if (t->own_ovf || t->og_mismatch) err("cycle %d: a sticky fault of the ownership logic (count overflow %d, guard mismatch %d)", cyc, (int)t->own_ovf, (int)t->og_mismatch);
+  // ---- responses
+  if (t->sa_r_valid) {
+    int tg = (int)t->sa_r_tag, stt = (int)t->sa_r_status, code = (int)t->sa_r_code;
+    auto it = sa_tags.find(tg);
+    if (it == sa_tags.end()) err("cycle %d: the agent answers tag %d, which no operation has", cyc, tg);
+    else {
+      int ty = it->second.first, ix = it->second.second, cls = ty >= 2 ? 2 : ty; ll lat = cyc - sa_t0[tg];
+      sa_ops[cls]++; sa_lat[cls] += lat; if (lat > sa_latmax[cls]) sa_latmax[cls] = lat;
+      if (ty <= 1) { SO& o = sob[ix]; if (stt != 0) { if (stt == 3) sa_denied++; err("cycle %d: %s %d ended with status %d code %d", cyc, ty ? "drain" : "refill", o.id, stt, code); } o.done = cyc; xs_last = cyc; if (ty == 0) sw_ack++; }
+      else if (ty == 2) { RG& r = rgs[ix >> 2]; r.busy = false; if (stt == 1 || stt == 3) err("cycle %d: a control operation ended with status %d", cyc, stt); else own_answer(ix & 3, r, stt == 2, code, (int)t->sa_r_gen); }
+      else { if (stt != 0) err("cycle %d: the configuration of port 1 was refused", cyc); sa_cfg = 2; }
+      sa_tags.erase(it); sa_t0.erase(tg);
+    }
+  }
+  // ---- the operation offered in the cycle that ends
+  bool held = cur.sa_valid && !t->sa_o_ready;
+  if (cur.sa_valid && !held) {
+    if (cur.sa_type == 0) { sob[cur.sa_idx].acc = cyc; sw_sub++; sw_acc++; } else if (cur.sa_type == 1) { sob[cur.sa_idx].acc = cyc; sr_sub++; sr_acc++; } else if (cur.sa_type == 3) sa_cfg = 1;
+  }
+  if (held) sa_qwait++;
+  // ---- the external service model: a request is served o_xlat cycles after it was taken
+  if (t->sa_x_valid) { int tg = (int)t->sa_x_tag; auto it = sa_tags.find(tg); sa_xreq++;
+    if (it == sa_tags.end() || it->second.first > 1 || (int)t->sa_x_dir != it->second.first || (int)t->sa_x_words != sob[it->second.second].words) err("cycle %d: an external request (tag %d) that is no data operation of the software", cyc, tg);
+    else (t->sa_x_dir ? sa_xout : sa_xin).push_back(XE{tg, it->second.second, (int)t->sa_x_words, 0, cyc + o_xlat}); }
+  { int tk = (int)G(t->sa_xi_take, 0, XOW);
+    if (tk > cur.sa_xi_count) err("cycle %d: the agent took %d external words, %d were offered", cyc, tk, cur.sa_xi_count);
+    if (tk && !sa_xin.empty()) { XE& x = sa_xin.front(); x.moved += tk; sob[x.sob].sent += tk; xs_wwords += tk; if (x.moved >= x.words) { sa_xin.pop_front(); sw_str++; } } }
+  // the two directions on the external interface in this and the next cycle: its width and availability; one link: the directions take turns when both have words
+  auto dir_ok = [&](int c, int dir) { if (!xs_avail(c)) return false; if (!o_xshared) return true; bool in_rdy = !sa_xin.empty() && c >= sa_xin.front().t_ready, out_rdy = !sa_xout.empty() && c >= sa_xout.front().t_ready;
+                                      return !(in_rdy && out_rdy) || ((c & 1) == dir); };
+  { int cnt = (int)G(t->sa_xo_count, 0, IGW), tk = 0;
+    if (cnt && !sa_xout.empty()) { XE& x = sa_xout.front();
+      if (cyc < x.t_ready) sa_xwait_lat++; else if (!dir_ok(cyc, 1)) sa_xwait_bw++;
+      else { tk = cnt < o_xsw ? cnt : o_xsw; if (tk > INGNI) tk = INGNI; if (tk > x.words - x.moved) tk = x.words - x.moved;
+        SO& o = sob[x.sob];
+        for (int i = 0; i < tk; i++) { Word wd = getw(t->sa_xo_data, i * WBITS, L0WB);
+          for (int m = 0; m < L0WB; m++) { auto it = l1exp.find((int)(o.addr + (long long)o.got * L0WB + m)); if (it != l1exp.end() && it->second != wd.b[m]) xs_mis++; }
+          o.data.push_back(wd); o.got++; xs_rwords++; }
+        x.moved += tk; if (x.moved >= x.words) { sa_xout.pop_front(); sr_str++; } } }
+    S(t->sa_xo_take, 0, IGW, tk); t->eval(); }
+  if (!sa_xin.empty()) { XE& x = sa_xin.front();
+    if (cyc + 1 < x.t_ready) sa_xwait_lat++; else if (!dir_ok(cyc + 1, 0)) sa_xwait_bw++;
+    else { int rem = x.words - x.moved, w = o_xsw < DONO ? o_xsw : DONO; nx.sa_xi_count = rem < w ? rem : w; nx.sa_xi_base = sob[x.sob].off + x.moved; } }
+  // ---- the live working set (as the ideal agent's)
+  { ll live = 0;
+    for (auto& o : sob) { if (o.kind == 0) { if (o.acc >= 0 && (o.dma < 0 || dcur <= o.dma)) live += o.words; } else if (o.eg >= 0 && eob[o.eg].acc >= 0 && o.done < 0) live += o.words; }
+    if (live > xs_live_max) xs_live_max = live; xs_live_sum += live; xs_live_cyc++; }
+  // ---- the next operation the software gives
+  if (held) { nx.sa_valid = true; nx.sa_kind = cur.sa_kind; nx.sa_addr = cur.sa_addr; nx.sa_words = cur.sa_words; nx.sa_tok = cur.sa_tok; nx.sa_tag = cur.sa_tag; nx.sa_lo = cur.sa_lo; nx.sa_hi = cur.sa_hi; nx.sa_wr = cur.sa_wr; nx.sa_rdm = cur.sa_rdm;
+    nx.sa_type = cur.sa_type; nx.sa_idx = cur.sa_idx; return; }
+  auto give = [&](int kind, int type, int idx, long long addr, int words, int tok_, int lo, int hi, int wr, int rdm) {
+    int tg = sa_next_tag; while (sa_tags.count(tg)) tg = (tg % 255) + 1; sa_next_tag = (tg % 255) + 1;
+    sa_tags[tg] = {type, idx}; sa_t0[tg] = cyc + 1;
+    nx.sa_valid = true; nx.sa_kind = kind; nx.sa_type = type; nx.sa_idx = idx; nx.sa_addr = addr; nx.sa_words = words; nx.sa_tok = tok_; nx.sa_tag = tg; nx.sa_lo = lo; nx.sa_hi = hi; nx.sa_wr = wr; nx.sa_rdm = rdm; };
+  if (sa_cfg == 0) { give(7, 3, 0, 0, 0, 0, o_s_wlo, o_s_whi, 1, 0); sa_cfg = -1; return; }      // first of all: the configuration of port 1 (its window, the managing right)
+  if (sa_cfg != 2 || !G(t->l1_open, 1, 1)) return;
+  // control operations first (a release frees an entry, a seal lets a reader start, an acquisition), never a second one for a region whose operation is not answered
+  for (int pass = 0; pass < 3; pass++) for (size_t g = 0; g < rgs.size(); g++) { RG& r = rgs[g]; if (r.busy) continue;
+    if (pass == 0 && r.st == 2 && rg_readers_done(r)) { if (r.rel_want < 0) r.rel_want = cyc; r.busy = true; give(4, 2, (int)(g << 2) | 2, 0, 0, tok((int)g), 0, 0, 0, 0); return; }
+    if (pass == 1 && r.st == 1 && r.writer != 0 && rg_written(r)) { r.busy = true; give(3, 2, (int)(g << 2) | 1, 0, 0, tok((int)g), 0, 0, 0, 0); return; }
+    if (pass == 2 && r.st == 0 && (r.after < 0 || rgs[r.after].st == 3)) { if (r.want < 0) r.want = cyc; r.busy = true; give(2, 2, (int)(g << 2) | 0, 0, 0, r.entry, r.lo, r.hi, r.writer, r.rdm); return; } }
+  bool cw = false, cr_ = false;
+  if (sw_sub < (int)sw_list.size()) { SO& o = sob[sw_list[sw_sub]]; if (sys_ready(o)) { if (own_st(o.rg, 1)) cw = true; else own_w_refill++; } else if (!o.adma.empty() || !o.aops.empty()) xs_full_wait++; }
+  if (sr_sub < (int)sr_list.size()) { SO& o = sob[sr_list[sr_sub]]; if (sys_ready(o)) { if (own_st(o.rg, 2)) cr_ = true; else own_w_drain++; } }
+  if (cw && (!cr_ || !sa_pref)) { SO& o = sob[sw_list[sw_sub]]; give(0, 0, sw_list[sw_sub], o.addr, o.words, tok(o.rg), 0, 0, 0, 0); sa_pref = true; }
+  else if (cr_) { SO& o = sob[sr_list[sr_sub]]; give(1, 1, sr_list[sr_sub], o.addr, o.words, tok(o.rg), 0, 0, 0, 0); sa_pref = false; }
+}
+
 void Bench::own_step() {
   nx.rc_valid = false;
   if (!own_on) return;
@@ -743,18 +848,7 @@ void Bench::own_step() {
   if (G(t->xs_rc_rvalid, 0, 1)) {
     if (rc_fl.empty()) { err("cycle %d: an answer on the control channel that no operation expects", cyc); return; }
     int op_ = rc_fl.front().first; RG& r = rgs[rc_fl.front().second]; rc_fl.pop_front(); r.busy = false;
-    int code = (int)G(t->xs_rc_code, 0, 4); bool e = G(t->xs_rc_err, 0, 1);
-    own_ops++;
-    struct { int rc_op; } cur_ = {op_}; auto& cur = cur_;      // (the answered operation; the names below are those of the combinational case)
-    if (cur.rc_op == 0) {
-      if (!e) { r.st = 1; r.gen = (int)G(t->xs_rc_gout, 0, L1OWNGW); r.acq = cyc; own_acq_lat += cyc - r.want; }
-      else if (code == 12 || code == 14) own_acq_retry++;
-      else err("cycle %d: ACQUIRE of entry %d [%d, %d) refused with code %d", cyc, r.entry, r.lo, r.hi, code);
-    } else if (cur.rc_op == 1) {
-      if (!e) { r.st = 2; r.sealed = cyc; } else if (code == 13) own_seal_retry++; else err("cycle %d: SEAL of entry %d refused with code %d", cyc, r.entry, code);
-    } else if (cur.rc_op == 2) {
-      if (!e) { r.st = 3; r.rel = cyc; own_rel_lat += cyc - r.rel_want; } else err("cycle %d: RELEASE of entry %d refused with code %d", cyc, r.entry, code);
-    }
+    own_answer(op_, r, G(t->xs_rc_err, 0, 1), (int)G(t->xs_rc_code, 0, 4), (int)G(t->xs_rc_gout, 0, L1OWNGW));
   }
   if (held) { nx.rc_valid = true; nx.rc_op = cur.rc_op; nx.rc_ent = cur.rc_ent; nx.rc_lo = cur.rc_lo; nx.rc_hi = cur.rc_hi; nx.rc_wr = cur.rc_wr; nx.rc_rdm = cur.rc_rdm; nx.rc_gen = cur.rc_gen; nx.rc_rg = cur.rc_rg; own_ctl_wait++; return; }
   if (!G(t->l1_open, 1, 1)) return;
@@ -791,6 +885,11 @@ void Bench::bd_finish() {
       int nd = 0; for (auto& o : sob) nd += (o.done >= 0);
       std::printf("L1S xs_operations %zu\nL1S xs_operations_done %d\nL1S xs_words_written %lld\nL1S xs_words_read %lld\nL1S xs_live_words_max %lld\nL1S xs_live_words_mean_x1000 %lld\nL1S xs_drain_bytes_wrong %lld\n", sob.size(), nd, xs_wwords, xs_rwords,
                   xs_live_max, xs_live_cyc ? xs_live_sum * 1000 / xs_live_cyc : 0, xs_mis);
+      if (agent_on) {
+        std::printf("L1S sa_refills %lld\nL1S sa_drains %lld\nL1S sa_control_operations %lld\nL1S sa_refill_latency_cycles %lld\nL1S sa_drain_latency_cycles %lld\nL1S sa_control_latency_cycles %lld\n", sa_ops[0], sa_ops[1], sa_ops[2], sa_lat[0], sa_lat[1], sa_lat[2]);
+        std::printf("L1S sa_refill_latency_max %lld\nL1S sa_drain_latency_max %lld\nL1S sa_control_latency_max %lld\nL1S sa_external_requests %lld\nL1S sa_wait_credit_cycles %lld\nL1S sa_wait_response_place_cycles %lld\n", sa_latmax[0], sa_latmax[1], sa_latmax[2], sa_xreq, sa_wcred, sa_wresp);
+        std::printf("L1S sa_operation_queue_full_cycles %lld\nL1S sa_external_wait_latency_cycles %lld\nL1S sa_external_wait_link_cycles %lld\nL1S sa_denied %lld\n", sa_qwait, sa_xwait_lat, sa_xwait_bw, sa_denied);
+      }
       if (own_on) {
         int nrel = 0; for (auto& r : rgs) nrel += (r.st == 3);
         std::printf("L1S own_regions %zu\nL1S own_regions_released %d\nL1S own_control_operations %lld\nL1S own_acquire_retries %lld\nL1S own_seal_retries %lld\nL1S own_control_wait_cycles %lld\n", rgs.size(), nrel, own_ops, own_acq_retry, own_seal_retry, own_ctl_wait);
@@ -1300,7 +1399,7 @@ void Bench::step() {
   // ---------------- 4. the sequencer drives the next cycle
   nx = cur;
   bd_drive();
-  sys_step();
+  if (agent_on) sa_step(); else sys_step();
   nx.d_valid = 0; nx.wd_valid = 0; rq_kind[0] = rq_kind[1] = 0; rq_bytes[0] = rq_bytes[1] = 0; cyc_phys = 0;
   for (int h = 0; h < 2; h++) for (int c = 0; c < 2; c++) { grA[h][c] = false; grB[h][c] = false; }
   for (int q = 0; q < 2; q++) {
@@ -1548,7 +1647,8 @@ void Bench::load(const Json& w, const Opts& o) {
     {"L0RX", L0RX}, {"L0RPOL", L0RPOL}, {"DMAO", DMAO}, {"DOISS", DOISS}, {"DONL", DONL}, {"DORW", DORW}, {"DOEGQ", DOEGQ}, {"DONO", DONO}, {"DMADQ", DMADQ}, {"DODQ", DODQ}, {"DOCQ", DOCQ},
     {"L1", L1}, {"L1NB", L1NB}, {"L1DEPTH", L1DEPTH}, {"L1MASKG", L1MASKG}, {"L1TP", L1TP}, {"L1RLAT", L1RLAT}, {"L1NP", L1NP}, {"L1NLR", L1NLR}, {"L1NLW", L1NLW}, {"L1RQ", L1RQ}, {"L1WQ", L1WQ}, {"L1RB", L1RB}, {"L1WF", L1WF},
     {"L1POL", L1POL}, {"L1BND", L1BND}, {"L1CV", L1CV}, {"L1ORG", L1ORG}, {"DMAC", DMAC}, {"DIDQ", DIDQ}, {"DIOQ", DIOQ},
-    {"L1CFGV", L1CFGV}, {"L1OWN", L1OWN}, {"L1OWNR", L1OWNR}, {"L1OWNGW", L1OWNGW}, {"DOBYP", DOBYP}, {"L1OWNPR", L1OWNPR}, {"L1OWNRC", L1OWNRC}};      // PE-1.5d: optional; a workload that does not name them wants the defaults
+    {"L1CFGV", L1CFGV}, {"L1OWN", L1OWN}, {"L1OWNR", L1OWNR}, {"L1OWNGW", L1OWNGW}, {"DOBYP", DOBYP}, {"L1OWNPR", L1OWNPR}, {"L1OWNRC", L1OWNRC},
+    {"SYSA", SYSA}, {"SAOPQ", SAOPQ}, {"SARSQ", SARSQ}, {"SAFW", SAFW}, {"SAFR", SAFR}, {"SACR", SACR}, {"SACRM", SACRM}, {"L1URG", L1URG}};      // PE-1.5d: optional; a workload that does not name them wants the defaults
   for (auto& c : chk) if (hw.has(c.first) && hw.at(c.first).i() != c.second) { std::printf("ERROR: workload wants %s = %lld, this executable was built with %d (config %s)\n", c.first, hw.at(c.first).i(), c.second, P::CONFIG_NAME); fatal("hardware mismatch"); }
   for (auto& kv : hw.obj) { bool known = false; for (auto& c : chk) known |= (kv.first == c.first); if (!known) { std::printf("ERROR: workload hardware parameter %s is not known to the harness\n", kv.first.c_str()); fatal("hardware mismatch"); } }
   static const char* refused[] = {"srcmb", "srclat", "srcp", "ldskip", "uncon", "sinkmode", "sinkn", "sinkp", "rst"};
@@ -1794,6 +1894,9 @@ int main(int argc, char** argv) {
     }
     b.sys_on = (L1 != 0 && L1NP > 1 && DMAC != 0 && o.get("l1cap", 0) != 0 && !b.sob.empty());
     b.own_on = b.sys_on && L1OWN != 0 && !b.rgs.empty();
+    b.o_s_wlo = o.get("l1swlo", 0); b.o_s_whi = o.get("l1swhi", (int)((ll)L1NB * L1DEPTH));
+    b.agent_on = b.own_on && SYSA != 0; b.o_xlat = o.get("xlat", 0); b.o_xshared = o.get("xshared", 0);
+    if (SYSA != 0 && !b.agent_on) { std::printf("ERROR: SYSA = 1 needs a workload with regions and the capacity agent (l1cap)\n"); return 2; }
     if (L1OWN != 0 && b.sys_on && b.rgs.empty()) { std::printf("ERROR: L1OWN = 1 needs a workload with regions (l1_regions)\n"); return 2; }
     b.o_xsw = o.get("xsw", 4); b.o_xson = o.get("xson", 0); b.o_xsper = o.get("xsper", 0); b.o_xswmax = o.get("xswmax", 2); b.o_xsrmax = o.get("xsrmax", 2);
     if (b.sys_on && o.get("l1s", 0)) { std::printf("ERROR: l1cap and l1s both use L1 port 1\n"); return 2; }

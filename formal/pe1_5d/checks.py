@@ -202,3 +202,30 @@ for mt, (mp, mw) in MODES.items():
         f = dict(dict(NP=2, R=2, GW=2), **par)
         C(f"reg_table_{mt}_{tag}", "FR1-FR11", "reg", "own_ind", OWN, dict(par, **mp), 12, 1, REF.format(m=mw, r=f["R"], p=f["NP"], g=f["GW"]), rtl_defines=["FORMAL_OWN"], cover=26)
 C("reg_table_pr_rc_l1_reset", "FR2,FR6", "reg", "own_ind", OWN, dict(PR=1, RC=1, RESETS=1), 12, 1, REF.format(m="both registered and the L1's reset in any cycle (verdicts, the waiting operation and the answer are cleared)", r=2, p=2, g=2), rtl_defines=["FORMAL_OWN"], cover=26)
+C("reg_guard_b_late_answer", "FR9", "reg", "guard_b_ind", [H("guard_b_ind.sv"), OGB], dict(RCM=1), 10, 1, "INDUCTIVE. rtl/dma/l0_dma_out_guard_b.v with the seal's answer in ANY later cycle or never (free): Q1 to Q5 of stage d, and one seal per "
+  "descriptor while its answer is awaited. (The guard waits for `rc_rvalid`; with registered control operations it comes two cycles after the acceptance, clause RC-5)", rtl_defines=["FORMAL_OGB"], cover=16)
+C("reg_own_path_pr_rc", "FR12", "reg", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(PRM=1, RCM=1), 16, 0, PATHO + "BOTH INTERFACES REGISTERED (PE-1.5d.1): the write request of a descriptor is accepted only on a valid "
+  "verdict; the seal by completion is answered two cycles later", probes=path_probes(), cover=24)
+C("reg_own_path_pr_rc_resets", "FR12,FR2", "reg", "own_path_fv", [H("own_path_fv.sv")] + DMAOB + L1 + FRONT, dict(PRM=1, RCM=1, RESETS=1), 14, 0, PATHO + "Both interfaces registered, with resets of the PE side and of the L1 in any cycle",
+  probes=path_probes(), cover=24)
+for tag, par in (("1r1w", dict()), ("l1_reset", dict(RESETS=1))):
+    C(f"reg_own_l1_pr_rc_{tag}_bound_12", "FR12", "reg", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, PRM=1, RCM=1), 12, 0, OWNL1 + "BOTH INTERFACES REGISTERED, bound 12. " + tag, probes=[("p_lqa", "u_l1.lq_addr")], cover=16)
+RT = "reg_table_pr_rc_r2_p2"
+seeded("reg_verdict_not_invalidated", RT, "l1_own.v", "      if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end", "      if (pw_v[p] && w_same[p]) begin end",
+       "time of check to time of use: a write verdict survives a change of its entry (a check that succeeded, then RELEASE, a manager flush, reuse or a generation change before admission)", row="FR1-FR4")
+seeded("reg_verdict_loaded_valid_in_the_cycle_of_a_change", RT, "l1_own.v", "        pr_v[p] <= !({1'b0, rd_ent[p*RW +: RW]} < R && chg[rd_ent[p*RW +: RW]]); end", "        pr_v[p] <= 1'b1; end",
+       "a read verdict computed in the cycle in which its entry changes is kept as valid", row="FR1")
+seeded("reg_fields_not_compared", RT, "l1_own.v", "assign wr_vld[gp] = pw_v[gp] && w_same[gp];", "assign wr_vld[gp] = pw_v[gp];",
+       "the presented fields are not compared with the verdict's: a client that changes its request is accepted on the other request's verdict", row="FR11")
+seeded("reg_overlap_change_not_seen", RT, "l1_own.v", "|| (c_do && c_op != OP_QRY && c_x == cn) ||", "|| (c_do && c_op == OP_REL && c_x == cn) ||",
+       "only a RELEASE invalidates verdicts: an ACQUIRE or a SEAL of the entry leaves a stale verdict (region reuse while a request is pending)", row="FR3")
+seeded("reg_seal_hold_removed", RT, "l1_own.v", "assign wr_hold[gp] = (RC != 0) && x_v && (c_op == OP_SEAL) && (wr_ent[gp*RW +: RW] == c_e);", "assign wr_hold[gp] = 1'b0;",
+       "SEAL pending while new writes arrive: no write is held, the SEAL succeeds beside an accepted write of its region (the long path removed without its safety)", row="FR7")
+seeded("reg_answer_to_the_wrong_port", RT, "l1_own.v", "    if (RC != 0 && x_v) begin rs_v[x_p] <= 1'b1;", "    if (RC != 0 && x_v) begin rs_v[gq] <= 1'b1;",
+       "the answer of a control operation goes to the port that is granted NOW, not to the one that issued it", row="FR9")
+seeded("reg_cancelled_operation_takes_effect", RT, "l1_own.v", "wire x_v = (RC != 0) ? (lz_v && p_open[lz_p]) : gv;", "wire x_v = (RC != 0) ? lz_v : gv;",
+       "an operation whose port closed before its linearization still takes effect (RC-3)", row="FR6,FR8", expect="FAIL")
+seeded("reg_operation_linearized_twice", RT, "l1_own.v", "    lz_v <= (RC != 0) && gv;", "    lz_v <= (RC != 0) && (gv || lz_v && c_op == OP_QRY);",
+       "a waiting operation stays for a second cycle: linearized and answered twice (RC-7)", row="FR6")
+seeded("reg_guard_b_second_seal_while_waiting", "reg_guard_b_late_answer", "l0_dma_out_guard_b.v", "  assign rc_valid = need && !sw && link_up && !lkab;", "  assign rc_valid = need && link_up && !lkab;",
+       "the guard asks for the seal again in every cycle in which its answer has not come", row="FR9")

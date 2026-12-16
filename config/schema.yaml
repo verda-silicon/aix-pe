@@ -84,6 +84,14 @@ rtl_pe1_5d:
   L1OWNGW:  {type: int, min: 1, max: 8, default: 4, doc: "generation width of a token; 4 is the working value of stage d, not a decision"}
   L1OWNPR:  {type: int, choices: [0, 1], default: 0, doc: "PE-1.5d.1: 1 registered permission check (docs/60 clauses RP-1 to RP-5); needs L1OWN = 1"}
   L1OWNRC:  {type: int, choices: [0, 1], default: 0, doc: "PE-1.5d.1: 1 registered control operations (docs/60 clauses RC-1 to RC-7); needs L1OWN = 1"}
+  SYSA:     {type: int, choices: [0, 1], default: 0, doc: "PE-1.5 stage e: 1 the system-side agent rtl/sys/sys_agent.v on L1 port 1 (a stand-in; needs L1NP = 2, L1OWN = 1)"}
+  SAOPQ:    {type: int, min: 1, max: 64, default: 4, doc: "agent: operations queued per class"}
+  SARSQ:    {type: int, min: 2, max: 64, default: 4, doc: "agent: responses queued"}
+  SAFW:     {type: int, min: 1, max: 16, default: 2, doc: "agent: refills in flight"}
+  SAFR:     {type: int, min: 1, max: 16, default: 2, doc: "agent: drains in flight"}
+  SACR:     {type: int, min: 2, max: 32, default: 4, doc: "agent: credits (external requests outstanding)"}
+  SACRM:    {type: int, choices: [0, 1, 2], default: 1, doc: "agent: credit mode: 0 fixed per direction, 1 shared, 2 shared with one reserved per direction"}
+  L1URG:    {type: int, choices: [0, 1, 2, 3], default: 0, doc: "PE-1.5 stage e: urgency hints into the L1 bank arbiter (L1POL = 4): 0 none, 1 retirement-aware, 2 inverted, 3 random"}
   DOBYP:    {type: int, choices: [0, 1], default: 0, doc: "variant B read-out engine: 1 a descriptor authorized while the read stage is free starts in that cycle"}
 architecture:
   target_clock_ghz:        {type: number}

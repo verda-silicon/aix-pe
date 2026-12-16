@@ -1,0 +1,237 @@
+// System-side agent of an L1 port (PE-1.5 stage e, experiment XE5; docs/72 section 1, docs/73). EXPERIMENTAL. A STAND-IN: not a NoC, not a routing fabric,
+// not a command processor, not an HBM or external memory controller. It does not know any plan: it executes the operations it is given and reports each one.
+//
+//   software side   operations (o_*, ready / valid) and responses (r_*, ready / valid, one per accepted operation, with the operation's tag).
+//                     0 REFILL   external source -> L1 range [o_addr, + o_words), token o_tok       1 DRAIN    L1 range -> external sink
+//                     2 ACQUIRE  3 SEAL  4 RELEASE  5 QUERY   (entry and generation in o_tok; range, writer, readers in o_lo, o_hi, o_wr, o_rdm)
+//                     6 FLUSH    flush the L1 port (every operation in flight ends ABORTED)          7 CONFIGURE  window o_lo, o_hi, managing right o_wr[0]
+//                   Three classes, each executed in the order given: refills, drains, control (2 to 7). The classes do not wait for one another:
+//                   what must wait for what is software's (it holds an operation back until its dependencies are answered).
+//                   Response status: 0 OK, 1 ABORTED, 2 REFUSED (a code of docs/39 in r_code), 3 DENIED (ownership, code 8 to 11 in r_code); for a control
+//                   operation r_code, r_state, r_gen are the control channel's answer (status 2 with its code when it was refused).
+//   L1 side         one port of rtl/l1 (docs/39) with tokens and the region control channel (docs/60); the control answer is taken at `rc_rvalid`.
+//   external side   request channel (x_valid / x_ready: direction, words, tag), a data stream in (xi_*, count / take) and a data stream out (xo_*), in request
+//                   order per direction; `x_flush`: the external side drops what it holds for this agent (a flush or an L1 reset).
+//
+//   AUTHORIZATION BEFORE EXTERNAL EFFECT   a data operation first has its L1 request accepted (the authorization of docs/60 clause DA-1); only then is its
+//                   external request issued. An operation the L1 refuses has asked nothing of the external side and holds no credit.
+//   CREDITS         the right to have one external request outstanding: taken when the external request is accepted, returned when the operation's last word
+//                   has moved. CR in all. CRM = 0 FIXED: CR / 2 for refills, the rest for drains. 1 SHARED: one pool. 2 SHARED WITH A RESERVE: one pool, but
+//                   the last free credit is kept for the direction that holds none.
+//   limits          at most FW refills and FR drains in flight (L1 request accepted, response not yet delivered); queues of OPQ operations per class; RSQ responses.
+//   abort           a FLUSH operation, or the L1's reset seen on the port (its flush done without a request of this agent): every operation in flight is
+//                   answered ABORTED (one that had completed: OK), the credits are returned, `x_flush` is raised, and the port's flush handshake is done.
+// Nothing here orders operations by content, predicts, or retries: a DENIED or REFUSED operation is answered and forgotten; retrying is software's (docs/60 RF-2).
+module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, parameter OPQ = 4, parameter RSQ = 4, parameter FW = 2, parameter FR = 2, parameter CR = 4, parameter CRM = 1,
+                   parameter TKW = 7, parameter RW = 3, parameter GW = 4, parameter AW1 = 16, parameter PW = 1, parameter NP = 2, parameter TGW = 8,
+                   parameter IW = $clog2(NI + 1), parameter OW = $clog2(NO + 1), parameter QW = (OPQ > 1) ? $clog2(OPQ) : 1, parameter SW = (RSQ > 1) ? $clog2(RSQ) : 1,
+                   parameter FWW = (FW > 1) ? $clog2(FW) : 1, parameter FRW = (FR > 1) ? $clog2(FR) : 1, parameter CW = $clog2(CR + 1)) (
+  input  wire clk, input wire rst_n,
+  // software
+  input  wire o_valid, output wire o_ready, input wire [2:0] o_kind, input wire [31:0] o_addr, input wire [15:0] o_words, input wire [TKW-1:0] o_tok, input wire [TGW-1:0] o_tag,
+  input  wire [AW1-1:0] o_lo, input wire [AW1-1:0] o_hi, input wire [PW-1:0] o_wr, input wire [NP-1:0] o_rdm,
+  output wire r_valid, input wire r_ready, output wire [TGW-1:0] r_tag, output wire [1:0] r_status, output wire [3:0] r_code, output wire [1:0] r_state, output wire [GW-1:0] r_gen,
+  // the L1 port
+  output wire rq_valid, input wire rq_ready, input wire rq_err, input wire [3:0] rq_code, output wire [31:0] rq_addr, output wire [15:0] rq_words, output wire [TKW-1:0] rq_tok,
+  input  wire [IW-1:0] ig_count, input wire [NI*WB*8-1:0] ig_data, output wire [IW-1:0] ig_take,
+  output wire wq_valid, input wire wq_ready, input wire wq_err, input wire [3:0] wq_code, output wire [31:0] wq_addr, output wire [15:0] wq_words, output wire [TKW-1:0] wq_tok,
+  output wire [7:0] wq_id, output wire [1:0] wq_epoch, input wire [1:0] p_epoch,
+  output wire [OW-1:0] eg_count, output wire [NO*WB*8-1:0] eg_data, input wire [OW-1:0] eg_take, input wire k_valid,
+  output wire rc_valid, input wire rc_ready, input wire rc_rvalid, input wire rc_err, input wire [3:0] rc_code, input wire [1:0] rc_state, input wire [GW-1:0] rc_gout,
+  output wire [1:0] rc_op, output wire [RW-1:0] rc_ent, output wire [AW1-1:0] rc_lo, output wire [AW1-1:0] rc_hi, output wire [PW-1:0] rc_wr, output wire [NP-1:0] rc_rdm, output wire [GW-1:0] rc_gen,
+  output wire cfg_valid, output wire [AW1-1:0] cfg_wlo, output wire [AW1-1:0] cfg_whi, output wire cfg_manage, input wire cfg_ok, input wire cfg_err,
+  output wire fl_req, input wire fl_done, input wire p_open,
+  // external
+  output wire x_valid, input wire x_ready, output wire x_dir, output wire [15:0] x_words, output wire [TGW-1:0] x_tag, output wire x_flush,
+  input  wire [OW-1:0] xi_count, input wire [NO*WB*8-1:0] xi_data, output wire [OW-1:0] xi_take,
+  output wire [IW-1:0] xo_count, output wire [NI*WB*8-1:0] xo_data, input wire [IW-1:0] xo_take,
+  // observation: credits held by refills and by drains; operations in flight; an operation waits for a credit; for a place in the response queue
+  output wire [CW-1:0] o_crw, output wire [CW-1:0] o_crr, output wire [FWW:0] o_fw, output wire [FRW:0] o_fr, output wire o_wcred, output wire o_wresp
+);
+  generate if (OPQ < 1 || RSQ < 2 || FW < 1 || FR < 1 || CR < 2 || CRM > 2 || NP < 1) begin : g_illegal PE_ILLEGAL_PARAMETERS_sys_agent u(); end endgenerate
+  localparam [1:0] ST_OK = 2'd0, ST_AB = 2'd1, ST_REF = 2'd2, ST_DEN = 2'd3;
+  // ---------------------------------------------------------------- the three operation queues
+  localparam OB = 3 + 32 + 16 + TKW + TGW + 2 * AW1 + PW + NP;
+  wire [OB-1:0] o_all = {o_rdm, o_wr, o_hi, o_lo, o_tag, o_tok, o_words, o_addr, o_kind};
+  wire [1:0] o_cls = (o_kind == 3'd0) ? 2'd0 : (o_kind == 3'd1) ? 2'd1 : 2'd2;
+  reg [OB-1:0] q [0:3*OPQ-1]; reg [QW-1:0] qh [0:2]; reg [QW-1:0] qt [0:2]; reg [QW:0] qn [0:2];
+  assign o_ready = rst_n && (qn[o_cls] != OPQ);
+  wire push = o_valid && o_ready;
+  wire [OB-1:0] hw = q[0*OPQ + qh[0]], hr = q[1*OPQ + qh[1]], hc = q[2*OPQ + qh[2]];      // the oldest refill, drain, control operation
+  // fields of an operation record
+  `define K(x) x[2:0]
+  `define A(x) x[34:3]
+  `define N(x) x[50:35]
+  `define T(x) x[51 +: TKW]
+  `define G(x) x[51+TKW +: TGW]
+  `define LO(x) x[51+TKW+TGW +: AW1]
+  `define HI(x) x[51+TKW+TGW+AW1 +: AW1]
+  `define WR(x) x[51+TKW+TGW+2*AW1 +: PW]
+  `define RD(x) x[51+TKW+TGW+2*AW1+PW +: NP]
+  // ---------------------------------------------------------------- operations in flight, per direction: a table in order
+  //   [rs, xr) data done or acknowledged: waiting for the response   [xr .. dt) ...   positions: rs <= ak <= dt <= xr <= tl (refills); rs <= dt <= xr <= tl (drains)
+  reg [TGW-1:0] wt [0:FW-1]; reg [15:0] wn [0:FW-1]; reg [FWW-1:0] w_rs, w_ak, w_dt, w_xr, w_tl; reg [FWW:0] wc_all, wc_ak, wc_dt, wc_xr;      // counts from rs: to tl, to ak, to dt, to xr
+  reg [TGW-1:0] rt [0:FR-1]; reg [15:0] rn [0:FR-1]; reg [FRW-1:0] r_rs, r_dt, r_xr, r_tl; reg [FRW:0] rc_all, rc_dt, rc_xr;
+  reg [15:0] w_rem, r_rem;                              // words of the data-phase head still to move
+  reg [CW-1:0] crw, crr;                                // credits held
+  reg ab;                                               // the abort sweep
+  function [FWW-1:0] nw; input [FWW-1:0] x; begin nw = (x == FW - 1) ? {FWW{1'b0}} : x + 1'b1; end endfunction
+  function [FRW-1:0] nr; input [FRW-1:0] x; begin nr = (x == FR - 1) ? {FRW{1'b0}} : x + 1'b1; end endfunction
+  // refusal of a data operation at its L1 request: answered from a holding place (one per direction)
+  reg hw_v, hr_v; reg [TGW-1:0] hw_t, hr_t; reg [1:0] hw_s, hr_s; reg [3:0] hw_c, hr_c;
+  // ---------------------------------------------------------------- stage A: the L1 request (the authorization)
+  assign wq_valid = rst_n && !ab && p_open && (qn[0] != 0) && (wc_all != FW) && !hw_v;
+  assign wq_addr = `A(hw); assign wq_words = `N(hw); assign wq_tok = `T(hw); assign wq_id = {{(8-TGW){1'b0}}, `G(hw)}; assign wq_epoch = p_epoch;
+  assign rq_valid = rst_n && !ab && p_open && (qn[1] != 0) && (rc_all != FR) && !hr_v;
+  assign rq_addr = `A(hr); assign rq_words = `N(hr); assign rq_tok = `T(hr);
+  wire w_fire = wq_valid && wq_ready, r_fire = rq_valid && rq_ready;
+  wire w_auth = w_fire && !wq_err, r_auth = r_fire && !rq_err;
+  // ---------------------------------------------------------------- stage B: the external request, with a credit
+  wire [CW:0] ctot = {1'b0, crw} + {1'b0, crr};
+  wire w_cok = (CRM == 0) ? (crw < CR / 2) : (CRM == 1) ? (ctot < CR) : ({1'b0, ctot} + 1'b1 + ((crr == 0) ? 1'b1 : 1'b0) <= CR);
+  wire r_cok = (CRM == 0) ? (crr < CR - CR / 2) : (CRM == 1) ? (ctot < CR) : ({1'b0, ctot} + 1'b1 + ((crw == 0) ? 1'b1 : 1'b0) <= CR);
+  wire w_want = (wc_xr != wc_all), r_want = (rc_xr != rc_all);      // an authorized operation without its external request
+  reg xrr;                                              // which direction asked last (the two alternate when both can go)
+  wire w_can = w_want && w_cok, r_can = r_want && r_cok;
+  wire x_sel = (w_can && r_can) ? xrr : r_can;          // 0 refill, 1 drain
+  assign x_valid = rst_n && !ab && (w_can || r_can); assign x_dir = x_sel; assign x_words = x_sel ? rn[r_xr] : wn[w_xr]; assign x_tag = x_sel ? rt[r_xr] : wt[w_xr];
+  wire x_fire = x_valid && x_ready;
+  assign o_wcred = !ab && ((w_want && !w_cok) || (r_want && !r_cok));
+  // ---------------------------------------------------------------- stage C: the data
+  wire w_data = (wc_dt != wc_xr);                       // a refill with its external request granted: its words pass from the external stream to the L1
+  wire [OW-1:0] w_lim = (w_rem < xi_count) ? w_rem[OW-1:0] : xi_count;
+  assign eg_count = (w_data && !ab) ? w_lim : {OW{1'b0}}; assign eg_data = xi_data; assign xi_take = (eg_take < eg_count) ? eg_take : eg_count;
+  wire w_last = w_data && !ab && ({{(16-OW){1'b0}}, xi_take} == w_rem) && (w_rem != 16'd0);
+  wire r_data = (rc_dt != rc_xr);
+  wire [IW-1:0] r_lim = (r_rem < ig_count) ? r_rem[IW-1:0] : ig_count;
+  assign xo_count = (r_data && !ab) ? r_lim : {IW{1'b0}}; assign xo_data = ig_data; assign ig_take = (xo_take < xo_count) ? xo_take : xo_count;
+  wire r_last = r_data && !ab && ({{(16-IW){1'b0}}, ig_take} == r_rem) && (r_rem != 16'd0);
+  // ---------------------------------------------------------------- stage D: acknowledgment (refills), then the responses
+  wire w_ack = k_valid && (wc_ak != wc_dt);             // the L1 acknowledges in order: the oldest refill whose words have all moved (also in the first cycle of an abort, in which the port is still open: that refill is complete)
+  // control
+  reg c_wait, c_fl; wire [2:0] ck = `K(hc);
+  wire c_is_rc = (ck >= 3'd2 && ck <= 3'd5);
+  reg hc_v; reg [TGW-1:0] hc_t; reg [1:0] hc_s, hc_st; reg [3:0] hc_c; reg [GW-1:0] hc_g;
+  assign rc_valid = rst_n && !ab && p_open && (qn[2] != 0) && c_is_rc && !c_wait && !hc_v;
+  assign rc_op = ck[1:0] - 2'd2; assign rc_ent = `T(hc); assign rc_gen = hc[51 + RW +: GW]; assign rc_lo = `LO(hc); assign rc_hi = `HI(hc); assign rc_wr = `WR(hc); assign rc_rdm = `RD(hc);
+  wire c_acc = rc_valid && rc_ready; wire c_ans = rc_rvalid && (c_wait || c_acc);
+  assign cfg_valid = rst_n && !ab && (qn[2] != 0) && (ck == 3'd7) && !hc_v; assign cfg_wlo = `LO(hc); assign cfg_whi = `HI(hc); assign cfg_manage = hc[51+TKW+TGW+2*AW1];
+  wire c_cfg = cfg_valid && (cfg_ok || cfg_err);
+  wire c_flush = (qn[2] != 0) && (ck == 3'd6) && !hc_v && !ab && !c_fl;      // a FLUSH operation at the head: the abort sweep starts
+  // the L1's reset seen on the port: its flush is done although this agent did not ask (docs/39 FL-5)
+  reg fq, opq_; wire l1rst = fl_done && !fq && opq_;
+  assign fl_req = fq; assign x_flush = ab;
+  wire c_abt = (l1rst && !ab) && (c_wait || (c_acc && !c_ans));
+  wire sweep_done = ab && (wc_all == 0) && (rc_all == 0) && !hw_v && !hr_v && fl_done;
+  // ---------------------------------------------------------------- the response queue; one response enters per cycle
+  reg [TGW+2+4+2+GW-1:0] rs [0:RSQ-1]; reg [SW-1:0] rsh, rst_; reg [SW:0] rsn;
+  wire rs_room = (rsn != RSQ);
+  wire w_done_head = (wc_all != 0) && (ab || wc_ak != 0);            // the oldest refill in flight can be answered: acknowledged, or aborted
+  wire r_done_head = (rc_all != 0) && (ab || rc_dt != 0);
+  // priority: control answer, refusals, refill, drain
+  wire s_c = hc_v, s_hw = !s_c && hw_v, s_hr = !s_c && !s_hw && hr_v, s_w = !s_c && !s_hw && !s_hr && w_done_head, s_r = !s_c && !s_hw && !s_hr && !s_w && r_done_head;
+  wire s_any = rs_room && (s_c || s_hw || s_hr || s_w || s_r);
+  wire [1:0] w_st = (wc_ak != 0 || w_ack) ? ST_OK : ST_AB,      // (an acknowledgment of this very cycle counts)
+             r_st = (rc_dt != 0) ? ST_OK : ST_AB;
+  wire [TGW+2+4+2+GW-1:0] s_rec = s_c ? {hc_g, hc_st, hc_c, hc_s, hc_t} : s_hw ? {{GW{1'b0}}, 2'd0, hw_c, hw_s, hw_t} : s_hr ? {{GW{1'b0}}, 2'd0, hr_c, hr_s, hr_t} :
+                                  s_w ? {{GW{1'b0}}, 2'd0, 4'd0, w_st, wt[w_rs]} : {{GW{1'b0}}, 2'd0, 4'd0, r_st, rt[r_rs]};
+  assign r_valid = rst_n && (rsn != 0); assign {r_gen, r_state, r_code, r_status, r_tag} = rs[rsh];
+  wire r_pop = r_valid && r_ready;
+  assign o_wresp = !rs_room && (s_c || hw_v || hr_v || w_done_head || r_done_head);
+  assign o_crw = crw; assign o_crr = crr; assign o_fw = wc_all; assign o_fr = rc_all;
+  wire w_resp = s_any && s_w, r_resp = s_any && s_r;
+  integer i;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin
+    for (i = 0; i < 3; i = i + 1) begin qh[i] <= {QW{1'b0}}; qt[i] <= {QW{1'b0}}; qn[i] <= {(QW+1){1'b0}}; end
+    w_rs <= 0; w_ak <= 0; w_dt <= 0; w_xr <= 0; w_tl <= 0; wc_all <= 0; wc_ak <= 0; wc_dt <= 0; wc_xr <= 0; r_rs <= 0; r_dt <= 0; r_xr <= 0; r_tl <= 0; rc_all <= 0; rc_dt <= 0; rc_xr <= 0;
+    w_rem <= 16'd0; r_rem <= 16'd0; crw <= {CW{1'b0}}; crr <= {CW{1'b0}}; ab <= 1'b0; hw_v <= 1'b0; hr_v <= 1'b0; hc_v <= 1'b0; c_wait <= 1'b0; c_fl <= 1'b0; xrr <= 1'b0; fq <= 1'b0; opq_ <= 1'b0;
+    rsh <= {SW{1'b0}}; rst_ <= {SW{1'b0}}; rsn <= {(SW+1){1'b0}};
+  end else begin
+    opq_ <= p_open;
+    // the operation queues
+    if (push) begin q[o_cls*OPQ + qt[o_cls]] <= o_all; qt[o_cls] <= (qt[o_cls] == OPQ - 1) ? {QW{1'b0}} : qt[o_cls] + 1'b1; end
+    begin : pops
+      reg [2:0] pp; pp = {(c_ans || c_cfg || (c_fl && sweep_done) || c_abt), r_fire, w_fire};
+      for (i = 0; i < 3; i = i + 1) begin
+        if (pp[i]) qh[i] <= (qh[i] == OPQ - 1) ? {QW{1'b0}} : qh[i] + 1'b1;
+        qn[i] <= qn[i] + ((push && o_cls == i) ? 1'b1 : 1'b0) - (pp[i] ? 1'b1 : 1'b0);
+      end
+    end
+    // stage A
+    if (w_fire && wq_err) begin hw_v <= 1'b1; hw_t <= `G(hw); hw_s <= wq_code[3] ? ST_DEN : ST_REF; hw_c <= wq_code; end
+    if (r_fire && rq_err) begin hr_v <= 1'b1; hr_t <= `G(hr); hr_s <= rq_code[3] ? ST_DEN : ST_REF; hr_c <= rq_code; end
+    if (w_auth) begin wt[w_tl] <= `G(hw); wn[w_tl] <= `N(hw); w_tl <= nw(w_tl); end
+    if (r_auth) begin rt[r_tl] <= `G(hr); rn[r_tl] <= `N(hr); r_tl <= nr(r_tl); end
+    // stage B
+    if (x_fire) begin
+      xrr <= !x_sel;
+      if (!x_sel) begin if (wc_dt == wc_xr) w_rem <= wn[w_xr]; w_xr <= nw(w_xr); end      // it becomes the data-phase head at once if none is
+      else begin if (rc_dt == rc_xr) r_rem <= rn[r_xr]; r_xr <= nr(r_xr); end
+    end
+    // stage C
+    if (w_data && !ab) begin
+      if (w_last) begin w_dt <= nw(w_dt); if (wc_dt + 1'b1 != wc_xr + ((x_fire && !x_sel) ? 1'b1 : 1'b0)) w_rem <= wn[nw(w_dt)]; else w_rem <= 16'd0; end
+      else w_rem <= w_rem - {{(16-OW){1'b0}}, xi_take};
+    end
+    if (r_data && !ab) begin
+      if (r_last) begin r_dt <= nr(r_dt); if (rc_dt + 1'b1 != rc_xr + ((x_fire && x_sel) ? 1'b1 : 1'b0)) r_rem <= rn[nr(r_dt)]; else r_rem <= 16'd0; end
+      else r_rem <= r_rem - {{(16-IW){1'b0}}, ig_take};
+    end
+    // a refill whose external request is granted in the cycle its predecessor's last word moves, or when no refill is in its data phase: its length is loaded above;
+    // the case "granted now, and the head finishes now" loads it here
+    if (x_fire && !x_sel && w_last && wc_dt + 1'b1 == wc_xr) w_rem <= wn[w_xr];
+    if (x_fire && x_sel && r_last && rc_dt + 1'b1 == rc_xr) r_rem <= rn[r_xr];
+    if (w_ack) w_ak <= nw(w_ak);
+    // the counts (positions from the oldest in flight)
+    wc_all <= wc_all + (w_auth ? 1'b1 : 1'b0) - (w_resp ? 1'b1 : 1'b0);
+    wc_xr <= wc_xr + ((x_fire && !x_sel) ? 1'b1 : 1'b0) - ((w_resp && wc_xr != 0) ? 1'b1 : 1'b0);
+    wc_dt <= wc_dt + (w_last ? 1'b1 : 1'b0) - ((w_resp && wc_dt != 0) ? 1'b1 : 1'b0);
+    wc_ak <= wc_ak + (w_ack ? 1'b1 : 1'b0) - ((w_resp && (wc_ak != 0 || w_ack)) ? 1'b1 : 1'b0);
+    rc_all <= rc_all + (r_auth ? 1'b1 : 1'b0) - (r_resp ? 1'b1 : 1'b0);
+    rc_xr <= rc_xr + ((x_fire && x_sel) ? 1'b1 : 1'b0) - ((r_resp && rc_xr != 0) ? 1'b1 : 1'b0);
+    rc_dt <= rc_dt + (r_last ? 1'b1 : 1'b0) - ((r_resp && rc_dt != 0) ? 1'b1 : 1'b0);
+    if (w_resp) w_rs <= nw(w_rs);
+    if (r_resp) r_rs <= nr(r_rs);
+    // credits: taken at the external request, returned with the last word
+    crw <= crw + ((x_fire && !x_sel) ? 1'b1 : 1'b0) - (w_last ? 1'b1 : 1'b0);
+    crr <= crr + ((x_fire && x_sel) ? 1'b1 : 1'b0) - (r_last ? 1'b1 : 1'b0);
+    // control
+    if (c_acc && !c_ans) c_wait <= 1'b1;
+    if (c_ans) begin c_wait <= 1'b0; hc_v <= 1'b1; hc_t <= `G(hc); hc_s <= rc_err ? ST_REF : ST_OK; hc_c <= rc_code; hc_st <= rc_state; hc_g <= rc_gout; end
+    if (c_cfg) begin hc_v <= 1'b1; hc_t <= `G(hc); hc_s <= cfg_err ? ST_REF : ST_OK; hc_c <= cfg_err ? 4'd15 : 4'd0; hc_st <= 2'd0; hc_g <= {GW{1'b0}}; end
+    // the responses
+    if (s_any) begin
+      rs[rst_] <= s_rec; rst_ <= (rst_ == RSQ - 1) ? {SW{1'b0}} : rst_ + 1'b1;
+      if (s_c) hc_v <= 1'b0;
+      if (s_hw) hw_v <= 1'b0;
+      if (s_hr) hr_v <= 1'b0;
+    end
+    if (r_pop) rsh <= (rsh == RSQ - 1) ? {SW{1'b0}} : rsh + 1'b1;
+    rsn <= rsn + (s_any ? 1'b1 : 1'b0) - (r_pop ? 1'b1 : 1'b0);
+    // abort: a FLUSH operation, or the L1's reset
+    if (c_flush || (l1rst && !ab)) begin
+      ab <= 1'b1; fq <= 1'b1; c_fl <= c_flush; c_wait <= 1'b0;
+      // what is in flight ends: nothing more moves; the credits are returned; positions collapse so that only "acknowledged" (OK) and the rest (ABORTED) remain
+      crw <= {CW{1'b0}}; crr <= {CW{1'b0}}; w_rem <= 16'd0; r_rem <= 16'd0;
+      wc_xr <= wc_all + (w_auth ? 1'b1 : 1'b0) - (w_resp ? 1'b1 : 1'b0);
+      // the position pointers of the stages go to the end of the table: what is in it is finished, one way or the other, and the next operation starts behind it
+      w_xr <= w_auth ? nw(w_tl) : w_tl; w_dt <= w_auth ? nw(w_tl) : w_tl; w_ak <= w_auth ? nw(w_tl) : w_tl;
+      rc_xr <= rc_all + (r_auth ? 1'b1 : 1'b0) - (r_resp ? 1'b1 : 1'b0); r_xr <= r_auth ? nr(r_tl) : r_tl; r_dt <= r_auth ? nr(r_tl) : r_tl;
+      // a control operation whose answer is awaited is answered ABORTED (the L1's reset cancelled it; it is not issued again: retrying is software's)
+      if (c_abt) begin hc_v <= 1'b1; hc_t <= `G(hc); hc_s <= ST_AB; hc_c <= 4'd0; hc_st <= 2'd0; hc_g <= {GW{1'b0}}; end
+    end
+    if (sweep_done) begin
+      ab <= 1'b0; fq <= 1'b0; c_fl <= 1'b0;
+      if (c_fl) begin hc_v <= 1'b1; hc_t <= `G(hc); hc_s <= ST_OK; hc_c <= 4'd0; hc_st <= 2'd0; hc_g <= {GW{1'b0}}; end
+    end
+  end
+  `undef K
+  `undef A
+  `undef N
+  `undef T
+  `undef G
+  `undef LO
+  `undef HI
+  `undef WR
+  `undef RD
+endmodule

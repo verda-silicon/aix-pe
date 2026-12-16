@@ -1,0 +1,19 @@
+{
+ "evidence": "RTL-SIMULATED (C++ harness pe_sim): the runs of stage b again with the stage-d RTL and every stage-d parameter at its default (mechanisms off)",
+ "sets": {
+  "DV": {
+   "listed": 600,
+   "run": 594,
+   "identical_records": 600
+  },
+  "H2": {
+   "listed": 600,
+   "run": 586,
+   "identical_records": 600
+  }
+ },
+ "runs_repeated_alone_after_a_harness_failure": [
+  "dv64_01_fresh__k_P0_static_x128"
+ ],
+ "differences": []
+}

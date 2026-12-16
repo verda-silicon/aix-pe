@@ -1,0 +1,670 @@
+{
+ "experiment": "XR4",
+ "stage": "PE-1.5d.1",
+ "listed_in": "docs/70 section 2 (committed before execution)",
+ "runs": 44,
+ "capacity": "512 KiB",
+ "reference": "the rows of results/pe1_5d/perf.csv with mode off and own (XD6), not run again",
+ "list": [
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_i_layered_g8_m8__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_i_layered_g8_m8__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_ii_layered_g36_m4__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_ii_layered_g36_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_ii_layered_g36_m4__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_iii_layered_g72_m4__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_layered_g72_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_iii_layered_g72_m4__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_iii_grouped_g84_m4__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "rv_iii_grouped_g84_m4",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__rv_iii_grouped_g84_m4__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__kx64_stream__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__kx64_stream__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__kx64_stream__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__kx64_stream__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__kx64_stream__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_stream",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__kx64_stream__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__kx64_result_heavy__256steady__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__kx64_result_heavy__256steady__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__kx64_result_heavy__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__own_pr"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__own_rc"
+  },
+  {
+   "part": "A",
+   "base": "kx64_result_heavy",
+   "external": "256, half of every 4,096",
+   "plan": "stream arenas, 6 operand + 2 result",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "A__kx64_result_heavy__256halfofevery4096__8__own_pr_rc"
+  },
+  {
+   "part": "B",
+   "base": "kx64_result_heavy",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "B__kx64_result_heavy__256steady__2__own_pr_rc"
+  },
+  {
+   "part": "B",
+   "base": "rv_i_layered_g8_m8",
+   "external": "256 steady",
+   "plan": "stream arenas, 1 operand + 1 result",
+   "entries": 2,
+   "cfg": {
+    "operand_arenas": 1,
+    "operand_tiles": 1,
+    "result_arenas": 1,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "B__rv_i_layered_g8_m8__256steady__2__own_pr_rc"
+  },
+  {
+   "part": "H",
+   "base": "h264_03_fresh",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "H__h264_03_fresh__256steady__8__own_pr"
+  },
+  {
+   "part": "H",
+   "base": "h264_03_fresh",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "H__h264_03_fresh__256steady__8__own_rc"
+  },
+  {
+   "part": "H",
+   "base": "h264_03_fresh",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "H__h264_03_fresh__256steady__8__own_pr_rc"
+  },
+  {
+   "part": "H",
+   "base": "h264_07_weight",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr",
+   "id": "H__h264_07_weight__256steady__8__own_pr"
+  },
+  {
+   "part": "H",
+   "base": "h264_07_weight",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_rc",
+   "id": "H__h264_07_weight__256steady__8__own_rc"
+  },
+  {
+   "part": "H",
+   "base": "h264_07_weight",
+   "external": "256 steady",
+   "plan": "stream arenas, 6 operand + 2 result (held-out workload, short)",
+   "entries": 8,
+   "cfg": {
+    "operand_arenas": 6,
+    "operand_tiles": 2,
+    "result_arenas": 2,
+    "result_readouts": 4
+   },
+   "mode": "own_pr_rc",
+   "id": "H__h264_07_weight__256steady__8__own_pr_rc"
+  }
+ ]
+}

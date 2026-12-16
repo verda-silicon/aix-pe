@@ -21,11 +21,16 @@ sys.path[:0] = [os.path.dirname(__file__), os.path.join(ROOT, "tools")]
 import aix_arch_synth as S, run as SR  # noqa: E402
 import gen_params as GP  # noqa: E402
 
+# --depth: a second structural proxy. The default flow (abc -g NAND) maps for AREA and its depth moves by 10 to 20 levels when logic that is not on a path changes
+# (docs/71 section 4). `abc -lut 2` maps into 2-input lookup tables with a DEPTH-OPTIMAL mapper: the depth is then in levels of two-input functions and is the
+# shortest the mapper finds for that logic. Neither is timing.
+DEPTH_FLOW = "--depth" in sys.argv
 L1F = ["rtl/l1/l1_front.v", "rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_guard.v"]
 RQ_IN = ("rq_valid", "rq_addr", "rq_words", "rq_last", "rq_tok", "wq_valid", "wq_addr", "wq_words", "wq_last", "wq_tok", "wq_id", "wq_epoch", "rd_ent", "rd_gen", "rd_lo", "rd_hi", "wr_ent", "wr_gen", "wr_lo", "wr_hi")
 RQ_OUT = ("c_rq_valid", "c_wq_valid", "rq_err", "wq_err", "rq_code", "wq_code", "rd_ok", "wr_ok", "rd_code", "wr_code")
+RDY_OUT = ("rq_ready", "wq_ready", "rd_vld", "wr_vld", "wr_hold")      # PE-1.5d.1: the clients' ready as the front gives it
 RC_IN = ("rc_valid", "rc_op", "rc_ent", "rc_lo", "rc_hi", "rc_wr", "rc_rdm", "rc_gen")
-RC_OUT = ("rc_ready", "rc_err", "rc_code", "rc_state", "rc_gout")
+RC_OUT = ("rc_ready", "rc_err", "rc_code", "rc_state", "rc_gout", "rc_rvalid")
 PORT = dict(NP=2, WB=64, AW=15, CAPW=32768, RQ=4, WQ=4, NI=4)
 
 
@@ -53,11 +58,30 @@ def jobs():
     return J
 
 
+def jobs_d1():
+    """PE-1.5d.1, experiment XR3 (docs/70): the registered interfaces against the combinational reference"""
+    J = []; P1 = ["synth/tops/l1_port_own.v"] + L1F
+    M = (("comb", 0, 0), ("pr", 1, 0), ("rc", 0, 1), ("pr_rc", 1, 1))
+    for m, pr, rc in M:
+        J.append(dict(name=f"port_r8_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=1, R=8, GW=4, PR=pr, RC=rc), what=f"acceptance logic of two ports, 8 entries, {m}"))
+        J.append(dict(name=f"table_r8_p2_{m}", group="table", top="l1_own", sources=["rtl/l1/l1_own.v"], params=dict(NP=2, R=8, GW=4, AW=15, CAPW=32768, RQ=6, WQ=4, XW=33, PR=pr, RC=rc), what=f"the region table, 8 entries, 2 ports, {m}"))
+    for m, pr, rc in (M[0], M[3]):
+        for r in (2, 4, 16):
+            J.append(dict(name=f"port_r{r}_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=1, OWN=1, R=r, GW=4, PR=pr, RC=rc), what=f"acceptance logic of two ports, {r} entries, {m}"))
+        for np_ in (1, 4):
+            J.append(dict(name=f"port_r8_p{np_}_{m}", group="port", top="l1_port_own", sources=P1, params=dict(PORT, NP=np_, CFGV=1, OWN=1, R=8, GW=4, PR=pr, RC=rc), what=f"acceptance logic of {np_} port(s), 8 entries, {m}"))
+    J.append(dict(name="port_off", group="port", top="l1_port_own", sources=P1, params=dict(PORT, CFGV=0, OWN=0), what="acceptance logic of two ports, mechanisms off (the guards of the tag)"))
+    c = GP.generics(GP.load(os.path.join(ROOT, "config", "pe14c_candidate.yaml")))
+    J.append(dict(name="guard_b", group="pe", top="l0_dma_out_guard_b", sources=["rtl/dma/l0_dma_out_guard_b.v"], params=dict(NB=c["L0NB"], WB=c["L0WB"], DEPTH=c["L0DEPTH"], AWD=(c["L0NB"] * c["L0DEPTH"] - 1).bit_length(), WAW=15, NT=c["DODQ"] + c["DOCQ"] + 1, RW=3, GW=4), what="read-out guard, variant B (it waits for the answer of its seal in both control modes)"))
+    assert len(J) <= 24
+    return J
+
+
 def one(job, timeout=3000):
     tmp = tempfile.mkdtemp(); t0 = time.time()
     paths = SR._prepared(job, tmp)
     reads = "\n".join(f"read_verilog -sv {q}" for q in paths); js = os.path.join(tmp, "g.json")
-    r = subprocess.run(["yosys", "-p", f"{reads}\nhierarchy -top {job['top']}\nproc\nflatten\nsynth -top {job['top']}\nabc -g NAND\nopt_clean\nltp -noff\nstat\nwrite_json {js}"], capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(["yosys", "-p", f"{reads}\nhierarchy -top {job['top']}\nproc\nflatten\nsynth -top {job['top']}\nabc {'-lut 2' if DEPTH_FLOW else '-g NAND'}\nopt_clean\nltp -noff\nstat\nwrite_json {js}"], capture_output=True, text=True, timeout=timeout)
     if r.returncode:
         return dict(error=[l for l in (r.stdout + r.stderr).splitlines() if "ERROR" in l][-1:])
     import re
@@ -67,7 +91,8 @@ def one(job, timeout=3000):
     GEW = {"$_NAND_": 1.0, "$_NOT_": 0.67, "$_AND_": 1.33, "$_OR_": 1.33, "$_NOR_": 1.0, "$_ANDNOT_": 1.33, "$_ORNOT_": 1.33, "$_XOR_": 2.33, "$_XNOR_": 2.33, "$_MUX_": 2.33}
     comb = sum(GEW.get(k, 1.5) * v for k, v in cells.items() if "DFF" not in k)
     m = re.search(r"Longest topological path in .* \(length=(\d+)\)", r.stdout)
-    out = dict(flip_flops=ff, logic_nand2_equivalents=round(comb), depth_nand2_levels=int(m.group(1)) if m else None)
+    luts = sum(int(x) for x in re.findall(r"^\s+(\d+)\s+\$lut\s*$", tail, re.M))
+    out = dict(flip_flops=ff, logic_nand2_equivalents=round(comb), depth_nand2_levels=int(m.group(1)) if m else None) if not DEPTH_FLOW else dict(flip_flops=ff, two_input_functions=luts, depth_two_input_levels=int(m.group(1)) if m else None)
     # depth per path group, on the mapped netlist (the method of synth/ingress.py)
     mod = json.load(open(js))["modules"][job["top"]]
     drv, sinks, cmb, regq, regd = {}, defaultdict(list), {}, set(), set()
@@ -100,7 +125,7 @@ def one(job, timeout=3000):
     ports = mod["ports"]
     pb = lambda names: {b for n in names if n in ports for b in ports[n]["bits"] if isinstance(b, int)}
     starts = dict(request=pb(RQ_IN), control=pb(RC_IN), registers=regq)
-    ends = dict(request_answer=pb(RQ_OUT), control_answer=pb(RC_OUT), registers=regd)
+    ends = dict(request_answer=pb(RQ_OUT), control_answer=pb(RC_OUT), client_ready=pb(RDY_OUT), registers=regd)
     paths_ = {}
     for sn, sb in starts.items():
         if not sb:
@@ -123,17 +148,19 @@ def one(job, timeout=3000):
 def main():
     a = sys.argv[1:]
     only = a[a.index("--only") + 1] if "--only" in a else None
-    J = [j for j in jobs() if not only or j["name"].startswith(only)]
+    d1 = "--d1" in a      # the refinement's list -> results/pe1_5d1/synthesis.json
+    J = [j for j in (jobs_d1() if d1 else jobs()) if not only or j["name"].startswith(only)]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(one, J))
     rows = [dict(name=j["name"], group=j["group"], top=j["top"], parameters=j["params"], what=j["what"], **r) for j, r in zip(J, res)]
     for r in rows:
-        print(f"{r['name']:18s} ff {r.get('flip_flops')}  logic {r.get('logic_nand2_equivalents')}  depth {r.get('depth_nand2_levels')}  {r.get('depth_by_path') or r.get('error')}")
+        print(f"{r['name']:18s} ff {r.get('flip_flops')}  logic {r.get('logic_nand2_equivalents', r.get('two_input_functions'))}  depth {r.get('depth_nand2_levels', r.get('depth_two_input_levels'))}  {r.get('depth_by_path') or r.get('error')}")
     if not only:
         ver = subprocess.run(["yosys", "-V"], capture_output=True, text=True).stdout.strip()
-        os.makedirs(os.path.join(ROOT, "results", "pe1_5d"), exist_ok=True)
-        json.dump(dict(evidence="SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires", tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", "pe1_5d", "synthesis.json"), "w"), indent=1)
+        assert d1, "results/pe1_5d/synthesis.json is the closed record of stage d (review stop 3): run with --d1"
+        os.makedirs(os.path.join(ROOT, "results", "pe1_5d1"), exist_ok=True)
+        json.dump(dict(evidence=("SYNTHESIZED: depth-optimal mapping into 2-input lookup tables (yosys synth; abc -lut 2): levels of two-input functions; structural, not timing" if DEPTH_FLOW else "SYNTHESIZED: generic NAND2 mapping (yosys synth; abc -g NAND), structural figures, no cell library and no wires"), tool=ver, jobs=len(rows), rows=rows), open(os.path.join(ROOT, "results", "pe1_5d1", "synthesis_depth.json" if DEPTH_FLOW else "synthesis.json"), "w"), indent=1)
     return 0 if all("error" not in r for r in rows) else 1
 
 

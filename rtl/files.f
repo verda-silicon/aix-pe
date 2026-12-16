@@ -33,6 +33,7 @@ rtl/l1/l1_guard.v
 rtl/l1/l1_front.v
 rtl/l1/l1_cfg.v
 rtl/l1/l1_own.v
+rtl/sys/sys_agent.v
 rtl/l1/l1_wr.v
 rtl/l1/l1_xbar.v
 rtl/l1/l1_arb4.v

@@ -62,21 +62,28 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, p
     end
     for (n = 0; n < R; n = n + 1) f_st[n] <= o_state[n*2 +: 2];
   end
+  // the reference as of THIS cycle: with registered control operations the answer of an ACQUIRE comes in the first cycle in which the entry is WRITING (clause RC-5), so
+  // the arguments of an ACQUIRE answered now already describe the entry
+  reg [AW:0] ge_lo [0:R-1]; reg [AW:0] ge_hi [0:R-1]; reg [PW-1:0] ge_wr [0:R-1]; reg [NP-1:0] ge_rd [0:R-1]; integer en_, ep_;
+  always @* for (en_ = 0; en_ < R; en_ = en_ + 1) begin
+    ge_lo[en_] = g_lo[en_]; ge_hi[en_] = g_hi[en_]; ge_wr[en_] = g_wr[en_]; ge_rd[en_] = g_rd[en_];
+    for (ep_ = 0; ep_ < NP; ep_ = ep_ + 1) if (RCM != 0 && a_ok[ep_] && a_e[ep_*RW +: RW] == en_) begin ge_lo[en_] = a_l[ep_*(AW+1) +: AW+1]; ge_hi[en_] = a_h[ep_*(AW+1) +: AW+1]; ge_wr[en_] = a_w[ep_*PW +: PW]; ge_rd[en_] = a_r[ep_*NP +: NP]; end
+  end
   always @* if (rst_n) begin
     for (p = 0; p < NP; p = p + 1) begin
       // B1
       hit_w = 1'b0; for (i = 0; i < NLW; i = i + 1) if (ob_wgrant[p*NLW + i] && ob_waddr[(p*NLW + i)*AW +: AW] == fa) hit_w = 1'b1;
-      ok_w = 1'b0; for (n = 0; n < R; n = n + 1) begin s = o_state[n*2 +: 2]; if ((s == 2'd1 || s == 2'd3) && g_lo[n] <= {1'b0, fa} && {1'b0, fa} < g_hi[n] && g_wr[n] == p) ok_w = 1'b1; end
+      ok_w = 1'b0; for (n = 0; n < R; n = n + 1) begin s = o_state[n*2 +: 2]; if ((s == 2'd1 || s == 2'd3) && ge_lo[n] <= {1'b0, fa} && {1'b0, fa} < ge_hi[n] && ge_wr[n] == p) ok_w = 1'b1; end
       if (hit_w) assert (ok_w);
       // B2
       hit_r = 1'b0; for (i = 0; i < NLR; i = i + 1) if (ob_rgrant[p*NLR + i] && p_lqa[(p*NLR + i)*AW +: AW] == fa) hit_r = 1'b1;
       ok_r = 1'b0; for (n = 0; n < R; n = n + 1) begin s = o_state[n*2 +: 2];
-        if (s != 2'd0 && g_lo[n] <= {1'b0, fa} && {1'b0, fa} < g_hi[n] && ((s == 2'd1) ? (g_wr[n] == p) : (g_rd[n][p] || g_wr[n] == p))) ok_r = 1'b1; end
+        if (s != 2'd0 && ge_lo[n] <= {1'b0, fa} && {1'b0, fa} < ge_hi[n] && ((s == 2'd1) ? (ge_wr[n] == p) : (ge_rd[n][p] || ge_wr[n] == p))) ok_r = 1'b1; end
       if (hit_r) assert (ok_r);
       // B4: an accepted ACQUIRE finds its entry FREE
       if (RCM == 0 && a_ok[p]) assert (o_state[a_e[p*RW +: RW]*2 +: 2] == 2'd0);      // (with registered operations the answer comes a cycle after the entry became WRITING: B3 and the table's T5 say the same)
       cover (hit_w && o_state[1:0] == 2'd1);                                                                         // a word is committed into a WRITING region
-      cover (hit_r && o_state[1:0] == 2'd2 && g_wr[0] != p);                                                         // a reader reads a SEALED region
+      cover (hit_r && o_state[1:0] == 2'd2 && ge_wr[0] != p);                                                         // a reader reads a SEALED region
       cover (hit_r && o_state[1:0] == 2'd1);                                                                         // the writer reads its own WRITING region
       cover (rq_valid[p] && c_rq_ready[p] && a_rq_err[p] && a_rq_code[p*4 +: 4] == 4'd9 && o_state[1:0] == 2'd1);      // a reader's request for a WRITING region is refused STATE
       cover (hit_w && o_state[1:0] == 2'd3);                                                                         // a write commits into a RETIRING region (released, or its manager flushed, with the write outstanding)
@@ -84,8 +91,8 @@ module own_l1_fv #(parameter TP = 1, parameter RLAT = 1, parameter RESETS = 0, p
     end
     // B3
     for (n = 0; n < R; n = n + 1) if (o_state[n*2 +: 2] != 2'd0) begin
-      assert (g_lo[n] < g_hi[n] && {28'd0, g_hi[n]} <= CAPW);
-      for (i = 0; i < R; i = i + 1) if (n < i && o_state[i*2 +: 2] != 2'd0) assert (g_hi[n] <= g_lo[i] || g_hi[i] <= g_lo[n]);
+      assert (ge_lo[n] < ge_hi[n] && {28'd0, ge_hi[n]} <= CAPW);
+      for (i = 0; i < R; i = i + 1) if (n < i && o_state[i*2 +: 2] != 2'd0) assert (ge_hi[n] <= ge_lo[i] || ge_hi[i] <= ge_lo[n]);
     end
     assert (!st_ovf);                                                                                                // B5
     cover (f_pv && f_st[0] == 2'd3 && o_state[1:0] == 2'd0);                                                         // a retirement completes

@@ -1,0 +1,395 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T17:14:24",
+ "ended": "2026-12-15T17:17:47",
+ "group": "own",
+ "whole_group": true,
+ "checks": 8,
+ "as_planned": 8,
+ "rows": [
+  {
+   "name": "own_table_r2_p2",
+   "row": "FD1-FD6,FD9,FD12-FD14,FD19,FD20",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any cycle). REDUCED configuration: 2 entries, 2 ports, generation width 2, 6 words, 2 outstanding requests per port and direction. T1 to T8 of the module's formal block: OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 26.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 20.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.0,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:405.5-405.116": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 24,
+   "cover_seconds": 1.6,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_table_r4_p2",
+   "row": "FD1-FD6,FD9,FD12-FD14,FD19,FD20",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "R": 4,
+    "CAPW": 8
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any cycle). REDUCED configuration: 4 entries, 2 ports, generation width 2, 8 words, 2 outstanding requests per port and direction. T1 to T8 of the module's formal block: OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 138.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 129.2,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 3.1,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:405.5-405.116": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 24,
+   "cover_seconds": 2.8,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_table_r2_p1",
+   "row": "FD1-FD6,FD9,FD12-FD14,FD19,FD20",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any cycle). REDUCED configuration: 2 entries, 1 ports, generation width 2, 6 words, 2 outstanding requests per port and direction. T1 to T8 of the module's formal block: OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 11.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 6.6,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.4,
+   "cover_steps": {
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 24,
+   "cover_seconds": 2.7,
+   "covers_reached": 11,
+   "covers_total": 12,
+   "covers_unreached": [
+    "l1_own.v:405.5-405.116"
+   ]
+  },
+  {
+   "name": "own_table_r2_p3_gw1",
+   "row": "FD1-FD6,FD9,FD12-FD14,FD19,FD20",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "NP": 3,
+    "GW": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any cycle). REDUCED configuration: 2 entries, 3 ports, generation width 1, 6 words, 2 outstanding requests per port and direction. T1 to T8 of the module's formal block: OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 48.0,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 35.5,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 7.8,
+   "cover_steps": {
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:405.5-405.116": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 7
+   },
+   "cover_depth": 24,
+   "cover_seconds": 3.3,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_table_r3_p2_q3",
+   "row": "FD1-FD6,FD9,FD12-FD14,FD19,FD20",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "R": 3,
+    "RQ": 3,
+    "WQ": 3,
+    "CAPW": 7
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, EVERY input free (requests with any token, address and length on every port; any control operation; openings, flushes and ends in any cycle). REDUCED configuration: 3 entries, 2 ports, generation width 2, 7 words, 3 outstanding requests per port and direction. T1 to T8 of the module's formal block: OI-1 disjoint ranges; OI-7 exact counts; OI-6 FREE means nothing outstanding; OI-5 SEALED means no write outstanding; OI-2, OI-3, OI-4 the permissions; CT-2, CT-3, CT-6 one control operation per cycle, ACQUIRE disjoint, no SEAL beside an accepted write; CT-7, AQ-4, AQ-5, AQ-8 the transitions and the generation; a watched request keeps its entry, generation and range until it ends (FD4, FD14); a watched token is refused within 2^GW - 1 frees (FD5)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 176.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 155.1,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 18.3,
+   "cover_steps": {
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:405.5-405.116": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 24,
+   "cover_seconds": 1.8,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_table_l1_reset",
+   "row": "FD6",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. The same with the L1's reset in any cycle: every entry FREE, every generation zero, every count and watched request cleared (RS-4, RS-7); the token holder discards its token at the reset (TK-2, ASSUMED of the holder)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 56.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 50.9,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 1.0,
+   "cover_steps": {
+    "l1_own.v:399.5-399.91": 2,
+    "l1_own.v:400.18-400.89": 2,
+    "l1_own.v:402.5-402.53": 2,
+    "l1_own.v:401.5-401.73": 3,
+    "l1_own.v:403.5-403.73": 3,
+    "l1_own.v:398.5-398.36": 3,
+    "l1_own.v:397.5-397.36": 3,
+    "l1_own.v:404.5-404.86": 3,
+    "l1_own.v:405.5-405.116": 3,
+    "l1_own.v:395.5-395.58": 4,
+    "l1_own.v:406.5-406.48": 5,
+    "l1_own.v:396.5-396.110": 13
+   },
+   "cover_depth": 24,
+   "cover_seconds": 1.7,
+   "covers_reached": 12,
+   "covers_total": 12,
+   "covers_unreached": []
+  },
+  {
+   "name": "own_token_wraparound",
+   "row": "FD5",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "TKALIAS": 1,
+    "GW": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "EXPECTED COUNTEREXAMPLE (docs/65 section 4, first). The token-lifetime assumption TK-2 REMOVED: a token kept across 2^GW frees of its entry (GW = 1: two) is accepted again. The generation check cannot tell; only the holder's duty to discard prevents it. What the hardware guarantees without any token is T7",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 7.3,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "FAIL",
+   "bmc_depth": 20,
+   "bmc_seconds": 6.6,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:386.7-386.94 ($l1_own.v:386$assert$8414)",
+   "failed_in_step": 8
+  },
+  {
+   "name": "own_token_across_l1_reset",
+   "row": "FD5",
+   "group": "own",
+   "top": "own_ind",
+   "parameters": {
+    "TKRESET": 1,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "EXPECTED COUNTEREXAMPLE (docs/65 section 4, second). The reset-invalidation part of TK-2 REMOVED: a token kept across an L1 reset is accepted again when its entry is acquired (generations restart at zero, RS-4). The recovery contract RS-8 makes the surviving holder discard it",
+   "expect": "FAIL",
+   "result_class": "EXPECTED COUNTEREXAMPLE",
+   "as_planned": true,
+   "seconds": 1.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "b67457f33efdb9a2"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "FAIL",
+   "bmc_depth": 20,
+   "bmc_seconds": 0.5,
+   "detail": "Assert failed in own_ind.dut: l1_own.v:390.9-390.95 ($l1_own.v:390$assert$8426)",
+   "failed_in_step": 4
+  }
+ ]
+}

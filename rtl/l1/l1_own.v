@@ -22,7 +22,8 @@
 //
 // PE-1.5d.1 (docs/60 section 18.2, docs/70): two interfaces can be REGISTERED. Both parameters 0: the combinational reference above, unchanged.
 //   PR = 1     registered permission check (clauses RP-1 to RP-5). The verdict of the request a port presents is computed into a register together with the
-//              fields it was computed for. `rd_vld` / `wr_vld`: a valid verdict for exactly the presented fields exists; `rd_ok`, `rd_code` are that verdict.
+//              fields it was computed for (kept as `rd_key` / `wr_key`: the request as the client presents it, of which the token and the range are
+//              functions, so that the comparison in the acceptance cycle is on raw fields and not behind the end-address addition). `rd_vld` / `wr_vld`: a valid verdict for exactly the presented fields exists; `rd_ok`, `rd_code` are that verdict.
 //              A verdict is invalidated at any edge at which the state of its entry changes, so a valid verdict IS the combinational check on the state at
 //              the start of the cycle: no time-of-check to time-of-use window. A verdict is not a lease: it counts nowhere and needs no cancellation.
 //   RC = 1     registered control operations (clauses RC-1 to RC-7). An operation accepted in one cycle is LINEARIZED in the next: checked there against the
@@ -32,14 +33,15 @@
 //              never succeeds while an accepted writer can modify the region (CT-3). With RC = 0, `rc_rvalid` is the acceptance and `wr_hold` is zero.
 module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter AW = 10, parameter CAPW = 1024, parameter RQ = 4, parameter WQ = 4,
                 parameter PR = 0, parameter RC = 0,                                   // PE-1.5d.1: registered permission check; registered control operations
+                parameter KW = 2 * XW,                                                // PR = 1: width of the request key (what is compared with the verdict's)
                 parameter XW = 33,                                                    // width of a request's first and end word address (docs/39: 33-bit arithmetic, never wrapped)
                 parameter RW = (R > 1) ? $clog2(R) : 1, parameter PW = (NP > 1) ? $clog2(NP) : 1, parameter CRW = $clog2(RQ + 1), parameter CWW = $clog2(WQ + 1),
                 parameter RQP = (RQ > 1) ? $clog2(RQ) : 1, parameter WQP = (WQ > 1) ? $clog2(WQ) : 1) (
   input  wire clk, input wire rst_n,
   input  wire [NP-1:0] p_open, input wire [NP-1:0] p_fldone, input wire [NP-1:0] p_manage,
-  input  wire [NP*RW-1:0] rd_ent, input wire [NP*GW-1:0] rd_gen, input wire [NP*XW-1:0] rd_lo, input wire [NP*XW-1:0] rd_hi,
+  input  wire [NP*RW-1:0] rd_ent, input wire [NP*GW-1:0] rd_gen, input wire [NP*XW-1:0] rd_lo, input wire [NP*XW-1:0] rd_hi, input wire [NP*KW-1:0] rd_key,
   output wire [NP-1:0] rd_ok, output wire [NP*4-1:0] rd_code, output wire [NP-1:0] rd_vld, input wire [NP-1:0] rd_acc, input wire [NP-1:0] rd_end,
-  input  wire [NP*RW-1:0] wr_ent, input wire [NP*GW-1:0] wr_gen, input wire [NP*XW-1:0] wr_lo, input wire [NP*XW-1:0] wr_hi,
+  input  wire [NP*RW-1:0] wr_ent, input wire [NP*GW-1:0] wr_gen, input wire [NP*XW-1:0] wr_lo, input wire [NP*XW-1:0] wr_hi, input wire [NP*KW-1:0] wr_key,
   output wire [NP-1:0] wr_ok, output wire [NP*4-1:0] wr_code, output wire [NP-1:0] wr_vld, output wire [NP-1:0] wr_hold, input wire [NP-1:0] wr_acc, input wire [NP-1:0] wr_end,
   input  wire [NP-1:0] rc_valid, output wire [NP-1:0] rc_ready, input wire [NP*2-1:0] rc_op, input wire [NP*RW-1:0] rc_ent, input wire [NP*(AW+1)-1:0] rc_lo, input wire [NP*(AW+1)-1:0] rc_hi,
   input  wire [NP*PW-1:0] rc_wr, input wire [NP*NP-1:0] rc_rdm, input wire [NP*GW-1:0] rc_gen,
@@ -77,15 +79,15 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   endfunction
   reg [R-1:0] chg;                                     // the state of this entry changes at the coming edge (any transition): a verdict that names it is stale after it
   reg [NP-1:0] pr_v, pw_v; reg [3:0] pr_c [0:NP-1]; reg [3:0] pw_c [0:NP-1]; reg [RW-1:0] pr_e [0:NP-1]; reg [RW-1:0] pw_e [0:NP-1]; reg [GW-1:0] pr_g [0:NP-1]; reg [GW-1:0] pw_g [0:NP-1];
-  reg [XW-1:0] pr_l [0:NP-1]; reg [XW-1:0] pr_h [0:NP-1]; reg [XW-1:0] pw_l [0:NP-1]; reg [XW-1:0] pw_h [0:NP-1];
+  reg [KW-1:0] pr_k [0:NP-1]; reg [KW-1:0] pw_k [0:NP-1];
   wire [NP*4-1:0] rd_cc, wr_cc; wire [NP-1:0] r_same, w_same;      // the combinational check of what is presented; the presented fields are the verdict's
   genvar gp, ge;
   generate
     for (gp = 0; gp < NP; gp = gp + 1) begin : g_chk
       assign rd_cc[gp*4 +: 4] = chk_r(gp[PW-1:0], rd_ent[gp*RW +: RW], rd_gen[gp*GW +: GW], rd_lo[gp*XW +: XW], rd_hi[gp*XW +: XW]);
       assign wr_cc[gp*4 +: 4] = chk_w(gp[PW-1:0], wr_ent[gp*RW +: RW], wr_gen[gp*GW +: GW], wr_lo[gp*XW +: XW], wr_hi[gp*XW +: XW]);
-      assign r_same[gp] = (pr_e[gp] == rd_ent[gp*RW +: RW]) && (pr_g[gp] == rd_gen[gp*GW +: GW]) && (pr_l[gp] == rd_lo[gp*XW +: XW]) && (pr_h[gp] == rd_hi[gp*XW +: XW]);
-      assign w_same[gp] = (pw_e[gp] == wr_ent[gp*RW +: RW]) && (pw_g[gp] == wr_gen[gp*GW +: GW]) && (pw_l[gp] == wr_lo[gp*XW +: XW]) && (pw_h[gp] == wr_hi[gp*XW +: XW]);
+      assign r_same[gp] = (pr_e[gp] == rd_ent[gp*RW +: RW]) && (pr_g[gp] == rd_gen[gp*GW +: GW]) && (pr_k[gp] == rd_key[gp*KW +: KW]);
+      assign w_same[gp] = (pw_e[gp] == wr_ent[gp*RW +: RW]) && (pw_g[gp] == wr_gen[gp*GW +: GW]) && (pw_k[gp] == wr_key[gp*KW +: KW]);
       if (PR != 0) begin : g_pr
         assign rd_vld[gp] = pr_v[gp] && r_same[gp]; assign rd_code[gp*4 +: 4] = pr_c[gp]; assign rd_ok[gp] = rd_vld[gp] && (pr_c[gp] == 4'd0);
         assign wr_vld[gp] = pw_v[gp] && w_same[gp]; assign wr_code[gp*4 +: 4] = pw_c[gp]; assign wr_ok[gp] = wr_vld[gp] && (pw_c[gp] == 4'd0);
@@ -169,10 +171,10 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     // PR = 1: the verdicts. Kept while the presented fields are the verdict's; stale when its entry changes at this edge; else computed anew for what is presented
     for (p = 0; p < NP; p = p + 1) if (PR != 0) begin
       if (pr_v[p] && r_same[p]) begin if ({1'b0, pr_e[p]} < R && chg[pr_e[p]]) pr_v[p] <= 1'b0; end
-      else begin pr_e[p] <= rd_ent[p*RW +: RW]; pr_g[p] <= rd_gen[p*GW +: GW]; pr_l[p] <= rd_lo[p*XW +: XW]; pr_h[p] <= rd_hi[p*XW +: XW]; pr_c[p] <= rd_cc[p*4 +: 4];
+      else begin pr_e[p] <= rd_ent[p*RW +: RW]; pr_g[p] <= rd_gen[p*GW +: GW]; pr_k[p] <= rd_key[p*KW +: KW]; pr_c[p] <= rd_cc[p*4 +: 4];
         pr_v[p] <= !({1'b0, rd_ent[p*RW +: RW]} < R && chg[rd_ent[p*RW +: RW]]); end
       if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end
-      else begin pw_e[p] <= wr_ent[p*RW +: RW]; pw_g[p] <= wr_gen[p*GW +: GW]; pw_l[p] <= wr_lo[p*XW +: XW]; pw_h[p] <= wr_hi[p*XW +: XW]; pw_c[p] <= wr_cc[p*4 +: 4];
+      else begin pw_e[p] <= wr_ent[p*RW +: RW]; pw_g[p] <= wr_gen[p*GW +: GW]; pw_k[p] <= wr_key[p*KW +: KW]; pw_c[p] <= wr_cc[p*4 +: 4];
         pw_v[p] <= !({1'b0, wr_ent[p*RW +: RW]} < R && chg[wr_ent[p*RW +: RW]]); end
     end
     for (n = 0; n < R; n = n + 1) begin
@@ -240,6 +242,11 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   always @* for (fa_ = 0; fa_ < R; fa_ = fa_ + 1) begin
     f_z = 1'b1; for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) if (cr[fa_*NP + fb_] != {CRW{1'b0}} || cw[fa_*NP + fb_] != {CWW{1'b0}}) f_z = 1'b0;
     f_zcur[fa_] = f_z;
+  end
+  reg [XW-1:0] f_prl [0:NP-1]; reg [XW-1:0] f_prh [0:NP-1]; reg [XW-1:0] f_pwl [0:NP-1]; reg [XW-1:0] f_pwh [0:NP-1]; integer fk_;      // the range of each verdict (not stored by the design: it keeps the key)
+  always @(posedge clk) for (fk_ = 0; fk_ < NP; fk_ = fk_ + 1) begin
+    if (!(pr_v[fk_] && r_same[fk_])) begin f_prl[fk_] <= rd_lo[fk_*XW +: XW]; f_prh[fk_] <= rd_hi[fk_*XW +: XW]; end
+    if (!(pw_v[fk_] && w_same[fk_])) begin f_pwl[fk_] <= wr_lo[fk_*XW +: XW]; f_pwh[fk_] <= wr_hi[fk_*XW +: XW]; end
   end
   reg f_xv, f_gv, f_reacq, f_sat; reg [NP-1:0] f_xp1, f_pwq; reg [PW-1:0] f_gq; reg [7:0] f_acc, f_ans, f_can;
   always @(posedge clk or negedge rst_n) if (!rst_n) begin f_acc <= 8'd0; f_ans <= 8'd0; f_can <= 8'd0; f_sat <= 1'b0; f_reacq <= 1'b0; f_pwq <= {NP{1'b0}}; f_xv <= 1'b0; f_gv <= 1'b0; end else begin
@@ -311,8 +318,11 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
     end
     // ---- R1 (PE-1.5d.1, clause RP-3; FR1 to FR4, FR11): a valid verdict IS the combinational check of its fields on the table as it is now
     for (fb_ = 0; fb_ < NP; fb_ = fb_ + 1) if (PR != 0) begin
-      if (pr_v[fb_]) assert (pr_c[fb_] == chk_r(fb_[PW-1:0], pr_e[fb_], pr_g[fb_], pr_l[fb_], pr_h[fb_]));
-      if (pw_v[fb_]) assert (pw_c[fb_] == chk_w(fb_[PW-1:0], pw_e[fb_], pw_g[fb_], pw_l[fb_], pw_h[fb_]));
+      if (pr_v[fb_]) assert (pr_c[fb_] == chk_r(fb_[PW-1:0], pr_e[fb_], pr_g[fb_], f_prl[fb_], f_prh[fb_]));      // f_prl, f_prh: the range the verdict's key stands for (below)
+      if (pw_v[fb_]) assert (pw_c[fb_] == chk_w(fb_[PW-1:0], pw_e[fb_], pw_g[fb_], f_pwl[fb_], f_pwh[fb_]));
+      // E-e: the range is a FUNCTION of the key (the front computes it from the request's address and length): the same key, the same range
+      assume (pr_k[fb_] != rd_key[fb_*KW +: KW] || (f_prl[fb_] == rd_lo[fb_*XW +: XW] && f_prh[fb_] == rd_hi[fb_*XW +: XW]));
+      assume (pw_k[fb_] != wr_key[fb_*KW +: KW] || (f_pwl[fb_] == wr_lo[fb_*XW +: XW] && f_pwh[fb_] == wr_hi[fb_*XW +: XW]));
       if (rd_vld[fb_]) assert (rd_code[fb_*4 +: 4] == rd_cc[fb_*4 +: 4]);      // so what the port is told about the PRESENTED request is what the reference would say in this cycle
       if (wr_vld[fb_]) assert (wr_code[fb_*4 +: 4] == wr_cc[fb_*4 +: 4]);
       cover (pw_v[fb_] && pw_c[fb_] == 4'd0 && {1'b0, pw_e[fb_]} < R && chg[pw_e[fb_]] && c_do && c_op == OP_REL);                    // a check that succeeded, then a RELEASE before admission

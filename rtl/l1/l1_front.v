@@ -42,6 +42,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   localparam SH = (WB > 1) ? $clog2(WB) : 0;
   wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end, rd_vld, wr_vld, wr_hold; wire [NP*4-1:0] rd_oc, wr_oc;
   wire [NP*33-1:0] rd_lo, rd_hi, wr_lo, wr_hi; wire [NP*RW-1:0] rd_ent, wr_ent; wire [NP*GW-1:0] rd_gen, wr_gen;
+  wire [NP*48-1:0] rd_key, wr_key;      // the request as presented: byte address and length (the token is compared beside it)
   reg [NP-1:0] ovf;
   genvar gp;
   generate
@@ -57,6 +58,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
       wire [31:0] r_w = rq_addr[gp*32 +: 32] >> SH; wire [31:0] w_w = wq_addr[gp*32 +: 32] >> SH;
       assign rd_lo[gp*33 +: 33] = {1'b0, r_w}; assign rd_hi[gp*33 +: 33] = {1'b0, r_w} + {17'd0, rq_words[gp*16 +: 16]};
       assign wr_lo[gp*33 +: 33] = {1'b0, w_w}; assign wr_hi[gp*33 +: 33] = {1'b0, w_w} + {17'd0, wq_words[gp*16 +: 16]};
+      assign rd_key[gp*48 +: 48] = {rq_words[gp*16 +: 16], rq_addr[gp*32 +: 32]}; assign wr_key[gp*48 +: 48] = {wq_words[gp*16 +: 16], wq_addr[gp*32 +: 32]};
       assign rd_ent[gp*RW +: RW] = rq_tok[gp*TKW +: RW]; assign rd_gen[gp*GW +: GW] = rq_tok[gp*TKW + RW +: GW];
       assign wr_ent[gp*RW +: RW] = wq_tok[gp*TKW +: RW]; assign wr_gen[gp*GW +: GW] = wq_tok[gp*TKW + RW +: GW];
       if (OWN != 0) begin : g_own
@@ -65,8 +67,10 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         assign rq_ready[gp] = i_rq_ready[gp] && r_go; assign wq_ready[gp] = i_wq_ready[gp] && w_go;
         wire r_den = rq_valid[gp] && i_rq_ready[gp] && r_go && !r_leg && !rd_ok[gp];
         wire w_den = wq_valid[gp] && i_wq_ready[gp] && w_go && !w_leg && !wr_ok[gp];
-        assign i_rq_valid[gp] = rq_valid[gp] && r_go && (r_leg || rd_ok[gp]); assign i_wq_valid[gp] = wq_valid[gp] && w_go && (w_leg || wr_ok[gp]);
-        assign rq_err[gp] = i_rq_err[gp] || r_den; assign wq_err[gp] = i_wq_err[gp] || w_den;
+        // PR = 0 (the reference): a request the guard would refuse goes to the guard, which refuses it with its code. PR = 1: only a permitted request goes to the guard,
+        // and the guard's verdict is used for the code of a refusal alone: the guard's own check is then not in front of the channel's valid a second time
+        assign i_rq_valid[gp] = rq_valid[gp] && r_go && ((PR != 0) ? rd_ok[gp] : (r_leg || rd_ok[gp])); assign i_wq_valid[gp] = wq_valid[gp] && w_go && ((PR != 0) ? wr_ok[gp] : (w_leg || wr_ok[gp]));
+        assign rq_err[gp] = i_rq_err[gp] || r_den || ((PR != 0) && rq_valid[gp] && i_rq_ready[gp] && r_go && r_leg && !rd_ok[gp]); assign wq_err[gp] = i_wq_err[gp] || w_den || ((PR != 0) && wq_valid[gp] && i_wq_ready[gp] && w_go && w_leg && !wr_ok[gp]);
         assign rq_code[gp*4 +: 4] = r_leg ? {1'b0, i_rq_code[gp*3 +: 3]} : rd_oc[gp*4 +: 4]; assign wq_code[gp*4 +: 4] = w_leg ? {1'b0, i_wq_code[gp*3 +: 3]} : wr_oc[gp*4 +: 4];
         assign rd_acc[gp] = rq_valid[gp] && i_rq_ready[gp] && r_go && !r_leg && rd_ok[gp]; assign wr_acc[gp] = wq_valid[gp] && i_wq_ready[gp] && w_go && !w_leg && wr_ok[gp];
         // the end of the oldest read request: stream positions (words accepted; words taken), both wrap; one end per cycle
@@ -94,7 +98,7 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
       end
     end
     if (OWN != 0) begin : g_tab
-      l1_own #(.NP(NP), .R(R), .GW(GW), .AW(AW), .CAPW(CAPW), .RQ(RQF), .WQ(WQ), .XW(33), .PR(PR), .RC(RC)) u_own (.rd_vld(rd_vld), .wr_vld(wr_vld), .wr_hold(wr_hold), .rc_rvalid(rc_rvalid), .clk(clk), .rst_n(rst_n), .p_open(o_open), .p_fldone(fl_done), .p_manage(manage),
+      l1_own #(.NP(NP), .R(R), .GW(GW), .AW(AW), .CAPW(CAPW), .RQ(RQF), .WQ(WQ), .XW(33), .PR(PR), .RC(RC), .KW(48)) u_own (.rd_key(rd_key), .wr_key(wr_key), .rd_vld(rd_vld), .wr_vld(wr_vld), .wr_hold(wr_hold), .rc_rvalid(rc_rvalid), .clk(clk), .rst_n(rst_n), .p_open(o_open), .p_fldone(fl_done), .p_manage(manage),
         .rd_ent(rd_ent), .rd_gen(rd_gen), .rd_lo(rd_lo), .rd_hi(rd_hi), .rd_ok(rd_ok), .rd_code(rd_oc), .rd_acc(rd_acc), .rd_end(rd_end),
         .wr_ent(wr_ent), .wr_gen(wr_gen), .wr_lo(wr_lo), .wr_hi(wr_hi), .wr_ok(wr_ok), .wr_code(wr_oc), .wr_acc(wr_acc), .wr_end(k_valid),
         .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen),

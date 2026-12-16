@@ -1,5 +1,5 @@
 // Formal wrapper of rtl/dma/l0_dma_out_guard_b.v (PE-1.5d). FORMAL ONLY. Every input free; the invariant is stated inside the module (FORMAL_OGB).
-module guard_b_ind #(parameter NB = 2, parameter WB = 2, parameter DEPTH = 4, parameter AWD = 3, parameter LW = 4, parameter MASKG = 1, parameter IDW = 2, parameter WAW = 3, parameter NT = 3, parameter RW = 1, parameter GW = 2, parameter RCM = 0)      // RCM = 1: the answer of the seal comes in any later cycle, or never (free) (input wire clk);
+module guard_b_ind #(parameter NB = 2, parameter WB = 2, parameter DEPTH = 4, parameter AWD = 3, parameter LW = 4, parameter MASKG = 1, parameter IDW = 2, parameter WAW = 3, parameter NT = 3, parameter RW = 1, parameter GW = 2, parameter RCM = 0) (input wire clk);      // RCM = 1: the answer of the seal comes in any later cycle, or never (free)
   localparam LBW = $clog2(WB + 1), TKW = RW + GW;
   (* anyseq *) reg rst_any; (* anyseq *) reg link_up; (* anyseq *) reg lkab; (* anyseq *) reg [WAW:0] cfg_wlo; (* anyseq *) reg [WAW:0] cfg_whi;
   (* anyseq *) reg g_valid; (* anyseq *) reg [AWD-1:0] g_base; (* anyseq *) reg [LW-1:0] g_words; (* anyseq *) reg [LBW-1:0] g_last; (* anyseq *) reg [3:0] g_glg; (* anyseq *) reg [7:0] g_g0; (* anyseq *) reg [31:0] g_l1; (* anyseq *) reg [IDW-1:0] g_id;

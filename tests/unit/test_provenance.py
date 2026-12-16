@@ -20,7 +20,8 @@ def test_every_rtl_file_is_imported_or_declared_new():
                               "rtl/dma/l0_dma_out.v", "rtl/memory/l0_banked_rx.v", "rtl/memory/l0_rarb.v", "rtl/interfaces/out_completion_monitor.sv",      # PE-1.3: read-out engine, extended read interconnect, read arbiter, read-out completion monitor
                               "rtl/l1/l1_top.v", "rtl/l1/l1_guard.v", "rtl/l1/l1_rd.v", "rtl/l1/l1_rd_lb.v", "rtl/l1/l1_wr_ll.v", "rtl/l1/l1_wr.v", "rtl/l1/l1_xbar.v", "rtl/l1/l1_arb4.v", "rtl/l1/l1_bank.v", "rtl/interfaces/l1_link_monitor.sv",      # PE-1.4: the L1 memory subsystem and the monitor of its side of the link
                               "rtl/dma/l0_dma_in.v", "rtl/dma/l0_dma_out_guard.v", "rtl/dma/dma_link.v",      # PE-1.4 closure (docs/39): DMA-IN source controller, read-out guard, link controller
-                              "rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_front.v", "rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_dma_out_guard_b.v"}      # PE-1.5d (docs/60): validated configuration, region ownership, the L1 port front, the variants B of the read-out engine and guard
+                              "rtl/l1/l1_cfg.v", "rtl/l1/l1_own.v", "rtl/l1/l1_front.v", "rtl/dma/l0_dma_out_b.v", "rtl/dma/l0_dma_out_guard_b.v",
+                              "rtl/sys/sys_agent.v"}      # PE-1.5 stage e (docs/72): the system-side agent, a stand-in      # PE-1.5d (docs/60): validated configuration, region ownership, the L1 port front, the variants B of the read-out engine and guard
     #      # PE-1.2: the selector and the candidate ingress organisations
     hw = {l.strip() for fl in ("files.f", "files_p4.f") for l in open(os.path.join(ROOT, "rtl", fl)) if l.startswith("rtl/")}
     assert not any("interfaces" in f for f in hw)
