@@ -409,11 +409,11 @@ Separate ledger `results/pe1_5f2/formal/ledger.jsonl`; a solver-hour is the sum 
 | composed forward progress | 8 h | 0.87 h | 27 | 11 | 0 |
 | read latency 4 | 6 h | 0.78 h | 42 | 17 | 0 |
 | L1ORG comparison | 4 h | 0.20 h | 12 | 6 | 0 |
-| integrated regression | 6 h | 1.99 h | 207 | 4 | 0 |
+| integrated regression | 6 h | 2.00 h | 210 | 4 | 0 |
 | contingency | 4 h | 0.00 h | 0 | 0 | 0 |
-| **total** | 36 h | **6.39 h** | 344 | 78 | 0 |
+| **total** | 36 h | **6.39 h** | 347 | 78 | 0 |
 
-**155 checks recorded, 151 as planned.** By class: BOUNDED 23; COVERED 14 of 23 2; COVERED 15 of 23 1; COVERED 16 of 21 2; EXPECTED COUNTEREXAMPLE 59; INDUCTIVE 65; NOT ESTABLISHED 3.
+**156 checks recorded, 152 as planned.** By class: BOUNDED 23; COVERED 14 of 23 2; COVERED 15 of 23 1; COVERED 16 of 21 2; EXPECTED COUNTEREXAMPLE 59; INDUCTIVE 66; NOT ESTABLISHED 3.
 
 | group | budget line | run | checks | as planned | INDUCTIVE | BOUNDED | EXPECTED COUNTEREXAMPLE | other | seconds | files it read equal the candidate's |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -434,6 +434,7 @@ Separate ledger `results/pe1_5f2/formal/ledger.jsonl`; a solver-hour is the sum 
 | `progress` | progress | 2026-12-15T23:53:36 to 2026-12-16T00:10:00 | 3 | 3 | 0 | 0 | 0 | 3 | 2035 | yes |
 | `reg` | regression | 2026-12-16T00:54:39 to 2026-12-16T01:02:14 | 15 | 15 | 11 | 4 | 0 | 0 | 1727 | yes |
 | `regression` | regression | 2026-12-16T00:53:19 to 2026-12-16T00:53:20 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | yes |
+| `regrst` | regression | 2026-12-16T01:50:41 to 2026-12-16T01:51:05 | 1 | 1 | 1 | 0 | 0 | 0 | 24 | yes |
 | `rlat4` | rlat4 | 2026-12-16T00:41:35 to 2026-12-16T00:49:30 | 11 | 11 | 7 | 4 | 0 | 0 | 1431 | yes |
 | `safety` | safety | 2026-12-16T00:18:10 to 2026-12-16T00:41:35 | 14 | 11 | 11 | 0 | 0 | 3 | 4341 | yes |
 

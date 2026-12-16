@@ -420,3 +420,6 @@
 {"start": "2026-12-16T01:47:15", "check": "own_l1_1rw_latency_2_bound_12", "mode": "cover", "seconds": 1.4, "budget": 3600, "result": "PASS", "dev": false}
 {"start": "2026-12-16T01:38:01", "check": "own_l1_l1_reset_bound_12", "mode": "bmc", "seconds": 693.7, "budget": 3600, "result": "PASS", "dev": false}
 {"start": "2026-12-16T01:49:34", "check": "own_l1_l1_reset_bound_12", "mode": "cover", "seconds": 1.8, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-16T01:50:42", "check": "reg_table_rc_l1_reset", "mode": "bmc", "seconds": 20.7, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-16T01:51:03", "check": "reg_table_rc_l1_reset", "mode": "induction", "seconds": 0.9, "budget": 3600, "result": "PASS", "dev": false}
+{"start": "2026-12-16T01:51:04", "check": "reg_table_rc_l1_reset", "mode": "cover", "seconds": 1.6, "budget": 3600, "result": "PASS", "dev": false}

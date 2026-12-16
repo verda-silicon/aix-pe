@@ -136,7 +136,7 @@ the argument above and is NOT machine-checked. If the owner approves the amendme
 |---|---|
 | the three two-port checks of stage d (bounds 16 and 18) | TIMEOUT records preserved, not rerun. Their write properties (B1, B3) are now established by composition (docs/82 OB-2, OB-1); their read properties (B2, B4) are not (OB-3): two lemmas, S2c and JR, are not inductive without a joint invariant of the read channel and the front's tracker |
 | assumption E-b of the table (`RQF = RQ + 2`) | not discharged: it is lemma JR |
-| the agent's bounded progress at 30 cycles (stage e) | TIMEOUT records preserved, not rerun. Superseded in content by the inductive potential bound for the oldest refill and drain (OB-8), under zero-delay service assumptions; for operations further back, for control operations, with service delays, binding credits, flushes: not machine-checked |
+| the agent's bounded progress at 30 cycles (stage e) | TIMEOUT records preserved, not rerun. Superseded in content by the inductive potential bound for the oldest refill and drain (OB-8), under zero-delay service assumptions that INCLUDE the L1's service of the agent's requests (an assumption about another design block, not proved of the L1 and not composed with it: status ESTABLISHED-CONDITIONAL, not an end-to-end bound through the L1); for operations further back, for control operations, with service delays, binding credits, flushes: not machine-checked |
 | the decomposition attempt of stage f (the L1 alone by plain induction) | NOT ESTABLISHED; superseded by the lemma route of this stage for writes |
 | C1 to C3, C5 (remainder), C6, C7 of docs/61 | open: DMA-OUT order inductive; the round trip at latency 4; parameter sensitivity; partial words in composed paths |
 | the top level `matrix_subsystem_top.sv` | no formal check; simulation, lint, record equivalence |
@@ -144,13 +144,24 @@ the argument above and is NOT machine-checked. If the owner approves the amendme
 **Deviations of this stage from docs/81, each stated where it occurs:** no reduced-scale workload run (not constructible); the round-trip invariant not
 taken to latency 4; the 64 x 64 top not synthesized; the read lemma S2 restated without its counting part (attempted separately); the first recorded runs
 of the safety and latency-4 groups had an incomplete flush invariant in the read channel's formal block at latency 2 and 4 (two and two checks NOT
-ESTABLISHED), kept as `*_first_run_incomplete_flush_invariant.json` beside the rerun; the proof-obligation matrix is docs/82 and the results are docs/83.
+ESTABLISHED), kept as `*_first_run_incomplete_flush_invariant.json` beside the rerun (all four INDUCTIVE in the rerun, after assertions were added to the formal block only); one check added to the plan before it was run (docs/81 section 6, addition 1: `reg_table_rc_l1_reset`, the table in the candidate's mode with the L1's reset, INDUCTIVE), because the obligation matrix showed that the reset case had been proved for the other two modes only; the proof-obligation matrix is docs/82 and the results are docs/83.
+
+**One change that touches the record of an earlier stage, stated here because it is one.** The formal closure added statements to the formal blocks of
+`rtl/l1/l1_rd.v` and `rtl/l1/l1_wr.v`, among them one new module assumption in the read channel (a flush lasts at least the read latency; discharged by the
+guard's G4; listed in docs/82 OB-2 and OB-3). Stage a's assumption matrix (`formal/pe1_5a/ag_matrix.yaml`, docs/55) claims that every assumption of those
+files is listed, and it was reviewed on the files of the tag `pe1_4-closure`. It was NOT extended: `tools/pe1_5a_ag.py` now reads a file of the tag at the
+tag, so that stage a's record stays what was reviewed (`results/pe1_5a/` is byte-identical). The side effect is ONE line of docs/55, the content hash of that
+tool in its reproducibility table. If the owner prefers the other reading (the matrix is a living list and gets a fourth module entry), that is a small
+change, to be made on instruction. Also: `rtl/l1/l1_xbar.v` differs from the tag in one line (the legal range of `RLAT`, 1 to 4); stage e's test that pinned
+it to the tag now pins it to stage e's commit and that one line.
 
 **Blockers to closure:**
 
 1. CI (AC-38, AC-81): billing. Outside this repository.
-2. AC-62 / AC-63 in full: the read half of the bank-level ownership proof (OB-3) and assumption E-b. Either the joint invariant is written, or the owner
-   accepts bounded evidence for reads with the inductive table.
+2. AC-62 / AC-63 in full, and the composed progress bound: the read half of the bank-level ownership proof (OB-3) and assumption E-b. Either the joint invariant is written, or the owner
+   accepts bounded evidence for reads with the inductive table. The progress bound is machine-checked for the agent under an ASSUMED zero-delay L1 service
+   (OB-8, ESTABLISHED-CONDITIONAL); a bound composed with the L1's own progress is NOT ESTABLISHED (blocker: no progress lemma of the L1's port with ownership
+   exists to compose with; the budget was not the limit).
 3. AC-73's reduced-scale half with workloads: no reduced-scale residency workloads exist; needs a planner decision (AC-57 is partial for the same family
    of reasons).
 4. AC-76 at 64 x 64: the generic flow does not complete on this machine in 45 minutes; needs more time, a hierarchical flow, or a technology flow.
@@ -166,7 +177,7 @@ ESTABLISHED), kept as `*_first_run_incomplete_flush_invariant.json` beside the r
 | plan and decisions of this stage | `5896cb1` (before any execution) |
 | read latency 3 and 4 in the L1; run lists and thresholds | `ae2210c` (before the workload runs: XG1 to XG4 ran on this RTL) |
 | formal blocks added after the workload runs (no functional change: 1,200 mechanisms-off records identical afterwards) | `df804e4`, `f670a70` |
-| the candidate RTL of every recorded formal result of this stage | `f670a70`; each record carries the hash of every file it read; `results/pe1_5f2/formal/revisions.json` and docs/83 section 6 state whether those are the files of the stage's final commit |
+| the candidate RTL of every recorded formal result of this stage | `f670a70` (no RTL file changed after it; `b712ffb` adds the one check of addition 1); each record carries the hash of every file it read; `results/pe1_5f2/formal/revisions.json` and docs/83 section 6 state whether those are the files of the stage's final commit |
 | stage f, e, d.1, d records | their own final commits `95d27bb`, `d9e4d31`, `d15e203`, `df7ac65` |
 
 Reproduction: docs/83 section 7 (this stage), docs/78 section 7, docs/74 section 8, docs/71 section 6, docs/67. `make pe1_5d-reports` checks that every

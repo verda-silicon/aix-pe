@@ -1,0 +1,69 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 4,
+ "started": "2026-12-16T01:50:41",
+ "ended": "2026-12-16T01:51:05",
+ "group": "regrst",
+ "whole_group": true,
+ "checks": 1,
+ "as_planned": 1,
+ "rows": [
+  {
+   "name": "reg_table_rc_l1_reset",
+   "row": "FR2,FR6",
+   "group": "regrst",
+   "top": "own_ind",
+   "parameters": {
+    "RC": 1,
+    "RESETS": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [
+    "FORMAL_OWN"
+   ],
+   "what": "INDUCTIVE. rtl/l1/l1_own.v alone, every input free, with registered control operations (RC = 1, the candidate) and the L1's reset in any cycle (the waiting operation and the answer are cleared). T1 to T8 of stage d unchanged, and: R1 a valid registered verdict IS the combinational check of its fields on the table as it is (no time-of-check to time-of-use window: FR1 to FR4, FR11); R2 the control stage: an operation waits exactly one cycle, is answered once, to its port, one cycle after its linearization, or is cancelled with its port; accepted = answered + cancelled + in flight (FR6, FR9); a SEAL is never linearized beside an accepted write of its entry, which is held (FR7); CT-7 in the linearization cycle (FR8). REDUCED: 2 entries, 2 ports, generation width 2. ASSUMED in addition (E-d): a write that is held is not accepted (the front's wiring)",
+   "expect": "PASS",
+   "result_class": "INDUCTIVE",
+   "as_planned": true,
+   "seconds": 23.8,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 20.7,
+   "induction": "PASS",
+   "induction_k": 1,
+   "induction_seconds": 0.9,
+   "cover_steps": {
+    "l1_own.v:347.7-347.36": 2,
+    "l1_own.v:408.5-408.53": 3,
+    "l1_own.v:405.5-405.91": 3,
+    "l1_own.v:346.7-346.70": 3,
+    "l1_own.v:349.7-349.56": 4,
+    "l1_own.v:348.7-348.81": 4,
+    "l1_own.v:407.5-407.73": 4,
+    "l1_own.v:409.5-409.73": 4,
+    "l1_own.v:403.5-403.36": 4,
+    "l1_own.v:404.5-404.36": 4,
+    "l1_own.v:410.5-410.86": 4,
+    "l1_own.v:411.5-411.116": 4,
+    "l1_own.v:401.5-401.58": 5,
+    "l1_own.v:412.5-412.48": 6,
+    "l1_own.v:402.5-402.110": 14
+   },
+   "cover_depth": 26,
+   "cover_seconds": 1.6,
+   "covers_reached": 15,
+   "covers_total": 15,
+   "covers_unreached": []
+  }
+ ]
+}

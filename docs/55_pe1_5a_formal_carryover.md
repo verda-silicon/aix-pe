@@ -500,7 +500,7 @@ RTL against the tag `pe1_4-closure`: **identical (git diff of rtl/ is empty)**. 
 | `rtl/memory/l0_rarb.v` | eb1872c055a091ff |
 | `rtl/memory/l0_warb.v` | 5366868fc0f38187 |
 | `spec/pe1_5/experiment_manifest.yaml` | a82323a5882d118a |
-| `tools/pe1_5a_ag.py` | c56c162bbfcc9f96 |
+| `tools/pe1_5a_ag.py` | d288b2b1bbd87a87 |
 
 Experiment manifest: `spec/pe1_5/experiment_manifest.yaml` (stage a: XA1 to XA4), approved and committed before the stage ran (`1d6b7a8`).
 

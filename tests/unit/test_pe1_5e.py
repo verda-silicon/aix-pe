@@ -27,8 +27,12 @@ def test_the_closed_record_of_stage_d_is_untouched():
 def test_the_frozen_model_and_the_arbiters_are_unchanged():
     out = subprocess.run(["git", "diff", "--stat", "df7ac65", "HEAD", "--", "model/cycle/sched.py"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == ""
-    out = subprocess.run(["git", "diff", "--stat", "pe1_4-closure", "HEAD", "--", "rtl/l1/l1_arb4.v", "rtl/memory/l0_rarb.v", "rtl/l1/l1_xbar.v"], cwd=ROOT, capture_output=True, text=True).stdout
+    out = subprocess.run(["git", "diff", "--stat", "pe1_4-closure", "HEAD", "--", "rtl/l1/l1_arb4.v", "rtl/memory/l0_rarb.v"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == ""      # the bounds of PE-1.4 that docs/74 cites are on these files
+    out = subprocess.run(["git", "diff", "--stat", "pe1_4-closure", "d9e4d31", "--", "rtl/l1/l1_xbar.v"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert out.strip() == ""      # the interconnect was the tag's through stage e (and f). Stage f.2 changed ONE line of it, the legal range of RLAT:
+    out = subprocess.run(["git", "diff", "--numstat", "pe1_4-closure", "HEAD", "--", "rtl/l1/l1_xbar.v"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert out[:2] == ["1", "1"]
 
 
 def test_refinement_records():

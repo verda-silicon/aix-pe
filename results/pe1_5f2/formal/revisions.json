@@ -300,6 +300,17 @@
    "files_equal_to_the_candidate": true,
    "files_changed_since": []
   },
+  "regrst": {
+   "budget_line": "regression",
+   "started": "2026-12-16T01:50:41",
+   "ended": "2026-12-16T01:51:05",
+   "files": {
+    "formal/pe1_5d/own_ind.sv": "e23ec80d90a5fe4f",
+    "rtl/l1/l1_own.v": "10b8c37dc604f2ca"
+   },
+   "files_equal_to_the_candidate": true,
+   "files_changed_since": []
+  },
   "rlat4": {
    "budget_line": "rlat4",
    "started": "2026-12-16T00:41:35",

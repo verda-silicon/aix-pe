@@ -24,10 +24,23 @@ def norm(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+TAG = "pe1_4-closure"
+
+
+def stage_text(path):
+    """The text stage a's record is about. Stage a was verification only: its RTL is that of the tag. A file of the tag is therefore read AT THE TAG, so that this
+    record stays what was reviewed when a later stage edits the file (PE-1.5 stage f.2 added formal statements to rtl/l1/l1_rd.v and rtl/l1/l1_wr.v; they are
+    accounted for in that stage's own obligation matrix, docs/82, not here). A file the tag does not have (the harnesses of stage a) is read from the tree."""
+    import subprocess
+    rel = os.path.relpath(path, ROOT)
+    r = subprocess.run(["git", "show", f"{TAG}:{rel}"], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else open(path).read()
+
+
 def assumes_in(path):
     """-> the assume statements of a file, each as normalized text from `assume` (or from the start of its statement) to the semicolon"""
     out = []
-    for n, line in enumerate(open(path).read().splitlines(), 1):
+    for n, line in enumerate(stage_text(path).splitlines(), 1):
         code = line.split("//")[0]
         for m in re.finditer(r"assume\s*\(", code):
             j = code.find(";", m.start())
