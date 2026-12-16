@@ -165,7 +165,7 @@ pe1_5d1:
 pe1_5e:
 	python3 tools/agent_unit.py
 	python3 tools/pe1_5e.py run XE5
-	python3 tools/pe1_5e.py run XE1
+	@echo 'XE1 (urgency) needs the hint, removed in stage f: reproduce it at commit d9e4d31'
 	python3 tools/pe1_5e.py run XE3
 	python3 tools/pe1_5e.py run XE3B
 	python3 tools/pe1_5e.py model
@@ -173,7 +173,20 @@ pe1_5e:
 	PE_OFF_OUT=$(CURDIR)/results/pe1_5e python3 tools/pe1_5d.py off
 	python3 tools/pe1_5e_report.py
 
+# Stage f, the authorized part (docs/76 to docs/79) -> results/pe1_5f/. Formal: PE_FORMAL_OUT=results/pe1_5f/formal python3 formal/pe1_5d.py --group GROUP
+pe1_5f:
+	python3 tools/pe1_5d_protocol.py --f
+	python3 tools/pe1_5d_protocol.py bugs --f
+	python3 synth/pe1_5d.py --f
+	python3 synth/pe1_5d.py --f --depth
+	python3 tools/agent_unit.py --f
+	for l in XF4 XF6 XF6B XF7 XF8 XF9; do python3 tools/pe1_5f.py run $$l; done
+	python3 tools/pe1_5f.py model
+	PE_OFF_OUT=$(CURDIR)/results/pe1_5f python3 tools/pe1_5d.py off
+	python3 tools/pe1_5f_report.py
+
 pe1_5d-reports:
+	python3 tools/pe1_5f_report.py --check
 	python3 tools/pe1_5d_report.py --check
 	python3 tools/pe1_5d1_report.py --check
 	python3 tools/pe1_5e_report.py --check

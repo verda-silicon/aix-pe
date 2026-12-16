@@ -311,3 +311,12 @@ Nothing is frozen; no PASS of PE-1.5 is declared; PE-1.4 stays CONDITIONAL PASS;
 | d.1 | executed (docs/70 plan, docs/71 report, `results/pe1_5d1/`): both registered interfaces built behind parameters that default to the combinational reference; provisional integration configuration `L1OWNRC = 1`, `L1OWNPR = 0`; not frozen |
 | e | executed (docs/72 plan, docs/73, docs/74, `results/pe1_5e/`): E1 the system-side agent, E2 the dependency graph, E3 urgency (negative result, not adopted), E4 shared credits (no mode adopted). One additional list (XE3B, 9 runs) recorded with its reason before its runs. STOPPED for the owner's review |
 | f, PE-2 | not started; not authorized |
+
+## 4f. State at review stop 5 (the authorized part of stage f executed; docs/76 to docs/79)
+
+| stage | state |
+|---|---|
+| a to e | as section 4e; stage e reviewed by the owner (docs/76). The urgency hint is removed from the RTL (reproducible at `d9e4d31`) |
+| f, authorized part | executed (`results/pe1_5f/`): the registered request boundary (built, verified, NOT proposed), system-port saturation, denial and retry at workload level, the agent's progress lemmas (a starvation defect found and fixed behind `SARSRR`), the model investigation at long latency (serialization; no refit), the regression of every formal group on the candidate RTL. 57 of 60 workload runs; 3.8 of 24 solver-hours; no timeout. STOPPED for the owner's review |
+| f, not budgeted by docs/76 | AC-73, AC-74, AC-76 at subsystem scale, AC-78, the final reproduction pass and report: NOT STARTED |
+| PE-2 | not started; not authorized |

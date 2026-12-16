@@ -1,0 +1,142 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 3,
+ "started": "2026-12-15T20:43:26",
+ "ended": "2026-12-15T20:56:02",
+ "group": "hint",
+ "whole_group": true,
+ "checks": 2,
+ "as_planned": 2,
+ "rows": [
+  {
+   "name": "hint_free_levels_1rw_registered_control_bound_12",
+   "row": "FE5",
+   "group": "hint",
+   "top": "own_l1_fv",
+   "parameters": {
+    "RCM": 1,
+    "TP": 0,
+    "RLAT": 2,
+    "POL": 4,
+    "PRIF": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. STAGE E: single-port banks, read latency 2, the level arbiter R4 with the arbitration levels of every channel FREE IN EVERY CYCLE (any hint, right or wrong, is one such sequence); control operations registered control. Bound 12",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 256.5,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "f11981c516a548ea",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 253.2,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 5,
+    "own_l1_fv.sv:99.5-99.60": 7,
+    "own_l1_fv.sv:88.7-88.44": 7,
+    "own_l1_fv.sv:91.7-91.44": 7,
+    "own_l1_fv.sv:100.5-100.126": 7,
+    "own_l1_fv.sv:87.7-87.61": 7,
+    "own_l1_fv.sv:90.7-90.44": 8,
+    "own_l1_fv.sv:86.7-86.44": 8
+   },
+   "cover_depth": 16,
+   "cover_seconds": 2.2,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  },
+  {
+   "name": "hint_free_levels_1rw_combinational_bound_12",
+   "row": "FE5",
+   "group": "hint",
+   "top": "own_l1_fv",
+   "parameters": {
+    "TP": 0,
+    "RLAT": 2,
+    "POL": 4,
+    "PRIF": 1
+   },
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "BOUNDED. rtl/l1/l1_front.v (CFGV = 1, OWN = 1) in front of rtl/l1/l1_top.v (unchanged), two ports, NOTHING assumed: configuration updates, flushes, requests with any token, the words offered and taken, region control operations, all free on both ports. REDUCED: 2 entries, generation width 2, 4 words, 1 read and 2 write requests outstanding per port. The reference is built from the control channel alone. One symbolic word address: B1 a bank write for a port only under an entry that is WRITING or RETIRING, covers the address and names the port as writer; B2 a bank read for a port only under an entry that covers the address, by the writer while WRITING, by a reader or the writer afterwards (no read by a dependent consumer before the seal; a refused request causes no bank access); B3 disjoint ranges; B4 an entry is acquired again only when FREE; B5 the front's count of outstanding reads never overflows. STAGE E: single-port banks, read latency 2, the level arbiter R4 with the arbitration levels of every channel FREE IN EVERY CYCLE (any hint, right or wrong, is one such sequence); control operations combinational. Bound 12",
+   "expect": "PASS",
+   "result_class": "BOUNDED",
+   "as_planned": true,
+   "seconds": 755.4,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/own_l1_fv.sv": "f11981c516a548ea",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f",
+    "rtl/l1/l1_front.v": "1eb8238d0b4f1206",
+    "rtl/l1/l1_cfg.v": "fa1cfc443f8cdf58",
+    "rtl/l1/l1_own.v": "644447aaccabf2a8"
+   },
+   "probes": [
+    [
+     "p_lqa",
+     "u_l1.lq_addr"
+    ]
+   ],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 752.7,
+   "cover_steps": {
+    "own_l1_fv.sv:89.7-89.113": 4,
+    "own_l1_fv.sv:99.5-99.60": 6,
+    "own_l1_fv.sv:88.7-88.44": 6,
+    "own_l1_fv.sv:91.7-91.44": 6,
+    "own_l1_fv.sv:100.5-100.126": 6,
+    "own_l1_fv.sv:87.7-87.61": 6,
+    "own_l1_fv.sv:86.7-86.44": 7,
+    "own_l1_fv.sv:90.7-90.44": 7
+   },
+   "cover_depth": 16,
+   "cover_seconds": 1.5,
+   "covers_reached": 8,
+   "covers_total": 8,
+   "covers_unreached": []
+  }
+ ]
+}

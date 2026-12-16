@@ -320,3 +320,9 @@ lem("prog_fixed_order_starves_a_finished_operation", dict(RSRR=0), 10, "FAIL", c
 for rs in (0, 1):
     C(f"prog_stall_reach_bound_14_rsrr{rs}", "FE6", "prog", "sys_agent", AGT, dict(AG, OPQ=2, RSQ=2, RSRR=rs), 14, 0, "BOUNDED, 14 cycles from reset; the purpose is the COVERS: under the cooperation assumptions of the bounded progress check, which lengths of a stall "
       f"(consecutive cycles without a response while something is held) are reachable within 14 cycles. The assertion is the bound of 8. Response stage RSRR = {rs}", rtl_defines=["FORMAL_AGT", "FORMAL_AGT_PROG=8"], defines=["FORMAL"], cover=14, informative=True)
+
+# ================================================================ PE-1.5 stage f: a decomposition ATTEMPT for the three two-port timeouts of stage d; budget line "contingency"
+DEC = ("{c}. rtl/l1/l1_top.v ALONE (unchanged), two ports, everything free: W-own, a bank write to a symbolic address for port p happens only while an accepted, unacknowledged write request of p covers "
+       "it. Piece (ii), write half, of the decomposition of property B1 (docs/77 section 5). Plain induction with k = {k}, NO strengthening invariant: an attempt. {t}")
+for k in (1, 6):
+    C(f"decomp_l1_write_ownership_k{k}", "T5", "decomp", "l1_acc_ind", [H("l1_acc_ind.sv")] + L1, dict(), 12, k, DEC.format(c="ATTEMPT (inductive if it passes)", k=k, t="1R1W banks, read latency 1"), cover=14)

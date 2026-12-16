@@ -174,8 +174,8 @@ Q5 in section 1 and AC-81; Q6 in AC-60; Q7 in section 5.
 | AC-64 | **PARTIALLY SATISFIED** (docs/69 section 1): satisfied within the approved reset-recovery and token-lifetime contract; the criterion's text asks that no stale token be honoured without condition, and two expected counterexamples show tokens kept against clause TK-2 being honoured |
 | AC-66 | **SATISFIED within the approved experiment scope** (owner, docs/69) |
 | stage d | ACCEPTED WITH OPEN OBLIGATIONS (docs/69). The refinement PE-1.5d.1 and stage e are authorized |
-| AC-67 to AC-72 | stage e EXECUTED, at review stop 4; statuses PROPOSED in docs/75 section 1.2 (AC-67, 68, 69, 71, 72 satisfied, AC-67 with a negative result; AC-70 partially), awaiting the owner |
-| AC-73 to AC-82 | not started; not authorized |
+| AC-67 to AC-72 | conditionally ACCEPTED by the owner as proposed in docs/75 (docs/76): AC-67 (negative result), 68, 69, 71, 72 satisfied; AC-70 PARTIALLY SATISFIED. After stage f: AC-70 PROPOSED satisfied (docs/79), awaiting the owner |
+| AC-73 to AC-82 | the authorized part of stage f EXECUTED (docs/76 to docs/79), at review stop 5: AC-75 and AC-79 PROPOSED partially satisfied; AC-73, AC-74, AC-76, AC-78, AC-82 not started (not budgeted by docs/76); AC-81 NO CI RESULT |
 
 The 142 checks of stage a are not 142 inductive proofs (docs/55 lists them by class). The texts of the criteria above are unchanged by docs/56.
 Finding F-1 is decided as REJECT INVALID CONFIGURATION (docs/56 section 3); it enters AC-60 through the contract and stage f through FF8.

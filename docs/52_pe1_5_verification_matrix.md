@@ -242,3 +242,10 @@ Rows FR1 to FR13 (docs/70): docs/71 section 4, records in `results/pe1_5d1/`. Ro
 records in `results/pe1_5e/formal/`; FE2 and FE3 (the bank arbiters' bounds) are the proofs of PE-1.4 on files unchanged since the tag `pe1_4-closure`, cited and
 not run again (docs/74 section 3). VE1 (fairness): docs/74 sections 2 and 3; VE2 (dependencies): docs/73 section 2. The classes are never merged; every
 composition is bounded; the three checks that timed out in stage d remain NOT ESTABLISHED and were not run.
+
+## 13. Stage f: where the results are (review stop 5)
+
+Boundary checks FB1 to FB4 and its seeded bugs, the agent's lemmas G1 to G7 and the stall covers, the decomposition attempt, and the regression of every group
+of sections 11 and 12 on the candidate RTL: docs/78 section 6, records in `results/pe1_5f/formal/`, by budget line, each with the hashes of the files it read
+(`revisions.json`). Classes are never merged. The three two-port checks of stage d and the two progress checks of stage e that timed out were not run and
+remain NOT ESTABLISHED.

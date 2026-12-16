@@ -1,0 +1,113 @@
+{
+ "tools": "yosys + yosys-smtbmc + z3",
+ "per_check_budget_seconds": 3600,
+ "concurrent_checks": 2,
+ "started": "2026-12-15T20:44:32",
+ "ended": "2026-12-15T20:47:43",
+ "group": "decomp",
+ "whole_group": true,
+ "checks": 2,
+ "as_planned": 0,
+ "rows": [
+  {
+   "name": "decomp_l1_write_ownership_k1",
+   "row": "T5",
+   "group": "decomp",
+   "top": "l1_acc_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "ATTEMPT (inductive if it passes). rtl/l1/l1_top.v ALONE (unchanged), two ports, everything free: W-own, a bank write to a symbolic address for port p happens only while an accepted, unacknowledged write request of p covers it. Piece (ii), write half, of the decomposition of property B1 (docs/77 section 5). Plain induction with k = 1, NO strengthening invariant: an attempt. 1R1W banks, read latency 1",
+   "expect": "PASS",
+   "result_class": "NOT ESTABLISHED",
+   "as_planned": false,
+   "seconds": 190.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_acc_ind.sv": "623d93f66d031770",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 188.3,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 1,
+   "induction_seconds": 0.2,
+   "induction_detail": [
+    "l1_acc_ind: l1_acc_ind.sv:36.53-36.110 ($l1_acc_ind.sv:36$assert$51)"
+   ],
+   "cover_steps": {
+    "l1_acc_ind.sv:37.5-37.92": 7
+   },
+   "cover_depth": 14,
+   "cover_seconds": 1.1,
+   "covers_reached": 1,
+   "covers_total": 1,
+   "covers_unreached": []
+  },
+  {
+   "name": "decomp_l1_write_ownership_k6",
+   "row": "T5",
+   "group": "decomp",
+   "top": "l1_acc_ind",
+   "parameters": {},
+   "defines": [
+    "FORMAL"
+   ],
+   "rtl_defines": [],
+   "what": "ATTEMPT (inductive if it passes). rtl/l1/l1_top.v ALONE (unchanged), two ports, everything free: W-own, a bank write to a symbolic address for port p happens only while an accepted, unacknowledged write request of p covers it. Piece (ii), write half, of the decomposition of property B1 (docs/77 section 5). Plain induction with k = 6, NO strengthening invariant: an attempt. 1R1W banks, read latency 1",
+   "expect": "PASS",
+   "result_class": "NOT ESTABLISHED",
+   "as_planned": false,
+   "seconds": 187.2,
+   "budget": 3600,
+   "files": {
+    "formal/pe1_5d/l1_acc_ind.sv": "623d93f66d031770",
+    "rtl/l1/l1_top.v": "8c0fd78876a92bd2",
+    "rtl/l1/l1_guard.v": "6f60f33bf8ccba34",
+    "rtl/l1/l1_rd.v": "99cfe8814e2d6a29",
+    "rtl/l1/l1_rd_lb.v": "a2daef5bdac0527b",
+    "rtl/l1/l1_wr_ll.v": "257007761a0aee29",
+    "rtl/l1/l1_wr.v": "471714a5d5f04c41",
+    "rtl/l1/l1_xbar.v": "ae7da0b66332d4ff",
+    "rtl/l1/l1_bank.v": "dbdef516ad1edd98",
+    "rtl/memory/l0_rarb.v": "eb1872c055a091ff",
+    "rtl/memory/l0_warb.v": "5366868fc0f38187",
+    "rtl/l1/l1_arb4.v": "df7237c4a427b85f"
+   },
+   "probes": [],
+   "changed_text": [],
+   "bmc": "PASS",
+   "bmc_depth": 12,
+   "bmc_seconds": 180.5,
+   "induction": "NOT ESTABLISHED",
+   "induction_k": 6,
+   "induction_seconds": 4.2,
+   "induction_detail": [
+    "l1_acc_ind: l1_acc_ind.sv:36.53-36.110 ($l1_acc_ind.sv:36$assert$51)"
+   ],
+   "cover_steps": {
+    "l1_acc_ind.sv:37.5-37.92": 7
+   },
+   "cover_depth": 14,
+   "cover_seconds": 1.8,
+   "covers_reached": 1,
+   "covers_total": 1,
+   "covers_unreached": []
+  }
+ ]
+}
