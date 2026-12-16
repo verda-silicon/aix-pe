@@ -205,3 +205,19 @@ bit, not "a drain can go now"), inductive after that correction of the potential
   Assumed in each: a lane that asks is granted within G cycles (the lane checks give G). Agent: `progress_delay_d{1,2,4}`, `progress_delay_d2_3_in_flight_6_credits`.
 - **Seeded bugs of section 3:** `bug_rdown_tracker_ends_one_word_early`, `bug_rdown_end_without_the_last_word`, `bug_rdown_lane_word_beyond_the_request`,
   `bug_rdown_read_count_not_raised`.
+
+**Addition 3 (2026-12-16), recorded before the recorded pass.** State: every new lemma of the stage is inductive in development (`rdown_1_port`; `guard_flush_length_*`;
+`lane_wait_*`; `l1svc_rd_*` at the first run; `l1svc_wr_*` after two corrections of the LEMMA: its stall statement was misplaced by one cycle, and this
+module alone gives a zero-word request a turn in which a full FIFO does not move, so the lemma now ASSUMES of the guard that no zero-word request reaches the
+channel (G1 of the guard; listed in docs/88); `progress_delay_d1` after the correction of addition 2). No design logic was changed by any of this.
+- **The recorded pass** runs on the files as they are now: groups `gfl`, `rdown`, `lane`, `l1svc`, `progd` and the seeded bugs `bug_rdown_*`.
+- **OB-3 two-port checks and the stop rule.** Used on the OB-3 line so far: 1.13 h (0.71 h of it the aborted run of addition 2). The one-port checks and
+  `rdown_2_ports` are run first. The remaining two-port variants and `rdown_1_port_wide` are then started ONLY while the line (8 h) still covers
+  3,600 s for each check started; a check that is not started for that reason is reported NOT RUN (budget), not as a result.
+- **Candidate regression: the selection rule.** Every check recorded in stage f.2 that reads a file whose content changed in stage f.3 (`rtl/l1/l1_rd.v`,
+  `l1_wr.v`, `l1_own.v`, `l1_front.v`, `l1_guard.v`, `rtl/sys/sys_agent.v`: formal statements and observation ports only), EXCEPT: L1ORG = 1 is not the candidate: `org_own_l1_candidate_1r1w_bound_12`, `org_own_l1_candidate_1rw_latency_2_bound_12`, `org_own_l1_candidate_1r1w_latency_4_bound_12`; zero-delay potential, superseded by progress_delay_*: `progress_potential_3_words`, `progress_potential_6_words`, `progress_potential_3_in_flight_6_credits`; L1OWNPR = 1 is not the candidate: `reg_table_pr_r2_p2`, `reg_table_pr_r2_p3_gw1`, `reg_table_pr_r4_p2`, `reg_table_pr_rc_r2_p2`, `reg_table_pr_rc_r2_p3_gw1`, `reg_table_pr_rc_r4_p2`, `reg_table_pr_rc_l1_reset`, `reg_own_path_pr_rc`, `reg_own_path_pr_rc_resets`, `reg_own_l1_pr_rc_1r1w_bound_12`, `reg_own_l1_pr_rc_l1_reset_bound_12`; subsumed: JW is asserted in rdown_*: `align_writes_2_ports_latency_4`, `align_writes_2_ports`, `align_writes_1_port`, `align_writes_2_ports_latency_2`, `align_writes_2_ports_combinational_control`, `align_reads_attempt`; attempt superseded by rdown_*: `s2c_request_on_the_lanes_is_counted_k1`, `s2c_request_on_the_lanes_is_counted_k3`;
+  and the five timed-out checks of stages d and e, which are never run again. 102 checks, 2.71 h by their stage-f.2 times. The stage-f.2 records of the
+  excepted checks are on OTHER file contents than the stage's final files and are stated so in docs/87.
+- **Contingency (2 h), use documented here before execution:** the regression exceeds its 2 h line by about 0.7 h. The composed DMA-OUT path groups `pathcfg`
+  and `ownpath` (0.86 h in stage f.2) are run ON CONTINGENCY (`results/pe1_5f3/contingency.json`). No other contingency use is planned.
+- **Vacuity audit** of the records of stages d, d.1, e, f and of this stage's records at its end (no solver).

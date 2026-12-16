@@ -1,0 +1,13 @@
+{
+ "why": "the candidate regression on the stage's final files (every stage-f.2 check that reads a file changed in stage f.3 and that the candidate needs) took 2.71 solver-hours in stage f.2, more than the line's 2. The composed DMA-OUT path groups `pathcfg` and `ownpath` (0.86 h in stage f.2) are run on contingency.",
+ "checks": [
+  "own_path_1r1w",
+  "own_path_1r1w_bypass",
+  "own_path_1rw_latency_2",
+  "own_path_resets",
+  "path_cfg_1r1w",
+  "path_cfg_1rw_latency_2",
+  "path_cfg_resets"
+ ],
+ "recorded_before_execution": "docs/86 addition 3"
+}

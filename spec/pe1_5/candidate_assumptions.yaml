@@ -86,6 +86,16 @@ assumptions:
     discharged_by:
       - {check: guard_invariant_latency_1_wq3}
       - {check: guard_invariant_latency_2}
+  - id: M-nonzero
+    kind: module
+    file: rtl/l1/l1_wr.v
+    text: ["assume (wq_words != 16'd0);"]
+    statement: "L-nonzero: no write request of zero words reaches the channel (a condition of the service lemmas V1, V2 only)"
+    provenance: "stage f.3; found by the first run of V1: this module alone gives an empty request a turn of one cycle in which a full FIFO does not move"
+    justification: "G1 of the guard: what reaches a channel has at least one word (docs/39 code 1). The guard's proof takes the channels' readies free"
+    discharged_by:
+      - {check: guard_invariant_latency_1_wq3}
+      - {check: guard_invariant_latency_2}
   - id: M-chreset
     kind: module
     file: formal/pe1_5d/l1_xbar4_fv.sv

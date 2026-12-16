@@ -180,10 +180,15 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
   end
   always @* if (rst_n) begin
     for (vv = 0; vv < NLW; vv = vv + 1) assume (v_w[vv] <= SG);                                 // L-grant(SG)
+    // L-nonzero, ASSUMED of the port's guard (its G1; docs/39 code 1): no request of zero words reaches this channel. (This module alone accepts one and gives
+    // it a turn of one cycle without a word, in which a full FIFO does not move: found by the first run of this lemma.) With it: no outstanding request is empty
+    if (acc) assume (wq_words != 16'd0);
+    for (vv = 0; vv < WQ; vv = vv + 1) if (vv < wc) assert (qn[(qh + vv) % WQ] != 16'd0);
     if (!flush) begin
       // V1
-      if (v_want && et == 0) begin assert (room == 0); assert (l_v[dl] && {4'd0, v_w[dl]} >= v_tf); end
-      assert (v_tf <= SG);
+      // (v_tf: the stalled cycles BEFORE this one. A stall that goes on means that no word left the FIFO in the cycle before: the lane of the oldest word was
+      // held and not granted; so the stall is at most that lane's wait, and with L-grant at most SG + 1 cycles in all)
+      if (v_want && et == 0) begin assert (room == 0); assert (v_tf == 12'd0 || (l_v[dl] && {4'd0, v_w[dl]} >= v_tf)); end
       // V2
       v_m = 12'd0; for (vv = 0; vv < NLW; vv = vv + 1) if (l_v[vv] && l_e[vv] == qh && (SG + 1 - v_w[vv]) > v_m) v_m = SG + 1 - v_w[vv];
       v_rf = (v_nd == 0) ? d_left[11:0] : 12'd0;
