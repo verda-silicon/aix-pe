@@ -65,3 +65,17 @@ def test_after_the_package_review_nothing_is_upgraded_and_nothing_of_pe2_exists(
     out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "docs/93_pe1_5_ac70_amendment.md",
                           "docs/30_l1_memory_subsystem.md", "docs/39_l1_dma_contract_v3.md", "docs/60_pe1_5d_ownership_contract_proposed.md"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == "", out
+
+
+def test_pe2_planning_is_documents_only_and_stops_at_gate_a():
+    """docs/99 to docs/104: P0 and P1 only. No PE-2 model code, RTL, result or run exists; the PE-1.5 pin and its contracts are untouched."""
+    for n, must in (("99_pe2_planning_authorization.md", "Only P0 and P1 are authorized"), ("100_pe2_architecture_brief.md", "It selects no architecture"),
+                    ("103_pe2_workloads_validation_and_simulation_plan.md", "NOTHING IN THIS DOCUMENT HAS BEEN RUN"), ("104_pe2_gate_a_submission.md", "Stopped at Gate A")):
+        assert must in D(n), n
+    reg = D("101_pe2_inherited_obligations.md")
+    for o in ("OB-2", "OB-3", "OB-8", "AC-70", "AC-73", "AC-76", "AC-38, AC-81", "AC-57", "AC-75", "AC-79", "AC-80", "C1", "C2", "C3", "C5", "C6", "C7"):
+        assert f"| **{o}**" in reg, o
+    assert reg.count("UNCONFIRMED") >= 3 and "NOT ESTABLISHED" in reg and "PARTIALLY SATISFIED" in reg
+    assert not os.path.exists(R("model", "pe2")) and not os.path.exists(R("results", "pe2")) and not os.path.exists(R("rtl", "pe2"))
+    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "tools"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert out.strip() == "", out

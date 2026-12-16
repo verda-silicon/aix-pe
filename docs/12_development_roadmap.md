@@ -42,3 +42,12 @@ for architecture review (docs/33); nothing is frozen. It was written against a p
 of what this roadmap lists under PE-8 (the L1 memory subsystem) now exists as RTL with generic bank models; the "complete PE workload
 simulation" of PE-8 does not. PE-1.5 and PE-2 are not started.
 
+## Status after the PE-1.5 conditional closure; PE-2 planning (docs/99)
+
+PE-1.5 is under CONDITIONAL ARCHITECTURAL CLOSURE with verification obligations open (docs/95, docs/96). **The table at the top of this document is
+the PROVISIONAL roadmap of PE-0 and is not the scope of PE-2.** The architecture owner defined PE-2 in docs/99: an integrated streaming matrix PE under
+an RTL tile sequencer and operand-context manager, INCLUDING command acceptance and completion and PE-local accumulation across K-blocks where required
+(which the table places under PE-7 and PE-3), and EXCLUDING a global command processor, a global tiling and K-blocking scheduler, a general-purpose
+epilogue engine, the vector unit, the NoC, an HBM controller, UCIe, multi-PE scheduling, the compiler and a technology flow. PE-2 is in PLANNING only
+(P0 and P1 submitted at Gate A: docs/100 to docs/104); no PE-2 RTL exists or is authorized.
+
