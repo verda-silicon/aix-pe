@@ -1,6 +1,6 @@
 {
  "note": "for every recorded formal group of stage f.2: the source files it read, by content hash, and whether they equal the files of the stage's final commit (the working tree until the stage is closed)",
- "compared_with": "the working tree",
+ "compared_with": "3bb5a3a",
  "groups": {
   "bugs": {
    "budget_line": "regression",

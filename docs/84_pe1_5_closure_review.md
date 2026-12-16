@@ -178,6 +178,7 @@ it to the tag now pins it to stage e's commit and that one line.
 | read latency 3 and 4 in the L1; run lists and thresholds | `ae2210c` (before the workload runs: XG1 to XG4 ran on this RTL) |
 | formal blocks added after the workload runs (no functional change: 1,200 mechanisms-off records identical afterwards) | `df804e4`, `f670a70` |
 | the candidate RTL of every recorded formal result of this stage | `f670a70` (no RTL file changed after it; `b712ffb` adds the one check of addition 1); each record carries the hash of every file it read; `results/pe1_5f2/formal/revisions.json` and docs/83 section 6 state whether those are the files of the stage's final commit |
+| the results, the obligation matrix and this review | `3bb5a3a` (the generated reports compare the records with the files of this commit); the commit after it only pins the report tool to it |
 | stage f, e, d.1, d records | their own final commits `95d27bb`, `d9e4d31`, `d15e203`, `df7ac65` |
 
 Reproduction: docs/83 section 7 (this stage), docs/78 section 7, docs/74 section 8, docs/71 section 6, docs/67. `make pe1_5d-reports` checks that every

@@ -19,7 +19,7 @@ gm = lambda v: math.exp(sum(math.log(a) for a in v) / len(v)) if v else float("n
 LINES = [("safety", "candidate safety closure", 8, ("safety",)), ("progress", "composed forward progress", 8, ("progress", "prog")), ("rlat4", "read latency 4", 6, ("rlat4",)), ("org", "L1ORG comparison", 4, ("org",)),
          ("regression", "integrated regression", 6, ("regression", "own", "reg_rc", "cfg", "guardb", "engb", "dmain", "pathcfg", "ownpath", "ownl1", "ctl", "agent", "bugs_c", "ebugs")), ("contingency", "contingency", 4, ("contingency",))]
 WL = ["rv_i_layered_g8_m8", "rv_ii_layered_g36_m4", "rv_iii_layered_g72_m4", "rv_iii_grouped_g84_m4", "kx64_stream", "kx64_result_heavy"]
-STAGE_COMMIT = None      # set to the stage's final commit when the stage is closed; until then the working tree
+STAGE_COMMIT = "3bb5a3a"      # the commit that holds the stage's results: its records are compared with ITS files
 
 
 def sha_now(f):
