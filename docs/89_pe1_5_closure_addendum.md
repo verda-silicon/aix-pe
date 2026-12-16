@@ -89,6 +89,17 @@ and no workload run was needed (0 of 24). The mechanisms-off comparison was repe
 stage b identical. Candidate regression on the stage's final files: docs/87 section 2 (every stage-f.2 check that reads a changed
 file and that the candidate needs; exceptions listed in docs/86 addition 3 with their reasons). The five timed-out checks of stages d and e were not run.
 
+**Proof assumptions and exact revisions.** Every `assume` of every formal block and harness the candidate's obligations read: docs/88 (66 statements in 29 files, 20 entries,
+each with provenance, justification and discharge; the newly introduced ones are M-flush (corrected), M-nonzero, M-absport, S-grant-wr, S-agent-delay,
+H-lane). Per lemma, the hash of every file it read: docs/82.
+
+| what | revision |
+|---|---|
+| owner decision and plan with the findings by reading, before any change | `25c7543` |
+| additions 1 to 8 of the plan, each before the runs it concerns (addition 8: while its one run was in progress) | `72012f5` (1), `1f8d392` (2), `d56ad97` (3), `465c2ef` (4), `0b8a93b` (5), `775cead` (6), `168bf01` (7), `4fa05a0` (8) |
+| the RTL (formal statements only) and the harnesses of every recorded result; results, matrices, this addendum | `c12a9a0`; docs/87 section 2 compares every record's file hashes with the files of this commit and names the five rows that differ (four seeded bugs and the timeout, on the harness before addition 4) |
+| stage f.2 (the design logic of this stage is byte-identical to it) | `945b0d3` |
+
 ## 6. Remaining blockers and deferred items (none waived)
 
 | item | state |

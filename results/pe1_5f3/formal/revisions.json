@@ -1,5 +1,5 @@
 {
- "what": "for each recorded group: the files its checks read whose content differs from the working tree",
+ "what": "for each recorded group: the files its checks read whose content differs from c12a9a0",
  "groups": {
   "bugs": {
    "files": 32,

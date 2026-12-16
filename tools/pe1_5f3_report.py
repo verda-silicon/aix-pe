@@ -12,7 +12,7 @@ sys.path[:0] = [os.path.dirname(__file__)]
 import pe1_5d_report as D  # noqa: E402
 RES = os.path.join(ROOT, "results", "pe1_5f3")
 table = D.table
-STAGE_COMMIT = None      # set to the stage's results commit when the stage is closed
+STAGE_COMMIT = "c12a9a0"      # the commit that holds the stage's results: its records are compared with ITS files
 LINES = [("ob3", "OB-3 read-side ownership", 8), ("ob8", "OB-8 composed progress", 6), ("ac70", "AC-70 fairness verification", 2), ("regression", "candidate regression", 2), ("contingency", "contingency", 2)]
 G2L = {"rdown": "ob3", "gfl": "ob3", "progd": "ob8", "l1svc": "ob8", "lane": "ac70", "ownpath": "contingency", "pathcfg": "contingency", "bugs": "regression (the `bug_rdown_*`, `bug_s2_*` rows: ob3)"}
 
