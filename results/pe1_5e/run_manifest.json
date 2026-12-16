@@ -1,0 +1,2283 @@
+{
+ "stage": "PE-1.5e",
+ "plan": "docs/72",
+ "evidence": "RTL-SIMULATED (C++ harness pe_sim), 64 x 64; the software and the external service model are simulation only; the agent is RTL",
+ "recorded": "before the first run of each list",
+ "cap": "150 RTL workload runs at 64 x 64",
+ "runs": 106,
+ "capacity": "512 KiB",
+ "arena_plan": {
+  "operand_arenas": 6,
+  "operand_tiles": 2,
+  "result_arenas": 2,
+  "result_readouts": 4
+ },
+ "provisional_interface_configuration": {
+  "L1OWNPR": 0,
+  "L1OWNRC": 1,
+  "selected_by": "docs/70 section 2 on the evidence of docs/71; not the product default"
+ },
+ "notes": {
+  "XE1": "single-port (1RW) banks, where the L1's bank arbiter decides between the ports' channels; with 1R1W banks reads and writes of the two ports rarely meet",
+  "XE3": "external request latency 64 cycles: with latency 0 an external request is outstanding for a few cycles and a credit limit of 2 or 4 never binds"
+ },
+ "sources_git_head": "d15e203",
+ "lists": {
+  "XE5": [
+   {
+    "id": "XE5__rv_i_layered_g8_m8__ideal",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "ideal",
+    "what": "reference: the harness's ideal agent (stage d), the same plan and hardware",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1
+    },
+    "opt": {},
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__ideal",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "ideal",
+    "what": "reference: the harness's ideal agent (stage d), the same plan and hardware",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1
+    },
+    "opt": {},
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__ideal",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "ideal",
+    "what": "reference: the harness's ideal agent (stage d), the same plan and hardware",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1
+    },
+    "opt": {},
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__ideal",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "ideal",
+    "what": "reference: the harness's ideal agent (stage d), the same plan and hardware",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1
+    },
+    "opt": {},
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__base",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "base",
+    "what": "the RTL agent: latency 0, 4 credits shared, 256 bytes per cycle steady, split link",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__base",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "base",
+    "what": "the RTL agent: latency 0, 4 credits shared, 256 bytes per cycle steady, split link",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__base",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "base",
+    "what": "the RTL agent: latency 0, 4 credits shared, 256 bytes per cycle steady, split link",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__base",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "base",
+    "what": "the RTL agent: latency 0, 4 credits shared, 256 bytes per cycle steady, split link",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__latency_16",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "latency_16",
+    "what": "external request latency 16 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 16,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__latency_16",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "latency_16",
+    "what": "external request latency 16 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 16,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__latency_16",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "latency_16",
+    "what": "external request latency 16 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 16,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__latency_16",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "latency_16",
+    "what": "external request latency 16 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 16,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__latency_64",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "latency_64",
+    "what": "external request latency 64 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__latency_64",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "latency_64",
+    "what": "external request latency 64 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__latency_64",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "latency_64",
+    "what": "external request latency 64 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__latency_64",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "latency_64",
+    "what": "external request latency 64 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__latency_256",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "latency_256",
+    "what": "external request latency 256 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__latency_256",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "latency_256",
+    "what": "external request latency 256 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__latency_256",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "latency_256",
+    "what": "external request latency 256 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__latency_256",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "latency_256",
+    "what": "external request latency 256 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 256,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__credits_1",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "credits_1",
+    "what": "credit limit 1",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 1,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__credits_1",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "credits_1",
+    "what": "credit limit 1",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 1,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__credits_1",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "credits_1",
+    "what": "credit limit 1",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 1,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__credits_1",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "credits_1",
+    "what": "credit limit 1",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 1,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__credits_2",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "credits_2",
+    "what": "credit limit 2",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__credits_2",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "credits_2",
+    "what": "credit limit 2",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__credits_2",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "credits_2",
+    "what": "credit limit 2",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__credits_2",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "credits_2",
+    "what": "credit limit 2",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__credits_8",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "credits_8",
+    "what": "credit limit 8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__credits_8",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "credits_8",
+    "what": "credit limit 8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__credits_8",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "credits_8",
+    "what": "credit limit 8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__credits_8",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "credits_8",
+    "what": "credit limit 8",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 8,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__shared_link_256",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "shared_link_256",
+    "what": "one link for both directions, 256 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__shared_link_256",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared_link_256",
+    "what": "one link for both directions, 256 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__shared_link_256",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "shared_link_256",
+    "what": "one link for both directions, 256 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__shared_link_256",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "shared_link_256",
+    "what": "one link for both directions, 256 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__shared_link_64",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "shared_link_64",
+    "what": "one link for both directions, 64 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__shared_link_64",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared_link_64",
+    "what": "one link for both directions, 64 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__shared_link_64",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "shared_link_64",
+    "what": "one link for both directions, 64 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__shared_link_64",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "shared_link_64",
+    "what": "one link for both directions, 64 bytes per cycle",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 1
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__split_link_64",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "split_link_64",
+    "what": "split link, 64 bytes per cycle per direction",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__split_link_64",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "split_link_64",
+    "what": "split link, 64 bytes per cycle per direction",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__kx64_stream__split_link_64",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "split_link_64",
+    "what": "split link, 64 bytes per cycle per direction",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__split_link_64",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "split_link_64",
+    "what": "split link, 64 bytes per cycle per direction",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "64 steady"
+   },
+   {
+    "id": "XE5__rv_i_layered_g8_m8__gated",
+    "list": "XE5",
+    "base": "rv_i_layered_g8_m8",
+    "config": "gated",
+    "what": "external availability: half of every 4,096 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE5__rv_iii_layered_g72_m4__gated",
+    "list": "XE5",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "gated",
+    "what": "external availability: half of every 4,096 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE5__kx64_stream__gated",
+    "list": "XE5",
+    "base": "kx64_stream",
+    "config": "gated",
+    "what": "external availability: half of every 4,096 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE5__kx64_result_heavy__gated",
+    "list": "XE5",
+    "base": "kx64_result_heavy",
+    "config": "gated",
+    "what": "external availability: half of every 4,096 cycles",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   }
+  ],
+  "XE1": [
+   {
+    "id": "XE1__rv_i_layered_g8_m8__round_robin__steady",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__round_robin__gated",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__round_robin__steady",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__round_robin__gated",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_stream__round_robin__steady",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_stream__round_robin__gated",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__round_robin__steady",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__round_robin__gated",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "round_robin",
+    "what": "reference: round robin",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__static_levels__steady",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__static_levels__gated",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__static_levels__steady",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__static_levels__gated",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_stream__static_levels__steady",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_stream__static_levels__gated",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__static_levels__steady",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__static_levels__gated",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "static_levels",
+    "what": "reference: R4 with static levels (the PE urgent, the system port last)",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0,
+     "l1pr": 0,
+     "l1pw": 0,
+     "l1spr": 3,
+     "l1spw": 3
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__retirement_aware__steady",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__retirement_aware__gated",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__retirement_aware__steady",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__retirement_aware__gated",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_stream__retirement_aware__steady",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_stream__retirement_aware__gated",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__retirement_aware__steady",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__retirement_aware__gated",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "retirement_aware",
+    "what": "candidate: a port is urgent while an entry is RETIRING with a request of that port outstanding on it",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 1
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__inverted__steady",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__inverted__gated",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__inverted__steady",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__inverted__gated",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_stream__inverted__steady",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_stream__inverted__gated",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__inverted__steady",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__inverted__gated",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "inverted",
+    "what": "wrong on purpose: urgent exactly when it has no such request",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 2
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__random__steady",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_i_layered_g8_m8__random__gated",
+    "list": "XE1",
+    "base": "rv_i_layered_g8_m8",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__random__steady",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__rv_iii_layered_g72_m4__random__gated",
+    "list": "XE1",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_stream__random__steady",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_stream__random__gated",
+    "list": "XE1",
+    "base": "kx64_stream",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__random__steady",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256 steady"
+   },
+   {
+    "id": "XE1__kx64_result_heavy__random__gated",
+    "list": "XE1",
+    "base": "kx64_result_heavy",
+    "config": "random",
+    "what": "wrong on purpose: random hints",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1,
+     "L1TP": 0,
+     "L1POL": 4,
+     "L1URG": 3
+    },
+    "opt": {
+     "xlat": 0,
+     "xshared": 0
+    },
+    "ext": "256, half of every 4,096"
+   }
+  ],
+  "XE3": [
+   {
+    "id": "XE3__symmetric__fixed__2",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "fixed, 2 credits",
+    "what": "credit mode fixed, 2 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__symmetric__fixed__4",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "fixed, 4 credits",
+    "what": "credit mode fixed, 4 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__IN-heavy__fixed__2",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "fixed, 2 credits",
+    "what": "credit mode fixed, 2 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__IN-heavy__fixed__4",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "fixed, 4 credits",
+    "what": "credit mode fixed, 4 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__fixed__2",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "fixed, 2 credits",
+    "what": "credit mode fixed, 2 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__fixed__4",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "fixed, 4 credits",
+    "what": "credit mode fixed, 4 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 0
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3__symmetric__shared__2",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "shared, 2 credits",
+    "what": "credit mode shared, 2 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__symmetric__shared__4",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "shared, 4 credits",
+    "what": "credit mode shared, 4 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__IN-heavy__shared__2",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared, 2 credits",
+    "what": "credit mode shared, 2 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__IN-heavy__shared__4",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared, 4 credits",
+    "what": "credit mode shared, 4 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__shared__2",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "shared, 2 credits",
+    "what": "credit mode shared, 2 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__shared__4",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "shared, 4 credits",
+    "what": "credit mode shared, 4 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 1
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3__symmetric__shared_with_reserve__2",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "shared_with_reserve, 2 credits",
+    "what": "credit mode shared_with_reserve, 2 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__symmetric__shared_with_reserve__4",
+    "list": "XE3",
+    "base": "kx64_stream",
+    "config": "shared_with_reserve, 4 credits",
+    "what": "credit mode shared_with_reserve, 4 credits, symmetric traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "symmetric"
+   },
+   {
+    "id": "XE3__IN-heavy__shared_with_reserve__2",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared_with_reserve, 2 credits",
+    "what": "credit mode shared_with_reserve, 2 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__IN-heavy__shared_with_reserve__4",
+    "list": "XE3",
+    "base": "rv_iii_layered_g72_m4",
+    "config": "shared_with_reserve, 4 credits",
+    "what": "credit mode shared_with_reserve, 4 credits, IN-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "IN-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__shared_with_reserve__2",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "shared_with_reserve, 2 credits",
+    "what": "credit mode shared_with_reserve, 2 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 2,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   },
+   {
+    "id": "XE3__OUT-heavy__shared_with_reserve__4",
+    "list": "XE3",
+    "base": "kx64_result_heavy",
+    "config": "shared_with_reserve, 4 credits",
+    "what": "credit mode shared_with_reserve, 4 credits, OUT-heavy traffic; external request latency 64 so that the credits bind",
+    "hw": {
+     "L1CFGV": 1,
+     "L1OWN": 1,
+     "L1OWNRC": 1,
+     "SYSA": 1,
+     "SACR": 4,
+     "SACRM": 2
+    },
+    "opt": {
+     "xlat": 64,
+     "xshared": 0
+    },
+    "ext": "256 steady",
+    "traffic": "OUT-heavy"
+   }
+  ]
+ }
+}

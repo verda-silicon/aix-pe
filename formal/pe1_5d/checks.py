@@ -33,7 +33,7 @@ C("own_token_across_l1_reset", "FD5", "own", "own_ind", OWN, dict(TKRESET=1, RES
 def seeded(name, base, fn, old, new, what, row=None, depth=None, expect="FAIL"):
     b = next(c for c in CHECKS if c["name"] == base)
     kw = {k: b[k] for k in ("probes", "variant", "rtl_defines") if k in b}
-    C("bug_" + name, row or b["row"], "bugs", b["top"], b["files"], b["params"], depth or b["depth"], b["k"], (f"SEEDED BUG (expect a counterexample from reset), refuted by {base}: {what}" if expect == "FAIL" else f"CHANGE PREDICTED NOT TO BE REFUTED by {base}: {what}"),
+    C("bug_" + name, row or b["row"], "ebugs" if b["group"] in ("agent", "ctl", "hint") else "bugs", b["top"], b["files"], b["params"], depth or b["depth"], b["k"], (f"SEEDED BUG (expect a counterexample from reset), refuted by {base}: {what}" if expect == "FAIL" else f"CHANGE PREDICTED NOT TO BE REFUTED by {base}: {what}"),
       defines=b["defines"], mutate=[(fn, old, new)], expect=expect, **kw)
 
 
@@ -229,3 +229,23 @@ seeded("reg_operation_linearized_twice", RT, "l1_own.v", "    lz_v <= (RC != 0) 
        "a waiting operation stays for a second cycle: linearized and answered twice (RC-7)", row="FR6")
 seeded("reg_guard_b_second_seal_while_waiting", "reg_guard_b_late_answer", "l0_dma_out_guard_b.v", "  assign rc_valid = need && !sw && link_up && !lkab;", "  assign rc_valid = need && link_up && !lkab;",
        "the guard asks for the seal again in every cycle in which its answer has not come", row="FR9")
+
+# ================================================================ PE-1.5 stage e (docs/72 section 6): the system-side agent, the control arbiter's bound, free hints
+AGT = [R("rtl", "sys", "sys_agent.v")]
+AG = dict(WB=1, NI=2, NO=2, OPQ=2, RSQ=2, FW=2, FR=2, CR=2, CRM=1, TKW=3, RW=1, GW=2, AW1=3, PW=1, NP=2, TGW=3)
+AGW = ("INDUCTIVE. rtl/sys/sys_agent.v alone, EVERY input free (the software, the L1 port with any refusal, word rate, acknowledgment, control answer, flush and reset pattern, the external service): A1 credit "
+       "conservation (FE4: the credits held are exactly the external requests granted whose words have not all moved; never more than CR; none during an abort); A2 the stages in order; A3 operation "
+       "conservation (FE6: taken = answered + queued + in flight + waiting for a response place); A4 authorization before external effect, a refused operation takes no credit; A5 the queues. REDUCED: "
+       "queues of 2, 2 in flight per direction, {c} credits, credit mode {m}")
+for tag, par in (("shared", dict()), ("fixed", dict(CRM=0)), ("reserve_3_credits", dict(CRM=2, CR=3)), ("shared_4_credits_3_in_flight", dict(CR=4, FW=3, FR=3))):
+    f = dict(AG, **par)
+    C(f"agent_{tag}", "FE4,FE6", "agent", "sys_agent", AGT, f, 14, 1, AGW.format(c=f["CR"], m=("fixed", "shared", "shared with a reserve")[f["CRM"]]), rtl_defines=["FORMAL_AGT"], defines=["FORMAL"], cover=30)
+AT = "agent_shared"
+seeded("agent_credit_not_returned_at_abort", AT, "sys_agent.v", "      crw <= {CW{1'b0}}; crr <= {CW{1'b0}}; w_rem <= 16'd0; r_rem <= 16'd0;", "      w_rem <= 16'd0; r_rem <= 16'd0;", "credits lost over a flush or an L1 reset (FE4)", row="FE4")
+seeded("agent_credit_taken_at_authorization", AT, "sys_agent.v", "    crw <= crw + ((x_fire && !x_sel) ? 1'b1 : 1'b0) - (w_last ? 1'b1 : 1'b0);", "    crw <= crw + (w_auth ? 1'b1 : 1'b0) - (w_last ? 1'b1 : 1'b0);",
+       "a credit is taken when the L1 accepts the request instead of when the external request is granted: counted against the wrong event (FE4)", row="FE4")
+seeded("agent_credit_limit_ignored", AT, "sys_agent.v", "wire w_cok = (CRM == 0) ? (crw < CR / 2) : (CRM == 1) ? (ctot < CR) :", "wire w_cok = (CRM == 0) ? (crw < CR / 2) : (CRM == 1) ? 1'b1 :", "refills take external requests beyond the credit limit (FE4)", row="FE4")
+seeded("agent_external_request_before_authorization", AT, "sys_agent.v", "  wire w_want = (wc_xr != wc_all), r_want = (rc_xr != rc_all);", "  wire w_want = (wc_xr != wc_all) || (qn[0] != 0), r_want = (rc_xr != rc_all);",
+       "an external request is issued for a refill that is only queued: an external effect before authorization", row="FE6")
+seeded("agent_refusal_without_response", AT, "sys_agent.v", "    if (w_fire && wq_err) begin hw_v <= 1'b1;", "    if (w_fire && wq_err && wq_code[3]) begin hw_v <= 1'b1;", "a refill refused with a code of docs/39 gets no response: an operation is lost (FE6)", row="FE6")
+seeded("agent_response_twice", AT, "sys_agent.v", "      if (s_hw) hw_v <= 1'b0;", "      if (s_hw && !r_pop) hw_v <= 1'b0;", "a refusal is answered twice when a response is taken in the same cycle (FE6)", row="FE6")

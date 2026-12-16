@@ -48,7 +48,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
   // observation: credits held by refills and by drains; operations in flight; an operation waits for a credit; for a place in the response queue
   output wire [CW-1:0] o_crw, output wire [CW-1:0] o_crr, output wire [FWW:0] o_fw, output wire [FRW:0] o_fr, output wire o_wcred, output wire o_wresp
 );
-  generate if (OPQ < 1 || RSQ < 2 || FW < 1 || FR < 1 || CR < 2 || CRM > 2 || NP < 1) begin : g_illegal PE_ILLEGAL_PARAMETERS_sys_agent u(); end endgenerate
+  generate if (OPQ < 1 || RSQ < 2 || FW < 1 || FR < 1 || CR < 1 || (CRM == 0 && CR < 2) || (CRM == 2 && CR < 2) || CRM > 2 || NP < 1) begin : g_illegal PE_ILLEGAL_PARAMETERS_sys_agent u(); end endgenerate
   localparam [1:0] ST_OK = 2'd0, ST_AB = 2'd1, ST_REF = 2'd2, ST_DEN = 2'd3;
   // ---------------------------------------------------------------- the three operation queues
   localparam OB = 3 + 32 + 16 + TKW + TGW + 2 * AW1 + PW + NP;
@@ -210,7 +210,7 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     rsn <= rsn + (s_any ? 1'b1 : 1'b0) - (r_pop ? 1'b1 : 1'b0);
     // abort: a FLUSH operation, or the L1's reset
     if (c_flush || (l1rst && !ab)) begin
-      ab <= 1'b1; fq <= 1'b1; c_fl <= c_flush; c_wait <= 1'b0;
+      ab <= 1'b1; fq <= 1'b1; c_fl <= c_flush && !l1rst; c_wait <= 1'b0;      // an abort that an L1 reset starts does not serve a FLUSH operation that reaches the head in the same cycle: it is done afterwards
       // what is in flight ends: nothing more moves; the credits are returned; positions collapse so that only "acknowledged" (OK) and the rest (ABORTED) remain
       crw <= {CW{1'b0}}; crr <= {CW{1'b0}}; w_rem <= 16'd0; r_rem <= 16'd0;
       wc_xr <= wc_all + (w_auth ? 1'b1 : 1'b0) - (w_resp ? 1'b1 : 1'b0);
@@ -234,4 +234,51 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
   `undef HI
   `undef WR
   `undef RD
+`ifdef FORMAL_AGT
+  // PE-1.5 stage e (formal/pe1_5d.py, group agent; docs/72: FE4, FE6). An inductive invariant with EVERY input free: the software, the L1 port (readies, refusals with
+  // any code, words, acknowledgments, control answers at any time, flush done and open in any pattern) and the external service. Nothing is assumed.
+  //   A1  FE4, CREDIT CONSERVATION: the credits held by refills are exactly the refills whose external request is granted and whose words have not all moved; the
+  //       same for drains; never more than CR in all (FIXED: never more than its share per direction); none is held during an abort. So no credit is counted
+  //       twice and none is lost over a completion, a refusal, a flush or an L1 reset
+  //   A2  the stages of the operations in flight are ordered: acknowledged <= words moved <= external request granted <= authorized <= the limit
+  //   A3  FE6, OPERATION CONSERVATION: operations taken = responses formed + operations queued + in flight + refusals and control answers waiting for their place
+  //   A4  AUTHORIZATION BEFORE EXTERNAL EFFECT: an external request is offered only for an operation whose L1 request was accepted and that has none; a refused
+  //       operation takes no credit (the credits change only at an external grant and at a last word)
+  //   A5  the queues: never more than their capacity; pointers and counts agree
+  reg f_init = 1'b1; always @(posedge clk) f_init <= 1'b0;
+  always @(*) if (f_init) assume (!rst_n); else assume (rst_n);
+  reg [7:0] f_in, f_out; reg f_pv; reg [CW-1:0] f_crw, f_crr; reg f_xw, f_xr, f_wl, f_rl, f_ab0;
+  always @(posedge clk) if (!rst_n) begin f_in <= 8'd0; f_out <= 8'd0; f_pv <= 1'b0; end else begin
+    f_in <= f_in + (push ? 8'd1 : 8'd0); f_out <= f_out + (s_any ? 8'd1 : 8'd0);
+    f_pv <= 1'b1; f_crw <= crw; f_crr <= crr; f_xw <= x_fire && !x_sel; f_xr <= x_fire && x_sel; f_wl <= w_last; f_rl <= r_last; f_ab0 <= c_flush || (l1rst && !ab);
+  end
+  wire [7:0] f_held = {{(7-QW){1'b0}}, qn[0]} + {{(7-QW){1'b0}}, qn[1]} + {{(7-QW){1'b0}}, qn[2]} + {{(7-FWW){1'b0}}, wc_all} + {{(7-FRW){1'b0}}, rc_all} + {7'd0, hw_v} + {7'd0, hr_v} + {7'd0, hc_v};
+  always @(*) if (!f_init) begin
+    // A1
+    if (!ab) begin assert ({1'b0, crw} == wc_xr - wc_dt); assert ({1'b0, crr} == rc_xr - rc_dt); end else assert (crw == 0 && crr == 0);
+    assert ({1'b0, crw} + {1'b0, crr} <= CR);
+    if (CRM == 0) assert (crw <= CR / 2 && crr <= CR - CR / 2);
+    // A2
+    assert (wc_ak <= wc_dt && wc_dt <= wc_xr && wc_xr <= wc_all && wc_all <= FW);
+    assert (rc_dt <= rc_xr && rc_xr <= rc_all && rc_all <= FR);
+    if (ab) assert (wc_xr == wc_all && rc_xr == rc_all);      // during the sweep nothing waits for an external request any more
+    // A3
+    assert (f_in - f_out == f_held);
+    // A4
+    if (x_valid) assert (!ab && (x_sel ? (rc_xr != rc_all) : (wc_xr != wc_all)));
+    if (f_pv && !f_ab0 && !ab) begin assert (crw == f_crw + (f_xw ? 1'b1 : 1'b0) - (f_wl ? 1'b1 : 1'b0)); assert (crr == f_crr + (f_xr ? 1'b1 : 1'b0) - (f_rl ? 1'b1 : 1'b0)); end
+    // A5
+    assert (qn[0] <= OPQ && qn[1] <= OPQ && qn[2] <= OPQ && rsn <= RSQ && qh[0] < OPQ && qh[1] < OPQ && qh[2] < OPQ && rsh < RSQ && rst_ < RSQ);
+    assert ((({4'd0, rsh} + {4'd0, rsn}) % RSQ) == {4'd0, rst_});
+    assert (!(c_wait && hc_v));
+    for (i = 0; i < 3; i = i + 1) assert ((({4'd0, qh[i]} + {4'd0, qn[i]}) % OPQ) == {4'd0, qt[i]} && qt[i] < OPQ);
+    if (c_wait) assert (qn[2] != 0 && c_is_rc && !ab);          // a control answer is awaited only for the control operation at the head, and not during an abort
+    if (c_fl) assert (ab && qn[2] != 0 && ck == 3'd6 && !c_wait && !hc_v);      // an abort a FLUSH operation started: that operation is at the head until the sweep is done
+    if (ab) assert (fq);
+    // reachability
+    cover (s_any && s_w && w_st == ST_OK); cover (s_any && s_r && r_st == ST_OK); cover (s_any && s_hw && hw_s == ST_DEN); cover (s_any && s_hr && hr_s == ST_REF);
+    cover (s_any && s_w && w_st == ST_AB); cover (s_any && s_c && hc_s == ST_AB); cover (o_wcred); cover (o_wresp); cover (sweep_done && c_fl); cover (l1rst && !ab && wc_all != 0);
+    cover (crw + crr == CR); cover (x_fire && w_last); cover (w_ack && ab);
+  end
+`endif
 endmodule

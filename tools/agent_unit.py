@@ -62,7 +62,7 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
     xin, xout = [], []                         # external: accepted requests per direction (tag, words, moved)
     rc_wait = []                               # control answers due: [cycles, err, code, state, gen, tag]
     openp, fl_cnt, l1rst = True, 0, 0
-    n_resp = n_ops = 0; grace = 0; xf_prev = False
+    n_resp = n_ops = 0; grace = 0; xf_prev = False; rst_cyc = -9
     quiet = False
     try:
         for c in range(cycles + 600):
@@ -197,13 +197,14 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
             # which for an L1 reset is a cycle or two after the port's side (it learns of the reset from the port)
             if o["fl_req"] and openp:
                 openp = False; fl_cnt = 2; rdq.clear(); wrq.clear(); acks.clear(); rc_wait.clear()
-                if l1i[2] < len(order[2]) and ops[order[2][l1i[2]]]["kind"] == 6 and ops[order[2][l1i[2]]]["state"] == "queued":
-                    ops[order[2][l1i[2]]]["state"] = "flushing"; cnt("flushes")
             elif l1rst == 3 and openp:
-                openp = False; fl_cnt = 0; rdq.clear(); wrq.clear(); acks.clear(); rc_wait.clear(); cnt("l1_resets")
+                openp = False; fl_cnt = 0; rdq.clear(); wrq.clear(); acks.clear(); rc_wait.clear(); cnt("l1_resets"); rst_cyc = c
             if l1rst:
                 l1rst -= 1
             aborted_now = bool(o["x_flush"]) and not xf_prev; xf_prev = bool(o["x_flush"])
+            # a FLUSH operation at the head of the control class when the agent starts an abort is the abort's cause, or is served by it (an L1 reset in the same cycle)
+            if aborted_now and l1i[2] < len(order[2]) and ops[order[2][l1i[2]]]["kind"] == 6 and ops[order[2][l1i[2]]]["state"] == "queued" and c != rst_cyc + 2:      # (an abort that starts two cycles after an L1 reset is the reset's)
+                ops[order[2][l1i[2]]]["state"] = "flushing"; cnt("flushes")
             if aborted_now:
                 for r in ops.values():
                     if r["state"] in ("authorized", "data") or (r["state"] == "moved" and r["cls"] == 0):
@@ -219,8 +220,8 @@ def one(seed, cycles=4000, CR=4, CRM=1, FW=2, FR=2, OPQ=4, RSQ=4, rc_late=0, ove
                     fl_cnt -= 1
                 elif not o["fl_req"] and l1rst == 0:
                     openp = True
-                    if l1i[2] < len(order[2]) and ops[order[2][l1i[2]]]["state"] == "flushing":
-                        ops[order[2][l1i[2]]]["state"] = "answered"; ops[order[2][l1i[2]]]["exp"] = (OK, 0); l1i[2] += 1
+            if not o["fl_req"] and l1i[2] < len(order[2]) and order[2][l1i[2]] in ops and ops[order[2][l1i[2]]]["state"] == "flushing":      # the agent's flush handshake is over: its FLUSH operation is done
+                ops[order[2][l1i[2]]]["state"] = "answered"; ops[order[2][l1i[2]]]["exp"] = (OK, 0); l1i[2] += 1
             # ---- responses
             if o["r_valid"] and d["r_ready"]:
                 r = ops.get(o["r_tag"])
