@@ -1,0 +1,3593 @@
+{
+ "evidence": "RTL-SIMULATED in two benches (C++ and SystemVerilog), logs identical; every log checked against the scenario's expectations, written from the contract (docs/60)",
+ "points": {
+  "dev_4_entries_gw2__rb": {
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "NC": 2,
+   "F": 4,
+   "NP": 1,
+   "BW": 16,
+   "PF": 2,
+   "BWR": 2,
+   "TOPO": 0,
+   "DENSE": 0,
+   "L0NB": 4,
+   "L0WB": 8,
+   "L0DEPTH": 64,
+   "L0RLAT": 1,
+   "L0TP": 1,
+   "L0MAP": 0,
+   "L0RB": 6,
+   "L0ARB": 0,
+   "L0ACC": 1,
+   "L0FIX": 0,
+   "L0MASKG": 1,
+   "L0RDW": 0,
+   "L0RARB": 0,
+   "L0RBND": 8,
+   "L0WARB": 4,
+   "L0WBND": 4,
+   "L0WFIX": 0,
+   "NCB": 1,
+   "CARB": 0,
+   "DMA": 1,
+   "GVU": 1,
+   "INGQ": 16,
+   "INGNI": 4,
+   "INGORG": 2,
+   "L0RX": 1,
+   "L0RPOL": 3,
+   "DMAO": 1,
+   "DOISS": 0,
+   "DONL": 4,
+   "DORW": 16,
+   "DOEGQ": 0,
+   "DONO": 4,
+   "L1": 1,
+   "L1NB": 8,
+   "L1DEPTH": 2048,
+   "L1MASKG": 1,
+   "L1TP": 1,
+   "L1RLAT": 1,
+   "L1NP": 2,
+   "L1NLR": 4,
+   "L1NLW": 4,
+   "L1RQ": 4,
+   "L1WQ": 4,
+   "L1RB": 16,
+   "L1WF": 16,
+   "L1POL": 1,
+   "L1BND": 16,
+   "L1CV": 2,
+   "DMAC": 1,
+   "DIDQ": 4,
+   "DIOQ": 2,
+   "DMADQ": 2,
+   "DODQ": 2,
+   "DOCQ": 4,
+   "L1ORG": 0,
+   "L1CFGV": 1,
+   "L1OWN": 1,
+   "L1OWNR": 4,
+   "L1OWNGW": 2,
+   "L1OWNRB": 1
+  },
+  "dev_4_entries_gw2__rc_rb": {
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "NC": 2,
+   "F": 4,
+   "NP": 1,
+   "BW": 16,
+   "PF": 2,
+   "BWR": 2,
+   "TOPO": 0,
+   "DENSE": 0,
+   "L0NB": 4,
+   "L0WB": 8,
+   "L0DEPTH": 64,
+   "L0RLAT": 1,
+   "L0TP": 1,
+   "L0MAP": 0,
+   "L0RB": 6,
+   "L0ARB": 0,
+   "L0ACC": 1,
+   "L0FIX": 0,
+   "L0MASKG": 1,
+   "L0RDW": 0,
+   "L0RARB": 0,
+   "L0RBND": 8,
+   "L0WARB": 4,
+   "L0WBND": 4,
+   "L0WFIX": 0,
+   "NCB": 1,
+   "CARB": 0,
+   "DMA": 1,
+   "GVU": 1,
+   "INGQ": 16,
+   "INGNI": 4,
+   "INGORG": 2,
+   "L0RX": 1,
+   "L0RPOL": 3,
+   "DMAO": 1,
+   "DOISS": 0,
+   "DONL": 4,
+   "DORW": 16,
+   "DOEGQ": 0,
+   "DONO": 4,
+   "L1": 1,
+   "L1NB": 8,
+   "L1DEPTH": 2048,
+   "L1MASKG": 1,
+   "L1TP": 1,
+   "L1RLAT": 1,
+   "L1NP": 2,
+   "L1NLR": 4,
+   "L1NLW": 4,
+   "L1RQ": 4,
+   "L1WQ": 4,
+   "L1RB": 16,
+   "L1WF": 16,
+   "L1POL": 1,
+   "L1BND": 16,
+   "L1CV": 2,
+   "DMAC": 1,
+   "DIDQ": 4,
+   "DIOQ": 2,
+   "DMADQ": 2,
+   "DODQ": 2,
+   "DOCQ": 4,
+   "L1ORG": 0,
+   "L1CFGV": 1,
+   "L1OWN": 1,
+   "L1OWNR": 4,
+   "L1OWNGW": 2,
+   "L1OWNRC": 1,
+   "L1OWNRB": 1
+  },
+  "1rw_latency_2_8_entries_bypass__rb": {
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "NC": 2,
+   "F": 4,
+   "NP": 1,
+   "BW": 16,
+   "PF": 2,
+   "BWR": 2,
+   "TOPO": 0,
+   "DENSE": 0,
+   "L0NB": 4,
+   "L0WB": 8,
+   "L0DEPTH": 64,
+   "L0RLAT": 1,
+   "L0TP": 1,
+   "L0MAP": 0,
+   "L0RB": 6,
+   "L0ARB": 0,
+   "L0ACC": 1,
+   "L0FIX": 0,
+   "L0MASKG": 1,
+   "L0RDW": 0,
+   "L0RARB": 0,
+   "L0RBND": 8,
+   "L0WARB": 4,
+   "L0WBND": 4,
+   "L0WFIX": 0,
+   "NCB": 1,
+   "CARB": 0,
+   "DMA": 1,
+   "GVU": 1,
+   "INGQ": 16,
+   "INGNI": 4,
+   "INGORG": 2,
+   "L0RX": 1,
+   "L0RPOL": 3,
+   "DMAO": 1,
+   "DOISS": 0,
+   "DONL": 4,
+   "DORW": 16,
+   "DOEGQ": 0,
+   "DONO": 4,
+   "L1": 1,
+   "L1NB": 4,
+   "L1DEPTH": 4096,
+   "L1MASKG": 1,
+   "L1TP": 0,
+   "L1RLAT": 2,
+   "L1NP": 2,
+   "L1NLR": 4,
+   "L1NLW": 4,
+   "L1RQ": 4,
+   "L1WQ": 4,
+   "L1RB": 16,
+   "L1WF": 16,
+   "L1POL": 1,
+   "L1BND": 16,
+   "L1CV": 2,
+   "DMAC": 1,
+   "DIDQ": 4,
+   "DIOQ": 4,
+   "DMADQ": 2,
+   "DODQ": 2,
+   "DOCQ": 4,
+   "L1ORG": 0,
+   "L1CFGV": 1,
+   "L1OWN": 1,
+   "L1OWNR": 8,
+   "L1OWNGW": 2,
+   "DOBYP": 1,
+   "L1OWNRB": 1
+  },
+  "1rw_latency_2_8_entries_bypass__rc_rb": {
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "NC": 2,
+   "F": 4,
+   "NP": 1,
+   "BW": 16,
+   "PF": 2,
+   "BWR": 2,
+   "TOPO": 0,
+   "DENSE": 0,
+   "L0NB": 4,
+   "L0WB": 8,
+   "L0DEPTH": 64,
+   "L0RLAT": 1,
+   "L0TP": 1,
+   "L0MAP": 0,
+   "L0RB": 6,
+   "L0ARB": 0,
+   "L0ACC": 1,
+   "L0FIX": 0,
+   "L0MASKG": 1,
+   "L0RDW": 0,
+   "L0RARB": 0,
+   "L0RBND": 8,
+   "L0WARB": 4,
+   "L0WBND": 4,
+   "L0WFIX": 0,
+   "NCB": 1,
+   "CARB": 0,
+   "DMA": 1,
+   "GVU": 1,
+   "INGQ": 16,
+   "INGNI": 4,
+   "INGORG": 2,
+   "L0RX": 1,
+   "L0RPOL": 3,
+   "DMAO": 1,
+   "DOISS": 0,
+   "DONL": 4,
+   "DORW": 16,
+   "DOEGQ": 0,
+   "DONO": 4,
+   "L1": 1,
+   "L1NB": 4,
+   "L1DEPTH": 4096,
+   "L1MASKG": 1,
+   "L1TP": 0,
+   "L1RLAT": 2,
+   "L1NP": 2,
+   "L1NLR": 4,
+   "L1NLW": 4,
+   "L1RQ": 4,
+   "L1WQ": 4,
+   "L1RB": 16,
+   "L1WF": 16,
+   "L1POL": 1,
+   "L1BND": 16,
+   "L1CV": 2,
+   "DMAC": 1,
+   "DIDQ": 4,
+   "DIOQ": 4,
+   "DMADQ": 2,
+   "DODQ": 2,
+   "DOCQ": 4,
+   "L1ORG": 0,
+   "L1CFGV": 1,
+   "L1OWN": 1,
+   "L1OWNR": 8,
+   "L1OWNGW": 2,
+   "DOBYP": 1,
+   "L1OWNRC": 1,
+   "L1OWNRB": 1
+  }
+ },
+ "runs": 60,
+ "passed": 60,
+ "rows": [
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "arena_lifecycle",
+   "rows": "FD2, FD3, FD7; AQ-1, AQ-2, AQ-4, PM-2, PM-3, VP-1",
+   "what": "an operand arena: acquired by the system side, written, read by the PE BEFORE the seal (DENIED, nothing written to L0) while its writer reads its own committed words (allowed: visibility is not permission), sealed, read by the PE (OK), released; the entry FREE with the next generation",
+   "shows_an_expected_alias": false,
+   "cycles": 245,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "ACQUIRE accepted, generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "the refill is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the PE's transfer before the seal ends DENIED, the one after it OK",
+     "holds": true
+    },
+    {
+     "expectation": "the writer's read of its WRITING arena is accepted and returns the committed words",
+     "holds": true
+    },
+    {
+     "expectation": "a write after the seal is refused STATE",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, SEALED, RETIRING, FREE",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: FREE, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no L0 write before the seal",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 32 .. 47 hold the words of write 5",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1b4bbc69b71ca76f",
+   "log_sha256": "21ccf0b6c56c7637",
+   "control_operations": 4,
+   "requests_port_1": 3,
+   "refused_port_1": 1,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 1,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "result_arena_seal_by_completion",
+   "rows": "FD18; AQ-3, AQ-8, CT-5, PM-6",
+   "what": "a result arena written by the PE: a read-out without the flag does not seal; the last one, with the flag, seals at its completion and the drain is accepted only then. Second generation: the arena is RELEASED while a flagged read-out is outstanding: the read-out completes OK, its seal is refused, the RETIRING arena never returns to SEALED",
+   "shows_an_expected_alias": false,
+   "cycles": 228,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "holds": true
+    },
+    {
+     "expectation": "the drain before the seal is refused STATE, after it accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the L0 words",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE of the second generation is accepted while read-out 3 is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: W, S, R, F, W, R, F: never SEALED in the second generation",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after read-out 3 completed",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 195 hold L0 words 64 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "13b89a8d831e503a",
+   "log_sha256": "beea09b94ed850c2",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 1,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "seal_with_another_writer_outstanding",
+   "rows": "FD18, FD3; AQ-3",
+   "what": "two read-outs into one arena are authorized together; the first carries the seal flag and completes while the second is still writing: nothing is sealed and its outcome says so; a later flagged read-out seals",
+   "shows_an_expected_alias": false,
+   "cycles": 156,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed; OK; OK sealed",
+     "holds": true
+    },
+    {
+     "expectation": "read-out 2 was authorized before read-out 1 completed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING until the last seal",
+     "holds": true
+    },
+    {
+     "expectation": "the drain after the seal is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 300 .. 303 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 304 .. 383 hold L0 words 16 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 400 .. 403 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "eb8e0753582754c2",
+   "log_sha256": "00f392042bcb3568",
+   "control_operations": 1,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "release_with_a_write_outstanding_and_reuse",
+   "rows": "FD4, FD12, FD13, FD14; AQ-4, AQ-5, RG-2, TK-4, CT-3",
+   "what": "an arena is RELEASED while a long refill of it is outstanding: the release is accepted at once, the arena RETIRES; an ACQUIRE that overlaps it is refused OVERLAP, one of its entry INUSE; the refill commits all its words into the retiring range; then the entry is FREE with the next generation, the range is acquired by another entry, and requests with the old token are refused",
+   "shows_an_expected_alias": false,
+   "cycles": 131,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted while the refill is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "after the retirement both are accepted; entry 0 has generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "all 128 words of the refill are in the retiring range",
+     "holds": true
+    },
+    {
+     "expectation": "a write with the old token: STATE while the entry is FREE, TOKEN after it was acquired again; with the new token accepted",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1ec630b9bd207301",
+   "log_sha256": "ca79f2b41b8d16c0",
+   "control_operations": 6,
+   "requests_port_1": 4,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "manager_flush_with_the_pe_writing",
+   "rows": "FD12, FD20; RS-3, PM-6, AQ-5",
+   "what": "the manager (port 1) is flushed while a read-out of the PE into its arena is outstanding: the arena retires at once, the PE's read-out is not disturbed and ends OK with every word committed, the entry is FREE only then; the manager, open again without a new configuration (a port flush keeps the pending one), acquires the range again",
+   "shows_an_expected_alias": false,
+   "cycles": 135,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the read-out ends OK; its seal is refused (the arena was retiring)",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, RETIRING, FREE, WRITING",
+     "holds": true
+    },
+    {
+     "expectation": "it retires in the cycle after the manager's port closes",
+     "holds": true
+    },
+    {
+     "expectation": "FREE only after the PE's completion",
+     "holds": true
+    },
+    {
+     "expectation": "the second ACQUIRE is accepted with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 200 .. 319 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "c5206e3f434af3fc",
+   "log_sha256": "0310fe88a165c070",
+   "control_operations": 2,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "denied_is_isolated",
+   "rows": "FD10, FD15, FD16; RF-3, DA-2, DA-4",
+   "what": "descriptors with a wrong token between descriptors with the right one, in both directions and pipelined: each ends DENIED, the others OK; a denied read-out reads no L0 word, releases no source and commits nothing, whether it meets the engine busy or idle; a denied transfer writes no L0 word; the link never aborts",
+   "shows_an_expected_alias": false,
+   "cycles": 219,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "transfers: OK, DENIED (TOKEN), OK, DENIED (the PE is no reader of entry 1), DENIED (BOUNDS: outside entry 0)",
+     "holds": true
+    },
+    {
+     "expectation": "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "holds": true
+    },
+    {
+     "expectation": "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs",
+     "holds": true
+    },
+    {
+     "expectation": "source releases: read-outs 11 and 13 only",
+     "holds": true
+    },
+    {
+     "expectation": "L0 writes: exactly the 32 words of the two authorized transfers",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 hold the words of write 3",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 16 .. 31 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 48 .. 63 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 115 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 120 .. 135 were never written",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 140 .. 155 hold L0 words 140 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 30 .. 37 keep the refill's words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b32365e609e7ff1",
+   "log_sha256": "f906b1e904ec9e99",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 4,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 7,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "invalid_configuration_and_boundaries",
+   "rows": "FD8, FD17, FD21; CF-1 to CF-7; finding F-1",
+   "what": "a limit beyond the capacity is offered before the ports open: rejected, the port stays closed until a valid update (finding F-1: no window the two sides could disagree about). Invalid updates during traffic change nothing. A descriptor that reaches beyond the capacity is refused at admission, never late. The empty window AT the capacity is valid: the port opens and refuses everything with RANGE. (Port 1 is the manager here: its flush, needed to change its window, retires its arena, clause RS-3)",
+   "shows_an_expected_alias": false,
+   "cycles": 247,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the updates: invalid, valid, valid, invalid, invalid, invalid, valid (empty at the capacity), valid",
+     "holds": true
+    },
+    {
+     "expectation": "port 0 opens only after its valid update",
+     "holds": true
+    },
+    {
+     "expectation": "the transfer during the invalid updates ends OK",
+     "holds": true
+    },
+    {
+     "expectation": "the descriptor that leaves the capacity is refused at admission with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the disabled port refuses with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the arena retired when the manager's port closed, not at the invalid updates",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 31 hold the words of write 7",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "f297fa57753013c4",
+   "log_sha256": "e4dcf6672abb58e4",
+   "control_operations": 3,
+   "requests_port_1": 3,
+   "refused_port_1": 2,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "l1_reset_while_the_pe_survives",
+   "rows": "FD6, FD5; RS-4, RS-7, RS-8, TK-2, TK-3",
+   "what": "the L1 is reset while the PE holds a token and a transfer is outstanding: the link aborts and the transfer ends ABORTED; every entry is FREE with generation zero; no port opens before a new valid configuration; the token of generation 1 is refused afterwards (STATE, then TOKEN). EXPECTED ALIAS: a token of generation 0, kept from before the reset against clause TK-2, is accepted again once the entry is acquired and sealed",
+   "shows_an_expected_alias": true,
+   "cycles": 215,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the transfer in progress ends ABORTED; with the stale token DENIED twice; EXPECTED ALIAS: the generation-0 token is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the link aborted once, without a link error",
+     "holds": true
+    },
+    {
+     "expectation": "after the reset the table is empty: every state FREE, every generation zero",
+     "holds": true
+    },
+    {
+     "expectation": "no port opens between the reset and the new configuration",
+     "holds": true
+    },
+    {
+     "expectation": "the ACQUIRE after the reset returns generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 144 .. 151 hold the words of write 6",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "9ce6d64cc5fbbaf4",
+   "log_sha256": "867278aec0c390c1",
+   "control_operations": 6,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 1,
+   "outcomes_denied": 2,
+   "link_aborts": 1
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "generation_wraparound",
+   "rows": "FD5; TK-2, TK-3",
+   "what": "an entry is acquired and released 2^GW times (generation width 2: four times): a token one, two or three generations old is refused TOKEN. EXPECTED ALIAS: the token of the first generation, kept against clause TK-2, names the fifth generation and is accepted",
+   "shows_an_expected_alias": true,
+   "cycles": 87,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "four generations 0 .. 3, then 0 again",
+     "holds": true
+    },
+    {
+     "expectation": "tokens one to three generations old: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "EXPECTED ALIAS: the token of the first generation is accepted in the fifth",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2261888102bbe38d",
+   "log_sha256": "4f9c865360d0bcac",
+   "control_operations": 9,
+   "requests_port_1": 4,
+   "refused_port_1": 3,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "seal_busy_and_same_cycle_release",
+   "rows": "FD19, FD3; AQ-2, CT-1, CT-3, CT-6",
+   "what": "a SEAL while a refill of the arena is outstanding is refused BUSY and accepted after the acknowledgment. A RELEASE presented in the very cycle in which a new refill of the arena is accepted: both are accepted, the refill counts as outstanding, commits all its words, and the entry is FREE only after it",
+   "shows_an_expected_alias": false,
+   "cycles": 96,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "SEAL: BUSY while the refill is outstanding, accepted afterwards",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE takes effect in the very cycle in which the refill is accepted, and both are accepted",
+     "holds": true
+    },
+    {
+     "expectation": "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "the refill accepted with the RELEASE committed all its words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "d43117577dae5b7a",
+   "log_sha256": "4d8479a15bb9f844",
+   "control_operations": 5,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "pe_reset_with_regions",
+   "rows": "FD6; RS-2, RS-5, OR-5",
+   "what": "the PE is reset while its read-out into an arena is outstanding: the L1 side and the region table are not reset; the arena stays WRITING (its writer was reset, its manager was not) until the manager releases it; the words committed before the reset stay; after the reset the PE writes the arena again with the same token and seals it",
+   "shows_an_expected_alias": false,
+   "cycles": 126,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the entry is still WRITING, generation 0, after the PE's reset",
+     "holds": true
+    },
+    {
+     "expectation": "the read-out after the reset ends OK and seals",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, then SEALED: no retirement",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the words of the second read-out",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "e58befd51dda4b26",
+   "log_sha256": "25f9c92a4bc79104",
+   "control_operations": 2,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "managing_right_and_control_refusals",
+   "rows": "FD1, FD4; AQ-1, AQ-2, AQ-4, CF-8, RG-3",
+   "what": "a port without the managing right cannot acquire (OWNER); after a flush and a configuration with the right it can. The refusals of the control channel: an empty or out-of-capacity range (RANGE), a SEAL by a port that is not the writer (OWNER), a RELEASE with a wrong generation (TOKEN), a SEAL and a RELEASE of a FREE entry (STATE), a second SEAL (STATE), an ACQUIRE of an entry in use (INUSE)",
+   "shows_an_expected_alias": false,
+   "cycles": 89,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "without the managing right: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "an empty range and a range beyond the capacity: RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "with the right: accepted (writer the PE)",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL by a port that is not the writer: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "RELEASE with a wrong generation: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE of a FREE entry: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE of an entry in use: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE, SEAL accepted; a second SEAL: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "both released",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "313d41ab63add849",
+   "log_sha256": "3a66ed6fa5ba116f",
+   "control_operations": 14,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "rows": "FR1, FR3, FR4; RP-3, CT-3",
+   "what": "a refill is first offered in the very cycle in which the RELEASE of its arena takes effect. Combinational check: the refill is accepted in that cycle and counted (CT-3). Registered check: its verdict is computed in that cycle and is stale at once, the refill is NOT accepted on it and is refused STATE; the entry retires without it and is acquired again by ANOTHER writer; a request with the old token is then refused",
+   "shows_an_expected_alias": false,
+   "cycles": 105,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later",
+     "holds": true
+    },
+    {
+     "expectation": "with the registered check nothing of the refill is committed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: WRITING, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "0496d2149c1b6a40",
+   "log_sha256": "b76490afe59abd94",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "rows": "FR7; RC-4, CT-3, OI-11",
+   "what": "a SEAL takes effect in the very cycle in which a write of its arena would be accepted, with no write outstanding. Combinational control: the write is accepted and the SEAL is refused BUSY. Registered control: the write is HELD for that cycle, the SEAL succeeds, and the write then meets a SEALED arena and is refused STATE. In both the arena is never SEALED with a write of it accepted",
+   "shows_an_expected_alias": false,
+   "cycles": 95,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "holds": true
+    },
+    {
+     "expectation": "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "holds": true
+    },
+    {
+     "expectation": "with registered control the held write is answered one cycle after the SEAL took effect",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "9c73a77c9b117932",
+   "log_sha256": "5cb7642ae24892e0",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rb",
+   "scenario": "request_and_control_rates",
+   "rows": "XR5; RP-5, RC-5",
+   "what": "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
+   "shows_an_expected_alias": false,
+   "cycles": 78,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "an isolated request is accepted PR cycles after it is first offered",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back distinct requests: one every 1 + PR cycles",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)",
+     "holds": true
+    },
+    {
+     "expectation": "a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b7e069939fb2489",
+   "log_sha256": "1642c8d5b7a46d77",
+   "control_operations": 6,
+   "requests_port_1": 9,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "arena_lifecycle",
+   "rows": "FD2, FD3, FD7; AQ-1, AQ-2, AQ-4, PM-2, PM-3, VP-1",
+   "what": "an operand arena: acquired by the system side, written, read by the PE BEFORE the seal (DENIED, nothing written to L0) while its writer reads its own committed words (allowed: visibility is not permission), sealed, read by the PE (OK), released; the entry FREE with the next generation",
+   "shows_an_expected_alias": false,
+   "cycles": 247,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "ACQUIRE accepted, generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "the refill is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the PE's transfer before the seal ends DENIED, the one after it OK",
+     "holds": true
+    },
+    {
+     "expectation": "the writer's read of its WRITING arena is accepted and returns the committed words",
+     "holds": true
+    },
+    {
+     "expectation": "a write after the seal is refused STATE",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, SEALED, RETIRING, FREE",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: FREE, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no L0 write before the seal",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 32 .. 47 hold the words of write 5",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1b4bbc69b71ca76f",
+   "log_sha256": "d57375ed13f8d757",
+   "control_operations": 4,
+   "requests_port_1": 3,
+   "refused_port_1": 1,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 1,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "result_arena_seal_by_completion",
+   "rows": "FD18; AQ-3, AQ-8, CT-5, PM-6",
+   "what": "a result arena written by the PE: a read-out without the flag does not seal; the last one, with the flag, seals at its completion and the drain is accepted only then. Second generation: the arena is RELEASED while a flagged read-out is outstanding: the read-out completes OK, its seal is refused, the RETIRING arena never returns to SEALED",
+   "shows_an_expected_alias": false,
+   "cycles": 230,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "holds": true
+    },
+    {
+     "expectation": "the drain before the seal is refused STATE, after it accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the L0 words",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE of the second generation is accepted while read-out 3 is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: W, S, R, F, W, R, F: never SEALED in the second generation",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after read-out 3 completed",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 195 hold L0 words 64 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "13b89a8d831e503a",
+   "log_sha256": "b8d7fcff1a6e064f",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 1,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "seal_with_another_writer_outstanding",
+   "rows": "FD18, FD3; AQ-3",
+   "what": "two read-outs into one arena are authorized together; the first carries the seal flag and completes while the second is still writing: nothing is sealed and its outcome says so; a later flagged read-out seals",
+   "shows_an_expected_alias": false,
+   "cycles": 156,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed; OK; OK sealed",
+     "holds": true
+    },
+    {
+     "expectation": "read-out 2 was authorized before read-out 1 completed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING until the last seal",
+     "holds": true
+    },
+    {
+     "expectation": "the drain after the seal is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 300 .. 303 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 304 .. 383 hold L0 words 16 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 400 .. 403 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "eb8e0753582754c2",
+   "log_sha256": "0d209787db713083",
+   "control_operations": 1,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "release_with_a_write_outstanding_and_reuse",
+   "rows": "FD4, FD12, FD13, FD14; AQ-4, AQ-5, RG-2, TK-4, CT-3",
+   "what": "an arena is RELEASED while a long refill of it is outstanding: the release is accepted at once, the arena RETIRES; an ACQUIRE that overlaps it is refused OVERLAP, one of its entry INUSE; the refill commits all its words into the retiring range; then the entry is FREE with the next generation, the range is acquired by another entry, and requests with the old token are refused",
+   "shows_an_expected_alias": false,
+   "cycles": 131,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted while the refill is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "after the retirement both are accepted; entry 0 has generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "all 128 words of the refill are in the retiring range",
+     "holds": true
+    },
+    {
+     "expectation": "a write with the old token: STATE while the entry is FREE, TOKEN after it was acquired again; with the new token accepted",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1ec630b9bd207301",
+   "log_sha256": "6f19353aa7706b44",
+   "control_operations": 6,
+   "requests_port_1": 4,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "manager_flush_with_the_pe_writing",
+   "rows": "FD12, FD20; RS-3, PM-6, AQ-5",
+   "what": "the manager (port 1) is flushed while a read-out of the PE into its arena is outstanding: the arena retires at once, the PE's read-out is not disturbed and ends OK with every word committed, the entry is FREE only then; the manager, open again without a new configuration (a port flush keeps the pending one), acquires the range again",
+   "shows_an_expected_alias": false,
+   "cycles": 137,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the read-out ends OK; its seal is refused (the arena was retiring)",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, RETIRING, FREE, WRITING",
+     "holds": true
+    },
+    {
+     "expectation": "it retires in the cycle after the manager's port closes",
+     "holds": true
+    },
+    {
+     "expectation": "FREE only after the PE's completion",
+     "holds": true
+    },
+    {
+     "expectation": "the second ACQUIRE is accepted with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 200 .. 319 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "c5206e3f434af3fc",
+   "log_sha256": "df4ea9e06ce6cad2",
+   "control_operations": 2,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "denied_is_isolated",
+   "rows": "FD10, FD15, FD16; RF-3, DA-2, DA-4",
+   "what": "descriptors with a wrong token between descriptors with the right one, in both directions and pipelined: each ends DENIED, the others OK; a denied read-out reads no L0 word, releases no source and commits nothing, whether it meets the engine busy or idle; a denied transfer writes no L0 word; the link never aborts",
+   "shows_an_expected_alias": false,
+   "cycles": 219,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "transfers: OK, DENIED (TOKEN), OK, DENIED (the PE is no reader of entry 1), DENIED (BOUNDS: outside entry 0)",
+     "holds": true
+    },
+    {
+     "expectation": "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "holds": true
+    },
+    {
+     "expectation": "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs",
+     "holds": true
+    },
+    {
+     "expectation": "source releases: read-outs 11 and 13 only",
+     "holds": true
+    },
+    {
+     "expectation": "L0 writes: exactly the 32 words of the two authorized transfers",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 hold the words of write 3",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 16 .. 31 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 48 .. 63 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 115 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 120 .. 135 were never written",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 140 .. 155 hold L0 words 140 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 30 .. 37 keep the refill's words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b32365e609e7ff1",
+   "log_sha256": "85715574953ec274",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 4,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 7,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "invalid_configuration_and_boundaries",
+   "rows": "FD8, FD17, FD21; CF-1 to CF-7; finding F-1",
+   "what": "a limit beyond the capacity is offered before the ports open: rejected, the port stays closed until a valid update (finding F-1: no window the two sides could disagree about). Invalid updates during traffic change nothing. A descriptor that reaches beyond the capacity is refused at admission, never late. The empty window AT the capacity is valid: the port opens and refuses everything with RANGE. (Port 1 is the manager here: its flush, needed to change its window, retires its arena, clause RS-3)",
+   "shows_an_expected_alias": false,
+   "cycles": 249,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the updates: invalid, valid, valid, invalid, invalid, invalid, valid (empty at the capacity), valid",
+     "holds": true
+    },
+    {
+     "expectation": "port 0 opens only after its valid update",
+     "holds": true
+    },
+    {
+     "expectation": "the transfer during the invalid updates ends OK",
+     "holds": true
+    },
+    {
+     "expectation": "the descriptor that leaves the capacity is refused at admission with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the disabled port refuses with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the arena retired when the manager's port closed, not at the invalid updates",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 31 hold the words of write 7",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "f297fa57753013c4",
+   "log_sha256": "0924f787e85ed4a2",
+   "control_operations": 3,
+   "requests_port_1": 3,
+   "refused_port_1": 2,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "l1_reset_while_the_pe_survives",
+   "rows": "FD6, FD5; RS-4, RS-7, RS-8, TK-2, TK-3",
+   "what": "the L1 is reset while the PE holds a token and a transfer is outstanding: the link aborts and the transfer ends ABORTED; every entry is FREE with generation zero; no port opens before a new valid configuration; the token of generation 1 is refused afterwards (STATE, then TOKEN). EXPECTED ALIAS: a token of generation 0, kept from before the reset against clause TK-2, is accepted again once the entry is acquired and sealed",
+   "shows_an_expected_alias": true,
+   "cycles": 215,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the transfer in progress ends ABORTED; with the stale token DENIED twice; EXPECTED ALIAS: the generation-0 token is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the link aborted once, without a link error",
+     "holds": true
+    },
+    {
+     "expectation": "after the reset the table is empty: every state FREE, every generation zero",
+     "holds": true
+    },
+    {
+     "expectation": "no port opens between the reset and the new configuration",
+     "holds": true
+    },
+    {
+     "expectation": "the ACQUIRE after the reset returns generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 144 .. 151 hold the words of write 6",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "9ce6d64cc5fbbaf4",
+   "log_sha256": "b84a8da2abc041b5",
+   "control_operations": 6,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 1,
+   "outcomes_denied": 2,
+   "link_aborts": 1
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "generation_wraparound",
+   "rows": "FD5; TK-2, TK-3",
+   "what": "an entry is acquired and released 2^GW times (generation width 2: four times): a token one, two or three generations old is refused TOKEN. EXPECTED ALIAS: the token of the first generation, kept against clause TK-2, names the fifth generation and is accepted",
+   "shows_an_expected_alias": true,
+   "cycles": 87,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "four generations 0 .. 3, then 0 again",
+     "holds": true
+    },
+    {
+     "expectation": "tokens one to three generations old: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "EXPECTED ALIAS: the token of the first generation is accepted in the fifth",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2261888102bbe38d",
+   "log_sha256": "a2d24eb6bed33b66",
+   "control_operations": 9,
+   "requests_port_1": 4,
+   "refused_port_1": 3,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "seal_busy_and_same_cycle_release",
+   "rows": "FD19, FD3; AQ-2, CT-1, CT-3, CT-6",
+   "what": "a SEAL while a refill of the arena is outstanding is refused BUSY and accepted after the acknowledgment. A RELEASE presented in the very cycle in which a new refill of the arena is accepted: both are accepted, the refill counts as outstanding, commits all its words, and the entry is FREE only after it",
+   "shows_an_expected_alias": false,
+   "cycles": 96,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "SEAL: BUSY while the refill is outstanding, accepted afterwards",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE takes effect in the very cycle in which the refill is accepted, and both are accepted",
+     "holds": true
+    },
+    {
+     "expectation": "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "the refill accepted with the RELEASE committed all its words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "5add5bd98fee3310",
+   "log_sha256": "890d448c4afc93a9",
+   "control_operations": 5,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "pe_reset_with_regions",
+   "rows": "FD6; RS-2, RS-5, OR-5",
+   "what": "the PE is reset while its read-out into an arena is outstanding: the L1 side and the region table are not reset; the arena stays WRITING (its writer was reset, its manager was not) until the manager releases it; the words committed before the reset stay; after the reset the PE writes the arena again with the same token and seals it",
+   "shows_an_expected_alias": false,
+   "cycles": 126,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the entry is still WRITING, generation 0, after the PE's reset",
+     "holds": true
+    },
+    {
+     "expectation": "the read-out after the reset ends OK and seals",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, then SEALED: no retirement",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the words of the second read-out",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "e58befd51dda4b26",
+   "log_sha256": "772aa7008676c008",
+   "control_operations": 2,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "managing_right_and_control_refusals",
+   "rows": "FD1, FD4; AQ-1, AQ-2, AQ-4, CF-8, RG-3",
+   "what": "a port without the managing right cannot acquire (OWNER); after a flush and a configuration with the right it can. The refusals of the control channel: an empty or out-of-capacity range (RANGE), a SEAL by a port that is not the writer (OWNER), a RELEASE with a wrong generation (TOKEN), a SEAL and a RELEASE of a FREE entry (STATE), a second SEAL (STATE), an ACQUIRE of an entry in use (INUSE)",
+   "shows_an_expected_alias": false,
+   "cycles": 91,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "without the managing right: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "an empty range and a range beyond the capacity: RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "with the right: accepted (writer the PE)",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL by a port that is not the writer: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "RELEASE with a wrong generation: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE of a FREE entry: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE of an entry in use: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE, SEAL accepted; a second SEAL: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "both released",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "313d41ab63add849",
+   "log_sha256": "b833b3aeb8780a9b",
+   "control_operations": 14,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "rows": "FR1, FR3, FR4; RP-3, CT-3",
+   "what": "a refill is first offered in the very cycle in which the RELEASE of its arena takes effect. Combinational check: the refill is accepted in that cycle and counted (CT-3). Registered check: its verdict is computed in that cycle and is stale at once, the refill is NOT accepted on it and is refused STATE; the entry retires without it and is acquired again by ANOTHER writer; a request with the old token is then refused",
+   "shows_an_expected_alias": false,
+   "cycles": 107,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later",
+     "holds": true
+    },
+    {
+     "expectation": "with the registered check nothing of the refill is committed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: WRITING, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "ef1e81831fec52cd",
+   "log_sha256": "ae109533dd9f1659",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "rows": "FR7; RC-4, CT-3, OI-11",
+   "what": "a SEAL takes effect in the very cycle in which a write of its arena would be accepted, with no write outstanding. Combinational control: the write is accepted and the SEAL is refused BUSY. Registered control: the write is HELD for that cycle, the SEAL succeeds, and the write then meets a SEALED arena and is refused STATE. In both the arena is never SEALED with a write of it accepted",
+   "shows_an_expected_alias": false,
+   "cycles": 97,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "holds": true
+    },
+    {
+     "expectation": "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "holds": true
+    },
+    {
+     "expectation": "with registered control the held write is answered one cycle after the SEAL took effect",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "b5f8692003ce3336",
+   "log_sha256": "492711cf634e7bda",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 1,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "dev_4_entries_gw2__rc_rb",
+   "scenario": "request_and_control_rates",
+   "rows": "XR5; RP-5, RC-5",
+   "what": "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
+   "shows_an_expected_alias": false,
+   "cycles": 80,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "an isolated request is accepted PR cycles after it is first offered",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back distinct requests: one every 1 + PR cycles",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)",
+     "holds": true
+    },
+    {
+     "expectation": "a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b7e069939fb2489",
+   "log_sha256": "169497710547092c",
+   "control_operations": 6,
+   "requests_port_1": 9,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "arena_lifecycle",
+   "rows": "FD2, FD3, FD7; AQ-1, AQ-2, AQ-4, PM-2, PM-3, VP-1",
+   "what": "an operand arena: acquired by the system side, written, read by the PE BEFORE the seal (DENIED, nothing written to L0) while its writer reads its own committed words (allowed: visibility is not permission), sealed, read by the PE (OK), released; the entry FREE with the next generation",
+   "shows_an_expected_alias": false,
+   "cycles": 245,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "ACQUIRE accepted, generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "the refill is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the PE's transfer before the seal ends DENIED, the one after it OK",
+     "holds": true
+    },
+    {
+     "expectation": "the writer's read of its WRITING arena is accepted and returns the committed words",
+     "holds": true
+    },
+    {
+     "expectation": "a write after the seal is refused STATE",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, SEALED, RETIRING, FREE",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: FREE, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no L0 write before the seal",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 32 .. 47 hold the words of write 5",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1b4bbc69b71ca76f",
+   "log_sha256": "42b8ad408ab87f43",
+   "control_operations": 4,
+   "requests_port_1": 3,
+   "refused_port_1": 1,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 1,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "result_arena_seal_by_completion",
+   "rows": "FD18; AQ-3, AQ-8, CT-5, PM-6",
+   "what": "a result arena written by the PE: a read-out without the flag does not seal; the last one, with the flag, seals at its completion and the drain is accepted only then. Second generation: the arena is RELEASED while a flagged read-out is outstanding: the read-out completes OK, its seal is refused, the RETIRING arena never returns to SEALED",
+   "shows_an_expected_alias": false,
+   "cycles": 227,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "holds": true
+    },
+    {
+     "expectation": "the drain before the seal is refused STATE, after it accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the L0 words",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE of the second generation is accepted while read-out 3 is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: W, S, R, F, W, R, F: never SEALED in the second generation",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after read-out 3 completed",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 195 hold L0 words 64 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "75de3a16dc65e771",
+   "log_sha256": "9b5ce28e734503a7",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 1,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "seal_with_another_writer_outstanding",
+   "rows": "FD18, FD3; AQ-3",
+   "what": "two read-outs into one arena are authorized together; the first carries the seal flag and completes while the second is still writing: nothing is sealed and its outcome says so; a later flagged read-out seals",
+   "shows_an_expected_alias": false,
+   "cycles": 156,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed; OK; OK sealed",
+     "holds": true
+    },
+    {
+     "expectation": "read-out 2 was authorized before read-out 1 completed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING until the last seal",
+     "holds": true
+    },
+    {
+     "expectation": "the drain after the seal is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 300 .. 303 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 304 .. 383 hold L0 words 16 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 400 .. 403 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "eb8e0753582754c2",
+   "log_sha256": "8bb47cbd675f5f78",
+   "control_operations": 1,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "release_with_a_write_outstanding_and_reuse",
+   "rows": "FD4, FD12, FD13, FD14; AQ-4, AQ-5, RG-2, TK-4, CT-3",
+   "what": "an arena is RELEASED while a long refill of it is outstanding: the release is accepted at once, the arena RETIRES; an ACQUIRE that overlaps it is refused OVERLAP, one of its entry INUSE; the refill commits all its words into the retiring range; then the entry is FREE with the next generation, the range is acquired by another entry, and requests with the old token are refused",
+   "shows_an_expected_alias": false,
+   "cycles": 131,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted while the refill is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "after the retirement both are accepted; entry 0 has generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "all 128 words of the refill are in the retiring range",
+     "holds": true
+    },
+    {
+     "expectation": "a write with the old token: STATE while the entry is FREE, TOKEN after it was acquired again; with the new token accepted",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "04d472d8f1581921",
+   "log_sha256": "ca79f2b41b8d16c0",
+   "control_operations": 6,
+   "requests_port_1": 4,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "manager_flush_with_the_pe_writing",
+   "rows": "FD12, FD20; RS-3, PM-6, AQ-5",
+   "what": "the manager (port 1) is flushed while a read-out of the PE into its arena is outstanding: the arena retires at once, the PE's read-out is not disturbed and ends OK with every word committed, the entry is FREE only then; the manager, open again without a new configuration (a port flush keeps the pending one), acquires the range again",
+   "shows_an_expected_alias": false,
+   "cycles": 135,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the read-out ends OK; its seal is refused (the arena was retiring)",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, RETIRING, FREE, WRITING",
+     "holds": true
+    },
+    {
+     "expectation": "it retires in the cycle after the manager's port closes",
+     "holds": true
+    },
+    {
+     "expectation": "FREE only after the PE's completion",
+     "holds": true
+    },
+    {
+     "expectation": "the second ACQUIRE is accepted with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 200 .. 319 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "c5206e3f434af3fc",
+   "log_sha256": "f428b5e29ff9e302",
+   "control_operations": 2,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "denied_is_isolated",
+   "rows": "FD10, FD15, FD16; RF-3, DA-2, DA-4",
+   "what": "descriptors with a wrong token between descriptors with the right one, in both directions and pipelined: each ends DENIED, the others OK; a denied read-out reads no L0 word, releases no source and commits nothing, whether it meets the engine busy or idle; a denied transfer writes no L0 word; the link never aborts",
+   "shows_an_expected_alias": false,
+   "cycles": 219,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "transfers: OK, DENIED (TOKEN), OK, DENIED (the PE is no reader of entry 1), DENIED (BOUNDS: outside entry 0)",
+     "holds": true
+    },
+    {
+     "expectation": "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "holds": true
+    },
+    {
+     "expectation": "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs",
+     "holds": true
+    },
+    {
+     "expectation": "source releases: read-outs 11 and 13 only",
+     "holds": true
+    },
+    {
+     "expectation": "L0 writes: exactly the 32 words of the two authorized transfers",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 hold the words of write 3",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 16 .. 31 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 48 .. 63 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 115 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 120 .. 135 were never written",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 140 .. 155 hold L0 words 140 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 30 .. 37 keep the refill's words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "5e5c62db3eaae232",
+   "log_sha256": "b98a9ad7b84fa413",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 4,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 7,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "invalid_configuration_and_boundaries",
+   "rows": "FD8, FD17, FD21; CF-1 to CF-7; finding F-1",
+   "what": "a limit beyond the capacity is offered before the ports open: rejected, the port stays closed until a valid update (finding F-1: no window the two sides could disagree about). Invalid updates during traffic change nothing. A descriptor that reaches beyond the capacity is refused at admission, never late. The empty window AT the capacity is valid: the port opens and refuses everything with RANGE. (Port 1 is the manager here: its flush, needed to change its window, retires its arena, clause RS-3)",
+   "shows_an_expected_alias": false,
+   "cycles": 247,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the updates: invalid, valid, valid, invalid, invalid, invalid, valid (empty at the capacity), valid",
+     "holds": true
+    },
+    {
+     "expectation": "port 0 opens only after its valid update",
+     "holds": true
+    },
+    {
+     "expectation": "the transfer during the invalid updates ends OK",
+     "holds": true
+    },
+    {
+     "expectation": "the descriptor that leaves the capacity is refused at admission with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the disabled port refuses with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the arena retired when the manager's port closed, not at the invalid updates",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 31 hold the words of write 7",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "f297fa57753013c4",
+   "log_sha256": "640ad81147838f15",
+   "control_operations": 3,
+   "requests_port_1": 3,
+   "refused_port_1": 2,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "l1_reset_while_the_pe_survives",
+   "rows": "FD6, FD5; RS-4, RS-7, RS-8, TK-2, TK-3",
+   "what": "the L1 is reset while the PE holds a token and a transfer is outstanding: the link aborts and the transfer ends ABORTED; every entry is FREE with generation zero; no port opens before a new valid configuration; the token of generation 1 is refused afterwards (STATE, then TOKEN). EXPECTED ALIAS: a token of generation 0, kept from before the reset against clause TK-2, is accepted again once the entry is acquired and sealed",
+   "shows_an_expected_alias": true,
+   "cycles": 216,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the transfer in progress ends ABORTED; with the stale token DENIED twice; EXPECTED ALIAS: the generation-0 token is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the link aborted once, without a link error",
+     "holds": true
+    },
+    {
+     "expectation": "after the reset the table is empty: every state FREE, every generation zero",
+     "holds": true
+    },
+    {
+     "expectation": "no port opens between the reset and the new configuration",
+     "holds": true
+    },
+    {
+     "expectation": "the ACQUIRE after the reset returns generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 144 .. 151 hold the words of write 6",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "33d7da140249ebc6",
+   "log_sha256": "c05bd53be7bc6318",
+   "control_operations": 6,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 1,
+   "outcomes_denied": 2,
+   "link_aborts": 1
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "generation_wraparound",
+   "rows": "FD5; TK-2, TK-3",
+   "what": "an entry is acquired and released 2^GW times (generation width 2: four times): a token one, two or three generations old is refused TOKEN. EXPECTED ALIAS: the token of the first generation, kept against clause TK-2, names the fifth generation and is accepted",
+   "shows_an_expected_alias": true,
+   "cycles": 87,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "four generations 0 .. 3, then 0 again",
+     "holds": true
+    },
+    {
+     "expectation": "tokens one to three generations old: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "EXPECTED ALIAS: the token of the first generation is accepted in the fifth",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "de272b8e917699f8",
+   "log_sha256": "4f9c865360d0bcac",
+   "control_operations": 9,
+   "requests_port_1": 4,
+   "refused_port_1": 3,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "seal_busy_and_same_cycle_release",
+   "rows": "FD19, FD3; AQ-2, CT-1, CT-3, CT-6",
+   "what": "a SEAL while a refill of the arena is outstanding is refused BUSY and accepted after the acknowledgment. A RELEASE presented in the very cycle in which a new refill of the arena is accepted: both are accepted, the refill counts as outstanding, commits all its words, and the entry is FREE only after it",
+   "shows_an_expected_alias": false,
+   "cycles": 96,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "SEAL: BUSY while the refill is outstanding, accepted afterwards",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE takes effect in the very cycle in which the refill is accepted, and both are accepted",
+     "holds": true
+    },
+    {
+     "expectation": "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "the refill accepted with the RELEASE committed all its words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "d43117577dae5b7a",
+   "log_sha256": "4d8479a15bb9f844",
+   "control_operations": 5,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "pe_reset_with_regions",
+   "rows": "FD6; RS-2, RS-5, OR-5",
+   "what": "the PE is reset while its read-out into an arena is outstanding: the L1 side and the region table are not reset; the arena stays WRITING (its writer was reset, its manager was not) until the manager releases it; the words committed before the reset stay; after the reset the PE writes the arena again with the same token and seals it",
+   "shows_an_expected_alias": false,
+   "cycles": 126,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the entry is still WRITING, generation 0, after the PE's reset",
+     "holds": true
+    },
+    {
+     "expectation": "the read-out after the reset ends OK and seals",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, then SEALED: no retirement",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the words of the second read-out",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "e58befd51dda4b26",
+   "log_sha256": "97288dba11d28eaf",
+   "control_operations": 2,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "managing_right_and_control_refusals",
+   "rows": "FD1, FD4; AQ-1, AQ-2, AQ-4, CF-8, RG-3",
+   "what": "a port without the managing right cannot acquire (OWNER); after a flush and a configuration with the right it can. The refusals of the control channel: an empty or out-of-capacity range (RANGE), a SEAL by a port that is not the writer (OWNER), a RELEASE with a wrong generation (TOKEN), a SEAL and a RELEASE of a FREE entry (STATE), a second SEAL (STATE), an ACQUIRE of an entry in use (INUSE)",
+   "shows_an_expected_alias": false,
+   "cycles": 89,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "without the managing right: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "an empty range and a range beyond the capacity: RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "with the right: accepted (writer the PE)",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL by a port that is not the writer: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "RELEASE with a wrong generation: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE of a FREE entry: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE of an entry in use: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE, SEAL accepted; a second SEAL: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "both released",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "313d41ab63add849",
+   "log_sha256": "3a66ed6fa5ba116f",
+   "control_operations": 14,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "rows": "FR1, FR3, FR4; RP-3, CT-3",
+   "what": "a refill is first offered in the very cycle in which the RELEASE of its arena takes effect. Combinational check: the refill is accepted in that cycle and counted (CT-3). Registered check: its verdict is computed in that cycle and is stale at once, the refill is NOT accepted on it and is refused STATE; the entry retires without it and is acquired again by ANOTHER writer; a request with the old token is then refused",
+   "shows_an_expected_alias": false,
+   "cycles": 105,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later",
+     "holds": true
+    },
+    {
+     "expectation": "with the registered check nothing of the refill is committed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: WRITING, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "0496d2149c1b6a40",
+   "log_sha256": "b76490afe59abd94",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "rows": "FR7; RC-4, CT-3, OI-11",
+   "what": "a SEAL takes effect in the very cycle in which a write of its arena would be accepted, with no write outstanding. Combinational control: the write is accepted and the SEAL is refused BUSY. Registered control: the write is HELD for that cycle, the SEAL succeeds, and the write then meets a SEALED arena and is refused STATE. In both the arena is never SEALED with a write of it accepted",
+   "shows_an_expected_alias": false,
+   "cycles": 95,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "holds": true
+    },
+    {
+     "expectation": "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "holds": true
+    },
+    {
+     "expectation": "with registered control the held write is answered one cycle after the SEAL took effect",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "9c73a77c9b117932",
+   "log_sha256": "5cb7642ae24892e0",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rb",
+   "scenario": "request_and_control_rates",
+   "rows": "XR5; RP-5, RC-5",
+   "what": "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
+   "shows_an_expected_alias": false,
+   "cycles": 78,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "an isolated request is accepted PR cycles after it is first offered",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back distinct requests: one every 1 + PR cycles",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)",
+     "holds": true
+    },
+    {
+     "expectation": "a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b7e069939fb2489",
+   "log_sha256": "2d824af053b9107d",
+   "control_operations": 6,
+   "requests_port_1": 9,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "arena_lifecycle",
+   "rows": "FD2, FD3, FD7; AQ-1, AQ-2, AQ-4, PM-2, PM-3, VP-1",
+   "what": "an operand arena: acquired by the system side, written, read by the PE BEFORE the seal (DENIED, nothing written to L0) while its writer reads its own committed words (allowed: visibility is not permission), sealed, read by the PE (OK), released; the entry FREE with the next generation",
+   "shows_an_expected_alias": false,
+   "cycles": 247,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "ACQUIRE accepted, generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "the refill is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the PE's transfer before the seal ends DENIED, the one after it OK",
+     "holds": true
+    },
+    {
+     "expectation": "the writer's read of its WRITING arena is accepted and returns the committed words",
+     "holds": true
+    },
+    {
+     "expectation": "a write after the seal is refused STATE",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, SEALED, RETIRING, FREE",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: FREE, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no L0 write before the seal",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 32 .. 47 hold the words of write 5",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "1b4bbc69b71ca76f",
+   "log_sha256": "69c84085b835cb8b",
+   "control_operations": 4,
+   "requests_port_1": 3,
+   "refused_port_1": 1,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 1,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "result_arena_seal_by_completion",
+   "rows": "FD18; AQ-3, AQ-8, CT-5, PM-6",
+   "what": "a result arena written by the PE: a read-out without the flag does not seal; the last one, with the flag, seals at its completion and the drain is accepted only then. Second generation: the arena is RELEASED while a flagged read-out is outstanding: the read-out completes OK, its seal is refused, the RETIRING arena never returns to SEALED",
+   "shows_an_expected_alias": false,
+   "cycles": 229,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed, OK sealed, OK not sealed (released meanwhile)",
+     "holds": true
+    },
+    {
+     "expectation": "the drain before the seal is refused STATE, after it accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the L0 words",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE of the second generation is accepted while read-out 3 is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: W, S, R, F, W, R, F: never SEALED in the second generation",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after read-out 3 completed",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 195 hold L0 words 64 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "75de3a16dc65e771",
+   "log_sha256": "b84967e314eba96c",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 1,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "seal_with_another_writer_outstanding",
+   "rows": "FD18, FD3; AQ-3",
+   "what": "two read-outs into one arena are authorized together; the first carries the seal flag and completes while the second is still writing: nothing is sealed and its outcome says so; a later flagged read-out seals",
+   "shows_an_expected_alias": false,
+   "cycles": 156,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "outcomes: OK not sealed; OK; OK sealed",
+     "holds": true
+    },
+    {
+     "expectation": "read-out 2 was authorized before read-out 1 completed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING until the last seal",
+     "holds": true
+    },
+    {
+     "expectation": "the drain after the seal is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 300 .. 303 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 304 .. 383 hold L0 words 16 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 400 .. 403 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "eb8e0753582754c2",
+   "log_sha256": "28fb68aa4310059a",
+   "control_operations": 1,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 3,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "release_with_a_write_outstanding_and_reuse",
+   "rows": "FD4, FD12, FD13, FD14; AQ-4, AQ-5, RG-2, TK-4, CT-3",
+   "what": "an arena is RELEASED while a long refill of it is outstanding: the release is accepted at once, the arena RETIRES; an ACQUIRE that overlaps it is refused OVERLAP, one of its entry INUSE; the refill commits all its words into the retiring range; then the entry is FREE with the next generation, the range is acquired by another entry, and requests with the old token are refused",
+   "shows_an_expected_alias": false,
+   "cycles": 131,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted while the refill is outstanding",
+     "holds": true
+    },
+    {
+     "expectation": "overlapping ACQUIRE: OVERLAP; ACQUIRE of the retiring entry: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "after the retirement both are accepted; entry 0 has generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "all 128 words of the refill are in the retiring range",
+     "holds": true
+    },
+    {
+     "expectation": "a write with the old token: STATE while the entry is FREE, TOKEN after it was acquired again; with the new token accepted",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "04d472d8f1581921",
+   "log_sha256": "6f19353aa7706b44",
+   "control_operations": 6,
+   "requests_port_1": 4,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "manager_flush_with_the_pe_writing",
+   "rows": "FD12, FD20; RS-3, PM-6, AQ-5",
+   "what": "the manager (port 1) is flushed while a read-out of the PE into its arena is outstanding: the arena retires at once, the PE's read-out is not disturbed and ends OK with every word committed, the entry is FREE only then; the manager, open again without a new configuration (a port flush keeps the pending one), acquires the range again",
+   "shows_an_expected_alias": false,
+   "cycles": 137,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the read-out ends OK; its seal is refused (the arena was retiring)",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, RETIRING, FREE, WRITING",
+     "holds": true
+    },
+    {
+     "expectation": "it retires in the cycle after the manager's port closes",
+     "holds": true
+    },
+    {
+     "expectation": "FREE only after the PE's completion",
+     "holds": true
+    },
+    {
+     "expectation": "the second ACQUIRE is accepted with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 200 .. 319 hold L0 words 0 ..",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "c5206e3f434af3fc",
+   "log_sha256": "1fe6792194ffa618",
+   "control_operations": 2,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "denied_is_isolated",
+   "rows": "FD10, FD15, FD16; RF-3, DA-2, DA-4",
+   "what": "descriptors with a wrong token between descriptors with the right one, in both directions and pipelined: each ends DENIED, the others OK; a denied read-out reads no L0 word, releases no source and commits nothing, whether it meets the engine busy or idle; a denied transfer writes no L0 word; the link never aborts",
+   "shows_an_expected_alias": false,
+   "cycles": 219,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "transfers: OK, DENIED (TOKEN), OK, DENIED (the PE is no reader of entry 1), DENIED (BOUNDS: outside entry 0)",
+     "holds": true
+    },
+    {
+     "expectation": "read-outs: OK, DENIED, OK, DENIED (the PE is no writer of entry 0), DENIED (BOUNDS), and DENIED for one that finds the engine idle",
+     "holds": true
+    },
+    {
+     "expectation": "L0 reads of the read-out engine: exactly the 32 words of the two authorized read-outs",
+     "holds": true
+    },
+    {
+     "expectation": "source releases: read-outs 11 and 13 only",
+     "holds": true
+    },
+    {
+     "expectation": "L0 writes: exactly the 32 words of the two authorized transfers",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 15 hold the words of write 3",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 16 .. 31 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 48 .. 63 are unchanged",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 100 .. 115 hold L0 words 100 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 120 .. 135 were never written",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 140 .. 155 hold L0 words 140 ..",
+     "holds": true
+    },
+    {
+     "expectation": "L1 words 30 .. 37 keep the refill's words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "5e5c62db3eaae232",
+   "log_sha256": "a922272416a49e75",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 4,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 7,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "invalid_configuration_and_boundaries",
+   "rows": "FD8, FD17, FD21; CF-1 to CF-7; finding F-1",
+   "what": "a limit beyond the capacity is offered before the ports open: rejected, the port stays closed until a valid update (finding F-1: no window the two sides could disagree about). Invalid updates during traffic change nothing. A descriptor that reaches beyond the capacity is refused at admission, never late. The empty window AT the capacity is valid: the port opens and refuses everything with RANGE. (Port 1 is the manager here: its flush, needed to change its window, retires its arena, clause RS-3)",
+   "shows_an_expected_alias": false,
+   "cycles": 249,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the updates: invalid, valid, valid, invalid, invalid, invalid, valid (empty at the capacity), valid",
+     "holds": true
+    },
+    {
+     "expectation": "port 0 opens only after its valid update",
+     "holds": true
+    },
+    {
+     "expectation": "the transfer during the invalid updates ends OK",
+     "holds": true
+    },
+    {
+     "expectation": "the descriptor that leaves the capacity is refused at admission with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the disabled port refuses with RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "the manager's flush retired its arena: afterwards its token is refused STATE and the entry is FREE with generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "the arena retired when the manager's port closed, not at the invalid updates",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 0 .. 31 hold the words of write 7",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "f297fa57753013c4",
+   "log_sha256": "dd4630ebe77af6d8",
+   "control_operations": 3,
+   "requests_port_1": 3,
+   "refused_port_1": 2,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "l1_reset_while_the_pe_survives",
+   "rows": "FD6, FD5; RS-4, RS-7, RS-8, TK-2, TK-3",
+   "what": "the L1 is reset while the PE holds a token and a transfer is outstanding: the link aborts and the transfer ends ABORTED; every entry is FREE with generation zero; no port opens before a new valid configuration; the token of generation 1 is refused afterwards (STATE, then TOKEN). EXPECTED ALIAS: a token of generation 0, kept from before the reset against clause TK-2, is accepted again once the entry is acquired and sealed",
+   "shows_an_expected_alias": true,
+   "cycles": 216,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the transfer in progress ends ABORTED; with the stale token DENIED twice; EXPECTED ALIAS: the generation-0 token is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the link aborted once, without a link error",
+     "holds": true
+    },
+    {
+     "expectation": "after the reset the table is empty: every state FREE, every generation zero",
+     "holds": true
+    },
+    {
+     "expectation": "no port opens between the reset and the new configuration",
+     "holds": true
+    },
+    {
+     "expectation": "the ACQUIRE after the reset returns generation 0",
+     "holds": true
+    },
+    {
+     "expectation": "L0 words 144 .. 151 hold the words of write 6",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "33d7da140249ebc6",
+   "log_sha256": "7e8403c3a09e4b32",
+   "control_operations": 6,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 1,
+   "outcomes_denied": 2,
+   "link_aborts": 1
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "generation_wraparound",
+   "rows": "FD5; TK-2, TK-3",
+   "what": "an entry is acquired and released 2^GW times (generation width 2: four times): a token one, two or three generations old is refused TOKEN. EXPECTED ALIAS: the token of the first generation, kept against clause TK-2, names the fifth generation and is accepted",
+   "shows_an_expected_alias": true,
+   "cycles": 87,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "four generations 0 .. 3, then 0 again",
+     "holds": true
+    },
+    {
+     "expectation": "tokens one to three generations old: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "EXPECTED ALIAS: the token of the first generation is accepted in the fifth",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "de272b8e917699f8",
+   "log_sha256": "a2d24eb6bed33b66",
+   "control_operations": 9,
+   "requests_port_1": 4,
+   "refused_port_1": 3,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "seal_busy_and_same_cycle_release",
+   "rows": "FD19, FD3; AQ-2, CT-1, CT-3, CT-6",
+   "what": "a SEAL while a refill of the arena is outstanding is refused BUSY and accepted after the acknowledgment. A RELEASE presented in the very cycle in which a new refill of the arena is accepted: both are accepted, the refill counts as outstanding, commits all its words, and the entry is FREE only after it",
+   "shows_an_expected_alias": false,
+   "cycles": 96,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "SEAL: BUSY while the refill is outstanding, accepted afterwards",
+     "holds": true
+    },
+    {
+     "expectation": "the RELEASE takes effect in the very cycle in which the refill is accepted, and both are accepted",
+     "holds": true
+    },
+    {
+     "expectation": "entry 1: WRITING, RETIRING, FREE only after the refill's acknowledgment",
+     "holds": true
+    },
+    {
+     "expectation": "the refill accepted with the RELEASE committed all its words",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "5add5bd98fee3310",
+   "log_sha256": "890d448c4afc93a9",
+   "control_operations": 5,
+   "requests_port_1": 2,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "pe_reset_with_regions",
+   "rows": "FD6; RS-2, RS-5, OR-5",
+   "what": "the PE is reset while its read-out into an arena is outstanding: the L1 side and the region table are not reset; the arena stays WRITING (its writer was reset, its manager was not) until the manager releases it; the words committed before the reset stay; after the reset the PE writes the arena again with the same token and seals it",
+   "shows_an_expected_alias": false,
+   "cycles": 126,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the entry is still WRITING, generation 0, after the PE's reset",
+     "holds": true
+    },
+    {
+     "expectation": "the read-out after the reset ends OK and seals",
+     "holds": true
+    },
+    {
+     "expectation": "the entry: WRITING, then SEALED: no retirement",
+     "holds": true
+    },
+    {
+     "expectation": "the drain returns the words of the second read-out",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "e58befd51dda4b26",
+   "log_sha256": "a0373be2fd5df180",
+   "control_operations": 2,
+   "requests_port_1": 1,
+   "refused_port_1": 0,
+   "outcomes_ok": 1,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "managing_right_and_control_refusals",
+   "rows": "FD1, FD4; AQ-1, AQ-2, AQ-4, CF-8, RG-3",
+   "what": "a port without the managing right cannot acquire (OWNER); after a flush and a configuration with the right it can. The refusals of the control channel: an empty or out-of-capacity range (RANGE), a SEAL by a port that is not the writer (OWNER), a RELEASE with a wrong generation (TOKEN), a SEAL and a RELEASE of a FREE entry (STATE), a second SEAL (STATE), an ACQUIRE of an entry in use (INUSE)",
+   "shows_an_expected_alias": false,
+   "cycles": 91,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "without the managing right: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "an empty range and a range beyond the capacity: RANGE",
+     "holds": true
+    },
+    {
+     "expectation": "with the right: accepted (writer the PE)",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL by a port that is not the writer: OWNER",
+     "holds": true
+    },
+    {
+     "expectation": "RELEASE with a wrong generation: TOKEN",
+     "holds": true
+    },
+    {
+     "expectation": "SEAL and RELEASE of a FREE entry: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE of an entry in use: INUSE",
+     "holds": true
+    },
+    {
+     "expectation": "ACQUIRE, SEAL accepted; a second SEAL: STATE",
+     "holds": true
+    },
+    {
+     "expectation": "both released",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "313d41ab63add849",
+   "log_sha256": "b833b3aeb8780a9b",
+   "control_operations": 14,
+   "requests_port_1": 0,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "release_in_the_cycle_a_request_is_first_offered",
+   "rows": "FR1, FR3, FR4; RP-3, CT-3",
+   "what": "a refill is first offered in the very cycle in which the RELEASE of its arena takes effect. Combinational check: the refill is accepted in that cycle and counted (CT-3). Registered check: its verdict is computed in that cycle and is stale at once, the refill is NOT accepted on it and is refused STATE; the entry retires without it and is acquired again by ANOTHER writer; a request with the old token is then refused",
+   "shows_an_expected_alias": false,
+   "cycles": 107,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the RELEASE is accepted",
+     "holds": true
+    },
+    {
+     "expectation": "the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later",
+     "holds": true
+    },
+    {
+     "expectation": "with the registered check nothing of the refill is committed",
+     "holds": true
+    },
+    {
+     "expectation": "the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)",
+     "holds": true
+    },
+    {
+     "expectation": "QUERY: WRITING, generation 1",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "ef1e81831fec52cd",
+   "log_sha256": "ae109533dd9f1659",
+   "control_operations": 4,
+   "requests_port_1": 2,
+   "refused_port_1": 2,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "rows": "FR7; RC-4, CT-3, OI-11",
+   "what": "a SEAL takes effect in the very cycle in which a write of its arena would be accepted, with no write outstanding. Combinational control: the write is accepted and the SEAL is refused BUSY. Registered control: the write is HELD for that cycle, the SEAL succeeds, and the write then meets a SEALED arena and is refused STATE. In both the arena is never SEALED with a write of it accepted",
+   "shows_an_expected_alias": false,
+   "cycles": 97,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "holds": true
+    },
+    {
+     "expectation": "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "holds": true
+    },
+    {
+     "expectation": "with registered control the held write is answered one cycle after the SEAL took effect",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "b5f8692003ce3336",
+   "log_sha256": "492711cf634e7bda",
+   "control_operations": 3,
+   "requests_port_1": 1,
+   "refused_port_1": 1,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  },
+  {
+   "point": "1rw_latency_2_8_entries_bypass__rc_rb",
+   "scenario": "request_and_control_rates",
+   "rows": "XR5; RP-5, RC-5",
+   "what": "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
+   "shows_an_expected_alias": false,
+   "cycles": 80,
+   "cpp_equals_sv": true,
+   "expectations": [
+    {
+     "expectation": "an isolated request is accepted PR cycles after it is first offered",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back distinct requests: one every 1 + PR cycles",
+     "holds": true
+    },
+    {
+     "expectation": "back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)",
+     "holds": true
+    },
+    {
+     "expectation": "a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle",
+     "holds": true
+    },
+    {
+     "expectation": "no sticky fault, no monitor violation",
+     "holds": true
+    },
+    {
+     "expectation": "the link never aborts and has no error",
+     "holds": true
+    }
+   ],
+   "failed": [],
+   "passed": true,
+   "stimulus_sha256": "2b7e069939fb2489",
+   "log_sha256": "e504da48a972ca04",
+   "control_operations": 6,
+   "requests_port_1": 9,
+   "refused_port_1": 0,
+   "outcomes_ok": 0,
+   "outcomes_aborted": 0,
+   "outcomes_denied": 0,
+   "link_aborts": 0
+  }
+ ]
+}

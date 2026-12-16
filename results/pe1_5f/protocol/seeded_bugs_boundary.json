@@ -1,0 +1,66 @@
+{
+ "evidence": "RTL-SIMULATED (C++ bench): each change is built into rtl/ by an overlay; the expectations of the scenarios are evaluated on its log",
+ "point": "dev_4_entries_gw2__rc_rb",
+ "bugs": 4,
+ "detected": 2,
+ "rows": [
+  {
+   "bug": "commit_without_the_equality",
+   "file": "rtl/l1/l1_front.v",
+   "old": "assign r_m = sr_v && rq_valid[gp] && (sr_a == rq_addr[gp*32 +: 32]) && (sr_n == rq_words[gp*16 +: 16]) && (sr_t == rq_tok[gp*TKW +: TKW]);",
+   "new": "assign r_m = sr_v && rq_valid[gp];",
+   "what": "a request that changed since the cycle before is committed with the OLD address, length and token (a stale request: RB-3)",
+   "directed_scenario": "request_and_control_rates",
+   "detected_by_the_directed_scenario": false,
+   "scenarios_that_fail": [],
+   "expectations_not_met": {}
+  },
+  {
+   "bug": "slot_stays_valid_after_a_handshake",
+   "file": "rtl/l1/l1_front.v",
+   "old": "sr_v <= rq_valid[gp] && !rq_ready[gp]; sw_v <= wq_valid[gp] && !wq_ready[gp];",
+   "new": "sr_v <= rq_valid[gp]; sw_v <= wq_valid[gp];",
+   "what": "the slot stays valid after a handshake: identical requests are answered every cycle, against RB-5 (the rate the contract states)",
+   "directed_scenario": "request_and_control_rates",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "request_and_control_rates"
+   ],
+   "expectations_not_met": {
+    "request_and_control_rates": [
+     "back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)"
+    ]
+   }
+  },
+  {
+   "bug": "write_token_not_registered",
+   "file": "rtl/l1/l1_front.v",
+   "old": "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = sw_t;",
+   "new": "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = wq_tok[gp*TKW +: TKW] ^ {{(TKW-1){1'b0}}, !sw_v};",
+   "what": "the table is given a token that is not the slot's in a cycle without a valid slot (a split decision); harmless while RB-3 holds: expected to be detected only together with another fault",
+   "directed_scenario": null,
+   "detected_by_the_directed_scenario": null,
+   "scenarios_that_fail": [],
+   "expectations_not_met": {}
+  },
+  {
+   "bug": "boundary_ignores_the_seal_hold",
+   "file": "rtl/l1/l1_front.v",
+   "old": "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp] && w_m;",
+   "new": "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && w_m;",
+   "what": "a write is accepted in the linearization cycle of the SEAL of its region (RB-6, RC-4)",
+   "directed_scenario": "seal_in_the_cycle_a_write_would_be_accepted",
+   "detected_by_the_directed_scenario": true,
+   "scenarios_that_fail": [
+    "seal_in_the_cycle_a_write_would_be_accepted"
+   ],
+   "expectations_not_met": {
+    "seal_in_the_cycle_a_write_would_be_accepted": [
+     "the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)",
+     "the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed",
+     "with registered control the held write is answered one cycle after the SEAL took effect"
+    ]
+   }
+  }
+ ]
+}

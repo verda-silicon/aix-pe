@@ -93,7 +93,7 @@ def jobs_e():
                             ("agent_fw4", dict(FW=4, FR=4, CR=8), "8 credits shared, 4 in flight per direction"), ("agent_q8", dict(OPQ=8, RSQ=8), "queues of 8"), ("agent_q2", dict(OPQ=2, RSQ=2), "queues of 2")):
         J.append(dict(name=name, group="agent", top="sys_agent", sources=["rtl/sys/sys_agent.v"], params=dict(ag, **par), what="system-side agent: " + what, starts=AG_IN, ends=AG_OUT))
     for r in (8, 16):
-        J.append(dict(name=f"table_r{r}_p2_rc", group="table", top="l1_own", sources=["rtl/l1/l1_own.v"], params=dict(NP=2, R=r, GW=4, AW=15, CAPW=32768, RQ=6, WQ=4, XW=33, PR=0, RC=1), what=f"the region table with the urgency hint output, {r} entries, 2 ports, registered control (the hint: registers -> o_urg)"))
+        J.append(dict(name=f"table_r{r}_p2_rc", group="table", top="l1_own", sources=["rtl/l1/l1_own.v"], params=dict(NP=2, R=r, GW=4, AW=15, CAPW=32768, RQ=6, WQ=4, XW=33, PR=0, RC=1), what=f"the region table, {r} entries, 2 ports, registered control (at commit d9e4d31 with the urgency hint output: registers -> o_urg)"))
     J.append(dict(name="port_r8_rc", group="port", top="l1_port_own", sources=["synth/tops/l1_port_own.v"] + L1F, params=dict(PORT, CFGV=1, OWN=1, R=8, GW=4, PR=0, RC=1), what="acceptance logic of two ports, 8 entries, the provisional configuration, on the files of stage e (hint output left open)"))
     assert len(J) <= 12
     return J

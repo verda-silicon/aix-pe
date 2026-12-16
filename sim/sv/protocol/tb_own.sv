@@ -11,7 +11,7 @@ module tb_own;
   // PE-1.4: with L1 = 1 the L1 memory subsystem (RTL) is on the two links in the place of the behavioural model; of the L line only the widths and the outstanding limits apply
   parameter L1 = 0, L1NB = 8, L1DEPTH = 512, L1MASKG = 1, L1TP = 1, L1RLAT = 1, L1NP = 1, L1NLR = 4, L1NLW = 4, L1RQ = 4, L1WQ = 4, L1RB = 16, L1WF = 16, L1POL = 1, L1BND = 16;
   parameter L1CV = 2, DMAC = 1, DIDQ = 4, DIOQ = 2, L1ORG = 0;      // PE-1.4 closure: this bench is for the closed path only
-  parameter L1CFGV = 1, L1OWN = 1, L1OWNR = 8, L1OWNGW = 4, DOBYP = 0, L1OWNPR = 0, L1OWNRC = 0;      // PE-1.5d
+  parameter L1CFGV = 1, L1OWN = 1, L1OWNR = 8, L1OWNGW = 4, DOBYP = 0, L1OWNPR = 0, L1OWNRC = 0, L1OWNRB = 0;      // PE-1.5d
   localparam OWRW = (L1OWNR > 1) ? $clog2(L1OWNR) : 1, OWTK = OWRW + L1OWNGW, OWPW = (L1NP > 1) ? $clog2(L1NP) : 1;
   localparam LD = (KMAX > C) ? KMAX : C, BWE = (BW == 0) ? LD : BW, BUSB = BWE * 2;
   localparam L0NL = (BUSB / L0WB < 1 ? 1 : BUSB / L0WB) + ((L0FIX != 0) ? 0 : 1), L0AWD = $clog2(L0NB * L0DEPTH), L0NWL = (C*4 + L0WB - 1) / L0WB;
@@ -51,7 +51,7 @@ module tb_own;
     .INGQ(INGQ), .INGNI(INGNI), .INGORG(INGORG), .L0WBND(L0WBND), .L0WARB(L0WARB), .L0WFIX(L0WFIX),
     .L0RX(L0RX), .L0RPOL(L0RPOL), .DMAO(DMAO), .DOISS(DOISS), .DONL(DONL), .DORW(DORW), .DOEGQ(DOEGQ), .DONO(DONO), .DMADQ(DMADQ), .DODQ(DODQ), .DOCQ(DOCQ),
     .L1(L1), .L1NB(L1NB), .L1DEPTH(L1DEPTH), .L1MASKG(L1MASKG), .L1TP(L1TP), .L1RLAT(L1RLAT), .L1NP(L1NP), .L1NLR(L1NLR), .L1NLW(L1NLW), .L1RQ(L1RQ), .L1WQ(L1WQ), .L1RB(L1RB), .L1WF(L1WF), .L1POL(L1POL), .L1BND(L1BND),
-    .L1CV(L1CV), .L1ORG(L1ORG), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ), .L1CFGV(L1CFGV), .L1OWN(L1OWN), .L1OWNR(L1OWNR), .L1OWNGW(L1OWNGW), .DOBYP(DOBYP), .L1OWNPR(L1OWNPR), .L1OWNRC(L1OWNRC)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
+    .L1CV(L1CV), .L1ORG(L1ORG), .DMAC(DMAC), .DIDQ(DIDQ), .DIOQ(DIOQ), .L1CFGV(L1CFGV), .L1OWN(L1OWN), .L1OWNR(L1OWNR), .L1OWNGW(L1OWNGW), .DOBYP(DOBYP), .L1OWNPR(L1OWNPR), .L1OWNRC(L1OWNRC), .L1OWNRB(L1OWNRB)) dut (.clk(clk), .rst_n(rst_n), .l1_rst_n(l1_rst_n),
     .d_valid('0), .d_nw('0), .d_addr('0), .d_shift('0), .d_nbytes('0), .d_meta('0), .mode_req(1'b0), .start(2'b0), .shared_b1(1'b0), .m0('0), .m1('0), .k0('0), .k1('0), .n0('0), .n1('0), .a_ctx(2'b0), .b_ctx(2'b0), .tag0('0), .tag1('0), .stall(2'b0),
     .wd_valid(2'b0), .wd_base('0), .wd_stride('0), .wd_nbytes('0), .cfg_bf(2'b0), .cfg_resglg(4'($clog2(L0NB))), .cfg_resg0(8'd0), .cfg_prw(cfg_prw), .cfg_pdm(cfg_pdm), .cfg_pgc(cfg_pgc), .cfg_pgi(cfg_pgi), .cfg_wurg((FW+1)'((F + 1) / 2)),
     .dt_valid(1'b0), .dt_base('0), .dt_words('0), .dt_glg('0), .dt_g0('0), .ds_count('0), .ds_data('0),

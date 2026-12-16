@@ -66,6 +66,7 @@ MODES = {      # name -> (hardware parameters on top of the closed path, what)
     "own_rc": (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1), "ownership with registered control operations"),
     "own_pr_rc": (dict(L1CFGV=1, L1OWN=1, L1OWNPR=1, L1OWNRC=1), "ownership with both registered"),
 }
+MODES["own_rc_rb"] = (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1, L1OWNRB=1), "stage f: registered control operations and the registered request boundary (docs/60 section 19)")
 MODES["agent"] = (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1, SYSA=1), "stage e: the system-side agent in RTL on port 1; registered control operations (the provisional integration configuration)")
 MODES["ideal"] = (dict(L1CFGV=1, L1OWN=1, L1OWNRC=1), "stage e reference: the harness's ideal agent, registered control operations")
 RES1 = os.path.join(ROOT, "results", "pe1_5d1")

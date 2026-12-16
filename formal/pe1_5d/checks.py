@@ -274,3 +274,28 @@ C("agent_progress_within_8_bound_16", "FE6", "agent", "sys_agent", AGT, dict(AG,
   "BOUNDED, 16 cycles from reset. ADDED: bound 16 in the place of 30. Bounded progress of the agent under cooperation (docs/73 section 2.4): while it holds anything, at most 8 consecutive cycles pass without a "
   "response being formed. The L1 port, the external service and software cooperate (stated in the file); requests may be refused freely; data operations of 1 to 3 words. NOT a liveness proof",
   rtl_defines=["FORMAL_AGT", "FORMAL_AGT_PROG=8"], defines=["FORMAL"], cover=16)
+
+
+# ================================================================ PE-1.5 stage f (docs/77): the registered request boundary (docs/60 section 19); budget line "boundary"
+FRB = [H("front_rb_ind.sv")] + FRONT
+RBW = ("INDUCTIVE. rtl/l1/l1_front.v alone with the registered request boundary (RB = 1), {w}; the guard's answers (constrained only to its interface: an error only with its own handshake and a code), the clients, the port "
+       "state and the control channel free. FB1: the guard, the table and the client's handshake see a request only in a cycle in which the slot is valid and equal to what the client presents, on the same fields; the three "
+       "handshakes are one event (no stale request, no duplicate commit, no lost request). FB2: no handshake in two consecutive cycles; a request that is answered has been presented unchanged since the cycle before. "
+       "REDUCED: {p} ports, 2 entries")
+for tag, par, w in (("own", dict(), "ownership on, control combinational"), ("own_rc", dict(RC=1), "ownership on, registered control"), ("own_rc_p3", dict(RC=1, NP=3, GW=1), "ownership on, registered control"), ("cfgv_only", dict(OWN=0), "validated configuration only (no table)")):
+    C(f"rb_front_{tag}", "FB1,FB2", "rb", "front_rb_ind", FRB, par, 10, 1, RBW.format(w=w, p=par.get("NP", 2)), rtl_defines=["FORMAL_RB"], cover=12)
+for tag, par in (("1r1w", dict()), ("1rw_latency_2", dict(TP=0, RLAT=2)), ("l1_reset", dict(RESETS=1))):
+    C(f"rb_own_l1_rc_rb_{tag}_bound_12", "FB3", "rb", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1, RBM=1), 12, 0,
+      OWNL1 + "STAGE F: the REGISTERED REQUEST BOUNDARY with registered control operations (the candidate); the guard of rtl/l1/l1_top.v gets the slot. Bound 12. " + tag, probes=[("p_lqa", "u_l1.lq_addr")], cover=16)
+C("rb_own_l1_rb_1r1w_bound_12", "FB3", "rb", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(RBM=1), 12, 0, OWNL1 + "STAGE F: the registered request boundary with COMBINATIONAL control operations. Bound 12. 1r1w", probes=[("p_lqa", "u_l1.lq_addr")], cover=16)
+RBT = "rb_front_own_rc"
+def seeded_rb(name, old, new, what, base=RBT):
+    b = next(c for c in CHECKS if c["name"] == base); kw = {k: b[k] for k in ("probes", "rtl_defines") if k in b}
+    C("bug_" + name, "FB1,FB2", "rbbugs", b["top"], b["files"], b["params"], b["depth"], b["k"], f"SEEDED BUG (expect a counterexample from reset), refuted by {base}: {what}", defines=b["defines"], mutate=[("l1_front.v", old, new)], expect="FAIL", **kw)
+seeded_rb("rb_commit_without_the_equality", "assign r_m = sr_v && rq_valid[gp] && (sr_a == rq_addr[gp*32 +: 32]) && (sr_n == rq_words[gp*16 +: 16]) && (sr_t == rq_tok[gp*TKW +: TKW]);", "assign r_m = sr_v && rq_valid[gp];",
+          "a request that changed since the cycle before is committed with the old address, length and token: a stale request (RB-3). NOT detectable in the simulation benches, whose clients hold their requests")
+seeded_rb("rb_slot_stays_valid_after_a_handshake", "sr_v <= rq_valid[gp] && !rq_ready[gp]; sw_v <= wq_valid[gp] && !wq_ready[gp];", "sr_v <= rq_valid[gp]; sw_v <= wq_valid[gp];", "the slot stays valid after a handshake: a second handshake in the next cycle (RB-5)")
+seeded_rb("rb_write_token_not_registered", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = sw_t;", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = wq_tok[gp*TKW +: TKW] ^ {{(TKW-1){1'b0}}, sw_n[0]};",
+          "the table is given a token that is not the slot's nor the client's: a split decision between the guard and the table")
+seeded_rb("rb_guard_gets_the_clients_address", "assign g_rq_addr[gp*32 +: 32] = e_ra;", "assign g_rq_addr[gp*32 +: 32] = rq_addr[gp*32 +: 32];", "the guard decides on a field that is not the slot's")
+seeded_rb("rb_valid_to_the_guard_without_the_boundary", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp] && w_m;", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp];", "a write reaches the guard in a cycle without a matching slot: decided on a stale or empty slot")

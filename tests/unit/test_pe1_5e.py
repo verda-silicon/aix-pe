@@ -10,8 +10,9 @@ C = lambda *p: list(csv.DictReader(open(R("results", *p))))
 
 def test_the_new_parameters_default_to_the_reference():
     top = open(R("rtl", "matrix_subsystem_top.sv")).read()
-    for p in ("L1OWNPR", "L1OWNRC", "SYSA", "L1URG"):
+    for p in ("L1OWNPR", "L1OWNRC", "SYSA"):
         assert re.search(rf"parameter {p} = 0\b", top), p
+    assert "L1URG" not in top and "o_urg" not in open(R("rtl", "l1", "l1_own.v")).read()      # the hint was removed in stage f (docs/76); its implementation is commit d9e4d31
     import gen_params as GP
     assert "L1OWNRC" not in GP.load(R("config", "pe14c_dev.yaml"))["rtl"]      # not filled into a historical configuration
 

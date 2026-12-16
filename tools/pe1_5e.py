@@ -105,6 +105,8 @@ def one(x):
 def run(name, jobs):
     import pe1_5b as B
     man = json.load(open(os.path.join(RES, "run_manifest.json")))
+    if name == "XE1" and "L1URG" not in open(os.path.join(ROOT, "rtl", "matrix_subsystem_top.sv")).read():
+        sys.exit("XE1 needs the urgency hint, which stage f removed from the RTL (docs/76 section 3). Its implementation and these runs are reproducible at commit d9e4d31: git checkout d9e4d31")
     L = lists()[name]
     assert [x["id"] for x in L] == [x["id"] for x in man["lists"][name]], "the list differs from the recorded one"
     f = os.path.join(RES, name.lower() + ".csv")

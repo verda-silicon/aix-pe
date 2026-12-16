@@ -16,7 +16,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__), ROOT]
 import gen_params as GP, pe_run as P  # noqa: E402
 
-OUT = os.path.join(ROOT, "results", "pe1_5d1", "protocol")      # results/pe1_5d/protocol is the closed record of stage d (review stop 3)
+OUT = os.path.join(ROOT, "results", "pe1_5f" if "--f" in sys.argv else "pe1_5d1", "protocol")      # results/pe1_5d/protocol is the closed record of stage d (review stop 3)
 DEV = GP.load(os.path.join(ROOT, "config", "pe14c_dev.yaml"))["rtl"]
 OWN = dict(L1CFGV=1, L1OWN=1)
 BASE = {
@@ -25,6 +25,9 @@ BASE = {
 }
 # PE-1.5d.1: every hardware point in the four combinations of the registered interfaces (docs/60 section 18.2); "comb" is the reference of stage d
 MODES = {"comb": {}, "pr": dict(L1OWNPR=1), "rc": dict(L1OWNRC=1), "pr_rc": dict(L1OWNPR=1, L1OWNRC=1)}
+STAGE_F = "--f" in sys.argv      # PE-1.5 stage f: the registered request boundary (docs/60 section 19), alone and with registered control -> results/pe1_5f/protocol
+if STAGE_F:
+    MODES = {"rb": dict(L1OWNRB=1), "rc_rb": dict(L1OWNRC=1, L1OWNRB=1)}
 POINTS = {f"{b}__{m}": dict(v, **mv) for b, v in BASE.items() for m, mv in MODES.items()}
 ACQ, SEAL, REL, QRY = 0, 1, 2, 3
 OWNER, STATE, TOKEN, BOUNDS, OVERLAP, BUSY, INUSE = 8, 9, 10, 11, 12, 13, 14
@@ -85,7 +88,8 @@ def scenarios(hw):
     lg = NB.bit_length() - 1
     CAP = hw["L1NB"] * hw["L1DEPTH"]
     RW = max(1, (hw["L1OWNR"] - 1).bit_length()); GW = hw["L1OWNGW"]
-    PR, RC = hw.get("L1OWNPR", 0), hw.get("L1OWNRC", 0)      # a request is accepted PR cycles after it is first offered; a control operation is linearized RC cycles after its acceptance
+    RBm = hw.get("L1OWNRB", 0)      # the registered request boundary: a request is answered one cycle after it is first offered, like PR, and at most every second cycle
+    PR, RC = hw.get("L1OWNPR", 0) or RBm, hw.get("L1OWNRC", 0)      # a request is accepted PR cycles after it is first offered; a control operation is linearized RC cycles after its acceptance
     tok = lambda e, g: e | ((g % (1 << GW)) << RW)
     pre = {a: bytes(((a * 5 + b * 3) & 0xFF) | 1 for b in range(WB)) for a in range(N)}      # all of L0 nonzero before the run
     S = {}
@@ -249,7 +253,7 @@ def scenarios(hw):
         G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(c0 - RC, REL, 0, gen=0), G_(c0 + 30, ACQ, 0, 0, 64, 0, 0b10), G_(c0 + 50, QRY, 0)],
         X=[Xw(c0, 0, 8, tok(0, 0), 5), Xw(c0 + 40, 0, 8, tok(0, 0), 6)],
         checks=[("the RELEASE is accepted", lambda L: L.rc(1)[1] == 0),
-                ("the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later", lambda L: L.xq(0) == ((c0 + 3, STATE) if PR else (c0, 0))),      # registered: the entry changes twice (RETIRING, then FREE with nothing outstanding), a verdict is computed after each, the third is valid
+                ("the refill: accepted in the cycle of the RELEASE (combinational check) or refused STATE on the state the RELEASE left (registered check); never accepted later", lambda L: L.xq(0) == ((c0 + 1, STATE) if RBm else (c0 + 3, STATE) if PR else (c0, 0))),      # registered: the entry changes twice (RETIRING, then FREE with nothing outstanding), a verdict is computed after each, the third is valid
                 ("with the registered check nothing of the refill is committed", lambda L: (not PR) or all(L.l1(i) == bytes(WB) for i in range(8))),
                 ("the entry is acquired again for another writer; the old token is refused (OWNER: port 1 is no longer its writer)", lambda L: L.rc(2)[1] == 0 and L.rc(2)[4] == 1 and L.xq(1)[1] == OWNER),
                 ("QUERY: WRITING, generation 1", lambda L: L.rc(3)[3:] == (WRITING, 1)), no_fault, no_abort])
@@ -260,7 +264,7 @@ def scenarios(hw):
         G=[G_(8, ACQ, 0, 0, 64, 1, 0b01), G_(c0 + PR - RC, SEAL, 0, gen=0), G_(c0 + 40, QRY, 0)], X=[Xw(c0, 0, 8, tok(0, 0), 5)],
         checks=[("the SEAL and the write: BUSY and accepted (combinational control), or accepted and refused STATE (registered control)", lambda L: (L.rc(1)[1:3], L.xq(0)[1]) == (((0, 0), STATE) if RC else ((1, BUSY), 0))),
                 ("the state afterwards: SEALED with nothing written (registered control) or WRITING with the words committed", lambda L: (L.rc(2)[3] == SEALED and all(L.l1(i) == bytes(WB) for i in range(8))) if RC else (L.rc(2)[3] == WRITING and all(L.l1(i) == wdata(5, i, WB) for i in range(8)))),
-                ("with registered control the held write is answered one cycle after the SEAL took effect", lambda L: (not RC) or L.xq(0)[0] == L.ra(1) + RC + 1 + PR), no_fault, no_abort])
+                ("with registered control the held write is answered one cycle after the SEAL took effect", lambda L: (not RC) or L.xq(0)[0] == L.ra(1) + RC + 1 + (0 if RBm else PR)), no_fault, no_abort])      # the registered check needs one more cycle for a new verdict; the registered boundary decides in the next cycle (RB-6)
     # ---- 15 (XR5: request-level measurements; the expectations are the contract's numbers RP-5 and RC-5)
     add("request_and_control_rates", "XR5; RP-5, RC-5",
         "authorization latency of an isolated request, sustained rate of back-to-back DISTINCT and of back-to-back IDENTICAL requests of port 1, latency of a control operation",
@@ -268,7 +272,7 @@ def scenarios(hw):
         X=[Xr(30, 0, 1, tok(0, 0))] + [Xr(40, k, 1, tok(0, 0)) for k in range(1, 5)] + [Xr(50, 9, 1, tok(0, 0))] * 4,
         checks=[("an isolated request is accepted PR cycles after it is first offered", lambda L: L.xq(0) == (30 + PR, 0)),
                 ("back-to-back distinct requests: one every 1 + PR cycles", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(2, 5)] == [1 + PR] * 3),
-                ("back-to-back identical requests: one per cycle after the first", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(6, 9)] == [1] * 3),
+                ("back-to-back identical requests: one per cycle after the first (with the registered boundary: every second cycle, RB-5)", lambda L: [L.xq(k)[0] - L.xq(k - 1)[0] for k in range(6, 9)] == [1 + RBm] * 3),
                 ("a control operation is answered 2 RC cycles after its acceptance; back-to-back operations are accepted one per cycle", lambda L: all(L.rc(k)[0] - L.ra(k) == 2 * RC for k in range(6)) and [L.ra(k) - L.ra(k - 1) for k in range(3, 6)] == [1] * 3), no_fault, no_abort])
     return S
 
@@ -292,7 +296,7 @@ def build_sv(cfg):
            [l.strip() for l in open(os.path.join(ROOT, "rtl", "interfaces", "files_sim.f")) if l.startswith("rtl/")]
     newest = max(os.path.getmtime(os.path.join(ROOT, s)) for s in srcs + [os.path.relpath(cfg, ROOT)])
     if not (os.path.exists(exe) and os.path.exists(stamp) and os.path.getmtime(stamp) >= newest):
-        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "-DPE_L1_MODEL"] + [f"-G{k}={v}" for k, v in GP.generics(c).items()] + \
+        cmd = ["verilator"] + P.SV_FLAGS + ["--unroll-count", "4096", "--unroll-stmts", "1000000", "-DPE_SIM_PROBES", "-DPE_PROTOCOL_MONITORS", "-DPE_L1_MODEL"] + [f"-G{k}={v}" for k, v in GP.generics(c).items() if not k.startswith(("SA", "SYSA"))] + \
               ["--Mdir", d, "--top-module", "tb_own"] + [os.path.join(ROOT, s) for s in srcs] + ["-o", "sim"]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
@@ -325,6 +329,17 @@ BUGS = [
 
 
 # PE-1.5d.1: seeded bugs of the registered interfaces, built at the point with both registered
+# PE-1.5 stage f: seeded bugs of the registered request boundary (docs/77 section 1)
+BUGS_RB = [
+    ("commit_without_the_equality", "rtl/l1/l1_front.v", "assign r_m = sr_v && rq_valid[gp] && (sr_a == rq_addr[gp*32 +: 32]) && (sr_n == rq_words[gp*16 +: 16]) && (sr_t == rq_tok[gp*TKW +: TKW]);", "assign r_m = sr_v && rq_valid[gp];",
+     "request_and_control_rates", "a request that changed since the cycle before is committed with the OLD address, length and token (a stale request: RB-3)"),
+    ("slot_stays_valid_after_a_handshake", "rtl/l1/l1_front.v", "sr_v <= rq_valid[gp] && !rq_ready[gp]; sw_v <= wq_valid[gp] && !wq_ready[gp];", "sr_v <= rq_valid[gp]; sw_v <= wq_valid[gp];",
+     "request_and_control_rates", "the slot stays valid after a handshake: identical requests are answered every cycle, against RB-5 (the rate the contract states)"),
+    ("write_token_not_registered", "rtl/l1/l1_front.v", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = sw_t;", "assign e_wa = sw_a; assign e_wn = sw_n; assign e_wt = wq_tok[gp*TKW +: TKW] ^ {{(TKW-1){1'b0}}, !sw_v};",
+     None, "the table is given a token that is not the slot's in a cycle without a valid slot (a split decision); harmless while RB-3 holds: expected to be detected only together with another fault"),
+    ("boundary_ignores_the_seal_hold", "rtl/l1/l1_front.v", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && !wr_hold[gp] && w_m;", "wire r_go = rd_vld[gp] && r_m, w_go = wr_vld[gp] && w_m;",
+     "seal_in_the_cycle_a_write_would_be_accepted", "a write is accepted in the linearization cycle of the SEAL of its region (RB-6, RC-4)"),
+]
 BUGS_REG = [
     ("verdict_not_invalidated", "rtl/l1/l1_own.v", "      if (pw_v[p] && w_same[p]) begin if ({1'b0, pw_e[p]} < R && chg[pw_e[p]]) pw_v[p] <= 1'b0; end", "      if (pw_v[p] && w_same[p]) begin end",
      "release_in_the_cycle_a_request_is_first_offered", "time of check to time of use: a write verdict survives a change of its entry"),
@@ -425,9 +440,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "bugs":
         os.makedirs(OUT, exist_ok=True)
-        rows = bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, record="seeded_bugs_registered.json")
+        rows = bugs(pt="dev_4_entries_gw2__rc_rb", only=BUGS_RB, record="seeded_bugs_boundary.json") if STAGE_F else bugs() + bugs(pt="dev_4_entries_gw2__pr_rc", only=BUGS_REG, record="seeded_bugs_registered.json")
         sys.exit(0 if all(r["scenarios_that_fail"] or r["directed_scenario"] is None for r in rows) and all(r["detected_by_the_directed_scenario"] is not False for r in rows) else 1)
     pts = [a[a.index("--point") + 1]] if "--point" in a else None
-    names = [x for i, x in enumerate(a) if not x.startswith("-") and (i == 0 or a[i - 1] != "--point")]
+    names = [x for i, x in enumerate(a) if not x.startswith("-") and x != "bugs" and (i == 0 or a[i - 1] != "--point")]
     rows = run(points=pts, names=names or None, only_cpp="--only-cpp" in a, verbose="-v" in a)
     sys.exit(0 if rows and all(r["passed"] for r in rows) else 1)
