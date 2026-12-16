@@ -1,0 +1,99 @@
+# PE-1.5 proof-obligation matrix (stage f.2; docs/80 item 6). Machine-readable; docs/82 is generated from this file and the formal records by
+# tools/pe1_5_obligations.py, which REFUSES a status that the records do not support.
+# status:   ESTABLISHED            every lemma listed is recorded INDUCTIVE as planned on the candidate's files
+#           ESTABLISHED-COMPOSED   as above, and the property follows from the lemmas by the written composition (each step a lemma or a wiring identity)
+#           BOUNDED                holds to a bound in a reduced configuration; nothing beyond
+#           NOT ESTABLISHED        a lemma or a step is missing; `gap` says which
+# records:  the stage whose result directory holds the recorded run of each check (results/<records>/formal)
+candidate: {L1CFGV: 1, L1OWN: 1, L1OWNRC: 1, L1OWNPR: 0, L1OWNRB: 0, L1POL: 1, SYSA: 1, SARSRR: 1, SACRM: 1, L1ORG: 0, L1RLAT: 1}
+records: pe1_5f2
+obligations:
+  - id: OB-1
+    requirement: "Ownership and permission safety (docs/60 OI-1 to OI-7): one writer per region; a write only to a WRITING entry by its writer; a read only of a SEALED entry by a reader or of a WRITING entry by its writer; nothing accepted for a RETIRING or FREE entry; no alias of a reused entry or token within the token contract"
+    property: "T1 to T8 of rtl/l1/l1_own.v (FORMAL_OWN), with registered control R2"
+    lemmas: [own_table_r2_p1, own_table_r2_p2, own_table_r2_p3_gw1, own_table_r4_p2, own_table_r3_p2_q3, own_table_l1_reset, reg_table_rc_r2_p2, reg_table_rc_r2_p3_gw1, reg_table_rc_r4_p2]
+    assumptions: "E-a to E-c of the table (its requests are those the front gives it; E-b: at most RQ + 2 reads not ended: see OB-3); E-d, E-e not needed (L1OWNPR = 0). Token lifetime per TK-3 (two expected counterexamples kept: own_token_wraparound, own_token_across_l1_reset)"
+    method: "induction, k = 1, every input of the table free"
+    status: ESTABLISHED
+    limitation: "the table ALONE; reduced sizes (2 to 4 entries, 1 to 3 ports, generation width 1 to 2). At the bank accesses: OB-2 (writes), OB-3 (reads)"
+  - id: OB-2
+    requirement: "No unauthorized write (docs/60 OI-2, property B1): a bank write to a word for port p happens only while an entry that is WRITING or RETIRING covers the word and names p as its writer"
+    property: "composition of S3, S1, JW and the table's watched-request invariant (T2, T3, T6)"
+    lemmas: [s3_interconnect_grants_1r1w_latency_1, s3_interconnect_grants_1rw_latency_2, s1_write_lane_ownership_2_lanes, s1_write_lane_ownership_4_lanes, align_writes_2_ports, align_writes_1_port, align_writes_2_ports_latency_2, own_table_r2_p2, reg_table_rc_r2_p2]
+    composition:
+      - "S3 (interconnect, inductive): a bank write is a grant to a write lane that asks; the lanes of port p are those of port p's write channel (wiring of rtl/l1/l1_top.v)"
+      - "S1 (write channel alone, inductive, flush free): a lane that asks holds a word of a request of that channel that is accepted and not acknowledged, at an address inside that request's range"
+      - "JW (front, table, guard and channel together, inductive): while the channel holds any request, its count equals the table's outstanding write count of the port; both queues are first-in first-out and change on the same two events (the guard's acceptance, the acknowledgment), so the channel's i-th outstanding request is the table's i-th"
+      - "table (inductive): a request is counted only if it was permitted in its cycle (the entry WRITING, p its writer, the range inside the entry's); while a write of p is outstanding on an entry the entry is not FREE and not SEALED (SEAL is refused BUSY; retirement waits for the count), and an entry's range and writer do not change while it is not FREE"
+      - "hence the word of a bank write lies in an entry that is WRITING or RETIRING with writer p"
+    assumptions: "none on the clients, tokens, control operations, flushes, stream words. The identity of the request fields seen by the guard, the channel and the table is wiring of rtl/l1/l1_front.v and rtl/l1/l1_top.v (one net each); not a proved lemma"
+    method: "four inductive lemmas (k = 1; S3 k = 3 to 4) and a written chain; additionally BOUNDED to 12 cycles on the whole two-port L1 with the table (own_l1_*_bound_12)"
+    status: ESTABLISHED-COMPOSED
+    limitation: "the chain's last step uses the table's invariants as stated in its formal block for a watched request; the composition itself is written, not machine-checked; reduced configurations. This DISCHARGES property B1 of the three two-port checks that timed out in stage d; their records are unchanged"
+  - id: OB-3
+    requirement: "No unauthorized read (docs/60 OI-3, property B2), and no reuse of a range under an old request (OI-6, B4)"
+    property: "composition of S3, S2, S2c, JR and the table's invariants"
+    lemmas: [s3_interconnect_grants_1r1w_latency_1, s3_interconnect_grants_1rw_latency_2, s2_read_lane_ownership_latency_1, s2_read_lane_ownership_latency_2, s2_read_lane_ownership_4_lanes]
+    missing: [s2c_request_on_the_lanes_is_counted_k1, s2c_request_on_the_lanes_is_counted_k3, align_reads_attempt]
+    assumptions: "of the memory: a granted read returns after the read latency with its tag (shown of the interconnect: S3 / A4); a flush lasts at least the read latency (shown of the guard: G4)"
+    method: "S3 and S2 inductive; S2c (the request on the lanes is still counted) and JR (the read-end tracker against the channel's count; assumption E-b, the bound RQF = RQ + 2) ATTEMPTED by plain induction"
+    status: NOT ESTABLISHED
+    gap: "two steps: S2c and JR. Both hold to the bound tried and are not inductive without a joint invariant between the read channel's stream positions and the front's read-end tracker, which was not written. Until then B2 and B4 are BOUNDED to 12 cycles (own_l1_*_bound_12) and assumption E-b of the table's proof stays an assumption"
+    limitation: "the three two-port checks that timed out in stage d are therefore NOT discharged as whole checks: B1 and B3 are (OB-2, OB-1), B2 and B4 are not"
+  - id: OB-4
+    requirement: "SEAL and pending-write ordering (docs/60 CT-3, RC-4): a SEAL does not succeed while an accepted write can still modify the region; with registered control a write of the entry in the SEAL's linearization cycle is held"
+    property: "T5, T6 and R2 of the table; the hold; the DMA-OUT guard's seal by completion with a late answer"
+    lemmas: [own_table_r2_p2, reg_table_rc_r2_p2, reg_table_rc_r4_p2, reg_table_rc_l1_reset, reg_guard_b_late_answer]
+    assumptions: "E-d is NOT needed in the candidate's front (the hold is the front's own gating: rtl/l1/l1_front.v w_go), checked in the bounded compositions"
+    method: "induction on the table and on the guard, each alone; seeded bugs (seal with a write outstanding; hold removed) refuted; scenario seal_in_the_cycle_a_write_would_be_accepted in both benches"
+    status: ESTABLISHED
+    limitation: "module-level; the composition with the L1's write channel is OB-2's alignment JW"
+  - id: OB-5
+    requirement: "No lost or duplicate operation: every control operation is linearized once and answered once or cancelled with its port; every operation of the agent gets exactly one response; a descriptor has exactly one outcome"
+    property: "R2 (table); A3 (agent); Q1 to Q5 (read-out guard B); the engines' outcome invariants"
+    lemmas: [reg_table_rc_r2_p2, agent_shared, agent_shared_4_credits_3_in_flight, reg_guard_b_late_answer]
+    assumptions: "none (every input free) for the table and the agent"
+    method: "induction, each module alone; bounded composition of the DMA-OUT path under ownership (own_path_*)"
+    status: ESTABLISHED
+    limitation: "each module alone; end to end across DMA, front and L1 only bounded (own_path) and simulated"
+  - id: OB-6
+    requirement: "Credit and operation conservation of the system-side agent (docs/73 P1, P4)"
+    property: "A1 to A5 of rtl/sys/sys_agent.v"
+    lemmas: [agent_shared, agent_fixed, agent_reserve_3_credits, agent_shared_4_credits_3_in_flight]
+    assumptions: "none: every input free"
+    method: "induction, k = 1"
+    status: ESTABLISHED
+    limitation: "reduced queue and in-flight sizes; the candidate's response stage (round robin) is covered by the same invariants in the progress checks"
+  - id: OB-7
+    requirement: "Arbitration fairness: a waiting bound for every arbiter of the candidate, or its starvation counterexample"
+    property: "control arbiter: at most NP - 1 cycles; bank arbiter round robin: a CHANNEL waits at most NC - 1 grants at a bank; the agent's response stage: a ready source waits at most 4 cycles with room"
+    lemmas: [ctl_wait_p2_registered, ctl_wait_p3_registered, ctl_wait_p4_registered, prog_lemmas_round_robin]
+    cited: "bank arbiter (rtl/memory/l0_rarb.v, policy R1): proved in PE-1.4 (formal/pe1_4.py), file unchanged since the tag pe1_4-closure; not run again"
+    assumptions: "bank arbiter: the bank is used in every cycle in which somebody asks; a request persists until granted. Control arbiter: the port keeps its operation offered and stays open"
+    method: "induction"
+    status: ESTABLISHED
+    limitation: "the bound is per CHANNEL at a bank. No bound per LANE is proved (a lane also waits for lanes of its own channel); the lane-level threshold of stage f (T6b) was NOT met and stays so (docs/84)"
+  - id: OB-8
+    requirement: "Conditional end-to-end forward progress of an operation through the agent (docs/73 section 2.4)"
+    property: "the potential-function bound of rtl/sys/sys_agent.v (FORMAL_AGT_POT): the oldest refill in flight is answered within NM + 8 cycles of becoming the oldest, the oldest drain within NM + 7"
+    lemmas: [progress_potential_3_words, progress_potential_6_words, progress_potential_3_in_flight_6_credits, prog_lemmas_round_robin, prog_lemmas_round_robin_data_phase]
+    assumptions: "request legality: L-zero, A-len (1 to NM words). External service: X-req (a request is taken when offered), X-data. The L1's interface: L-req, L-data, L-ack, L-open (no L1 reset). Software: S-take (a response is taken when offered), S-noflush. Sizing: CR >= FW + FR with SHARED credits (then credits cannot bind: proved). All with ZERO service delay; nonzero bounded delays are not machine-checked"
+    method: "induction on a potential function that falls by at least one per cycle (a machine-checked composition of the stage lemmas, for unbounded time)"
+    status: PENDING
+    limitation: "for the OLDEST refill and drain in flight. For an operation further back in its queue the bound follows by first-in first-out order (position times the bound); that induction over the position is written, not machine-checked. Control operations: lemma G5 and the control arbiter's bound, not a composed bound. With service delays, binding credits, flushes or L1 resets: not covered. The L1's own progress is an assumption here. The two bounded checks at 30 cycles of stage e stay TIMEOUT records"
+  - id: OB-9
+    requirement: "Validated configuration (docs/60 CF-1 to CF-9; finding F-1): a window beyond the capacity never reaches a guard; a port does not open without a valid configuration"
+    property: "K1 to K4 of rtl/l1/l1_cfg.v and the composed path checks"
+    lemmas: [cfg_valid_cap6, cfg_valid_cap8_power_of_two, cfg_valid_cap1, cfg_guard_latency_1, cfg_guard_latency_2_cap8]
+    assumptions: "none"
+    method: "induction; a miter against the tag's behaviour for legal updates; bounded composition path_cfg_*"
+    status: ESTABLISHED
+    limitation: "names of the checks as recorded in stage f.2's regression"
+  - id: OB-10
+    requirement: "Read latency 4 (AC-74): data alignment, response order, flush length, ownership at the banks"
+    property: "G1 to G5 of the guard, A4 of the interconnect, F1 and S2 of the read channel, JW, each at latency 4; the two-port composition bounded"
+    lemmas: [guard_invariant_latency_4, guard_invariant_latency_4_wq3, guard_invariant_latency_3, s3_interconnect_grants_1r1w_latency_4, s3_interconnect_grants_1rw_latency_4, s2_read_lane_ownership_latency_4, align_writes_2_ports_latency_4]
+    assumptions: "as OB-2, OB-3"
+    method: "induction per module; BOUNDED: rlat4_interconnect_data_1r1w, rlat4_own_l1_candidate_*_bound_12"
+    status: ESTABLISHED
+    limitation: "the stage-a round trip of the whole L1 (l1_rt2_ind; obligation C5) is NOT taken to latency 4: its harness models two memory stages. The data word at latency 4 is bounded (12 cycles) at the interconnect and simulated above it"

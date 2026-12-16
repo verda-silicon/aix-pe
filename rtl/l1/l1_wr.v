@@ -155,6 +155,9 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
       assert (l_e[g] < WQ);
       f_ix = (l_e[g] + WQ - qh) % WQ;
       assert (f_ix < f_nd || (f_ix == f_nd && dn != 0 && d_off != 16'd0));
+      // S1 (PE-1.5 stage f.2, docs/81 section 6): the word address a lane asks for lies in the range of the request it belongs to, which is accepted and not
+      // acknowledged (the lines above). So a bank write of this channel is always a write of an outstanding request of this channel, inside that request's range
+      assert ({{(17-AW){1'b0}}, l_a[g] - qa[l_e[g]]} < {1'b0, qn[l_e[g]]});
     end
   end
 `endif

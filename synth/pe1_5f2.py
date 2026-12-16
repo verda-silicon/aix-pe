@@ -45,10 +45,12 @@ def jobs():
     return J
 
 
-LABELS = [(r"^g_l1\.g_sysa\.|^g_l1\.g_sa\.|\.u_sa\.", "system-side agent"), (r"u_own\.", "L1 front: region table"), (r"\.u_f\.|^u_f\.|g_front\.", "L1 front: configuration, slots, read-end tracker"),
-          (r"u_x\.g_bank\[\d+\]\.u\.", "L1 bank (macro boundary)"), (r"u_x\.", "L1 interconnect and arbiters"), (r"g_port\[\d+\]\.u_g\.|\.u_g\.", "L1 port guard"), (r"\.u_r\.|g_rd\.|u_rd", "L1 read channel"), (r"\.u_w\.|g_wr\.|u_wr|u_ll", "L1 write channel"),
-          (r"^g_l1\.", "L1 wiring / DMA link in the top"), (r"u_di\.|dma_in|u_din|g_di", "DMA-IN (L1 to L0)"), (r"u_do\.|dma_out|g_b\.|u_og|g_do", "DMA-OUT (L0 to L1)"), (r"l0_|u_l0|g_l0|u_bk|u_ing|ingress", "L0"),
-          (r"u_mx|mx_|u_eng|u_feed|u_cell|g_mx|u_sem|sem_", "matrix engine and feeder")]
+LABELS = [(r"g_sysa\.|(^|\.)u_sa\.", "system-side agent"), (r"u_own\.", "L1 front: region table"), (r"g_front\.|(^|\.)u_f\.", "L1 front: configuration and read-end tracker"),
+          (r"(^|u_l1\.)u_x\.g_bank\[\d+\]\.u\.", "L1 bank (macro boundary)"), (r"(^|u_l1\.)u_x\.", "L1 interconnect and arbiters"), (r"(^|u_l1\.)g_port\[\d+\]\.g_guard", "L1 port guard"),
+          (r"(^|u_l1\.)g_port\[\d+\]\.g_rd", "L1 read channel"), (r"(^|u_l1\.)g_port\[\d+\]\.g_wr", "L1 write channel"), (r"(^|u_l1\.)ill_", "L1 sticky flags"), (r"^g_l1\.", "L1 wiring and observation in the top"),
+          (r"^g_dmao\.g_b\.u_og|u_og\.", "DMA-OUT guard (L0 to L1)"), (r"^g_dmao\.", "DMA-OUT engine (L0 to L1)"), (r"^g_dma\.g_v3\.", "DMA-IN controller (L1 to L0)"),
+          (r"^dut\.", "matrix engine"), (r"^u_fwd\.", "result forwarding"), (r"^g_gv\.", "vector unit"), (r"^g_l0\.", "L0 banks and interconnect"), (r"^g_rd\[", "L0 readers"), (r"^g_ing\.", "L0 ingress buffer"),
+          (r"^g_dma\.", "L0 DMA write engine"), (r"^dm_|^o_part|^g_wb\.|^u_wb", "L0 write-back and top registers")]
 
 
 def label(name):

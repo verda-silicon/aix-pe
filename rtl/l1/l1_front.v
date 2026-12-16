@@ -43,6 +43,9 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
   output wire [NP-1:0] rc_err, output wire [NP*4-1:0] rc_code, output wire [NP*2-1:0] rc_state, output wire [NP*GW-1:0] rc_gout,
   // observation: the table; sticky: more read requests not ended than the counting has places for (cannot happen: the bound is argued at RQF)
   output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output wire [RW:0] o_used, output reg st_ovf
+`ifdef FORMAL_ALIGN
+  , output wire [NP*8-1:0] f_wqn, output wire [NP*8-1:0] f_rqn, output wire [NP*8-1:0] f_en      // formal only (stage f.2): the table's counts and the read-end tracker's
+`endif
 );
   localparam SH = (WB > 1) ? $clog2(WB) : 0;
   wire [NP-1:0] manage; wire [NP-1:0] rd_ok, wr_ok, rd_acc, wr_acc, rd_end, rd_vld, wr_vld, wr_hold; wire [NP*4-1:0] rd_oc, wr_oc;
@@ -98,6 +101,9 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         wire [IW-1:0] tk = (ig_take[gp*IW +: IW] < ig_count[gp*IW +: IW]) ? ig_take[gp*IW +: IW] : ig_count[gp*IW +: IW];
         wire [SW-1:0] dd = snt - ce[eh];
         assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];
+`ifdef FORMAL_ALIGN
+        assign f_en[gp*8 +: 8] = en;
+`endif
         always @(posedge clk or negedge rst_n) if (!rst_n) begin eh <= {FW{1'b0}}; et <= {FW{1'b0}}; en <= {(FW+1){1'b0}}; acp <= {SW{1'b0}}; snt <= {SW{1'b0}}; ovf[gp] <= 1'b0; end
         else if (fl_done[gp]) begin eh <= {FW{1'b0}}; et <= {FW{1'b0}}; en <= {(FW+1){1'b0}}; acp <= {SW{1'b0}}; snt <= {SW{1'b0}}; end
         else begin
@@ -155,7 +161,11 @@ module l1_front #(parameter NP = 2, parameter WB = 8, parameter AW = 10, paramet
         .rd_ent(rd_ent), .rd_gen(rd_gen), .rd_lo(rd_lo), .rd_hi(rd_hi), .rd_ok(rd_ok), .rd_code(rd_oc), .rd_acc(rd_acc), .rd_end(rd_end),
         .wr_ent(wr_ent), .wr_gen(wr_gen), .wr_lo(wr_lo), .wr_hi(wr_hi), .wr_ok(wr_ok), .wr_code(wr_oc), .wr_acc(wr_acc), .wr_end(k_valid),
         .rc_valid(rc_valid), .rc_ready(rc_ready), .rc_op(rc_op), .rc_ent(rc_ent), .rc_lo(rc_lo), .rc_hi(rc_hi), .rc_wr(rc_wr), .rc_rdm(rc_rdm), .rc_gen(rc_gen),
-        .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used));
+        .rc_err(rc_err), .rc_code(rc_code), .rc_state(rc_state), .rc_gout(rc_gout), .o_state(o_state), .o_gen(o_gen), .o_used(o_used)
+`ifdef FORMAL_ALIGN
+        , .f_wqn(f_wqn), .f_rqn(f_rqn)
+`endif
+        );
     end else begin : g_notab
       assign rd_ok = {NP{1'b1}}; assign wr_ok = {NP{1'b1}}; assign rd_oc = {(NP*4){1'b0}}; assign wr_oc = {(NP*4){1'b0}};
       assign rd_vld = {NP{1'b1}}; assign wr_vld = {NP{1'b1}}; assign wr_hold = {NP{1'b0}}; assign rc_rvalid = {NP{1'b0}};

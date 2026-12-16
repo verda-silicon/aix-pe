@@ -374,5 +374,46 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     cover (f_g[3] == GB); cover (f_g[4] == GB); cover (f_g[0] == GB); cover (ab && s_any); cover (f_xpw); cover (f_xpr);
   end
 `endif
+`ifdef FORMAL_AGT_POT
+  // PE-1.5 stage f.2 (docs/81 section 6; formal/pe1_5d.py, group progress): a MACHINE-CHECKED COMPOSED BOUND for the oldest refill and the oldest drain in flight,
+  // by induction (for unbounded time), not by search depth. A POTENTIAL is computed from the agent's state: an upper bound on the cycles until the oldest refill
+  // (drain) in flight is answered, the sum of what its remaining stages can still take: external request (at most 2 cycles: the directions alternate, lemma G2),
+  // data (one word per cycle, G3, at most its remaining words), acknowledgment (1), response (the round-robin distance, G5). Shown: the potential falls by at least
+  // one in every cycle in which that operation stays the oldest; so with the age of the oldest (cycles since it became the oldest): age + potential <= bound.
+  // CONDITIONAL on the service assumptions below, each named; unconditional safety (A1 to A5) is proved elsewhere without them.
+  //   request legality   L-zero and A-len: data operations have 1 to NM words
+  //   external service   X-req: an external request is taken in the cycle it is offered; X-data: the external side offers and takes a word in every cycle
+  //   the L1's interface L-data: it takes and offers a word in every cycle; L-ack: it acknowledges a refill in the cycle after its last word; L-open: the port stays
+  //                      open, no L1 reset; L-req: it answers a request in the cycle it is offered (accepting or refusing, freely)
+  //   software           S-take: it takes a response in the cycle it is offered; S-noflush: it gives no FLUSH operation (the abort sweep has its own lemma, G7)
+  //   sizing             CR >= FW + FR: then credits cannot bind (PROVED below, not assumed)
+  localparam NM = `FORMAL_AGT_POT;
+  localparam BW_ = NM + 8, BR_ = NM + 7;
+  reg [7:0] f_wage, f_rage;
+  wire [7:0] f_px_w = (r_can && xrr) ? 8'd2 : 8'd1, f_px_r = (w_can && !xrr) ? 8'd2 : 8'd1;
+  wire [7:0] f_phi_w = (wc_ak != 0) ? {4'd0, f_dist(3'd3)} + 8'd1 : (wc_dt != 0) ? 8'd6 : (wc_xr != 0) ? w_rem[7:0] + 8'd6 : f_px_w + NM + 8'd6;
+  wire [7:0] f_phi_r = (rc_dt != 0) ? {4'd0, f_dist(3'd4)} + 8'd1 : (rc_xr != 0) ? r_rem[7:0] + 8'd5 : f_px_r + NM + 8'd5;
+  always @(posedge clk) if (!rst_n) begin f_wage <= 8'd0; f_rage <= 8'd0; end else begin
+    f_wage <= (wc_all != 0 && !w_resp) ? f_wage + 8'd1 : 8'd0; f_rage <= (rc_all != 0 && !r_resp) ? f_rage + 8'd1 : 8'd0;
+  end
+  always @(*) if (!f_init) begin
+    // the service assumptions
+    assume (x_ready && r_ready && wq_ready && rq_ready && rc_ready);                                    // X-req, S-take, L-req
+    assume (p_open && !fl_done);                                                                        // L-open
+    assume (k_valid == (wc_ak != wc_dt));                                                               // L-ack
+    if (o_valid) assume (o_kind != 3'd6);                                                               // S-noflush
+    if (o_valid && o_kind <= 3'd1) assume (o_words >= 16'd1 && o_words <= NM);                          // A-len
+    // what follows from them
+    assert (!ab && !fq && rsn <= 1);
+    for (fg = 0; fg < FW; fg = fg + 1) if (fg < wc_all) assert (wn[f_wi(fg)] <= NM);
+    for (fg = 0; fg < FR; fg = fg + 1) if (fg < rc_all) assert (rn[f_ri(fg)] <= NM);
+    assert (w_rem <= NM && r_rem <= NM);
+    if (CR >= FW + FR && CRM == 1) begin if (w_want) assert (w_cok); if (r_want) assert (r_cok); end      // credits cannot bind in this sizing
+    // the composed bound
+    if (wc_all != 0) assert (f_wage + f_phi_w <= BW_);
+    if (rc_all != 0) assert (f_rage + f_phi_r <= BR_);
+    cover (wc_all != 0 && f_wage == NM + 3); cover (rc_all != 0 && f_rage == NM + 2); cover (w_resp && f_wage >= 8'd5); cover (r_resp && f_rage >= 8'd4);
+  end
+`endif
 `endif
 endmodule

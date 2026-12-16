@@ -48,6 +48,9 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
   output wire [NP-1:0] rc_err, output wire [NP*4-1:0] rc_code, output wire [NP*2-1:0] rc_state, output wire [NP*GW-1:0] rc_gout, output wire [NP-1:0] rc_rvalid,
   // observation: state and generation of every entry; entries that are not FREE
   output wire [R*2-1:0] o_state, output wire [R*GW-1:0] o_gen, output reg [RW:0] o_used
+`ifdef FORMAL_ALIGN
+  , output wire [NP*8-1:0] f_wqn, output wire [NP*8-1:0] f_rqn      // formal only (stage f.2): the outstanding writes and reads the table counts per port
+`endif
 );
   generate if (R < 1 || NP < 1 || GW < 1 || RQ < 1 || WQ < 1 || CAPW < 1 || CAPW > (1 << AW) || XW < AW + 2) begin : g_illegal PE_ILLEGAL_PARAMETERS_l1_own u(); end endgenerate
   localparam [1:0] S_FREE = 2'd0, S_WR = 2'd1, S_SEAL = 2'd2, S_RET = 2'd3;
@@ -206,6 +209,9 @@ module l1_own #(parameter NP = 2, parameter R = 8, parameter GW = 4, parameter A
       end
     end
   end
+`ifdef FORMAL_ALIGN
+  genvar gfa; generate for (gfa = 0; gfa < NP; gfa = gfa + 1) begin : g_fa assign f_wqn[gfa*8 +: 8] = wqn[gfa]; assign f_rqn[gfa*8 +: 8] = rqn[gfa]; end endgenerate
+`endif
 `ifdef FORMAL_OWN
   // PE-1.5d (formal/pe1_5d.py, group own; docs/61 section 4). An inductive invariant of this module with every input free: any request with any token, address
   // and length on every port, any control operation, any opening, flush and end, in any cycle. ASSUMED of the environment, and that is all:

@@ -326,3 +326,44 @@ DEC = ("{c}. rtl/l1/l1_top.v ALONE (unchanged), two ports, everything free: W-ow
        "it. Piece (ii), write half, of the decomposition of property B1 (docs/77 section 5). Plain induction with k = {k}, NO strengthening invariant: an attempt. {t}")
 for k in (1, 6):
     C(f"decomp_l1_write_ownership_k{k}", "T5", "decomp", "l1_acc_ind", [H("l1_acc_ind.sv")] + L1, dict(), 12, k, DEC.format(c="ATTEMPT (inductive if it passes)", k=k, t="1R1W banks, read latency 1"), cover=14)
+
+# ================================================================ PE-1.5 stage f.2 (docs/81 section 6): candidate safety closure, compositional; budget line "safety"
+WRF, RDF, GRD = R("rtl", "l1", "l1_wr.v"), R("rtl", "l1", "l1_rd.v"), R("rtl", "l1", "l1_guard.v")
+for tag, par in (("2_lanes", dict()), ("4_lanes", dict(NLW=4, NO=4, WF=4, WQ=2))):
+    C(f"s1_write_lane_ownership_{tag}", "S1", "safety", "l1_wr_s1_ind", [H("l1_wr_s1_ind.sv"), WRF], par, 8 if tag == "2_lanes" else 6, 1, "INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (requests of any address and length, the stream, the grants, "
+      "the limits, the port's flush in any cycle): S1, the word address a write lane asks for lies inside the range of the request it belongs to, and that request is accepted and not acknowledged; with the counting invariant F3 to F5 of PE-1.4 "
+      "as part of the induction. " + tag, rtl_defines=["FORMAL_L1"])
+for tag, par in (("latency_1", dict()), ("latency_2", dict(FRLAT=2)), ("latency_4", dict(FRLAT=4)), ("4_lanes", dict(NLR=4, NI=2, RB=4, RQ=2))):
+    C(f"s2_read_lane_ownership_{tag}", "S2", "safety" if tag != "latency_4" else "rlat4", "l1_rd_s2_ind", [H("l1_rd_s2_ind.sv"), RDF], par, 10 if tag != "4_lanes" else 6, 1, "INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (and the flush in any cycle, of at least the read latency: the guard's guarantee): S2, "
+      "a read lane asks only for a word of the request on the lanes (an accepted request), at an address inside that request's range; with the reservation invariant F1, F3 of PE-1.4 "
+      "as part of the induction. ASSUMED of the memory (the module's block): a granted read returns after the read latency with its tag. " + tag, rtl_defines=["FORMAL_L1"])
+ALN = [H("align_fv.sv")] + FRONT + [GRD, RDF, WRF]
+JWT = ("INDUCTIVE. The front with the region table and, per port, the guard, the write channel and the read channel as rtl/l1/l1_top.v wires them (interconnect and banks abstracted: lane grants and read responses free); "
+       "clients, tokens, control operations, flushes free. JW: the table's outstanding WRITE count of a port equals the write channel's own count of accepted, unacknowledged requests whenever the port is open, and is never below it "
+       "(both change on the same two events, the guard's acceptance and the acknowledgment; a flush empties the channel first and the table at its end). Also: the table's read count equals the front's read-end tracker. With the "
+       "modules' own invariants as part of the induction. ")
+for tag, par in (("2_ports", dict()), ("1_port", dict(NP=1)), ("2_ports_latency_2", dict(RLAT=2)), ("2_ports_latency_4", dict(RLAT=4)), ("2_ports_combinational_control", dict(RCM=0))):
+    C(f"align_writes_{tag}", "JW", "safety" if "latency_4" not in tag else "rlat4", "align_fv", ALN, par, 12, 1, JWT + tag, rtl_defines=["FORMAL_L1", "FORMAL_ALIGN"])
+C("align_reads_attempt", "JR,E-b", "safety", "align_fv", ALN, dict(NP=1, JR=1), 12, 1, "ATTEMPT (inductive if it passes). The same harness, one port, with JR asserted: the front's read-end tracker is never below the read channel's count of requests whose "
+  "last word is not taken, at most 2 above it while the port is open, never above RQ + 2 (assumption E-b of the table's proof; the bound RQF = RQ + 2), and its overflow flag is never set. Plain induction; no joint invariant between "
+  "the tracker's stream positions and the channel's was written", rtl_defines=["FORMAL_L1", "FORMAL_ALIGN"])
+for k in (1, 3):
+    C(f"s2c_request_on_the_lanes_is_counted_k{k}", "S2c", "safety", "l1_rd_s2_ind", [H("l1_rd_s2_ind.sv"), RDF], dict(), 10, k, f"ATTEMPT (inductive if it passes), induction k = {k}. rtl/l1/l1_rd.v alone: S2c, while a lane asks for a word of the request on the lanes, "
+      "that request is still counted among the channel's outstanding requests (its last word is not taken). This is the step that ties S2 to the table's read count in the composition of B2", rtl_defines=["FORMAL_L1", "FORMAL_S2C"])
+
+# ---- stage f.2: the interconnect's lemma (S3) on the candidate's files, and read latency 4 (AC-74); budget lines "safety" and "rlat4"
+XB4 = [H("l1_xbar4_fv.sv"), R("rtl", "l1", "l1_xbar.v"), R("rtl", "l1", "l1_bank.v")] + [R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v"), R("rtl", "l1", "l1_arb4.v")]
+XBT = ("INDUCTIVE. rtl/l1/l1_xbar.v with its banks, lane requests, pointers, levels and resets free (the harness of PE-1.4 with the response model extended to four stages): F7 / S3, a grant only to a lane that asks; per bank one "
+       "read and one write at most (one access with single-port banks); A4, the response of a read grant comes exactly the read latency after it, on that lane, with the grant's tag, and no other response exists{d}. ")
+for tag, par, k, grp in (("1r1w_latency_1", dict(TP=1, DATA=0), 3, "safety"), ("1rw_latency_2", dict(TP=0, RLAT=2, DATA=0), 4, "safety"), ("1r1w_latency_4", dict(TP=1, RLAT=4, DATA=0), 6, "rlat4"), ("1rw_latency_4", dict(TP=0, RLAT=4, DATA=0), 6, "rlat4")):
+    C(f"s3_interconnect_grants_{tag}", "S3" if grp == "safety" else "AC-74", grp, "l1_xbar4_fv", XB4, par, 10, k, XBT.format(d="") + tag, defines=["FORMAL", "FORMAL_L1"])
+C("rlat4_interconnect_data_1r1w", "AC-74", "rlat4", "l1_xbar4_fv", XB4, dict(TP=1, RLAT=4, DATA=1), 12, 0, "BOUNDED, 12 cycles. " + XBT.format(d="; DATA ALIGNMENT at read latency 4: the response of a read of a symbolic address carries the word last written "
+  "there completely before the grant") + "1r1w, latency 4", defines=["FORMAL", "FORMAL_L1"])
+GI = [R("formal", "pe1_4c", "l1_guard_ind.sv"), GRD]
+for tag, par in (("latency_4", dict(RLAT=4)), ("latency_4_wq3", dict(RLAT=4, WQ=3, WB=1, AW=2, CAPW=3)), ("latency_3", dict(RLAT=3)), ("latency_2", dict()), ("latency_1_wq3", dict(RLAT=1, WQ=3, WB=1, AW=2, CAPW=3))):
+    C(f"guard_invariant_{tag}", "AC-74" if "latency_4" in tag or "latency_3" in tag else "G1-G5", "rlat4" if ("latency_4" in tag or "latency_3" in tag) else "regression", "l1_guard_ind", GI, par, 12, 1,
+      "INDUCTIVE. rtl/l1/l1_guard.v alone, every input free: G1 to G5 of the file (PE-1.4 closure), among them G4: the port is flushed exactly while it is not open and a flush lasts exactly the read latency, after which no response of a read granted before "
+      "can still return. " + tag, defines=["FORMAL", "FORMAL_L1"])
+for tag, par in (("1r1w", dict(RLAT=4)), ("1rw", dict(TP=0, RLAT=4)), ("l1_reset", dict(RESETS=1, RLAT=4))):
+    C(f"rlat4_own_l1_candidate_{tag}_bound_12", "AC-74", "rlat4", "own_l1_fv", [H("own_l1_fv.sv")] + L1 + FRONT, dict(par, RCM=1), 12, 0, OWNL1 + "STAGE F.2, READ LATENCY 4 with registered control operations (the candidate): ownership at the bank accesses. Bound 12. " + tag,
+      probes=[("p_lqa", "u_l1.lq_addr")], cover=18)

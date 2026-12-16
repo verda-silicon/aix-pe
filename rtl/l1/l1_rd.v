@@ -141,11 +141,20 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
   // taken, as a number (the design keeps both positions modulo 4 RB only; negative while words of the request on the lanes are being taken)
   reg signed [20:0] f_d;
   always @(posedge clk or negedge rst_n) if (!rst_n) f_d <= 21'sd0;
+    else if (flush) f_d <= 21'sd0;
     else f_d <= f_d - $signed({17'd0, tk}) + ((c_done) ? $signed({5'd0, c_words}) : 21'sd0);
   integer f, fk; reg [RB-1:0] f_in; reg [7:0] f_n, f_p; reg signed [20:0] f_w; reg f_iss; reg [TGW-1:0] f_s; reg [SQ-1:0] f_x;
+  // PE-1.5 stage f.2: the invariant is stated OUTSIDE a flush. ASSUMED of the port's guard (its property G4, formal/pe1_4c.py and stage f.2): a flush lasts at
+  // least FRLAT cycles, so that no response of a read granted before it is still in flight when it ends. With `flush` low for ever this is the block of PE-1.4.
+  reg [2:0] f_flc; reg f_flq;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin f_flc <= 3'd0; f_flq <= 1'b0; end else begin f_flq <= flush; f_flc <= !flush ? 3'd0 : (f_flc == 3'd7) ? 3'd7 : f_flc + 3'd1; end
   always @* if (rst_n) begin
     assume (ls_valid == f_vl);
     for (f = 0; f < NLR; f = f + 1) if (f_vl[f]) assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);
+    if (f_flq && !flush) assume (f_flc >= FRLAT);
+    if (flush) assert (lq_valid == {NLR{1'b0}} || f_flc == 3'd0);      // a flushed channel asks for no bank access after the first cycle of the flush
+  end
+  always @* if (rst_n && !flush) begin
     // the reads in flight hold distinct places, and those are exactly the reserved ones
     f_in = {RB{1'b0}}; f_n = 8'd0; f_p = 8'd0;
     for (f = 0; f < NLR; f = f + 1) begin
@@ -164,6 +173,12 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     assert (f_d[SQ-1:0] == f_x);
     assert (f_d <= RB && f_d >= -21'sd65535);
     assert (!c_valid || c_words != 16'd0);
+    // S2 (PE-1.5 stage f.2, docs/81 section 6): a lane asks for a word only of the request on the lanes (an accepted request), at an address inside that
+    // request's range
+`ifdef FORMAL_S2C
+    for (f = 0; f < NLR; f = f + 1) if (lq_valid[f]) assert (rc != 8'd0);      // ATTEMPT (stage f.2): the request on the lanes is still counted while a lane asks for one of its words
+`endif
+    for (f = 0; f < NLR; f = f + 1) if (lq_valid[f]) begin assert (c_valid); assert ({{(17-AW){1'b0}}, lq_addr[f*AW +: AW] - c_base} < {1'b0, c_words}); end
     assert (c_valid || f_d >= 0);
     assert (!c_valid || f_d + $signed({5'd0, c_words}) >= 0);      // no more words of the request on the lanes are taken than it has
     // the queue: pointers and count agree; no queued request is empty
