@@ -227,6 +227,41 @@ module l1_rd #(parameter WB = 8, parameter NI = 4, parameter NLR = 4, parameter 
     for (f = 0; f < NLR; f = f + 1) if (lq_valid[f] && lq_grant[f]) assert (!sr[lq_tag[f*TGW +: TGW]] && !sv[lq_tag[f*TGW +: TGW]]);
     for (f = 0; f < NLR; f = f + 1) if (ls_valid[f]) assert (sr[ls_tag[f*TGW +: TGW]] && !sv[ls_tag[f*TGW +: TGW]]);
   end
+`ifdef FORMAL_RD_SVC
+  // PE-1.5 stage f.3 (docs/86 section 5, step 3 (b); formal/pe1_5d.py, group l1svc): the read channel's SERVICE GUARANTEE, by induction, this module alone, every
+  // input free. ASSUMED: a lane that asks is granted within SG cycles (L-grant(SG); shown of the interconnect's round robin with this channel:
+  // formal/pe1_5d/lane_wait_fv.sv, SG = NC - 1), and of the memory what the block above assumes. Outside a flush:
+  //   V3  while a request is outstanding, the oldest stream word not yet taken is in the store (so it is offered, if the limit cfg_iw allows a word) within
+  //       SG + FRLAT + 2 cycles: it is in flight (at most FRLAT more cycles), or its lane asks for it (at most SG more, then the latency), or its request is
+  //       loaded onto the lanes in this cycle. A potential that falls in every cycle. A finite bound; tightness is not claimed
+  localparam SG = `FORMAL_RD_SVC;
+  reg [7:0] v_w [0:NLR-1]; reg [11:0] v_to; integer vv; reg [11:0] v_phi; reg signed [20:0] v_fw; reg [TGW-1:0] v_hx; reg v_fl;
+  wire v_need = !flush && (rc != 8'd0) && !sv[hs[TGW-1:0]];
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin for (vv = 0; vv < NLR; vv = vv + 1) v_w[vv] <= 8'd0; v_to <= 12'd0; end else begin
+    for (vv = 0; vv < NLR; vv = vv + 1) v_w[vv] <= (lq_valid[vv] && !lq_grant[vv]) ? v_w[vv] + 8'd1 : 8'd0;
+    v_to <= v_need ? v_to + 12'd1 : 12'd0;
+  end
+  always @* if (rst_n) begin
+    for (vv = 0; vv < NLR; vv = vv + 1) assume (v_w[vv] <= SG);                                 // L-grant(SG)
+    if (v_need) begin
+      v_hx = hs[TGW-1:0]; v_fw = -f_d; v_phi = SG + FRLAT + 2; v_fl = 1'b0;                     // (the request is loaded in this cycle: the largest value)
+      for (vv = 0; vv < NLR; vv = vv + 1) begin                                                 // in flight: the stage it is in
+        if (f_v1[vv] && f_t1[vv*TGW +: TGW] == v_hx) begin v_phi = FRLAT; v_fl = 1'b1; end
+        if (FRLAT >= 2 && f_v2[vv] && f_t2[vv*TGW +: TGW] == v_hx) begin v_phi = FRLAT - 1; v_fl = 1'b1; end
+        if (FRLAT >= 3 && f_v3[vv] && f_t3[vv*TGW +: TGW] == v_hx) begin v_phi = FRLAT - 2; v_fl = 1'b1; end
+        if (FRLAT >= 4 && f_v4[vv] && f_t4[vv*TGW +: TGW] == v_hx) begin v_phi = FRLAT - 3; v_fl = 1'b1; end
+      end
+      assert (v_fl == sr[v_hx]);
+      if (!v_fl && c_valid) begin                                                               // its lane asks for it
+        assert (v_fw >= 0 && v_fw < $signed({5'd0, c_words}) && l_w[v_fw % NLR] == v_fw[16:0] && lq_valid[v_fw % NLR]);
+        v_phi = SG - v_w[v_fw % NLR] + 1 + FRLAT;
+      end
+      if (!v_fl && !c_valid) assert (qc != 0 && f_d == 0);                                      // its request is the oldest queued one and is loaded in this cycle
+      assert (v_to + v_phi <= SG + FRLAT + 2);
+    end
+    cover (v_need && v_to == SG + FRLAT + 1); cover (!v_need && v_to != 0 && rc != 8'd0);
+  end
+`endif
 `ifdef FORMAL_RDJ
   genvar gj;
   generate

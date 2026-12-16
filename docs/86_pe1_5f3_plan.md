@@ -183,3 +183,25 @@ assumptions and covers (`results/pe1_5f3/vacuity_<stage>.json`). Run on stage f.
 55 seeded-bug checks are mutated copies of audited checks), **5 without any assertion: exactly the five above**. It is run on stages d, d.1, e and f as
 well, and on this stage's records at its end; a unit test refuses a stage-f.3 record without an assertion.
 Planned: the five checks with the corrected declaration (`guard_invariant_*`, candidate regression line), in addition to `guard_flush_length_*`.
+
+**Addition 2 (2026-12-16), recorded before the runs it adds.** State of the development runs when it was written (all in the ledger, marked development):
+`rdown_1_port` INDUCTIVE at the first complete run (after one correction of the HARNESS's own ghost counter, which wrapped: an unreachable state, not a
+design matter); `lane_wait_*` all six INDUCTIVE at the first run; `progress_delay_d1` not inductive at first, for a reason that is a real effect of delays
+(while a refill waits for the external service, a drain can become able to go and pass it once: the potential's alternation term must be the alternation
+bit, not "a drain can go now"), inductive after that correction of the potential.
+- **`rdown_1_port_wide`: its development induction ran 2,551 s and was then killed BY THE IMPLEMENTER'S MISTAKE (a process-kill aimed at over-deep cover
+  runs). No result.** It stays planned and is run ONCE in the recorded pass; with that running time a TIMEOUT at 3,600 s is possible and would be reported
+  as such. Because of that risk four smaller checks are ADDED (same harness and invariants): `rdown_1_port_2_words` (two words per cycle on the narrow
+  channel: several requests can end in one cycle), `rdown_1_port_latency_2`, `rdown_1_port_latency_4`, `rdown_1_port_l1_reset`. The two-port checks of
+  section 3 stay as planned.
+- **Ledger mishap:** two development runs were started without the stage's output directory and were first appended to the ledger of stage d.1. The two
+  lines were moved to this stage's ledger with a note and the stage-d.1 ledger was restored from the repository (byte-identical).
+- **AC-70 line:** the development covers of the lane checks were set far deeper (24 cycles) than their targets need and used 1.17 of the line's 2 hours
+  before they were stopped. Cover bound of the recorded runs: 12. If the recorded lane checks would exceed the line, the remainder is taken from
+  contingency and reported.
+- **OB-8 step 3, the names and statements of the L1 service lemmas** (formal blocks `FORMAL_WR_SVC`, `FORMAL_RD_SVC`; group `l1svc`): `l1svc_wr_*`: V1 an
+  offered, expected stream word is taken within G + 1 cycles; V2 the oldest request, once it has all its words, is acknowledged within
+  (G + 2) WF + G + 1 cycles. `l1svc_rd_*`: V3 while a request is outstanding the oldest word not taken is in the store within G + latency + 2 cycles.
+  Assumed in each: a lane that asks is granted within G cycles (the lane checks give G). Agent: `progress_delay_d{1,2,4}`, `progress_delay_d2_3_in_flight_6_credits`.
+- **Seeded bugs of section 3:** `bug_rdown_tracker_ends_one_word_early`, `bug_rdown_end_without_the_last_word`, `bug_rdown_lane_word_beyond_the_request`,
+  `bug_rdown_read_count_not_raised`.

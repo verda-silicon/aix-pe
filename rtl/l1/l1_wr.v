@@ -160,5 +160,37 @@ module l1_wr #(parameter WB = 8, parameter NO = 4, parameter NLW = 4, parameter 
       assert ({{(17-AW){1'b0}}, l_a[g] - qa[l_e[g]]} < {1'b0, qn[l_e[g]]});
     end
   end
+`ifdef FORMAL_WR_SVC
+  // PE-1.5 stage f.3 (docs/86 section 5, step 3 (a); formal/pe1_5d.py, group l1svc): the write channel's SERVICE GUARANTEE, by induction, this module alone, every
+  // input free. ASSUMED, and that is all: a lane that asks is granted within SG cycles (L-grant(SG); shown of the interconnect's round robin with this channel:
+  // formal/pe1_5d/lane_wait_fv.sv, SG = NLW x NC - 1). Outside a flush:
+  //   V1  a stream word that is offered and expected (an accepted request still expects words) and can be taken as far as the limits go, is taken within SG + 1
+  //       cycles: while it is not, the FIFO is full and the lane of the oldest word waits
+  //   V2  once the oldest request has received all its words, it is acknowledged within (SG + 2) WF + SG + 1 cycles: a potential (SG + 2) x (its words still in
+  //       the FIFO) + (the longest remaining wait of a lane that holds one of its words) falls in every cycle. A finite bound; tightness is not claimed
+  localparam SG = `FORMAL_WR_SVC;
+  reg [7:0] v_w [0:NLW-1]; reg [11:0] v_tk, v_tf; integer vv; reg [11:0] v_m, v_rf;
+  wire [QPW:0] v_nd = wc[QPW:0] - dn;                                                       // requests completely on the lanes or written, from the oldest on
+  wire v_cmp = (wc != 8'd0) && (v_nd != 0 || {{(17-FPW-1){1'b0}}, fc} >= d_left);          // the oldest request has received all its words
+  wire v_want = (eg_count != 0) && (cfg_ew != 0) && (exw != 21'd0);
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin for (vv = 0; vv < NLW; vv = vv + 1) v_w[vv] <= 8'd0; v_tk <= 12'd0; v_tf <= 12'd0; end else begin
+    for (vv = 0; vv < NLW; vv = vv + 1) v_w[vv] <= (l_v[vv] && !lw_grant[vv] && !flush) ? v_w[vv] + 8'd1 : 8'd0;
+    v_tf <= (!flush && v_want && et == 0) ? v_tf + 12'd1 : 12'd0;
+    v_tk <= (!flush && v_cmp && !k_valid) ? v_tk + 12'd1 : 12'd0;
+  end
+  always @* if (rst_n) begin
+    for (vv = 0; vv < NLW; vv = vv + 1) assume (v_w[vv] <= SG);                                 // L-grant(SG)
+    if (!flush) begin
+      // V1
+      if (v_want && et == 0) begin assert (room == 0); assert (l_v[dl] && {4'd0, v_w[dl]} >= v_tf); end
+      assert (v_tf <= SG);
+      // V2
+      v_m = 12'd0; for (vv = 0; vv < NLW; vv = vv + 1) if (l_v[vv] && l_e[vv] == qh && (SG + 1 - v_w[vv]) > v_m) v_m = SG + 1 - v_w[vv];
+      v_rf = (v_nd == 0) ? d_left[11:0] : 12'd0;
+      if (v_cmp) assert (v_tk + (SG + 2) * v_rf + v_m <= (SG + 2) * WF + SG + 1);
+      cover (v_cmp && v_tk == SG + 2); cover (v_tf == SG); cover (k_valid && v_tk != 0);
+    end
+  end
+`endif
 `endif
 endmodule

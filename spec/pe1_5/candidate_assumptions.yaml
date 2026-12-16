@@ -1,0 +1,200 @@
+# PE-1.5 stage f.3 (docs/85 item 7): the assumption matrix of the CURRENT candidate. Machine-readable; docs/88 is generated from it by tools/pe1_5_assumptions.py,
+# which refuses an `assume` statement of a listed file that no entry matches, an entry that matches none, and a module assumption without a recorded discharge.
+# Stage a's historical matrix (formal/pe1_5a/ag_matrix.yaml) is a different record, evaluated on the tag's files; it is not changed.
+records: [pe1_5f3, pe1_5f2]
+files:      # every file with a formal block or harness that an obligation of the candidate reads (docs/82); the disabled alternatives (l1_rd_lb, l1_arb4, the registered boundary's harness) are not the candidate's
+  - rtl/l1/l1_guard.v
+  - rtl/l1/l1_rd.v
+  - rtl/l1/l1_wr.v
+  - rtl/l1/l1_own.v
+  - rtl/l1/l1_front.v
+  - rtl/l1/l1_cfg.v
+  - rtl/l1/l1_xbar.v
+  - rtl/l1/l1_bank.v
+  - rtl/l1/l1_top.v
+  - rtl/sys/sys_agent.v
+  - rtl/dma/l0_dma_out_b.v
+  - rtl/dma/l0_dma_out_guard_b.v
+  - rtl/dma/l0_dma_in.v
+  - rtl/memory/l0_rarb.v
+  - rtl/memory/l0_warb.v
+  - formal/pe1_4c/l1_guard_ind.sv
+  - formal/pe1_5d/rdown_fv.sv
+  - formal/pe1_5d/align_fv.sv
+  - formal/pe1_5d/lane_wait_fv.sv
+  - formal/pe1_5d/l1_rd_s2_ind.sv
+  - formal/pe1_5d/l1_wr_s1_ind.sv
+  - formal/pe1_5d/l1_xbar4_fv.sv
+  - formal/pe1_5d/own_ind.sv
+  - formal/pe1_5d/own_l1_fv.sv
+  - formal/pe1_5d/own_path_fv.sv
+  - formal/pe1_5d/path_cfg_fv.sv
+  - formal/pe1_5d/dma_in_own_ind.sv
+  - formal/pe1_5d/guard_b_ind.sv
+assumptions:
+  # ------------------------------------------------------------------ module: about another design block
+  - id: M-mem
+    kind: module
+    file: rtl/l1/l1_rd.v
+    text: ["assume (ls_valid == f_vl);", "assume (ls_tag[f*TGW +: TGW] == f_tl[f*TGW +: TGW]);"]
+    statement: "a granted read returns after the read latency on its lane with its tag, and no other response exists"
+    provenance: "PE-1.4 (formal/pe1_4.py); stage a's matrix A2; latency 3 and 4 since stage f.2"
+    justification: "A4 of the interconnect: its lane pipelines hold exactly the grants of the last RLAT cycles with their tags. The interconnect's proof takes every lane request free, so it assumes nothing of the channel"
+    discharged_by:
+      - {check: s3_interconnect_grants_1r1w_latency_1, how: "A4, latency 1"}
+      - {check: s3_interconnect_grants_1rw_latency_2, how: "A4, latency 2"}
+      - {check: s3_interconnect_grants_1r1w_latency_4, how: "A4, latency 4"}
+  - id: M-flush
+    kind: module
+    file: rtl/l1/l1_rd.v
+    text: ["assume (f_flc >= FRLAT || f_fr);"]
+    statement: "a flush that ends lasted at least the read latency, or `flush` has been high without interruption since the reset"
+    provenance: "stage f.2 (commit df804e4) as `f_flc >= FRLAT`, which EXCLUDED the legal opening two cycles after a reset at latency 3 and 4 (audit finding, docs/86 section 4); CORRECTED in stage f.3"
+    justification: "port contract FL-2, FL-3 (docs/39): the guard holds the flush until no response of a read granted before it can return; nothing is granted before a reset. Proved of rtl/l1/l1_guard.v with the SAME monitor copied into the guard's block; asserted instead of assumed in every harness that contains the real guard (FORMAL_RD_FLUSH_ASSERT: rdown_*)"
+    discharged_by:
+      - {check: guard_flush_length_latency_1}
+      - {check: guard_flush_length_latency_2}
+      - {check: guard_flush_length_latency_3}
+      - {check: guard_flush_length_latency_4}
+  - id: M-wrq
+    kind: module
+    file: rtl/l1/l1_guard.v
+    text: ["assume (!c_wq_ready || f_n < WQ);", "assume (!k_valid || (open && f_n != 0));"]
+    statement: "the write channel behind the guard accepts a request only while fewer than WQ are outstanding and acknowledges only an outstanding request, oldest first"
+    provenance: "PE-1.4 closure (formal/pe1_4c.py); stage a's matrix A1"
+    justification: "the write channel's counting invariant F3 to F5 (its ready is `wc < WQ`; an acknowledgment needs `wc != 0`), part of the induction of S1; and JW, asserted in the composed harness: the table's, the guard's and the channel's counts move on the same two events"
+    discharged_by:
+      - {check: s1_write_lane_ownership_2_lanes, how: "F3 to F5 of rtl/l1/l1_wr.v"}
+      - {check: rdown_2_ports, how: "JW in the composition"}
+  - id: M-own-env
+    kind: module
+    file: rtl/l1/l1_own.v
+    text: ["assume (!rd_acc[fa_] || (rd_ok[fa_] && p_open[fa_]));", "assume (!wr_acc[fa_] || (wr_ok[fa_] && p_open[fa_]));", "assume (!(rd_acc[fa_] && rqn[fa_] == RQ));", "assume (!(wr_acc[fa_] && wqn[fa_] == WQ));", "assume (!(p_fldone[fa_] && p_open[fa_]));", "assume (!(wr_acc[fa_] && wr_hold[fa_]));"]
+    statement: "E-a an acceptance is permitted and its port open; E-b never more than RQ reads or WQ writes outstanding per port; E-c a flush is done only while the port is not open; E-d a held write is not accepted"
+    provenance: "stage d (E-a to E-c), stage d.1 (E-d). E-b for reads was the OPEN assumption of stages d to f.2 (lemma JR)"
+    justification: "the wiring of rtl/l1/l1_front.v and the guard (E-a, E-c, E-d) and the counts (E-b: JW for writes; for reads the tracker's count never exceeds RQ, below the table's capacity RQ + 2). In stage f.3 all four are ASSERTED, not assumed, in the harness that contains the real front, guards and channels (FORMAL_OWN_ENV_ASSERT)"
+    discharged_by:
+      - {check: rdown_1_port}
+      - {check: rdown_2_ports}
+  - id: M-lzero
+    kind: module
+    file: rtl/sys/sys_agent.v
+    text: ["assume (wq_err);", "assume (rq_err);"]
+    statement: "L-zero: the L1 refuses a request of zero words"
+    provenance: "stage f (the agent's lemma G1)"
+    justification: "docs/39 code 1; G1 of the guard: nothing with zero words reaches a channel and the request is refused with an error"
+    discharged_by:
+      - {check: guard_invariant_latency_1_wq3}
+      - {check: guard_invariant_latency_2}
+  - id: M-chreset
+    kind: module
+    file: formal/pe1_5d/l1_xbar4_fv.sv
+    text: ["assume (rq_valid == 0);", "assume (wr_valid == 0);"]
+    statement: "a channel in reset holds no lane request"
+    provenance: "stage a (H3); the harness copy of stage f.2"
+    justification: "the reset values of rtl/l1/l1_rd.v and rtl/l1/l1_wr.v; in the lane-wait harness of stage f.3 the real channel is connected and nothing is assumed"
+    discharged_by:
+      - {check: lane_wait_write_1r1w, how: "the real write channel on the interconnect, the reset free"}
+      - {check: lane_wait_read_1r1w, how: "the real read channel"}
+  - id: M-engine
+    kind: module
+    file: rtl/dma/l0_dma_out_guard_b.v
+    text: ["assume (!d_valid || n_tot != n_fin);"]
+    statement: "the DMA-OUT engine completes only a descriptor it was given and has not completed"
+    provenance: "stage a (A3), carried to guard variant B in stage d"
+    justification: "asserted at the boundary in the composed DMA-OUT path; no inductive proof of the engine's completion order exists (obligation C1, open)"
+    discharged_by:
+      - {check: own_path_1r1w, how: "bounded composition"}
+      - {check: own_path_resets, how: "bounded, with resets"}
+  # ------------------------------------------------------------------ service: conditions of the conditional progress results
+  - id: S-grant-wr
+    kind: service
+    file: rtl/l1/l1_wr.v
+    text: ["assume (v_w[vv] <= SG);"]
+    also_in: [rtl/l1/l1_rd.v]
+    statement: "L-grant(G): a lane that asks is granted within G cycles"
+    provenance: "stage f.3 (the L1 service lemmas V1 to V3)"
+    justification: "shown of the interconnect's round robin with the real channel, nothing assumed of any client: a write lane waits at most NLW x NC - 1 cycles, a read lane at most NC - 1 (formal/pe1_5d/lane_wait_fv.sv). A condition of V1 to V3 with G instantiated by those bounds; the instantiation is written, not machine-checked"
+    discharge_note: "`lane_wait_write_*`, `lane_wait_read_*` (INDUCTIVE, stage f.3) give the bound; the instantiation of G is a written step"
+  - id: S-agent-delay
+    kind: service
+    file: rtl/sys/sys_agent.v
+    text: ["assume (t_x <= DD);", "assume (t_sr <= DD);", "assume (t_k <= DD);", "assume (t_dw <= DD);", "assume (t_dr <= DD);"]
+    statement: "bounded service, one per interface: X-req(D) external request taken; S-take(D) response taken; L-ack(D) acknowledgment; W-move(D), R-move(D) a data word moves; each within D cycles of being asked"
+    provenance: "stage f.3 (FORMAL_AGT_POTD), replacing the zero-delay assumptions of stage f.2"
+    justification: "X-req, S-take and the external half of W-move / R-move are OUTSIDE the PE (the external service, software): conditions of the result. L-ack and the L1's half of W-move / R-move are the L1's service: V2, V1, V3 of the channels under L-grant. The instantiation (which D follows from which G, and that the agent offers only words the L1 expects) is written in docs/87, not machine-checked"
+    discharge_note: "L1 part: `l1svc_wr_*`, `l1svc_rd_*` (stage f.3). External part: none (environment). Composition: WRITTEN"
+  - id: S-agent-zero
+    kind: service
+    file: rtl/sys/sys_agent.v
+    text: ["assume (rq_ready && wq_ready && rc_ready && x_ready && r_ready && !cfg_err && cfg_ok == cfg_valid);", "assume (fl_done == f_flq && p_open == (!fl_req && !f_flq));", "assume (rc_rvalid == f_c2 && k_valid == (wc_ak != wc_dt));",
+           "assume (xi_count != 0 && eg_take == eg_count && ig_count != 0 && xo_take == xo_count);", "assume (x_ready && r_ready && wq_ready && rq_ready && rc_ready);", "assume (k_valid == (wc_ak != wc_dt));"]
+    statement: "ZERO-delay service of every interface (the bounded check of stage e, lemma G3 of stage f, the potential of stage f.2)"
+    provenance: "stages e, f, f.2"
+    justification: "the special case D = 0 of S-agent-delay; kept because the records of those stages use it. Superseded for the candidate's progress statement by S-agent-delay"
+    discharge_note: "none: a condition of those results"
+  - id: S-arb
+    kind: service
+    file: rtl/memory/l0_rarb.v
+    text: ["assume (fire == (|req));", "assume (|req);", "assume (req[f]);"]
+    also_in: [rtl/memory/l0_warb.v]
+    statement: "the bank is used in every cycle in which somebody asks; a request persists until granted (the conditions of the arbiters' waiting bounds, PE-1.3 and PE-1.4)"
+    provenance: "PE-1.3 (formal/rarb.py), cited by OB-7"
+    justification: "both are properties of the L1's interconnect and channels, and the candidate's lane bound does not rest on them as assumptions: formal/pe1_5d/lane_wait_fv.sv contains the real interconnect and the real channel and assumes nothing"
+    discharge_note: "`lane_wait_*` (stage f.3) re-derive the bound without these assumptions"
+  # ------------------------------------------------------------------ environment: clients, software, the external side
+  - id: E-agent-env
+    kind: environment
+    file: rtl/sys/sys_agent.v
+    text: ["assume (p_open && !fl_done);", "assume (o_kind != 3'd6);", "assume (o_words >= 16'd1 && o_words <= NM);", "assume (o_words >= 16'd1 && o_words <= NMD);", "assume (o_words >= 16'd1 && o_words <= 16'd3);"]
+    statement: "L-open the port stays open and the L1 is not reset; S-noflush software gives no FLUSH operation; A-len data operations of 1 to NM words"
+    provenance: "stages e to f.3"
+    justification: "the contract's explicit exclusions of the progress statement (docs/73 section 2.4): a flush or an L1 reset ABORTS operations, which is an answer but not the bounded service; the length bound is the harness's configuration"
+    discharge_note: "conditions of the progress results; the abort sweep has its own lemma (G7)"
+  - id: E-dmaout
+    kind: environment
+    file: rtl/dma/l0_dma_out_b.v
+    text: ["assume ((rq_grant & ~rq_valid) == {NLO{1'b0}} && e_take <= e_count);"]
+    statement: "the L0 grants only a lane that asks; the link takes at most what is offered"
+    provenance: "PE-1.3 engine, carried to variant B in stage d"
+    justification: "interface legality of the L0 read interconnect and of the link controller (PE-1.3, PE-1.4 records); in the composed path checks both are the real modules"
+    discharge_note: "`own_path_*` (bounded compositions with the real link)"
+  # ------------------------------------------------------------------ harness and reset
+  - id: H-symbolic
+    kind: harness
+    file: rtl/l1/l1_own.v
+    text: ["assume ({1'b0, fp} < NP && {1'b0, fe} < R);"]
+    also_in: [formal/pe1_5d/lane_wait_fv.sv]
+    statement: "the symbolic port, entry and lane are a port, an entry and a lane"
+    provenance: "stage d; stage f.3 (lane)"
+    justification: "the range of a symbolic constant; restricts nothing of the design"
+  - id: H-lane
+    kind: harness
+    file: formal/pe1_5d/lane_wait_fv.sv
+    text: ["assume (fl < NL);"]
+    statement: "the symbolic lane is a lane"
+    provenance: "stage f.3"
+    justification: "the range of a symbolic constant"
+  - id: H-verdict
+    kind: harness
+    file: rtl/l1/l1_own.v
+    text: ["assume (pr_k[fb_] != rd_key[fb_*KW +: KW] || (f_prl[fb_] == rd_lo[fb_*XW +: XW] && f_prh[fb_] == rd_hi[fb_*XW +: XW]));", "assume (pw_k[fb_] != wr_key[fb_*KW +: KW] || (f_pwl[fb_] == wr_lo[fb_*XW +: XW] && f_pwh[fb_] == wr_hi[fb_*XW +: XW]));"]
+    statement: "equal request keys mean equal ranges (the key IS address and length; `PR = 1` only)"
+    provenance: "stage d.1; not in force in the candidate (`L1OWNPR = 0`)"
+    justification: "the front derives the range from the key (rtl/l1/l1_front.v); a wiring identity"
+  - id: H-limits
+    kind: harness
+    file: formal/pe1_5d/l1_rd_s2_ind.sv
+    text: ["assume (take_a <= ig_count);", "assume (eg_count <= NO);", "assume (s_count <= NWL);", "assume (!(cov && ev_v[NE-2]));", "assume (!(cov && ev_v[NE-1]));"]
+    also_in: [formal/pe1_5d/l1_wr_s1_ind.sv, formal/pe1_5d/dma_in_own_ind.sv, formal/pe1_5d/own_path_fv.sv, formal/pe1_5d/path_cfg_fv.sv]
+    statement: "limits of harness inputs: a client takes at most what is offered and offers at most the interface's width; the harness's own list of covering descriptors is long enough"
+    provenance: "stages a, d, f.2"
+    justification: "count / take interface legality (docs/15), which the channels also clamp; a harness's bookkeeping size"
+  - id: R-reset
+    kind: reset
+    file: rtl/sys/sys_agent.v
+    text: ["assume (!rst_n);", "assume (rst_n);"]
+    also_in: [rtl/dma/l0_dma_out_b.v, rtl/memory/l0_rarb.v, rtl/memory/l0_warb.v]
+    statement: "the first cycle is a reset cycle (and, in the agent's and the engine's block, no later one is: their reset behaviour is checked in the composed harnesses with resets)"
+    provenance: "PE-1.3 to stage e"
+    justification: "the reset pattern of a model"

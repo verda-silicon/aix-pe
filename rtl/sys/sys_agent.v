@@ -421,5 +421,62 @@ module sys_agent #(parameter WB = 8, parameter NI = 4, parameter NO = 4, paramet
     cover (wc_all != 0 && f_wage == NM + 3); cover (rc_all != 0 && f_rage == NM + 2); cover (w_resp && f_wage >= 8'd5); cover (r_resp && f_rage >= 8'd4);
   end
 `endif
+`ifdef FORMAL_AGT_POTD
+  // PE-1.5 stage f.3 (docs/86 section 5, step 1; formal/pe1_5d.py, group progd): the bound of FORMAL_AGT_POT with BOUNDED, NONZERO service delays, by induction.
+  // The zero-delay assumptions are replaced, one per interface, by a bound DD on the consecutive cycles in which the interface is ASKED and does not serve:
+  //   X-req(DD)   the external request is offered and not taken                       S-take(DD)  a response is offered and not taken
+  //   L-ack(DD)   a refill has all its words in the L1 and is not acknowledged        W-move(DD)  a refill is in its data phase and no word moves (the external
+  //   R-move(DD)  a drain is in its data phase and no word moves                                  stream does not offer, or the L1 does not take)
+  // Unchanged: L-open (the port stays open, no L1 reset), S-noflush, A-len (1 to NMD words), L-zero. The L1's request handshake (L-req) is NOT assumed here: the
+  // bound is for operations in flight, which have passed it. PROVED, not assumed: the response queue is without room for at most DD + 1 consecutive cycles.
+  // The potential of the oldest refill (drain) is the zero-delay potential phi (service steps still needed) scaled: PSI = (DD + 2) phi + (DD + 1 - sigma), sigma the
+  // stall count of the interface its present phase waits for. PSI falls by at least one in EVERY cycle: in a cycle without service sigma rises, in a cycle with
+  // service phi falls. Hence age + PSI <= (DD + 2) B + DD + 1: a FINITE bound, linear in DD. Tightness is NOT claimed.
+  localparam DD = `FORMAL_AGT_POTD; localparam NMD = `FORMAL_AGT_NM;
+  localparam [11:0] BWD_ = NMD + 8, BRD_ = NMD + 7;
+  function [QW-1:0] d_qi; input integer c; input integer j; integer t; begin t = qh[c] + j; if (t >= OPQ) t = t - OPQ; d_qi = t[QW-1:0]; end endfunction
+  reg [11:0] d_wage, d_rage; reg [3:0] t_x, t_sr, t_rm, t_k, t_dw, t_dr; integer dg;
+  // (with delays the other direction may become able to go WHILE this one waits for the external service: the alternation bit alone says whether it can pass once)
+  wire [11:0] d_px_w = xrr ? 12'd2 : 12'd1, d_px_r = !xrr ? 12'd2 : 12'd1;
+  wire [11:0] d_phi_w = (wc_ak != 0) ? {8'd0, f_dist(3'd3)} + 12'd1 : (wc_dt != 0) ? 12'd6 : (wc_xr != 0) ? w_rem[11:0] + 12'd6 : d_px_w + NMD + 12'd6;
+  wire [11:0] d_phi_r = (rc_dt != 0) ? {8'd0, f_dist(3'd4)} + 12'd1 : (rc_xr != 0) ? r_rem[11:0] + 12'd5 : d_px_r + NMD + 12'd5;
+  wire [3:0] d_sg_w = (wc_ak != 0) ? t_rm : (wc_dt != 0) ? t_k : (wc_xr != 0) ? t_dw : t_x;
+  wire [3:0] d_sg_r = (rc_dt != 0) ? t_rm : (rc_xr != 0) ? t_dr : t_x;
+  `define SAT4(c, x) ((c) ? (((x) == 4'd15) ? 4'd15 : (x) + 4'd1) : 4'd0)
+  always @(posedge clk) if (!rst_n) begin d_wage <= 12'd0; d_rage <= 12'd0; t_x <= 4'd0; t_sr <= 4'd0; t_rm <= 4'd0; t_k <= 4'd0; t_dw <= 4'd0; t_dr <= 4'd0; end else begin
+    d_wage <= (wc_all != 0 && !w_resp) ? d_wage + 12'd1 : 12'd0; d_rage <= (rc_all != 0 && !r_resp) ? d_rage + 12'd1 : 12'd0;
+    t_x <= `SAT4(x_valid && !x_ready, t_x); t_sr <= `SAT4(r_valid && !r_ready, t_sr); t_rm <= `SAT4(!rs_room, t_rm);
+    t_k <= `SAT4((wc_ak != wc_dt) && !k_valid, t_k); t_dw <= `SAT4(w_data && !ab && xi_take == 0, t_dw); t_dr <= `SAT4(r_data && !ab && ig_take == 0, t_dr);
+  end
+  always @(*) if (!f_init) begin
+    // the bounded-service assumptions, one per interface
+    assume (t_x <= DD);                                                                                 // X-req(DD)
+    assume (t_sr <= DD);                                                                                // S-take(DD)
+    assume (t_k <= DD);                                                                                 // L-ack(DD)
+    assume (t_dw <= DD);                                                                                // W-move(DD)
+    assume (t_dr <= DD);                                                                                // R-move(DD)
+    assume (p_open && !fl_done);                                                                        // L-open
+    if (o_valid) assume (o_kind != 3'd6);                                                               // S-noflush
+    if (o_valid && o_kind <= 3'd1) assume (o_words >= 16'd1 && o_words <= NMD);                         // A-len
+    // what follows from them
+    assert (!ab && !fq);
+    if (!rs_room) assert (t_rm <= t_sr);      // no room -> the queue is full -> a response is offered; it was not taken in any of the cycles counted
+    assert (t_rm <= DD + 1);
+    for (dg = 0; dg < FW; dg = dg + 1) if (dg < wc_all) assert (wn[f_wi(dg)] <= NMD);
+    for (dg = 0; dg < FR; dg = dg + 1) if (dg < rc_all) assert (rn[f_ri(dg)] <= NMD);
+    assert (w_rem <= NMD && r_rem <= NMD);
+    for (dg = 0; dg < OPQ; dg = dg + 1) begin
+      if (dg < qn[0]) assert (q[0*OPQ + d_qi(0, dg)][50:35] >= 16'd1 && q[0*OPQ + d_qi(0, dg)][50:35] <= NMD);
+      if (dg < qn[1]) assert (q[1*OPQ + d_qi(1, dg)][50:35] >= 16'd1 && q[1*OPQ + d_qi(1, dg)][50:35] <= NMD);
+      if (dg < qn[2]) assert (q[2*OPQ + d_qi(2, dg)][2:0] != 3'd6);
+    end
+    if (CR >= FW + FR && CRM == 1) begin if (w_want) assert (w_cok); if (r_want) assert (r_cok); end
+    // the composed bound with delays
+    if (wc_all != 0) assert (d_wage + (DD + 2) * d_phi_w + (DD + 1) - {8'd0, d_sg_w} <= (DD + 2) * BWD_ + DD + 1);
+    if (rc_all != 0) assert (d_rage + (DD + 2) * d_phi_r + (DD + 1) - {8'd0, d_sg_r} <= (DD + 2) * BRD_ + DD + 1);
+    cover (w_resp && d_wage >= (DD + 1) * 12'd4); cover (r_resp && d_rage >= (DD + 1) * 12'd3);      // operations that were delayed in several phases and are answered
+    cover (t_rm == DD + 1); cover (t_dw == DD); cover (t_k == DD); cover (t_x == DD);
+  end
+`endif
 `endif
 endmodule

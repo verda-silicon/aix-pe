@@ -67,7 +67,7 @@ module rdown_fv #(parameter NP = 2, parameter RLAT = 1, parameter RCM = 1, param
       if (fl_done[gp]) g_out <= 24'sd0; else g_out <= g_out + (racc ? $signed({8'd0, g_rq_words[gp*16 +: 16]}) : 24'sd0) - $signed({{(24-IW){1'b0}}, tkf});
       if (!open) h_p <= 1'b0;
       else if (mine && fj_pick) begin h_p <= 1'b1; h_lo <= g_rq_addr[gp*32 +: AW+1]; h_hi <= g_rq_addr[gp*32 +: AW+1] + g_rq_words[gp*16 +: AW+1]; h_b <= 8'd0; end
-      else if (h_p && racc) h_b <= h_b + 8'd1;
+      else if (h_p && racc && h_b != 8'hff) h_b <= h_b + 8'd1;      // (saturating: after the watched request has ended the port may stay open for ever)
     end
     integer i, j, ix; reg [RQF*SW-1:0] Ev; reg [RQF*SW-1:0] uv; reg signed [RQF*24-1:0] cv; reg [SW-1:0] u; reg signed [23:0] su, c0, cc, lens, lk; reg [7:0] m, ecnt, idx; reg hit;
     always @* if (rst_n) begin
@@ -122,7 +122,7 @@ module rdown_fv #(parameter NP = 2, parameter RLAT = 1, parameter RCM = 1, param
       cover (hp && lq_valid != {NLR{1'b0}} && h_b == q_c);          // a lane asks for a word of the watched request
       cover (hp && h_b == q_c && c_v && en > m);                    // ... while an older request is still tracked
       cover (hp && !fj_grv);                                        // the watched request has ended in the table, the port still open
-      cover (open && en == RQ && rc == 8'd0);                        // the tracker RQ requests behind the channel
+      if (NI >= RQ) cover (open && en == RQ && rc == 8'd0);                        // the tracker RQ requests behind the channel
       if (LAGCOV != 0) cover (open && en >= rc + 8'd3);              // lemma JR of stage f.2 ("at most 2 above") was wrong as stated
     end
   end endgenerate

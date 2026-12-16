@@ -401,10 +401,70 @@ RDT = ("INDUCTIVE. The front with the region table and, per port, the guard, the
        "while the watched request is on the lanes asks for an address inside that request's range, and the table still holds the request. The table's environment assumptions E-a to E-d and the read channel's flush statement are ASSERTED here, "
        "not assumed; the tracker's count never exceeds RQ. ")
 for tag, par in (("1_port", dict(NP=1)), ("2_ports", dict()), ("2_ports_latency_2", dict(RLAT=2)), ("2_ports_latency_4", dict(RLAT=4)), ("2_ports_l1_reset", dict(RESETS=1)), ("2_ports_combinational_control", dict(RCM=0)),
-                 ("1_port_wide", dict(NP=1, WIDE=1))):
-    C(f"rdown_{tag}", "OB-3", "rdown", "rdown_fv", RDN, par, 10, 1, RDT + tag, rtl_defines=RDJ, cover=20)
+                 ("1_port_wide", dict(NP=1, WIDE=1)),
+                 # addition 2 of docs/86: one-port variants of the latency and reset checks, and two words per cycle on the narrow channel
+                 ("1_port_latency_2", dict(NP=1, RLAT=2)), ("1_port_latency_4", dict(NP=1, RLAT=4)), ("1_port_l1_reset", dict(NP=1, RESETS=1)), ("1_port_2_words", dict(NP=1, NI=2))):
+    C(f"rdown_{tag}", "OB-3", "rdown", "rdown_fv", RDN, par, 10, 1, RDT + tag, rtl_defines=RDJ, cover=20,
+      cover_not_in_configuration=dict({cover_key(GRD, "f_wrapped && open"): "the epoch's wraparound needs more openings than the cover bound (a cover of the PE-1.4 closure, reached there)"},
+                                      **({cover_key(R("rtl", "l1", "l1_own.v"), "mgr[fe] != fp"): "one port: there is no other port whose write could be outstanding at the manager's flush"} if par.get("NP", 2) == 1 else {})))
 C("rdown_cover_lag", "OB-3", "rdown", "rdown_fv", RDN, dict(NP=1, WIDE=1, NI=3, RQ=3, LAGCOV=1), 14, 0, "BOUNDED, with a COVER: the tracker three requests behind the channel (three one-word requests taken in one cycle). Lemma JR of stage f.2 "
   "(\"at most 2 above\") was a wrong statement; what holds is the tracker's count <= RQ", rtl_defines=RDJ, cover=24)
 for tag, par in (("latency_1", dict(RLAT=1)), ("latency_2", dict(RLAT=2)), ("latency_3", dict(RLAT=3)), ("latency_4", dict(RLAT=4))):
     C(f"guard_flush_length_{tag}", "OB-3,A-flush", "gfl", "l1_guard_ind", GI, par, 12, 1, "INDUCTIVE. rtl/l1/l1_guard.v alone, every input and the reset free, with the read channel's flush monitor copied into its formal block: when a flush ends it "
-      "lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). " + tag, defines=["FORMAL"], rtl_defines=["FORMAL_L1", "FORMAL_GFL"], cover=16)
+      "lasted at least the read latency, or `flush` has been high without interruption since the reset. This is the statement rtl/l1/l1_rd.v assumes (docs/86 section 4). " + tag, defines=["FORMAL"], rtl_defines=["FORMAL_L1", "FORMAL_GFL"], cover=16,
+      cover_not_in_configuration=dict({cover_key(GRD, "f_wrapped && open"): "the epoch's wraparound needs more openings than the cover bound of this check (it is a cover of the PE-1.4 closure, reached there)"},
+                                      **({cover_key(GRD, "g_flq && !flush && g_fr && g_flc < RLAT"): "not reachable at read latency 1 and 2: the two flush cycles after a reset are at least the read latency"} if par["RLAT"] <= 2 else {})))
+
+# ---- stage f.3 (docs/86 section 5, step 1): the agent's bound with bounded, nonzero service delays; budget line "ob8"
+POTD = ("{c}. rtl/sys/sys_agent.v alone, the candidate's response stage (round robin) and credit sizing (SHARED, {cr} credits, {fw} in flight per direction), data operations of 1 to {nm} words, with BOUNDED service delays: every "
+        "interface that is asked serves within D = {d} cycles (X-req, S-take, L-ack, W-move, R-move, each a separate named assumption of the file's block FORMAL_AGT_POTD); L-open, S-noflush, A-len, L-zero as before. By INDUCTION: the scaled potential "
+        "(D + 2) phi + (D + 1 - stall) falls in every cycle, so the oldest refill in flight is answered within (D + 2)({nm} + 8) + D + 1 = {bw} cycles of becoming the oldest and the oldest drain within {br}. A finite bound; tightness is not claimed. "
+        "That the response queue is without room for at most D + 1 cycles and that credits cannot bind are proved, not assumed. {x}")
+def potd(name, d, par=None, nm=3, x=""):
+    f = dict(dict(AG, RSRR=1, CRM=1, CR=4), **(par or {}))
+    C(name, "OB-8", "progd", "sys_agent", AGT, f, 14, 1, POTD.format(c="INDUCTIVE", cr=f["CR"], fw=f["FW"], nm=nm, d=d, bw=(d + 2) * (nm + 8) + d + 1, br=(d + 2) * (nm + 7) + d + 1, x=x),
+      rtl_defines=["FORMAL_AGT", "FORMAL_AGT_LEM=0", "FORMAL_AGT_GB=4", f"FORMAL_AGT_POTD={d}", f"FORMAL_AGT_NM={nm}"], defines=["FORMAL"], cover=22, informative=True)
+potd("progress_delay_d1", 1)
+potd("progress_delay_d2", 2)
+potd("progress_delay_d4", 4)
+potd("progress_delay_d2_3_in_flight_6_credits", 2, dict(FW=3, FR=3, CR=6))
+
+# ---- stage f.3 (docs/86 section 5, step 3): the L1 channels' service guarantees under bounded lane grants; budget line "ob8"
+SVW = ("INDUCTIVE. rtl/l1/l1_wr.v ALONE, every input free (the flush in any cycle). ASSUMED: a lane that asks is granted within G = {g} cycles (L-grant). V1: an offered, expected stream word is taken within G + 1 cycles. V2: once the oldest request "
+       "has received all its words it is acknowledged within (G + 2) WF + G + 1 = {b} cycles (a potential that falls in every cycle). Finite bounds; tightness is not claimed. {t}")
+for tag, par, g in (("g1", dict(), 1), ("g3", dict(), 3), ("g7_4_lanes", dict(NLW=4, NO=4, WF=4, WQ=2), 7)):
+    f = dict(dict(WF=2), **par)
+    C(f"l1svc_wr_{tag}", "OB-8", "l1svc", "l1_wr_s1_ind", [H("l1_wr_s1_ind.sv"), WRF], par, 8, 1, SVW.format(g=g, b=(g + 2) * f["WF"] + g + 1, t=tag), rtl_defines=["FORMAL_L1", f"FORMAL_WR_SVC={g}"], cover=30)
+SVR = ("INDUCTIVE. rtl/l1/l1_rd.v ALONE, every input free (the flush in any cycle, as the guard gives it). ASSUMED: a lane that asks is granted within G = {g} cycles (L-grant), and of the memory that a granted read returns after the read latency. "
+       "V3: while a request is outstanding the oldest stream word not taken is in the store within G + latency + 2 = {b} cycles (a potential that falls in every cycle). A finite bound; tightness is not claimed. {t}")
+for tag, par, g in (("g1_latency_1", dict(), 1), ("g3_latency_2", dict(FRLAT=2), 3), ("g3_latency_4", dict(FRLAT=4), 3)):
+    C(f"l1svc_rd_{tag}", "OB-8", "l1svc", "l1_rd_s2_ind", [H("l1_rd_s2_ind.sv"), RDF], par, 10, 1, SVR.format(g=g, b=g + par.get("FRLAT", 1) + 2, t=tag), rtl_defines=["FORMAL_L1", f"FORMAL_RD_SVC={g}"], cover=30)
+# ---- stage f.3 (docs/86 section 6; AC-70): what channel-level round robin gives one lane request; budget line "ac70"
+LWT = ("INDUCTIVE. rtl/l1/l1_xbar.v with its banks and round-robin arbiters and, for port 0, the real {ch} channel; the lanes of the other port, requests, streams, flush and reset free; one symbolic lane; the arbiters' pointers probed. "
+       "{p} Nothing is assumed of any client. {t}")
+def lane(name, par, rd):
+    f = dict(dict(TP=1, NP=2, NB=2, NLR=2, NLW=2, RLAT=1), **par); nc = f["NP"] if f["TP"] else 2 * f["NP"]; arb = ("g_tp.g_arb.g_r03." + ("u_r" if rd else "u_w")) if f["TP"] else "g_sp.g_r03.u_a"; cw = max(1, (nc - 1).bit_length())
+    pr = [(f"p_ptr[{b * cw + cw - 1}:{b * cw}]", f"dut.g_bank[{b}].{arb}.g_r012.ptr") for b in range(f["NB"])]
+    C(name, "AC-70", "lane", "lane_wait_fv", [H("lane_wait_fv.sv"), R("rtl", "l1", "l1_xbar.v"), R("rtl", "l1", "l1_bank.v"), R("rtl", "memory", "l0_rarb.v"), R("rtl", "memory", "l0_warb.v"), R("rtl", "l1", "l1_arb4.v"), RDF if rd else WRF],
+      dict(par, RD=1 if rd else 0), 10, 1, LWT.format(ch="read" if rd else "write", t=name,
+      p=(f"READ: two lanes of one channel never ask for the same bank (NLR divides NB); a lane request waits at most NC - 1 = {nc - 1} cycles." if rd else
+         f"WRITE: wait + NC x (older lanes of the channel at the same bank) + (places from the bank's pointer) <= NLW x NC - 1; a lane request waits at most {f['NLW'] * nc - 1} cycles.")),
+      rtl_defines=["FORMAL_L1"], probes=pr, cover=12,
+      cover_not_in_configuration=({} if rd else {cover_key(H("lane_wait_fv.sv"), "v && w == NLW * NC - 1"): "tightness of the lane bound: not claimed; reported as reached or not"}))
+lane("lane_wait_write_1r1w", dict(), 0)
+lane("lane_wait_write_1rw", dict(TP=0), 0)
+lane("lane_wait_write_1r1w_4_lanes", dict(NLW=4), 0)
+lane("lane_wait_read_1r1w", dict(), 1)
+lane("lane_wait_read_1rw", dict(TP=0), 1)
+lane("lane_wait_read_1rw_latency_2", dict(TP=0, RLAT=2), 1)
+
+# ---- stage f.3: seeded bugs of the read-side joint invariant (docs/86 section 3), each in a copy, refuted from reset by rdown_1_port
+RD1 = "rdown_1_port"
+seeded("rdown_tracker_ends_one_word_early", RD1, "l1_front.v", "ce[et] <= acp + {{(SW-16){1'b0}}, e_rn}; acp <=", "ce[et] <= acp + {{(SW-16){1'b0}}, e_rn} - 1'b1; acp <=",
+       "the read-end tracker records a request's end one word early: the table would end a read whose last word is still to be taken", row="OB-3")
+seeded("rdown_end_without_the_last_word", RD1, "l1_front.v", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !dd[SW-1] && !fl_done[gp];", "assign rd_end[gp] = (en != {(FW+1){1'b0}}) && !fl_done[gp];",
+       "the tracker ends its oldest request in every cycle, whether its words were taken or not: a pending read loses the table's protection", row="OB-3")
+seeded("rdown_lane_word_beyond_the_request", RD1, "l1_rd.v", "l_act[j] = c_valid && (l_w[j] < {1'b0, c_words});", "l_act[j] = c_valid && (l_w[j] <= {1'b0, c_words});",
+       "the read channel issues one lane word beyond its request: a bank read outside the authorized range", row="OB-3")
+seeded("rdown_read_count_not_raised", RD1, "l1_own.v", "rqn[p] <= rqn[p] + (rd_acc[p] ? 1'b1 : 1'b0) - (r_end[p] ? 1'b1 : 1'b0);", "rqn[p] <= rqn[p] - (r_end[p] ? 1'b1 : 1'b0);",
+       "the table does not count an accepted read: the entry could be freed under it", row="OB-3")
