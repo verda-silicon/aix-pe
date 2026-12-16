@@ -263,3 +263,12 @@ reported NOT RUN**, each with this reason; this is a change of the plan of secti
 case rests on the abstract-port checks of addition 6 (so far `rdown_abs_port_0`, `_port_1`, `_port_0_latency_4`, `_port_0_combinational_control`:
 INDUCTIVE at their first runs) with their written time-induction step, and on the bounded two-port compositions (`own_l1_*_bound_12`,
 `rlat4_own_l1_candidate_*_bound_12`). `rdown_1_port_wide` is run once as planned (its development run was aborted without a result).
+
+**Addition 8 (2026-12-16, 07:46).** State of the OB-3 line: 5.43 h recorded, two checks still running: `rdown_cover_lag` (its bounded search to 14 cycles
+in the configuration with three words per cycle had run 37 minutes without ending) and `rdown_1_port_wide` (25 minutes). In the worst case both together
+would have passed the line's 8 hours. **`rdown_cover_lag` was STOPPED by the implementer at that point** (its own process, by its id; 2,204 s, recorded in the
+ledger as UNKNOWN and in the group's record as it ended): it is a COVER that would only have shown, by a run, that lemma JR's statement of stage f.2 ("at most
+2 above") is false; that statement is not used anywhere, and what replaces it (the tracker's count never exceeds RQ) is proved. Consequence, stated in the
+results: that JR's statement is false remains a finding BY READING (docs/86 section 2), not a solver result. `rdown_1_port_wide` continues, once, as planned.
+**Contingency:** should the completion of `rdown_1_port_wide` take the OB-3 line beyond 8 hours, the excess is taken from the contingency line (0.77 h of
+its 2 h are unused); this is written while that check is running and before its result is known, not before its start, and is reported as such.
