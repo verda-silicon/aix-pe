@@ -1,0 +1,278 @@
+{
+ "clone_revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+ "float_sum_sites": {
+  "pe1_5a_report.py:153": {
+   "calls": 1,
+   "differing": 0
+  },
+  "pe1_5a_report.py:317": {
+   "calls": 2,
+   "differing": 2
+  },
+  "pe1_5d1_report.py:135": {
+   "calls": 2,
+   "differing": 2
+  },
+  "pe1_5d1_report.py:136": {
+   "calls": 1,
+   "differing": 1
+  },
+  "pe1_5d1_report.py:15": {
+   "calls": 10,
+   "differing": 3
+  },
+  "pe1_5d_report.py:135": {
+   "calls": 1,
+   "differing": 1
+  },
+  "pe1_5d_report.py:136": {
+   "calls": 2,
+   "differing": 2
+  },
+  "pe1_5d_report.py:14": {
+   "calls": 17,
+   "differing": 4
+  },
+  "pe1_5d_report.py:66": {
+   "calls": 1,
+   "differing": 0
+  },
+  "pe1_5e_report.py:126": {
+   "calls": 1,
+   "differing": 1
+  },
+  "pe1_5e_report.py:140": {
+   "calls": 4,
+   "differing": 4
+  },
+  "pe1_5e_report.py:16": {
+   "calls": 10,
+   "differing": 0
+  },
+  "pe1_5e_report.py:163": {
+   "calls": 2,
+   "differing": 1
+  },
+  "pe1_5e_report.py:164": {
+   "calls": 1,
+   "differing": 1
+  },
+  "pe1_5f2_report.py:113": {
+   "calls": 18,
+   "differing": 0
+  },
+  "pe1_5f2_report.py:215": {
+   "calls": 4,
+   "differing": 2
+  },
+  "pe1_5f2_report.py:231": {
+   "calls": 5,
+   "differing": 3
+  },
+  "pe1_5f2_report.py:246": {
+   "calls": 20,
+   "differing": 10
+  },
+  "pe1_5f3_report.py:107": {
+   "calls": 20,
+   "differing": 6
+  },
+  "pe1_5f3_report.py:74": {
+   "calls": 5,
+   "differing": 1
+  },
+  "pe1_5f_report.py:17": {
+   "calls": 6,
+   "differing": 2
+  },
+  "pe1_5f_report.py:184": {
+   "calls": 4,
+   "differing": 2
+  },
+  "pe1_5f_report.py:192": {
+   "calls": 4,
+   "differing": 1
+  },
+  "pe1_5f_report.py:228": {
+   "calls": 14,
+   "differing": 5
+  }
+ },
+ "policies": {
+  "decimal": {
+   "cells_differing": [
+    {
+     "cells": [
+      {
+       "committed": "271",
+       "regenerated": "272",
+       "row": "`own`"
+      }
+     ],
+     "file": "docs/87_pe1_5f3_results.md",
+     "line": 49
+    }
+   ],
+   "files_differing": [
+    "docs/87_pe1_5f3_results.md"
+   ],
+   "tools": {
+    "pe1_5_assumptions": {
+     "returncode": 0
+    },
+    "pe1_5_obligations": {
+     "returncode": 0
+    },
+    "pe1_5a_report": {
+     "returncode": 0
+    },
+    "pe1_5d1_report": {
+     "returncode": 1
+    },
+    "pe1_5d_report": {
+     "returncode": 1
+    },
+    "pe1_5e_report": {
+     "returncode": 1
+    },
+    "pe1_5f2_report": {
+     "returncode": 1
+    },
+    "pe1_5f3_report": {
+     "returncode": 1
+    },
+    "pe1_5f_report": {
+     "returncode": 1
+    }
+   }
+  },
+  "fsum": {
+   "cells_differing": [
+    {
+     "cells": [
+      {
+       "committed": "271",
+       "regenerated": "272",
+       "row": "`own`"
+      }
+     ],
+     "file": "docs/87_pe1_5f3_results.md",
+     "line": 49
+    }
+   ],
+   "files_differing": [
+    "docs/87_pe1_5f3_results.md"
+   ],
+   "tools": {
+    "pe1_5_assumptions": {
+     "returncode": 0
+    },
+    "pe1_5_obligations": {
+     "returncode": 0
+    },
+    "pe1_5a_report": {
+     "returncode": 0
+    },
+    "pe1_5d1_report": {
+     "returncode": 1
+    },
+    "pe1_5d_report": {
+     "returncode": 1
+    },
+    "pe1_5e_report": {
+     "returncode": 1
+    },
+    "pe1_5f2_report": {
+     "returncode": 1
+    },
+    "pe1_5f3_report": {
+     "returncode": 1
+    },
+    "pe1_5f_report": {
+     "returncode": 1
+    }
+   }
+  },
+  "naive": {
+   "cells_differing": [],
+   "files_differing": [],
+   "tools": {
+    "pe1_5_assumptions": {
+     "returncode": 0
+    },
+    "pe1_5_obligations": {
+     "returncode": 0
+    },
+    "pe1_5a_report": {
+     "returncode": 0
+    },
+    "pe1_5d1_report": {
+     "returncode": 1
+    },
+    "pe1_5d_report": {
+     "returncode": 1
+    },
+    "pe1_5e_report": {
+     "returncode": 1
+    },
+    "pe1_5f2_report": {
+     "returncode": 1
+    },
+    "pe1_5f3_report": {
+     "returncode": 1
+    },
+    "pe1_5f_report": {
+     "returncode": 1
+    }
+   }
+  },
+  "neumaier": {
+   "cells_differing": [
+    {
+     "cells": [
+      {
+       "committed": "271",
+       "regenerated": "272",
+       "row": "`own`"
+      }
+     ],
+     "file": "docs/87_pe1_5f3_results.md",
+     "line": 49
+    }
+   ],
+   "files_differing": [
+    "docs/87_pe1_5f3_results.md"
+   ],
+   "tools": {
+    "pe1_5_assumptions": {
+     "returncode": 0
+    },
+    "pe1_5_obligations": {
+     "returncode": 0
+    },
+    "pe1_5a_report": {
+     "returncode": 0
+    },
+    "pe1_5d1_report": {
+     "returncode": 1
+    },
+    "pe1_5d_report": {
+     "returncode": 1
+    },
+    "pe1_5e_report": {
+     "returncode": 1
+    },
+    "pe1_5f2_report": {
+     "returncode": 1
+    },
+    "pe1_5f3_report": {
+     "returncode": 1
+    },
+    "pe1_5f_report": {
+     "returncode": 1
+    }
+   }
+  }
+ },
+ "python": "3.11.4"
+}

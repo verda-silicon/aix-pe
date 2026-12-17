@@ -1,0 +1,40 @@
+# 145. PE-2 Stage 2: partial release, independence from the Docker failures, execution-order amendment (recorded BEFORE the first Stage 2 run)
+
+> Status: AMENDMENT A-1 to the preregistration docs/139, committed before any Stage 2 run. Authorization: docs/143 items 4 to 6. docs/139 itself is not edited; where this document and docs/139 differ, this document governs, and it changes ONLY the prerequisite and the order of execution. Matrices, harnesses, limits, hypotheses, triggers and budgets are those of docs/139 and `results/pe2_s2/plan.json`, unchanged.
+
+## 1. What is released, what stays conditional
+
+| part of Stage 2 | status under docs/143 | budget (unchanged; nothing borrowed from Stage 1) |
+|---|---|---|
+| formal verification (docs/139 section 3, including the structural `control_cone`) | RELEASED independently of the Docker regression | 4 solver-hours = 14,400 s; at most 3,600 s per check |
+| synthesis (docs/139 section 4) | RELEASED independently of the Docker regression | 12 runs |
+| accumulator-widening "implementation" | RELEASED. By docs/139 section 1 it consists of instantiating the unmodified pinned modules with `W = 56`; no source is edited. Should an RTL refinement turn out to be required for W = 56, it is made only as an isolated generated copy outside `rtl/`, recorded with its difference, and reported; nothing beyond widening | - |
+| differential simulation (docs/139 section 2) | CONDITIONAL: starts only if the third Docker invocation (docs/144) passes. Otherwise it stays blocked and is reported as blocked | 64 runs |
+
+## 2. Why the reported Docker failures do not affect the formal and synthesis parts
+
+The Docker regression is `make lint unit` and `make pe1_5d-reports` of the PE-1.5 tag inside a container whose purpose is the CI's SIMULATOR version (Verilator 5.020 against the local 5.054). Its failures (docs/138 section 5) and their relation to the released parts:
+
+| Docker failure | what it concerns | used by Stage 2 formal or synthesis? |
+|---|---|---|
+| invocation 1: `git` missing in the established image | the container image | no. Formal and synthesis run on the host; the snapshot check of `tools/vinfra.py` uses the host's git, as in Stage 1 |
+| invocation 2: `yosys` missing in the established image (`tools/pe1_5a_report.py` prints a tool line) | the container image; a PE-1.5 document generator | no. Formal and synthesis use the host's Yosys 0.71 (+ yosys-smtbmc, Z3 5.5.0), the tool chain of every formal and synthesis record of this repository including Stage 1; its version is recorded in every manifest. The PE-1.5 document generators are not called |
+| invocation 2: one total of docs/87 differs under Python 3.12 (float summation; docs/144 section 2) | the interpreter of the container; a PE-1.5 document generator | no. Stage 2 runs under the host's Python 3.11.4, and no Stage 2 result is a rounded float total computed with `sum`: solver seconds are recorded per check and budget totals are formed from them with the policy of docs/144 section 2 (exact decimal sum of the recorded values) |
+| (what did NOT fail) lint of all 59 configurations under Verilator 5.020, twice | the simulator front end | - |
+
+What the Docker gate does bear on is SIMULATION under the CI's simulator version: the Stage 2 differential simulation compares Verilator runs with the Stage 1 records, and it is the part kept conditional. Formal verification and synthesis use neither Verilator, nor the container, nor any tool that failed there. Their reproducibility rests on their own prerequisites, checked by the runner before every run: (a) the pinned snapshot `build/pin_pe1_5` at `be36f63`, clean; (b) source manifests with sha256 in every record; (c) the automatic ledger with budget enforcement and the rule that a check is never run twice; (d) tool versions in every manifest; (e) property-count audit, covers and canaries (non-vacuity). These are the Stage 1 infrastructure, whose LOCAL readiness was reviewed (docs/137 item 2); its CI validation remains unexecuted (CI: NO RESULT), which is stated with every result.
+
+## 3. Execution order (the only change to docs/139)
+
+docs/139 says "no Stage 2 run starts before the PE-1.5 Docker regression has passed". Replaced, by docs/143 item 4, with:
+
+1. Development elaboration of the three harnesses (they have never been elaborated): `dev-formal` runs with short limits, LEDGERED and charged to the 1,200 s development part of the solver budget. A harness defect found here is corrected and recorded before the preregistered check of that harness is run; a preregistered check is never rerun.
+2. Formal checks in the order of `plan.json`: `conv_*`, `cell_*`, `bound56_*`, the miters, then `control_cone`.
+3. Synthesis: the pairs cell, converter (diagnostic), 8 x 8, 16 x 16, then 64 x 64 at W = 48 and W = 56 one after the other; the contingency pair only under the conditions of docs/139 section 4.
+4. Differential simulation: only after a PASS of the third Docker invocation. "The first finding expected" of docs/139 section 1 (whether the unmodified sources elaborate at W = 56) is therefore obtained from the formal and synthesis elaborations instead of the first simulation build.
+
+Solver checks are not run while the Docker regression is running on the same machine (wall-clock limits would be distorted). Stops are those of docs/139 section 5, without "Docker regression blocked" for the formal and synthesis parts.
+
+## 4. Unchanged limits of every statement
+
+W = 48 against W = 56 at S = 24 only; no W = 64. No Architecture B semantics, continuation, product-wide metadata, partition-local flush, sequencer behaviour, L1 or system-side change, or default change. The Stage 1 formal obligation stays NOT ESTABLISHED; equivalence to the existing engine does not establish its correctness. Generic synthesis is structural evidence; physical timing and area stay NOT EVALUATED; AC-76 is not closed.
