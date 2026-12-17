@@ -1,0 +1,445 @@
+{"key": "de75db5cd029b82b", "config": {"block": "N1 A against B", "dist": "gauss", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c8f8fb9a12f09d38", "config": {"block": "N1 A against B", "dist": "gauss", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9d9e47c858320ea0", "config": {"block": "N1 A against B", "dist": "gauss", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a3abfe0ea223f842", "config": {"block": "N1 A against B", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "564e942e454ae882", "config": {"block": "N1 A against B", "dist": "gauss", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "314a0c7754408322", "config": {"block": "N1 A against B", "dist": "gauss", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "aee9d00b3816ff07", "config": {"block": "N1 A against B", "dist": "gauss", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "881a40fb23898c8c", "config": {"block": "N1 A against B", "dist": "gauss", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ad3d7e65d6fd191b", "config": {"block": "N1 A against B", "dist": "gauss", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "167aa50e91632c68", "config": {"block": "N1 A against B", "dist": "gauss", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "668df32c2ff59d54", "config": {"block": "N1 A against B", "dist": "gauss", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "38931d07c472f3ce", "config": {"block": "N1 A against B", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "112330c2d9b78f79", "config": {"block": "N1 A against B", "dist": "relu", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "013efa74aa0e3a20", "config": {"block": "N1 A against B", "dist": "relu", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5700f925074aeb3e", "config": {"block": "N1 A against B", "dist": "relu", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "92d382385cf8555b", "config": {"block": "N1 A against B", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2aebf7101d6c81d5", "config": {"block": "N1 A against B", "dist": "relu", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a8932e80ff661a99", "config": {"block": "N1 A against B", "dist": "relu", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9adbb5a1b130cc5e", "config": {"block": "N1 A against B", "dist": "relu", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "6e3a598e7a4f0e5d", "config": {"block": "N1 A against B", "dist": "relu", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0ab554d7296cc3c8", "config": {"block": "N1 A against B", "dist": "relu", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "035946e7c24f8c61", "config": {"block": "N1 A against B", "dist": "relu", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "de62bd2fa749620a", "config": {"block": "N1 A against B", "dist": "relu", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e2ab09ef44d26347", "config": {"block": "N1 A against B", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "fac36621e06d5879", "config": {"block": "N1 A against B", "dist": "heavy", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "55c85acf8a13a2c8", "config": {"block": "N1 A against B", "dist": "heavy", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2519295cad01c884", "config": {"block": "N1 A against B", "dist": "heavy", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a45efc0c93925281", "config": {"block": "N1 A against B", "dist": "heavy", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0a1a7804e02b3478", "config": {"block": "N1 A against B", "dist": "heavy", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "733e4207cdce1d6f", "config": {"block": "N1 A against B", "dist": "heavy", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4de31335d77cd1f0", "config": {"block": "N1 A against B", "dist": "heavy", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "0e8cfcae538baad1", "config": {"block": "N1 A against B", "dist": "heavy", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c03f0726995d7a7a", "config": {"block": "N1 A against B", "dist": "heavy", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "8b1d0530569999d1", "config": {"block": "N1 A against B", "dist": "heavy", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e90b84f8cf9f9dc3", "config": {"block": "N1 A against B", "dist": "heavy", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4864fd2cbfb48b88", "config": {"block": "N1 A against B", "dist": "heavy", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c28485b031bd7a3b", "config": {"block": "N1 A against B", "dist": "wide", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f669972c38c29a8f", "config": {"block": "N1 A against B", "dist": "wide", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "14e277f3a9dd7b73", "config": {"block": "N1 A against B", "dist": "wide", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c7b5dbcd63b807d0", "config": {"block": "N1 A against B", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "41fe8d665e641508", "config": {"block": "N1 A against B", "dist": "wide", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "3187889e77eb4ace", "config": {"block": "N1 A against B", "dist": "wide", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a2b23061b023a382", "config": {"block": "N1 A against B", "dist": "wide", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b613e0e99d7818a2", "config": {"block": "N1 A against B", "dist": "wide", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "87acf5b9e5650718", "config": {"block": "N1 A against B", "dist": "wide", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c88719390e35f229", "config": {"block": "N1 A against B", "dist": "wide", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a326ba5d62cd796d", "config": {"block": "N1 A against B", "dist": "wide", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "42ca1de047f50ebb", "config": {"block": "N1 A against B", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7156d7ef0589f265", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "48abf05c490b5693", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c3e94923cce80262", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d0fed52e7e5e20a9", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "45717c75783329d7", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "284e1e84cb774c9c", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d95a000daf5042f5", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "82f7252eb3feb167", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "681da509ad7fb257", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "037eaae88befdf44", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6db67349e112d54d", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "082898687b1327d3", "config": {"block": "N1 A against B", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4e00b4d0fdabbe32", "config": {"block": "N1 A against B", "dist": "cancel", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a8e4c06bc44ad3b7", "config": {"block": "N1 A against B", "dist": "cancel", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e941feb2963c63ab", "config": {"block": "N1 A against B", "dist": "cancel", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "7ceb9a3b78f17321", "config": {"block": "N1 A against B", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2522df43f1c86ec2", "config": {"block": "N1 A against B", "dist": "cancel", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "6cea1592c1b3b005", "config": {"block": "N1 A against B", "dist": "cancel", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "3c182fc2eb6f87fd", "config": {"block": "N1 A against B", "dist": "cancel", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4a9288d8263354a7", "config": {"block": "N1 A against B", "dist": "cancel", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ad19bde4f7b725a6", "config": {"block": "N1 A against B", "dist": "cancel", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "2705aa55b9e69923", "config": {"block": "N1 A against B", "dist": "cancel", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "fe3ba548cce0e763", "config": {"block": "N1 A against B", "dist": "cancel", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b850f6a459d641bf", "config": {"block": "N1 A against B", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4e6e1b185b460308", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "624e94ad9139e3b8", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d6727dabfb60bf17", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4d95ec9542a711c4", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "dbdc69d3f7bd4265", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "83b5a60d4b0bb55b", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7c7dbc818f355cc5", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a4e2cb28dc0882d7", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "87cccb2367e8fad5", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "6a7755f13ba68f46", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ac845d7630ce4a2d", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "dc3fe8aa6200f3e0", "config": {"block": "N1 A against B", "dist": "sbin30", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a48ca03fbbe8b427", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "3366f4c3145a1b73", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a1f453ed1622f21b", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "20bb198b2342b6d5", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ade0312381c1adc9", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "7a5f6c3ef05acfd3", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a313c4a08418acf9", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c341382c62cf1e6a", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d590533616ce3d5e", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a7909da050306b82", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a1d41b57fd604500", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e6ab6d8734fde5a7", "config": {"block": "N1 A against B", "dist": "sbin44", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e70d8aa59defbac1", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "5d963f42fbd1f2ea", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ae790034a7e45682", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c0c78e462b4e1ab1", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "eba4090525ce676b", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "9fb0d114da944ac5", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2314c6b29fe4a119", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "760c68e3aaedea9d", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "56bf6213d8ecdc54", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ed8bdaf3a7046c3e", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8bd33da4291d2ba3", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b8ef0d6d4ac03996", "config": {"block": "N1 A against B", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a60a9d4ac790dc7a", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d1bf4caba7339a04", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "444bce4f75ea9285", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "105c29a8980d2862", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4fc997962400b99e", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a79399fd87e353d4", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ff2842d7a05c7231", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "195b56eb1b6658f7", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "878bb3d4649ccaf3", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ffa0b593b630bf17", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "edc65180095654d6", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b5864aa3d80e4f3d", "config": {"block": "N1 A against B", "dist": "sbx44", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "044527854713fca5", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e376651933425a36", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5382f996603c497a", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b19a563cd2beb119", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "52bf5c4a23915c10", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "251e394409f452c3", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e514d1761b8aade3", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ec9fb73efbc35d22", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0a9ab3d8723c988e", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d6d47f0221e51450", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c998c476e969fc99", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f475c6c617e0830e", "config": {"block": "N1 A against B", "dist": "quiet30", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ecce465cd2565aa2", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ee302dfcdc4bb443", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2ad549815d350da0", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "5f5fecae4b639096", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "100df0388902cd51", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e0d55db0873f4814", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "93277694ff952bcc", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "076fff0b73ec5b95", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4ca8f09c561d3544", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "cff574feea31fee3", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "b8d97f3c307b70e8", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d440f5f363e699dc", "config": {"block": "N1 A against B", "dist": "quiet44", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "83f7232b50a5e211", "config": {"block": "N2 partitions", "dist": "gauss", "K": 1024, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e3e65d4cfeefc43e", "config": {"block": "N2 partitions", "dist": "gauss", "K": 1024, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "629fbf8a8c7f69e9", "config": {"block": "N2 partitions", "dist": "gauss", "K": 1024, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e8f7cba5ac4a735e", "config": {"block": "N2 partitions", "dist": "gauss", "K": 1024, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9ddde4207a759e35", "config": {"block": "N2 partitions", "dist": "gauss", "K": 1024, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c84a2d47201fc1c3", "config": {"block": "N2 partitions", "dist": "gauss", "K": 8192, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "46dc7fd3a6802c17", "config": {"block": "N2 partitions", "dist": "gauss", "K": 8192, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d4287020324df0f6", "config": {"block": "N2 partitions", "dist": "gauss", "K": 8192, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "855f2e87a41f6d94", "config": {"block": "N2 partitions", "dist": "gauss", "K": 8192, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "040524035a2e3cc9", "config": {"block": "N2 partitions", "dist": "gauss", "K": 8192, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "87ab60b60b066ede", "config": {"block": "N2 partitions", "dist": "gauss", "K": 32768, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "7c9f82dcdb3d7417", "config": {"block": "N2 partitions", "dist": "gauss", "K": 32768, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "194551b04965badb", "config": {"block": "N2 partitions", "dist": "gauss", "K": 32768, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "10aaba7df404440d", "config": {"block": "N2 partitions", "dist": "gauss", "K": 32768, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "15d27f2f1e5787cf", "config": {"block": "N2 partitions", "dist": "gauss", "K": 32768, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9fcee02d105b9b03", "config": {"block": "N2 partitions", "dist": "wide", "K": 1024, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "0f69baf5903fb0c8", "config": {"block": "N2 partitions", "dist": "wide", "K": 1024, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "87e8c68df672e2e7", "config": {"block": "N2 partitions", "dist": "wide", "K": 1024, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "eadd8464528c8464", "config": {"block": "N2 partitions", "dist": "wide", "K": 1024, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5c70ac1eef81a2e7", "config": {"block": "N2 partitions", "dist": "wide", "K": 1024, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a7de123b0d739a04", "config": {"block": "N2 partitions", "dist": "wide", "K": 8192, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "1750ba95b2c68a7b", "config": {"block": "N2 partitions", "dist": "wide", "K": 8192, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f6457bdba415c4c1", "config": {"block": "N2 partitions", "dist": "wide", "K": 8192, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "55e94011a99e7cab", "config": {"block": "N2 partitions", "dist": "wide", "K": 8192, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4420c63145b9627e", "config": {"block": "N2 partitions", "dist": "wide", "K": 8192, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "3631bd8464a139c7", "config": {"block": "N2 partitions", "dist": "wide", "K": 32768, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "322e0e3c25d35abf", "config": {"block": "N2 partitions", "dist": "wide", "K": 32768, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f926c5e7bae7a647", "config": {"block": "N2 partitions", "dist": "wide", "K": 32768, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "64dacc5c6af9891b", "config": {"block": "N2 partitions", "dist": "wide", "K": 32768, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "67a02533d1188ebb", "config": {"block": "N2 partitions", "dist": "wide", "K": 32768, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "3da357bbed2e04bd", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 1024, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "bb6a7a1884d67ee7", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 1024, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "50c3bbf9038e1c98", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 1024, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f64d3ceb6471b599", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 1024, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6b146f2a862c0b04", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 1024, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c523c6bf0aac060b", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 8192, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c888e8a9abffd3cc", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 8192, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "038e7aa456abf09e", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 8192, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "337d92fc77b4b135", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 8192, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a68cac3649e6a363", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 8192, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "dca7dff446bdd822", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 32768, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c772f98b06d5cdba", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 32768, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "7be809b9f4b63496", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "accad0e77711bab2", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 32768, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "149194a1dc90c030", "config": {"block": "N2 partitions", "dist": "blockscale", "K": 32768, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "26e2233c335f83b8", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 1024, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "864478304d9ea937", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 1024, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "af55c0cd4a565c3e", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 1024, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "dffad6c5f832b8dc", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 1024, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2f00e8755639ab5a", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 1024, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a9d6cb4184bee377", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 8192, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "8cf5be999108bb74", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 8192, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "58f1af92047004b2", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 8192, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d2e973c5dc445f31", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 8192, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6fb41760bac63ba5", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 8192, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "cd280ece67d2adbc", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 32768, "arch": "A", "part": "u64", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "afc4af5cbf0d31fe", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 32768, "arch": "A", "part": "uneven", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f02d25789045f1a8", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u64", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "70b09fdd7f92cc14", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 32768, "arch": "B", "part": "uneven", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e5edc17c0c9f88c0", "config": {"block": "N2 partitions", "dist": "sbx30", "K": 32768, "arch": "B", "part": "rev128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "3749057e9a5a9cbe", "config": {"block": "N3 references", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8358de5caac2499e", "config": {"block": "N3 references", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4cb5e9f262ec821d", "config": {"block": "N3 references", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5c382158396a57f0", "config": {"block": "N3 references", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "aa78233d17d5b467", "config": {"block": "N3 references", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5c1782862f5cc3ad", "config": {"block": "N3 references", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0be6385eda62c1c5", "config": {"block": "N3 references", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6acdb40a5c6888ad", "config": {"block": "N3 references", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7f33af86d47fc7c7", "config": {"block": "N3 references", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "744074b270b9895a", "config": {"block": "N3 references", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "47f8fc3bd61816c1", "config": {"block": "N3 references", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "978fbdbc3f8beb58", "config": {"block": "N3 references", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5a5dee30a50a7bb9", "config": {"block": "N3 references", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "26f9fe7ba01f889d", "config": {"block": "N3 references", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "bc2fe61ce4fdf534", "config": {"block": "N3 references", "dist": "relu", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7cfce69222f8bc69", "config": {"block": "N3 references", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c610d9eb7af85d4a", "config": {"block": "N3 references", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "dab90b01fa28607f", "config": {"block": "N3 references", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a71c6d7e6df5eb05", "config": {"block": "N3 references", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9d13a6186fc60e6f", "config": {"block": "N3 references", "dist": "relu", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0e4adadc7a5d8f26", "config": {"block": "N3 references", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8851802373b14ef9", "config": {"block": "N3 references", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c909fcbe2efd6bb8", "config": {"block": "N3 references", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "61835b524c59cb3c", "config": {"block": "N3 references", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4add1c494e63f62f", "config": {"block": "N3 references", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "38c6fcc8fd6e4159", "config": {"block": "N3 references", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0b323fcc30a28b46", "config": {"block": "N3 references", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "556546823be14d0e", "config": {"block": "N3 references", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "02f59b914c031fb7", "config": {"block": "N3 references", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7bb555ef9fe1c0fd", "config": {"block": "N3 references", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4185c9a71848bd15", "config": {"block": "N3 references", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "be75fc7461788283", "config": {"block": "N3 references", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6d331e7f04f559a1", "config": {"block": "N3 references", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "977cbf58911ee000", "config": {"block": "N3 references", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a705f317397a6167", "config": {"block": "N3 references", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f0f57974c112a00f", "config": {"block": "N3 references", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "383072e97b2b3e1b", "config": {"block": "N3 references", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f5e7591de3c4eb5b", "config": {"block": "N3 references", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "fc0c65b04dd8c9cc", "config": {"block": "N3 references", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ce09097b6bd42b5d", "config": {"block": "N3 references", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d87ccde65a0c7460", "config": {"block": "N3 references", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "75c7515b64c9485a", "config": {"block": "N3 references", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "72a1dc8f9f394479", "config": {"block": "N3 references", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d5875175ce32f8c7", "config": {"block": "N3 references", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8b7cd286ffe4d6ac", "config": {"block": "N3 references", "dist": "cancel", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "b3541a52e89f873c", "config": {"block": "N3 references", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a82a1544ab457b2f", "config": {"block": "N3 references", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5fc27ea886c77884", "config": {"block": "N3 references", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "448d88faa7b83d70", "config": {"block": "N3 references", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e4429986ab8de4e2", "config": {"block": "N3 references", "dist": "cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2fcca455dbfa2c41", "config": {"block": "N3 references", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4b42a00847b1a471", "config": {"block": "N3 references", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c9f98e8e6d05ab13", "config": {"block": "N3 references", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "92bda7fa6d7c6b57", "config": {"block": "N3 references", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "969edcc93a039107", "config": {"block": "N3 references", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6f8b1b9d724a078c", "config": {"block": "N3 references", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "over1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "48fd63889553e77e", "config": {"block": "N3 references", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "over2", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "99e32ad753693bc6", "config": {"block": "N3 references", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "over4", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "439e119f1b20dc6e", "config": {"block": "N3 references", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "over8", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c4711b2118225da8", "config": {"block": "N3 references", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "tensor", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0149de33aa5951a6", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 19}, "seed": 20261216}
+{"key": "822452dc2e4b7243", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 35}, "seed": 20261216}
+{"key": "6f20b6291cd8c792", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 18}, "seed": 20261216}
+{"key": "eec2281c7b9ebe5d", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 34}, "seed": 20261216}
+{"key": "7fea12f7e871afa9", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 17}, "seed": 20261216}
+{"key": "e84d60d1b829ddc7", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 33}, "seed": 20261216}
+{"key": "8f65b1d9feb74870", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "a5763b23d08c5676", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 32}, "seed": 20261216}
+{"key": "ceb9a7e58a02494f", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "a998d8d87f0c117e", "config": {"block": "N4 width and fraction bits", "dist": "gauss", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "df452a427c50600b", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 19}, "seed": 20261216}
+{"key": "b7999b00f0f28ee6", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 35}, "seed": 20261216}
+{"key": "12d55b5df8ab0ef0", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 18}, "seed": 20261216}
+{"key": "8528b4bc3d50e20c", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 34}, "seed": 20261216}
+{"key": "42c2f4ded1f145bd", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 17}, "seed": 20261216}
+{"key": "88bec20c56118d58", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 33}, "seed": 20261216}
+{"key": "e9388de33d3c56be", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "0401e25bd9e32da7", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 32}, "seed": 20261216}
+{"key": "9c035e57118fe6a4", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "101186cc8a77a468", "config": {"block": "N4 width and fraction bits", "dist": "wide", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "74c9abae953502f3", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 19}, "seed": 20261216}
+{"key": "4188ef9a69d402cb", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 35}, "seed": 20261216}
+{"key": "a2d7075eb98e26d1", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 18}, "seed": 20261216}
+{"key": "5d2aab72e5c1b0ab", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 34}, "seed": 20261216}
+{"key": "a44fbbaa5d6ff27a", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 17}, "seed": 20261216}
+{"key": "3e34965e1272a5cf", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 33}, "seed": 20261216}
+{"key": "d6c720ae193c3574", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "6f77c61da48e902c", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 32}, "seed": 20261216}
+{"key": "d535b558f4f2e09e", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "89758b5dcb84e1dc", "config": {"block": "N4 width and fraction bits", "dist": "blockscale", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "6b98188f2a7bc1a2", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 19}, "seed": 20261216}
+{"key": "d77456b30afa5479", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 35}, "seed": 20261216}
+{"key": "d5223363fa7d0013", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 18}, "seed": 20261216}
+{"key": "c8f73b37f4b0e306", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 34}, "seed": 20261216}
+{"key": "b57312d34776bacb", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 17}, "seed": 20261216}
+{"key": "dd6c3d8c834dd051", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 33}, "seed": 20261216}
+{"key": "2c4fbd5cf29910cb", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "7900149bb9472bd1", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 64, "S": 32}, "seed": 20261216}
+{"key": "4b48d29c53293d99", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "e4696e390c84f1e7", "config": {"block": "N4 width and fraction bits", "dist": "sbx30", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 48, "S": 16}, "seed": 20261216}
+{"key": "fcc354f352a31787", "config": {"block": "N5 single job", "dist": "gauss", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "cfcd9c7b12c4c605", "config": {"block": "N5 single job", "dist": "gauss", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1a7bfcc2a5c939e9", "config": {"block": "N5 single job", "dist": "gauss", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "39634c3c41fc1652", "config": {"block": "N5 single job", "dist": "gauss", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "132b1057f87ee1a8", "config": {"block": "N5 single job", "dist": "gauss", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "974de08ee564149f", "config": {"block": "N5 single job", "dist": "gauss", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "37aa8116cd778a05", "config": {"block": "N5 single job", "dist": "gauss", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4606029203c0654c", "config": {"block": "N5 single job", "dist": "gauss", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "2c1f03d2deb47c89", "config": {"block": "N5 single job", "dist": "relu", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "88c1ec0e5a110f29", "config": {"block": "N5 single job", "dist": "relu", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "23773467bb870771", "config": {"block": "N5 single job", "dist": "relu", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4132199853be9bf8", "config": {"block": "N5 single job", "dist": "relu", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1f5b5e6d29e04438", "config": {"block": "N5 single job", "dist": "relu", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "beaeadd1ce91fde5", "config": {"block": "N5 single job", "dist": "relu", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e701471926bf10f0", "config": {"block": "N5 single job", "dist": "relu", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "6f4d7a5dc257f210", "config": {"block": "N5 single job", "dist": "relu", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6d9d9b7354d4df98", "config": {"block": "N5 single job", "dist": "heavy", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4457bc0a0c48b5ae", "config": {"block": "N5 single job", "dist": "heavy", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "77140dee01fe7c9a", "config": {"block": "N5 single job", "dist": "heavy", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "db52039fabe89e57", "config": {"block": "N5 single job", "dist": "heavy", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c87345be1fa67ea3", "config": {"block": "N5 single job", "dist": "heavy", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f7a73218d7bbfe56", "config": {"block": "N5 single job", "dist": "heavy", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e07c337eee4c5927", "config": {"block": "N5 single job", "dist": "heavy", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "46092b327f5167ea", "config": {"block": "N5 single job", "dist": "heavy", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6795b175df030c9a", "config": {"block": "N5 single job", "dist": "wide", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a304d275ea21b74d", "config": {"block": "N5 single job", "dist": "wide", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6bc4e27f8994a53e", "config": {"block": "N5 single job", "dist": "wide", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "87c457e3d32cf7e2", "config": {"block": "N5 single job", "dist": "wide", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "c7b6747e51f3b518", "config": {"block": "N5 single job", "dist": "wide", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "5c5d17f54b3763be", "config": {"block": "N5 single job", "dist": "wide", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f30eea57d1635554", "config": {"block": "N5 single job", "dist": "wide", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "018aa975d60aaa2b", "config": {"block": "N5 single job", "dist": "wide", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f40eeba56104f9c2", "config": {"block": "N5 single job", "dist": "blockscale", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f9dc21206b2de7eb", "config": {"block": "N5 single job", "dist": "blockscale", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "eb32259a8dc370bb", "config": {"block": "N5 single job", "dist": "blockscale", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c2ff7b56a8a49199", "config": {"block": "N5 single job", "dist": "blockscale", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a5d88a80799fe9fb", "config": {"block": "N5 single job", "dist": "blockscale", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "deb8732371ecadd7", "config": {"block": "N5 single job", "dist": "blockscale", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a87e3f427779d7ad", "config": {"block": "N5 single job", "dist": "blockscale", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "1eb9c789b5d76bc9", "config": {"block": "N5 single job", "dist": "blockscale", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "05809291606d34a1", "config": {"block": "N5 single job", "dist": "cancel", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4ab8d330b90c257d", "config": {"block": "N5 single job", "dist": "cancel", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0b4cbdd6bab7cd7f", "config": {"block": "N5 single job", "dist": "cancel", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c03295fc11768898", "config": {"block": "N5 single job", "dist": "cancel", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4b3351e97d834c6c", "config": {"block": "N5 single job", "dist": "cancel", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "dee67f5bb17f26f3", "config": {"block": "N5 single job", "dist": "cancel", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f37bde687d35decf", "config": {"block": "N5 single job", "dist": "cancel", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "05affe6931f2795a", "config": {"block": "N5 single job", "dist": "cancel", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1df93c647356e830", "config": {"block": "N5 single job", "dist": "sbin30", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a23a4c8086a959d4", "config": {"block": "N5 single job", "dist": "sbin30", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "d5e9177a1cce2dc0", "config": {"block": "N5 single job", "dist": "sbin30", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e556bebe6c3765e5", "config": {"block": "N5 single job", "dist": "sbin30", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a0e691a9f42ff67f", "config": {"block": "N5 single job", "dist": "sbin30", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "330baa8b92bccede", "config": {"block": "N5 single job", "dist": "sbin30", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e56ee3027a96acf0", "config": {"block": "N5 single job", "dist": "sbin30", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "090391b5c2d2c211", "config": {"block": "N5 single job", "dist": "sbin30", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1ee225f17be778f0", "config": {"block": "N5 single job", "dist": "sbin44", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "3d7348996a74ec09", "config": {"block": "N5 single job", "dist": "sbin44", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ce1315e4c7199d13", "config": {"block": "N5 single job", "dist": "sbin44", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ac7d736e548d4383", "config": {"block": "N5 single job", "dist": "sbin44", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "09359b5a80a5e1ff", "config": {"block": "N5 single job", "dist": "sbin44", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "fa1ca97ba6d5f856", "config": {"block": "N5 single job", "dist": "sbin44", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6ba0fc17214e4449", "config": {"block": "N5 single job", "dist": "sbin44", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "5d0f6387c0c9d6a0", "config": {"block": "N5 single job", "dist": "sbin44", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "b56536b8e3824a20", "config": {"block": "N5 single job", "dist": "sbx30", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "759d83918061a4b3", "config": {"block": "N5 single job", "dist": "sbx30", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "225485e99fbae9d9", "config": {"block": "N5 single job", "dist": "sbx30", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "0ba994cc392288bb", "config": {"block": "N5 single job", "dist": "sbx30", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "06c5314cc42f44ff", "config": {"block": "N5 single job", "dist": "sbx30", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ce47fa6df4e20463", "config": {"block": "N5 single job", "dist": "sbx30", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8ff1f0ffb95fde72", "config": {"block": "N5 single job", "dist": "sbx30", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f2996c2ba04fb9ac", "config": {"block": "N5 single job", "dist": "sbx30", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1564f6c5ce4ebcc8", "config": {"block": "N5 single job", "dist": "sbx44", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "c3c28cf23880fc59", "config": {"block": "N5 single job", "dist": "sbx44", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9aad84fcfb34dcdd", "config": {"block": "N5 single job", "dist": "sbx44", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "e85493aca26d2397", "config": {"block": "N5 single job", "dist": "sbx44", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ec70e07851139fb7", "config": {"block": "N5 single job", "dist": "sbx44", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "692d4045665d5514", "config": {"block": "N5 single job", "dist": "sbx44", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4ad0ca21b16da2cd", "config": {"block": "N5 single job", "dist": "sbx44", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "2a9770883699b1c3", "config": {"block": "N5 single job", "dist": "sbx44", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "b26442967760e098", "config": {"block": "N5 single job", "dist": "quiet30", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b26442967760e098", "config": {"block": "N5 single job", "dist": "quiet30", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "ca2bde903924a2a1", "config": {"block": "N5 single job", "dist": "quiet30", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9fdf526e5181f750", "config": {"block": "N5 single job", "dist": "quiet30", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f98e455e71f9f66c", "config": {"block": "N5 single job", "dist": "quiet30", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1ae3e3314b4202d5", "config": {"block": "N5 single job", "dist": "quiet30", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b1f5ca032666ceae", "config": {"block": "N5 single job", "dist": "quiet30", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "4c9c3762a734e80d", "config": {"block": "N5 single job", "dist": "quiet30", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "beb941b66c0de955", "config": {"block": "N5 single job", "dist": "quiet30", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "957059c78da4dc6b", "config": {"block": "N5 single job", "dist": "quiet44", "K": 1, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "7609baf2e7a15272", "config": {"block": "N5 single job", "dist": "quiet44", "K": 1, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "a2733c0623b139e0", "config": {"block": "N5 single job", "dist": "quiet44", "K": 16, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "85d5673389cc811d", "config": {"block": "N5 single job", "dist": "quiet44", "K": 16, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "3276eddd9d1be463", "config": {"block": "N5 single job", "dist": "quiet44", "K": 64, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "a5e622288c309b8b", "config": {"block": "N5 single job", "dist": "quiet44", "K": 64, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0d23b8640c2b56d9", "config": {"block": "N5 single job", "dist": "quiet44", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d192e3696b25f531", "config": {"block": "N5 single job", "dist": "quiet44", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "71c75a0eb9ab8b1f", "config": {"block": "N6 zero results", "dist": "zero", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "9f6e3a5bd2fc0b84", "config": {"block": "N6 zero results", "dist": "zero", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "bf4870ae309d487a", "config": {"block": "N6 zero results", "dist": "zero", "K": 4096, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "3a0fc7ab17d86210", "config": {"block": "N6 zero results", "dist": "zero", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8ca3e25c782b3eb1", "config": {"block": "N6 zero results", "dist": "zero", "K": 8192, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f38a63f7f062cf7f", "config": {"block": "N6 zero results", "dist": "zero", "K": 8192, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e4aee392ae27df9e", "config": {"block": "N6 zero results", "dist": "zero", "K": 16384, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "b738189dc369b2af", "config": {"block": "N6 zero results", "dist": "zero", "K": 16384, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "58a29ef0cd905afa", "config": {"block": "N6 zero results", "dist": "zero", "K": 29568, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "cb18fb7878b5ea50", "config": {"block": "N6 zero results", "dist": "zero", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8163bf2cec7f6d7e", "config": {"block": "N6 zero results", "dist": "zero", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "15e1c826aa4216f4", "config": {"block": "N6 zero results", "dist": "zero", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "9c81765b5fa79a7e", "config": {"block": "N6 zero results", "dist": "zero", "K": 128, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4f59264d35f10af3", "config": {"block": "N6 zero results", "dist": "zero", "K": 128, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "ab7a754a2bb8fbd0", "config": {"block": "N7 specials", "dist": "sp_nan", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "8ea81b0019f91bcb", "config": {"block": "N7 specials", "dist": "sp_nan", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "1034bdfc2ec08798", "config": {"block": "N7 specials", "dist": "sp_nan", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "86c5c840eb26454f", "config": {"block": "N7 specials", "dist": "sp_nan", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "eec61c81b7cb4246", "config": {"block": "N7 specials", "dist": "sp_inf", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "f45ea839f338908b", "config": {"block": "N7 specials", "dist": "sp_inf", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "19a352c5aa03211a", "config": {"block": "N7 specials", "dist": "sp_inf", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "27007fa6c3d3aa97", "config": {"block": "N7 specials", "dist": "sp_inf", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "5f24bf4a2a97c30f", "config": {"block": "N7 specials", "dist": "sp_infzero", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "bfccccaf3d0349f0", "config": {"block": "N7 specials", "dist": "sp_infzero", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "802c37be6da761c5", "config": {"block": "N7 specials", "dist": "sp_infzero", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "d4a6d08fd2e0aa9e", "config": {"block": "N7 specials", "dist": "sp_infzero", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "6718f9f63859de99", "config": {"block": "N7 specials", "dist": "sp_pminf", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "8913c2b217405826", "config": {"block": "N7 specials", "dist": "sp_pminf", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "f847cef61cddfb9c", "config": {"block": "N7 specials", "dist": "sp_pminf", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "4f6e169851d20640", "config": {"block": "N7 specials", "dist": "sp_pminf", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "e6f698cbc353fd37", "config": {"block": "N7 specials", "dist": "sp_ovf_cancel", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "be8c8e32389e26b3", "config": {"block": "N7 specials", "dist": "sp_ovf_cancel", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "0680d12db278f8a2", "config": {"block": "N7 specials", "dist": "sp_ovf_cancel", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "72ead1b12681413b", "config": {"block": "N7 specials", "dist": "sp_ovf_cancel", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "991212df3b3d1d7b", "config": {"block": "N7 specials", "dist": "sp_ovf_final", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "1288b8b4653b139d", "config": {"block": "N7 specials", "dist": "sp_ovf_final", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "7798d96a26059bbd", "config": {"block": "N7 specials", "dist": "sp_ovf_final", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "706c5c30fa7ce542", "config": {"block": "N7 specials", "dist": "sp_ovf_final", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "298f3b9de08b86d2", "config": {"block": "N7 specials", "dist": "sp_underflow", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "dab159e108a44771", "config": {"block": "N7 specials", "dist": "sp_underflow", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "8948e1b98d65e16e", "config": {"block": "N7 specials", "dist": "sp_underflow", "K": 32768, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 20261216}
+{"key": "052631af7ed5bfb6", "config": {"block": "N7 specials", "dist": "sp_underflow", "K": 32768, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "aad38f59608e99ce", "config": {"block": "N7 specials", "dist": "sp_under_ref", "K": 1024, "arch": "B", "part": "u128", "ref": "under1", "W": 56, "S": 24}, "seed": 20261216}
+{"key": "30a6fcd49e245a7b", "config": {"block": "N7 specials", "dist": "sp_under_ref", "K": 32768, "arch": "B", "part": "u128", "ref": "under1", "W": 56, "S": 24}, "seed": 20261216}

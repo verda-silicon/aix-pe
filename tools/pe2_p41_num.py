@@ -64,7 +64,7 @@ def gen(dist, K, seed):
             i = np.arange(0, K - 1, 8); x, y = big(len(i))
             a[:, i], b[:, i], a[:, i + 1], b[:, i + 1] = x, y, x, -y
         elif kind == "sbx":                                             # partners 128 apart: in different blocks
-            i = np.array([k for k in range(0, K - 128, 8) if (k // 128) % 2 == 0]); x, y = big(len(i))
+            i = np.array([k for k in range(0, K - 128, 8) if (k // 128) % 2 == 0], dtype=int); x, y = big(len(i))
             a[:, i], b[:, i], a[:, i + 128], b[:, i + 128] = x, y, x, -y
         else:                                                           # "quiet": the large pairs are all in block 0 and cancel there; the other blocks are small only
             i = np.arange(0, 126, 2); x, y = big(len(i))
@@ -162,7 +162,7 @@ def operands(c, seed):
     if d.startswith("sp_"):
         return gen_special(d[3:], K, seed)
     if K < 256:                                                         # single jobs: the block structure of the stress distributions shrinks to 16-element groups
-        ua, ub = gen(d, K * 8 if d in STRESS and d not in ("wide", "cancel") else K, seed)
+        ua, ub = gen(d, (max(K * 8, 128) if d.startswith("quiet") else K * 8) if d in STRESS and d not in ("wide", "cancel") else K, seed)   # (quiet: at least one whole block; fix after the failed run recorded in ledger_num_dev.jsonl)
         return ua[:, :K].copy(), ub[:, :K].copy()
     return gen(d, K, seed)
 
@@ -272,7 +272,7 @@ def fidelity():
     rec("F5", "architecture B (56, 24), exact references, K = 1024 and 4096 = model/reference fixwin(W = 56, kmax = 32768) = the transcription at W = 56 with product references", c, bad)
     c = bad = 0                                                         # F6: the rounding function against REF.round_f32
     for _ in range(20000):
-        v = int(r.integers(1, 1 << 62)) >> int(r.integers(0, 62)); e = int(r.integers(-330, 140)); s = int(r.integers(0, 2))
+        v = max(1, int(r.integers(1, 1 << 62)) >> int(r.integers(0, 62))); e = int(r.integers(-330, 140)); s = int(r.integers(0, 2))      # magnitude >= 1: an integer zero has no sign (a zero accumulator is +0 in the RTL and in both models)
         c += 1; bad += int(NM.rne32(-v if s else v, e) != REF.round_f32(s, v, e))
     rec("F6", "rounding to binary32 (subnormals, overflow, ties) = model/reference round_f32", c, bad)
     json.dump(dict(model=NM.VERSION, seed=SEED + 1, checks=out, all_passed=all(x["passed"] for x in out)), open(os.path.join(RES, "num_fidelity.json"), "w"), indent=1)
@@ -293,9 +293,10 @@ def plan():
 def run():
     assert json.load(open(os.path.join(RES, "num_fidelity.json")))["all_passed"], "fidelity first"
     P = json.load(open(os.path.join(RES, "num_plan.json")))["plan"]
-    lp = os.path.join(RES, "ledger_num.jsonl"); done = {json.loads(l)["key"] for l in open(lp)} if os.path.exists(lp) else set()
-    os.makedirs(os.path.join(RES, "num_bits"), exist_ok=True); rows = []
+    lp = os.path.join(RES, "ledger_num.jsonl")
+    os.makedirs(os.path.join(RES, "num_bits"), exist_ok=True)
     out = os.path.join(RES, "num.csv"); rows = list(csv.DictReader(open(out))) if os.path.exists(out) else []
+    done = {r["key"] for r in rows}                                      # a configuration whose run FAILED has a ledger line and no row: it is run again (a new ledger line, counted)
     for p in P:
         if p["key"] in done:
             continue

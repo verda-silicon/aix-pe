@@ -1,5 +1,9 @@
 # 116. ARCHITECTURE DECISION REQUEST for `aix-arch`: numerical semantics of a matrix product executed as several K-blocks
 
+> **REVISION 2 (P4.1, after the owner's P4 review, docs/118): section 9 below.** The owner's disposition: A REMAINS the normative baseline; B is the
+> preferred research direction, NOT approved; C is not selected without a demonstrated requirement. Sections 1 to 8 are revision 1 as submitted, with
+> their statements now qualified by the measurements of section 9.
+
 > Status: **REQUEST. Nothing is decided and nothing is changed.** Prepared in `aix-pe` for the architecture owner; `aix-arch` is read-only and was not
 > modified; its normative contract (docs/42 at `main` `279919eb`) stands until an architecture-level decision replaces it. The PE-2 owner's preferred
 > direction is B, "subject to numerical analysis and implementation feasibility" (docs/111 item 5); that preference does not override the contract.
@@ -122,3 +126,45 @@ partition invariance). Details and the comparison: docs/113 section 5. **No oper
 partition-invariant, bit-compatible with today for single blocks, has the better worst-case bound for long products, and removes G - 1 conversions;
 its price is the engine change, eight accumulator bits per cell, and an upstream metadata obligation that does not exist yet. If that obligation cannot
 be met for run-time tensors, C (B for products whose operands carry references, A otherwise) is the fallback, at the cost of keeping both paths.
+
+## 9. REVISION 2: what P4.1 measured, and the request as it now stands
+
+Evidence: SOFTWARE-NUMERICAL (444 preregistered configurations, synthetic operands, one seed; docs/119, docs/120 section 2) and MODEL-ONLY timing
+(docs/120 sections 3, 4). No RTL implements B. No real workload trace exists in the repositories.
+
+**9.1 Statements of revision 1 that the measurements confirm.**
+- B with S = 24 is bit-identical to A on single blocks (0 of 48,000 elements differ, in software).
+- B is independent of the K partition and block order (0 of 16,608); A changes on 60 to 96 % of ordinary elements when the partition changes.
+- On the realistic stand-ins B is correctly rounded on 99.2 to 100 % of the elements at every K to 32768 (maximum 0.5001 ulp); A on 9 to 44 %
+  (p99 18 to 387 ulp, maximum 1,664 ulp): A's differences are not confined to the last bit once a product has tens of blocks.
+- B is not uniformly more accurate (section 4): confirmed and now quantified.
+
+**9.2 Statements of revision 1 that the measurements correct.**
+
+| revision 1 | measured |
+|---|---|
+| section 4: worst-case bound of A "on the order of G / 2 ulp ... 128 at G = 256" | on the stand-ins A's observed maximum reaches 1,664 ulp, because a block's rounding error is relative to the BLOCK's result while the product's result can be smaller; the G / 2 figure assumed block results of the size of the sum |
+| section 4: special values "identical outcomes ... a difference is possible only where A's intermediate binary32 overflows" | confirmed for NaN and infinities. In the overflow case A is non-finite and B is finite but ZERO, not exact: the remaining terms lie below B's window |
+| section 4: B loses small blocks "below S + 16 = 40 bits" | degradation starts at S = 24 binades: with the large cancelling terms in one block and the result 30 binades below, B's median relative error is 0.3 % against A's 2e-5 to 1.5e-4; at 44 binades B returns zero |
+| section 5: K = 512 timing as the only performance evidence | directly modelled to K = 32768: 163 cycles per block (B's mechanism) against 191 (A's, combined in the PE): 42,300 against 49,598 cycles; the limit is the L0-to-engine operand load, not the link |
+| section 5: operand bandwidth of a resident block stream "1.00 of the link" | 0.79 in the model; a wider link does not shorten the product |
+| section 6: a pre-pass as an alternative source of the references | +77 % at K = 32768 with twice the operand traffic: not viable |
+| section 8: "exact references" recommended | not numerically necessary: valid bounds up to 8 bits of slack keep B ahead of A on the stand-ins; each bit costs about a factor of two on the adverse classes. Partition invariance holds for ANY fixed valid references |
+
+**9.3 The new consideration: availability of references.** For static weights the references are an offline by-product. For run-time tensors they
+can be generated where the tensor is written, without a second scan, but an EXACT reference of an operand exists only when its whole K extent has been
+produced: under B with exact references a consumer cannot start on the first K-blocks of an operand that is still being produced; under A it can.
+Conservative bounds known in advance (from the producing operation) restore that overlap at a measured accuracy cost. No producer is specified
+upstream (AD-6).
+
+**9.4 The request, revision 2.**
+1. Confirm that A stays normative until the items below are settled (the owner's disposition).
+2. Decide whether B is to be pursued to approval. The implementer's recommendation is YES, on the measured basis of 9.1, subject to: (a) the adverse
+   classes of 9.2 being assessed on real tensors (a bounded trace study is proposed in docs/123); (b) the reference contract of docs/121 section 3
+   (valid upper bounds; a normative reference model that takes the references as input; a slack limit, proposed 0 bits for static weights and 1 bit for
+   run-time tensors); (c) a specified metadata-producer contract for each operand class (docs/121 section 4); (d) W = 56, S = 24,
+   KPRODUCT_MAX = 32768 as candidates, with W = 64, S = 32 held in reserve as the remedy if the adverse classes matter.
+3. C (two modes) is NOT requested. The one situation that would demonstrate a requirement for it is a real workload containing the adverse class of
+   9.2 together with a need for B's properties elsewhere; none is known.
+4. If B is not pursued, PE-2 falls back to conversion per block combined in the PE (the pinned semantics): no engine change, 191 instead of 163
+   cycles per block in the model, no metadata, no partition invariance.

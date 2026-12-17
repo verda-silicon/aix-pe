@@ -1,0 +1,49 @@
+{
+ "model": "pe2-n1.0",
+ "seed": 20261217,
+ "checks": [
+  {
+   "check": "F1",
+   "what": "architecture A, one block (K = 1, 7, 64, 128; with and without special operands) = model/reference fixwin(48), bit for bit",
+   "cases": 3600,
+   "mismatches": 0,
+   "passed": true
+  },
+  {
+   "check": "F2",
+   "what": "architecture A, several blocks (K = 256, 1000, 1024) = model/reference tiled(fixwin, 128), bit for bit",
+   "cases": 540,
+   "mismatches": 0,
+   "passed": true
+  },
+  {
+   "check": "F3",
+   "what": "the exact sum, correctly rounded = model/reference exact (two independent implementations)",
+   "cases": 800,
+   "mismatches": 0,
+   "passed": true
+  },
+  {
+   "check": "F4",
+   "what": "scalar transcription of mx_cell.v and win2f32.v at W = 48 and at W = 56 on single jobs = model/reference fixwin(48)",
+   "cases": 1440,
+   "mismatches": 0,
+   "passed": true
+  },
+  {
+   "check": "F5",
+   "what": "architecture B (56, 24), exact references, K = 1024 and 4096 = model/reference fixwin(W = 56, kmax = 32768) = the transcription at W = 56 with product references",
+   "cases": 480,
+   "mismatches": 0,
+   "passed": true
+  },
+  {
+   "check": "F6",
+   "what": "rounding to binary32 (subnormals, overflow, ties) = model/reference round_f32",
+   "cases": 20000,
+   "mismatches": 0,
+   "passed": true
+  }
+ ],
+ "all_passed": true
+}

@@ -29,6 +29,7 @@ def test_status_and_conditions_are_stated():
     assert "not RTL validated" in D("112_pe2_microarchitecture_specification.md") and "NOT VALIDATED" in D("112_pe2_microarchitecture_specification.md")
     a = D("116_adr_kblock_numerical_contract.md")
     assert "Nothing is decided and nothing is changed" in a and "Blocks are combined in binary32" in a
+    assert "REVISION 2" in a and "A REMAINS the normative baseline" in a
     s = D("117_pe2_p4_submission.md")
     assert "Stopped at the P4 review" in s and "P5 is not started and not authorized" in s
     reg = D("101_pe2_inherited_obligations.md")

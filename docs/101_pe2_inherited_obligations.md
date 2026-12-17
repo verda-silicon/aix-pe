@@ -78,3 +78,13 @@ For each the previously proposed deadline (docs/95 section 9) is repeated as a p
 | **AC-76** | unchanged; the engine refinements name two further paths it concerns (docs/112 risks R-2, R-3) |
 | **AC-57, AC-79, AC-80, C5, C6, C7, the top-level check; AC-38 / AC-81, Docker, verification infrastructure** | unchanged |
 | **new, created by P4 (all open, all PROPOSED)** | engine obligations ENG-V1 to ENG-V9 and the compatibility requirement ENG-C1 (docs/114); issuer guarantees S-G1 to S-G9 (docs/115); cross-component invariants X-1 to X-10 and Q-4 (docs/112); the architecture-level numerical decision (docs/116); upstream metadata producers (AD-6) |
+
+## 7. Update at the P4.1 review (owner's decisions of docs/118 items 10, 11). No obligation is waived, upgraded or closed
+
+| obligation | change since the P4 review |
+|---|---|
+| **AC-75** | alignment with AC-76 ACCEPTED by the owner UNDER THE STATED CONDITION: any future registered memory-interface boundary is a design change; its quantification and the affected latency-dependent obligations, including C5, C6 and OB-3, must be discharged before that boundary is adopted. Original requirement and disposition (PARTIALLY SATISFIED) preserved |
+| **entry gates** | restated by the owner and mapped to isolated component refinement against integrated implementation in docs/122 section 6: OB-2 / OB-3 review; OB-8; C1 to C3; AC-70 resolution before the scheduler contract is finalized; approved numerical semantics; a metadata-producer contract if B is selected; an approved external-service contract; verification-infrastructure readiness; Docker and CI at their milestones; an approved P5 implementation contract and acceptance matrix. An obligation not named there is not waived |
+| **OB-2, OB-3, OB-8, AC-70, C1 to C3, AC-73, AC-76, AC-57, AC-79, AC-80, C5, C6, C7, AC-38 / AC-81, Docker, infrastructure** | unchanged. P4.1 ran software and model studies only: no evidence for any of them |
+| **made mandatory implementation-contract requirements by the owner (still PROPOSED statements, not proofs)** | S-G1 to S-G9; X-1 to X-10; Q-4; and AUTH-1 (new, docs/122 section 3: every system-side operation of the PE is attributable to one accepted command and lies inside the region that command names) |
+| **new requirement from the residency analysis** | a per-partition abort flush in the refined engine (docs/122 section 1), added to the engine change set as part of D10 |
