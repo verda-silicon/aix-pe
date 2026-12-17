@@ -93,3 +93,14 @@ Nothing here is arithmetic or functional equivalence of the engine, correctness 
 4. *Contingency.* The solver budget is unchanged (7,200 s; 1.8 s used so far). Structural checks cost no solver time.
 
 The un-run first-attempt JL checks at KMAX = 128 (`jl_*_4x4k128`, `jl_*_8x8k128`) and the un-run original structural checks at the larger sizes are NOT executed: their method is the one found defective.
+
+## 7b. Amendment PD-A2, recorded before any further structural check (sections above unchanged)
+
+**Results since PD-A1 (preserved).** `jl2_base_4x4k4` ESTABLISHED (1.2 s); **`jl2_ind_4x4k4` ESTABLISHED (0.6 s)**: with the guard corrected, the invariant set of the first attempt is inductive as written. **`idn2_4x4k4` ESTABLISHED**: the closures of the thirteen control and status outputs at W = 48 and W = 56 are identical (219 state bits, 569 combinational cells, no free value). **`abs2_4x4k4` and `inst2_4x4k4` NOT ESTABLISHED**, again for reasons of the check and not of the design:
+
+| failed check | what the record shows | cause |
+|---|---|---|
+| `abs2_4x4k4` | free values in the closure of the control outputs: 0; in the closure of all 104 property cells: 0. Failed conditions: "free-valued cells exist in the model" (0 counted) and two reported naming problems | the count was taken AFTER cleaning, which removes every free-valued cell because nothing they drive survives; and the helper registers the front end creates for `$past` and for property sampling have no public name, which the comparison reports as a problem although it matters only when two designs are matched by state names |
+| `inst2_4x4k4` | 219 state bits and 569 cells on both sides; differences only in the NAMES of state elements and of the outputs' signatures | the recipe cleaned the two designs differently (unused public names purged on one side only), so the same register carried a different smallest public alias. The instrumented side's signature equals the control-only signature of `abs2`, elaborated the same way |
+
+**Corrections, fixed now; one execution each.** `inst3_4x4k4`: both designs elaborated identically (`proc; flatten`, property cells deleted, `opt_clean -purge`), then the closures of the control outputs compared as before. `abs3_4x4k4`, `abs3_8x8k128`: free-valued cells counted BEFORE cleaning in both models (must be more than 0); no free value in the closure of the control outputs nor in the closure of the inputs of the property cells; the two naming remarks about unnamed helper registers are not failure conditions for this single-design reachability statement, every other reported problem still is. `idn2` is unchanged and continues at the other sizes. No further variant of these two checks will be run whatever the outcome.

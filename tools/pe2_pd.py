@@ -88,6 +88,7 @@ def plan():
 STRUCT = {"abs_exact_4x4k4": dict(kind="abs", size=(4, 4, 4)), "abs_exact_8x8k128": dict(kind="abs", size=(8, 8, 128)),
           "idn_4x4k4": dict(kind="idn", size=(4, 4, 4)), "idn_8x8k128": dict(kind="idn", size=(8, 8, 128)), "idn_16x16k128": dict(kind="idn", size=(16, 16, 128)), "idn_64x64k128": dict(kind="idn", size=(64, 64, 128)),
           "inst_noninterference_4x4k4": dict(kind="inst", size=(4, 4, 4))}
+STRUCT.update({"abs3_4x4k4": dict(kind="abs3", size=(4, 4, 4)), "abs3_8x8k128": dict(kind="abs3", size=(8, 8, 128)), "inst3_4x4k4": dict(kind="inst3", size=(4, 4, 4))})      # amendment PD-A2
 STRUCT.update({"abs2_4x4k4": dict(kind="abs2", size=(4, 4, 4)), "abs2_8x8k128": dict(kind="abs2", size=(8, 8, 128)), "inst2_4x4k4": dict(kind="inst2", size=(4, 4, 4)),
                "idn2_4x4k4": dict(kind="idn2", size=(4, 4, 4)), "idn2_8x8k128": dict(kind="idn2", size=(8, 8, 128)), "idn2_16x16k128": dict(kind="idn2", size=(16, 16, 128)), "idn2_64x64k128": dict(kind="idn2", size=(64, 64, 128))})
 CTRL = ["ready", "busy", "done", "mode", "out_valid", "out_row", "out_last", "out_tag", "out1_row", "out1_last", "out1_tag", "a_use", "b_use"]
@@ -110,7 +111,26 @@ def struct(names):
         srcs = [os.path.join(ROOT, x) for x in ([F + "ctl_top.sv", SNAPR + "mx_stream.v", F + "stubs.sv"] if s["kind"] != "inst" else [F + "pd_top.sv", INST, F + "stubs.sv", SNAPR + "mx_stream.v"])]
         m = V.manifest(STAGE, "struct__" + name, srcs, dict(s, params=p), f"python3 tools/pe2_pd.py struct {name}"); rid = led.plan("formal", m["key"], 0, dict(name=name, manifest=m["name"], mode="structural", depth=0)); t0 = time.time()
         try:
-            if s["kind"] in ("abs2", "idn2", "inst2"):           # amendment PD-A1: comparison by structural signature (tools/pe2_pd_struct.py), not by netlist text
+            if s["kind"] in ("abs3", "inst3"):                   # amendment PD-A2 (docs/163 section 7b)
+                import pe2_pd_struct as PS
+                def js3(tag, top, src, defs, pre):
+                    o = os.path.join(work, tag + ".json"); c0 = os.path.join(work, tag + "_free.txt")
+                    ys(f"read_verilog -formal -sv {defs} {F}{top}.sv {src} {F}stubs.sv\n{par(top, 48)}hierarchy -top {top}\nproc\nflatten\ntee -q -o {c0} select -count t:$anyseq\n{pre}write_json {o}\n", timeout=3600)
+                    return PS.load(o), int(re.findall(r"(\d+) objects", open(c0).read())[-1])
+                brief = lambda c: dict(state_bits=c["state_bits"], comb_cells=c["comb_cells"], free_cells=c["free_cells"], properties=c["properties"], problems=c["problems"][:5], roots=len(c["roots"]),
+                                       signature=hashlib.sha256(json.dumps([c["roots"], c["state"]], sort_keys=True).encode()).hexdigest())
+                if s["kind"] == "abs3":
+                    m1, f1 = js3("ctl", "ctl_top", SNAPR + "mx_stream.v", "", "opt_clean\n"); m2, f2 = js3("inst", "pd_top", INST, "-DPD_JL -DPD_S1", "opt_clean\n")
+                    a_ = PS.closure(m1, root_outputs=CTRL); b_ = PS.closure(m2, property_roots=True)
+                    hard = lambda c: [x for x in c["problems"] if "without a public name" not in x and "same output names ('?'" not in x]      # unnamed helper registers of the property cells: irrelevant to reachability in ONE design
+                    ok = a_["free_cells"] == 0 and b_["free_cells"] == 0 and not hard(a_) and not hard(b_) and f1 > 0 and f2 > 0 and b_["properties"] > 50 and a_["state_bits"] > 20 and len(a_["roots"]) == len(CTRL)
+                    out = dict(control_outputs=brief(a_), properties=brief(b_), free_value_cells_after_elaboration=dict(control_only_model=f1, instrumented_model=f2), other_problems=hard(a_) + hard(b_))
+                else:
+                    pre = "delete t:$check t:$assert t:$assume t:$cover\nopt_clean -purge\n"
+                    m1, _ = js3("plain", "ctl_top", SNAPR + "mx_stream.v", "", pre); m2, _ = js3("inst", "ctl_top", INST, "-DPD_JL -DPD_S1", pre)
+                    a_ = PS.closure(m1, root_outputs=CTRL); b_ = PS.closure(m2, root_outputs=CTRL); same, diff = PS.same(a_, b_)
+                    ok = same and a_["state_bits"] > 20 and len(a_["roots"]) == len(CTRL); out = dict(plain=brief(a_), instrumented=brief(b_), identical=same, differences=diff[:10])
+            elif s["kind"] in ("abs2", "idn2", "inst2"):           # amendment PD-A1: comparison by structural signature (tools/pe2_pd_struct.py), not by netlist text
                 import pe2_pd_struct as PS
                 def js(tag, top, src, w, defs="", purge=True):
                     o = os.path.join(work, tag + ".json")
