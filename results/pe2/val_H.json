@@ -1,0 +1,44 @@
+{
+ "what": "pe2-m0 reference mode against the RTL runs of block H; thresholds of docs/105 item 4: per run at most 10 %, per scale mean at most 3 %, no pooling",
+ "model_version": "pe2-m0.2",
+ "manifest_model_version": "pe2-m0.2",
+ "runs": 32,
+ "by_scale": {
+  "8": {
+   "runs": 8,
+   "mean_abs_error_pct": 0.879,
+   "worst_abs_error_pct": 2.451,
+   "runs_above_10": 0,
+   "per_run_threshold_met": true,
+   "per_scale_threshold_met": true,
+   "traffic_equal_runs": 8,
+   "wait_operand_within_5_points": 8,
+   "wait_read_out_within_5_points": 7,
+   "rtl_checks_failed": []
+  },
+  "16": {
+   "runs": 10,
+   "mean_abs_error_pct": 1.009,
+   "worst_abs_error_pct": 3.222,
+   "runs_above_10": 0,
+   "per_run_threshold_met": true,
+   "per_scale_threshold_met": true,
+   "traffic_equal_runs": 10,
+   "wait_operand_within_5_points": 10,
+   "wait_read_out_within_5_points": 9,
+   "rtl_checks_failed": []
+  },
+  "64": {
+   "runs": 14,
+   "mean_abs_error_pct": 1.559,
+   "worst_abs_error_pct": 8.4,
+   "runs_above_10": 0,
+   "per_run_threshold_met": true,
+   "per_scale_threshold_met": true,
+   "traffic_equal_runs": 14,
+   "wait_operand_within_5_points": 14,
+   "wait_read_out_within_5_points": 12,
+   "rtl_checks_failed": []
+  }
+ }
+}

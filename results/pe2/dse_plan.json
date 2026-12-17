@@ -1,0 +1,4408 @@
+{
+ "what": "the model-only DSE plan (docs/106 section 8), written before its runs",
+ "limit": 512,
+ "listed": 274,
+ "distinct": 266,
+ "plan": [
+  {
+   "study": "S1 context count",
+   "key": "289c42c729dcb390",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "2c06e6883a203f71",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "1517a0a2e84074a7",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "82ac2bbaa441f928",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "a0385fa2dccfbd66",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "ca42fc47b6d59d0d",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "dc36e9b8d9f8f35e",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "11e59fb9b8668099",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "029891ca6d2ff6aa",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "6ddb8378661c1a4c",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "41010209befe5095",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "0044ebb4cd352fec",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "79fc4d80592a121d",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "513939c4ce48cee3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "69895c8476acddea",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "4fd983c61e686337",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "d40c94814c74e498",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "008da294f67150fd",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "6f38045a89e9fa71",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "5670b623814f8e7d",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "8e7e2bd8e39ab5b9",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "178e3460deeeca2e",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "708ad05ef30a28ce",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "fc84c8c85311e706",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "867a3ec843a96795",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "dbe7243269c326b9",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "31006b37d695ea49",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "9d3a3c81a7d685be",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "1df9d9d53969697a",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "d1a2fd5123841ecb",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "749185fd6478d132",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "180bf46ef6bedd84",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "ab3bbdb8352eb527",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "cf0f2a3863abb75e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "3619150c00ca7f1e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "01276207b17e4064",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "83080a66f2541b80",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "d937c786038575ba",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "365a69e5e1e3d661",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "dd16080e405460be",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "ad6508c90b312de5",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "8d9bc15058b9eea3",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "eeb3fbae8bbd0b75",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "245f7bdb1d3da1d6",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "514b96b334226ef0",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "b26835f8959c9464",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "620a3230b6d43691",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "e93add26ab365be1",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "1979200338db8e89",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "b535a0cbbd597f09",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "e8372e0d08868bd9",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "0bebeaddb47d1273",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "703f7e931ed6f04f",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "755de5813a47fe5c",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "2de2a762b04a51ee",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "a9bbeabef7657e36",
+   "config": {
+    "base": "h264_07_weight",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "d4282c9f90ab4dba",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "fecd88035653c6f3",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "ab3eb40eefd4cbcb",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "9515b0b181ecf767",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "901071b40a598ddc",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "5466023526cbb8ec",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "79e4d0a6b5ad0039",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "ca121b8cb6c84624",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "e590d8d5f264f116",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "d7fbd56eac314f96",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S1 context count",
+   "key": "fe0d5738e4289485",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "57bcbec360959c4f",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "835294adc903fe05",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S2 sequencing policy",
+   "key": "35e74d84b424e3cf",
+   "config": {
+    "base": "kx16_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8424f89630b246a9",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "52e3029648761520",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "945fb0e3185293a9",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "893213374d0b7668",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "08e51a28b3b12ce5",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5b0b3597df4daa41",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "28bd6ed8e7563555",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "582bdd427a7cdb67",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "2e5912f5913d873d",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "19b5208b57fd99ab",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "662681ec127c89c5",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "697440fe27949ec3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "816f8d323c84ed40",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5c56e31f327d0f2c",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f7ec287cecb325f3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "1f3b1b8044604a64",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "ca32574cf7e05dfe",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a6d6f033d3ceefcb",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "706f17d4b16a3b5a",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "3f931f7899de460f",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "d5db14aa34c7f1dc",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "fdc1c5d4e9f17fb7",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "55e57d6252446ce6",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "0a285bc93249210b",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5bc55199414160c6",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5a6a97c1827c0d47",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "e7800f32fb3e0a62",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a47047fc2bea0b31",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "effd20b6ff67d3be",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a3606107eb9b0ef7",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "00d56b6514708312",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f245a4fab78a5c32",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "79937bf91e79bdf0",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "689f7fbd2cf1e0bd",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "3fa38a9f0788ffaf",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "7be8b859f6d44eb6",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "16e8f321e4b9e8cd",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "e9e38624f012be1b",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "516caca01428187c",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "50b232e126acbda3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "d48712450839443f",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "4529dd54d72002dd",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "1b6b772aa90cce0a",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "af9cc6b74c03d864",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "c43ff6ca39f9c3ea",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "ff70e21f006cb3f7",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "0236212af26a5c37",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "69c33ed70a60f8e3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "c318e26a7a1859ad",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8acb64660964623c",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "38b89feb62831e68",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8eae639c54a50867",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f63e05737192986e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f231b23468df0efe",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "e6c90e4fcd4f1f6f",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a923bb35c40b546e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a74b3902110f875f",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "006532f1662f284a",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "6cae54dfe8de62be",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "c8e21433af3e251f",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a0d82a27d64191c7",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "cfd1ba12112771b9",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8fd91cd988beb62d",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "a39ad3c559af89bb",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "879249f23e53cb83",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "9fb5ceea063d1b40",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5efe56f8fd43a5b4",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "d0bc0876fea19b23",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "9368402a344945ac",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "9b4bee27d47e1c63",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "e4f169aac1c95d79",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "17e1f52e83901954",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "e3fce7e6aed1ad5c",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "057b5cd9bb2b2540",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "14c923efa4c6249a",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "db1efedfcc0cb150",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "7d25b598ac75a41c",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "5338fb21c468698a",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8123aad2389df26e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "83cdfa7ba1df94f1",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "665d5f739bd1b227",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "36c847fcca45d11e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "00934f0ac10b8d63",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "701df998396e92e3",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 1,
+     "SAFR": 1,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "38b2de656c8e0f5e",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "63543825a2a369c0",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "98cfe6de83230433",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "9f0189d420577663",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 2,
+     "SAFR": 2,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "03cc5c7940b527bf",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "8fd1908e11644a6a",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "27b2f0357448c705",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "aebea29ef6fe1e52",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 4,
+     "SAFR": 4,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "d1dfd4f323ded0c6",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 2
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f830e214778b57dc",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 4
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "f836eeadb525a784",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 8
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S3 in-flight and credits",
+   "key": "0999364748987178",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "SAFW": 8,
+     "SAFR": 8,
+     "SACR": 16
+    },
+    "xlat": 512
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "989844d1b9641484",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "fc021f87eb6f97af",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "143510b3abd2fd73",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "3c582361824488d2",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "d4544b4f6b6026ff",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "d0a0207d60ca7905",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "30e0e80fdc886156",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "715ece425dba3647",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "6dd1a2370b025359",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "46c480a26aa6c36b",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "ad89066926604689",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "0bc9be92388aeafe",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "a3f047aa1f795100",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "797b471f6949c4ba",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "e42690bd85983c99",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "d0acb7b50b56f35b",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "e6ad9ddc73cf4a5c",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "43683c08af35753d",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "90c3357962e40640",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "b443dbed8c0fb0ec",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "3054d9a6101506b6",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "212fa4d891d1dd86",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "51efbaaadd5ca38f",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "a8cb67a4ec199219",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "d268e1e2797a185f",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 1,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "9391a9b77fba3443",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 2,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "3ae5b47a130a07e5",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 4,
+     "L1TP": 1
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "56ad105bcb2b452c",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "77672e2f6d038475",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "5ffc6b0974b076c2",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 2,
+     "L1WQ": 2,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "b9ba8bb169ae6b0e",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "d79450f4c982b30a",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "967776772b9b5bba",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 4,
+     "L1WQ": 4,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "9ec954e5ad289c01",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 1,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "4a59e64f0dfece9c",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 2,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S4 L1 requests and read latency",
+   "key": "a4321b2a87b861d2",
+   "config": {
+    "base": "kx64_result_heavy",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {
+     "L1RQ": 8,
+     "L1WQ": 8,
+     "L1RLAT": 4,
+     "L1TP": 0
+    },
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "8eb571c1d42b6893",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "0fcf3e645ea855a6",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "cc75d125d217e5d3",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "a4d74c7060c6403c",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "bf09706eaec9ab07",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "c91bf38aceddd562",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "9fa6cbc2b19b8e3a",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "806ac86eae470780",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "e190f8d55f156af2",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "6f09b302a8a0c0eb",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "90b8eae4628d544b",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "c38c208bb66c7340",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "cbde3305161b8e77",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "0b5b3b0c317c5be2",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "706af98bc7775289",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "799dfed366238177",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "c22a18ab3583814c",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "dc2df927f8c18b4d",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "754459820db65529",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "1a526368fec71122",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "2b0f12e11c91f2d2",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "debca9670519156a",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "df0b312565633c8b",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "15f4faa78f6e4dd2",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "bcfa9c715dbc3b76",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 8,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "723d60ec7b88d85b",
+   "config": {
+    "base": "p2k64_kb64",
+    "group": 2,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "1bfccbcac9cf6bf1",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "9d9347ef09a77a9b",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "4bdbbb681e5da2e2",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "532c8dd39577421f",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "0a3288890fee2a70",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "6f9c44e20cd145f9",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "d1195a338a1c97c8",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "c9aaa2947e06e92a",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 0
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "c34c4e3e8b9638f6",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "bbcb3a7052d262b5",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "323fbfb8673c8f6e",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "f967340f57e20e33",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "b32",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "a6d078ba28f68b7d",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "8732215baa0370dd",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 512",
+   "key": "ded7e17a38cc07b9",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 16,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S5 K-blocks, K = 128",
+   "key": "3e661b0a4c432c8e",
+   "config": {
+    "base": "p2k64_kb32",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "40f53ac0e3bc5901",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "c661b5160a270832",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "340452ae295a97b2",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "0044ebb4cd352fec",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "79fc4d80592a121d",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "513939c4ce48cee3",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "25180602554b561e",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "5260d081cec3bae9",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "e3a21b9c58473e16",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "65ee0c40c07f1a66",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "109884055c0c2ce8",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "264abc346e589014",
+   "config": {
+    "base": "kx64_stream",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "df6ff7857f19e362",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "dbd941afabe94160",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "e3859cdb0b34677b",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 1,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "dd16080e405460be",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "ad6508c90b312de5",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "8d9bc15058b9eea3",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 2,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "617d14ed8d6af9a0",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "ab91482e9fa4df41",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "e12522daf08cc0b4",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 3,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "2a7c9d991ae884bc",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 1,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "e5c32b252c1b6a78",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 2,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 contexts x policy",
+   "key": "149facc16014ea2d",
+   "config": {
+    "base": "rv_ii_layered_g36_m4",
+    "group": 1,
+    "kacc": "export",
+    "nctx": 4,
+    "lookahead": 4,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "4096b05231d2d8c4",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "ea65fe10f0bae5ee",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 1,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "806ac86eae470780",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "e190f8d55f156af2",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 2,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": true
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "a1bf44b6b63f79ac",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "resident",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  },
+  {
+   "study": "S6 residency x contexts",
+   "key": "2762b4fabb7064c4",
+   "config": {
+    "base": "p2k64_kb128",
+    "group": 4,
+    "kacc": "spill",
+    "nctx": 3,
+    "lookahead": 0,
+    "hw": {},
+    "xlat": 128
+   },
+   "duplicate_of_an_earlier_study": false
+  }
+ ]
+}

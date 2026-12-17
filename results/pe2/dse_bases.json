@@ -1,0 +1,50 @@
+{
+ "kx64_stream": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__kx64_stream.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/kx64_stream__flat_8x1024_pe2.json",
+  "sha": "6bfebc19ee169456",
+  "tiles": 96
+ },
+ "kx64_result_heavy": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__kx64_result_heavy.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/kx64_result_heavy__flat_8x1024_pe2.json",
+  "sha": "b158421395fef74c",
+  "tiles": 96
+ },
+ "rv_ii_layered_g36_m4": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__rv_ii_layered_g36_m4.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/rv_ii_layered_g36_m4__flat_8x1024_pe2.json",
+  "sha": "ebc016046b2a12a9",
+  "tiles": 108
+ },
+ "h264_07_weight": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__h264_07_weight.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/h264_07_weight__flat_8x1024_pe2.json",
+  "sha": "77acd449295964aa",
+  "tiles": 20
+ },
+ "kx16_stream": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__kx16_stream.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/kx16_stream__flat_8x1024_pe2.json",
+  "sha": "92176144376213ff",
+  "tiles": 64
+ },
+ "p2k64_kb128": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__p2k64_kb128.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/p2k64_kb128__flat_8x1024_pe2.json",
+  "sha": "1538b6e395b14618",
+  "tiles": 24
+ },
+ "p2k64_kb64": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__p2k64_kb64.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/p2k64_kb64__flat_8x1024_pe2.json",
+  "sha": "495226ae8b3c93a6",
+  "tiles": 48
+ },
+ "p2k64_kb32": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/dse__p2k64_kb32.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/p2k64_kb32__flat_8x1024_pe2.json",
+  "sha": "ab4007ab594d580a",
+  "tiles": 96
+ }
+}
