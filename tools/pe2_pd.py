@@ -35,7 +35,7 @@ def instrumented():
 
 
 def eng(r, c, k):
-    lg = lambda x: max(1, (x - 1).bit_length()); return dict(R=r, C=c, KMAX=k, RW=lg(r), CW=lg(c), KW=lg(k) if k > 1 else 1)
+    lg = lambda x: (x - 1).bit_length() + 1; return dict(R=r, C=c, KMAX=k, RW=lg(r), CW=lg(c), KW=lg(k))      # the engine's convention (R = 8: RW = 4); attempt 1 of JL at 4x4k4 ran with RW = CW = KW = 2 (recorded)
 
 
 def plan():
@@ -52,17 +52,21 @@ def plan():
     f("cellctl_canary", "cellctl_eq", cc, "bmc", 6, 120, 3, 1, 1, rst, ["PD_CANARY"], want="FAIL", group="CELLCTL")
     # ---- JL: no cell receives more than KMAX terms between two `first`, on the control abstraction
     absrc = [F + "pd_top.sv", INST, F + "stubs.sv"]
-    def jl(tag, r, c, k, t_ind):
-        n = r * c; a = 2 * n + 2 * r + r * (c - 1) + (r - 1) + 5; cov = 2; p = dict(eng(r, c, k), TW=4)
-        f(f"jl_base_{tag}", "pd_top", absrc, "bmc", 8, 600, a, 3, cov, PROV, ["PD_JL"], p, group="JL")
-        f(f"jl_ind_{tag}", "pd_top", absrc, "induction", 2, t_ind, a, 3, cov, PROV, ["PD_JL"], p, group="JL")
-        f(f"jl_ind_rst_{tag}", "pd_top", absrc, "induction", 2, t_ind, a, 3, cov, PROV, ["PD_JL", "PD_RST_FREE"], p, group="JL")
+    eng1 = lambda r, c, k: (lambda lg: dict(R=r, C=c, KMAX=k, RW=lg(r), CW=lg(c), KW=lg(k) if k > 1 else 1))(lambda x: max(1, (x - 1).bit_length()))
+    def jl(tag, r, c, k, t_ind, att=1):
+        n = r * c; a = 2 * n + 2 * r + r * (c - 1) + (r - 1) + 5; cov = 2; p = dict(eng1(r, c, k) if att == 1 else eng(r, c, k), TW=4); pre = "jl" if att == 1 else f"jl{att}"
+        f(f"{pre}_base_{tag}", "pd_top", absrc, "bmc", 8, 600, a, 3, cov, PROV, ["PD_JL"], p, group="JL")
+        f(f"{pre}_ind_{tag}", "pd_top", absrc, "induction", 2, t_ind, a, 3, cov, PROV, ["PD_JL"], p, group="JL")
+        f(f"{pre}_ind_rst_{tag}", "pd_top", absrc, "induction", 2, t_ind, a, 3, cov, PROV, ["PD_JL", "PD_RST_FREE"], p, group="JL")
+        if tag == "4x4k4":
+            f(f"{pre}_cover_4x4k4", "pd_top", absrc, "cover", 14, 600, a, 3, 2, PROV, ["PD_JL"], p, group="JL")
+            f(f"{pre}_canary_4x4k4", "pd_top", absrc, "bmc", 14, 600, a + 1, 3, 2, PROV, ["PD_JL", "PD_CANARY"], p, want="FAIL", group="JL")
         return a, p
+    for att in (2, 3, 4, 5):                                        # amendment PD-A1 (docs/163 section 7a): attempt i + 1 only if attempt i did not establish the induction
+        jl("4x4k4", 4, 4, 4, 600, att); jl("4x4k128", 4, 4, 128, 900, att); jl("8x8k128", 8, 8, 128, 1800, att)
     a4, p4 = jl("4x4k4", 4, 4, 4, 600)
-    f("jl_cover_4x4k4", "pd_top", absrc, "cover", 14, 600, a4, 3, 2, PROV, ["PD_JL"], p4, group="JL")
-    f("jl_canary_4x4k4", "pd_top", absrc, "bmc", 14, 600, a4 + 1, 3, 2, PROV, ["PD_JL", "PD_CANARY"], p4, want="FAIL", group="JL")
-    jl("4x4k128", 4, 4, 128, 900)                                   # the product's KMAX at a reduced array
-    jl("8x8k128", 8, 8, 128, 1800)                                  # a larger array
+    jl("4x4k128", 4, 4, 128, 900)                                   # the product's KMAX at a reduced array (attempt 1: NOT RUN, superseded by PD-A1)
+    jl("8x8k128", 8, 8, 128, 1800)                                  # a larger array (attempt 1: NOT RUN)
     # ---- S1: the sixteen interface assertions of Stage 1
     s1 = [F.replace("pe2_pd", "pe2_s1") + "mxs_fv.sv", SNAPR + "mx_stream.v", F + "stubs.sv"]; pv = PROV
     f("s1abs_bmc_d20", "mxs_fv", s1, "bmc", 20, 1800, 16, 3, 5, pv, group="S1-bounded")                       # the Stage 1 harness and depths, UNMODIFIED engine source, abstraction's cells and converter
@@ -84,6 +88,8 @@ def plan():
 STRUCT = {"abs_exact_4x4k4": dict(kind="abs", size=(4, 4, 4)), "abs_exact_8x8k128": dict(kind="abs", size=(8, 8, 128)),
           "idn_4x4k4": dict(kind="idn", size=(4, 4, 4)), "idn_8x8k128": dict(kind="idn", size=(8, 8, 128)), "idn_16x16k128": dict(kind="idn", size=(16, 16, 128)), "idn_64x64k128": dict(kind="idn", size=(64, 64, 128)),
           "inst_noninterference_4x4k4": dict(kind="inst", size=(4, 4, 4))}
+STRUCT.update({"abs2_4x4k4": dict(kind="abs2", size=(4, 4, 4)), "abs2_8x8k128": dict(kind="abs2", size=(8, 8, 128)), "inst2_4x4k4": dict(kind="inst2", size=(4, 4, 4)),
+               "idn2_4x4k4": dict(kind="idn2", size=(4, 4, 4)), "idn2_8x8k128": dict(kind="idn2", size=(8, 8, 128)), "idn2_16x16k128": dict(kind="idn2", size=(16, 16, 128)), "idn2_64x64k128": dict(kind="idn2", size=(64, 64, 128))})
 CTRL = ["ready", "busy", "done", "mode", "out_valid", "out_row", "out_last", "out_tag", "out1_row", "out1_last", "out1_tag", "a_use", "b_use"]
 
 
@@ -104,7 +110,28 @@ def struct(names):
         srcs = [os.path.join(ROOT, x) for x in ([F + "ctl_top.sv", SNAPR + "mx_stream.v", F + "stubs.sv"] if s["kind"] != "inst" else [F + "pd_top.sv", INST, F + "stubs.sv", SNAPR + "mx_stream.v"])]
         m = V.manifest(STAGE, "struct__" + name, srcs, dict(s, params=p), f"python3 tools/pe2_pd.py struct {name}"); rid = led.plan("formal", m["key"], 0, dict(name=name, manifest=m["name"], mode="structural", depth=0)); t0 = time.time()
         try:
-            if s["kind"] == "idn":                                # the control-only netlists at W = 48 and W = 56 are the same netlist
+            if s["kind"] in ("abs2", "idn2", "inst2"):           # amendment PD-A1: comparison by structural signature (tools/pe2_pd_struct.py), not by netlist text
+                import pe2_pd_struct as PS
+                def js(tag, top, src, w, defs="", purge=True):
+                    o = os.path.join(work, tag + ".json")
+                    ys(f"read_verilog -formal -sv {defs} {F}{top}.sv {src} {F}stubs.sv\n{par(top, w)}hierarchy -top {top}\nproc\nflatten\nopt_clean{' -purge' if purge else ''}\nwrite_json {o}\n", timeout=3600)
+                    return PS.load(o)
+                brief = lambda c: dict(state_bits=c["state_bits"], comb_cells=c["comb_cells"], free_cells=c["free_cells"], properties=c["properties"], problems=c["problems"][:5], roots=len(c["roots"]),
+                                       signature=hashlib.sha256(json.dumps([c["roots"], c["state"]], sort_keys=True).encode()).hexdigest())
+                if s["kind"] == "idn2":
+                    a_ = PS.closure(js("ctl_48", "ctl_top", SNAPR + "mx_stream.v", 48), root_outputs=CTRL); b_ = PS.closure(js("ctl_56", "ctl_top", SNAPR + "mx_stream.v", 56), root_outputs=CTRL)
+                    same, diff = PS.same(a_, b_); ok = same and a_["free_cells"] == 0 == b_["free_cells"] and a_["state_bits"] > 20 and len(a_["roots"]) == len(CTRL)
+                    out = dict(w48=brief(a_), w56=brief(b_), identical=same, differences=diff[:10])
+                elif s["kind"] == "abs2":
+                    a_ = PS.closure(js("ctl_48", "ctl_top", SNAPR + "mx_stream.v", 48, purge=False), root_outputs=CTRL)
+                    m_ = js("inst_48", "pd_top", INST, 48, "-DPD_JL -DPD_S1", purge=False); b_ = PS.closure(m_, property_roots=True)
+                    nfree = sum(1 for c_ in m_["cells"].values() if c_["type"] in PS.FREE)
+                    ok = a_["free_cells"] == 0 and b_["free_cells"] == 0 and not a_["problems"] and not b_["problems"] and nfree > 0 and b_["properties"] > 50 and a_["state_bits"] > 20
+                    out = dict(control_outputs=brief(a_), properties=brief(b_), free_value_cells_in_the_model=nfree)
+                else:
+                    a_ = PS.closure(js("plain", "ctl_top", SNAPR + "mx_stream.v", 48), root_outputs=CTRL); b_ = PS.closure(js("inst", "ctl_top", INST, 48, "-DPD_JL -DPD_S1", purge=False), root_outputs=CTRL)
+                    same, diff = PS.same(a_, b_); ok = same and a_["state_bits"] > 20; out = dict(plain=brief(a_), instrumented=brief(b_), identical=same, differences=diff[:10])
+            elif s["kind"] == "idn":                                # the control-only netlists at W = 48 and W = 56 are the same netlist
                 h = {}
                 for w in (48, 56):
                     o = os.path.join(work, f"ctl_{w}.il")
@@ -163,6 +190,6 @@ if __name__ == "__main__":
         json.dump(dict(stage=STAGE, budget=BUDGET, max_timeout=MAXT, formal=[{k: p[k] for k in ("name", "group", "top", "sources", "defines", "params", "mode", "depth", "timeout", "expect") } | ({"want": p["want"]} if "want" in p else {}) for p in P],
                        structural=STRUCT, instrumented_copy=dict(path=INST, original=SNAPR + "mx_stream.v", original_sha256=sha(os.path.join(ROOT, SNAPR, "mx_stream.v")), copy_sha256=sha(instrumented()), inserted_lines=1)),
                   open(os.path.join(ROOT, "results", STAGE, "plan.json"), "w"), indent=1)
-        print(len(P), "solver checks;", sum(p["timeout"] for p in P if not re.search(r"_a[2-6]$", p["name"])), "s reserved by the first attempts;", len(STRUCT), "structural checks")
+        print(len(P), "solver checks;", sum(p["timeout"] for p in P if not re.search(r"_a[2-6]$|^jl[1345]?_", p["name"])), "s reserved by the first attempts;", len(STRUCT), "structural checks")
     else:
         {"elab": elab, "formal": formal, "struct": struct}[a[0]](a[1:])

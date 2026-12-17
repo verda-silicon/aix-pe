@@ -85,6 +85,1346 @@
    "want": "FAIL"
   },
   {
+   "name": "jl2_base_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_rst_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_cover_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "cover",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_canary_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_CANARY"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 61,
+    "assumes": 3,
+    "covers": 2
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "jl2_base_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_rst_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_base_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl2_ind_rst_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_base_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_rst_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_cover_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "cover",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_canary_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_CANARY"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 61,
+    "assumes": 3,
+    "covers": 2
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "jl3_base_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_rst_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_base_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl3_ind_rst_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_base_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_rst_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_cover_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "cover",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_canary_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_CANARY"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 61,
+    "assumes": 3,
+    "covers": 2
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "jl4_base_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_rst_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_base_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl4_ind_rst_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_base_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_rst_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_cover_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "cover",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_canary_4x4k4",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_CANARY"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 14,
+   "timeout": 600,
+   "expect": {
+    "asserts": 61,
+    "assumes": 3,
+    "covers": 2
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "jl5_base_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_rst_4x4k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 128,
+    "RW": 3,
+    "CW": 3,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_base_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 600,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jl5_ind_rst_8x8k128",
+   "group": "JL",
+   "top": "pd_top",
+   "sources": [
+    "formal/pe2_pd/pd_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "TW": 4
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 1800,
+   "expect": {
+    "asserts": 212,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
    "name": "jl_base_4x4k4",
    "group": "JL",
    "top": "pd_top",
@@ -520,9 +1860,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -550,9 +1890,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -581,9 +1921,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -611,9 +1951,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -641,9 +1981,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -672,9 +2012,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -702,9 +2042,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -732,9 +2072,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -763,9 +2103,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -793,9 +2133,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -823,9 +2163,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -854,9 +2194,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -884,9 +2224,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -914,9 +2254,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -945,9 +2285,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -975,9 +2315,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -1005,9 +2345,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -1036,9 +2376,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "induction",
@@ -1066,9 +2406,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "cover",
@@ -1097,9 +2437,9 @@
     "R": 4,
     "C": 4,
     "KMAX": 4,
-    "RW": 2,
-    "CW": 2,
-    "KW": 2,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
     "TW": 4
    },
    "mode": "bmc",
@@ -1168,6 +2508,62 @@
     4,
     4,
     4
+   ]
+  },
+  "abs2_4x4k4": {
+   "kind": "abs2",
+   "size": [
+    4,
+    4,
+    4
+   ]
+  },
+  "abs2_8x8k128": {
+   "kind": "abs2",
+   "size": [
+    8,
+    8,
+    128
+   ]
+  },
+  "inst2_4x4k4": {
+   "kind": "inst2",
+   "size": [
+    4,
+    4,
+    4
+   ]
+  },
+  "idn2_4x4k4": {
+   "kind": "idn2",
+   "size": [
+    4,
+    4,
+    4
+   ]
+  },
+  "idn2_8x8k128": {
+   "kind": "idn2",
+   "size": [
+    8,
+    8,
+    128
+   ]
+  },
+  "idn2_16x16k128": {
+   "kind": "idn2",
+   "size": [
+    16,
+    16,
+    128
+   ]
+  },
+  "idn2_64x64k128": {
+   "kind": "idn2",
+   "size": [
+    64,
+    64,
+    128
    ]
   }
  },
