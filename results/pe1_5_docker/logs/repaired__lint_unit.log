@@ -1,0 +1,65 @@
+python3 tools/lint.py
+matrix_subsystem_top baseline         hardware: clean
+matrix_subsystem_top baseline         probes  : clean
+matrix_subsystem_top baseline         monitors: clean
+matrix_subsystem_top baseline_target  hardware: clean
+matrix_subsystem_top baseline_target  probes  : clean
+matrix_subsystem_top baseline_target  monitors: clean
+matrix_subsystem_top dev              hardware: clean
+matrix_subsystem_top dev              probes  : clean
+matrix_subsystem_top dev              monitors: clean
+matrix_subsystem_top pe               hardware: clean
+matrix_subsystem_top pe               probes  : clean
+matrix_subsystem_top pe               monitors: clean
+matrix_subsystem_top pe13_candidate   hardware: clean
+matrix_subsystem_top pe13_candidate   probes  : clean
+matrix_subsystem_top pe13_candidate   monitors: clean
+matrix_subsystem_top pe13_dev         hardware: clean
+matrix_subsystem_top pe13_dev         probes  : clean
+matrix_subsystem_top pe13_dev         monitors: clean
+matrix_subsystem_top pe14_candidate   hardware: clean
+matrix_subsystem_top pe14_candidate   probes  : clean
+matrix_subsystem_top pe14_candidate   monitors: clean
+matrix_subsystem_top pe14_candidate   sim     : clean
+matrix_subsystem_top pe14_dev         hardware: clean
+matrix_subsystem_top pe14_dev         probes  : clean
+matrix_subsystem_top pe14_dev         monitors: clean
+matrix_subsystem_top pe14_dev         sim     : clean
+matrix_subsystem_top pe14c_candidate  hardware: clean
+matrix_subsystem_top pe14c_candidate  probes  : clean
+matrix_subsystem_top pe14c_candidate  monitors: clean
+matrix_subsystem_top pe14c_candidate  sim     : clean
+matrix_subsystem_top pe14c_dev        hardware: clean
+matrix_subsystem_top pe14c_dev        probes  : clean
+matrix_subsystem_top pe14c_dev        monitors: clean
+matrix_subsystem_top pe14c_dev        sim     : clean
+matrix_subsystem_top proto            hardware: clean
+matrix_subsystem_top proto            probes  : clean
+matrix_subsystem_top proto            monitors: clean
+matrix_subsystem_top proto_b8         hardware: clean
+matrix_subsystem_top proto_b8         probes  : clean
+matrix_subsystem_top proto_b8         monitors: clean
+matrix_subsystem_top pe14c_candidate  L1ORG=3 : clean
+matrix_subsystem_top pe14c_dev        L1ORG=3 : clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWN=1: clean
+matrix_subsystem_top pe14c_candidate  L1OWN=1 L1OWNR=2 L1OWNGW=2 DOBYP=1: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWN=1 L1OWNPR=1 L1OWNRC=1: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWN=1 L1OWNRC=1 SYSA=1 SACRM=2: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWN=1 L1OWNRC=1 SYSA=1 SARSRR=1: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWN=1 L1OWNRC=1 L1OWNRB=1: clean
+matrix_subsystem_top pe14c_candidate  L1CFGV=1 L1OWNRB=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWN=1: clean
+matrix_subsystem_top pe14c_dev        L1OWN=1 L1OWNR=2 L1OWNGW=2 DOBYP=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWN=1 L1OWNPR=1 L1OWNRC=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWN=1 L1OWNRC=1 SYSA=1 SACRM=2: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWN=1 L1OWNRC=1 SYSA=1 SARSRR=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWN=1 L1OWNRC=1 L1OWNRB=1: clean
+matrix_subsystem_top pe14c_dev        L1CFGV=1 L1OWNRB=1: clean
+pe_top (phase 4)                          : clean
+python3 -m pytest tests/unit -q
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+200 passed in 12.18s

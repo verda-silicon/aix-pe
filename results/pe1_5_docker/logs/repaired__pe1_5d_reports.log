@@ -1,0 +1,16 @@
+python3 tools/pe1_5f3_report.py --check
+docs/87: up to date
+python3 tools/pe1_5_assumptions.py --check
+docs/88: up to date
+python3 tools/pe1_5f2_report.py --check
+docs/83: up to date
+python3 tools/pe1_5_obligations.py --check
+docs/82: up to date
+python3 tools/pe1_5f_report.py --check
+docs/78: up to date
+python3 tools/pe1_5d_report.py --check
+docs/67: up to date
+python3 tools/pe1_5d1_report.py --check
+docs/71: up to date
+python3 tools/pe1_5e_report.py --check
+docs/74: up to date
