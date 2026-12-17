@@ -168,3 +168,12 @@ upstream (AD-6).
    9.2 together with a need for B's properties elsewhere; none is known.
 4. If B is not pursued, PE-2 falls back to conversion per block combined in the PE (the pinned semantics): no engine change, 191 instead of 163
    cycles per block in the model, no metadata, no partition invariance.
+
+## 10. REVISION 3 (P5 planning, after the owner's P4.1 review, docs/124)
+
+The PE-2 owner RECOMMENDS architecture B for formal approval at the `aix-arch` level; A remains normative until that approval; C and dual modes are
+not introduced. Preferred candidates W = 56, S = 24, KPRODUCT_MAX = 32768; reserve 64 / 32. References: valid conservative upper bounds accepted in
+principle; targets: static weights exact, runtime tensors 0 or 1 bit of slack, underestimates invalid. **The request in its final form, with the
+consumer-side requirements and the producer-contract handoff, is docs/126; the conditional specification is docs/125; the real-tensor evaluation plan
+is docs/127.** The synthetic numerical evidence supports the recommendation within the evaluated envelope only; it is not validation on real tensors or
+on RTL; the adverse cancellation results of section 9 stand.

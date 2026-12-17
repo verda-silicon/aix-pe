@@ -88,3 +88,19 @@ For each the previously proposed deadline (docs/95 section 9) is repeated as a p
 | **OB-2, OB-3, OB-8, AC-70, C1 to C3, AC-73, AC-76, AC-57, AC-79, AC-80, C5, C6, C7, AC-38 / AC-81, Docker, infrastructure** | unchanged. P4.1 ran software and model studies only: no evidence for any of them |
 | **made mandatory implementation-contract requirements by the owner (still PROPOSED statements, not proofs)** | S-G1 to S-G9; X-1 to X-10; Q-4; and AUTH-1 (new, docs/122 section 3: every system-side operation of the PE is attributable to one accepted command and lies inside the region that command names) |
 | **new requirement from the residency analysis** | a per-partition abort flush in the refined engine (docs/122 section 1), added to the engine change set as part of D10 |
+
+## 8. Register at Gate C (owner's decisions of docs/124 item 9; P5 was documentation only). No obligation is waived, upgraded or closed
+
+| obligation | status | where it binds in the staged plan (docs/129) |
+|---|---|---|
+| OB-2 (ESTABLISHED-COMPOSED, QUALIFIED), OB-3 (COMPOSITIONAL PROOF PROPOSED, MANUAL REVIEW PENDING) | unchanged; independent composition review not done | entry gate of stage 7 (first integrated RTL). Not a gate of the isolated engine stages 1 to 6, which instantiate nothing of `rtl/l1` or `rtl/sys` |
+| OB-8 | unchanged: NOT ESTABLISHED | mandatory integration entry gate; placement at stage 8 PROPOSED (stage 7 the alternative): for the owner's decision |
+| C1, C2, C3 | unchanged: open | before integrated RTL implementation = entry of stage 7, established relative to the issuer guarantees; the guarantees are stage 7's acceptance |
+| AC-70 | unchanged: PARTIALLY SATISFIED; amendment not applied | before the sequencer contract of stage 7 is finalized |
+| AC-75 | PARTIALLY SATISFIED; aligned with AC-76 under the accepted condition (a registered memory-interface boundary is a design change; quantification and C5, C6, OB-3 before adoption) | before the PE-2 physical feasibility review; no stage proposes such a boundary |
+| AC-76 | unchanged | its path attribution is a deliverable of stage 2 (widened cell and array) and stage 9 (top) |
+| AC-73 | PARTIALLY SATISFIED; P3 reduced-scale runs mapped, not upgraded | stages 1 to 9 regress at 8 x 8 and 16 x 16 |
+| AC-57, AC-79, AC-80, C5, C6, C7, the top-level check | unchanged dispositions and proposed milestones | unchanged |
+| AC-38 / AC-81, Docker, verification infrastructure | unchanged: NO CI RESULT | docs/129 section 0, before the applicable campaigns |
+| created in PE-2 planning, all OPEN and now MANDATORY contract requirements | ENG-C1, ENG-V1 .. V9; S-G1 .. S-G9; X-1 .. X-10; Q-4; AUTH-1 .. AUTH-8; RES-1 .. RES-9; the numerical requirements of docs/125 | docs/129 section 2 |
+| external to PE-2 | approval of architecture B; the metadata-producer contract; real-tensor evidence | docs/126, docs/127; blockers B-1 to B-3 of docs/130 |
