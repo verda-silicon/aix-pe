@@ -190,3 +190,26 @@ Integration obligations retained (added to the confirmed-gate obligations of sec
 | profiles for system-model work | PE-correlated 256 B per cycle retained | effective-delivery sensitivities 32, 64, 128 B per cycle | the 163 / 191 cycles per K-block (MODEL-ONLY, isolated PE, 256 B per cycle) are NOT applied unchanged at lower bandwidth |
 
 Unchanged by this section: every obligation of sections 1 to 9; AC-76 (not closed); AC-38 / AC-81 (NO CI RESULT); the Stage 1 formal obligation (NOT ESTABLISHED; closure plan docs/152 part A, not authorized).
+
+## 11. Update at the targeted follow-up review (owner's decisions of docs/161). No obligation is waived or closed by this section
+
+Stage 2 remains conditionally accepted, not PASS. Changes of STATUS below are records of evidence added; every item stays OPEN unless the owner closes it explicitly.
+
+| id | status after the final feasibility evidence | evidence |
+|---|---|---|
+| AE-1 | OPEN, NOT STARTED (Stage 5; unchanged) | - |
+| AE-2, AE-3, AE-12, AE-13 | OPEN, NOT STARTED (unchanged). AE-2 note: the software model pe2-n1.0 does not implement the invalid statuses either (docs/165) | - |
+| AE-4 single-job compatibility | OPEN. Added: CONTROL preservation between W = 48 and W = 56 established by identity of the control network at 4 x 4, 8 x 8, 16 x 16 and 64 x 64 (KMAX 128), unbounded (docs/163 8.5). Result-DATA equality remains a conditional composition with one unchecked premise (read-out selection in context) and one environment assumption (k <= KMAX at acceptance). Whole-engine equivalence NOT ESTABLISHED | docs/163 |
+| AE-5 overflow invariant | OPEN. The one-cell capacity proof is ACCEPTED under AM-1 (docs/162) under its assumptions. The cell proofs' term-count assumption is discharged against the engine's control at 4 x 4 and 8 x 8 (KMAX 4 and 128) and replaced by the open assumption k <= KMAX at acceptance (docs/163 8.2). Product-level statement: stage 4, unchanged | docs/162, docs/163 |
+| AE-6 physical feasibility | **OPEN; T-1 OPEN; AC-76 open.** Added: proxy-library (ASAP7, predictive) mapped timing and area, W = 48 against W = 56: feedback path +9 to +14 %, not the critical path; cell minimum period +9.5 % (timing profile) / +10.5 % (area profile); reduced engines' minimum period unchanged; cell area +4.9 % / +6.3 %. NOT target-technology evidence. W = 64 / S = 32 not executed: it needs a functional change of `mx_cell` | docs/166 |
+| AE-7, AE-8 | OPEN as obligations of the architecture review; the R1 evidence is accepted within its coverage, Q-b FAILED at four sites (docs/164) | docs/157, docs/164 |
+| AE-9, AE-10, AE-11 | OPEN, NOT COVERED (unchanged): K above 12,288, long-context attention, slack of constructed bounds | - |
+| **AE-14 model agreement** | **OPEN, NOT CLOSED.** Compared with the pinned reference 2.0 (`aix-arch` `7c0ae46a`): all 96 R1 configurations bit-identical in binary32 and BF16 (1,499,136 comparisons); directed cases identical except (a) architecture A with a SINGLE block whose result is a negative zero: pe2-n1.0 gives +0, the reference and the exact value -0 (45 directed results); (b) the invalid statuses (reference format, K extent, missing references: absent from pe2-n1.0; underestimate: flagged but a value is returned) | docs/165 |
+| AE-15 | recorded (section 10). Added by AE-14: for a single-block product under A the reference returns -0 for a negative underflow | docs/165 |
+| CF-1 to CF-11, PR-1 to PR-8 | unchanged: all preserved, proposals only. CF-1 note: R1 shows that one bit of reference slack costs binary32 accuracy at S = 24 on some real sites (a fact about the quality target, not a decision about an abort threshold) | docs/164 |
+| IO-G generation wraparound; IO-S shared-operand consistency | OPEN (unchanged); restated in the working-set handoff | docs/167 |
+| **new: IO-K** | **JOB LENGTH AT ACCEPTANCE: the engine does not check `k`; every job presented at `start` must have 1 <= k <= KMAX.** The issuer of `start` (command acceptance, docs/128; no RTL) must guarantee it, and that guarantee must be verified. On it rest: the engine job-length invariant, the cell equivalence and capacity proofs, and the composition of docs/163 | before any integrated implementation that issues `start` (stage 3 on; Stage 7 at the latest) |
+| **new: AR-1** (from `aix-arch` docs/83) | OPEN: mapping of system allocations to PE authorization regions. PE-side facts and the working-set account are provided in docs/167; no determination of any schedule is made there; region-table size (8), generation width (4) and L1 capacity are unchanged | architecture review |
+| residency progress; ordered-reduction progress; stale-reference prevention | OPEN (docs/167 section 7): no PE RTL obligation is closed by model-level progress evidence | Stage 7 gates (OB-8) |
+| Stage 1 formal obligation (S1-F) | **as preregistered in Stage 1: NOT ESTABLISHED (unchanged records).** Added: the sixteen interface assertions ESTABLISHED BY INDUCTION on the control abstraction at 4 x 4, KMAX = 4 (first-cycle and free reset), restated inside an instrumented copy; the Stage 1 harness itself at 16 cycles with free reset ESTABLISHED on the abstraction, at 20 cycles TIMEOUT. Whether this discharges S1-F is the owner's decision | docs/163 8.4 |
+| AC-76; AC-38 / AC-81 (CI) | unchanged: not closed; NO CI RESULT | - |
