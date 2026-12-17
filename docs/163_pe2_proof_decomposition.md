@@ -104,3 +104,127 @@ The un-run first-attempt JL checks at KMAX = 128 (`jl_*_4x4k128`, `jl_*_8x8k128`
 | `inst2_4x4k4` | 219 state bits and 569 cells on both sides; differences only in the NAMES of state elements and of the outputs' signatures | the recipe cleaned the two designs differently (unused public names purged on one side only), so the same register carried a different smallest public alias. The instrumented side's signature equals the control-only signature of `abs2`, elaborated the same way |
 
 **Corrections, fixed now; one execution each.** `inst3_4x4k4`: both designs elaborated identically (`proc; flatten`, property cells deleted, `opt_clean -purge`), then the closures of the control outputs compared as before. `abs3_4x4k4`, `abs3_8x8k128`: free-valued cells counted BEFORE cleaning in both models (must be more than 0); no free value in the closure of the control outputs nor in the closure of the inputs of the property cells; the two naming remarks about unnamed helper registers are not failure conditions for this single-design reachability statement, every other reported problem still is. `idn2` is unchanged and continues at the other sizes. No further variant of these two checks will be run whatever the outcome.
+
+
+## 8. RESULTS (added after execution; everything above is unchanged)
+
+**Budget: 2,538.1 of 7,200 solver-seconds used; longest check 1,800.0 s (a timeout); 38 checks recorded (26 solver, 12 structural), every one preserved.** Ledger `results/pe2_pd/ledger.jsonl`. No simulation, no synthesis, no RTL change. Two amendments were recorded before the checks they concern (7a, 7b).
+
+### 8.1 Every check, in the order executed
+
+| check | method, depth | outcome | solver s | asserts / assumes / covers | detail |
+|---|---|---|---|---|---|
+| `cellctl_base` | bmc, 6 | **ESTABLISHED** | 0.1 | 2 / 1 / 1 |  |
+| `cellctl_ind` | induction, 2 | **ESTABLISHED** | 0.1 | 2 / 1 / 1 |  |
+| `cellctl_cover` | cover, 6 | **ESTABLISHED** | 0.1 | 2 / 1 / 1 | covers reached at steps 4 |
+| `cellctl_canary` | bmc, 6 | **CANARY FOUND (non-vacuous)** | 0.1 | 3 / 1 / 1 | found: p_canary |
+| `abs_exact_4x4k4` | structural | **NOT ESTABLISHED** | - | - |  |
+| `inst_noninterference_4x4k4` | structural | **NOT ESTABLISHED** | - | - | identical: False |
+| `idn_4x4k4` | structural | **NOT ESTABLISHED** | - | - | identical: False |
+| `jl_base_4x4k4` | bmc, 8 | **ESTABLISHED** | 1.3 | 60 / 3 / 2 |  |
+| `jl_ind_4x4k4` | induction, 2 | **NOT ESTABLISHED** | 0.2 | 60 / 3 / 2 | failed: 9 property groups |
+| `abs2_4x4k4` | structural | **NOT ESTABLISHED** | - | - | free values in the control cone 0, in the cone of 104 properties 0; free-valued cells in the model 0 |
+| `inst2_4x4k4` | structural | **NOT ESTABLISHED** | - | - | identical False; 219 state bits |
+| `idn2_4x4k4` | structural | **ESTABLISHED** | - | - | identical True; 219 state bits, 569 cells, free values 0 |
+| `jl2_base_4x4k4` | bmc, 8 | **ESTABLISHED** | 1.2 | 60 / 3 / 2 |  |
+| `jl2_ind_4x4k4` | induction, 2 | **ESTABLISHED** | 0.6 | 60 / 3 / 2 |  |
+| `abs3_4x4k4` | structural | **ESTABLISHED** | - | - | free values in the control cone 0, in the cone of 104 properties 0; free-valued cells in the model 100 |
+| `inst3_4x4k4` | structural | **ESTABLISHED** | - | - | identical True; 219 state bits |
+| `jl2_ind_rst_4x4k4` | induction, 2 | **ESTABLISHED** | 0.5 | 60 / 3 / 2 |  |
+| `jl2_cover_4x4k4` | cover, 14 | **ESTABLISHED** | 1.2 | 60 / 3 / 2 | covers reached at steps 6, 12 |
+| `jl2_canary_4x4k4` | bmc, 14 | **CANARY FOUND (non-vacuous)** | 20.8 | 61 / 3 / 2 | found: mx_stream_inst.vh:21.55-21.72 |
+| `jl2_base_4x4k128` | bmc, 8 | **ESTABLISHED** | 1.9 | 60 / 3 / 2 |  |
+| `jl2_ind_4x4k128` | induction, 2 | **ESTABLISHED** | 1.3 | 60 / 3 / 2 |  |
+| `jl2_ind_rst_4x4k128` | induction, 2 | **ESTABLISHED** | 1.0 | 60 / 3 / 2 |  |
+| `jl2_base_8x8k128` | bmc, 8 | **ESTABLISHED** | 11.9 | 212 / 3 / 2 |  |
+| `jl2_ind_8x8k128` | induction, 2 | **ESTABLISHED** | 8.4 | 212 / 3 / 2 |  |
+| `jl2_ind_rst_8x8k128` | induction, 2 | **ESTABLISHED** | 9.2 | 212 / 3 / 2 |  |
+| `s1abs_canary` | bmc, 20 | **CANARY FOUND (non-vacuous)** | 0.3 | 17 / 3 / 5 | found: p_canary |
+| `s1abs_cover_d20` | cover, 20 | **ESTABLISHED** | 0.5 | 16 / 3 / 5 | covers reached at steps 5, 6, 6, 6, 7 |
+| `s1abs_bmc_d20` | bmc, 20 | **TIMEOUT** | 1800.0 | 16 / 3 / 5 |  |
+| `s1abs_rst_bmc_d16` | bmc, 16 | **ESTABLISHED** | 660.0 | 16 / 3 / 6 |  |
+| `s1inv_base_a1` | bmc, 10 | **ESTABLISHED** | 12.9 | 36 / 3 / 3 |  |
+| `s1inv_ind_a1` | induction, 2 | **ESTABLISHED** | 2.3 | 36 / 3 / 3 |  |
+| `s1inv_ind_rst_a1` | induction, 2 | **ESTABLISHED** | 1.6 | 36 / 3 / 3 |  |
+| `s1inv_cover` | cover, 14 | **ESTABLISHED** | 0.2 | 36 / 3 / 3 | covers reached at steps 5, 6, 6 |
+| `s1inv_canary` | bmc, 14 | **CANARY FOUND (non-vacuous)** | 0.4 | 37 / 3 / 3 | found: dut.p_canary |
+| `abs3_8x8k128` | structural | **ESTABLISHED** | - | - | free values in the control cone 0, in the cone of 256 properties 0; free-valued cells in the model 392 |
+| `idn2_8x8k128` | structural | **ESTABLISHED** | - | - | identical True; 395 state bits, 711 cells, free values 0 |
+| `idn2_16x16k128` | structural | **ESTABLISHED** | - | - | identical True; 606 state bits, 995 cells, free values 0 |
+| `idn2_64x64k128` | structural | **ESTABLISHED** | - | - | identical True; 1876 state bits, 2699 cells, free values 0 |
+
+Not established, and why: `jl_ind_4x4k4` (harness defect, 7a); `abs_exact`, `inst_noninterference`, `idn` (method and checker defects, 7a); `abs2`, `inst2` (checker recipe defects, 7b); **`s1abs_bmc_d20` TIMEOUT at 1,800 s** (a genuine inconclusive result: see 8.4). None is run again.
+
+### 8.2 Engine job-length invariant (priority 1)
+
+**ESTABLISHED BY INDUCTION (AM-1) on the control abstraction, at 4 x 4 with KMAX = 4, at 4 x 4 with KMAX = 128 and at 8 x 8 with KMAX = 128; with reset in the first cycle and with reset free:** in every cycle, at EVERY cell of the array, a non-first term is accepted only when fewer than KMAX terms have been accepted since the last `first`. The property is stated on each cell's actual `en`, `v_in` and `first_in` (the abstraction keeps the cell's valid and first registers, shown equal to the real cell's at W = 48 and W = 56 by `cellctl_*`). Base cases from reset (8 cycles), covers (a job of KMAX terms reaches the last cell; a partition-1 job in SPLIT) and a canary on record. The auxiliary invariants (element index against the count; contiguity of the element stream down the rows; neighbouring cells' counts; head and staging bounds) are proved in the same step, none assumed.
+
+**What this does to the assumption `a_terms` of the accepted cell proofs.** With NMAX = KMAX = 128 it is exactly their assumption. It is therefore DISCHARGED AGAINST THE ENGINE'S CONTROL at the sizes checked, and REPLACED by the assumption the engine proof itself needs:
+
+> **`a_shape`: every job presented at `start` has 1 <= k <= KMAX (and m, n in range).** The engine does NOT enforce this: by reading of the pinned source it stores `k0` / `k1` as given and counts up to them. **The 128-term obligation is thus not closed; it has moved to the issuer of `start`** (the command acceptance of docs/128, which does not exist in RTL) and stays an OPEN engine-level integration obligation, as the owner required. What is new is that it is now a statement about ONE interface signal at acceptance, not about the internal streams of 4,096 cells.
+
+Other conditions on this result: sizes as listed (not 64 x 64; the induction at 8 x 8 took 8.4 s, so the product size is a matter of running it, which was not preregistered); operand write ports tied off (irrelevant to control: ABS); two contexts, one converter bank (the configuration of Stage 1).
+
+### 8.3 Soundness of the control abstraction (priority 2)
+
+| | result |
+|---|---|
+| CELLCTL | the abstraction's valid / first registers equal the real cell's at W = 48 and W = 56: base, induction k = 2 with free reset, cover, canary: ESTABLISHED |
+| ABS (`abs3`) | 4 x 4 KMAX 4 and 8 x 8 KMAX 128: free-valued cells exist in the models (100 at 4 x 4, 392 at 8 x 8); NONE is in the fan-in closure of any control or status output, and none in the closure of any of the 104 (256 at 8 x 8) property cells of the instrumented model. The abstraction is therefore not only sound but exact for these properties: the control and the properties cannot see a free value |
+| INST (`inst3`) | the closure of the control outputs is identical with and without the instrumentation: it drives nothing |
+| argument | section 1: the real engine's behaviours are among the abstraction's, so a safety property proved on it holds for the pinned engine's control |
+
+### 8.4 Stage 1 control invariants (priority 3)
+
+| | result |
+|---|---|
+| **unbounded** | **the sixteen interface assertions are ESTABLISHED BY INDUCTION (AM-1) on the control abstraction at 4 x 4, KMAX = 4**, together with ten invariants per partition, on the FIRST invariant set: `s1inv_base_a1` (10 cycles from reset), `s1inv_ind_a1` (k = 2, 2.3 s), `s1inv_ind_rst_a1` (free reset, 1.6 s), three covers (a FULL job done, a partition-1 job done, two jobs in flight), canary found. Attempts 2 to 6 were not needed and were not run |
+| bounded, Stage 1's own harness and depths | `s1abs_rst_bmc_d16` (reset free, 16 cycles: the depth that timed out in Stage 1): **ESTABLISHED** in 660 s. **`s1abs_bmc_d20` (20 cycles from reset): TIMEOUT at 1,800 s**, preserved, not rerun. Covers reached, canary found |
+
+Reading. The Stage 1 hypothesis HF-1 asked for the sixteen assertions at 20 cycles from reset and 16 with reset free, on the full engine; both timed out there. On the control abstraction the reset-free depth is now established with the UNMODIFIED Stage 1 harness, and the 20-cycle bound timed out again. The induction makes the bound moot for the abstraction: the assertions hold at EVERY depth, with and without later resets. Its qualifications: (1) the sixteen are restated inside the instrumented engine copy, on a copy of the harness's ghost bookkeeping, guarded by `rst_n` (the harness guards them by its own start flag); the texts correspond line by line (`formal/pe2_pd/mx_stream_inst.vh` against `formal/pe2_s1/mxs_fv.sv`) but their identity is by inspection, not by a check; (2) one size, 4 x 4 with KMAX = 4, two contexts, one converter bank; (3) the environment assumptions of Stage 1 (E-1 to E-5 of docs/132: job shapes, registered `out_ready`, tied-off operand ports, the bench's sequencer discipline is NOT assumed: `start`, `stall` and `out_ready` are free); (4) it is about the interface (job acceptance, ordering, tags, last, busy, done, mode, reset), not about numerics. **The original Stage 1 records (`f1_bmc`, `f4_reset_bmc`, `f6_induction` TIMEOUT) are unchanged, and whether this result discharges the Stage 1 formal obligation is the owner's decision.**
+
+### 8.5 Control preservation between the widths (IDN)
+
+**ESTABLISHED at 4 x 4 (KMAX 4), 8 x 8, 16 x 16 and 64 x 64 (KMAX 128):** with cells and converter abstracted, the logic and state that can influence the thirteen control and status outputs is THE SAME expression graph over the same inputs and the same named state at W = 48 and at W = 56 (219, 395, 606 and 1,876 state bits; 569 to 2,699 cells), and contains no free value. Since the two control networks are identical and are driven by the same inputs, `ready, busy, done, mode, out_valid, out_row, out_last, out_tag, out1_row, out1_last, out1_tag, a_use, b_use` are equal in every cycle for every input sequence, with no bound and no solver, at each of these sizes, **including the product's 64 x 64, KMAX = 128**. This replaces the bounded two-engine miter for CONTROL. It rests on: the comparison tool (unit-tested, positive and negative); ABS (no free value reaches control); CELLCTL.
+
+**Control preservation is not arithmetic or functional equivalence.** It says the same jobs are accepted, the same rows are offered in the same cycles with the same tags, and the same jobs complete. It says nothing about the 32-bit result words.
+
+### 8.6 Cell and converter composition (priority 4): the conditional argument and the status of every premise
+
+| # | premise | status |
+|---|---|---|
+| P1 | control and status outputs, hence every control signal the cells and the read-out see, are equal at both widths in every cycle | IDN: ESTABLISHED at four sizes for the OUTPUTS. For the internal cell-side signals (enable, valid, first, read-out row) it follows from the same identity of the control network, since they are nodes of it; not listed as separate roots of the check |
+| P2 | each cell receives at most 128 terms per job | JL: ESTABLISHED at three sizes, **conditional on k <= KMAX at acceptance (environment, OPEN)** |
+| P3 | then each W = 56 accumulator is the sign extension of its W = 48 counterpart, flags equal, in every cycle | accepted cell proof (AM-1), under P2 and reset in the first cycle only (a reset in mid-job is outside the cell proof) |
+| P4 | the read-out selection passes sign-extended accumulators, equal flags and equal exponent maxima to the converter | **NO MACHINE-CHECKED EVIDENCE.** By reading: a width-generic selection of one row's accumulators under control signals; the exponent maxima and `ebase` do not depend on W. A combinational check with the registers cut is proposed, not run |
+| P5 | the converter gives the same binary32 on sign-extended inputs | `conv_equiv`: ESTABLISHED, differential, whole 48-bit domain (docs/151) |
+| C | equal result words, in the same cycles, for every job with K <= KMAX, after an initial reset | **CONDITIONAL and NOT CLAIMED as established**: P4 is unchecked, P2 rests on an environment assumption, and the composition itself is a written argument |
+
+**Whole-engine equivalence is therefore still NOT ESTABLISHED.** What has changed is its shape: control equality is established without a bound at the product size; the data side is reduced to one unchecked combinational premise (P4) and one interface assumption (k <= KMAX).
+
+### 8.7 Array connectivity and scale applicability (priority 5)
+
+| result | sizes at which it is established | not established at |
+|---|---|---|
+| IDN (control identity between widths) | 4 x 4 K4; 8 x 8, 16 x 16, 64 x 64 at K128 | other shapes (non-square, other NC / NCB / PART settings) |
+| JL (job length at every cell) | 4 x 4 K4; 4 x 4 K128; 8 x 8 K128 | 16 x 16, 64 x 64 |
+| S1 interface assertions (induction) | 4 x 4 K4 | any other size |
+| cell and converter proofs | size-independent (one cell, one converter) | - |
+| connectivity (every cell wired to its row and column neighbours as the generate loops say) | not a separate check: JL's neighbour invariants hold for every cell of the sizes checked, which is what the connectivity of the valid / first pipeline means; data wiring between cells is not checked by anything formal | |
+
+No parametric proof exists. A statement about 64 x 64 is made for IDN only.
+
+### 8.8 Interface and transaction-level equivalence obligations (priority 6)
+
+| obligation | status |
+|---|---|
+| same acceptance (`ready`), same completion (`done`), same output handshake, row, last and tag sequence at both widths | ESTABLISHED by IDN at four sizes, unbounded |
+| each engine individually keeps the interface guarantees (the sixteen assertions) | ESTABLISHED by induction on the abstraction at 4 x 4 K4; by IDN the two widths have the same control there, so the result covers both |
+| same result DATA per transaction | conditional (8.6) |
+| k <= KMAX at acceptance | OPEN (issuer) |
+| operand delivery, context residency, the sequencer other than free inputs, anything across PEs | not addressed |
+| correctness of the baseline's numerics | not addressed by any formal result; simulation only |
+
+### 8.9 Open after this activity
+
+The environment assumption k <= KMAX at `start`; premise P4; JL and S1 at larger sizes; the identity-by-inspection of the restated sixteen assertions; `s1abs_bmc_d20` (inconclusive); mid-job reset for the cell proof; AE-1; everything about Architecture B. 4,661.9 solver-seconds of this activity's budget are unused and are not carried anywhere.

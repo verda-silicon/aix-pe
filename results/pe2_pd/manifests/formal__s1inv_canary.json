@@ -1,0 +1,56 @@
+{
+ "command": "vinfra.formal_check s1inv_canary",
+ "config": {
+  "defines": [
+   "PD_S1",
+   "PD_CANARY"
+  ],
+  "depth": 14,
+  "expect": {
+   "asserts": 37,
+   "assumes": 3,
+   "covers": 3
+  },
+  "mode": "bmc",
+  "params": {
+   "C": 4,
+   "CW": 3,
+   "KMAX": 4,
+   "KW": 3,
+   "R": 4,
+   "RW": 3,
+   "TW": 4
+  },
+  "post_prep": [
+   "flatten",
+   "opt_clean -purge"
+  ],
+  "timeout": 600,
+  "top": "pd_top",
+  "want": "FAIL"
+ },
+ "key": "f1f415e34357736d",
+ "name": "formal__s1inv_canary",
+ "repository": {
+  "dirty": [],
+  "revision": "495c298f73becd7d403892173953a3d3976ecab1"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_pd/src/mx_stream.v": "d6650e457f214f4227cd2e30d2eaa09dfbb5bf6efadbdff2c4ded48bf80bb7ed",
+  "formal/pe2_pd/pd_top.sv": "a9b0b522f7216bcf96caf453f3f6b93acda74d02fc8f878d51aea68efc447913",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d"
+ },
+ "stage": "pe2_pd",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
