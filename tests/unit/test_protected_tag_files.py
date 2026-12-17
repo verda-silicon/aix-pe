@@ -12,7 +12,7 @@ PROTECTED = ["rtl", "sim", "synth", "config", "spec", "legacy", "provenance", "f
              "docs/60_pe1_5d_ownership_contract_proposed.md", "docs/93_pe1_5_ac70_amendment.md", "docs/95_pe1_5_conditional_closure.md", "tools/docker/verilator-5.020.Dockerfile", "Makefile"]
 OWNER_DIRECTED = {"spec/pe1_5/proof_obligations.yaml": "795486f", "docs/95_pe1_5_conditional_closure.md": "795486f"}        # docs/96: OB-2 qualified; one erratum block
 NO_ADDITIONS = ("rtl/", "sim/", "synth/", "config/", "spec/", "legacy/", "provenance/", "model/cycle/", "model/analytical/", "model/reference/", "model/planner/")
-ADDITIONS_ALLOWED = ("formal/pe2_", "model/pe2/", "results/pe2", "results/pe1_5_docker/")
+ADDITIONS_ALLOWED = ("formal/pe2_", "model/pe2/", "results/pe2", "results/pe1_5_docker/", "results/storage_cleanup/")                # storage_cleanup: the manifest of the cleanup the owner authorized (docs/149 item 7, docs/155)
 git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 

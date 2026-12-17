@@ -118,3 +118,75 @@ For each the previously proposed deadline (docs/95 section 9) is repeated as a p
 | **AC-38 / AC-81, Docker** | unchanged: NO CI RESULT; Docker never run. A CI job for the infrastructure self-tests was added; its result, if any, is reported in docs/136 |
 | **everything else** | unchanged. Stage 1 ran the pinned engine in isolation (no L1, no external side, no descriptors): it is evidence for none of the inherited obligations |
 | **new from Stage 1** | the baseline record of the existing engine (docs/133) that ENG-C1 / ENG-V1 will be checked against; requirement NUM-V (docs/125: no result of a product is observable before every invalidating check has completed) |
+
+## 10. Update at the Stage 2 review (owner's decisions of docs/149 item 9): architecture evidence obligations AE-1 to AE-15 and contract conflicts CF-1 to CF-11 from `aix-arch`. No obligation is waived, upgraded or closed
+
+Source: `aix-arch`, branch `arch/pe2-product-accumulation-adr`, commit `d6361702ab1766390dd0b243578808e42f2d5e1a`, `docs/70-pe2-evidence-handoff-supplement.md` (blob `95584ecbd167cabb30f0a52f784399440c8d3a67`), read with `git show`; `aix-arch` was not written to and its working tree not touched. The reply is docs/158. Stage 2 disposition (owner): DIFFERENTIAL BASELINE ACCEPTED; STRUCTURAL FEASIBILITY CONDITIONALLY ACCEPTED; FORMAL AND PHYSICAL OBLIGATIONS OPEN; not a PASS. **Every AE obligation is OPEN in this register. None is closed by the stage disposition, by a provisional observation in the source document, or by anything below; closing one is an explicit decision of the owner on named evidence.** Kind F = Stage 2 feasibility; kind C = Architecture B correctness. **No C obligation is discharged, in whole or in part, by a Stage 2 result: Stage 2 shows that a wider accumulator fits the existing engine; it shows nothing about Architecture B's semantics, which do not exist in RTL.**
+
+### 10.1 The fifteen obligations
+
+| id | kind | obligation (short; the definition is the source's) | status in `aix-pe` at this review, with COMMITTED evidence only | binds at |
+|---|---|---|---|---|
+| AE-1 | C | full legal-range W = 56 converter verification against an independent specification, whole 56-bit domain, every legal reference pair | **OPEN, NOT STARTED.** Stage 2's `conv_equiv` is differential and covers sign-extended 48-bit values only (docs/151); it does not discharge AE-1 in any part | **Stage 5, as a separate obligation with a separately reviewed verification plan and budget** (owner). Not authorized to run |
+| AE-2 | C | invalid-reference rejection; no silent saturation of the deficit for an accepted product | OPEN, NOT STARTED (no RTL of B) | stages 3, 4 |
+| AE-3 | C | no successful output visibility before every invalidating check has completed (= NUM-V, section 9) | OPEN, NOT STARTED | stages 3, 4, 9 |
+| AE-4 | F | single-job compatibility: a one-block product at W = 56 is bit- and cycle-identical to today's block, on RTL | **OPEN; evidence on record, formal part not established.** Committed (`7bacf27`): T2-A 44 of 44 and T2-B 8 of 8 simulation runs identical in results, events and per-cycle records (accepted by the owner as the differential baseline). Whole-engine formal equivalence NOT ESTABLISHED: the three miter checks TIMEOUT, not rerun. Cell and converter equivalence: docs/150, docs/151. Control cone: recorded NOT ESTABLISHED; corrected Stage 2.1 check ESTABLISHED within its structural scope (docs/153). Closure plan: docs/152 part D (not authorized). The source document's own remark stands: this establishes nothing about AE-1, AE-2, AE-3 or any multi-block behaviour | Stage 2 review (done: accepted as differential baseline, not closed); docs/152 |
+| AE-5 | F (cell capacity), C (product level) | overflow invariant: accumulator magnitude at most n x 65,025 x 2^24 for n up to 32,768 at W = 56 | **OPEN.** Committed: `bound56_base` ESTABLISHED (bounded); `bound56_induction` at the preregistered k = 1 **NOT ESTABLISHED** (preserved); contingency `bound56_induction_k2` ESTABLISHED. Audit docs/150: the k = 2 induction is a sound proof of the unbounded ONE-CELL capacity statement under `a_reset` and `a_terms`; an acceptance-method amendment (AM-1) is PROPOSED and not accepted. The product-level statement (`ksum`, continuation across blocks) does not exist | F part: the owner's decision on AM-1; C part: stage 4 |
+| AE-6 | F | physical feasibility of the 56-bit cell and array: technology-mapped timing and area, or an explicit statement that none can be produced | **OPEN. T-1 OPEN.** Committed, generic synthesis only: +8 flip-flops per cell at every size including 64 x 64 (+32,768 = 8 x 4,096); engine cells +1.6 % (8 x 8), +2.0 % (16 x 16), about +4 % (64 x 64, approximate counts); cell +4.0 %; converter alone +11.2 % cells (a diagnostic pair; trigger T-2 is defined on whole engines and does not fire); accumulator-to-accumulator depth +13.6 % (cell), +12.4 % (8 x 8), +13.5 % (16 x 16): trigger T-1 FIRED; critical-path class unchanged. Cause of the depth increase identified from the saved netlists: a ripple carry chain produced by area-driven generic mapping (docs/154 section 1). Frequency, area, the owner's physical targets: **NOT EVALUATED**; no technology library in this repository. A proxy-technology timing study is PROPOSED (docs/154), not authorized; it could not establish N4P feasibility | PE-2 physical feasibility review; gate G-3; with AC-76 (not closed) |
+| AE-7 | C | real-tensor evaluation reports binary32 AND BF16 comparisons, with the double-rounding floor | **OPEN.** The preregistration amendment docs/156 was committed before the first numerical execution (commit `818ad72`), within the existing 96 configurations. Results or blockers: docs/157 | first real-tensor phase |
+| AE-8 | C | error against the reference scale, per element | OPEN. In the amendment docs/156 (A-8); results as AE-7 | as AE-7 |
+| AE-9 | C | UNSUPPORTED COVERAGE, long K (near 30,000) | **OPEN, NOT COVERED, NOT PLANNED.** R1 covers K = 4,096 and 12,288 only | before Architecture B numerical acceptance (G-1); needs its own authorization |
+| AE-10 | C | UNSUPPORTED COVERAGE, long context (attention products above 512 tokens) | **OPEN, NOT COVERED, NOT PLANNED** | G-1, G-7 |
+| AE-11 | C | slack of constructed bounds on real activations | OPEN. R1 applies one bit of UNIFORM slack to exact references only | G-7; later phase |
+| AE-12 | C | metadata consumer: identity, generation, lifetime of reference vectors | OPEN, NOT STARTED | stages 3, 7; producer contract before integrated Architecture B implementation (confirmed gate, section 9) |
+| AE-13 | C | partition-local invalidation and abort | OPEN, NOT STARTED | stages 4, 6 |
+| AE-14 | C | model agreement: `model/pe2` against `aix-arch` `numerics_ref` 2.0 (B, every invalid status) and `gemm_arch_a` (A) | **OPEN, NOT DONE.** `model/pe2/numerics_p41.py` (pe2-n1.0) predates reference 2.0 and is the model R1 uses; R1 results may not be cited to `aix-arch` as agreeing with reference 2.0 until this is done. Needs authorization (reads `aix-arch`, runs software) | before the real-tensor phase is cited to `aix-arch`; G-6 |
+| AE-15 | F (record only) | record the sign of an underflowed zero at W = 56 for one-block products | **RECORDED AS NOT OBSERVED.** From existing files only: in the expected-result files of the 52 Stage 2 runs (which the engine matched bit for bit at both widths) no result word is -0 (`80000000`); +0 words occur in five workloads (`e4_max_cancelling`, `special_values`, `small_array`, `s16_special_irregular`, `s64_special_irregular`). Whether any of those +0 is an underflowed non-zero sum was NOT determined (it would need the exact sums recomputed per job layout; not done). By reading of the source, not a checked result: an accumulator of exactly zero converts to +0; a non-zero negative accumulator whose magnitude rounds to zero converts to -0 (docs/151) | Stage 2 review (this line) |
+
+### 10.2 The eleven contract conflicts (all preserved; none resolved here; no normative text amended)
+
+| # | subject | `aix-pe` side | standing |
+|---|---|---|---|
+| CF-1 | slack limit in the PE | docs/128 CMD field `slack_max` and completion code REFERENCE_SLACK; docs/125 4.4 | OPEN. Proposed future resolution PR-1 below |
+| CF-2 | multi-block product without references | refused at acceptance (NO_REFERENCES) | OPEN. PR-2, PR-3 |
+| CF-3 | status vocabulary and detection points | no named outcome for a reference outside 1 to 254 or K above KPRODUCT_MAX | OPEN. PR-4 |
+| CF-4 | slack report | one value | OPEN. PR-5 |
+| CF-5 | generation | `L1OWNGW` = 4 bits, `L1OWNR` = 8 entries, working values | OPEN. PR-6; integration obligation IO-G below |
+| CF-6 | real-tensor metrics | docs/141 binary32 only | addressed by the amendment docs/156 (AE-7); the model-version part is AE-14, open |
+| CF-7 | column references under a shared B operand | RES-3: per partition | OPEN. PR-7, PR-8; integration obligation IO-S below |
+| CF-8 | fallback after invalidation | docs/125 4.4 allows the issuer to fall back to A's execution | OPEN, architecture question, no resolution recommended |
+| CF-9 | combination above the logical product | docs/125: "as blocks are today" (from +0) | OPEN, architecture question, no resolution recommended |
+| CF-10 | L1 capacity | 512 KiB in the PE-2 baseline against the architecture target 1 MiB | parameter conflict, not changed; reported separately (10.4) |
+| CF-11 | operand delivery rate | 256 B per cycle on every PE-side interface against 64 / 32 / 64 B per cycle in `aix-arch` | parameter conflict, not changed; definitions preserved (10.4) |
+
+### 10.3 Proposed future contract resolutions (RECORDED AS PROPOSALS for the future PE contract amendment; not applied; no encoding, generation width, comparator or telemetry mechanism is frozen or implemented)
+
+| | proposal (owner's list, docs/149 item 9) | answers |
+|---|---|---|
+| PR-1 | reference slack is a quality target, not a default abort threshold | CF-1 (RC-1) |
+| PR-2 | missing references may be refused at command acceptance | CF-2 (RC-2) |
+| PR-3 | post-acceptance violations require defined invalid-product outcomes | CF-2 (RC-2) |
+| PR-4 | out-of-range references and excessive K require explicit semantic outcomes | CF-3 (RC-3) |
+| PR-5 | row and column slack must be distinguishable in diagnostic evidence | CF-4 (RC-4) |
+| PR-6 | generation reuse must not permit stale-reference aliasing | CF-5 (RC-5) |
+| PR-7 | shared B operands must have consistent metadata for the same identity and generation | CF-7 (RC-6) |
+| PR-8 | issuer guarantees must be explicit and verified | CF-7 (RC-6), CF-5 |
+
+Integration obligations retained (added to the confirmed-gate obligations of sections 1 and 9):
+
+| id | obligation | binds at |
+|---|---|---|
+| IO-G | GENERATION WRAPAROUND: equality of a four-bit generation does not establish identity; a proof or an enforceable lifetime mechanism that no reference vector is paired with a written state other than the one it was made for is required. No generation width is selected | before Stage 7 integration |
+| IO-S | SHARED-OPERAND CONSISTENCY: the same tensor identity and generation carry the same reference metadata in every partition and PE that consumes it; issuer-side enforcement only with an explicit, verified issuer guarantee | producer contract; Stage 7 |
+
+### 10.4 Configuration profiles kept apart (nothing changed in RTL, configuration or contract)
+
+| quantity | implementation-correlated value (`aix-pe`; what all PE evidence was produced with) | architecture value (`aix-arch`) | rule |
+|---|---|---|---|
+| L1 per PE | **512 KiB** (`spec/pe1_5/candidate_configuration.yaml`: 8 banks x 1,024 words x 64 B; a working candidate, not a frozen parameter, not an `aix-arch` decision) | **1 MiB architecture target** (D4); 2 MiB high-capacity sensitivity | reported SEPARATELY in every applicable comparison; neither replaces the other |
+| L1-to-L0 DMA-IN | 256 B per cycle (peak width) | 64 B per cycle | interface-specific definitions preserved: five distinct quantities (DMA-IN; system-side L1 endpoint capacity; router injection and ejection; mesh link; L0-to-engine feeder), none merged with another |
+| system-side L1 endpoint | 256 B per cycle each way; a verification stand-in behind it | not the same quantity as router ejection (32 B per cycle) | a port width is not a sustainable delivery rate |
+| L0-to-engine feeder | 256 B per beat, one load port | 512 B per cycle | not a block execution time |
+| profiles for system-model work | PE-correlated 256 B per cycle retained | effective-delivery sensitivities 32, 64, 128 B per cycle | the 163 / 191 cycles per K-block (MODEL-ONLY, isolated PE, 256 B per cycle) are NOT applied unchanged at lower bandwidth |
+
+Unchanged by this section: every obligation of sections 1 to 9; AC-76 (not closed); AC-38 / AC-81 (NO CI RESULT); the Stage 1 formal obligation (NOT ESTABLISHED; closure plan docs/152 part A, not authorized).
