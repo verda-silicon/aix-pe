@@ -103,3 +103,20 @@ module exists; it moves with the copy to Stage 2 and is stated as such.
 | formal `f1_bmc` at depth 6, 300 s limit (development) | the same | elaborated 16 / 3 / 5 as expected; no assertion fails to depth 6; 2.3 s. Counted: 2.3 s |
 
 No study run has been made. Simulation used: 2 of 64. Solver time used: 2.3 s of 28,800 s.
+
+## Addition 1 (recorded BEFORE execution; contingency use of the solver budget)
+
+**What happened.** `f1_bmc` (bounded, 20 cycles) reached its 3,600 s limit: TIMEOUT. It is a result and is not run again. `f2_cover` reached all five
+covers in 116.5 s, `f3_canary` found the canary in 38.1 s, `f5_reset_cover` reached all six covers in 200.3 s. At the time of this addition
+`f6_induction` is running and `f4_reset_bmc` (16 cycles) has not started. So far no bounded depth beyond the development check (6 cycles) is established.
+
+**Contingency checks** (`results/pe2_s1/plan_contingency.json`): the SAME properties and assumptions at a SHALLOWER bound; a weaker claim, not a rerun.
+
+| check | mode, depth | limit | run when |
+|---|---|---|---|
+| `cf1_bmc_d12` | bounded, 12 cycles from reset | 3,600 s | after the preregistered checks |
+| `cf2_reset_bmc_d10` | bounded, 10 cycles, reset free | 3,600 s | ONLY if `f4_reset_bmc` does not establish its 16 cycles |
+
+Why these depths: a bound must at least contain a completed job to be worth stating; whether 12 and 10 cycles do is checked from the cover results
+(the step at which each cover is reached is in the solver output and will be reported). Budget: at most 7,200 s more; with every remaining
+preregistered check at its limit the total stays below 28,800 s. If a contingency check also times out, that is the result. No further depth will be tried.

@@ -58,6 +58,14 @@ def formal_plan():
             dict(base, name="f6_induction", defines=[], mode="induction", depth=8, expect=e(16, 5))]
 
 
+def contingency_plan():
+    """recorded in docs/132 addition 1 BEFORE execution, after f1_bmc (depth 20) timed out: the same properties at a shallower bound. Different checks
+    (a weaker claim), not reruns: the TIMEOUT of f1_bmc stands and that check is never run again."""
+    base = dict(FV, params={}, provenance=PROV, timeout=TIMEOUT)
+    return [dict(base, name="cf1_bmc_d12", defines=[], mode="bmc", depth=12, expect=dict(asserts=16, assumes=3, covers=5)),
+            dict(base, name="cf2_reset_bmc_d10", defines=["S1_RST_FREE"], mode="bmc", depth=10, expect=dict(asserts=16, assumes=3, covers=6))]
+
+
 def child(payload):
     r = subprocess.run([sys.executable, os.path.abspath(__file__), "_child", json.dumps(payload)], capture_output=True, text=True, cwd=V.SNAP)
     for l in r.stdout.splitlines()[::-1]:
@@ -138,6 +146,11 @@ if __name__ == "__main__":
         sim(a[1:])
     elif a[0] == "formal":
         formal(a[1:])
+    elif a[0] == "formal-contingency":
+        led = V.Ledger(STAGE, BUDGET)
+        for f in contingency_plan():
+            if f["name"] in a[1:]:
+                r = V.formal_check(led, f); print(f["name"], r["outcome"], r.get("seconds"), r.get("asserts_failed") or r.get("findings") or "", flush=True)
     elif a[0] == "dev-sim":
         sim([a[1]], kind="dev")
     elif a[0] == "dev-formal":
