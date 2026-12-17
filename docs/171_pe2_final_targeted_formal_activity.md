@@ -1,0 +1,50 @@
+# 171. PE-2 final targeted formal activity: read-out and interconnect premise, control refinement, applicability at the candidate configuration, remaining composition assumptions (preregistration, then results)
+
+> Status: sections 1 to 6 are the PREREGISTRATION, committed BEFORE any solver check or structural check of this activity is executed (harness debugging used elaboration without a solver, and a probe of the structural models' net and cell NAMES at 4 x 4: no property and no comparison was evaluated). Section 7 (results) is added afterwards. Authorization: docs/170 items 1 and 2. Budget, new and independent: **3,600 solver-seconds, at most 900 s per check.** No RTL simulation, no synthesis, no functional RTL change. NOT in the plan and not run: the depth-20 bounded check; the monolithic whole-engine miters. Every failed and inconclusive attempt is preserved (`results/pe2_fc/ledger.jsonl`); the earlier records (docs/163 and before) are unchanged. Exact matrix: `results/pe2_fc/plan.json`.
+
+## 1. A finding that defines "required configurations"
+
+The checks of docs/163 used the engine's DEFAULT parameters for everything but the size: one B row written per cycle (NBW = 1), converter arbitration CARB = 0, tags of 4 bits. **The candidate configuration (`spec/pe1_5/candidate_configuration.yaml`) sets NC = 2, NCB = 1, CARB = 1, BWR = 2 (the engine's NBW = 2), with AW = KMAX and one A write port, and the system uses 8-bit tags; its size is R = C = 64, KMAX = 128.** CARB changes the converter-grant logic, which is control. The results of docs/163 are therefore results at a configuration that is not the candidate's in two control-relevant respects (CARB) and two structural ones (NBW, TW). Every check below is at the candidate's engine parameters.
+
+## 2. Structural checks (Yosys `proc; flatten` and `tools/pe2_fc_struct.py`; no solver; each once)
+
+The comparison tool is a second version of the docs/163 one (which is unchanged): signatures over the netlist graph, now with named free values as leaves, memories followed through their write ports, registers created by the front end for `$past` identified by what they register, relabelling, net roots, and bit-slicing of bitwise cells. Unit tests `tests/unit/test_pe2_fc_struct.py` (five, on constructed netlists, run before this record): positive cases; a swapped bit, a special top bit, a wrong source row, another memory write port, different address logic, an unnamed free value, a missing net, are each detected.
+
+| check, sizes 4x4 K4, 8x8 K128, 16x16 K128, **64x64 K128** | statement | criteria (all must hold) |
+|---|---|---|
+| **REF** `ref_*` (concrete-to-abstract control refinement) | the logic and state that can influence the thirteen control and status outputs in the CONCRETE engine (real `mx_cell`, real `win2f32`) is the same expression graph as in the control abstraction (`formal/pe2_pd/stubs.sv`); and the same in the concrete engine at W = 48 and at W = 56 | closures of the control outputs identical (concrete W = 48 against abstraction; concrete W = 48 against concrete W = 56); no unnamed free value; more than 20 state elements; all thirteen outputs present; no reported problem |
+| **IDNC** `idnc_*` | control identity between W = 48 and W = 56 on the abstraction at the CANDIDATE parameters (docs/163 showed it at the defaults) | closures identical; as above |
+| **XC** `xc_*` (interconnect identity, including the read-out selection) | in the INTERCONNECT model (`formal/pe2_fc/stubs_leaf.sv`: every output of every cell and converter a named free leaf, every input a kept sink; the unmodified `mx_stream.v` around them): (X-a) every cell's inputs (operands, valid, first, enable, reset), every converter's flag and `ebase` inputs, the result outputs `out_data` / `out1_data` and the control outputs are the SAME functions of the same leaves, inputs, state and memories at W = 48 and W = 56; (X-b) **read-out selection:** bit i of each converter's accumulator input depends, among accumulator leaves, only on bit i of the cells of ITS column, of every row; all bits of the vector have the same signature once the bit index is abstracted; and that per-bit signature is the same at W = 48 and W = 56 | (X-a) closures identical; (X-b) holds for every converter column at both widths; R x C cells and C converters found; no reported problem |
+| **GHOST** `ghost_4x4k4` | the ghost bookkeeping restated inside the instrumented engine copy (docs/163) is the same registers as the Stage 1 harness's (`formal/pe2_s1/mxs_fv.sv`), and the conditions of the sixteen assertions are the same | in one model containing both: each inner ghost register bit, renamed, has the SAME next-state signature as the harness register of that name (a different function under the same name is a reported clash); every inner ghost bit has a harness counterpart; the asserted condition (input `A`) of each of the sixteen labelled properties is identical. The ENABLE conditions are NOT compared: they differ by design (the harness guards by its start flag, the copy by `rst_n`), which is stated as a limit |
+
+What XC means. If (i) the control is identical (IDNC), (ii) the interconnect is identical and the read-out is a bit-uniform selection (XC), (iii) every cell at W = 56 produces the same operand, valid, first and flag outputs and the sign extension of the W = 48 accumulator when it receives the same inputs (the accepted cell proof, under its assumptions), and (iv) the converter gives the same word on sign-extended input (`conv_equiv`), then by induction over cycles every leaf of the W = 56 engine equals, or sign-extends, the corresponding leaf of the W = 48 engine, and the result outputs are equal. XC supplies the premise that had no machine-checked evidence (read-out selection in context) and the connectivity premise.
+
+## 3. Solver checks (z3, existing flow; counts declared and audited)
+
+| group | checks | statement | method, limit |
+|---|---|---|---|
+| **CELLRST** | `cellrst_base`, `cellrst_ind`, `cellrst_cover`, `cellrst_canary`; `b56rst_base`, `b56rst_ind` | the two accepted cell statements (W = 56 sign-extends W = 48 with equal flags and pipeline; one-cell capacity for 32,768 terms) with the reset FREE after the first cycle, i.e. also for a reset in the middle of a job. Harness: `formal/pe2_fc/cell_eq_rst.sv` = the Stage 2 harness with exactly the reset assumption changed | bounded 6; induction k = 2 (AM-1); 120 to 600 s |
+| **S1C** | `s1c_base_<s>`, `s1c_ind_<s>`, `s1c_ind_rst_<s>` for s = 4x4k4, 8x8k128, 16x16k128, **64x64k128**; `s1c_cover_4x4k4`, `s1c_canary_4x4k4` | the sixteen Stage 1 interface assertions with the ten invariants per partition (`formal/pe2_pd/mx_stream_inst.vh`, UNCHANGED from the accepted proof), on the control abstraction at the CANDIDATE parameters | base from reset (10, 6, 4, 3 cycles: at least the 2 that AM-1 needs); induction k = 2 with first-cycle and with free reset; 120 to 900 s |
+| **JLC** | `jlc_base_<s>`, `jlc_ind_<s>`, `jlc_ind_rst_<s>` for s = 4x4k4, 16x16k128; `jlc_base_64x64k128`, `jlc_ind_64x64k128` | the engine job-length invariant at the candidate parameters | as above. **The 64 x 64 pair is attempted LAST and only if the remaining budget covers its limits (1,500 s); it has about 12,400 assertions and may not close in 900 s. It is run at most once and reported whatever happens.** Its free-reset variant is not planned |
+
+Larger-size solver checks are used because applicability of an induction at one size to another size is exactly what cannot be argued structurally: the row chain, the slot logic and the stage count scale with R. IDNC and REF cover the two widths and the abstraction at every size; S1C and JLC must be run per size.
+
+## 4. Assumptions and what is NOT discharged
+
+`a_shape0` / `a_shape1` (job shapes at acceptance, **including 1 <= k <= KMAX: the open obligation IO-K**) are assumed in S1C and JLC exactly as before. **Assuming them does not discharge IO-K** (docs/172 is the contract proposal; the obligation stays open). `a_terms` in CELLRST is the cell proofs' assumption, discharged against the engine's control by JL / JLC under IO-K. Registered `out_ready`; operand write ports tied off in S1C / JLC (not in REF, IDNC, XC, where they are free inputs).
+
+## 5. Rules
+
+One invariant set (the accepted one); no iteration is planned. A check that is NOT ESTABLISHED is reported with its failing properties and is not repeated in a modified form under this preregistration (a modification would be an amendment recorded before execution, as in docs/163). A TIMEOUT is never rerun. A structural check whose tool reports a problem is NOT ESTABLISHED. A counterexample from reset in a base case is a finding: stop that group.
+
+Order: CELLRST; structural checks at 4 x 4 (REF, IDNC, XC, GHOST); S1C and JLC at 4 x 4; structural checks at 8, 16, 64; S1C at 8, 16; JLC at 16; S1C at 64; JLC at 64.
+
+## 6. What the outcomes can and cannot support
+
+| owner's condition for closing the Stage 1 formal obligation | what would bear on it |
+|---|---|
+| abstraction refinement | REF (control closure of the concrete engine = that of the abstraction, per size), with CELLCTL for the cells' valid / first registers and GHOST for the restated properties |
+| applicability to the required configurations | S1C at the candidate parameters, at each size checked; a statement is made only for sizes at which the induction is ESTABLISHED |
+| relevant assumptions | listed in section 4; IO-K open |
+
+Whatever the outcomes: the result concerns the INTERFACE properties of `mx_stream` in isolation, under its environment assumptions; it is not numerical correctness of the baseline. **Whole-engine equivalence W = 48 / W = 56 remains a COMPOSED argument conditional on IO-K, the cell proofs' assumptions and the differential converter proof; this activity can complete its list of machine-checked premises, it cannot turn it into a single machine-checked theorem, and it is not claimed as established here.** Whether the completed list is accepted as establishing it is the owner's decision. Nothing concerns Architecture B or W = 64.

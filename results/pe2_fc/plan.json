@@ -1,0 +1,969 @@
+{
+ "stage": "pe2_fc",
+ "budget": {
+  "formal": 3600
+ },
+ "max_timeout": 900,
+ "candidate_engine_parameters": {
+  "NC": 2,
+  "NCB": 1,
+  "CARB": 1,
+  "NBW": 2,
+  "TW": 8
+ },
+ "sizes": {
+  "4x4k4": [
+   4,
+   4,
+   4
+  ],
+  "8x8k128": [
+   8,
+   8,
+   128
+  ],
+  "16x16k128": [
+   16,
+   16,
+   128
+  ],
+  "64x64k128": [
+   64,
+   64,
+   128
+  ]
+ },
+ "formal": [
+  {
+   "name": "cellrst_base",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [],
+   "params": {},
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 120,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   }
+  },
+  {
+   "name": "cellrst_ind",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [],
+   "params": {},
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 300,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   }
+  },
+  {
+   "name": "cellrst_cover",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [],
+   "params": {},
+   "mode": "cover",
+   "depth": 6,
+   "timeout": 120,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   }
+  },
+  {
+   "name": "cellrst_canary",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [
+    "S2_CANARY"
+   ],
+   "params": {},
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 120,
+   "expect": {
+    "asserts": 6,
+    "assumes": 2,
+    "covers": 3
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "b56rst_base",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [
+    "S2_B56"
+   ],
+   "params": {},
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 120,
+   "expect": {
+    "asserts": 2,
+    "assumes": 2,
+    "covers": 2
+   }
+  },
+  {
+   "name": "b56rst_ind",
+   "group": "CELLRST",
+   "top": "cell_eq_rst",
+   "sources": [
+    "formal/pe2_fc/cell_eq_rst.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "defines": [
+    "S2_B56"
+   ],
+   "params": {},
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 2,
+    "assumes": 2,
+    "covers": 2
+   }
+  },
+  {
+   "name": "s1c_base_4x4k4",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 10,
+   "timeout": 120,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_4x4k4",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 120,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_rst_4x4k4",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 120,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_cover_4x4k4",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "cover",
+   "depth": 14,
+   "timeout": 120,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_canary_4x4k4",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1",
+    "PD_CANARY"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 14,
+   "timeout": 120,
+   "expect": {
+    "asserts": 37,
+    "assumes": 3,
+    "covers": 3
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "jlc_base_4x4k4",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 8,
+   "timeout": 120,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jlc_ind_4x4k4",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 120,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jlc_ind_rst_4x4k4",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 120,
+   "expect": {
+    "asserts": 60,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "s1c_base_8x8k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 300,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_8x8k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 300,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_rst_8x8k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 300,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_base_16x16k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 4,
+   "timeout": 300,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_16x16k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_rst_16x16k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "jlc_base_16x16k128",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 4,
+   "timeout": 300,
+   "expect": {
+    "asserts": 804,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jlc_ind_16x16k128",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 804,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jlc_ind_rst_16x16k128",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 600,
+   "expect": {
+    "asserts": 804,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "s1c_base_64x64k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 3,
+   "timeout": 600,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_64x64k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "s1c_ind_rst_64x64k128",
+   "group": "S1C",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_S1",
+    "PD_RST_FREE"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   }
+  },
+  {
+   "name": "jlc_base_64x64k128",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "bmc",
+   "depth": 3,
+   "timeout": 600,
+   "expect": {
+    "asserts": 12420,
+    "assumes": 3,
+    "covers": 2
+   }
+  },
+  {
+   "name": "jlc_ind_64x64k128",
+   "group": "JLC",
+   "top": "fc_top",
+   "sources": [
+    "formal/pe2_fc/fc_top.sv",
+    "build/pe2_pd/src/mx_stream.v",
+    "formal/pe2_pd/stubs.sv"
+   ],
+   "defines": [
+    "PD_JL"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 8
+   },
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 12420,
+    "assumes": 3,
+    "covers": 2
+   }
+  }
+ ],
+ "structural": {
+  "ref_4x4k4": {
+   "kind": "ref",
+   "size": "4x4k4"
+  },
+  "idnc_4x4k4": {
+   "kind": "idnc",
+   "size": "4x4k4"
+  },
+  "xc_4x4k4": {
+   "kind": "xc",
+   "size": "4x4k4"
+  },
+  "ref_8x8k128": {
+   "kind": "ref",
+   "size": "8x8k128"
+  },
+  "idnc_8x8k128": {
+   "kind": "idnc",
+   "size": "8x8k128"
+  },
+  "xc_8x8k128": {
+   "kind": "xc",
+   "size": "8x8k128"
+  },
+  "ref_16x16k128": {
+   "kind": "ref",
+   "size": "16x16k128"
+  },
+  "idnc_16x16k128": {
+   "kind": "idnc",
+   "size": "16x16k128"
+  },
+  "xc_16x16k128": {
+   "kind": "xc",
+   "size": "16x16k128"
+  },
+  "ref_64x64k128": {
+   "kind": "ref",
+   "size": "64x64k128"
+  },
+  "idnc_64x64k128": {
+   "kind": "idnc",
+   "size": "64x64k128"
+  },
+  "xc_64x64k128": {
+   "kind": "xc",
+   "size": "64x64k128"
+  },
+  "ghost_4x4k4": {
+   "kind": "ghost",
+   "size": "4x4k4"
+  }
+ }
+}
