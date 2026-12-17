@@ -1,0 +1,16 @@
+{"line": "baseline", "id": "XG1__rv_i_layered_g8_m8__candidate__steady", "start": "2026-12-16T16:42:25", "wall_seconds": 44.1, "outcome": "identical", "cycles": 12526}
+{"line": "baseline", "id": "XG1__rv_ii_layered_g36_m4__candidate__steady", "start": "2026-12-16T16:43:09", "wall_seconds": 7.7, "outcome": "identical", "cycles": 20972}
+{"line": "baseline", "id": "XG1__rv_iii_layered_g72_m4__candidate__steady", "start": "2026-12-16T16:43:16", "wall_seconds": 11.8, "outcome": "identical", "cycles": 41600}
+{"line": "baseline", "id": "XG1__rv_iii_grouped_g84_m4__candidate__steady", "start": "2026-12-16T16:43:28", "wall_seconds": 12.7, "outcome": "identical", "cycles": 48094}
+{"line": "baseline", "id": "XG1__kx64_stream__candidate__steady", "start": "2026-12-16T16:43:41", "wall_seconds": 10.5, "outcome": "identical", "cycles": 19038}
+{"line": "baseline", "id": "XG1__kx64_result_heavy__candidate__steady", "start": "2026-12-16T16:43:51", "wall_seconds": 6.4, "outcome": "identical", "cycles": 9538}
+{"line": "baseline", "id": "XG1__h264_03_fresh__candidate__steady", "start": "2026-12-16T16:43:58", "wall_seconds": 3.9, "outcome": "identical", "cycles": 973}
+{"line": "baseline", "id": "XG1__h264_07_weight__candidate__steady", "start": "2026-12-16T16:44:02", "wall_seconds": 4.0, "outcome": "identical", "cycles": 2407}
+{"line": "baseline", "id": "XG4__kx64_stream__xlat32_fw2_cr2", "start": "2026-12-16T16:44:06", "wall_seconds": 44.4, "outcome": "identical", "cycles": 19069}
+{"line": "baseline", "id": "XG4__kx64_stream__xlat128_fw2_cr8", "start": "2026-12-16T16:44:50", "wall_seconds": 45.0, "outcome": "identical", "cycles": 19892}
+{"line": "baseline", "id": "XG4__kx64_stream__xlat512_fw2_cr2", "start": "2026-12-16T16:45:35", "wall_seconds": 13.7, "outcome": "identical", "cycles": 82927}
+{"line": "baseline", "id": "XG4__kx64_stream__xlat128_1rw", "start": "2026-12-16T16:45:49", "wall_seconds": 46.4, "outcome": "identical", "cycles": 21928}
+{"line": "baseline", "id": "e1r_r16_m16_fresh_physical_width_c", "start": "2026-12-16T16:46:35", "wall_seconds": 14.5, "outcome": "identical", "cycles": 875}
+{"line": "baseline", "id": "e1r_r16_m16_fresh_physical_width_DONO2", "start": "2026-12-16T16:46:50", "wall_seconds": 14.1, "outcome": "identical", "cycles": 902}
+{"line": "baseline", "id": "e1r_r16_m16_fresh_physical_width_DONO1", "start": "2026-12-16T16:47:04", "wall_seconds": 14.2, "outcome": "identical", "cycles": 1179}
+{"line": "baseline", "id": "e1r_r16_m16_fresh_physical_width_DONO2_INGNI2", "start": "2026-12-16T16:47:18", "wall_seconds": 14.3, "outcome": "identical", "cycles": 1177}

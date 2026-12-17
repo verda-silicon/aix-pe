@@ -106,3 +106,24 @@ QUALITATIVE implementation-complexity class; no area or timing claim.
 A failed baseline reproduction; a scale that cannot be built without RTL change (that branch stops, reported); 96 RTL runs or 512 DSE configurations
 reached; contingency recorded before use. No formal run, no synthesis run, no RTL or schema change, no change of `model/cycle/`, `model/analytical/`,
 of any PE-1.5 record, contract or default.
+
+## 10. Additions, each recorded before the runs it concerns
+
+**Addition 1 (after the baseline reproduction, before the development manifest).**
+- **Baseline reproduction: 16 of 16 runs IDENTICAL** to their records (`results/pe2/baseline.json`; 4 to 46 s per run), so the D and H matrices are
+  far inside the 24 machine-hour cap.
+- **Planning probes at 8 x 8** (no simulation): six of the eight existing 8 x 8 bases have tiles that WAIT FOR VECTOR OPERATIONS and cannot be
+  derived without the vector client, which the cycle model does not represent (its documented scope). Using them would test the model on behaviour it
+  declares outside its scope. **Decision, made here before any D or H run:** the reduced-scale instances of both matrices are NEW bases generated with
+  the snapshot's own generator (the imported aix-arch generator and the PE-1.3 architecture point, exactly as `tools/pe1_4c_wl.py` uses them) from tile
+  specifications written in `tools/pe2_blocks.py`: no vector client, the array size and the tile shapes scaled, development and holdout variants with
+  different seeds, shapes and counts. A probe showed that this generator and the pinned planner produce candidate plans at 8 x 8 and at **32 x 32**
+  (so D-d, the optional scale, can be attempted). At 16 x 16 the development instances are the existing `kx16_*` bases where the class exists; the
+  holdout instances are generated. At 64 x 64: development on stage f.2's bases; holdout on bases no candidate run has used (H2 families, the RV-held
+  set, the closure's `cx64` set). The vector-dependent 8 x 8 bases are NOT run: no cell of docs/103 is dropped by that.
+- **W-RESID below 64 x 64:** a revisit-type specification on an L1 whose depth is the SMALLEST of 1024, 512, 256, 128, 64, 32, 16 words per bank for
+  which the pinned planner makes a plan (a rule, applied by the manifest tool; the depth chosen is recorded per instance).
+- **The irregular / tail-tile coverage** is carried by the W-STREAM cell of D-a and of H-a (class tag W-IRREG in the manifests); D-b and H-b carry
+  regular W-STREAM instances.
+- **Every scale has its own memory organisation** (8 banks of R-byte words with this generator: 8, 16, 32 and 64 bytes): stated with every result.
+- **An instance the planner cannot plan** is recorded in the manifest as a blocker and is not replaced.
