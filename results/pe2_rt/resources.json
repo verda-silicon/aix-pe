@@ -1,0 +1,42 @@
+{
+ "model families": {
+  "limit": "1",
+  "used": "1 (Qwen3-8B)"
+ },
+ "layers": {
+  "limit": "4",
+  "used": "4 (0, 11, 23, 35)"
+ },
+ "input sequences": {
+  "limit": "8",
+  "used": "8"
+ },
+ "tokens per sequence": {
+  "limit": "512",
+  "used": "93 to 183 (the sequences written for docs/141 are shorter than the limit)"
+ },
+ "numerical configurations": {
+  "limit": "96",
+  "used": "96"
+ },
+ "dot-product samples": {
+  "limit": "250,000",
+  "used": "249,856"
+ },
+ "download": {
+  "limit": "25 GB",
+  "used": "16.40 GB (16,397,461,266 bytes, 15 files, no credentials)"
+ },
+ "peak evaluation storage": {
+  "limit": "60 GB",
+  "used": "16.53 GB under build/pe2_rt (model cache, capture, per-dot-product results)"
+ },
+ "GPU time": {
+  "limit": "4 GPU-hours",
+  "used": "14.4 s of forward passes on the local Metal device (model load 12.6 s); the 96 configurations run on the CPU: 528.0 s"
+ },
+ "paid or cloud compute": {
+  "limit": "none",
+  "used": "none"
+ }
+}

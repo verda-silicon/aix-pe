@@ -67,7 +67,8 @@ def test_stage_2_ran_inside_its_budget_with_every_record_kept():
 def test_real_tensor_phase_is_blocked_with_nothing_downloaded_and_the_handoff_changes_nothing():
     d = D("141_real_tensor_phase1_preregistration_and_blocker.md")
     assert "b968826d9c46dd6066d109eabc6255188de91218" in d and "Apache-2.0" in d and "No model file was downloaded" in d
-    i = json.load(open(R("results", "pe2_rt", "inputs.json"))); assert len(i["sequences"]) == 8 and sorted(os.listdir(R("results", "pe2_rt"))) == ["inputs.json"]
+    i = json.load(open(R("results", "pe2_rt", "inputs.json"))); assert len(i["sequences"]) == 8                  # the phase was blocked at that record; it ran later (docs/156, docs/157)
+    assert git("diff", "--stat", "5849034", "--", "docs/141_real_tensor_phase1_preregistration_and_blocker.md", "results/pe2_rt/inputs.json").strip() == ""
     assert 16 * 32 * 488 == 249856 <= 250000 and 16 * 6 == 96
     h = D("140_architecture_handoff_final.md")
     assert "NOT delivered into `aix-arch`" in h and "Architecture A remains normative" in h and "No normative contract text is amended in `aix-pe`" in h

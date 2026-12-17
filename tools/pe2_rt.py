@@ -240,6 +240,9 @@ def selftest():
 
 
 def capture():
+    # this machine's scipy has a shared object the present OS refuses to load; transformers imports scipy only for optional features that the forward pass does not use.
+    # The two optional packages are masked for this process (recorded in capture.json); nothing is changed in the installation.
+    sys.modules["scipy"] = None; sys.modules["sklearn"] = None
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     os.makedirs(BUILD, exist_ok=True); t0 = time.time(); inp = json.load(open(os.path.join(RES, "inputs.json")))
@@ -270,7 +273,7 @@ def capture():
         N, K = W.shape; rows = [(i * N) // NROWS for i in range(NROWS)]
         out[f"w_{L}_{op}"] = bits(W[rows, :]); out[f"v_{L}_{op}"] = np.concatenate(vecs[(L, op)], 0); meta.append(dict(layer=L, op=op, N=int(N), K=int(K), bias=m.bias is not None))
     p = os.path.join(BUILD, "capture.npz"); np.savez(p, **out)
-    rec = dict(model=MODEL, revision=REV, device=dev, torch=torch.__version__, dtype="bfloat16", seconds_load=round(t_load, 1), seconds_forward=round(t_fwd, 1), sequences=seqs, sites=meta, capture_sha256=sha(p), capture_bytes=os.path.getsize(p),
+    rec = dict(model=MODEL, revision=REV, device=dev, torch=torch.__version__, optional_packages_masked=["scipy", "sklearn"], dtype="bfloat16", seconds_load=round(t_load, 1), seconds_forward=round(t_fwd, 1), sequences=seqs, sites=meta, capture_sha256=sha(p), capture_bytes=os.path.getsize(p),
                time=time.strftime("%Y-%m-%dT%H:%M:%S"))
     json.dump(rec, open(os.path.join(RES, "capture.json"), "w"), indent=1); print(json.dumps({k: v for k, v in rec.items() if k not in ("sequences", "sites")}), [s["tokens"] for s in seqs])
 

@@ -1,0 +1,228 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "device": "mps",
+ "torch": "2.6.0",
+ "optional_packages_masked": [
+  "scipy",
+  "sklearn"
+ ],
+ "dtype": "bfloat16",
+ "seconds_load": 12.6,
+ "seconds_forward": 14.4,
+ "sequences": [
+  {
+   "id": 0,
+   "name": "prose_en",
+   "tokens": 99,
+   "positions": [
+    19,
+    39,
+    59,
+    79
+   ],
+   "text_sha256": "5cebc5ccb2b430e56d9572fabe6c2131588b08df1fe0063444b95da3df0c6d82"
+  },
+  {
+   "id": 1,
+   "name": "technical_en",
+   "tokens": 107,
+   "positions": [
+    21,
+    42,
+    64,
+    85
+   ],
+   "text_sha256": "35c75c24f4dfbcdd91948e9c0b71b504c9553b478986db9bc874f2a2633a423d"
+  },
+  {
+   "id": 2,
+   "name": "code_python",
+   "tokens": 108,
+   "positions": [
+    21,
+    43,
+    64,
+    86
+   ],
+   "text_sha256": "9dc055a0a4339e31defd273a1d55de4f83a231c7762796981fd4ceba73736dab"
+  },
+  {
+   "id": 3,
+   "name": "dialogue_en",
+   "tokens": 115,
+   "positions": [
+    23,
+    46,
+    69,
+    92
+   ],
+   "text_sha256": "41cccaea7e863cce6bdb8036fa731e0971f20cbc20455a27f08d9f9370e0752e"
+  },
+  {
+   "id": 4,
+   "name": "chinese",
+   "tokens": 93,
+   "positions": [
+    18,
+    37,
+    55,
+    74
+   ],
+   "text_sha256": "f3ac5235667e7cddeecb48f4dfc3588c636921b886c9751c00e280b67fab252a"
+  },
+  {
+   "id": 5,
+   "name": "numbers_table",
+   "tokens": 183,
+   "positions": [
+    36,
+    73,
+    109,
+    146
+   ],
+   "text_sha256": "f2105695d801affa71abff50b906718b341e87b99bb2ebc69cd080547abb6079"
+  },
+  {
+   "id": 6,
+   "name": "instructions_de",
+   "tokens": 131,
+   "positions": [
+    26,
+    52,
+    78,
+    104
+   ],
+   "text_sha256": "b3c44ae49550ff76475e1450e8d20b7e4b241efc5daba4b6815a25cd4487efa0"
+  },
+  {
+   "id": 7,
+   "name": "math_reasoning",
+   "tokens": 136,
+   "positions": [
+    27,
+    54,
+    81,
+    108
+   ],
+   "text_sha256": "35cf3560f94a9c123bc6a26fc9e19b0899fb1c1a8c483ecab88b37dace42a57c"
+  }
+ ],
+ "sites": [
+  {
+   "layer": 0,
+   "op": "q_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 0,
+   "op": "o_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 0,
+   "op": "up_proj",
+   "N": 12288,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 0,
+   "op": "down_proj",
+   "N": 4096,
+   "K": 12288,
+   "bias": false
+  },
+  {
+   "layer": 11,
+   "op": "q_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 11,
+   "op": "o_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 11,
+   "op": "up_proj",
+   "N": 12288,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 11,
+   "op": "down_proj",
+   "N": 4096,
+   "K": 12288,
+   "bias": false
+  },
+  {
+   "layer": 23,
+   "op": "q_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 23,
+   "op": "o_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 23,
+   "op": "up_proj",
+   "N": 12288,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 23,
+   "op": "down_proj",
+   "N": 4096,
+   "K": 12288,
+   "bias": false
+  },
+  {
+   "layer": 35,
+   "op": "q_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 35,
+   "op": "o_proj",
+   "N": 4096,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 35,
+   "op": "up_proj",
+   "N": 12288,
+   "K": 4096,
+   "bias": false
+  },
+  {
+   "layer": 35,
+   "op": "down_proj",
+   "N": 4096,
+   "K": 12288,
+   "bias": false
+  }
+ ],
+ "capture_sha256": "9959d4f2d40d403f38749e220012d40a5940a03fc0427ea1b1cc8fd1bcda0c0f",
+ "capture_bytes": 102244358,
+ "time": "2026-12-17T10:52:22"
+}

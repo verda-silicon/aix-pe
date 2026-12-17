@@ -1,0 +1,23 @@
+{
+ "sites": [
+  "L0_q_proj",
+  "L0_o_proj",
+  "L0_up_proj",
+  "L0_down_proj",
+  "L11_q_proj",
+  "L11_o_proj",
+  "L11_up_proj",
+  "L11_down_proj",
+  "L23_q_proj",
+  "L23_o_proj",
+  "L23_up_proj",
+  "L23_down_proj",
+  "L35_q_proj",
+  "L35_o_proj",
+  "L35_up_proj",
+  "L35_down_proj"
+ ],
+ "dot_products": 249856,
+ "configurations": 96,
+ "seconds": 528.0
+}
