@@ -67,3 +67,57 @@ Outcome of a configuration: AGREES (no difference of any kind); DISCREPANCY (a n
 ## 6. Limits stated in advance
 
 Agreement on these inputs is agreement on these inputs: 249,856 real dot products at K = 4,096 and 12,288, and sixteen directed families. It is not a proof of equivalence of the two programs. The reference's B is "experimental, not normative"; agreeing with it does not make B normative. No RTL is involved: this says nothing about any hardware. The shard-reduction rules of the reference (`reduce_shards`, a proposal of `aix-arch` docs/65) are outside the comparison: pe2-n1.0 has no counterpart.
+
+## 7. RESULTS (added after execution; sections 1 to 6 unchanged)
+
+**113 of 120 configuration executions used: 96 R1, 16 edge, 1 development; no failed execution, no contingency used.** Ledger `results/pe2_ae14/ledger.jsonl`. The R1 inputs were reproduced exactly: the capture file's sha256 and the sha256 of every site's stored results matched their records; the synthetic vectors were regenerated with R1's generator and reproduce R1's variant-6 results bit for bit. No sample was substituted. CPU only, 2,596 s wall clock with ten processes; no GPU, no download.
+
+### 7.1 R1 operands: complete agreement
+
+| variant | dot products | binary32 identical, reference 2.0 against pe2-n1.0 | BF16 identical | reference declares invalid |
+|---|---|---|---|---|
+| A (blocks of 128, W = 48 / S = 24, binary32 combination) | 249,856 | **249,856** | 249,856 | 0 |
+| B W = 56 / S = 24, exact references | 249,856 | **249,856** | 249,856 | 0 |
+| B W = 56 / S = 24, one bit of slack | 249,856 | **249,856** | 249,856 | 0 |
+| B W = 64 / S = 32, exact references | 249,856 | **249,856** | 249,856 | 0 |
+| B W = 64 / S = 32, one bit of slack | 249,856 | **249,856** | 249,856 | 0 |
+| synthetic control, B W = 56 / S = 24 | 249,856 | **249,856** | 249,856 | 0 |
+
+All 96 configurations AGREE. The reference's oracle equals R1's oracle for all 249,856 real dot products, in binary32 and in once-rounded BF16. **Consequence for R1: every number of docs/157 is also what `aix-arch` reference 2.0 computes on those operands**, for A, for both B widths, with exact references and with one bit of slack, in both output formats. (At K = 4,096 and 12,288 every product has more than one block, so the single-block difference of 7.2 does not arise.)
+
+### 7.2 Directed configurations
+
+| configuration | outcome | detail |
+|---|---|---|
+| E01 zeros; E02 exact cancellation; E06 special operands; E07 K partition; E09 dynamic range; E10 rounding ties; E11 maximum accumulation (to K = 32,768) | AGREES | 4,245 variant comparisons identical in binary32 and BF16; the three exact references agree on all 849 elements |
+| E08 B partition and order | AGREES | 288 elements: block-executed reference (non-uniform block lengths; forward, reverse and random order) = one-shot reference = pe2-n1.0, at both widths |
+| E12 slack range (0 to 9 binades, row and column different) | AGREES | 384 of 384 |
+| **E03 subnormal operands, E04 binary32 underflow** | **DISCREPANCY (numerical), one cause** | 45 results, ALL of them architecture A with a SINGLE block (K <= 128) whose exact value is negative and rounds to zero: **reference 2.0 returns -0 (`80000000`), pe2-n1.0 returns +0.** The reference returns a single block's converted result itself; pe2-n1.0 adds every block result to +0, and (+0) + (-0) = +0 in binary32. The exact value correctly rounded is -0, so the reference is the correctly rounded one. For two or more blocks both models start from +0 and agree (E04 at K = 129: no difference). All B variants agree on the same inputs. No other numerical difference exists anywhere in the campaign |
+| E05 binary32 overflow | AGREES on every valid input (212 of 212); 88 inputs are INVALID in the reference | the one-bit-slack variants at operands whose exact maximum exponent is 254: the reference at 255 is outside 1 to 254 and has no result; pe2-n1.0 computes one. This is the gap of E14, met here by construction of the case. (The ledger labels the configuration DISCREPANCY because the tool did not mark these records as semantic; there is no numerical difference in it) |
+| E13 INVALID: underestimate | SEMANTIC GAP, partly signalled | 24 of 24: the reference has NO result (`InvalidReference`); pe2-n1.0 returns a bit pattern, computed with saturated deficits as the existing datapath would, and SETS its underestimate flag in all 24 |
+| E14 INVALID: reference format | SEMANTIC GAP | 40 of 40: the reference has no result for a reference of 0, 255 or beyond; pe2-n1.0 has no format check and returns a bit pattern, no flag |
+| E15 INVALID: K extent | SEMANTIC GAP | K = 32,769 and blocks longer than 128: the reference has no result (`INVALID_K_EXTENT`); pe2-n1.0 has no K-extent check |
+| E16 one block; missing references | AGREES on values (45 of 45: B with one block's own maxima = A = pe2-n1.0); SEMANTIC GAP for the missing reference set | a multi-block product without references is `INVALID_REF_MISSING` in the reference; pe2-n1.0 has no notion of a missing reference set |
+
+### 7.3 Criteria
+
+| | result |
+|---|---|
+| C-1 binary32 identity on valid inputs | **HOLDS on all R1 operands (1,499,136 comparisons) and on E01, E02, E05 to E12, E16. FAILS on 45 directed results: architecture A, single block, negative underflow to zero (sign of zero)** |
+| C-2 BF16 identity | the same: holds everywhere except those 45 (the BF16 values are -0 against +0) |
+| C-3 exact references | HOLDS everywhere: the three oracles agree on every element, binary32 and BF16 |
+| C-4 K-block partition and reduction order | HOLDS (E07, E08), subject to the single-block case of C-1 |
+| C-5 rounding and signed zero | rounding: holds, ties included (E10). Signed zero: holds for B and for A with two or more blocks; FAILS for A with a single block (above) |
+| C-6 invalid-reference and arithmetic-safety semantics | **DOES NOT HOLD**, as expected in section 4: pe2-n1.0 is an arithmetic model without validity statuses. Underestimate: flagged but a value is returned. Reference format, K extent, missing references: not represented |
+
+### 7.4 Disposition of AE-14 as it stands
+
+**AE-14 is NOT closed.** What can be said exactly:
+
+- VALID products, B: pe2-n1.0 is bit-identical to reference 2.0 on everything compared, in binary32 and BF16, at both candidate widths, with and without slack, for every partition and order tried.
+- Architecture A: bit-identical for two or more K-blocks (all of R1); **differs for a single block whose result is a negative zero** (pe2-n1.0: +0; reference and exact value: -0). pe2-n1.0's `arch_a` is the deviating side. Nothing is changed in either model here.
+- INVALID statuses ("every invalid status" of AE-14): pe2-n1.0 does not implement them; it is not a model of the consumer's validity rules. This part of AE-14 cannot be met by pe2-n1.0 as it is.
+
+Open for the owner: (1) whether the R1 results may now be cited against reference 2.0 (the evidence of 7.1 says they are the same numbers on the R1 operands); (2) whether pe2-n1.0 should be corrected for the single-block sign of zero and extended with the validity statuses in a new model version (a model change, with its own agreement record), or retired in favour of importing the reference; (3) whether AE-14 is to be split into its numerical part and its validity part. No normative semantics was changed on either side; `aix-arch` was read only.
+
+Limits: agreement on these inputs, not a proof of equivalence of the two programs; software only; the shard-reduction rules of the reference were not compared.
