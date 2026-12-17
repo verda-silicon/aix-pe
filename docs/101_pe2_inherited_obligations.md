@@ -64,3 +64,17 @@ For each the previously proposed deadline (docs/95 section 9) is repeated as a p
 | **OB-8** | unchanged: NOT ESTABLISHED, mandatory integration entry gate. P3 adds no evidence for it (every one of the 68 new runs completed, which is not a proof). PE2-R-08 now has two further instances of the same kind of obligation: sequencer / DMA accounting (docs/109 section 5, property 6) and product / accumulator-row ownership (docs/108) |
 | **AC-70** | unchanged: PARTIALLY SATISFIED; the amendment is not applied. The PE-2 models do not use the lane bounds; the cycle model simulates bank arbitration |
 | **AC-76, AC-38 and AC-81, Docker, verification infrastructure** | unchanged. No synthesis and no formal run was made in P2 or P3; there is still NO CI RESULT; the P3 runner follows docs/94 items 4 to 6 by procedure (a read-only snapshot, manifests before runs, a stage ledger), which is not the infrastructure itself |
+
+## 6. Update at the P4 review (owner's decisions of docs/111 item 11; P4 was specification only). No obligation is waived, upgraded or closed
+
+| obligation | change since Gate B |
+|---|---|
+| **AC-73** | the owner APPROVED mapping the reduced-scale runs of P3 to its reduced-scale half. Disposition unchanged: **PARTIALLY SATISFIED** |
+| **AC-75** | alignment with AC-76 accepted by the owner ONLY IF the exact requirement analysis establishes that no functional-safety obligation is deferred. The analysis is docs/117 section 6: conclusion NONE DEFERRED, on the recorded condition that a registered boundary inside the memory interface, if ever proposed, is a design change with AC-75's quantification and the C5 / C6 / OB-3 consequences due before use. Awaiting the owner's confirmation; disposition unchanged: PARTIALLY SATISFIED |
+| **C1, C2, C3** | unchanged: open; before integrated RTL implementation. Issuer-side statements written as PROPOSED guarantees S-G1, S-G3, S-G4, S-G5 and invariant X-4 (docs/115 section 6, docs/112 section 10): not proofs, no change of status |
+| **OB-2, OB-3** | unchanged: mandatory safety review gates. No evidence added |
+| **OB-8** | unchanged: NOT ESTABLISHED; mandatory integration entry gate; carried in the specification as X-9 / Q-5 and not assumed |
+| **AC-70** | unchanged: PARTIALLY SATISFIED; amendment not applied |
+| **AC-76** | unchanged; the engine refinements name two further paths it concerns (docs/112 risks R-2, R-3) |
+| **AC-57, AC-79, AC-80, C5, C6, C7, the top-level check; AC-38 / AC-81, Docker, verification infrastructure** | unchanged |
+| **new, created by P4 (all open, all PROPOSED)** | engine obligations ENG-V1 to ENG-V9 and the compatibility requirement ENG-C1 (docs/114); issuer guarantees S-G1 to S-G9 (docs/115); cross-component invariants X-1 to X-10 and Q-4 (docs/112); the architecture-level numerical decision (docs/116); upstream metadata producers (AD-6) |

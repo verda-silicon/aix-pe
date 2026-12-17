@@ -76,6 +76,9 @@ to the external-service contract PE2-IF-EXT, and it restates the cliff PE-1.5 re
 
 ## 5. Required changes to existing engine RTL (none made; none authorized)
 
+> ERRATA (added at the P4 review; docs/113 section 8): S is a literal in `mx_cell`'s datapath, not a free parameter; the proposal is now to keep S = 24
+> and widen the accumulator (W 48 to 56), which changes every cell's accumulator width. The 4,600-cycle figure excludes all metadata costs.
+
 For the recommended contract (M-RES with R-COMMON), by reading `rtl/matrix/mx_stream.v`: (1) job control: a CONTINUE attribute so that a non-final
 block does not drain and its accumulator rows stay owned until the product's last block; (2) the block-exponent reference registers take the product's
 references instead of recomputing them per job; (3) the fraction-bit parameter S chosen for the largest product (a parameter today). No change of

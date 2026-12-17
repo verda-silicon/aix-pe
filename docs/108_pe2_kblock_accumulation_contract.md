@@ -36,6 +36,9 @@ drained. A job's rows are drained at its end. The maxima are computed while the 
 
 ## 4. The numerical contract (PROPOSED)
 
+> ERRATA (added at the P4 review): superseded in part by docs/113: S stays 24 and W is widened; "bit-identical to one job" holds for EXACT references;
+> a pre-pass for the references is not an equal option (it doubles operand traffic for long products). The contract is CONDITIONAL on docs/116.
+
 A PRODUCT is one output tile c = A x B with inner dimension K, executed as G K-blocks b = 1..G over consecutive, disjoint k-ranges that together cover
 0..K-1. The partition into K-blocks is fixed by the command (upstream already makes the tiling part of the contract).
 
