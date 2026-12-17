@@ -63,7 +63,9 @@ def contingency_plan():
     (a weaker claim), not reruns: the TIMEOUT of f1_bmc stands and that check is never run again."""
     base = dict(FV, params={}, provenance=PROV, timeout=TIMEOUT)
     return [dict(base, name="cf1_bmc_d12", defines=[], mode="bmc", depth=12, expect=dict(asserts=16, assumes=3, covers=5)),
-            dict(base, name="cf2_reset_bmc_d10", defines=["S1_RST_FREE"], mode="bmc", depth=10, expect=dict(asserts=16, assumes=3, covers=6))]
+            dict(base, name="cf2_reset_bmc_d10", defines=["S1_RST_FREE"], mode="bmc", depth=10, expect=dict(asserts=16, assumes=3, covers=6)),
+            dict(base, name="cf3_cover_d12", defines=[], mode="cover", depth=12, expect=dict(asserts=16, assumes=3, covers=5)),
+            dict(base, name="cf4_reset_cover_d10", defines=["S1_RST_FREE"], mode="cover", depth=10, expect=dict(asserts=16, assumes=3, covers=6))]
 
 
 def child(payload):

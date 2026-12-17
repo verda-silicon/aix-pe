@@ -76,12 +76,12 @@ class Ledger:
 
     def used(self, kind):
         """results at their cost; a planned run without a result (INCOMPLETE) at its full reserve"""
-        L = self.lines(); res = {e["id"]: e for e in L if e["event"] == "result"}
-        return sum((res[e["id"]]["cost"] if e["id"] in res else e["reserve"]) for e in L if e["event"] == "planned" and e["kind"] == kind)
+        L = self.lines(); res = {(e["id"], e["key"]): e for e in L if e["event"] == "result"}             # a result belongs to the planned line with its id AND key
+        return sum((res[(e["id"], e["key"])]["cost"] if (e["id"], e["key"]) in res else e["reserve"]) for e in L if e["event"] == "planned" and e["kind"] == kind)
 
     def incomplete(self):
-        L = self.lines(); done = {e["id"] for e in L if e["event"] == "result"}
-        return [e for e in L if e["event"] == "planned" and e["id"] not in done]
+        L = self.lines(); done = {(e["id"], e["key"]) for e in L if e["event"] == "result"}
+        return [e for e in L if e["event"] == "planned" and (e["id"], e["key"]) not in done]
 
     def plan(self, kind, key, reserve, info):
         L = self.lines()
@@ -89,8 +89,13 @@ class Ledger:
             raise InfraError(f"{key}: a timed-out run is never run again")
         if self.used(kind) + reserve > self.budgets[kind]:
             raise InfraError(f"budget {kind}: used {self.used(kind)} + reserve {reserve} > {self.budgets[kind]}: STOP before exceeding")
-        e = dict(event="planned", id=len(L), kind=kind, key=key, reserve=reserve, time=time.strftime("%Y-%m-%dT%H:%M:%S"), **info)
-        open(self.path, "a").write(json.dumps(e, sort_keys=True) + "\n")
+        import fcntl
+        with open(self.path, "a+") as f:                    # two runners may write one ledger: the identifier is taken under a file lock
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0); n = sum(1 for _ in f)
+            e = dict(event="planned", id=n, kind=kind, key=key, reserve=reserve, time=time.strftime("%Y-%m-%dT%H:%M:%S"), **info)
+            f.write(json.dumps(e, sort_keys=True) + "\n"); f.flush()
+            fcntl.flock(f, fcntl.LOCK_UN)
         return e["id"]
 
     def result(self, id, key, outcome, cost, data):
@@ -142,10 +147,12 @@ def smtbmc(model, mode, depth, timeout):
     except subprocess.TimeoutExpired:
         return "TIMEOUT", round(time.time() - t0, 1), dict(command=" ".join(cmd))
     out = r.stdout; sec = round(time.time() - t0, 1)
+    open(os.path.join(os.path.dirname(model), f"smtbmc_{mode}.log"), "w").write(out)            # the solver's own output is kept beside the model
+    steps = {n: int(st_) for st_, n in re.findall(r"Reached cover statement in step (\d+) at \S+: (\S+)", out)}
     reached = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: (\S+)", out))); unreached = sorted(set(re.findall(r"Unreached cover statement at \S+: (\S+)", out)))
     failed = sorted(set(re.findall(r"Assert failed in \S+: (\S+)", out)))
     st = "PASS" if "Status: passed" in out or "Status: PASSED" in out else "FAIL" if "Status: failed" in out or "Status: FAILED" in out else "ERROR"
-    return st, sec, dict(command=" ".join(cmd), covers_reached=reached, covers_unreached=unreached, asserts_failed=failed, tail=out[-400:] if st == "ERROR" else "")
+    return st, sec, dict(command=" ".join(cmd), covers_reached=reached, covers_unreached=unreached, asserts_failed=failed, cover_steps=steps, tail=out[-400:] if st == "ERROR" else "")
 
 
 def formal_check(ledger, spec, kind="formal"):

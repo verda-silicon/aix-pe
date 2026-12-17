@@ -120,3 +120,11 @@ covers in 116.5 s, `f3_canary` found the canary in 38.1 s, `f5_reset_cover` reac
 Why these depths: a bound must at least contain a completed job to be worth stating; whether 12 and 10 cycles do is checked from the cover results
 (the step at which each cover is reached is in the solver output and will be reported). Budget: at most 7,200 s more; with every remaining
 preregistered check at its limit the total stays below 28,800 s. If a contingency check also times out, that is the result. No further depth will be tried.
+
+## Addition 2 (recorded BEFORE execution; still before any contingency check has run)
+
+Addition 1 said the step at which each cover is reached "will be reported". The infrastructure did not keep the solver's output for `f2_cover` and
+`f5_reset_cover` (a gap of the infrastructure, now closed: the solver log is stored beside the model and the cover steps go into the ledger). Those
+two checks are NOT run again. Instead two cover checks AT THE CONTINGENCY DEPTHS are added, which show directly which behaviours the shallower bounds
+contain: `cf3_cover_d12` (cover, 12 cycles) and `cf4_reset_cover_d10` (cover, 10 cycles, reset free; only if `cf2` is run). A cover that is NOT
+reached at the shallower depth is reported as such: it limits what the corresponding bounded check says, it is not a failure of the engine.

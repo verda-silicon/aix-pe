@@ -1,5 +1,5 @@
 {
- "what": "stage 1: CONTINGENCY formal checks, recorded before execution (docs/132 addition 1)",
+ "what": "stage 1: CONTINGENCY formal checks, recorded before execution (docs/132 additions 1 and 2)",
  "checks": [
   {
    "top": "mxs_fv",
@@ -36,6 +36,48 @@
     "S1_RST_FREE"
    ],
    "mode": "bmc",
+   "depth": 10,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 6
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "cf3_cover_d12",
+   "defines": [],
+   "mode": "cover",
+   "depth": 12,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 5
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "cf4_reset_cover_d10",
+   "defines": [
+    "S1_RST_FREE"
+   ],
+   "mode": "cover",
    "depth": 10,
    "expect": {
     "asserts": 16,
