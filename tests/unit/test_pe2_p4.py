@@ -10,7 +10,8 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 
 def test_p4_ran_nothing_and_changed_no_design_or_record():
     assert not os.path.exists(R("rtl", "pe2"))
-    assert git("diff", "--stat", "c2b9d05", "--", "rtl", "model", "sim", "formal", "synth", "config", "results", "spec").strip() == ""      # no experiment, no model change since Gate B
+    # nothing that existed at Gate B is modified or deleted (P4.1 ADDS its own model files and results, separately versioned)
+    assert git("diff", "--stat", "--diff-filter=MD", "c2b9d05", "--", "rtl", "model", "sim", "formal", "synth", "config", "results", "spec").strip() == ""
     assert git("diff", "--stat", "pe1_5-conditional-closure", "--", "rtl").strip() == ""                                              # the engine and PE-1.5 RTL are the pin's
     assert git("rev-parse", "--short", "pe1_5-conditional-closure^{commit}").strip() == "be36f63"
 

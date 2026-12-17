@@ -1,0 +1,65 @@
+{
+ "lp4096": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/p41__lp4096.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/p41_lp4096__flat_8x1024_pe2.json",
+  "sha": "d64fd719d98a0dd7",
+  "tiles": 32,
+  "layout": {
+   "0": [
+    32
+   ]
+  },
+  "planned": true,
+  "errors": null,
+  "seconds": 1.3
+ },
+ "M1_S_R2LF": {
+  "workload": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/workloads_pe2/p41__M1_S_R2LF.json",
+  "flat": "/Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pin_pe1_5/build/pe1_5/flat_pe2/p41_M1_S_R2LF__flat_8x1024_pe2.json",
+  "sha": "346956756b85c493",
+  "tiles": 96,
+  "layout": {
+   "0": [
+    32,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "1": [
+    32,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "planned": true,
+  "errors": null,
+  "seconds": 1.7
+ }
+}

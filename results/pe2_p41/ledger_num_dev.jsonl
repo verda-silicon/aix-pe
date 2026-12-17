@@ -1,0 +1,4 @@
+{"config": {"block": "dev", "dist": "gauss", "K": 1024, "arch": "A", "part": "u128", "ref": "block", "W": 48, "S": 24}, "seed": 77, "seconds": 0.17, "ulp_max": 23480.0}
+{"config": {"block": "dev", "dist": "gauss", "K": 1024, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 77, "seconds": 0.12, "ulp_max": 0.5}
+{"config": {"block": "dev", "dist": "quiet44", "K": 4096, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 77, "seconds": 0.12, "ulp_max": 16711663.68359375}
+{"config": {"block": "dev", "dist": "zero", "K": 29568, "arch": "B", "part": "u128", "ref": "exact", "W": 56, "S": 24}, "seed": 77, "seconds": 0.31, "ulp_max": 0.0}
