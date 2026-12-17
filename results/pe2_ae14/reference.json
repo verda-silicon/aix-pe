@@ -1,0 +1,18 @@
+{
+ "repository": "aix-arch",
+ "commit": "7c0ae46a54de9aa15359826a5c056bc6af00823c",
+ "files": {
+  "model/aixv2/numerics_ref.py": {
+   "blob": "05ce671f3cb435f461378dc0507c4878572a723f",
+   "sha256": "09d74493bd40bba3e39746f2d703002615cff8a2a6b251a0115bcac87aa2a6bb",
+   "bytes": 18986
+  },
+  "model/aixv2/numerics.py": {
+   "blob": "7ff8814427069842b9a0ddb16ce951940ee8a156",
+   "sha256": "9a9390696bdacd6751e86cdb194d4b435dd4669c9e56345658e1b71d380799d8",
+   "bytes": 14534
+  }
+ },
+ "how": "git show (read only)",
+ "package": "aixv2_ref"
+}
