@@ -1,0 +1,44 @@
+{
+ "command": "vinfra.formal_check miter_canary",
+ "config": {
+  "defines": [
+   "S2_CANARY"
+  ],
+  "depth": 12,
+  "expect": {
+   "asserts": 10,
+   "assumes": 3,
+   "covers": 4
+  },
+  "mode": "bmc",
+  "params": {},
+  "timeout": 600,
+  "top": "mxs_eq",
+  "want": "FAIL"
+ },
+ "key": "9e5132278bd80555",
+ "name": "formal__miter_canary",
+ "repository": {
+  "dirty": [],
+  "revision": "35ded4aac7bf56b0d656a25892de72d61f406722"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "formal/pe2_s2/mxs_eq.sv": "3b9d426523fe7bb7ca209baa88c4988f18399fef73f47f63cdef56c9fd28c7cc"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

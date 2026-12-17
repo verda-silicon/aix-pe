@@ -1,0 +1,39 @@
+{
+ "command": "vinfra.formal_check conv_equiv",
+ "config": {
+  "defines": [],
+  "depth": 1,
+  "expect": {
+   "asserts": 1,
+   "assumes": 0,
+   "covers": 4
+  },
+  "mode": "bmc",
+  "params": {},
+  "timeout": 1200,
+  "top": "conv_eq"
+ },
+ "key": "1f30daf1f5cfc181",
+ "name": "formal__conv_equiv",
+ "repository": {
+  "dirty": [],
+  "revision": "7f70fe875514bbef94ddd2f2dfb252673cfbb218"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "formal/pe2_s2/conv_eq.sv": "d25ef23da5126241ce3a1d895296956c383555b0a5a408ad3884192dfb0429db"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

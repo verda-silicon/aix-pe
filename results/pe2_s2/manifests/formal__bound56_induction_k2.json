@@ -1,0 +1,41 @@
+{
+ "command": "vinfra.formal_check bound56_induction_k2",
+ "config": {
+  "defines": [
+   "S2_B56"
+  ],
+  "depth": 2,
+  "expect": {
+   "asserts": 2,
+   "assumes": 2,
+   "covers": 2
+  },
+  "mode": "induction",
+  "params": {},
+  "timeout": 600,
+  "top": "cell_eq"
+ },
+ "key": "004cf3f2e69529d2",
+ "name": "formal__bound56_induction_k2",
+ "repository": {
+  "dirty": [],
+  "revision": "c38022fd19f80ef7bde79d49f3893669e65c2c7e"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "formal/pe2_s2/cell_eq.sv": "e5819a0c44066f7087853a23407c6430e7ecb82e3c6315aff87261cf926a7c35"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

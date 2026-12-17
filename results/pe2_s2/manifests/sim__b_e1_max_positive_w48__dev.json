@@ -1,0 +1,72 @@
+{
+ "command": "python3 tools/pe2_s2.py sim b_e1_max_positive_w48",
+ "config": {
+  "F": 4,
+  "S": 24,
+  "W": 48,
+  "configuration": "full_streaming",
+  "edge": "e1_max_positive",
+  "run": {
+   "C": 8,
+   "KMAX": 128,
+   "R": 8,
+   "id": "e1_max_positive_w48",
+   "opts": {},
+   "seed": 1
+  },
+  "w56_derivation": null,
+  "workload": {
+   "seed": 71,
+   "segs": [
+    {
+     "full": 1,
+     "parts": {
+      "0": [
+       {
+        "count": 3,
+        "k": 128,
+        "m": 8,
+        "n": 8,
+        "res": "fresh"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "key": "5a8205b176cefc8b",
+ "name": "sim__b_e1_max_positive_w48__dev",
+ "repository": {
+  "dirty": [
+   "?? docs/147_storage_audit_and_cleanup_proposal.md",
+   "?? results/pe2_s2/ledger.jsonl",
+   "?? results/pe2_s2/manifests/",
+   "?? results/pe2_s2/paths.json"
+  ],
+  "revision": "35ded4aac7bf56b0d656a25892de72d61f406722"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/legacy/model/aixv2/numerics.py": "a7db98ded1bb7e8d9581d5a57604afd60c0caa1d6c7aa1b2b68dce0d3ecdb7d8",
+  "build/pin_pe1_5/legacy/tb/mx/tb_mxs.sv": "22ac2766a165c4ebee59c6124747ee9fb0556c75d921a19471868cf19fe35e01",
+  "build/pin_pe1_5/legacy/tb/p51.py": "b66b140c545e94052ec1b1fa8693172e6c2d0a3489b2cd32fa1313b71f278148",
+  "build/pin_pe1_5/rtl/epilogue/drain_fwd.v": "dac6668eff339c7c1aa61c06cf5bf39d46d374f3b715e780fc4fd92763f9478f",
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_feed.v": "0a7ae588ad4f796f4fe2d2105b0b0e93e333c649c40a5e3bdb20b3c1178c9762",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

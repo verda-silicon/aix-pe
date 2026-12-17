@@ -1,0 +1,36 @@
+{
+ "command": "python3 tools/pe2_s2.py synth cell_w56",
+ "config": {
+  "flow": "read_verilog -sv; hierarchy -top; proc; flatten; synth -top; abc -g NAND; opt_clean; ltp -noff; stat",
+  "params": {
+   "W": 56
+  },
+  "rss_limit_gb": 20,
+  "timeout": 7200,
+  "top": "mx_cell"
+ },
+ "key": "8f39302c3f16a9ca",
+ "name": "synth__cell_w56",
+ "repository": {
+  "dirty": [],
+  "revision": "242192df7e3ca6bb5c1bf437c02b79c283a42f97"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "synth/aix_arch_synth.py": "cc287d9c1a2334f9357851875958c15cb73b8c74876eaa2c6432fc85c92c578d",
+  "synth/run.py": "bbdb51656e00b1e4ee4b5981ff840f464650775b8b35fd3313b8ac3211a8f632"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

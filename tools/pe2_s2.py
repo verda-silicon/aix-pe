@@ -234,6 +234,8 @@ def synth_plan():
               dict(name=f"eng64_w{w}", top="mx_stream", sources=["mx_stream.v", "mx_cell.v", "win2f32.v"], params=dict(eng(64), W=w), scale="64 x 64, KMAX 128", json=False, group="matched"),
               dict(name=f"conv_w{w}", top="win2f32", sources=["win2f32.v"], params=dict(W=w), scale="one converter", json=True, group="diagnostic"),
               dict(name=f"eng64k16_w{w}", top="mx_stream", sources=["mx_stream.v", "mx_cell.v", "win2f32.v"], params=dict(eng(64, 16), W=w), scale="64 x 64, KMAX 16", json=False, group="contingency")]
+    # amendment A-3 (docs/145 section 6): contingency (b) of docs/139 section 4, ONE repetition of the 64 x 64 W = 48 run that ended in a tool failure; identical job, new name, the failed record stays
+    J += [dict(name="eng64_w48_rep", top="mx_stream", sources=["mx_stream.v", "mx_cell.v", "win2f32.v"], params=dict(eng(64), W=48), scale="64 x 64, KMAX 128", json=False, group="contingency-b")]
     return sorted(J, key=lambda j: ("cell", "conv", "eng8_", "eng16", "eng64_", "eng64k").index(next(p for p in ("cell", "conv", "eng8_", "eng16", "eng64_", "eng64k") if j["name"].startswith(p))))
 
 
@@ -271,7 +273,7 @@ def synth_one(job, srcroot=None, work=None):
     if why[0]:
         return dict(outcome="INCOMPLETE", reason=why[0], seconds=sec, peak_rss_gb=round(peak[0], 2), last_pass=last_pass[:120])
     if pr.returncode:
-        return dict(outcome="ERROR", reason=([l for l in out.splitlines() if "ERROR" in l] or ["yosys failed"])[-1][:300], seconds=sec, peak_rss_gb=round(peak[0], 2), last_pass=last_pass[:120])
+        return dict(outcome="ERROR", returncode=pr.returncode, reason=([l for l in out.splitlines() if "ERROR" in l] or ["yosys failed"])[-1][:300], seconds=sec, peak_rss_gb=round(peak[0], 2), last_pass=last_pass[:120])
     tail = out[out.rfind("Printing statistics"):]
     cells = {m.group(2): int(m.group(1)) for m in re.finditer(r"^\s+(\d+)\s+(\$_\w+_)\s*$", tail, re.M)}
     ff = sum(v for k, v in cells.items() if "DFF" in k); comb = {k: v for k, v in cells.items() if "DFF" not in k}
@@ -299,11 +301,14 @@ def synth(names):
 # ------------------------------------------------------------------ gate-level path classes (post-processing of a saved netlist)
 def paths_of(js):
     """Longest paths, in combinational cells (the unit of `ltp`), between classes of start and end points of the mapped netlist."""
-    mod = next(iter(json.load(open(js))["modules"].values())); name = {}
-    for n, w in mod["netnames"].items():
+    mod = next(iter(json.load(open(js))["modules"].values())); alias = {}
+    for n, w in mod["netnames"].items():                     # a net of the flattened design has several names (the cell's `acc`, the engine's `acc_w`): classify by ALL of them
         for i, b in enumerate(w["bits"]):
-            if isinstance(b, int) and (b not in name or (name[b][0].startswith("$") and not n.startswith("$"))):
-                name[b] = (n, i)
+            if isinstance(b, int):
+                alias.setdefault(b, []).append((n, i))
+    ACC = re.compile(r"(^|\.)acc$"); OPD = re.compile(r"(^|\.)(a_q|b_q|v_q|first_q)$|bufA|bufB")
+    pref = lambda L: min(L, key=lambda x: (x[0].startswith("$"), not ACC.search(x[0]), not OPD.search(x[0]), len(x[0]), x[0]))
+    name = {b: pref(L) for b, L in alias.items()}
     drv = {}; ffq = {}; ffd = []; indeg_src = set()
     for p, d in mod["ports"].items():
         if d["direction"] == "input":
@@ -313,9 +318,11 @@ def paths_of(js):
         if "DFF" in t:
             q = c["connections"]["Q"][0]; ffq[q] = True; ffd.append((q, [b for k, v in c["connections"].items() if k not in ("Q", "C") for b in v if isinstance(b, int)]))
         else:
+            if not any(d == "output" for d in c["port_directions"].values()):          # $scopeinfo: names of the flattened hierarchy, no logic
+                continue
             o = [k for k, d in c["port_directions"].items() if d == "output"][0]
             drv[c["connections"][o][0]] = [b for k, v in c["connections"].items() if k != o for b in v if isinstance(b, int)]
-    cls = lambda b: "acc" if re.search(r"(^|\.)acc$", name.get(b, ("?",))[0]) else "operand" if re.search(r"(^|\.)(a_q|b_q|v_q|first_q)$|bufA|bufB", name.get(b, ("?",))[0]) else "other"
+    cls = lambda b: "acc" if any(ACC.search(n) for n, _ in alias.get(b, [])) else "operand" if any(OPD.search(n) for n, _ in alias.get(b, [])) else "other"
     starts = {b: cls(b) for b in ffq}; starts.update({b: "input" for b in indeg_src})
     order = []; state = {}
     for root in list(drv):                                   # iterative topological order of the combinational cells

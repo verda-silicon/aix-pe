@@ -1,0 +1,47 @@
+{
+ "command": "vinfra.formal_check cell_canary",
+ "config": {
+  "defines": [
+   "S2_CANARY"
+  ],
+  "depth": 6,
+  "expect": {
+   "asserts": 6,
+   "assumes": 2,
+   "covers": 3
+  },
+  "mode": "bmc",
+  "params": {},
+  "post_prep": [
+   "flatten",
+   "opt_merge",
+   "opt_clean"
+  ],
+  "timeout": 300,
+  "top": "cell_eq",
+  "want": "FAIL"
+ },
+ "key": "8638d3ad878bb753",
+ "name": "formal__cell_canary",
+ "repository": {
+  "dirty": [],
+  "revision": "7f70fe875514bbef94ddd2f2dfb252673cfbb218"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "formal/pe2_s2/cell_eq.sv": "e5819a0c44066f7087853a23407c6430e7ecb82e3c6315aff87261cf926a7c35"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
