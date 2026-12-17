@@ -1,0 +1,57 @@
+{
+ "command": "python3 tools/pe2_s2.py cone",
+ "config": {
+  "C": 4,
+  "KMAX": 4,
+  "R": 4,
+  "control_outputs": [
+   "ready",
+   "busy",
+   "done",
+   "mode",
+   "out_valid",
+   "out_row",
+   "out_last",
+   "out_tag",
+   "out1_row",
+   "out1_last",
+   "out1_tag",
+   "a_use",
+   "b_use"
+  ],
+  "widths": [
+   48,
+   56
+  ]
+ },
+ "key": "a856a945ee9688ad",
+ "name": "formal__control_cone",
+ "repository": {
+  "dirty": [
+   "M results/pe2_s2/ledger.jsonl",
+   "?? docs/146_pe2_stage2_results.md",
+   "?? docs/147_storage_audit_and_cleanup_proposal.md",
+   "?? docs/fragments/146_simulation.md",
+   "?? results/pe2_s2/manifests/synth__eng64_w48_rep.json"
+  ],
+  "revision": "0064976d4579f12f42b6f896fbd7995f545fdf47"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b"
+ },
+ "stage": "pe2_s2",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

@@ -219,6 +219,37 @@ def cone():
     print("control_cone", "ESTABLISHED" if ok else "NOT ESTABLISHED", {w: (len(o["public_wires"]), sum(o["cell_types"].values()), o["data_signals_in_cone"][:4]) for w, o in out.items()})
 
 
+
+def cone_post():
+    """POST-PROCESSING of the files saved by cone() (no run, no ledger line; the recorded outcome of `control_cone` is not changed). cone() has two defects: it drops every wire as non-public because the
+    flattened module's own name contains `$`, and its data selection (`@cone w:*a* w:*b* ... %u %i`) unites only the last two patterns before intersecting, so the list it stored is not the intersection.
+    Here the saved wire list of the cone is read again with the module prefix removed, and the data names are matched on it directly."""
+    work = os.path.join(BUILD, "cone"); out = {}
+    for w in (48, 56):
+        f = os.path.join(work, f"wires_{w}.txt"); names = [l.strip().split("mx_stream/", 1)[-1] for l in open(f) if l.strip()]; pub = sorted(n for n in names if not n.startswith("$"))
+        out[str(w)] = dict(wires_file_sha256=V.sha(f), wires=len(names), public_wires=pub, data_named_public_wires=[n for n in pub if any(d in n for d in DATA)],
+                           cell_stat_sha256=V.sha(os.path.join(work, f"cells_{w}.txt")), script_sha256=V.sha(os.path.join(work, f"run_{w}.ys")))
+    out["same_public_wires"] = out["48"]["public_wires"] == out["56"]["public_wires"]; out["data_patterns"] = DATA; out["control_outputs"] = CTRL
+    out["note"] = "post-processing of build/pe2_s2/cone/wires_{48,56}.txt as written by the recorded run (ledger name control_cone); not a preregistered check"
+    json.dump(out, open(os.path.join(ROOT, "results", STAGE, "cone_post.json"), "w"), indent=1, sort_keys=True)
+    print({w: (len(out[w]["public_wires"]), out[w]["data_named_public_wires"]) for w in ("48", "56")}, "same:", out["same_public_wires"])
+
+
+def eng64_stat():
+    """POST-PROCESSING (no run): the final `stat` block of the 64 x 64 logs, verbatim. At this size Yosys prints large counts in scientific notation, which synth_one() does not parse (docs/145 section 6)."""
+    out = {}
+    for n in ("eng64_w48", "eng64_w56", "eng64_w48_rep"):
+        log = os.path.join(BUILD, "synth", n, "yosys.log")
+        if not os.path.exists(log):
+            continue
+        t = open(log, errors="replace").read(); i = t.rfind("Printing statistics")
+        if i < 0 or "End of script" not in t:
+            out[n] = dict(log_sha256=V.sha(log), complete=False); continue
+        tail = t[i:]; g = lambda pat: (re.search(pat, tail, re.M) or [None, None])[1]
+        out[n] = dict(log_sha256=V.sha(log), complete=True, cells_printed=g(r"^\s+(\S+) cells$"), nand_printed=g(r"^\s+(\S+)\s+\$_NAND_\s*$"), not_printed=g(r"^\s+(\S+)\s+\$_NOT_\s*$"),
+                      ff=sum(int(x) for x in re.findall(r"^\s+(\d+)\s+\$_DFF\w*_\s*$", tail, re.M)), stat_lines=[l.rstrip() for l in tail.splitlines() if re.match(r"^\s+\S+\s+(cells|\$_\w+_|wires|wire bits)\s*$", l)])
+    json.dump(out, open(os.path.join(ROOT, "results", STAGE, "eng64_stat.json"), "w"), indent=1, sort_keys=True); print(json.dumps(out)[:900])
+
 # ------------------------------------------------------------------ synthesis
 def eng(r, k=128):
     lg = lambda x: x.bit_length() - 1
@@ -402,6 +433,10 @@ if __name__ == "__main__":
         formal(a[1:])
     elif a[0] == "dev-formal":
         formal([a[1]], dev=(int(a[2]), int(a[3])))
+    elif a[0] == "eng64-stat":
+        eng64_stat()
+    elif a[0] == "cone-post":
+        cone_post()
     elif a[0] == "cone":
         cone()
     elif a[0] == "synth":

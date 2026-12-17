@@ -62,14 +62,24 @@ def build():
     A(frag("formal"))
     # ---- synthesis
     A("## 3. Synthesis (generic flow; structural evidence only)\n")
+    E64 = json.load(open(os.path.join(RES, "eng64_stat.json"))) if os.path.exists(os.path.join(RES, "eng64_stat.json")) else {}
+    approx = lambda n: float(E64[n]["nand_printed"]) + float(E64[n]["not_printed"])
+    big = lambda n, v: f"about {approx(n):.3g} (NAND `{E64[n]['nand_printed']}` as printed + {E64[n]['not_printed']} inverters)" if n in E64 and E64[n].get("complete") else v
     sy = {p["name"]: (p, r) for p, r in by("synth")}; PT = json.load(open(os.path.join(RES, "paths.json"))) if os.path.exists(os.path.join(RES, "paths.json")) else {}
     A(table(["run", "scale", "outcome", "flip-flops", "combinational cells", "NAND2-equivalents (comb.)", "`ltp` depth", "longest path: start -> end", "seconds", "peak memory GB"],
-            [[f"`{n}`", p["scale"], r["outcome"] if r else "INCOMPLETE (no result line)", r.get("ff", "-"), r.get("comb_cells", "-"), r.get("ge_comb", "-"), r.get("depth_nand2", "-"),
+            [[f"`{n}`", p["scale"] + (" (CONTINGENCY b, docs/145 A-3)" if n.endswith("_rep") else ""), r["outcome"] if r else "INCOMPLETE (no result line)", r.get("ff", "-"), big(n, r.get("comb_cells", "-")), "not derived (see note)" if n in E64 and E64[n].get("complete") else r.get("ge_comb", "-"), r.get("depth_nand2", "-"),
               "-" if not r or not r.get("ltp_start") else f"`{short(r['ltp_start'])}` -> `{short(r['ltp_end'])}`" if r.get("outcome") == "DONE" else r.get("reason", "-") + "; last pass: " + r.get("last_pass", ""), r.get("seconds", "-") if r else "-", r.get("peak_rss_gb", "-") if r else "-"]
              for n, (p, r) in sy.items() for r in [r or {}]]))
     rows = []
     for base in ("cell", "conv", "eng8", "eng16", "eng64", "eng64k16"):
         a, b = sy.get(base + "_w48"), sy.get(base + "_w56")
+        if base == "eng64":
+            a = sy.get("eng64_w48_rep") or a
+            if a and b and a[1] and b[1] and a[1]["outcome"] == "DONE" and b[1]["outcome"] == "DONE":
+                a, b = a[1], b[1]; ca, cb = approx("eng64_w48_rep"), approx("eng64_w56")
+                rows.append(["eng64 (W = 48 from the repetition)", f"{a['ff']} -> {b['ff']} (+{b['ff'] - a['ff']}; expected +{8 * 4096})", f"about {ca:.3g} -> about {cb:.3g} (about {'+' if cb >= ca else '-'}{abs(cb - ca) / ca * 100:.0f} %; NAND counts printed to three figures only)",
+                             "not derived", f"{a['depth_nand2']} -> {b['depth_nand2']} ({pct(a['depth_nand2'], b['depth_nand2'])})", "FIRES" if b["ff"] - a["ff"] != 8 * 4096 else "no", "FIRES" if cb > ca * 1.1 else "no (approximate counts)"])
+                continue
         if not a or not b or not a[1] or not b[1] or a[1]["outcome"] != "DONE" or b[1]["outcome"] != "DONE":
             if a or b:
                 rows.append([base, "pair incomplete", "", "", "", "", ""])
