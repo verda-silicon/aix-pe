@@ -1,0 +1,170 @@
+{
+ "cell_w48_A": {
+  "acc_to_acc": {
+   "arrival_ps": 1098.36,
+   "cells_on_path": 33,
+   "endpoint": "acc_$_DFFE_PN0P__Q_17",
+   "min_period_ps": 1124.82,
+   "setup_ps": 26.46,
+   "slack_ps": 875.18,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_29"
+  },
+  "acc_to_any": {
+   "arrival_ps": 1098.36,
+   "cells_on_path": 33,
+   "endpoint": "acc_$_DFFE_PN0P__Q_17",
+   "min_period_ps": 1124.82,
+   "setup_ps": 26.46,
+   "slack_ps": 875.18,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_29"
+  },
+  "any_to_acc": {
+   "arrival_ps": 1764.73,
+   "cells_on_path": 43,
+   "endpoint": "acc_$_DFFE_PN0P__Q_17",
+   "min_period_ps": 1791.2,
+   "setup_ps": 26.46,
+   "slack_ps": 208.8,
+   "start_kind": "input port",
+   "startpoint": "a_in[4]"
+  },
+  "worst": {
+   "arrival_ps": 1764.73,
+   "cells_on_path": 43,
+   "endpoint": "acc_$_DFFE_PN0P__Q_17",
+   "min_period_ps": 1791.2,
+   "setup_ps": 26.46,
+   "slack_ps": 208.8,
+   "start_kind": "input port",
+   "startpoint": "a_in[4]"
+  }
+ },
+ "cell_w48_T": {
+  "acc_to_acc": {
+   "arrival_ps": 995.1,
+   "cells_on_path": 34,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1021.86,
+   "setup_ps": 26.76,
+   "slack_ps": 978.14,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_1"
+  },
+  "acc_to_any": {
+   "arrival_ps": 995.1,
+   "cells_on_path": 34,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1021.86,
+   "setup_ps": 26.76,
+   "slack_ps": 978.14,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_1"
+  },
+  "any_to_acc": {
+   "arrival_ps": 1551.38,
+   "cells_on_path": 51,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1578.14,
+   "setup_ps": 26.76,
+   "slack_ps": 421.86,
+   "start_kind": "input port",
+   "startpoint": "a_in[14]"
+  },
+  "worst": {
+   "arrival_ps": 1551.38,
+   "cells_on_path": 51,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1578.14,
+   "setup_ps": 26.76,
+   "slack_ps": 421.86,
+   "start_kind": "input port",
+   "startpoint": "a_in[14]"
+  }
+ },
+ "cell_w56_A": {
+  "acc_to_acc": {
+   "arrival_ps": 1256.68,
+   "cells_on_path": 37,
+   "endpoint": "acc_$_DFFE_PN0P__Q_19",
+   "min_period_ps": 1282.49,
+   "setup_ps": 25.81,
+   "slack_ps": 717.51,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_28"
+  },
+  "acc_to_any": {
+   "arrival_ps": 1256.68,
+   "cells_on_path": 37,
+   "endpoint": "acc_$_DFFE_PN0P__Q_19",
+   "min_period_ps": 1282.49,
+   "setup_ps": 25.81,
+   "slack_ps": 717.51,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_28"
+  },
+  "any_to_acc": {
+   "arrival_ps": 1953.82,
+   "cells_on_path": 51,
+   "endpoint": "acc_$_DFFE_PN0P__Q_19",
+   "min_period_ps": 1979.63,
+   "setup_ps": 25.81,
+   "slack_ps": 20.37,
+   "start_kind": "input port",
+   "startpoint": "a_in[14]"
+  },
+  "worst": {
+   "arrival_ps": 1953.82,
+   "cells_on_path": 51,
+   "endpoint": "acc_$_DFFE_PN0P__Q_19",
+   "min_period_ps": 1979.63,
+   "setup_ps": 25.81,
+   "slack_ps": 20.37,
+   "start_kind": "input port",
+   "startpoint": "a_in[14]"
+  }
+ },
+ "cell_w56_T": {
+  "acc_to_acc": {
+   "arrival_ps": 1119.72,
+   "cells_on_path": 36,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1147.56,
+   "setup_ps": 27.84,
+   "slack_ps": 852.44,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_1"
+  },
+  "acc_to_any": {
+   "arrival_ps": 1119.72,
+   "cells_on_path": 36,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1147.56,
+   "setup_ps": 27.84,
+   "slack_ps": 852.44,
+   "start_kind": "register",
+   "startpoint": "acc_$_DFFE_PN0P__Q_1"
+  },
+  "any_to_acc": {
+   "arrival_ps": 1699.79,
+   "cells_on_path": 53,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1727.63,
+   "setup_ps": 27.84,
+   "slack_ps": 272.37,
+   "start_kind": "input port",
+   "startpoint": "b_in[10]"
+  },
+  "worst": {
+   "arrival_ps": 1699.79,
+   "cells_on_path": 53,
+   "endpoint": "acc_$_DFFE_PN0P__Q",
+   "min_period_ps": 1727.63,
+   "setup_ps": 27.84,
+   "slack_ps": 272.37,
+   "start_kind": "input port",
+   "startpoint": "b_in[10]"
+  }
+ }
+}

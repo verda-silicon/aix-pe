@@ -34,7 +34,8 @@
    ],
    "params": {},
    "scale": "one mx_cell",
-   "acc": "acc_*"
+   "acc": "acc_*",
+   "rerun": null
   },
   {
    "name": "cell_w48_T",
@@ -48,7 +49,8 @@
    ],
    "params": {},
    "scale": "one mx_cell",
-   "acc": "acc_*"
+   "acc": "acc_*",
+   "rerun": null
   },
   {
    "name": "cell_w56_A",
@@ -62,7 +64,8 @@
    ],
    "params": {},
    "scale": "one mx_cell",
-   "acc": "acc_*"
+   "acc": "acc_*",
+   "rerun": null
   },
   {
    "name": "cell_w56_T",
@@ -76,7 +79,8 @@
    ],
    "params": {},
    "scale": "one mx_cell",
-   "acc": "acc_*"
+   "acc": "acc_*",
+   "rerun": null
   },
   {
    "name": "eng8_w48_A",
@@ -99,7 +103,32 @@
     "KW": 5
    },
    "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng8_w48_A_r",
+   "design": "eng8",
+   "W": 48,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng8_w48_T",
@@ -122,7 +151,32 @@
     "KW": 5
    },
    "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng8_w48_T_r",
+   "design": "eng8",
+   "W": 48,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng8_w56_A",
@@ -145,7 +199,32 @@
     "KW": 5
    },
    "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng8_w56_A_r",
+   "design": "eng8",
+   "W": 56,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng8_w56_T",
@@ -168,7 +247,32 @@
     "KW": 5
    },
    "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng8_w56_T_r",
+   "design": "eng8",
+   "W": 56,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng16_w48_A",
@@ -191,7 +295,32 @@
     "KW": 5
    },
    "scale": "engine 16 x 16, KMAX 16",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng16_w48_A_r",
+   "design": "eng16",
+   "W": 48,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng16_w48_T",
@@ -214,7 +343,32 @@
     "KW": 5
    },
    "scale": "engine 16 x 16, KMAX 16",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng16_w48_T_r",
+   "design": "eng16",
+   "W": 48,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng16_w56_A",
@@ -237,7 +391,32 @@
     "KW": 5
    },
    "scale": "engine 16 x 16, KMAX 16",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng16_w56_A_r",
+   "design": "eng16",
+   "W": 56,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   },
   {
    "name": "eng16_w56_T",
@@ -260,7 +439,32 @@
     "KW": 5
    },
    "scale": "engine 16 x 16, KMAX 16",
-   "acc": "*u_cell.acc_*"
+   "acc": "*u_cell.acc_*",
+   "rerun": null
+  },
+  {
+   "name": "eng16_w56_T_r",
+   "design": "eng16",
+   "W": 56,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*",
+   "rerun": true
   }
  ],
  "not_executed": {

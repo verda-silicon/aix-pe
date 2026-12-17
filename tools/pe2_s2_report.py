@@ -11,10 +11,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__)]
 RES = os.path.join(ROOT, "results", "pe2_s2")
 DOC = os.path.join(ROOT, "docs", "146_pe2_stage2_results.md")
-dsum = lambda v: sum((Decimal(repr(x)) for x in v), Decimal(0))
-q = lambda d, places="1": str(Decimal(d).quantize(Decimal(places), rounding=ROUND_HALF_EVEN))
+import report_agg as AGG                                             # deterministic aggregation, version 1.0 (docs/168): exact decimal sums, one rounding, ties to even
+dsum = AGG.total
+q = lambda d, places="1": AGG.fmt(d, len(places.split(".")[1]) if "." in places else 0)
 table = lambda h, rows: "| " + " | ".join(h) + " |\n|" + "---|" * len(h) + "\n" + "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows) + "\n"
-pct = lambda a, b: "-" if not a else f"{'+' if b >= a else '-'}{q(abs(Decimal(b - a)) * 100 / Decimal(a), '0.1')} %"
+pct = lambda a, b: AGG.pct(a, b, 1)
 
 
 def frag(n):
@@ -105,7 +106,7 @@ def build():
     # ---- budget
     A("## 4. Budget record (Stage 2 only; nothing carried from Stage 1, nothing charged for the Docker regression)\n")
     A(table(["budget", "authorized", "used", "of which development", "remaining"],
-            [["simulation runs", 64, len(sim), len(dev), 64 - len(sim)], ["solver seconds", "14,400", q(used, "0.1"), q(devs, "0.1"), q(Decimal(14400) - used, "0.1")],
+            [["simulation runs", 64, len(sim), len(dev), 64 - len(sim)], ["solver seconds", "14,400", q(used, "0.1"), q(devs, "0.1"), q(14400 - used, "0.1")],
              ["synthesis runs", 12, len(sy), 0, 12 - len(sy)]]))
     A(frag("closing"))
     return "\n".join(out)

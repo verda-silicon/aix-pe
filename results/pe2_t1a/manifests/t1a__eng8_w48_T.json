@@ -1,0 +1,76 @@
+{
+ "command": "python3 tools/pe2_t1a.py run eng8_w48_T",
+ "config": {
+  "limits": {
+   "rss_gb": 20,
+   "sta_seconds": 3600,
+   "yosys_seconds": 5400
+  },
+  "params": {
+   "C": 8,
+   "CW": 4,
+   "KMAX": 16,
+   "KW": 5,
+   "R": 8,
+   "RW": 4,
+   "S": 24,
+   "W": 48
+  },
+  "period_ps": 2000,
+  "profile": "T",
+  "profile_text": "timing-oriented: `synth -flatten -noabc` (the arithmetic structures of the technology-independent mapping are kept), then `abc -liberty -D 1 -constr` (delay target 1 ps, i.e. as fast as the mapper gets in ONE mapping; driving cell BUFx2, load 3.898 fF; buffering and sizing enabled by the constraint file)",
+  "sta_image": "openroad/opensta@sha256:e24696d1d6b33af148f1be0c8d4e2fb9bcd66e2b728cbb041b38d24474c7efd8",
+  "top": "mx_stream"
+ },
+ "key": "5e5b65038b9e9638",
+ "name": "t1a__eng8_w48_T",
+ "repository": {
+  "dirty": [
+   "M results/pe2_pd/ledger.jsonl",
+   " M tools/pe2_t1a.py",
+   "?? docs/167_pe_working_set_and_region_granularity_handoff.md",
+   "?? results/pe2_ae14/ledger.jsonl",
+   "?? results/pe2_pd/manifests/formal__jl2_base_4x4k128.json",
+   "?? results/pe2_pd/manifests/formal__jl2_base_8x8k128.json",
+   "?? results/pe2_pd/manifests/formal__jl2_canary_4x4k4.json",
+   "?? results/pe2_pd/manifests/formal__jl2_cover_4x4k4.json",
+   "?? results/pe2_pd/manifests/formal__jl2_ind_4x4k128.json",
+   "?? results/pe2_pd/manifests/formal__jl2_ind_8x8k128.json",
+   "?? results/pe2_pd/manifests/formal__jl2_ind_rst_4x4k128.json",
+   "?? results/pe2_pd/manifests/formal__jl2_ind_rst_4x4k4.json",
+   "?? results/pe2_pd/manifests/formal__jl2_ind_rst_8x8k128.json",
+   "?? results/pe2_pd/manifests/formal__s1abs_bmc_d20.json",
+   "?? results/pe2_pd/manifests/formal__s1abs_canary.json",
+   "?? results/pe2_pd/manifests/formal__s1abs_cover_d20.json",
+   "?? results/pe2_pd/manifests/struct__abs3_4x4k4.json",
+   "?? results/pe2_pd/manifests/struct__inst3_4x4k4.json",
+   "?? results/pe2_t1a/ledger.jsonl",
+   "?? results/pe2_t1a/manifests/",
+   "?? results/pe2_t1a/paths.json"
+  ],
+  "revision": "35f5a2751e91a078fd78aaf27d697d72137b2931"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_t1a/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+  "build/pe2_t1a/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+  "build/pe2_t1a/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+  "build/pe2_t1a/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+  "build/pe2_t1a/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b"
+ },
+ "stage": "pe2_t1a",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

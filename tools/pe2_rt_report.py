@@ -13,8 +13,14 @@ RES = os.path.join(ROOT, "results", "pe2_rt"); DOC = os.path.join(ROOT, "docs", 
 V = ["1_A_w48s24_blocks128", "2_B_w56s24_exact", "3_B_w56s24_slack1", "4_B_w64s32_exact", "5_B_w64s32_slack1", "6_B_w56s24_exact_synthetic"]
 VS = ["1 A", "2 B56/24", "3 B56/24 +1", "4 B64/32", "5 B64/32 +1", "6 B56/24 synthetic"]
 table = lambda h, rows: "| " + " | ".join(h) + " |\n|" + "---|" * len(h) + "\n" + "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows) + "\n"
+sys.path[:0] = [os.path.dirname(__file__)]
+import report_agg as AGG                                             # deterministic aggregation, version 1.0 (docs/168)
+
+
 def fr(a, b, places=6):
-    return "-" if not b else str((Decimal(a) / Decimal(b)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN))
+    return "-" if not b else AGG.fmt(AGG.ratio(a, b), places)
+
+
 g3 = lambda x: f"{x:.3g}"
 
 

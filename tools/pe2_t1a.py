@@ -44,6 +44,8 @@ def plan():
         for w in (48, 56):
             for pr in ("A", "T"):
                 P.append(dict(name=f"{d}_w{w}_{pr}", design=d, W=w, S=24, profile=pr, **spec))
+                if d != "cell":                                      # amendment T1A-A1: the ONE repetition of each engine execution that failed in the script before any mapping
+                    P.append(dict(name=f"{d}_w{w}_{pr}_r", design=d, W=w, S=24, profile=pr, rerun=True, **spec))
     return P
 
 
@@ -65,7 +67,10 @@ def run_one(job):
     libs = " ".join(f"-liberty {os.path.join(LIBD, l)}" for l in COMB); constr = os.path.join(work, "abc.constr"); open(constr, "w").write("set_driving_cell BUFx2_ASAP7_75t_R\nset_load 3.898\n")
     reads = "\n".join(f"read_verilog -sv {os.path.join(ROOT, SNAPR, s)}" for s in job["sources"]); par = "".join(f"chparam -set {k} {v} {top}\n" for k, v in dict(job["params"], W=job["W"], S=job["S"]).items())
     net = os.path.join(work, "mapped.v")
-    script = (f"{reads}\n{par}hierarchy -top {top}\n{pr['synth'].format(top=top)}\nautoname\ndfflibmap -liberty {os.path.join(LIBD, SEQ)}\n{pr['abc'].format(libs=libs, constr=constr)}\nopt_clean -purge\n"
+    syn = pr["synth"].format(top=top)
+    if job.get("rerun"):                                             # amendment T1A-A1 (docs/166 section 6a): after `hierarchy` the parameterized top carries a derived name; it is renamed back and `synth` takes the current top
+        syn = f"rename -top {top}\n" + syn.replace(f" -top {top}", "")
+    script = (f"{reads}\n{par}hierarchy -top {top}\n{syn}\nautoname\ndfflibmap -liberty {os.path.join(LIBD, SEQ)}\n{pr['abc'].format(libs=libs, constr=constr)}\nopt_clean -purge\n"
               f"hilomap -hicell TIEHIx1_ASAP7_75t_R H -locell TIELOx1_ASAP7_75t_R L\nstat {libs} -liberty {os.path.join(LIBD, SEQ)}\nwrite_verilog -noattr -noexpr -nohex -nodec {net}\n")
     open(os.path.join(work, "run.ys"), "w").write(script); t0 = time.time(); log = os.path.join(work, "yosys.log")
     try:
@@ -99,18 +104,36 @@ def run_one(job):
     ssec = round(time.time() - t1, 1); st = open(slog, errors="replace").read()
     if "T1A_END" not in st or r.returncode:
         return dict(outcome="ERROR", reason="OpenSTA did not complete: " + st.strip().splitlines()[-1][:300] if st.strip() else "no output", yosys_seconds=ysec, sta_seconds=ssec)
-    cnt = re.search(r"T1A_COUNT acc (\d+) registers (\d+) nonacc (\d+)", st); paths = {}
-    for g, body in re.findall(r"T1A_GROUP (\w+)\n(.*?)(?=T1A_GROUP|T1A_END)", st, re.S):
-        sp = re.search(r"Startpoint: (\S+)", body); ep = re.search(r"Endpoint: (\S+)", body); arr = re.search(r"^\s*([\d.-]+)\s+data arrival time", body, re.M); sl = re.search(r"^\s*([\d.-]+)\s+slack", body, re.M)
-        lv = len(re.findall(r"^\s*[\d.-]+\s+[\d.-]+ [v^] \S+/\w+ \(\w+_ASAP7_75t_R\)", body, re.M))
-        setup = re.search(r"^\s*(-?[\d.]+)\s+[\d.]+\s+library setup time", body, re.M)
-        paths[g] = dict(startpoint=sp.group(1) if sp else None, endpoint=ep.group(1) if ep else None, arrival_ps=float(arr.group(1)) if arr else None, slack_ps=float(sl.group(1)) if sl else None,
-                        min_period_ps=round(PERIOD - float(sl.group(1)), 2) if sl else None, setup_ps=-float(setup.group(1)) if setup else None, cells_on_path=max(lv - 1, 0) if lv else None) if sp else dict(none=True)
+    cnt = re.search(r"T1A_COUNT acc (\d+) registers (\d+) nonacc (\d+)", st); paths = parse_sta(st)
     return dict(outcome="DONE", yosys_seconds=ysec, sta_seconds=ssec, sta_version=(re.search(r"T1A_VERSION (\S+)", st) or [None, None])[1], area=float(area.group(1)) if area else None, sequential_area=float(seqa.group(1)) if seqa else None,
                 cells_total=int(sum(v[0] for v in cells.values())), flipflops=int(sum(v[0] for v in ff.values())), flipflop_area=round(sum(v[1] for v in ff.values()), 4), tie_cells=int(sum(v[0] for v in tie.values())),
                 combinational_cells=int(sum(v[0] for k, v in cells.items() if k not in ff and k not in tie)), flipflop_types={k: int(v[0]) for k, v in ff.items()}, acc_registers=int(cnt.group(1)) if cnt else None, registers=int(cnt.group(2)) if cnt else None,
                 paths=paths, netlist_sha256=sha(net), netlist_bytes=os.path.getsize(net), yosys_log_sha256=sha(log), sta_log_sha256=sha(slog),
                 abc_script=[l.split("ABC: + ", 1)[1].strip() for l in out[out.rfind("Executing ABC pass"):].splitlines() if "ABC: + " in l][:20])
+
+
+def parse_sta(st):
+    """the path groups of a saved OpenSTA log (the same parser the runner uses)"""
+    paths = {}
+    for g, body in re.findall(r"T1A_GROUP (\w+)\n(.*?)(?=T1A_GROUP|T1A_END)", st, re.S):
+        blocks = [x for x in re.split(r"(?=^Startpoint: )", body, flags=re.M) if "Path Group: clk" in x]; body = blocks[0] if blocks else ""
+        sp = re.search(r"Startpoint: (\S+)", body); ep = re.search(r"Endpoint: (\S+)", body); arr = re.search(r"^\s*([\d.-]+)\s+data arrival time", body, re.M); sl = re.search(r"^\s*([\d.-]+)\s+slack", body, re.M)
+        lv = len(re.findall(r"^\s*[\d.-]+\s+[\d.-]+ [v^] \S+/\w+ \(\w+_ASAP7_75t_R\)", body, re.M)); setup = re.search(r"^\s*(-?[\d.]+)\s+[\d.]+\s+library setup time", body, re.M)
+        ext = re.search(r"^\s*(-?[\d.]+)\s+[\d.]+\s+output external delay", body, re.M); kind = "input port" if sp and re.search(r"Startpoint: \S+ \(input port", body) else "register"
+        paths[g] = dict(startpoint=sp.group(1), start_kind=kind, endpoint=ep.group(1) if ep else None, arrival_ps=float(arr.group(1)) if arr else None, slack_ps=float(sl.group(1)) if sl else None,
+                        min_period_ps=round(PERIOD - float(sl.group(1)), 2) if sl else None, setup_ps=-float(setup.group(1)) if setup else None, cells_on_path=max(lv - (1 if kind == "register" else 0), 0) if lv else None) if sp else dict(none=True)
+    return paths
+
+
+def post():
+    """POST-PROCESSING (no execution): the path groups of every completed execution re-read from its saved OpenSTA log with the corrected parser -> results/pe2_t1a/paths.json"""
+    led = V.Ledger(STAGE, BUDGET); out = {}
+    for e in led.lines():
+        if e["event"] == "result" and e["outcome"] == "DONE":
+            lg = os.path.join(B, "runs", e["name"], "sta.log"); assert sha(lg) == e["sta_log_sha256"], e["name"]; out[e["name"]] = parse_sta(open(lg, errors="replace").read())
+    json.dump(out, open(os.path.join(RES, "paths.json"), "w"), indent=1, sort_keys=True)
+    for n, p in out.items():
+        print(n, {g: (x.get("arrival_ps"), x.get("min_period_ps"), x.get("cells_on_path"), (x.get("startpoint") or "")[:22], (x.get("endpoint") or "")[:22]) for g, x in p.items()})
 
 
 def run(names, kind="synth"):
@@ -130,9 +153,11 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "env":
         env()
+    elif a[0] == "post":
+        post()
     elif a[0] == "list":
         os.makedirs(RES, exist_ok=True); P = plan()
-        json.dump(dict(stage=STAGE, budget=BUDGET, period_ps=PERIOD, limits=LIMITS, profiles=PROFILES, executions=[{k: p[k] for k in ("name", "design", "W", "S", "profile", "top", "sources", "params", "scale", "acc")} for p in P],
+        json.dump(dict(stage=STAGE, budget=BUDGET, period_ps=PERIOD, limits=LIMITS, profiles=PROFILES, executions=[{k: p.get(k) for k in ("name", "design", "W", "S", "profile", "top", "sources", "params", "scale", "acc", "rerun")} for p in P],
                        not_executed=dict(W64_S32="blocked: needs a functional RTL modification of mx_cell (docs/166 section 2)")), open(os.path.join(RES, "plan.json"), "w"), indent=1); print(len(P), "executions planned")
     else:
         run(a[1:])
