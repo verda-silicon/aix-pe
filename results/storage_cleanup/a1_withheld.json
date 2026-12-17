@@ -1,0 +1,22 @@
+{
+ "not_regenerable": [
+  "037549e34a",
+  "05b37419a2",
+  "3340f52b72",
+  "4cdfe89ef0",
+  "5ec0f3e990",
+  "7dabfbbafc",
+  "acb81effcc",
+  "b27482c701",
+  "d9b0201396",
+  "db241e7ae9",
+  "e7b8fb1db3",
+  "e9e2503602",
+  "ed4349f197",
+  "ef5ff31d04",
+  "f562130425"
+ ],
+ "identical_content": 26,
+ "present_generator_adds_default_keys_only": 303,
+ "method": "tools/gen_params.py at HEAD on build/auto/<h>/config.yaml, compared with the tree's gen/config.json key by key"
+}
