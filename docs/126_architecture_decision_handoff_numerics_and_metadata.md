@@ -80,3 +80,32 @@ an upper-level question this handoff cannot answer.
 larger slack be declared per kernel? (2) Who reduces per-tile maxima to the product? (3) Where do references live between production and use, and
 under what identity? (4) How is a producer fault (an underestimate) handled system-wide, given that the PE can only invalidate? (5) Does any target
 schedule depend on producer - consumer streaming along K?
+
+## IV. Formal handoff (prepared at the Stage 1 review; owner, docs/131 item 1)
+
+**Addressee:** the `aix-arch` architecture owner. **Status:** prepared in `aix-pe`; NOT delivered into `aix-arch` (read-only under the current
+authorization); nothing of the proposal is applied anywhere. PE-2 continues with infrastructure and the isolated Stage 1 baseline while the decision is
+pending; Stage 2 may be released as a reversible physical-feasibility investigation; Stages 3 to 6 wait for the decision.
+
+**The review is asked to address, with the material available for each:**
+
+| subject | material | open |
+|---|---|---|
+| product-wide accumulation semantics | docs/125 section 1; derivations docs/113; software results docs/120 section 2 | the normative reference model and the ISA-level expression |
+| numerical quality on representative real tensors | NONE yet; plan docs/127, source and budget proposal docs/135 (three families, 256 configurations, one million dot products; nothing downloaded or run) | the whole item |
+| metadata producer responsibilities | part III above | the producer contract itself (owned upstream) |
+| reference availability and producer - consumer overlap | part III.3 | whether any target schedule streams a tensor from producer to consumer along K |
+| static and runtime reference requirements | docs/125 section 4: static weights exact; runtime tensors zero or one bit of slack; underestimates invalid | the quality policy below |
+| physical-feasibility evidence | static counts docs/125 section 3; Stage 2 method docs/134 (not released). The repository's synthesis flow is generic (NAND2 levels, generic area): it cannot give a physical frequency | technology-mapped timing and area; AC-76 |
+| compiler and system-level implications | docs/116 section 7; part III.1 | tiling freedom, reference emission, cross-PE sharding (still binary32), fault handling |
+
+**A policy question that only the architecture level can settle: is the slack limit NORMATIVE or a DIAGNOSTIC quality target?**
+
+| | normative limit | diagnostic target |
+|---|---|---|
+| meaning | a product whose references exceed the slack limit does not satisfy the numerical contract | the contract is satisfied by any valid upper bound; the target describes expected quality |
+| PE behaviour | the product must not complete as a successful compliant product: invalidated, destination not sealed, completion REFERENCE_SLACK | the product completes; the completion reports the largest slack; the result is not presented as meeting the tighter guarantee |
+| cost | a late invalidation discards a whole product (the slack is known only when the last block is loaded); producers must be tight or the schedule pays | results of different slack are all "valid"; reproducibility requires the references to be part of the record |
+| common to both (numerical SAFETY, hardware-enforced) | an underestimated reference, an identity mismatch, invalid metadata: never a successful completion; no result of such a product is ever visible as committed (docs/125, NUM-V) | the same |
+
+PE-2 does not choose between the two and introduces no production diagnostic mode; its command field `slack_max` is a placeholder for this decision.

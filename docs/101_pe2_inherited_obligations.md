@@ -104,3 +104,17 @@ For each the previously proposed deadline (docs/95 section 9) is repeated as a p
 | AC-38 / AC-81, Docker, verification infrastructure | unchanged: NO CI RESULT | docs/129 section 0, before the applicable campaigns |
 | created in PE-2 planning, all OPEN and now MANDATORY contract requirements | ENG-C1, ENG-V1 .. V9; S-G1 .. S-G9; X-1 .. X-10; Q-4; AUTH-1 .. AUTH-8; RES-1 .. RES-9; the numerical requirements of docs/125 | docs/129 section 2 |
 | external to PE-2 | approval of architecture B; the metadata-producer contract; real-tensor evidence | docs/126, docs/127; blockers B-1 to B-3 of docs/130 |
+
+## 9. Update at the Stage 1 review (owner's decisions of docs/131 item 7; Stage 1 touched none of these). No obligation is waived, upgraded or closed
+
+| obligation | change since Gate C |
+|---|---|
+| **OB-8** | placement DECIDED by the owner: entry gate of Stage 7 (before integrated RTL implementation begins). Status unchanged: NOT ESTABLISHED |
+| **OB-2, OB-3** | review before Stage 7 (confirmed). Unchanged |
+| **C1, C2, C3** | established relative to explicit issuer assumptions before Stage 7; the issuer guarantees proved as Stage 7 acceptance (confirmed). Unchanged: open |
+| **AC-70** | before scheduler-contract finalization (confirmed). Unchanged |
+| **external-service contract; metadata producer contract** | before dependent integrated implementation; before integrated architecture-B implementation (confirmed) |
+| **AC-76** | unchanged. The owner states that isolated-engine synthesis (Stage 2, if released) does not close it; the repository's generic flow gives no physical timing |
+| **AC-38 / AC-81, Docker** | unchanged: NO CI RESULT; Docker never run. A CI job for the infrastructure self-tests was added; its result, if any, is reported in docs/136 |
+| **everything else** | unchanged. Stage 1 ran the pinned engine in isolation (no L1, no external side, no descriptors): it is evidence for none of the inherited obligations |
+| **new from Stage 1** | the baseline record of the existing engine (docs/133) that ENG-C1 / ENG-V1 will be checked against; requirement NUM-V (docs/125: no result of a product is observable before every invalidating check has completed) |

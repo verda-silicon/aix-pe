@@ -1,0 +1,104 @@
+{
+ "command": "python3 tools/pe2_s1.py sim s16_resident_weight",
+ "config": {
+  "F": 4,
+  "configuration": "full_streaming",
+  "run": {
+   "C": 16,
+   "KMAX": 128,
+   "R": 16,
+   "id": "s16_resident_weight",
+   "opts": {},
+   "seed": 1
+  },
+  "workload": {
+   "kind": "gauss",
+   "seed": 1,
+   "segs": [
+    {
+     "full": 1,
+     "parts": {
+      "0": [
+       {
+        "arr": 0,
+        "count": 12,
+        "k": 64,
+        "m": 16,
+        "n": 16,
+        "res": "weight"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "key": "476cfbdc8baca294",
+ "name": "sim__s16_resident_weight",
+ "repository": {
+  "dirty": [
+   "M results/pe2_s1/ledger.jsonl",
+   "?? results/pe2_s1/manifests/formal__f1_bmc.json",
+   "?? results/pe2_s1/manifests/sim__activation_reuse.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_0.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_1.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_2.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_split_0.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_split_1.json",
+   "?? results/pe2_s1/manifests/sim__backpressure_split_2.json",
+   "?? results/pe2_s1/manifests/sim__fifo_1.json",
+   "?? results/pe2_s1/manifests/sim__input_stalls.json",
+   "?? results/pe2_s1/manifests/sim__irregular_full.json",
+   "?? results/pe2_s1/manifests/sim__long_sequence.json",
+   "?? results/pe2_s1/manifests/sim__mode_transitions.json",
+   "?? results/pe2_s1/manifests/sim__one_by_one.json",
+   "?? results/pe2_s1/manifests/sim__random_stalls.json",
+   "?? results/pe2_s1/manifests/sim__rect_array.json",
+   "?? results/pe2_s1/manifests/sim__reset_mid_run.json",
+   "?? results/pe2_s1/manifests/sim__reset_split.json",
+   "?? results/pe2_s1/manifests/sim__resident_operands.json",
+   "?? results/pe2_s1/manifests/sim__s16_mode_transitions.json",
+   "?? results/pe2_s1/manifests/sim__s16_reset_mid_run.json",
+   "?? results/pe2_s1/manifests/sim__s16_special_irregular.json",
+   "?? results/pe2_s1/manifests/sim__s16_split_shared.json",
+   "?? results/pe2_s1/manifests/sim__s16_stalls_backpressure.json",
+   "?? results/pe2_s1/manifests/sim__s16_stream_full.json",
+   "?? results/pe2_s1/manifests/sim__short_k.json",
+   "?? results/pe2_s1/manifests/sim__small_array.json",
+   "?? results/pe2_s1/manifests/sim__special_values.json",
+   "?? results/pe2_s1/manifests/sim__split_independent.json",
+   "?? results/pe2_s1/manifests/sim__split_irregular.json",
+   "?? results/pe2_s1/manifests/sim__split_p1_only.json",
+   "?? results/pe2_s1/manifests/sim__split_shared_mix.json",
+   "?? results/pe2_s1/manifests/sim__split_shared_resident.json",
+   "?? results/pe2_s1/manifests/sim__split_shared_weights.json",
+   "?? results/pe2_s1/manifests/sim__stalls_resident.json",
+   "?? results/pe2_s1/manifests/sim__two_tiles.json",
+   "?? results/pe2_s1/manifests/sim__weight_reuse.json"
+  ],
+  "revision": "eac21246972b0db5b15bb8902b9ff34dbd85b100"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/legacy/model/aixv2/numerics.py": "a7db98ded1bb7e8d9581d5a57604afd60c0caa1d6c7aa1b2b68dce0d3ecdb7d8",
+  "build/pin_pe1_5/legacy/tb/mx/tb_mxs.sv": "22ac2766a165c4ebee59c6124747ee9fb0556c75d921a19471868cf19fe35e01",
+  "build/pin_pe1_5/legacy/tb/p51.py": "b66b140c545e94052ec1b1fa8693172e6c2d0a3489b2cd32fa1313b71f278148",
+  "build/pin_pe1_5/rtl/epilogue/drain_fwd.v": "dac6668eff339c7c1aa61c06cf5bf39d46d374f3b715e780fc4fd92763f9478f",
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_feed.v": "0a7ae588ad4f796f4fe2d2105b0b0e93e333c649c40a5e3bdb20b3c1178c9762",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b"
+ },
+ "stage": "pe2_s1",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

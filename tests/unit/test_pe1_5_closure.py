@@ -78,6 +78,7 @@ def test_pe2_planning_is_documents_only_and_stops_at_gate_a():
         assert f"| **{o}**" in reg, o
     assert reg.count("UNCONFIRMED") >= 3 and "NOT ESTABLISHED" in reg and "PARTIALLY SATISFIED" in reg
     assert not os.path.exists(R("rtl", "pe2"))                               # no PE-2 RTL (the models of P2 / P3 are in model/pe2, their records in results/pe2)
-    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model/cycle", "model/analytical", "model/planner", "model/config.py", "sim", "formal", "synth", "config",
+    out = subprocess.run(["git", "diff", "--stat", "--diff-filter=MD", "pe1_5-conditional-closure", "--", "rtl", "model/cycle", "model/analytical", "model/planner", "model/config.py", "sim", "formal", "synth", "config",
                           "results/pe1_5f2", "results/pe1_5f3", "results/pe1_5b"], cwd=ROOT, capture_output=True, text=True).stdout
-    assert out.strip() == "", out                                            # the pinned design, the existing models and the PE-1.5 records are untouched
+    assert out.strip() == "", out                                            # the pinned design, the existing models and the PE-1.5 records are untouched (no file of the tag modified or deleted; the Stage 1 observer harness formal/pe2_s1, docs/131, is a new file)
+    assert subprocess.run(["git", "diff", "--name-only", "--diff-filter=A", "pe1_5-conditional-closure", "--", "rtl", "sim", "synth", "config"], cwd=ROOT, capture_output=True, text=True).stdout.strip() == ""

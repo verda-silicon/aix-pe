@@ -8,7 +8,8 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 
 
 def test_p5_ran_nothing_and_changed_no_design_model_or_record():
-    assert git("diff", "--stat", "0b79a79", "--", "rtl", "model", "sim", "formal", "synth", "config", "results", "spec", "tools").strip() == ""
+    # nothing that existed at the P4.1 commit is modified or deleted (later stages ADD their own tools, harnesses and results)
+    assert git("diff", "--stat", "--diff-filter=MD", "0b79a79", "--", "rtl", "model", "sim", "formal", "synth", "config", "results", "spec", "tools").strip() == ""
     assert not os.path.exists(R("rtl", "pe2")) and git("rev-parse", "--short", "pe1_5-conditional-closure^{commit}").strip() == "be36f63"
 
 

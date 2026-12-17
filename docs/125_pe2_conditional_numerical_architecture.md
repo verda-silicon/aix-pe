@@ -97,6 +97,21 @@ operation bounds its output by construction (docs/126).
 | slack within the limit, or limit "report only" | at finalization | completes | DONE, with the largest slack in the record | - | the result of section 1 for the delivered references |
 | references change, or operand identity differs, between blocks | cannot change in the PE (registers); identity is the issuer's obligation | - | - | - | - |
 
+> AMENDMENT at the Stage 1 review (owner, docs/131 item 6). The row "slack above the configured limit" above is NOT a finalized policy and PE-2 does not
+> introduce a production diagnostic mode. Two things are kept apart. **Numerical SAFETY (hardware-enforced, not negotiable):** an underestimated
+> reference, a metadata identity mismatch the PE can see, or otherwise invalid metadata never yields a successful completion. **Numerical QUALITY
+> (slack of a valid bound):** handled as the APPROVED architecture-level quality contract says. If that contract makes the slack limit NORMATIVE, a
+> product exceeding it must not complete as a successful compliant product (the invalidation of the row above). If it makes the limit a DIAGNOSTIC
+> target, the product completes and the violation is reported in the completion, and the result is never presented as meeting the stricter guarantee.
+> Which of the two holds is asked of the architecture level (docs/126 part IV); until then the `slack_max` field is a placeholder for that decision.
+>
+> **Output visibility under late detection (requirement NUM-V, new).** Every check that can invalidate a product completes BEFORE any of its results
+> can be observed: the launch check of each block precedes that block's accumulation; the last block's launch check and the slack evaluation (which
+> needs only the maxima of blocks already LOADED) precede the launch of the LAST block, hence precede the conversion of the product's first row; the
+> destination is written only by rows converted after that point and is SEALED only after the last of them is committed. So a product found invalid at
+> any block, including the last, has produced no row, written nothing to its destination and admitted no reader; a product found invalid can never have
+> been reported or exposed as committed.
+
 **An invalid product never completes successfully:** its LAST command cannot return DONE, its destination is never sealed (no reader is admitted,
 docs/60), and no data of it is exported. **Retry is not the PE's:** the PE does not re-fetch, recompute references or re-run. The issuer learns the
 cause from the completion and must supply correct references (or fall back to architecture A's execution for that product) in NEW commands; the

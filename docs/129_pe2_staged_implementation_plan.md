@@ -193,3 +193,16 @@ Total proposed (for information; each stage is authorized separately): simulatio
 **Not deferred by a label.** A stage is isolated only if its instantiated-module list proves it; the first stage whose list includes an affected
 mechanism takes that mechanism's gate. Nothing in this table moves a confirmed deadline: C1 to C3 and OB-2 / OB-3 remain "before integrated RTL
 implementation", which is stage 7; OB-8 remains a mandatory integration entry gate (placement at stage 8 proposed, stage 7 the alternative).
+
+## 4. AMENDMENTS by the owner's Gate C decision (docs/131). They govern over sections 1 to 3 where they differ
+
+| subject | amendment |
+|---|---|
+| OB-8 | **entry gate of Stage 7** (not Stage 8): the word-account alignment and the applicable end-to-end progress obligation are resolved before integrated RTL implementation begins. The Stage 8 placement proposed in section 3 is WITHDRAWN |
+| before Stage 7, preserved | OB-2 / OB-3 review; C1 to C3 established relative to explicit issuer assumptions; AC-70 resolved before the scheduler contract is finalized. Proof of the sequencer's issuer guarantees is a Stage 7 ACCEPTANCE requirement. The external-service contract is approved before dependent integrated implementation; the metadata producer contract before integrated architecture-B implementation |
+| isolation rule | the instantiated-module list is NECESSARY BUT NOT SUFFICIENT. An isolated stage must also demonstrate that its correctness does not depend on unresolved L1 ownership, external-service accounting, arbitration or descriptor-issuer guarantees, and must document its environmental assumptions and component boundaries (first instance: docs/132 section 2) |
+| budgets | the totals of section 1 are planning estimates only; each stage is authorized and reviewed separately; no criterion is weakened to fit a budget; no borrowing between stages |
+| Stage 1 | authorized with 64 simulation runs, 8 solver-hours, no synthesis; on the pinned existing engine WITHOUT modifying functional RTL: the tied-off refined copy and its equivalence move to the stage that first changes the engine (docs/132 section 2) |
+| Stage 2 | budget reserved (64 / 4 solver-hours / 12 synthesis), NOT released; an isolated, reversible physical-feasibility investigation of widening only; no W = 64; preregistration docs/134 |
+| Stages 3 to 6; 7 to 9 | not authorized |
+| partition-local flush (stage 6) | an explicit future engine-refinement obligation; the existing whole-row-chain flush is not evidence for partition-local abort; not implemented in Stages 1 or 2 |
