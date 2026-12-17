@@ -1,0 +1,41 @@
+{
+ "command": "vinfra.formal_check prov2",
+ "config": {
+  "defines": [
+   "TOY_FORMAL"
+  ],
+  "depth": 14,
+  "expect": {
+   "asserts": 1,
+   "assumes": 1,
+   "covers": 1
+  },
+  "mode": "bmc",
+  "timeout": 60,
+  "top": "toy"
+ },
+ "key": "fe542886964708b6",
+ "name": "formal__prov2",
+ "repository": {
+  "dirty": [
+   "?? tests/vinfra/toy.sv"
+  ],
+  "revision": "d14e5fa0455f610223ee010b1a7ec4dffee43294"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "tests/vinfra/toy.sv": "d43c50a5d23800d998a749c5432dd4366c9960c04f37cb8b1fc8e297d4f72783"
+ },
+ "stage": "pe2_infra_selftest",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

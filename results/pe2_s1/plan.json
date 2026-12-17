@@ -1,0 +1,687 @@
+{
+ "what": "stage 1: preregistered simulation runs and formal checks, written before any study run",
+ "budget": {
+  "sim": 64,
+  "formal": 28800
+ },
+ "timeout_seconds": 3600,
+ "configuration": "full_streaming",
+ "simulation": [
+  {
+   "id": "two_tiles",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "0c9bed8b6e3d829d"
+  },
+  {
+   "id": "long_sequence",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "e45d45a302d15cff"
+  },
+  {
+   "id": "resident_operands",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "d82e48e14304ceeb"
+  },
+  {
+   "id": "weight_reuse",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "a2feaebfb039b86a"
+  },
+  {
+   "id": "activation_reuse",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "d877ff034799832c"
+  },
+  {
+   "id": "short_k",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "937c65b6ddc320c3"
+  },
+  {
+   "id": "one_by_one",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "8010e3cbc32b35ab"
+  },
+  {
+   "id": "irregular_full",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "2c89719154609c1b"
+  },
+  {
+   "id": "special_values",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "314e0c932b8dd3e8"
+  },
+  {
+   "id": "split_independent",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "8037e71750025190"
+  },
+  {
+   "id": "split_shared_weights",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "25aa1d09c33a5221"
+  },
+  {
+   "id": "split_shared_resident",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "9f0d26a694682718"
+  },
+  {
+   "id": "split_irregular",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "55e64607e03687aa"
+  },
+  {
+   "id": "split_shared_mix",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "52ce7f376bc35677"
+  },
+  {
+   "id": "split_p1_only",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "6879aab1e38373c8"
+  },
+  {
+   "id": "mode_transitions",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "1db43057d343eac9"
+  },
+  {
+   "id": "backpressure_0",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 8,
+    "sinkn": 8
+   },
+   "seed": 20,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "7d2531161dc8cd94"
+  },
+  {
+   "id": "backpressure_split_0",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 8,
+    "sinkn": 8
+   },
+   "seed": 40,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "5461d0e28afebf68"
+  },
+  {
+   "id": "backpressure_1",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 3,
+    "sinkn": 3
+   },
+   "seed": 21,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "ae4c7da6bf993bd0"
+  },
+  {
+   "id": "backpressure_split_1",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 3,
+    "sinkn": 3
+   },
+   "seed": 41,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "b866200c8cd0816b"
+  },
+  {
+   "id": "backpressure_2",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 2,
+    "sinkp": 3,
+    "sinkn": 3
+   },
+   "seed": 22,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "15bd8efeb1f645ff"
+  },
+  {
+   "id": "backpressure_split_2",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "sinkmode": 2,
+    "sinkp": 3,
+    "sinkn": 3
+   },
+   "seed": 42,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "c3e94e6674cf0a54"
+  },
+  {
+   "id": "random_stalls",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "stall": 1,
+    "sinkmode": 1,
+    "sinkp": 10
+   },
+   "seed": 51,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "56586866dc96e2b3"
+  },
+  {
+   "id": "stalls_resident",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "stall": 1,
+    "sinkmode": 1,
+    "sinkp": 6
+   },
+   "seed": 52,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "ed234f6de12323ef"
+  },
+  {
+   "id": "input_stalls",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "ldgap": 2
+   },
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "db596780f5363d02"
+  },
+  {
+   "id": "fifo_1",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 1,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 9
+   },
+   "seed": 54,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "a99c1d33e93f1a3f"
+  },
+  {
+   "id": "reset_mid_run",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "rst": 157
+   },
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "cf760d5fe2ab0bff"
+  },
+  {
+   "id": "reset_split",
+   "R": 8,
+   "C": 8,
+   "KMAX": 16,
+   "F": 4,
+   "opts": {
+    "rst": 101,
+    "sinkmode": 1,
+    "sinkp": 10
+   },
+   "seed": 56,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "badec3aa97bc8e7a"
+  },
+  {
+   "id": "small_array",
+   "R": 4,
+   "C": 4,
+   "KMAX": 8,
+   "F": 4,
+   "opts": {
+    "sinkmode": 1,
+    "sinkp": 11
+   },
+   "seed": 58,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "55708c7e79d80e72"
+  },
+  {
+   "id": "rect_array",
+   "R": 8,
+   "C": 16,
+   "KMAX": 32,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "snapshot regress_suite()",
+   "workload_sha": "3129bf83ad846d00"
+  },
+  {
+   "id": "s16_stream_full",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "80380226c0579471"
+  },
+  {
+   "id": "s16_split_shared",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "13a7dc80b768e18b"
+  },
+  {
+   "id": "s16_special_irregular",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "60297ced5cfe5549"
+  },
+  {
+   "id": "s16_mode_transitions",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "74599d70ffb321cb"
+  },
+  {
+   "id": "s16_stalls_backpressure",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {
+    "stall": 1,
+    "sinkmode": 1,
+    "sinkp": 10
+   },
+   "seed": 64,
+   "source": "stage 1 scale runs",
+   "workload_sha": "7076d341e32200b4"
+  },
+  {
+   "id": "s16_reset_mid_run",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {
+    "rst": 157
+   },
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "578ee2205ec4c061"
+  },
+  {
+   "id": "s16_resident_weight",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "1bf57e66644453c4"
+  },
+  {
+   "id": "s16_wide_exponents",
+   "R": 16,
+   "C": 16,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "e39bdc8e310408f4"
+  },
+  {
+   "id": "s64_stream_full",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "6a5efb324564b8c9"
+  },
+  {
+   "id": "s64_split_shared",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "9c0f2fe73b982efa"
+  },
+  {
+   "id": "s64_special_irregular",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "07f60215c02b38cb"
+  },
+  {
+   "id": "s64_mode_transitions",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {},
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "911bd9b8a8eb5dce"
+  },
+  {
+   "id": "s64_stalls_backpressure",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {
+    "stall": 1,
+    "sinkmode": 1,
+    "sinkp": 10
+   },
+   "seed": 64,
+   "source": "stage 1 scale runs",
+   "workload_sha": "fc04d11e1b94bd92"
+  },
+  {
+   "id": "s64_reset_mid_run",
+   "R": 64,
+   "C": 64,
+   "KMAX": 128,
+   "F": 4,
+   "opts": {
+    "rst": 611
+   },
+   "seed": 1,
+   "source": "stage 1 scale runs",
+   "workload_sha": "1637eae3d02c56e9"
+  }
+ ],
+ "formal": [
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f1_bmc",
+   "defines": [],
+   "mode": "bmc",
+   "depth": 20,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 5
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f2_cover",
+   "defines": [],
+   "mode": "cover",
+   "depth": 20,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 5
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f3_canary",
+   "defines": [
+    "S1_CANARY"
+   ],
+   "mode": "bmc",
+   "depth": 20,
+   "expect": {
+    "asserts": 17,
+    "assumes": 3,
+    "covers": 5
+   },
+   "want": "FAIL"
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f4_reset_bmc",
+   "defines": [
+    "S1_RST_FREE"
+   ],
+   "mode": "bmc",
+   "depth": 16,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 6
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f5_reset_cover",
+   "defines": [
+    "S1_RST_FREE"
+   ],
+   "mode": "cover",
+   "depth": 16,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 6
+   }
+  },
+  {
+   "top": "mxs_fv",
+   "sources": [
+    "formal/pe2_s1/mxs_fv.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "timeout": 3600,
+   "name": "f6_induction",
+   "defines": [],
+   "mode": "induction",
+   "depth": 8,
+   "expect": {
+    "asserts": 16,
+    "assumes": 3,
+    "covers": 5
+   }
+  }
+ ],
+ "assumption_provenance": {
+  "a_reset": "harness: the engine is reset in the first cycle (S1_RST_FREE: and may be reset again at any time)",
+  "a_shape0": "the engine's job contract: 1 <= m <= R (FULL) or R/2 (SPLIT), 1 <= k <= KMAX, 1 <= n <= C (aix-arch docs/50; asserted by the workload generator legacy/tb/p51.py build_workload)",
+  "a_shape1": "the same contract for partition 1 (m <= R/2)"
+ }
+}

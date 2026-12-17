@@ -27,6 +27,17 @@ jobs:
       - run: make unit
       - name: the documents' tables are what the result files say
         run: make docs && git diff --stat --exit-code -- docs README.md results/pe0/README.md
+  verification-infrastructure:
+    name: PE-2 verification infrastructure self-tests (toy module; no project design)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # the manifest self-test reads the tag pe1_5-conditional-closure
+      - run: sudo apt-get update && sudo apt-get install -y yosys z3 verilator && pip install --break-system-packages $PIP_PKGS
+      - run: yosys -V && z3 --version
+      - run: git worktree add --detach build/pin_pe1_5 pe1_5-conditional-closure
+      - run: python3 -m pytest tests/unit/test_vinfra.py -q
   protocol:
     name: PE-1.1 contract tests (addressing, descriptor, monitors, protocol scenarios in both benches, deterministic stimulus)
     runs-on: ubuntu-24.04
