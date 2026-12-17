@@ -9,10 +9,10 @@ import os, re, subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TAG = "pe1_5-conditional-closure"
 PROTECTED = ["rtl", "sim", "synth", "config", "spec", "legacy", "provenance", "formal", "model", "results", "docs/30_l1_memory_subsystem.md", "docs/39_l1_dma_contract_v3.md",
-             "docs/60_pe1_5d_ownership_contract_proposed.md", "docs/93_pe1_5_ac70_amendment.md", "docs/95_pe1_5_conditional_closure.md"]
+             "docs/60_pe1_5d_ownership_contract_proposed.md", "docs/93_pe1_5_ac70_amendment.md", "docs/95_pe1_5_conditional_closure.md", "tools/docker/verilator-5.020.Dockerfile", "Makefile"]
 OWNER_DIRECTED = {"spec/pe1_5/proof_obligations.yaml": "795486f", "docs/95_pe1_5_conditional_closure.md": "795486f"}        # docs/96: OB-2 qualified; one erratum block
 NO_ADDITIONS = ("rtl/", "sim/", "synth/", "config/", "spec/", "legacy/", "provenance/", "model/cycle/", "model/analytical/", "model/reference/", "model/planner/")
-ADDITIONS_ALLOWED = ("formal/pe2_", "model/pe2/", "results/pe2")
+ADDITIONS_ALLOWED = ("formal/pe2_", "model/pe2/", "results/pe2", "results/pe1_5_docker/")
 git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout
 
 

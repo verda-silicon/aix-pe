@@ -1,0 +1,933 @@
+{
+ "what": "stage 2: preregistered simulation runs, formal checks and synthesis runs, written before any stage 2 run",
+ "budget": {
+  "sim": 64,
+  "formal": 14400,
+  "synth": 12
+ },
+ "configuration": "full_streaming",
+ "w56_engine_source_for_simulation": {
+  "original_sha256": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "derived_sha256": "8670ef796745b156d2928b30da0fc204ca37cb6dfe459dbc5433c24d3016dfd5",
+  "substitution": "parameter W = 48 -> parameter W = 56",
+  "occurrences": 1,
+  "differing_lines": 1
+ },
+ "simulation": [
+  {
+   "id": "a_two_tiles",
+   "block": "T2-A",
+   "W": 56,
+   "base": "two_tiles",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_long_sequence",
+   "block": "T2-A",
+   "W": 56,
+   "base": "long_sequence",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_resident_operands",
+   "block": "T2-A",
+   "W": 56,
+   "base": "resident_operands",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_weight_reuse",
+   "block": "T2-A",
+   "W": 56,
+   "base": "weight_reuse",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_activation_reuse",
+   "block": "T2-A",
+   "W": 56,
+   "base": "activation_reuse",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_short_k",
+   "block": "T2-A",
+   "W": 56,
+   "base": "short_k",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_one_by_one",
+   "block": "T2-A",
+   "W": 56,
+   "base": "one_by_one",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_irregular_full",
+   "block": "T2-A",
+   "W": 56,
+   "base": "irregular_full",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_special_values",
+   "block": "T2-A",
+   "W": 56,
+   "base": "special_values",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_independent",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_independent",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_shared_weights",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_shared_weights",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_shared_resident",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_shared_resident",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_irregular",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_irregular",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_shared_mix",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_shared_mix",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_split_p1_only",
+   "block": "T2-A",
+   "W": 56,
+   "base": "split_p1_only",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_mode_transitions",
+   "block": "T2-A",
+   "W": 56,
+   "base": "mode_transitions",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_0",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_0",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_split_0",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_split_0",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_1",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_1",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_split_1",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_split_1",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_2",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_2",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_backpressure_split_2",
+   "block": "T2-A",
+   "W": 56,
+   "base": "backpressure_split_2",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_random_stalls",
+   "block": "T2-A",
+   "W": 56,
+   "base": "random_stalls",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_stalls_resident",
+   "block": "T2-A",
+   "W": 56,
+   "base": "stalls_resident",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_input_stalls",
+   "block": "T2-A",
+   "W": 56,
+   "base": "input_stalls",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_fifo_1",
+   "block": "T2-A",
+   "W": 56,
+   "base": "fifo_1",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_reset_mid_run",
+   "block": "T2-A",
+   "W": 56,
+   "base": "reset_mid_run",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_reset_split",
+   "block": "T2-A",
+   "W": 56,
+   "base": "reset_split",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_small_array",
+   "block": "T2-A",
+   "W": 56,
+   "base": "small_array",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_rect_array",
+   "block": "T2-A",
+   "W": 56,
+   "base": "rect_array",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_stream_full",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_stream_full",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_split_shared",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_split_shared",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_special_irregular",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_special_irregular",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_mode_transitions",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_mode_transitions",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_stalls_backpressure",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_stalls_backpressure",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_reset_mid_run",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_reset_mid_run",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_resident_weight",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_resident_weight",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s16_wide_exponents",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s16_wide_exponents",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_stream_full",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_stream_full",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_split_shared",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_split_shared",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_special_irregular",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_special_irregular",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_mode_transitions",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_mode_transitions",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_stalls_backpressure",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_stalls_backpressure",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "a_s64_reset_mid_run",
+   "block": "T2-A",
+   "W": 56,
+   "base": "s64_reset_mid_run",
+   "compare": "stage 1 record of the same run at W = 48"
+  },
+  {
+   "id": "b_e1_max_positive_w48",
+   "block": "T2-B",
+   "W": 48,
+   "edge": "e1_max_positive",
+   "compare": "the reference model (bench)"
+  },
+  {
+   "id": "b_e1_max_positive_w56",
+   "block": "T2-B",
+   "W": 56,
+   "edge": "e1_max_positive",
+   "compare": "b_e1_max_positive_w48 of this stage"
+  },
+  {
+   "id": "b_e2_max_negative_w48",
+   "block": "T2-B",
+   "W": 48,
+   "edge": "e2_max_negative",
+   "compare": "the reference model (bench)"
+  },
+  {
+   "id": "b_e2_max_negative_w56",
+   "block": "T2-B",
+   "W": 56,
+   "edge": "e2_max_negative",
+   "compare": "b_e2_max_negative_w48 of this stage"
+  },
+  {
+   "id": "b_e3_largest_finite_w48",
+   "block": "T2-B",
+   "W": 48,
+   "edge": "e3_largest_finite",
+   "compare": "the reference model (bench)"
+  },
+  {
+   "id": "b_e3_largest_finite_w56",
+   "block": "T2-B",
+   "W": 56,
+   "edge": "e3_largest_finite",
+   "compare": "b_e3_largest_finite_w48 of this stage"
+  },
+  {
+   "id": "b_e4_max_cancelling_w48",
+   "block": "T2-B",
+   "W": 48,
+   "edge": "e4_max_cancelling",
+   "compare": "the reference model (bench)"
+  },
+  {
+   "id": "b_e4_max_cancelling_w56",
+   "block": "T2-B",
+   "W": 56,
+   "edge": "e4_max_cancelling",
+   "compare": "b_e4_max_cancelling_w48 of this stage"
+  }
+ ],
+ "edge_patterns": {
+  "e1_max_positive": "every product +255 x 255 at zero deficit: 128 terms, the accumulator ends at 65,025 x 2^31 (just below 2^47)",
+  "e2_max_negative": "the same with negative products: the accumulator ends just above -2^47",
+  "e3_largest_finite": "every operand the largest finite BF16 (0x7F7F): the conversion overflows to infinity",
+  "e4_max_cancelling": "products of the largest magnitude with random signs: cancellation at the top of the window"
+ },
+ "formal": [
+  {
+   "name": "conv_equiv",
+   "top": "conv_eq",
+   "sources": [
+    "formal/pe2_s2/conv_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "bmc",
+   "depth": 1,
+   "timeout": 1200,
+   "expect": {
+    "asserts": 1,
+    "assumes": 0,
+    "covers": 4
+   }
+  },
+  {
+   "name": "conv_cover",
+   "top": "conv_eq",
+   "sources": [
+    "formal/pe2_s2/conv_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "cover",
+   "depth": 1,
+   "timeout": 300,
+   "expect": {
+    "asserts": 1,
+    "assumes": 0,
+    "covers": 4
+   }
+  },
+  {
+   "name": "conv_canary",
+   "top": "conv_eq",
+   "sources": [
+    "formal/pe2_s2/conv_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_CANARY"
+   ],
+   "mode": "bmc",
+   "depth": 1,
+   "timeout": 300,
+   "expect": {
+    "asserts": 2,
+    "assumes": 0,
+    "covers": 4
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "cell_base",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 300,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   },
+   "post_prep": [
+    "flatten",
+    "opt_merge",
+    "opt_clean"
+   ]
+  },
+  {
+   "name": "cell_induction",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "induction",
+   "depth": 1,
+   "timeout": 600,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   },
+   "post_prep": [
+    "flatten",
+    "opt_merge",
+    "opt_clean"
+   ]
+  },
+  {
+   "name": "cell_cover",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "cover",
+   "depth": 6,
+   "timeout": 300,
+   "expect": {
+    "asserts": 5,
+    "assumes": 2,
+    "covers": 3
+   },
+   "post_prep": [
+    "flatten",
+    "opt_merge",
+    "opt_clean"
+   ]
+  },
+  {
+   "name": "cell_canary",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_CANARY"
+   ],
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 300,
+   "expect": {
+    "asserts": 6,
+    "assumes": 2,
+    "covers": 3
+   },
+   "want": "FAIL",
+   "post_prep": [
+    "flatten",
+    "opt_merge",
+    "opt_clean"
+   ]
+  },
+  {
+   "name": "bound56_base",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_B56"
+   ],
+   "mode": "bmc",
+   "depth": 6,
+   "timeout": 300,
+   "expect": {
+    "asserts": 2,
+    "assumes": 2,
+    "covers": 2
+   }
+  },
+  {
+   "name": "bound56_induction",
+   "top": "cell_eq",
+   "sources": [
+    "formal/pe2_s2/cell_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_B56"
+   ],
+   "mode": "induction",
+   "depth": 1,
+   "timeout": 600,
+   "expect": {
+    "asserts": 2,
+    "assumes": 2,
+    "covers": 2
+   }
+  },
+  {
+   "name": "miter_bmc_d12",
+   "top": "mxs_eq",
+   "sources": [
+    "formal/pe2_s2/mxs_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "bmc",
+   "depth": 12,
+   "timeout": 3600,
+   "expect": {
+    "asserts": 9,
+    "assumes": 3,
+    "covers": 4
+   }
+  },
+  {
+   "name": "miter_cover_d12",
+   "top": "mxs_eq",
+   "sources": [
+    "formal/pe2_s2/mxs_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [],
+   "mode": "cover",
+   "depth": 12,
+   "timeout": 900,
+   "expect": {
+    "asserts": 9,
+    "assumes": 3,
+    "covers": 4
+   }
+  },
+  {
+   "name": "miter_canary",
+   "top": "mxs_eq",
+   "sources": [
+    "formal/pe2_s2/mxs_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_CANARY"
+   ],
+   "mode": "bmc",
+   "depth": 12,
+   "timeout": 600,
+   "expect": {
+    "asserts": 10,
+    "assumes": 3,
+    "covers": 4
+   },
+   "want": "FAIL"
+  },
+  {
+   "name": "miter_rst_bmc_d10",
+   "top": "mxs_eq",
+   "sources": [
+    "formal/pe2_s2/mxs_eq.sv",
+    "build/pin_pe1_5/rtl/matrix/mx_stream.v",
+    "build/pin_pe1_5/rtl/matrix/mx_cell.v",
+    "build/pin_pe1_5/rtl/matrix/win2f32.v"
+   ],
+   "params": {},
+   "defines": [
+    "S2_RST_FREE"
+   ],
+   "mode": "bmc",
+   "depth": 10,
+   "timeout": 3600,
+   "expect": {
+    "asserts": 9,
+    "assumes": 3,
+    "covers": 5
+   }
+  },
+  {
+   "name": "control_cone",
+   "mode": "structural",
+   "timeout": 300,
+   "control_outputs": [
+    "ready",
+    "busy",
+    "done",
+    "mode",
+    "out_valid",
+    "out_row",
+    "out_last",
+    "out_tag",
+    "out1_row",
+    "out1_last",
+    "out1_tag",
+    "a_use",
+    "b_use"
+   ],
+   "data_signals": [
+    "acc",
+    "a_sel",
+    "out_data",
+    "out1_data"
+   ]
+  }
+ ],
+ "assumption_provenance": {
+  "a_reset": "harness: reset in the first cycle (S2_RST_FREE: and again at any time)",
+  "a_shape0": "the engine's job contract: 1 <= m <= R (FULL) or R/2 (SPLIT), 1 <= k <= KMAX, 1 <= n <= C (as in stage 1, docs/132)",
+  "a_shape1": "the same contract for partition 1",
+  "a_terms": "the engine's job contract K <= KMAX <= 128: at most 128 terms between two `first` (S2_B56: at most 32,768, the CANDIDATE product length of docs/125; a capacity hypothesis, not an approved contract)"
+ },
+ "synthesis": [
+  {
+   "name": "cell_w48",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {
+    "W": 48
+   },
+   "scale": "one cell",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "cell_w56",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {
+    "W": 56
+   },
+   "scale": "one cell",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "conv_w48",
+   "top": "win2f32",
+   "sources": [
+    "win2f32.v"
+   ],
+   "params": {
+    "W": 48
+   },
+   "scale": "one converter",
+   "json": true,
+   "group": "diagnostic"
+  },
+  {
+   "name": "conv_w56",
+   "top": "win2f32",
+   "sources": [
+    "win2f32.v"
+   ],
+   "params": {
+    "W": 56
+   },
+   "scale": "one converter",
+   "json": true,
+   "group": "diagnostic"
+  },
+  {
+   "name": "eng8_w48",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "NC": 2,
+    "W": 48
+   },
+   "scale": "8 x 8, KMAX 128",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "eng8_w56",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 128,
+    "RW": 4,
+    "CW": 4,
+    "KW": 8,
+    "NC": 2,
+    "W": 56
+   },
+   "scale": "8 x 8, KMAX 128",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "eng16_w48",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "W": 48
+   },
+   "scale": "16 x 16, KMAX 128",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "eng16_w56",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "W": 56
+   },
+   "scale": "16 x 16, KMAX 128",
+   "json": true,
+   "group": "matched"
+  },
+  {
+   "name": "eng64_w48",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "W": 48
+   },
+   "scale": "64 x 64, KMAX 128",
+   "json": false,
+   "group": "matched"
+  },
+  {
+   "name": "eng64_w56",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "W": 56
+   },
+   "scale": "64 x 64, KMAX 128",
+   "json": false,
+   "group": "matched"
+  },
+  {
+   "name": "eng64k16_w48",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 16,
+    "RW": 7,
+    "CW": 7,
+    "KW": 5,
+    "NC": 2,
+    "W": 48
+   },
+   "scale": "64 x 64, KMAX 16",
+   "json": false,
+   "group": "contingency"
+  },
+  {
+   "name": "eng64k16_w56",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 16,
+    "RW": 7,
+    "CW": 7,
+    "KW": 5,
+    "NC": 2,
+    "W": 56
+   },
+   "scale": "64 x 64, KMAX 16",
+   "json": false,
+   "group": "contingency"
+  }
+ ],
+ "synthesis_limits": {
+  "timeout_seconds": 7200,
+  "resident_memory_gb": 20
+ }
+}

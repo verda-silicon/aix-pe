@@ -109,7 +109,7 @@ def elaborate(spec, work):
     defs = " ".join("-D" + d for d in spec.get("defines", []))
     par = "".join(f"chparam -set {k} {v} {spec['top']}\n" for k, v in spec.get("params", {}).items())
     lst = {k: os.path.join(work, k + ".txt") for k in ("assert", "assume", "cover")}
-    ys = "".join(f"read_verilog -formal -sv {defs} {p}\n" for p in spec["sources"]) + par + f"prep -top {spec['top']}\nasync2sync\nchformal -lower\ndffunmap\n" + \
+    ys = "".join(f"read_verilog -formal -sv {defs} {p}\n" for p in spec["sources"]) + par + f"prep -top {spec['top']}\n" + "".join(c + "\n" for c in spec.get("post_prep", [])) + "async2sync\nchformal -lower\ndffunmap\n" + \
         "".join(f"tee -q -o {p} select -list t:${k}\n" for k, p in lst.items()) + f"write_smt2 -wires {os.path.join(work, 'model.smt2')}\n"
     open(os.path.join(work, "run.ys"), "w").write(ys)
     r = subprocess.run(["yosys", "-q", "-s", os.path.join(work, "run.ys")], capture_output=True, text=True, cwd=ROOT)
@@ -160,7 +160,7 @@ def formal_check(ledger, spec, kind="formal"):
     want: PASS (bmc / induction: the properties hold; cover: every cover reached) or FAIL (canary: the false assertion must be found)."""
     stage = ledger.stage
     work = os.path.join(ROOT, "build", stage, "formal", spec["name"])
-    cfg = {k: spec[k] for k in ("top", "defines", "params", "mode", "depth", "timeout", "expect", "want") if k in spec}
+    cfg = {k: spec[k] for k in ("top", "defines", "params", "mode", "depth", "timeout", "expect", "want", "post_prep") if k in spec}
     m = manifest(stage, "formal__" + spec["name"], [os.path.join(ROOT, s) if not os.path.isabs(s) else s for s in spec["sources"]], cfg, f"vinfra.formal_check {spec['name']}")
     rid = ledger.plan(kind, m["key"], spec["timeout"], dict(name=spec["name"], manifest=m["name"], mode=spec["mode"], depth=spec["depth"]))
     try:

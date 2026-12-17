@@ -1,0 +1,54 @@
+{
+ "what": "the eight input sequences of the real-tensor evaluation, fixed before any model is downloaded (docs/141). Written for this purpose; no third-party text.",
+ "max_tokens": 512,
+ "sequences": [
+  {
+   "id": 0,
+   "name": "prose_en",
+   "text": "The harbour was quiet before dawn. A single lamp swung on the end of the pier, and the tide carried the smell of salt and diesel up the stone steps. Marta counted the boats twice, because the count was wrong the first time and she did not trust a number that came out differently when nobody was hurrying her. Eleven hulls, one empty mooring. She wrote the figure in the ledger, underlined it, and went to find out whose boat had not come home.",
+   "sha256": "5cebc5ccb2b430e56d9572fabe6c2131588b08df1fe0063444b95da3df0c6d82"
+  },
+  {
+   "id": 1,
+   "name": "technical_en",
+   "text": "A fixed-point accumulator adds signed terms that have been aligned to a common binary point. If every term is bounded in magnitude by T and at most n terms are added, the sum is bounded by n times T, so a register of ceil(log2(n T)) + 1 bits cannot overflow. Bits that fall below the least significant position of the register are discarded before the addition; the discarded amount per term is less than one unit in the last place, and the total truncation error therefore grows at most linearly with n.",
+   "sha256": "35c75c24f4dfbcdd91948e9c0b71b504c9553b478986db9bc874f2a2633a423d"
+  },
+  {
+   "id": 2,
+   "name": "code_python",
+   "text": "def moving_average(values, window):\n    if window <= 0:\n        raise ValueError('window must be positive')\n    total = 0.0\n    out = []\n    for i, v in enumerate(values):\n        total += v\n        if i >= window:\n            total -= values[i - window]\n        if i >= window - 1:\n            out.append(total / window)\n    return out\n\nprint(moving_average([1, 2, 3, 4, 5, 6], 3))\n",
+   "sha256": "9dc055a0a4339e31defd273a1d55de4f83a231c7762796981fd4ceba73736dab"
+  },
+  {
+   "id": 3,
+   "name": "dialogue_en",
+   "text": "User: My sourdough starter smells like nail polish remover. Is it ruined?\nAssistant: Probably not. That sharp smell usually means the starter is hungry: the yeast has used up its food and is producing more acetone-like compounds. Discard most of it, feed the rest with equal weights of flour and water, and keep it somewhere warm. After two or three feedings a day apart it should smell pleasantly sour again.\nUser: And if it has a pink streak?\nAssistant: Then throw it away. Pink or orange streaks are a sign of contamination.",
+   "sha256": "41cccaea7e863cce6bdb8036fa731e0971f20cbc20455a27f08d9f9370e0752e"
+  },
+  {
+   "id": 4,
+   "name": "chinese",
+   "text": "清晨的菜市场比任何闹钟都准时。卖豆腐的老人把木板一块一块卸下来,热气从纱布底下冒出来,隔壁摊位的收音机里正在播报天气:今天多云转晴,午后有短时阵雨,气温十八到二十六度。她挑了两块嫩豆腐,又买了一把小葱,心里盘算着中午的汤要不要多放一点胡椒。",
+   "sha256": "f3ac5235667e7cddeecb48f4dfc3588c636921b886c9751c00e280b67fab252a"
+  },
+  {
+   "id": 5,
+   "name": "numbers_table",
+   "text": "Station, Jan, Feb, Mar, Apr, May, Jun\nNorthfield, 3.1, 4.0, 7.6, 11.2, 15.8, 19.4\nEast Quay, 5.4, 5.9, 8.1, 10.7, 14.0, 17.2\nHigh Moor, -1.2, -0.4, 2.9, 6.8, 11.1, 14.6\nThe mean of the June column is 17.07 degrees, and High Moor is the only station with a monthly mean below zero. Differences between the coast and the moor are largest in winter, 6.6 degrees in January, and shrink to 2.6 degrees by June.",
+   "sha256": "f2105695d801affa71abff50b906718b341e87b99bb2ebc69cd080547abb6079"
+  },
+  {
+   "id": 6,
+   "name": "instructions_de",
+   "text": "Zum Wechseln des Fahrradschlauchs wird zuerst die Bremse geöffnet und das Laufrad ausgebaut. Danach lässt man die restliche Luft ab und hebt den Mantel auf einer Seite mit zwei Reifenhebern über die Felge. Der alte Schlauch wird herausgezogen, der Mantel innen mit den Fingern auf Dornen oder Glassplitter abgetastet. Den neuen Schlauch leicht aufpumpen, einlegen, den Mantel von Hand zurück auf die Felge drücken und erst dann auf den vollen Druck bringen.",
+   "sha256": "b3c44ae49550ff76475e1450e8d20b7e4b241efc5daba4b6815a25cd4487efa0"
+  },
+  {
+   "id": 7,
+   "name": "math_reasoning",
+   "text": "Question: A tank holds 240 litres and is filled by two pipes. The first alone fills it in 40 minutes, the second alone in 60 minutes. Both are opened together, but after 12 minutes the first pipe is closed. How long does the second pipe need to finish?\nReasoning: the first pipe delivers 6 litres per minute and the second 4 litres per minute. Together they deliver 10 litres per minute, so after 12 minutes the tank holds 120 litres. The remaining 120 litres at 4 litres per minute take 30 minutes.\nAnswer: 30 minutes.",
+   "sha256": "35cf3560f94a9c123bc6a26fc9e19b0899fb1c1a8c483ecab88b37dace42a57c"
+  }
+ ]
+}

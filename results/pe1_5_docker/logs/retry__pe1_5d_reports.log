@@ -1,0 +1,5 @@
+python3 tools/pe1_5f3_report.py --check
+docs/87: DIFFERS from the results
+
+--- stderr ---
+make: *** [Makefile:209: pe1_5d-reports] Error 1

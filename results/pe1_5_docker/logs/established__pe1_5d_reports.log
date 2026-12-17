@@ -1,0 +1,22 @@
+python3 tools/pe1_5f3_report.py --check
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/w/tools/pe1_5f3_report.py", line 165, in <module>
+    t = build(); p = os.path.join(ROOT, "docs", "87_pe1_5f3_results.md")
+        ^^^^^^^
+  File "/w/tools/pe1_5f3_report.py", line 99, in build
+    if fh(f) != h:
+       ^^^^^
+  File "/w/tools/pe1_5f3_report.py", line 32, in fh
+    return hashlib.sha256(subprocess.run(["git", "show", f"{STAGE_COMMIT}:{f}"], cwd=ROOT, capture_output=True).stdout).hexdigest()[:16]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'git'
+make: *** [Makefile:209: pe1_5d-reports] Error 1

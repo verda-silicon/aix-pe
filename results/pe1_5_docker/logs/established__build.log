@@ -1,0 +1,31 @@
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from verilator-5.020.Dockerfile
+#1 transferring dockerfile: 611B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends verilator g++ make cmake zlib1g-dev python3 python3-numpy python3-yaml python3-pytest ca-certificates && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:bdfc1c43d04678be1860a02792d4d36e82fda2dd9dfd65fd39f0148c0d029912 done
+#6 exporting config sha256:9f64bedcd8a7c0ee03aaf71159382ec0285aedccc5e9f6e3a6869c429c07209b done
+#6 exporting attestation manifest sha256:6eef5feeed09ca6e711c604c44e5b98c957a57e5f6adb7422142635e21606e96 done
+#6 exporting manifest list sha256:aa75b5d7a4ce38a1955430d45abc09fafe9c8752415864731d998fae9b5fe659 done
+#6 naming to docker.io/library/aix-pe-verilator-5.020:latest done
+#6 unpacking to docker.io/library/aix-pe-verilator-5.020:latest done
+#6 DONE 0.0s
