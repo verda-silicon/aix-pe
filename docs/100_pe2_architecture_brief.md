@@ -155,6 +155,10 @@ implementation is proposed (owner, docs/99 item 6).
 
 None of these is resolved here. `aix-arch` is not modified.
 
+> ERRATA (added at Gate B; docs/106 section 1): AD-2 below is WRONG in saying the multi-K-block result "is not stated": aix-arch docs/42 states that
+> blocks are combined in binary32. It is a DISCREPANCY with the owner's PE-2 requirement, not a gap (docs/110 section 6). And section 6's statement that
+> no reduced-scale base exists is wrong: bases at 8 x 8 and 16 x 16 existed; what did not exist was any reduced-scale RUN of the candidate.
+
 | id | finding | kind | needed |
 |---|---|---|---|
 | AD-1 | **PE-local accumulation across K-blocks is in PE-2's scope (docs/99) and is defined nowhere in the pinned architecture**: no accumulator handoff, no K-block semantics; the last architecture phase excluded K-blocking; the engine drains every job | GAP between the PE-2 definition and the upper-level architecture | the owner's direction on section 5 (which candidates are admissible; whether KA-0 or KA-3 can satisfy "where required"), or an architecture-level statement of the semantics |

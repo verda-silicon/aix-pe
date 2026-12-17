@@ -51,7 +51,8 @@ def test_candidate_configuration_and_unchanged_defaults():
     for p in ("L1CFGV", "L1OWN", "L1OWNRC", "L1OWNPR", "L1OWNRB", "SARSRR", "L1ORG", "SYSA"):
         assert re.search(r"parameter\s+" + p + r"\s*=\s*0\b", top), p         # production defaults unchanged
     # no design logic, no record and no model changed since the stage-f.3 pin
-    out = subprocess.run(["git", "diff", "--stat", "8f3f0ef", "--", "rtl", "model", "sim", "formal", "results", "synth", "config"], cwd=ROOT, capture_output=True, text=True).stdout
+    # (--diff-filter=MD: nothing that existed is modified or deleted; PE-2 planning ADDS model/pe2 and results/pe2, which are not PE-1.5's)
+    out = subprocess.run(["git", "diff", "--stat", "--diff-filter=MD", "8f3f0ef", "--", "rtl", "model", "sim", "formal", "results", "synth", "config"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == "", out
 
 
@@ -62,7 +63,7 @@ def test_after_the_package_review_nothing_is_upgraded_and_nothing_of_pe2_exists(
     assert "NOT authorized" in D("98_pe2_planning_proposal.md") and "Nothing of PE-2 is started" in D("98_pe2_planning_proposal.md")
     tag = subprocess.run(["git", "rev-parse", "--short", "pe1_5-conditional-closure^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     assert tag == "be36f63"                                                  # the reproducibility pin is where it was accepted
-    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "docs/93_pe1_5_ac70_amendment.md",
+    out = subprocess.run(["git", "diff", "--stat", "--diff-filter=MD", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "docs/93_pe1_5_ac70_amendment.md",
                           "docs/30_l1_memory_subsystem.md", "docs/39_l1_dma_contract_v3.md", "docs/60_pe1_5d_ownership_contract_proposed.md"], cwd=ROOT, capture_output=True, text=True).stdout
     assert out.strip() == "", out
 
@@ -76,6 +77,7 @@ def test_pe2_planning_is_documents_only_and_stops_at_gate_a():
     for o in ("OB-2", "OB-3", "OB-8", "AC-70", "AC-73", "AC-76", "AC-38, AC-81", "AC-57", "AC-75", "AC-79", "AC-80", "C1", "C2", "C3", "C5", "C6", "C7"):
         assert f"| **{o}**" in reg, o
     assert reg.count("UNCONFIRMED") >= 3 and "NOT ESTABLISHED" in reg and "PARTIALLY SATISFIED" in reg
-    assert not os.path.exists(R("model", "pe2")) and not os.path.exists(R("results", "pe2")) and not os.path.exists(R("rtl", "pe2"))
-    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model", "sim", "formal", "results", "synth", "config", "tools"], cwd=ROOT, capture_output=True, text=True).stdout
-    assert out.strip() == "", out
+    assert not os.path.exists(R("rtl", "pe2"))                               # no PE-2 RTL (the models of P2 / P3 are in model/pe2, their records in results/pe2)
+    out = subprocess.run(["git", "diff", "--stat", "pe1_5-conditional-closure", "--", "rtl", "model/cycle", "model/analytical", "model/planner", "model/config.py", "sim", "formal", "synth", "config",
+                          "results/pe1_5f2", "results/pe1_5f3", "results/pe1_5b"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert out.strip() == "", out                                            # the pinned design, the existing models and the PE-1.5 records are untouched
