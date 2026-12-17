@@ -1,0 +1,38 @@
+{
+ "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "abc": [
+  "UC Berkeley, ABC 1.01 (compiled Nov 12 2026 06:59:14)"
+ ],
+ "sta": {
+  "tool": "OpenSTA (Parallax Software), version printed by the tool in every run",
+  "image": "openroad/opensta@sha256:e24696d1d6b33af148f1be0c8d4e2fb9bcd66e2b728cbb041b38d24474c7efd8",
+  "image_inspect": "sha256:e24696d1d6b33af148f1be0c8d4e2fb9bcd66e2b728cbb041b38d24474c7efd8 amd64 linux 688487467 2026-12-17T15:48:54.695567552Z",
+  "platform": "linux/amd64 under emulation on Apple silicon (speed only)"
+ },
+ "library": {
+  "name": "ASAP7 7.5-track standard cells, RVT, typical corner TT 0.7 V 25 C, NLDM",
+  "licence": "BSD 3-Clause (text in the header of every library file; Arizona State University)",
+  "predictive": true,
+  "source": "github.com/The-OpenROAD-Project/OpenROAD-flow-scripts, flow/platforms/asap7/lib/NLDM, commit c803ad6d0034267747b28f3bdcf41dca2471da12 (platform package version 1.7)",
+  "files": {
+   "asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib": "fa92e6ab1481810602811b1eea54bc016a341f11fb5188d7512c026599adf038",
+   "asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib": "a4ceb32e418e1aac8667e28fbd8e9e46baf520180be4db075598a4d7c681a56e",
+   "asap7sc7p5t_AO_RVT_TT_nldm_211120.lib": "b1ece108c0a2acd8d01c05cee6daee2834425037b1d9aad625d6f1dd640f1940",
+   "asap7sc7p5t_OA_RVT_TT_nldm_211120.lib": "6529c6c72465cd133dfbfb03952327ab2774bb6aa4be866d78fd7bc6c58c9f6f",
+   "asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3"
+  },
+  "library_revision_field": "1.0",
+  "date_field": "Fri Nov 27 12:11:00 2020"
+ },
+ "snapshot": "build/pin_pe1_5 at tag pe1_5-conditional-closure",
+ "period_ps": 2000,
+ "limits": {
+  "yosys_seconds": 5400,
+  "sta_seconds": 3600,
+  "rss_gb": 20
+ },
+ "profiles": {
+  "A": "area-oriented: `synth -flatten` (with its generic ABC restructuring), then `abc -liberty` without a delay target and without constraints",
+  "T": "timing-oriented: `synth -flatten -noabc` (the arithmetic structures of the technology-independent mapping are kept), then `abc -liberty -D 1 -constr` (delay target 1 ps, i.e. as fast as the mapper gets in ONE mapping; driving cell BUFx2, load 3.898 fF; buffering and sizing enabled by the constraint file)"
+ }
+}

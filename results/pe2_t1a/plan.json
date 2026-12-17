@@ -1,0 +1,269 @@
+{
+ "stage": "pe2_t1a",
+ "budget": {
+  "synth": 24
+ },
+ "period_ps": 2000,
+ "limits": {
+  "yosys_seconds": 5400,
+  "sta_seconds": 3600,
+  "rss_gb": 20
+ },
+ "profiles": {
+  "A": {
+   "what": "area-oriented: `synth -flatten` (with its generic ABC restructuring), then `abc -liberty` without a delay target and without constraints",
+   "synth": "synth -top {top} -flatten",
+   "abc": "abc {libs}"
+  },
+  "T": {
+   "what": "timing-oriented: `synth -flatten -noabc` (the arithmetic structures of the technology-independent mapping are kept), then `abc -liberty -D 1 -constr` (delay target 1 ps, i.e. as fast as the mapper gets in ONE mapping; driving cell BUFx2, load 3.898 fF; buffering and sizing enabled by the constraint file)",
+   "synth": "synth -top {top} -flatten -noabc",
+   "abc": "abc {libs} -D 1 -constr {constr}"
+  }
+ },
+ "executions": [
+  {
+   "name": "cell_w48_A",
+   "design": "cell",
+   "W": 48,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {},
+   "scale": "one mx_cell",
+   "acc": "acc_*"
+  },
+  {
+   "name": "cell_w48_T",
+   "design": "cell",
+   "W": 48,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {},
+   "scale": "one mx_cell",
+   "acc": "acc_*"
+  },
+  {
+   "name": "cell_w56_A",
+   "design": "cell",
+   "W": 56,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {},
+   "scale": "one mx_cell",
+   "acc": "acc_*"
+  },
+  {
+   "name": "cell_w56_T",
+   "design": "cell",
+   "W": 56,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_cell",
+   "sources": [
+    "mx_cell.v"
+   ],
+   "params": {},
+   "scale": "one mx_cell",
+   "acc": "acc_*"
+  },
+  {
+   "name": "eng8_w48_A",
+   "design": "eng8",
+   "W": 48,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng8_w48_T",
+   "design": "eng8",
+   "W": 48,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng8_w56_A",
+   "design": "eng8",
+   "W": 56,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng8_w56_T",
+   "design": "eng8",
+   "W": 56,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 8,
+    "C": 8,
+    "KMAX": 16,
+    "RW": 4,
+    "CW": 4,
+    "KW": 5
+   },
+   "scale": "engine 8 x 8, KMAX 16 (the module's default size), two contexts",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng16_w48_A",
+   "design": "eng16",
+   "W": 48,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng16_w48_T",
+   "design": "eng16",
+   "W": 48,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng16_w56_A",
+   "design": "eng16",
+   "W": 56,
+   "S": 24,
+   "profile": "A",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*"
+  },
+  {
+   "name": "eng16_w56_T",
+   "design": "eng16",
+   "W": 56,
+   "S": 24,
+   "profile": "T",
+   "top": "mx_stream",
+   "sources": [
+    "mx_stream.v",
+    "mx_cell.v",
+    "win2f32.v"
+   ],
+   "params": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 16,
+    "RW": 5,
+    "CW": 5,
+    "KW": 5
+   },
+   "scale": "engine 16 x 16, KMAX 16",
+   "acc": "*u_cell.acc_*"
+  }
+ ],
+ "not_executed": {
+  "W64_S32": "blocked: needs a functional RTL modification of mx_cell (docs/166 section 2)"
+ }
+}
