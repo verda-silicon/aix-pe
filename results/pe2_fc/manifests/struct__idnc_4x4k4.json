@@ -1,0 +1,48 @@
+{
+ "command": "python3 tools/pe2_fc.py struct idnc_4x4k4",
+ "config": {
+  "kind": "idnc",
+  "params": {
+   "C": 4,
+   "CARB": 1,
+   "CW": 3,
+   "KMAX": 4,
+   "KW": 3,
+   "NBW": 2,
+   "NC": 2,
+   "NCB": 1,
+   "R": 4,
+   "RW": 3,
+   "TW": 8
+  },
+  "size": "4x4k4"
+ },
+ "key": "4e447fbd0ac93088",
+ "name": "struct__idnc_4x4k4",
+ "repository": {
+  "dirty": [],
+  "revision": "b6ebd5694db265bc612bd789c40e75238358a2ea"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "formal/pe2_fc/ctl_top_c.sv": "5f7ee80ef3bb1231e45e4efd948d9bc7e8e7e2612c1f8434622857e0c805c5f1",
+  "formal/pe2_fc/stubs_leaf.sv": "22f69038a9e9f7644c0ce5fc6a4aa4bdf80c82bda5b3f990bcd864db5e812df0",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d",
+  "tools/pe2_fc_struct.py": "51faa3dca8de5ce9b01b9938352c47f6a36c9f073ac3ac6ef43675569e62978f"
+ },
+ "stage": "pe2_fc",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

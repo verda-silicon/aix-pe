@@ -61,6 +61,8 @@ STRUCT = {}
 for _t in SIZES:
     STRUCT[f"ref_{_t}"] = dict(kind="ref", size=_t); STRUCT[f"idnc_{_t}"] = dict(kind="idnc", size=_t); STRUCT[f"xc_{_t}"] = dict(kind="xc", size=_t)
 STRUCT["ghost_4x4k4"] = dict(kind="ghost", size="4x4k4")
+for _t in SIZES:                                                    # amendment FC-A1 (docs/171 section 6a): XC with the accumulator leaves recognized under the name the tool gives them
+    STRUCT[f"xc2_{_t}"] = dict(kind="xc2", size=_t)
 GHOST = r"^dut\.pd_(cnt|wp|rp|rc|qt|qm|seen_full|seen_done)(\[|$)"
 LABELS = ["g_onehot", "g_bound0", "g_bound1", "g_tag0", "g_tag1", "g_last0", "g_last1", "g_busy0", "g_busy1", "g_quiet0", "g_quiet1", "g_ready1", "g_done0", "g_done1", "g_mode", "g_reset"]
 
@@ -100,8 +102,9 @@ def struct(names):
             elif s["kind"] == "idnc":                            # control identity W = 48 / W = 56 on the abstraction at the candidate parameters
                 a, _ = S.closure(js(work, "ctl_48", [F + "ctl_top_c.sv"] + absd, "ctl_top_c", dict(p, W=48)), root_outputs=CTRL); b, _ = S.closure(js(work, "ctl_56", [F + "ctl_top_c.sv"] + absd, "ctl_top_c", dict(p, W=56)), root_outputs=CTRL)
                 same, diff = S.same(a, b); ok = same and a["state_elements"] > 20 and len(a["roots"]) == len(CTRL) and a["free_unnamed"] == 0; out = dict(w48=brief(a), w56=brief(b), identical=same, differences=diff[:10])
-            elif s["kind"] == "xc":                              # interconnect identity including the read-out selection
-                pat = r"u_cell\.acc_l\[(\d+)\]"; gen = lambda n: (lambda mm: n[:mm.start(1)] + "*" + n[mm.end(1):] if mm else n)(re.search(pat, n)); res = {}
+            elif s["kind"] in ("xc", "xc2"):                     # interconnect identity including the read-out selection
+                x2 = s["kind"] == "xc2"                           # FC-A1: a cell's accumulator output is named by its smallest public alias, the engine's array `acc_w[<row * C + column>][<bit>]`
+                pat = r"^acc_w\[\d+\]\[(\d+)\]$" if x2 else r"u_cell\.acc_l\[(\d+)\]"; gen = lambda n: (lambda mm: n[:mm.start(1)] + "*" + n[mm.end(1):] if mm else n)(re.search(pat, n)); res = {}
                 sinks = [r"\.u_cell\.(a_s|b_s|v_s|f_s|en_s|rst_s)$", r"\.u_conv\.(ebase_s|fl_s)$"]
                 for w in (48, 56):
                     mod = js(work, f"x_{w}", [SNAPR + "mx_stream.v", F + "stubs_leaf.sv"], "mx_stream", dict(p, W=w, PART=1), pre="opt_clean")
@@ -109,7 +112,13 @@ def struct(names):
                     N0 = S.Net(mod); cols = {}; bad = []
                     for nm, bits in sorted(N0.nets(r"g_conv\[\d+\]\.u_conv\.acc_s$").items()):
                         j = int(re.search(r"g_conv\[(\d+)\]", nm).group(1)); okb, d = S.bit_uniform(N0, bits, pat)
-                        lv = {lf[1] for lf in N0.leaves(bits[0]) if lf[0] == "free" and "acc_l" in lf[1]}; rows = sorted(int(re.search(r"g_row\[(\d+)\]", x).group(1)) for x in lv); colset = {int(re.search(r"g_col\[(\d+)\]", x).group(1)) for x in lv}
+                        if x2:
+                            fl = sorted(int(re.match(r"acc_w\[(\d+)\]", lf[1]).group(1)) for lf in N0.leaves(bits[0]) if lf[0] == "free" and lf[1].startswith("acc_w[")); rows = [i // c for i in fl]; colset = {i % c for i in fl}
+                            for rr in range(r):                   # the name really is that cell's output: the bit of `acc_w[rr * c + j]` is the bit of the leaf net of cell (rr, j)
+                                if mod["netnames"][f"acc_w[{rr * c + j}]"]["bits"] != mod["netnames"][f"g_row[{rr}].g_col[{j}].u_cell.acc_l"]["bits"]:
+                                    rows = ["alias mismatch"]
+                        else:
+                            lv = {lf[1] for lf in N0.leaves(bits[0]) if lf[0] == "free" and "acc_l" in lf[1]}; rows = sorted(int(re.search(r"g_row\[(\d+)\]", x).group(1)) for x in lv); colset = {int(re.search(r"g_col\[(\d+)\]", x).group(1)) for x in lv}
                         if not (okb and len(bits) == w and rows == list(range(r)) and colset == {j}):
                             bad.append((j, d, rows[:4], sorted(colset)[:4]))
                         cols[j] = d["generic_signature"]
