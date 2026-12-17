@@ -164,10 +164,17 @@ def formal_plan():
             f("miter_rst_bmc_d10", "mxs_eq", eng, "bmc", 10, 3600, 9, 3, 5, pm, ["S2_RST_FREE"])]
 
 
+def formal_contingency():
+    """docs/145 amendment A-2 (recorded before execution): the two induction checks again at k = 2, after the preregistered k = 1 checks were NOT ESTABLISHED.
+    Not part of plan.json; the k = 1 records stay."""
+    P = {f["name"]: f for f in formal_plan()}
+    return [dict(P[n], name=n + "_k2", depth=2) for n in ("cell_induction", "bound56_induction")]
+
+
 def formal(names, dev=None):
     led = V.Ledger(STAGE, BUDGET)
     done = {e["name"] for e in led.lines() if e["event"] == "planned" and e["kind"] == "formal"}
-    for f in formal_plan():
+    for f in formal_plan() + [c for c in formal_contingency() if c["name"] in names]:
         if names and f["name"] not in names:
             continue
         if dev:
