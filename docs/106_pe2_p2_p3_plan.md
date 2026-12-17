@@ -127,3 +127,19 @@ of any PE-1.5 record, contract or default.
   regular W-STREAM instances.
 - **Every scale has its own memory organisation** (8 banks of R-byte words with this generator: 8, 16, 32 and 64 bytes): stated with every result.
 - **An instance the planner cannot plan** is recorded in the manifest as a blocker and is not replaced.
+
+**Addition 2 (after the development block, before the holdout manifest).**
+- **Development block D: 36 of 36 runs executed and passed their content checks** on the pinned RTL (8 x 8: 10, 16 x 16: 14, 32 x 32: 2, 64 x 64: 10;
+  records `results/pe2/raw/`, `val_D.csv`). These are the first runs of the candidate below 64 x 64.
+- **One change of the model from development data.** Model V2 applied at the reduced scales was low by a CONSTANT of about 30 cycles on every run in
+  which the system side refills (8 x 8 mean absolute error 3.19 %, above the 3 % per-scale threshold; 16 x 16 1.02 %; 32 x 32 0.88 %; 64 x 64 2.22 %).
+  The PE-2 model gets ONE constant that V2 does not have: `SYS_START`, the system side issues no operation in the first SYS_START cycles (attributed
+  to the candidate's start-up: port opening, valid configuration, first region control; the attribution is by reading, the value is CALIBRATED on D:
+  among 0, 20, 24, 28, 30, 32, 36 the value 30 gives the smallest error at every reduced scale and makes the two 32 x 32 runs exact).
+  `SYS_START = 30`; model version `pe2-m0.2`. With it on D: 8 x 8 mean 1.18 % (worst 3.46 %), 16 x 16 0.97 % (3.49 %), 32 x 32 0.00 %, 64 x 64
+  2.25 % (8.66 %). Model V2 itself is unchanged; `pe2-m0` with SYS_START = 0 is asserted equal to V2 on every run.
+- **Freeze.** `pe2-m0.2` is the version evaluated on the holdout block. The holdout manifest names it. H is evaluated ONCE; nothing in the reference
+  mode is changed after H's runs are compared, and if a later version exists H does not validate it.
+- **Known weak classes on D, not repaired:** binding credits (2) at long latency, where the model is high by up to 8.7 % (V2's known pessimism: it
+  holds a credit from an operation's start); a gated interface, where it is low by up to 6.7 % and the split between waiting for operands and waiting
+  for read-outs is wrong on one run by 22 points of the cycles. Counter comparison on D: traffic equal on 36 of 36; operand-wait within 5 points on 34.

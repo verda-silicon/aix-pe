@@ -3,8 +3,9 @@
 Cycle-stepped, transaction-granular. Its memory, engine and external components are Model V2's (model/cycle/sched_v2.py over model/cycle/sched.py and
 l1cyc.py), IMPORTED UNCHANGED: this file subclasses SchedV2 and edits nothing there.
 
-REFERENCE MODE (nctx = 2, lookahead = 0, kacc = "export"): the class behaves exactly as SchedV2 (asserted by tools/pe2_model.py on every workload it
-is run on). That mode is what the RTL runs of the pinned subsystem validate, per scale.
+REFERENCE MODE (nctx = 2, lookahead = 0, kacc = "export"): Model V2 plus ONE constant, SYS_START: the system side issues no operation in the first
+SYS_START cycles (the candidate's start-up: port opening, valid configuration, first region control). With SYS_START = 0 the class is exactly SchedV2
+(asserted by tools/pe2_model.py on every workload it is run on). The reference mode is what the RTL runs of the pinned subsystem validate, per scale.
 
 EXTENSIONS, each MODEL-ONLY (no RTL has the behaviour):
   nctx        operand contexts per operand buffer (the engine has 2). Any number: the sequencer's context rules are V2's, over a longer or shorter list.
@@ -26,14 +27,16 @@ analytically, not timed.
 from model.cycle import sched as SC, sched_v2 as V2
 from model.cycle.sched_e import AGENT_ISSUE
 
-VERSION = "pe2-m0.1"
+VERSION = "pe2-m0.2"
+SYS_START = 30     # cycles before the system side's first operation (0: Model V2 exactly). CALIBRATED on the 36 development runs only (docs/106 addition 2);
+                   # frozen before the holdout block was run. The one constant by which the reference mode differs from Model V2
 KACC = ("export", "b32", "resident", "spill")
 
 
 class PE2Sched(V2.SchedV2):
-    def __init__(self, w, *a, nctx=2, lookahead=0, kacc="export", kpos=None, **k):
+    def __init__(self, w, *a, nctx=2, lookahead=0, kacc="export", kpos=None, sys_start=0, **k):
         assert kacc in KACC and nctx >= 1 and lookahead >= 0
-        self.p2 = dict(nctx=nctx, lookahead=lookahead, kacc=kacc, kpos=dict(kpos or {}))
+        self.p2 = dict(nctx=nctx, lookahead=lookahead, kacc=kacc, kpos=dict(kpos or {}), sys_start=sys_start)
         self.p2_overtakes = 0
         super().__init__(w, *a, **k)
 
@@ -43,6 +46,10 @@ class PE2Sched(V2.SchedV2):
         if n != 2:
             self.ctxA = {h: [dict(block=None, free=0, claim=False) for _ in range(n)] for h in ("F", 0, 1)}
             self.ctxB = {b: [dict(block=None, free=0, claim=False, ready=0) for _ in range(n)] for b in (0, 1)}
+
+    # ---- start-up of the system side (candidate configuration: port opening, valid configuration, the first region control): no operation before it
+    def _sys_ready(self, o, c):
+        return c >= self.p2["sys_start"] and super()._sys_ready(o, c)
 
     # ---- sequencing policy
     def _issuable(self, p, t, c):
@@ -115,12 +122,13 @@ def products(w, group):
     return kpos
 
 
-def run(w, hw=None, opt=None, ext=None, kl=None, nctx=2, lookahead=0, kacc="export", kpos=None, record=False):
+def run(w, hw=None, opt=None, ext=None, kl=None, nctx=2, lookahead=0, kacc="export", kpos=None, record=False, sys_start=None):
     """the model on a workload. hw: the hardware section (default the workload's); opt: xlat, xshared; ext: dict(width, on, period)"""
     hw = hw if hw is not None else w["hardware"]; opt = opt or {}; ext = ext or dict(width=4)
     k = dict(SC.K); k["xs_issue"] = SC.K["xs_issue"] + (AGENT_ISSUE if hw.get("SYSA") else 0)
     e = SC.Ext(width=ext["width"], on=ext.get("on", 0), period=ext.get("period", 0), latency=opt.get("xlat", 0), shared=bool(opt.get("xshared", 0)), write_outstanding=hw.get("SAFW", 2), read_outstanding=hw.get("SAFR", 2))
-    m = PE2Sched(w, ext=e, k=k, kl=kl, credits=hw.get("SACR", 4), credit_mode=hw.get("SACRM", 1), nctx=nctx, lookahead=lookahead, kacc=kacc, kpos=kpos, record=record)
+    m = PE2Sched(w, ext=e, k=k, kl=kl, credits=hw.get("SACR", 4), credit_mode=hw.get("SACRM", 1), nctx=nctx, lookahead=lookahead, kacc=kacc, kpos=kpos, record=record,
+                 sys_start=SYS_START if sys_start is None else sys_start)
     r = m.run(None)
     r["pe2"] = dict(version=VERSION, nctx=nctx, lookahead=lookahead, kacc=kacc, products=len({(i, s) for i, s in (kpos or {}).values() if i == 0}), overtakes=m.p2_overtakes)
     return r
