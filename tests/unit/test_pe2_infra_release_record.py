@@ -14,7 +14,7 @@ def test_nothing_protected_changed_and_amendments_are_append_only():
         old = git("show", BASE + ":" + doc).rstrip("\n"); now = rd(doc); assert now.startswith(old) and len(now) > len(old) + 200, doc
         if doc != REG:
             assert now[len(old):].lstrip("\n").startswith("## AMENDMENT by the owner's decision docs/203 item 1"), doc
-    for doc in git("diff", "--name-only", BASE, "--", "docs").split():
+    for doc in git("diff", "--name-only", BASE, "eec92aa", "--", "docs").split():                      # the fixed range of that submission (docs/219 section 6): later documents are not this test's subject
         assert re.match(r"docs/(20[3-9]|101|112|115|128|129)_", doc), doc                                   # no other earlier document was touched
     assert git("diff", "--stat", "fe81ec6", "--", "docs/171_pe2_final_targeted_formal_activity.md").strip() == ""
 

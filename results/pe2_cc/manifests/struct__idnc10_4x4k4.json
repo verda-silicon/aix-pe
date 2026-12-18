@@ -1,0 +1,42 @@
+{
+ "command": "python3 tools/pe2_cc.py run idnc10_4x4k4",
+ "config": {
+  "depth": 0,
+  "kind": "idnc",
+  "mode": "structural",
+  "size": "4x4k4",
+  "timeout": 0
+ },
+ "key": "5e7543aac5f35130",
+ "name": "struct__idnc10_4x4k4",
+ "repository": {
+  "dirty": [],
+  "revision": "b5e2b4f2dea0560451cdf3110ae08a6d2a64fea5"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "formal/pe2_fc/ctl_top_c.sv": "5f7ee80ef3bb1231e45e4efd948d9bc7e8e7e2612c1f8434622857e0c805c5f1",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d",
+  "spec/pe1_5/candidate_configuration.yaml": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+  "tools/cprov.py": "b4c1f19a346f24f24167d92150c05617c72cb5752471b2dceeed85a09d376630",
+  "tools/cprov_parameter_map.yaml": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+  "tools/pe2_cc.py": "b23e11ab3983550b2d1001976b7c56b797ee5b2ed80eb477ec9de7776d7c04f3",
+  "tools/pe2_fc_struct.py": "51faa3dca8de5ce9b01b9938352c47f6a36c9f073ac3ac6ef43675569e62978f",
+  "tools/pe2_fr.py": "5822f328526f6d0e94b28ba4163cf92b32c35e50e62590a914e4ad5e23a43ecd",
+  "tools/pe2_pd.py": "a5055360bb1d66c71890bfcd7d21e18d2c5d1958e3a68d44f277fc78fcbc5f71",
+  "tools/vinfra.py": "9adfd6868850e25edde0fe24f6fec6fd821be938c697b3e9907ffdbe5ba663e2"
+ },
+ "stage": "pe2_cc",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
