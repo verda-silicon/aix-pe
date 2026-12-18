@@ -1,0 +1,4 @@
+{"kind": "project-elaboration-yosys", "number": 7, "ok": true, "time": "2026-12-18T02:24:49", "what": "r2_tw8_4x4k4"}
+{"kind": "project-elaboration-yosys", "number": 8, "ok": true, "time": "2026-12-18T02:24:50", "what": "r2_cand_4x4k4"}
+{"kind": "project-elaboration-yosys", "number": 9, "ok": true, "time": "2026-12-18T02:24:58", "what": "r2_cand_16x16k128"}
+{"kind": "project-elaboration-yosys", "number": 10, "ok": true, "time": "2026-12-18T02:27:33", "what": "r2_cand_64x64k128"}

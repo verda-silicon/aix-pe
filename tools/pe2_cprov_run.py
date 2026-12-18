@@ -144,7 +144,10 @@ def passes2():
         try:
             one(name, size, tw)
         except Exception as e:
-            print(name, "FAILED; STOP", f"{type(e).__name__}: {e}"[-700:], flush=True); break
+            print(name, "FAILED; STOP", f"{type(e).__name__}: {e}"[-700:], flush=True)
+            if CP.stopped() is None:
+                CP.mark_unexpected(name, f"after the elaboration: {type(e).__name__}: {e}")
+            break
         ev = evaluate(json.load(open(f))); print(name, {m: (v["outcome"], v["label"], v["config_hash"]) for m, v in ev["modules"].items()}, "as expected" if ev["as_expected"] else "UNEXPECTED", ev["unexpected"], flush=True)
         if not ev["as_expected"]:
             CP.mark_unexpected(name, "; ".join(ev["unexpected"])); print("STOP: unexpected outcome; no further pass"); break

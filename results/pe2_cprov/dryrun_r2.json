@@ -1,0 +1,925 @@
+{
+ "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+ "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+ "map_version": "pmap-1.1",
+ "passes_used": 10,
+ "runs": {
+  "r2_cand_16x16k128": {
+   "as_expected": true,
+   "expected": {
+    "label": "CANDIDATE-REDUCED(C, CW, R, RW)",
+    "outcome": "ACCEPTED"
+   },
+   "modules": {
+    "mx_cell": {
+     "config_hash": "ea2595522ffd7012",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "ea2595522ffd7012",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_cell",
+      "parameters": {
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (passed by mx_stream as .S(S))",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "mx_stream": {
+     "config_hash": "09a319dc8e6f03d6",
+     "label": "CANDIDATE-REDUCED(C, CW, R, RW)",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "09a319dc8e6f03d6",
+      "label": "CANDIDATE-REDUCED(C, CW, R, RW)",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_stream",
+      "parameters": {
+       "AW": {
+        "candidate": 128,
+        "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+        "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 128
+       },
+       "C": {
+        "candidate": 64,
+        "candidate_from": "candidate key C (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 16x16k128",
+        "note": "reduced size 16x16k128",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 16
+       },
+       "CARB": {
+        "candidate": 1,
+        "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "CW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 16x16k128",
+        "note": "reduced size 16x16k128",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 5
+       },
+       "KMAX": {
+        "candidate": 128,
+        "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 128
+       },
+       "KW": {
+        "candidate": 8,
+        "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 8
+       },
+       "NAW": {
+        "candidate": 1,
+        "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "NBW": {
+        "candidate": 2,
+        "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NC": {
+        "candidate": 2,
+        "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NCB": {
+        "candidate": 1,
+        "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "PART": {
+        "candidate": 1,
+        "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "R": {
+        "candidate": 64,
+        "candidate_from": "candidate key R (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 16x16k128",
+        "note": "reduced size 16x16k128",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 16
+       },
+       "RW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 16x16k128",
+        "note": "reduced size 16x16k128",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 5
+       },
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "SW": {
+        "candidate": 1,
+        "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "TW": {
+        "candidate": 10,
+        "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 10
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "win2f32": {
+     "config_hash": "600acf2c15e021a4",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "600acf2c15e021a4",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "win2f32",
+      "parameters": {
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    }
+   },
+   "name": "r2_cand_16x16k128",
+   "unexpected": []
+  },
+  "r2_cand_4x4k4": {
+   "as_expected": true,
+   "expected": {
+    "label": "CANDIDATE-REDUCED(AW, C, CW, KMAX, KW, R, RW)",
+    "outcome": "ACCEPTED"
+   },
+   "modules": {
+    "mx_cell": {
+     "config_hash": "ea2595522ffd7012",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "ea2595522ffd7012",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_cell",
+      "parameters": {
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (passed by mx_stream as .S(S))",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "mx_stream": {
+     "config_hash": "8d317652b6ff0b42",
+     "label": "CANDIDATE-REDUCED(AW, C, CW, KMAX, KW, R, RW)",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "8d317652b6ff0b42",
+      "label": "CANDIDATE-REDUCED(AW, C, CW, KMAX, KW, R, RW)",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_stream",
+      "parameters": {
+       "AW": {
+        "candidate": 128,
+        "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+        "declared_reason": "module default AW = KMAX follows the declared reduced KMAX",
+        "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+        "source": "default",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "C": {
+        "candidate": 64,
+        "candidate_from": "candidate key C (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "CARB": {
+        "candidate": 1,
+        "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "CW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "KMAX": {
+        "candidate": 128,
+        "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "KW": {
+        "candidate": 8,
+        "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "NAW": {
+        "candidate": 1,
+        "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "NBW": {
+        "candidate": 2,
+        "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NC": {
+        "candidate": 2,
+        "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NCB": {
+        "candidate": 1,
+        "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "PART": {
+        "candidate": 1,
+        "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "R": {
+        "candidate": 64,
+        "candidate_from": "candidate key R (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "RW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "SW": {
+        "candidate": 1,
+        "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "TW": {
+        "candidate": 10,
+        "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 10
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "win2f32": {
+     "config_hash": "600acf2c15e021a4",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "600acf2c15e021a4",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "win2f32",
+      "parameters": {
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    }
+   },
+   "name": "r2_cand_4x4k4",
+   "unexpected": []
+  },
+  "r2_cand_64x64k128": {
+   "as_expected": true,
+   "expected": {
+    "label": "CANDIDATE",
+    "outcome": "ACCEPTED"
+   },
+   "modules": {
+    "mx_cell": {
+     "config_hash": "ea2595522ffd7012",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "ea2595522ffd7012",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_cell",
+      "parameters": {
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (passed by mx_stream as .S(S))",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "mx_stream": {
+     "config_hash": "b6744d0b93cbee95",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "b6744d0b93cbee95",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_stream",
+      "parameters": {
+       "AW": {
+        "candidate": 128,
+        "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+        "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 128
+       },
+       "C": {
+        "candidate": 64,
+        "candidate_from": "candidate key C (set_by_the_recorded_run)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 64
+       },
+       "CARB": {
+        "candidate": 1,
+        "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "CW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 7
+       },
+       "KMAX": {
+        "candidate": 128,
+        "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 128
+       },
+       "KW": {
+        "candidate": 8,
+        "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 8
+       },
+       "NAW": {
+        "candidate": 1,
+        "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "NBW": {
+        "candidate": 2,
+        "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NC": {
+        "candidate": 2,
+        "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NCB": {
+        "candidate": 1,
+        "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "PART": {
+        "candidate": 1,
+        "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "R": {
+        "candidate": 64,
+        "candidate_from": "candidate key R (set_by_the_recorded_run)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 64
+       },
+       "RW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+        "note": "equals the candidate value; taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 7
+       },
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "SW": {
+        "candidate": 1,
+        "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "TW": {
+        "candidate": 10,
+        "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 10
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "win2f32": {
+     "config_hash": "600acf2c15e021a4",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "600acf2c15e021a4",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "win2f32",
+      "parameters": {
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    }
+   },
+   "name": "r2_cand_64x64k128",
+   "unexpected": []
+  },
+  "r2_tw8_4x4k4": {
+   "as_expected": true,
+   "expected": {
+    "label_not": "CANDIDATE",
+    "note": "the negative control: TW = 8 typed in as the earlier tools did; must be refused on the ELABORATED value, with TW the only undeclared difference",
+    "outcome": "REFUSED",
+    "undeclared": [
+     "TW"
+    ]
+   },
+   "modules": {
+    "mx_cell": {
+     "config_hash": "ea2595522ffd7012",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "ea2595522ffd7012",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_cell",
+      "parameters": {
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (passed by mx_stream as .S(S))",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "mx_stream": {
+     "config_hash": "13f3959f6de690a6",
+     "label": "CUSTOM(AW, C, CW, KMAX, KW, R, RW, TW)",
+     "outcome": "REFUSED",
+     "reasons": [
+      "mx_stream.TW: elaborated 8 (override: typed into the runner (as tools/pe2_fc.py line 20, CAND = dict(..., TW=8)); no plan entry declares it), candidate 10 (candidate key TW (not_named_by_the_run_so_at_the_rtl_default)): UNDECLARED DIFFERENCE"
+     ],
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "13f3959f6de690a6",
+      "label": "CUSTOM(AW, C, CW, KMAX, KW, R, RW, TW)",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "mx_stream",
+      "parameters": {
+       "AW": {
+        "candidate": 128,
+        "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+        "declared_reason": "module default AW = KMAX follows the declared reduced KMAX",
+        "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+        "source": "default",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "C": {
+        "candidate": 64,
+        "candidate_from": "candidate key C (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "CARB": {
+        "candidate": 1,
+        "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "CW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "KMAX": {
+        "candidate": 128,
+        "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "KW": {
+        "candidate": 8,
+        "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "NAW": {
+        "candidate": 1,
+        "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "NBW": {
+        "candidate": 2,
+        "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NC": {
+        "candidate": 2,
+        "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 2
+       },
+       "NCB": {
+        "candidate": 1,
+        "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+        "note": "taken through the parameter map",
+        "source": "candidate",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "PART": {
+        "candidate": 1,
+        "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "R": {
+        "candidate": 64,
+        "candidate_from": "candidate key R (set_by_the_recorded_run)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 4
+       },
+       "RW": {
+        "candidate": 7,
+        "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+        "declared_reason": "declared reduced size 4x4k4",
+        "note": "reduced size 4x4k4",
+        "source": "override",
+        "status": "DIFFERENT BY DECLARATION",
+        "value": 3
+       },
+       "S": {
+        "candidate": 24,
+        "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+        "note": "module default `24`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 24
+       },
+       "SW": {
+        "candidate": 1,
+        "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+        "note": "module default `1`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 1
+       },
+       "TW": {
+        "candidate": 10,
+        "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+        "note": "typed into the runner (as tools/pe2_fc.py line 20, CAND = dict(..., TW=8)); no plan entry declares it",
+        "source": "override",
+        "status": "DIFFERENT UNDECLARED",
+        "value": 8
+       },
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [
+       "mx_stream.TW: elaborated 8 (override: typed into the runner (as tools/pe2_fc.py line 20, CAND = dict(..., TW=8)); no plan entry declares it), candidate 10 (candidate key TW (not_named_by_the_run_so_at_the_rtl_default)): UNDECLARED DIFFERENCE"
+      ],
+      "tool_version": "cprov-1.1"
+     }
+    },
+    "win2f32": {
+     "config_hash": "600acf2c15e021a4",
+     "label": "CANDIDATE",
+     "outcome": "ACCEPTED",
+     "record": {
+      "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+      "config_hash": "600acf2c15e021a4",
+      "label": "CANDIDATE",
+      "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+      "map_version": "pmap-1.1",
+      "module": "win2f32",
+      "parameters": {
+       "W": {
+        "candidate": 48,
+        "candidate_from": "fixed by the candidate build: 48 (passed by mx_stream as .W(W))",
+        "note": "module default `48`",
+        "source": "default",
+        "status": "EQUAL",
+        "value": 48
+       }
+      },
+      "refused": [],
+      "tool_version": "cprov-1.1"
+     }
+    }
+   },
+   "name": "r2_tw8_4x4k4",
+   "unexpected": []
+  }
+ },
+ "stopped": null,
+ "tool_version": "cprov-1.1"
+}

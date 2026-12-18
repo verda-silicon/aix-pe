@@ -1,0 +1,154 @@
+{
+ "all_modules": {
+  "fc_top": [
+   {
+    "C": 16,
+    "CARB": 1,
+    "CW": 5,
+    "KMAX": 128,
+    "KW": 8,
+    "NBW": 2,
+    "NC": 2,
+    "NCB": 1,
+    "R": 16,
+    "RW": 5,
+    "TW": 10,
+    "W": 48
+   }
+  ],
+  "mx_cell": [
+   {
+    "S": 24,
+    "W": 48
+   }
+  ],
+  "mx_stream": [
+   {
+    "AW": 128,
+    "C": 16,
+    "CARB": 1,
+    "CW": 5,
+    "KMAX": 128,
+    "KW": 8,
+    "NAW": 1,
+    "NBW": 2,
+    "NC": 2,
+    "NCB": 1,
+    "PART": 1,
+    "R": 16,
+    "RW": 5,
+    "S": 24,
+    "SW": 1,
+    "TW": 10,
+    "W": 48
+   }
+  ],
+  "win2f32": [
+   {
+    "W": 48
+   }
+  ]
+ },
+ "declared_differences": {
+  "C": "declared reduced size 16x16k128",
+  "CW": "declared reduced size 16x16k128",
+  "R": "declared reduced size 16x16k128",
+  "RW": "declared reduced size 16x16k128"
+ },
+ "intent": {
+  "C": [
+   "override",
+   "reduced size 16x16k128"
+  ],
+  "CARB": [
+   "candidate",
+   "taken through the parameter map"
+  ],
+  "CW": [
+   "override",
+   "reduced size 16x16k128"
+  ],
+  "KMAX": [
+   "candidate",
+   "equals the candidate value; taken through the parameter map"
+  ],
+  "KW": [
+   "candidate",
+   "equals the candidate value; taken through the parameter map"
+  ],
+  "NBW": [
+   "candidate",
+   "taken through the parameter map"
+  ],
+  "NC": [
+   "candidate",
+   "taken through the parameter map"
+  ],
+  "NCB": [
+   "candidate",
+   "taken through the parameter map"
+  ],
+  "R": [
+   "override",
+   "reduced size 16x16k128"
+  ],
+  "RW": [
+   "override",
+   "reduced size 16x16k128"
+  ],
+  "TW": [
+   "candidate",
+   "taken through the parameter map"
+  ]
+ },
+ "name": "r2_cand_16x16k128",
+ "passed": {
+  "C": 16,
+  "CARB": 1,
+  "CW": 5,
+  "KMAX": 128,
+  "KW": 8,
+  "NBW": 2,
+  "NC": 2,
+  "NCB": 1,
+  "R": 16,
+  "RW": 5,
+  "TW": 10
+ },
+ "resolved": {
+  "AW": 128,
+  "C": 16,
+  "CARB": 1,
+  "CW": 5,
+  "KMAX": 128,
+  "KW": 8,
+  "NAW": 1,
+  "NBW": 2,
+  "NC": 2,
+  "NCB": 1,
+  "PART": 1,
+  "R": 16,
+  "RW": 5,
+  "S": 24,
+  "SW": 1,
+  "TW": 10,
+  "W": 48
+ },
+ "script": "read_verilog -formal -sv -DPD_S1 formal/pe2_fc/fc_top.sv build/pe2_pd/src/mx_stream.v formal/pe2_pd/stubs.sv\nchparam -set R 16 -set C 16 -set KMAX 128 -set RW 5 -set CW 5 -set KW 8 -set NC 2 -set NCB 1 -set CARB 1 -set NBW 2 -set TW 10 fc_top\nhierarchy -top fc_top\nproc\nwrite_json /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pe2_cprov/rb_a7521539ba90/elab.json\n",
+ "size": "16x16k128",
+ "sources": {
+  "build/pe2_pd/src/mx_stream.v": "d6650e457f214f4227cd2e30d2eaa09dfbb5bf6efadbdff2c4ded48bf80bb7ed",
+  "formal/pe2_fc/fc_top.sv": "95e2ff140dc7a7ed8e99d2e36b7273d7b11d633b430d0c186e2335ed197e57cc",
+  "formal/pe2_pd/cell_ctl.vh": "54c31a9b4ef5169adb308da84a979610965143532be271ae9f4624a410448aa8",
+  "formal/pe2_pd/mx_stream_inst.vh": "4aa585f1c3f1ab310ffb9f16218447b4abff469132cf4a8838f94eba0b551e9d",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d"
+ },
+ "tool": "yosys",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ },
+ "top": "fc_top"
+}
