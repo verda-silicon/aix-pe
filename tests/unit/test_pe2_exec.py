@@ -211,3 +211,14 @@ def test_dependencies_must_be_explicit_and_the_six_outcomes_are_distinct(tmp_pat
     six = [X.classify("TIMEOUT"), X.classify("ERROR"), X.classify("FAIL"), X.classify("PASS", "NEGATIVE"), X.classify("FAIL", "NEGATIVE")]
     assert six == [X.TMO, X.INFRA, X.DUT, X.NEGF, X.NEG] and len(set(six + ["BUDGET_EXHAUSTED"])) == 6       # timeout; infrastructure; DUT or property; failed control; expected control; budget exhaustion
     assert "dependency-aware" in X.POLICY and not hasattr(X.Batch, "retry") and "retry" not in [n for n in dir(X) if not n.startswith("_")]
+
+
+def test_unreached_cover_stops_the_batch_and_established_results_satisfy_needs_also_from_an_earlier_batch(tmp_path):
+    t = str(tmp_path); b = batch(t)
+    def vac(ctx): return "VACUOUS", 2.0, dict(detail="cover not reached")
+    out = b.run([job(t, "canary", BAD, expect="NEGATIVE"), job(t, "after_canary", OK, needs=["canary"]), dict(name="cover", allocation="A", limit=5, needs=[], execute=vac), job(t, "later", OK)], log=quiet)
+    assert out == dict(canary=X.NEG, after_canary=X.PASS, cover=X.VAC, later=X.NOT_RUN) and b.used("A") == 5.0      # an expected negative control counts as established for its dependent; an unreached cover stops the batch and keeps its cost
+    b2 = batch(t); assert b2.run([job(t, "next_batch", OK, needs=["after_canary"])], log=quiet) == dict(next_batch=X.PASS)                      # a prerequisite established in an EARLIER batch of the same ledger
+    out = b2.run([job(t, "wants_cover", OK, needs=["cover"]), job(t, "free", OK)], log=quiet)                                                 # a prerequisite that FAILED in an earlier batch: preflight refuses the new batch; nothing starts
+    assert out == dict(wants_cover=X.NOT_RUN, free=X.NOT_RUN) and "wants_cover" not in started(t) and "free" not in started(t)
+    f = b2.preflight([job(t, "d", OK, needs=["p"]), job(t, "p", OK)]); assert any("prerequisite p is neither earlier in the batch" in x for x in f)   # a dependent listed before its prerequisite is refused

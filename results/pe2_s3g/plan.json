@@ -1,0 +1,149 @@
+{
+ "stage": "pe2_s3g",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "allocations": {
+  "SS": {
+   "total": 1200,
+   "per_job": 300
+  },
+  "FL": {
+   "total": 600,
+   "per_job": 300
+  },
+  "W48": {
+   "total": 120,
+   "per_job": 120
+  }
+ },
+ "prepared_models": {
+  "ss": "caed8db98a84cdb9839b645ca1189acc31056188caca2d99e8d2285e99297cfc",
+  "ss_canary": "5b2152bc5c922955e607a4a3cbd696652359e3e356cc0ae3ab0ce9309d941336"
+ },
+ "recorded_w48_step": {
+  "name": "f6_cell_ind_w48",
+  "model_sha256": "661e4f90fa390568461bebb120247e2c7b3de51cd39a3b8c4ab6a85668efb367",
+  "config_hash": "d2e4b24232e8e13f",
+  "config_label": "CANDIDATE"
+ },
+ "models": {
+  "ss": {
+   "defines": [
+    "S3F_SS",
+    "PD_RST_FREE"
+   ],
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 14,
+    "assumes": 33,
+    "covers": 2
+   },
+   "converted_group_L": 28
+  },
+  "ss_canary": {
+   "defines": [
+    "S3F_SS",
+    "S3F_CANARY",
+    "PD_RST_FREE"
+   ],
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 15,
+    "assumes": 33,
+    "covers": 2
+   },
+   "converted_group_L": 28
+  },
+  "fl2": {
+   "defines": [
+    "S3F_FL",
+    "PD_RST_FREE"
+   ],
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 19,
+    "assumes": 5,
+    "covers": 2
+   },
+   "converted_group_L": 0
+  }
+ },
+ "checks": [
+  {
+   "name": "f6_cell_base_w48",
+   "allocation": "W48",
+   "model": "f6:48",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 120,
+   "needs": []
+  },
+  {
+   "name": "fl2_base_64x64k128",
+   "allocation": "FL",
+   "model": "fl2",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": []
+  },
+  {
+   "name": "fl2_ind_64x64k128",
+   "allocation": "FL",
+   "model": "fl2",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "needs": [
+    "fl2_base_64x64k128"
+   ]
+  },
+  {
+   "name": "ss_base_64x64k128",
+   "allocation": "SS",
+   "model": "ss",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": []
+  },
+  {
+   "name": "ss_ind_64x64k128",
+   "allocation": "SS",
+   "model": "ss",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "needs": [
+    "ss_base_64x64k128"
+   ]
+  },
+  {
+   "name": "ss_cover_64x64k128",
+   "allocation": "SS",
+   "model": "ss",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 300,
+   "needs": []
+  },
+  {
+   "name": "ss_canary_64x64k128",
+   "allocation": "SS",
+   "model": "ss_canary",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 300,
+   "needs": [],
+   "expect": "NEGATIVE"
+  }
+ ]
+}
