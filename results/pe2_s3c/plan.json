@@ -1,0 +1,464 @@
+{
+ "stage": "pe2_s3c",
+ "allocations": {
+  "A8": {
+   "total": 300,
+   "per_job": 100
+  },
+  "RC": {
+   "total": 1800,
+   "per_job": 300
+  },
+  "IF": {
+   "total": 600,
+   "per_job": 300
+  }
+ },
+ "models": {
+  "life": {
+   "include": "formal/pe2_s3c/engr_props_c.vh",
+   "defines": [
+    "S3C_LIFE",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 28,
+    "assumes": 3,
+    "covers": 6
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1"
+   ],
+   "converted_group_L": 0
+  },
+  "ix": {
+   "include": "formal/pe2_s3c/engr_props_c.vh",
+   "defines": [
+    "S3C_IX",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 20,
+    "assumes": 33,
+    "covers": 4
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "dut.a_ixr",
+    "dut.a_ixc"
+   ],
+   "converted_group_L": 28
+  },
+  "ix_canary": {
+   "include": "formal/pe2_s3c/engr_props_c.vh",
+   "defines": [
+    "S3C_IX",
+    "S3C_CANARY",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 21,
+    "assumes": 33,
+    "covers": 4
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "dut.a_ixr",
+    "dut.a_ixc"
+   ],
+   "converted_group_L": 28
+  },
+  "lg": {
+   "include": "formal/pe2_s3c/engr_props_c.vh",
+   "defines": [
+    "S3C_LG",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict"
+   ],
+   "expect": {
+    "asserts": 4,
+    "assumes": 5,
+    "covers": 4
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "dut.a_ixr",
+    "dut.a_ixc"
+   ],
+   "converted_group_L": 0
+  },
+  "lg_canary": {
+   "include": "formal/pe2_s3c/engr_props_c.vh",
+   "defines": [
+    "S3C_LG",
+    "S3C_CANARY",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict"
+   ],
+   "expect": {
+    "asserts": 5,
+    "assumes": 5,
+    "covers": 4
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "dut.a_ixr",
+    "dut.a_ixc"
+   ],
+   "converted_group_L": 0
+  },
+  "s1_4": {
+   "include": "formal/pe2_s3c/engr_s1c_inst.vh",
+   "defines": [
+    "S3_S1",
+    "S3_NOABORT"
+   ],
+   "size": "4x4k4",
+   "cuts": [],
+   "expect": {
+    "asserts": 37,
+    "assumes": 4,
+    "covers": 3
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "a_noabort"
+   ],
+   "converted_group_L": 0
+  },
+  "s1_4_rst": {
+   "include": "formal/pe2_s3c/engr_s1c_inst.vh",
+   "defines": [
+    "S3_S1",
+    "S3_NOABORT",
+    "PD_RST_FREE"
+   ],
+   "size": "4x4k4",
+   "cuts": [],
+   "expect": {
+    "asserts": 37,
+    "assumes": 4,
+    "covers": 3
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "a_noabort"
+   ],
+   "converted_group_L": 0
+  },
+  "s1_4_canary": {
+   "include": "formal/pe2_s3c/engr_s1c_inst.vh",
+   "defines": [
+    "S3_S1",
+    "S3_NOABORT",
+    "PD_CANARY"
+   ],
+   "size": "4x4k4",
+   "cuts": [],
+   "expect": {
+    "asserts": 38,
+    "assumes": 4,
+    "covers": 3
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "a_noabort"
+   ],
+   "converted_group_L": 0
+  },
+  "s1_64": {
+   "include": "formal/pe2_s3c/engr_s1c_inst.vh",
+   "defines": [
+    "S3_S1",
+    "S3_NOABORT",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 37,
+    "assumes": 4,
+    "covers": 3
+   },
+   "environment": [
+    "a_reset",
+    "a_shape0",
+    "a_shape1",
+    "a_noabort"
+   ],
+   "converted_group_L": 0
+  }
+ },
+ "recorded_prerequisites": {
+  "A8": [
+   "f2_jd_part_64x64k128",
+   "f2_jd_g0_base_64x64k128",
+   "f2_jd_g0_ind_64x64k128",
+   "f2_jd_row62_base_64x64k128",
+   "f6_cell_base_w56",
+   "f6_cell_ind_w56",
+   "f6_cell_ind_w48"
+  ],
+  "RC": [],
+  "IF": []
+ },
+ "checks": [
+  {
+   "name": "f2_jd_row62_ind_64x64k128",
+   "allocation": "A8",
+   "model": "jd:row62",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "f2_jd_row63_base_64x64k128",
+   "allocation": "A8",
+   "model": "jd:row63",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "f2_jd_row63_ind_64x64k128",
+   "allocation": "A8",
+   "model": "jd:row63",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 100,
+   "essential": true,
+   "needs": [
+    "f2_jd_row63_base_64x64k128"
+   ]
+  },
+  {
+   "name": "rc_life_base_64x64k128",
+   "allocation": "RC",
+   "model": "life",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 120,
+   "essential": true
+  },
+  {
+   "name": "rc_life_ind_64x64k128",
+   "allocation": "RC",
+   "model": "life",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "essential": true,
+   "needs": [
+    "rc_life_base_64x64k128"
+   ]
+  },
+  {
+   "name": "rc_ix_base_64x64k128",
+   "allocation": "RC",
+   "model": "ix",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 120,
+   "essential": true,
+   "needs": [
+    "rc_life_base_64x64k128",
+    "rc_life_ind_64x64k128"
+   ]
+  },
+  {
+   "name": "rc_ix_ind_64x64k128",
+   "allocation": "RC",
+   "model": "ix",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "essential": true,
+   "needs": [
+    "rc_ix_base_64x64k128"
+   ]
+  },
+  {
+   "name": "lg_ix_base_64x64k128",
+   "allocation": "RC",
+   "model": "lg",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 120,
+   "essential": true
+  },
+  {
+   "name": "lg_ix_ind_64x64k128",
+   "allocation": "RC",
+   "model": "lg",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "essential": true,
+   "needs": [
+    "lg_ix_base_64x64k128"
+   ]
+  },
+  {
+   "name": "rc_life_cover_64x64k128",
+   "allocation": "RC",
+   "model": "life",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 120,
+   "essential": true
+  },
+  {
+   "name": "rc_ix_cover_64x64k128",
+   "allocation": "RC",
+   "model": "ix",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "rc_ix_canary_64x64k128",
+   "allocation": "RC",
+   "model": "ix_canary",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 60,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "lg_ix_cover_64x64k128",
+   "allocation": "RC",
+   "model": "lg",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "lg_ix_canary_64x64k128",
+   "allocation": "RC",
+   "model": "lg_canary",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 100,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "if_s1_base_4x4k4",
+   "allocation": "IF",
+   "model": "s1_4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "essential": false
+  },
+  {
+   "name": "if_s1_ind_4x4k4",
+   "allocation": "IF",
+   "model": "s1_4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "essential": false,
+   "needs": [
+    "if_s1_base_4x4k4"
+   ]
+  },
+  {
+   "name": "if_s1_ind_rst_4x4k4",
+   "allocation": "IF",
+   "model": "s1_4_rst",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "essential": false,
+   "needs": [
+    "if_s1_base_4x4k4"
+   ]
+  },
+  {
+   "name": "if_s1_base_64x64k128",
+   "allocation": "IF",
+   "model": "s1_64",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 90,
+   "essential": false
+  },
+  {
+   "name": "if_s1_ind_rst_64x64k128",
+   "allocation": "IF",
+   "model": "s1_64",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "essential": false,
+   "needs": [
+    "if_s1_base_64x64k128"
+   ]
+  },
+  {
+   "name": "if_s1_cover_4x4k4",
+   "allocation": "IF",
+   "model": "s1_4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "essential": false
+  },
+  {
+   "name": "if_s1_canary_4x4k4",
+   "allocation": "IF",
+   "model": "s1_4_canary",
+   "mode": "bmc",
+   "depth": 14,
+   "limit": 30,
+   "essential": false,
+   "expect": "NEGATIVE"
+  }
+ ]
+}

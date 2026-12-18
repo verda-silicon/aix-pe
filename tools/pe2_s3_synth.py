@@ -12,6 +12,7 @@ SNAPR = F.SNAPR
 
 
 def run(names):
+    import pe2_exec; pe2_exec.closed(F.STAGE)                         # docs/230 section 2, docs/231: the Stage 3 budgets have expired; this runner starts nothing any more
     led = V.Ledger(F.STAGE, F.BUDGET, os.path.join(F.RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.SYNTH}
     for n in names:
         p = P[n.split("__")[0]]                                     # <name>__r2: a counted rerun after a corrected script (the first y_mx_stream_w48 named the derived top wrongly)

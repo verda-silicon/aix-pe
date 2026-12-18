@@ -13,7 +13,7 @@ sys.path[:0] = [os.path.dirname(__file__)]
 import vinfra as V, cprov as CP, pe2_pd as PD, pe2_fr as FR, pe2_fc_struct as S, pe2_s3_plan as PL  # noqa: E402
 
 STAGE = "pe2_s3"; RES = os.path.join(ROOT, "results", STAGE); BUILD = os.path.join(ROOT, "build", STAGE, "formal"); BUDGET = dict(sim=PL.BUDGET["sim"], formal=PL.BUDGET["formal"], synth=PL.BUDGET["synth"])
-SNAPR = PD.SNAPR; FP = "formal/pe2_pd/"; F3 = "formal/pe2_s3/"; ENGR = "pe2/stage3/rtl/mx_stream_r.v"      # rtl/matrix/mx_stream_r.v when the recorded checks ran (same bytes; amendment S3-A6); STUBS = FP + "stubs.sv"
+SNAPR = PD.SNAPR; FP = "formal/pe2_pd/"; F3 = "formal/pe2_s3/"; ENGR = "pe2/stage3/rtl/mx_stream_r.v"; STUBS = FP + "stubs.sv"      # ENGR: rtl/matrix/mx_stream_r.v when the recorded checks ran (same bytes; amendment S3-A6). The S3-A6 edit had left the definition of STUBS inside this comment: corrected, docs/232
 SIZES = {"4x4k4": (4, 4, 4), "16x16k128": (16, 16, 128), "64x64k128": (64, 64, 128)}
 lg = lambda x: (x - 1).bit_length() + 1
 PROV = dict(a_reset="harness: reset in the first cycle (reset-free variants: and again at any time)", a_shape0="NA-K: ENVIRONMENT, assumed, not discharged; IO-K OPEN", a_shape1="the same for partition 1",
@@ -232,6 +232,7 @@ def ob_used(led, ob, P):
 
 
 def run(names, retry=False):
+    import pe2_exec; pe2_exec.closed(STAGE)                         # docs/230 section 2, docs/231: the Stage 3 budgets have expired; this runner starts nothing any more
     os.makedirs(RES, exist_ok=True); led = V.Ledger(STAGE, BUDGET, os.path.join(RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.formal()}; att = os.path.join(RES, "formal_attempts.jsonl")
     P["f1_eq_base_64x64k128"] = dict(name="f1_eq_base_64x64k128", obligation="F-1", kind="f1", size="64x64k128", mode="bmc", depth=2, timeout=440, essential=True, amendment="S3-A3")      # docs/227 section 10
     P["f4_ind_16x16k128"] = dict(name="f4_ind_16x16k128", obligation="F-4", kind="f4", size="16x16k128", mode="induction", depth=2, timeout=300, essential=True, amendment="S3-A4")

@@ -19,7 +19,7 @@ import vinfra as V, cprov as CP, pe2_s3_plan as PL  # noqa: E402
 
 STAGE = "pe2_s3"; RES = os.path.join(ROOT, "results", STAGE); BUILD = os.path.join(ROOT, "build", STAGE); CFG = "full_streaming"
 BUDGET = dict(sim=PL.BUDGET["sim"], formal=PL.BUDGET["formal"], synth=PL.BUDGET["synth"])
-ENGR = os.path.join(ROOT, "pe2", "stage3", "rtl", "mx_stream_r.v")      # until commit of docs/229 the file was rtl/matrix/mx_stream_r.v (same bytes; amendment S3-A6): the recorded manifests name that path; MON = os.path.join(ROOT, "tb", "pe2_s3", "engr_mon.vh"); AUTO = os.path.join(ROOT, "tb", "pe2_s3", "autoref.vh")
+ENGR = os.path.join(ROOT, "pe2", "stage3", "rtl", "mx_stream_r.v"); MON = os.path.join(ROOT, "tb", "pe2_s3", "engr_mon.vh"); AUTO = os.path.join(ROOT, "tb", "pe2_s3", "autoref.vh")      # ENGR: until the commit of docs/229 the file was rtl/matrix/mx_stream_r.v (same bytes; amendment S3-A6): the recorded manifests name that path. The S3-A6 edit had left the definitions of MON and AUTO inside this comment: corrected, docs/232
 FEED = {"H": {}, "C": dict(PF=2, BWR=2, CARB=1)}                  # bench parameters of the two baselines (docs/226 section 4); H is the bench's own default
 CMP = ("ok", "errors", "cnt", "sha_events", "sha_cycles", "sha_vectors")
 BASE_H = "Baseline H: the historical simulation configuration (docs/226 section 4)"
@@ -185,6 +185,7 @@ def legacy_run(led, p, name, S, refs):
 
 
 def sim(names, retry=False):
+    import pe2_exec; pe2_exec.closed(STAGE)                         # docs/230 section 2, docs/231: the Stage 3 budgets have expired; this runner starts nothing any more
     led = V.Ledger(STAGE, BUDGET, os.path.join(RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.sim()}; S = None; s1b = s2b = None
     for n in names:
         p = P[n]; done = [e["name"] for e in led.lines() if e["event"] == "planned" and e["kind"] == "sim"]; name = n
