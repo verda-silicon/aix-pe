@@ -1,0 +1,47 @@
+{
+ "command": "python3 tools/pe2_s3f.py run RP",
+ "config": {
+  "W": 56,
+  "design": "mx_stream_r",
+  "params": {
+   "C": 16,
+   "CARB": 1,
+   "CW": 5,
+   "KMAX": 128,
+   "KW": 8,
+   "NBW": 2,
+   "NC": 2,
+   "NCB": 1,
+   "R": 16,
+   "RW": 5,
+   "TW": 10,
+   "W": 56
+  },
+  "size": "16x16k128"
+ },
+ "key": "20a4a8f9dc0aeccd",
+ "name": "synth__rp_y_mx_stream_r_w56",
+ "repository": {
+  "dirty": [],
+  "revision": "d9041f93b522f9f77d2ece237a8c6f2381641055"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "pe2/stage3/rtl/mx_stream_r.v": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+  "tools/pe2_s3f.py": "4d243369676d74d1f7bff02d1846dd584d4fa64ce159f1e6ee3f00001607fe58"
+ },
+ "stage": "pe2_s3f",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
