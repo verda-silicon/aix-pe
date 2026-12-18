@@ -1,0 +1,89 @@
+{
+ "command": "python3 tools/pe2_s3.py sim h1_activation_reuse",
+ "config": {
+  "F": 4,
+  "W": 48,
+  "baseline": "H",
+  "configuration": "full_streaming",
+  "engine_source": {
+   "W": 48,
+   "derived_from": "rtl/matrix/mx_stream_r.v",
+   "derived_sha256": "a9560aab1470db773e4a3ebf6420482b4597474d3466b04518733badff96017a",
+   "includes": {
+    "tb/pe2_s3/engr_mon.vh": "632800fc096c5553cfe270d49de5d6175e9407a7d5933f11e9138508a31278bf"
+   },
+   "kind": "tied",
+   "original_sha256": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+   "substitutions": [
+    "module mx_stream_r -> module mx_stream",
+    "refinement ports -> internal signals, inputs tied to zero",
+    "defines; include of the monitors before endmodule"
+   ]
+  },
+  "feed": {},
+  "group": "S-H1",
+  "run": {
+   "C": 8,
+   "KMAX": 16,
+   "R": 8,
+   "id": "activation_reuse",
+   "opts": {},
+   "seed": 1
+  },
+  "workload": {
+   "kind": "gauss",
+   "seed": 1,
+   "segs": [
+    {
+     "full": 1,
+     "parts": {
+      "0": [
+       {
+        "arr": 0,
+        "count": 24,
+        "k": 16,
+        "m": 8,
+        "n": 8,
+        "res": "act"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "key": "739f8503317aec04",
+ "name": "sim__h1_activation_reuse",
+ "repository": {
+  "dirty": [],
+  "revision": "2653a54d694ba6c297da0f1e97ecaa99c2182b19"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_s3/src/tied_w48/mx_stream.v": "a9560aab1470db773e4a3ebf6420482b4597474d3466b04518733badff96017a",
+  "build/pin_pe1_5/legacy/model/aixv2/numerics.py": "a7db98ded1bb7e8d9581d5a57604afd60c0caa1d6c7aa1b2b68dce0d3ecdb7d8",
+  "build/pin_pe1_5/legacy/tb/mx/tb_mxs.sv": "22ac2766a165c4ebee59c6124747ee9fb0556c75d921a19471868cf19fe35e01",
+  "build/pin_pe1_5/legacy/tb/p51.py": "b66b140c545e94052ec1b1fa8693172e6c2d0a3489b2cd32fa1313b71f278148",
+  "build/pin_pe1_5/rtl/epilogue/drain_fwd.v": "dac6668eff339c7c1aa61c06cf5bf39d46d374f3b715e780fc4fd92763f9478f",
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/mx_feed.v": "0a7ae588ad4f796f4fe2d2105b0b0e93e333c649c40a5e3bdb20b3c1178c9762",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "rtl/matrix/mx_stream_r.v": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+  "tb/pe2_s3/engr_mon.vh": "632800fc096c5553cfe270d49de5d6175e9407a7d5933f11e9138508a31278bf",
+  "tools/cprov_parameter_map_s3.yaml": "0f1ef313fb7f08e08169e8686816fa277bc9f53305d2f5d237af26d1f9db3dd7",
+  "tools/pe2_s3.py": "4309256f97a2e516d11052addb09b52bc655064352e44cd5d1f0880e941327d2"
+ },
+ "stage": "pe2_s3",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

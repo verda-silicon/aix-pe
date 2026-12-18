@@ -38,6 +38,8 @@ def variant(kind, w):
     d = os.path.join(BUILD, "src", f"{kind}_w{w}"); os.makedirs(d, exist_ok=True); p = os.path.join(d, "mx_stream.v"); subs = []
     if kind == "orig":
         src = os.path.join(V.SNAP, "rtl", "matrix", "mx_stream.v"); t = open(src).read(); defs = "`define S3_ACC (start & ready)\n"
+    elif kind == "dir":                                             # the directed bench instantiates ENG-R under its own name and port list: only the monitors are added
+        src = ENGR; t = open(src).read(); defs = "`define S3_REFS\n`define S3_ACC (acc)\n"
     else:
         src = ENGR; t = open(src).read(); defs = "`define S3_REFS\n`define S3_ACC (acc)\n"
         assert t.count("module mx_stream_r #(") == 1; t = t.replace("module mx_stream_r #(", "module mx_stream #("); subs.append("module mx_stream_r -> module mx_stream")
@@ -207,6 +209,8 @@ def sim(names, retry=False):
             import pe2_s3_directed as D
             out, info = D.run(led, p, name)
         print(name, out, info[:900], flush=True)
+        if out not in ("PASS", "OBSERVED"):                         # FAIL-FAST (added after 43 runs of one batch were lost to one defect of verification code, 2026-12-18): a batch stops at its first run that is not a pass
+            print("BATCH STOPPED at", name, "- the remaining names were not started"); break
     print("simulation runs used:", led.used("sim"), "of", BUDGET["sim"])
 
 

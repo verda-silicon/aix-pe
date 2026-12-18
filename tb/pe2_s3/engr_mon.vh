@@ -4,14 +4,17 @@
   integer mon_negdef = 0, mon_accdom = 0, ob_both_want = 0, ob_stay = 0, ob_two_brows = 0, ob_backpressure = 0, ob_acc_full = 0, ob_acc_split = 0, ob_done = 0, ob_kmin = 1 << 30, ob_kmax = 0;
   integer ob_rst = 0, ob_rst_staged = 0, ob_rst_feeding = 0, ob_rst_slots = 0, ob_ref_jobs = 0, ob_noref_jobs = 0, ob_cf_ok = 0, ob_cf_refused = 0, ob_st_refused = 0, ob_lc_fail = 0, ob_abt_done = 0, ob_slk_row_max = 0, ob_slk_col_max = 0;
   integer mon_i, mon_n; reg mon_live = 1'b0; reg [1:0] mon_pv = 2'b00, mon_hv = 2'b00; reg [3:0] mon_sv = 4'b0000;
-  wire [R*C-1:0] mon_dom; wire [R-1:0] mon_na; wire [C-1:0] mon_nb0, mon_nb1;
+  reg [R-1:0] mon_dom;                       // one registered flag per row (small functions for the simulator's compiler; the count is of cycles, one cycle later)
+  wire [R-1:0] mon_na; wire [C-1:0] mon_nb0, mon_nb1;
   genvar mgi, mgj;
   generate
     for (mgi = 0; mgi < R; mgi = mgi + 1) begin : mon_r
+      wire [C-1:0] mon_bad;
       for (mgj = 0; mgj < C; mgj = mgj + 1) begin : mon_c            // the accumulator value is in the sign-extended 48-bit domain: bits W-1 .. 47 all equal
         wire [W-47-1:0] top = acc_w[mgi][mgj][W-1:47];
-        assign mon_dom[mgi*C + mgj] = (top != {(W-47){1'b0}}) && (top != {(W-47){1'b1}});
+        assign mon_bad[mgj] = (top != {(W-47){1'b0}}) && (top != {(W-47){1'b1}});
       end
+      always @(posedge clk) mon_dom[mgi] <= |mon_bad;
 `ifdef S3_REFS
       wire mon_pp = mode && (mgi >= H);
       wire [7:0] mon_ref = rra[(mon_pp ? R : 0) + (mon_pp ? (mgi - H) : mgi)];
