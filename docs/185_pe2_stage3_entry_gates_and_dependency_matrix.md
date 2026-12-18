@@ -150,3 +150,5 @@ Columns are docs/129's stages. **E** = must be resolved before the stage is ENTE
 | placements that are this document's proposals, not confirmed decisions | E-7's ordering inside Stage 3; IO-K as a named harness assumption in Stages 3 to 6 (the stricter alternative is stated); the E entries of AC-57, C6, C7; AUTH-1 to AUTH-3 as partial acceptance at Stage 7; AE-14 residuals at Stages 3 and 4 |
 
 **Summary of readiness: Stage 3 cannot be entered today.** Four entry gates are NOT MET (E-1, E-2 with E-3, E-5 with E-6, and E-7 as the stage's first deliverable). Two of them (E-1, E-2 / E-3) need the architecture owner.
+
+> **Dated pointer, 2026-12-17 (appended; nothing above is changed).** Section 1 and the closing summary are replaced by docs/192: the tied-off refined engine (E-7) is a first DELIVERABLE of Stage 3, not an entry gate (listing it as a gate was circular); the IO-K reading for isolated stages is decided by the owner (docs/187 item 7). Section 2 stands with the amendments listed in docs/192 section 4.

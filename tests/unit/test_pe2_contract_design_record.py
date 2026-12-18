@@ -20,8 +20,8 @@ def test_review_conclusions_are_recorded_verbatim_and_not_upgraded():
 def test_tag_width_erratum_matches_the_sources():
     assert re.search(r"TW: '10'", rd("spec/pe1_5/candidate_configuration.yaml"))
     assert "TW=8" in rd("tools/pe2_fc.py") and "TW=8" in rd("tools/pe2_fr.py")
-    for p in ("docs/171_pe2_final_targeted_formal_activity.md", "docs/176_pe2_final_formal_residue.md"):
-        assert "Erratum E-TW" in rd(p).rstrip().splitlines()[-1]
+    assert "Erratum E-TW" in rd("docs/176_pe2_final_formal_residue.md").rstrip().splitlines()[-1]
+    assert "Erratum E-TW" not in rd("docs/171_pe2_final_targeted_formal_activity.md")      # docs/171 is kept byte-identical to its original (test_pe2_final_residue_record); its erratum is in docs/182 section 1 and docs/188
 
 def test_amendment_is_proposed_covers_the_owners_list_and_freezes_nothing():
     a = D[183]

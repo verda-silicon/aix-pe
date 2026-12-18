@@ -119,3 +119,5 @@ Final accounting of the Stage 2 line of work, for the record (no new execution s
 | **AE-1** | OPEN, NOT STARTED (Stage 5); requirement text docs/183 section 9 |
 | **AE-14** | PARTIAL; AE-14-S CLOSED |
 | AE-5, AE-6 / T-1, AC-76 and all others | unchanged (docs/101 section 14; docs/185) |
+
+> **Dated pointer, 2026-12-17 (appended; nothing above is changed).** Sections 3 and 7 are superseded where they say the compositional statement is not recorded: the owner accepted option (i) (docs/187 item 2); the recorded disposition, with the TW = 8 restriction, is in docs/188 section 2.

@@ -141,3 +141,5 @@ Consequences, each a point for the joint review and none a decision:
 - A selection among OA-1, OA-2, OA-3; a manager port; a generation width; an L1 capacity.
 - Anything about attention operands or a key-value cache, which neither repository covers (docs/167 WS-12).
 - Closure or narrowing of AR-1, IO-G, IO-S, OB-2, OB-3, OB-8, residency progress or ordered-reduction progress.
+
+> **Dated pointer, 2026-12-17 (appended; nothing above is changed).** Refined by docs/191. The ring count "3 to 4" of section 3.2 for one arena per K-block is a count for correctness with one block prepared at a time; it is not sufficient for the load path's rate (docs/191 section 3.3). Whole-band sealing is retained as the baseline; fine-grained suballocation is not pursued (owner, docs/187 item 6).
