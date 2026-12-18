@@ -67,7 +67,7 @@ Proposed workflow: `.github/workflows/ci.yml` (name `ci`), manual dispatch (`wor
 | is `e47d0d5` still the right revision | **no longer the newest.** This submission adds documents, one appended register section and one record test after it. If the purpose is AC-38 / AC-81 for the state the owner reviews, the revision to release is the head commit of this submission (reported in the closing message and in the following line once it exists); `e47d0d5` remains valid only as "the state at the end of the formal work" |
 | the erratum | E-TW also means that no revision carries formal evidence at the candidate's tag width; CI would not change that |
 
-Head revision of this submission: recorded by the following commit, which changes only this line.
+Head revision of this submission: `45d0d81` (branch `main`). The commit that records this line changes only this line.
 
 Condition unchanged: billing restoration confirmed AND the owner's explicit release of a named revision and workflow. Until then nothing is triggered.
 
