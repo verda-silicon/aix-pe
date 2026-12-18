@@ -65,7 +65,7 @@ Status: **NO RESULT — ACCOUNT BILLING REFUSAL.** Nothing was triggered; every 
 | what it would answer | AC-38 / AC-81 (no CI result since the refusal) for the repository state at that revision |
 | condition | billing restoration confirmed AND explicit release by the owner of this revision and this workflow. Until then: not triggered |
 
-Candidate revision: recorded by the following commit.
+Candidate revision: `e47d0d5` (branch `main`). The commit that records this line changes only this line.
 
 ## 7. Decisions requested
 
