@@ -386,3 +386,25 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 19 | unchanged; deadlines unchanged | - |
+
+## 21. Update at the Stage 3 acceptance review and targeted closure (owner's decision docs/230). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 3 disposition | **STAGE 3 IMPLEMENTATION ACCEPTED WITHIN DEMONSTRATED SCOPE — FUNCTIONAL SIMULATION ACCEPTED; FORMAL CLOSURE INCOMPLETE** (owner). Not a full acceptance. Section 20's "NOT A FULL ACCEPTANCE (implementer's proposal)" is superseded by this wording | docs/230 section 1 |
+| targeted closure | **EXECUTED; SUBMITTED FOR THE FINAL STAGE 3 ACCEPTANCE REVIEW.** 21 checks, 21 with the required outcome (18 established, 3 negative controls found); 279.2 of 2,700 solver-seconds in three separate allocations; no simulation, synthesis or RTL change. No unconditional acceptance declared | docs/235, docs/236 |
+| **accumulator-domain invariant (A-8)** | **closed under docs/230 section 4, for the owner's confirmation:** all 64 rows at 64 x 64; within the single-job sign-extended W 48 converter domain; under NA-K; job-length half on the control abstraction | docs/234 section 1; docs/235 section 2 |
+| reference configuration and launch gate at 64 x 64 | established by reformulated proofs (lifecycle; per index at a symbolic index; launch comparison) on the control abstraction with named cut points. The monolithic inductions stay TIMEOUT | docs/234 section 2; docs/235 section 3 |
+| interface assertions on ENG-R (supporting) | tied off at 64 x 64 by transfer; reference-enabled without aborts at 4 x 4 and 64 x 64 directly | docs/235 section 4 |
+| **failed launch check (Q-FL)** | **OPEN, for joint resolution.** The RTL empties the configuration; not approved; not changed | docs/233 |
+| E3-19 | the release's atomic refusal controls; the clarification or amendment of E3-19 is the architecture owner's to issue | docs/230 section 8 |
+| mode change | accepted as the Stage 3 direction (mode transition precedes the new configuration); nothing frozen for integration | docs/230 section 8 |
+| ENG-R source location | `pe2/stage3/rtl/mx_stream_r.v` accepted; relocation record r1. Build reproducibility at the new path NOT claimed | docs/232 |
+| execution infrastructure | shared fail-fast policy; Stage 3 runners closed, their unused budgets expired | docs/231 |
+| **IO-K** | OPEN. NA-K is assumed in A-8 and in every proof | - |
+| Reference–Operand Binding; IO-G; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| AE-1 full-range W 56 converter; product-level overflow; persistent multi-K | OPEN (unchanged); A-8 does not generalize to them | - |
+| T-1, AC-76, G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 20 | unchanged; deadlines unchanged | - |
