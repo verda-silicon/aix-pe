@@ -89,6 +89,6 @@ No ledger line, manifest or result of Stage 3 was edited. `git diff cb2eeb2 -- r
 |---|---|---|
 | `cb2eeb2` | 287 passed | four tool-invoking files excluded (`test_vinfra.py`, `test_pe2_s21_cone.py`, `test_pe1_4_closure.py`, `test_cprov.py`). Preserved |
 | `c30ace3` (preregistration commit; working tree before the commit) | 300 passed (287 + 13 of `test_pe2_exec.py`) | the same four excluded |
-| the commit that adds this document | recorded by the following commit, which changes this section only | the same four excluded; `test_cprov.py` NOT run (its tool `tools/cprov.py` is unchanged since `2dee1f1`) |
+| `ab96724` (the commit that adds this document; clean tree) | **304 passed, 0 failed** (287 + 13 of `test_pe2_exec.py` + 4 of the new record test). Recorded here by the following commit, which changes this row only; the suite was run again on that commit before pushing | the same four excluded; `test_cprov.py` NOT run (its tool `tools/cprov.py` is unchanged since `2dee1f1`) |
 
 No frozen historical test was modified. No earlier record test was modified in this round. The new record test `tests/unit/test_pe2_stage3_closure_record.py` compares fixed revisions and committed files only.
