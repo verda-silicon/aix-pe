@@ -1,0 +1,69 @@
+{
+ "command": "python3 tools/pe2_s3.py sim sc_c_8_t1",
+ "config": {
+  "baseline": "C",
+  "case": "8_t1",
+  "checker": "pe2-n2.0",
+  "engine_source": {
+   "W": 56,
+   "derived_from": "rtl/matrix/mx_stream_r.v",
+   "derived_sha256": "28841f1e8ad6768d0d2fcafc79e8e7336c05bceec1aabc2eece6797ec2a556ed",
+   "includes": {
+    "tb/pe2_s3/engr_mon.vh": "9f28c26ebeb551b7a59bfb78fff192786fa8ae322d0667fc8988e6156db9f4db"
+   },
+   "kind": "dir",
+   "original_sha256": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+   "substitutions": [
+    "parameter W = 48 -> parameter W = 56",
+    "defines; include of the monitors before endmodule"
+   ]
+  },
+  "group": "S-C",
+  "parameters": {
+   "C": 8,
+   "CARB": 1,
+   "CW": 4,
+   "KMAX": 16,
+   "KW": 5,
+   "NBW": 2,
+   "NCB": 1,
+   "R": 8,
+   "RW": 4,
+   "TW": 10,
+   "W": 56
+  },
+  "script_sha256": "f7f4d1365a58ce6fe89ea3ca4e6019aa4ccd043131160f6265253ef476b13fa4"
+ },
+ "key": "ed19829f5234c68f",
+ "name": "sim__sc_c_8_t1",
+ "repository": {
+  "dirty": [],
+  "revision": "8991b8f8cb4fa7faaecf8700cfd7804b5dd314f5"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_s3/src/dir_w56/mx_stream.v": "28841f1e8ad6768d0d2fcafc79e8e7336c05bceec1aabc2eece6797ec2a556ed",
+  "build/pin_pe1_5/rtl/matrix/mx_cell.v": "86bbcd889894b5a0f8ffb280d4ba254dbe677d6a5c20c833365654bae3e6b526",
+  "build/pin_pe1_5/rtl/matrix/win2f32.v": "7a71f736f8d186f241f2061605e272c5d663db0cf8b7fa8413ccf42a5789077b",
+  "model/pe2/numerics_n2.py": "611d6a4b48566b1e5ea30be80a7eecb71e23400930b33fd962620c1130b42ea9",
+  "model/pe2/numerics_p41.py": "9e309d3122479a44612e3d9f45b51c4fce5511ec7cf8399380f63db3327c34dc",
+  "rtl/matrix/mx_stream_r.v": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+  "tb/pe2_s3/engr_mon.vh": "9f28c26ebeb551b7a59bfb78fff192786fa8ae322d0667fc8988e6156db9f4db",
+  "tb/pe2_s3/tb_s3.sv": "7e6a46257b382c1ac023926fffb00b3890418c4c50b23c2b50c8c89443c8db6c",
+  "tools/cprov_parameter_map_s3.yaml": "0f1ef313fb7f08e08169e8686816fa277bc9f53305d2f5d237af26d1f9db3dd7",
+  "tools/pe2_s3.py": "c67da0c0461b5fe02be6a9e0af0bb7213bf621c8728274f71ba3a34e2ee27d9a",
+  "tools/pe2_s3_directed.py": "95e02424214b25afdf5c623c57c52b68719e028542ad44f5b4297c76086d9f66"
+ },
+ "stage": "pe2_s3",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
