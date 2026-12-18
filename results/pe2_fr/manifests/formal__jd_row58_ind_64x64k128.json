@@ -1,0 +1,45 @@
+{
+ "command": "python3 tools/pe2_fr.py run jd_row58_ind_64x64k128",
+ "config": {
+  "depth": 2,
+  "expect": {
+   "asserts": 192,
+   "assumes": 135,
+   "covers": 0
+  },
+  "group": "row58",
+  "kind": "jd",
+  "mode": "induction",
+  "size": "64x64k128",
+  "timeout": 120
+ },
+ "key": "c6cfc8c191bc1de3",
+ "name": "formal__jd_row58_ind_64x64k128",
+ "repository": {
+  "dirty": [],
+  "revision": "37b95b6e0d39c0b43c7c39e537fd3b4b828d31f7"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_pd/src/mx_stream.v": "d6650e457f214f4227cd2e30d2eaa09dfbb5bf6efadbdff2c4ded48bf80bb7ed",
+  "build/pin_pe1_5/rtl/matrix/mx_stream.v": "89c2bc9e9698be24c2228cdc84a8127b60d9ee3a6683d0ae5f806da6fc77f8be",
+  "formal/pe2_fc/fc_top.sv": "95e2ff140dc7a7ed8e99d2e36b7273d7b11d633b430d0c186e2335ed197e57cc",
+  "formal/pe2_pd/mx_stream_inst.vh": "4aa585f1c3f1ab310ffb9f16218447b4abff469132cf4a8838f94eba0b551e9d",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d",
+  "tools/pe2_fc_struct.py": "51faa3dca8de5ce9b01b9938352c47f6a36c9f073ac3ac6ef43675569e62978f",
+  "tools/pe2_fr.py": "aaf03cb1fa2d075310fdb55aa259abd0dbe48ab6e43efac2bbdbb0340e8e6400",
+  "tools/vinfra.py": "9adfd6868850e25edde0fe24f6fec6fd821be938c697b3e9907ffdbe5ba663e2"
+ },
+ "stage": "pe2_fr",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
