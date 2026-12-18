@@ -85,7 +85,7 @@ G-2 and AC-76; target-technology feasibility; full-range W 56 converter (AE-1); 
 | `85e63ed` | 300 passed | three solver-invoking files excluded. Preserved within that scope |
 | `d315f5d` | 282 passed | four files excluded (the three, and `test_cprov.py`). **The provenance tests were not re-established at `d315f5d`** |
 | `2dee1f1` (Stage 3 infrastructure commit) | `tests/unit/test_cprov.py` alone: 22 passed | the ONE authorized invocation; not run again |
-| the commit that adds this document | see the following commit, which records it in this row | the same four files excluded. `test_cprov.py` was NOT run on this tree; its tool `tools/cprov.py` is byte-identical to `2dee1f1`, where it passed |
+| `899ae92` (the commit that adds this document; clean tree) | **287 passed, 0 failed** (282 at `d315f5d` + 5 of the new record test). Recorded here by the following commit, which changes this row only; the suite was run again on that commit before pushing | the same four files excluded. `test_cprov.py` was NOT run on this tree; its tool `tools/cprov.py` is byte-identical to `2dee1f1`, where it passed |
 
 **No frozen historical test was modified.** Eleven of them (PE-1.5 closure, stage tests, provenance, protected-tag files) require the production `rtl/` tree to be exactly the tag's with nothing added; they failed while the refined engine lay under `rtl/matrix/` and pass unmodified now that it lies in `pe2/stage3/rtl/` (amendment S3-A6).
 
