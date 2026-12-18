@@ -187,6 +187,15 @@
    "cfg": "c64x64k128"
   },
   {
+   "name": "envneg_4x4k4",
+   "kind": "envneg",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0,
+   "expect": null,
+   "cfg": "c4x4k4"
+  },
+  {
    "name": "eq_base_d4x4k4",
    "kind": "corr",
    "mode": "bmc",

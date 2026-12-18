@@ -215,16 +215,16 @@ def jd_model(size, group, defs=(), keep_covers=False, work=None, basework=None):
 
 
 # ---------------------------------------------------------------- structural checks of CORR
-def env_check(cfg, work):
+def env_check(cfg, work, h_eng=None):
     """the ENVIRONMENT of the engine is the same in the original harness and in the top module the restated properties were proved under: every input of the engine instance, the three
     assumptions (condition, enable, kind, sampling), and the engine's control outputs with the state behind them (which also shows the two instances have the same parameters)"""
     import pe2_fc_struct as S
-    (r, c, k), ep, tsrc, ttop = CFG[cfg]; hdr = open(os.path.join(ROOT, SNAPR, "mx_stream.v")).read(); hdr = hdr[hdr.index("module mx_stream"):]; hdr = hdr[:hdr.index("\n);")]
+    (r, c, k), ep, tsrc, ttop = CFG[cfg]; hp = h_eng or ep; hdr = open(os.path.join(ROOT, SNAPR, "mx_stream.v")).read(); hdr = hdr[hdr.index("module mx_stream"):]; hdr = hdr[:hdr.index("\n);")]
     ins = re.findall(r"input\s+wire\s+(?:\[[^\]]*\]\s*)?(\w+)", hdr); out = {}; ok = len(ins) == 29
     for var, hd, td in (("first_cycle_reset", [], []), ("free_reset", ["S1_RST_FREE"], ["PD_RST_FREE"])):
         res = []
         for tag, top, src, esrc, dd, par in (("h", "mxs_fv", HARN, SNAPR + "mx_stream.v", hd, dict(eng(r, c, k), TW=ep["TW"])), ("t", ttop, tsrc, INST, td + ["PD_S1"], dict(eng(r, c, k), **({"TW": ep["TW"]} if ttop == "pd_top" else ep)))):
-            js = os.path.join(work, f"{var}_{tag}.json"); engdef = f"chparam -set NCB {ep['NCB']} -set CARB {ep['CARB']} -set NBW {ep['NBW']} mx_stream\n" if top == "mxs_fv" else ""
+            js = os.path.join(work, f"{var}_{tag}.json"); engdef = f"chparam -set NCB {hp['NCB']} -set CARB {hp['CARB']} -set NBW {hp['NBW']} mx_stream\n" if top == "mxs_fv" else ""
             ys(f"read_verilog -formal -sv {' '.join('-D' + x for x in dd)} {src} {esrc} {STUBS}\n{engdef}chparam {' '.join(f'-set {a} {b}' for a, b in par.items())} {top}\nhierarchy -top {top}\nproc\nflatten\nwrite_json {js}\n", work, f"{var}_{tag}")
             mod = json.load(open(js))["modules"][top]; N = S.Net(mod); roots = {}
             for i_ in ins:
@@ -236,7 +236,7 @@ def env_check(cfg, work):
             st = N.close(); res.append(dict(roots={a_: S.H(b) for a_, b in roots.items()}, state=st, problems=sorted(set(N.problems)), free_unnamed=len(N.free_unnamed), flavors=[mod["cells"][a_]["parameters"].get("FLAVOR") for a_ in ("a_reset", "a_shape0", "a_shape1")],
                                         widths={i_: len(mod["netnames"]["dut." + i_]["bits"]) for i_ in ("wb_valid", "tag0")}))
         h, t = res; diff = [a_ for a_ in h["roots"] if h["roots"][a_] != t["roots"].get(a_)] + [a_ for a_ in set(h["state"]) ^ set(t["state"])] + [a_ for a_ in h["state"] if a_ in t["state"] and h["state"][a_] != t["state"][a_]]
-        good = not diff and not h["problems"] and not t["problems"] and h["free_unnamed"] == 0 == t["free_unnamed"] and len(h["state"]) > 20 and h["flavors"] == ["assume"] * 3 and h["widths"] == dict(wb_valid=2 * ep["NBW"], tag0=ep["TW"])
+        good = not diff and not h["problems"] and not t["problems"] and h["free_unnamed"] == 0 == t["free_unnamed"] and len(h["state"]) > 20 and h["flavors"] == ["assume"] * 3 and h["widths"] == dict(wb_valid=2 * hp["NBW"], tag0=ep["TW"])
         ok = ok and good; out[var] = dict(identical=not diff, differences=diff[:8], roots_compared=len(h["roots"]), state_elements=len(h["state"]), engine_inputs=len(ins), widths=h["widths"], problems=(h["problems"] + t["problems"])[:4])
     return ok, out
 
@@ -266,6 +266,7 @@ def plan():
     # ---- CORR, structural
     for cfg in CFG:
         add(f"env_{cfg}", "env", cfg=cfg); add(f"samp_{cfg}", "samp", cfg=cfg)
+    add("envneg_4x4k4", "envneg", cfg="c4x4k4")                    # amendment FR-A1 (docs/176 section 7a): negative control of ENV; must be reported NOT identical
     # ---- CORR-EQ: enables and conditions pointwise, engine outputs cut free, harness reset free after the first cycle (the plain reset is a special case)
     for cfg in CFG:
         add(f"eq_base_{cfg}", "corr", "bmc", 8, 120, E(39, 3, 24), cfg=cfg, cmode="eq", defs=["S1_RST_FREE"], scdefs=["SC_EQ"])
@@ -301,7 +302,7 @@ def plan():
 
 def sources(p):
     s = [INSTVH, STUBS, SNAPR + "mx_stream.v", INST, "tools/pe2_fr.py", "tools/vinfra.py"]
-    if p["kind"] in ("env", "samp", "corr"):
+    if p["kind"] in ("env", "envneg", "samp", "corr"):
         s += [HARN, CFG[p["cfg"]][2]] + ([COUPLE] if p["kind"] == "corr" else []) + (["tools/pe2_fc_struct.py"] if p["kind"] != "corr" else [])
     else:
         s += ["formal/pe2_fc/fc_top.sv", "tools/pe2_fc_struct.py"]
@@ -361,6 +362,10 @@ def run(names, solve=True):
         try:
             if p["mode"] == "structural":
                 work = os.path.join(BUILD, "struct", n)
+                if p["kind"] == "envneg":
+                    ok, out = env_check(p["cfg"], work, dict(CAND, NCB=1, CARB=0, NBW=1)); found = not any(v["identical"] for v in out.values())
+                    led.result(rid, m["key"], "CANARY FOUND (non-vacuous)" if found else "VACUITY: CANARY NOT FOUND", 0, dict(name=n, solver_status="structural negative control", seconds=round(time.time() - t0, 1), **out))
+                    print(n, "CANARY FOUND (non-vacuous)" if found else "VACUITY: CANARY NOT FOUND", json.dumps(out)[:900], flush=True); continue
                 ok, out = env_check(p["cfg"], work) if p["kind"] == "env" else samp_check(p["cfg"], work) if p["kind"] == "samp" else jd_partition(p["size"], os.path.join(BUILD, "jdbase", p["size"]))
                 led.result(rid, m["key"], "ESTABLISHED" if ok else "NOT ESTABLISHED", 0, dict(name=n, solver_status="structural (Yosys elaboration; signatures; no solver)", seconds=round(time.time() - t0, 1), **out))
                 print(n, "ESTABLISHED" if ok else "NOT ESTABLISHED", json.dumps(out)[:600], flush=True); continue
