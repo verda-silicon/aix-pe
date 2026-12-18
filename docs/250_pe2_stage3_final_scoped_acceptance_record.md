@@ -115,6 +115,7 @@ Accepted: the abort-specific safety evidence. Accepted (owner, docs/249 section 
 | authorization deviation | the Yosys / z3 toy rehearsal of the targeted-closure round (docs/238 section 1); no toy run since |
 | runner defect of the relocation edit | docs/232 |
 | unit tests | 287 at `cb2eeb2`; 304 at `8b49eb8`; 311 at `438ab5d`; **`c0b6a7e`: 322 passed, 1 FAILED** (the frozen register test; my new row used a capitalised word it does not admit); **`14ba93d`: 323 passed** after the row was reworded. Always four tool-invoking files excluded (`test_vinfra.py`, `test_pe2_s21_cone.py`, `test_pe1_4_closure.py`, `test_cprov.py`): **the excluded tests are not re-established.** No frozen historical test was ever modified. 22 provenance tests at `2dee1f1` in the one authorized invocation |
+| unit tests at the commit of this record (`4e6d130`, clean tree) | 326 passed, 0 failed (323 + 3 of the record test of this round), the same four files excluded; recorded by the following commit, which adds this row only. Pure Python; no tool of the design flow is run by these tests |
 | CI | NO RESULT — ACCOUNT BILLING REFUSAL; never triggered |
 
 ## 10. Stage 3 execution is closed
