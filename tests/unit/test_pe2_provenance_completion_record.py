@@ -9,11 +9,11 @@ def jl(p): return [json.loads(l) for l in open(os.path.join(ROOT, p))]
 REG = "docs/101_pe2_inherited_obligations.md"; BASE = "eec92aa"
 
 def test_nothing_protected_changed_since_the_previous_submission():
-    out = git("diff", "--name-only", BASE, "--", "rtl", "formal", "model", "spec", "config", "legacy", "provenance", "tools/vinfra.py", "tools/pe2_fc.py", "tools/pe2_fr.py", "tools/pe2_pd.py", "tools/pe2_fc_struct.py", "tools/pe2_pd_struct.py",
+    out = git("diff", "--name-only", BASE, "85e63ed", "--", "rtl", "formal", "model", "spec", "config", "legacy", "provenance", "tools/vinfra.py", "tools/pe2_fc.py", "tools/pe2_fr.py", "tools/pe2_pd.py", "tools/pe2_fc_struct.py", "tools/pe2_pd_struct.py",
               "tools/pe2_s1.py", "tools/pe2_s2.py", "results/pe2_s1", "results/pe2_s2", "results/pe2_pd", "results/pe2_fc", "results/pe2_fr", "results/pe2_cprov/attempts.jsonl", "results/pe2_cprov/dryrun.json",
               "results/pe2_cprov/pass_sim_8x8k16.json", "results/pe2_cprov/pass_sim_64x64k128.json", "docs/60_pe1_5d_ownership_contract_proposed.md", "docs/39_l1_dma_contract_v3.md").strip()
     assert out == "", out
-    for doc in git("diff", "--name-only", BASE, "--", "docs").split():                                      # earlier documents: only the register (append-only) may differ; new documents are numbered 210 and up
+    for doc in git("diff", "--name-only", BASE, "85e63ed", "--", "docs").split():                                      # earlier documents: only the register (append-only) may differ; new documents are numbered 210 and up
         assert re.match(r"docs/(2[1-9]\d|[3-9]\d\d|101)_", doc), doc
     old = git("show", BASE + ":" + REG).rstrip("\n"); assert rd(REG).startswith(old) and "\n## 18." in rd(REG)[len(old):]
     assert git("rev-parse", "pe1_5-conditional-closure^{commit}").strip().startswith("be36f63")

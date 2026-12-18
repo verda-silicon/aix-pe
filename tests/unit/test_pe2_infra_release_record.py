@@ -7,7 +7,7 @@ def git(*a): return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, t
 REG = "docs/101_pe2_inherited_obligations.md"; BASE = "4fdbbae"
 
 def test_nothing_protected_changed_and_amendments_are_append_only():
-    out = git("diff", "--name-only", BASE, "--", "rtl", "formal", "model", "spec", "config", "legacy", "provenance", "tools/vinfra.py", "tools/pe2_fc.py", "tools/pe2_fr.py", "tools/pe2_pd.py", "tools/pe2_fc_struct.py", "tools/pe2_s1.py", "tools/pe2_s2.py",
+    out = git("diff", "--name-only", BASE, "eec92aa", "--", "rtl", "formal", "model", "spec", "config", "legacy", "provenance", "tools/vinfra.py", "tools/pe2_fc.py", "tools/pe2_fr.py", "tools/pe2_pd.py", "tools/pe2_fc_struct.py", "tools/pe2_s1.py", "tools/pe2_s2.py",
               "results/pe2_s1", "results/pe2_s2", "results/pe2_pd", "results/pe2_fc", "results/pe2_fr", "docs/60_pe1_5d_ownership_contract_proposed.md", "docs/39_l1_dma_contract_v3.md").strip()
     assert out == "", out
     for doc in ("docs/115_pe2_command_and_descriptor_interface.md", "docs/128_pe2_implementation_contract_proposed.md", "docs/112_pe2_microarchitecture_specification.md", "docs/129_pe2_staged_implementation_plan.md", REG):

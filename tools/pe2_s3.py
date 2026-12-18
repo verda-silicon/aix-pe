@@ -19,7 +19,7 @@ import vinfra as V, cprov as CP, pe2_s3_plan as PL  # noqa: E402
 
 STAGE = "pe2_s3"; RES = os.path.join(ROOT, "results", STAGE); BUILD = os.path.join(ROOT, "build", STAGE); CFG = "full_streaming"
 BUDGET = dict(sim=PL.BUDGET["sim"], formal=PL.BUDGET["formal"], synth=PL.BUDGET["synth"])
-ENGR = os.path.join(ROOT, "rtl", "matrix", "mx_stream_r.v"); MON = os.path.join(ROOT, "tb", "pe2_s3", "engr_mon.vh"); AUTO = os.path.join(ROOT, "tb", "pe2_s3", "autoref.vh")
+ENGR = os.path.join(ROOT, "pe2", "stage3", "rtl", "mx_stream_r.v")      # until commit of docs/229 the file was rtl/matrix/mx_stream_r.v (same bytes; amendment S3-A6): the recorded manifests name that path; MON = os.path.join(ROOT, "tb", "pe2_s3", "engr_mon.vh"); AUTO = os.path.join(ROOT, "tb", "pe2_s3", "autoref.vh")
 FEED = {"H": {}, "C": dict(PF=2, BWR=2, CARB=1)}                  # bench parameters of the two baselines (docs/226 section 4); H is the bench's own default
 CMP = ("ok", "errors", "cnt", "sha_events", "sha_cycles", "sha_vectors")
 BASE_H = "Baseline H: the historical simulation configuration (docs/226 section 4)"

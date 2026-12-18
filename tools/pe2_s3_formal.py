@@ -13,7 +13,7 @@ sys.path[:0] = [os.path.dirname(__file__)]
 import vinfra as V, cprov as CP, pe2_pd as PD, pe2_fr as FR, pe2_fc_struct as S, pe2_s3_plan as PL  # noqa: E402
 
 STAGE = "pe2_s3"; RES = os.path.join(ROOT, "results", STAGE); BUILD = os.path.join(ROOT, "build", STAGE, "formal"); BUDGET = dict(sim=PL.BUDGET["sim"], formal=PL.BUDGET["formal"], synth=PL.BUDGET["synth"])
-SNAPR = PD.SNAPR; FP = "formal/pe2_pd/"; F3 = "formal/pe2_s3/"; ENGR = "rtl/matrix/mx_stream_r.v"; STUBS = FP + "stubs.sv"
+SNAPR = PD.SNAPR; FP = "formal/pe2_pd/"; F3 = "formal/pe2_s3/"; ENGR = "pe2/stage3/rtl/mx_stream_r.v"      # rtl/matrix/mx_stream_r.v when the recorded checks ran (same bytes; amendment S3-A6); STUBS = FP + "stubs.sv"
 SIZES = {"4x4k4": (4, 4, 4), "16x16k128": (16, 16, 128), "64x64k128": (64, 64, 128)}
 lg = lambda x: (x - 1).bit_length() + 1
 PROV = dict(a_reset="harness: reset in the first cycle (reset-free variants: and again at any time)", a_shape0="NA-K: ENVIRONMENT, assumed, not discharged; IO-K OPEN", a_shape1="the same for partition 1",

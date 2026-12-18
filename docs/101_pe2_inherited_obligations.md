@@ -364,3 +364,25 @@ Recorded at the owner's instruction: at commit `85e63ed` the committed tree pass
 | **IO-K**; AE-1 | OPEN (unchanged) | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 18 | unchanged; deadlines unchanged | - |
+
+## 20. Update at the Stage 3 implementation release (owner's decision docs/224) and the Stage 3 submission. Nothing is waived or re-timed by this section
+
+Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within its scope (three solver-invoking files excluded); 282 passed at `d315f5d` with four files excluded; the provenance tests were NOT re-established at `d315f5d`.
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 3 release | **AUTHORIZED by the owner as isolated, reversible implementation at B56/S24** (W 56, S 24, KMAX 128, reference domain 1 to 254). Architecture A normative; W 48 production default; B64/S32 not authorized for RTL; no adoption of Architecture B | docs/224 |
+| prerequisites P-1, P-2, P-5 | **MET for the isolated stage** (P-1 by the second alternative; P-2 in the E3 wording of the architecture's contract; P-5 on the commit of the contract and preregistration) | docs/225 |
+| conflict between governing inputs | the UNUSABLE state of `aix-arch` docs/120 E3-19 is not implemented: the release's atomic-refusal semantics control. **For the acceptance review** | docs/225 R-1 |
+| Stage 3 execution | **DONE; SUBMITTED; NOT A FULL ACCEPTANCE (implementer's proposal).** ENG-R is one new file that nothing instantiates outside verification. Simulation: all 188 planned runs pass their criteria (233 of 235 runs used; 45 lost to defects of verification code). Formal: 3,661.8 of 9,900 solver-seconds | docs/228, docs/229 |
+| tied-off compatibility | MET at the historical configuration H (60 runs equal to the immutable records) and at the candidate configuration C (42 runs; the pinned bench supports C unmodified); control equivalence by induction at 4 x 4, 16 x 16, 64 x 64 on the abstraction | docs/228 sections 3, 4, 7 |
+| reference configuration; reference-enabled arithmetic | 28 directed cases pass; 1,017 jobs with references equal to the maxima and 278 jobs with references above them bit-identical to the model. Proofs at 4 x 4 and 16 x 16; **64 x 64 inductions of F-3 and F-4 TIMEOUT** | docs/228 sections 5 to 7 |
+| **accumulator-domain invariant** | **NOT FULLY ESTABLISHED:** cell bound proved; job length on ENG-R proved at 4 x 4 and for 62 of 64 rows at 64 x 64; **three row checks NOT RUN** (obligation allocation reached); no violation in any simulation | docs/228 section 7; docs/229 sections 1, 3 |
+| isolated-engine simulation evidence at the candidate configuration | **now exists, in the scope of Stage 3:** the unmodified engine and ENG-R tied off on 14 workloads (two at the full candidate size), and the reference-enabled runs at C. docs/213's "none exists" is superseded to that extent | docs/228 section 4 |
+| **IO-K** | OPEN. NA-K is a harness assumption in every Stage 3 result; four illegal-shape observations show the engine accepting such jobs | docs/228 section 6 |
+| Reference–Operand Binding; IO-G; aliasing paths AL-1 to AL-11 | OPEN (unchanged). Every Stage 3 numerical result is conditional on correct association | docs/229 section 4 |
+| AE-1 full-range W 56 converter; product-level overflow; persistent multi-K | OPEN (unchanged); not exercised | - |
+| T-1, AC-76, G-2 | OPEN (unchanged); the Stage 3 synthesis runs are structural attribution only | docs/228 section 8 |
+| Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 19 | unchanged; deadlines unchanged | - |

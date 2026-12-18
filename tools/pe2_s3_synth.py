@@ -14,13 +14,18 @@ SNAPR = F.SNAPR
 def run(names):
     led = V.Ledger(F.STAGE, F.BUDGET, os.path.join(F.RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.SYNTH}
     for n in names:
-        p = P[n]
+        p = P[n.split("__")[0]]                                     # <name>__r2: a counted rerun after a corrected script (the first y_mx_stream_w48 named the derived top wrongly)
         if n in [e["name"] for e in led.lines() if e["event"] == "planned" and e["kind"] == "synth"]:
             print(n, "already run once"); continue
         top = p["design"]; q = F.params("16x16k128", p["W"]); work = os.path.join(F.BUILD, "synth", n); os.makedirs(work, exist_ok=True)
         srcs = [(F.ENGR if top == "mx_stream_r" else SNAPR + "mx_stream.v"), SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]; rb = os.path.join(work, "rb.json")
         m = V.manifest(F.STAGE, "synth__" + n, [os.path.join(ROOT, s) for s in srcs + ["tools/pe2_s3_synth.py"]], dict(p, params=q), f"python3 tools/pe2_s3_synth.py run {n}", out=os.path.join(F.RES, "manifests"))
-        ys = f"read_verilog -sv {' '.join(srcs)}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} -set PART 1 {top}\nhierarchy -top {top}\nproc\nwrite_json {rb}\nsynth -top {top} -flatten\ntee -o {work}/stat.txt stat\ntee -o {work}/ltp.txt ltp -noff\n"
+        # the recorded generic flow of Stage 2 (tools/pe2_s2.py synth_one): parameters applied as DEFAULTS of a generated copy of the top module, then hierarchy, proc, flatten, synth, abc -g NAND, ltp, stat
+        text = open(os.path.join(ROOT, srcs[0])).read()
+        for a_, b_ in q.items():
+            text, k_ = re.subn(r"(parameter\s+" + a_ + r"\s*=\s*)[^,)\n]+", lambda mm: mm.group(1) + str(b_), text); assert k_ == 1, (a_, k_)
+        gen = os.path.join(work, os.path.basename(srcs[0])); open(gen, "w").write(text)
+        ys = f"read_verilog -sv {gen} {srcs[1]} {srcs[2]}\nhierarchy -top {top}\nproc\nwrite_json {rb}\nflatten\nsynth -top {top}\nabc -g NAND\nopt_clean\ntee -o {work}/ltp.txt ltp -noff\ntee -o {work}/stat.txt stat\n"
         open(os.path.join(work, "run.ys"), "w").write(ys); t0 = time.time()
         r = subprocess.run(["yosys", "-q", "-s", os.path.join(work, "run.ys")], capture_output=True, text=True, cwd=ROOT)
         try:
