@@ -71,9 +71,9 @@ def cached(ident, key, make):
     work = os.path.join(BUILD, "models", ident); memo = os.path.join(work, "built.json")
     if os.path.exists(memo):
         d = json.load(open(memo))
-        if d["key"] != key or CP.sha(os.path.join(work, "model.smt2")) != d["model_sha256"]:
-            raise V.InfraError(f"model cache {ident}: key or model file changed")
-        return d, work
+        if d["key"] == key and CP.sha(os.path.join(work, "model.smt2")) == d["model_sha256"]:
+            return d, work
+        import shutil; shutil.rmtree(work)                           # a source or tool of the model changed since it was built: it is built again (the ledger line carries the hash of the model actually solved)
     os.makedirs(work, exist_ok=True); d = make(work); d["key"] = key; d["model_sha256"] = CP.sha(os.path.join(work, "model.smt2")); json.dump(d, open(memo, "w")); return d, work
 
 
@@ -92,9 +92,12 @@ def cnt_f(kind, r, c):
 
 
 def b_props(p):
-    kind = p["kind"]; r, c, k = SIZES[p["size"]]; q = params(p["size"]); src, inc = inst("props"); defs = ["S3_" + kind.upper()] + (["PD_RST_FREE"] if p.get("rst_free") else []) + (["S3_CANARY"] if p.get("want") == "FAIL" else [])
-    d, work, recs = std_model(f"{kind}_{p['size']}" + "".join("_" + x for x in defs[1:]), "fc_top", [F3 + "fc_top_r.sv", src, STUBS], q, defs, p["size"])
-    a, u, cv = cnt_f(kind, r, c); return recs, dict(d, work=work), dict(asserts=a + (1 if p.get("want") == "FAIL" else 0), assumes=u, covers=cv), ["a_reset", "a_shape0", "a_shape1"]
+    kind = p["kind"]; r, c, k = SIZES[p["size"]]; q = params(p["size"]); src, inc = inst("props")
+    defs = (["S3_F4"] if kind == "f3" else []) + ["S3_" + kind.upper()] + (["PD_RST_FREE"] if p.get("rst_free") else []) + (["S3_CANARY"] if p.get("want") == "FAIL" else [])      # F-3's gate property needs the configuration invariants of F-4 as its induction hypothesis: they are asserted in the same model
+    d, work, recs = std_model(f"{kind}_{p['size']}" + "".join("_" + x for x in defs if x not in ("S3_F4", "S3_F3", "S3_F5")), "fc_top", [F3 + "fc_top_r.sv", src, STUBS], q, defs, p["size"])
+    a, u, cv = cnt_f(kind, r, c)
+    if kind == "f3": a += cnt_f("f4", r, c)[0]; cv += cnt_f("f4", r, c)[2]
+    return recs, dict(d, work=work), dict(asserts=a + (1 if p.get("want") == "FAIL" else 0), assumes=u, covers=cv), ["a_reset", "a_shape0", "a_shape1"]
 
 
 def b_f6(p):
@@ -230,6 +233,7 @@ def ob_used(led, ob, P):
 
 def run(names, retry=False):
     os.makedirs(RES, exist_ok=True); led = V.Ledger(STAGE, BUDGET, os.path.join(RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.formal()}; att = os.path.join(RES, "formal_attempts.jsonl")
+    P["f1_eq_base_64x64k128"] = dict(name="f1_eq_base_64x64k128", obligation="F-1", kind="f1", size="64x64k128", mode="bmc", depth=2, timeout=440, essential=True, amendment="S3-A3")      # docs/227 section 10
     for n in names:
         p = dict(P[n]); started = [json.loads(l)["name"] for l in open(att)] if os.path.exists(att) else []; name = n
         if p["mode"] == "induction" and p["depth"] == 1:            # amendment S3-A1 (docs/227 section 10, committed before any check it changes): one hypothesis step is `-t 2`
