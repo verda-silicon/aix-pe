@@ -13,7 +13,7 @@ def test_earlier_records_and_protected_sources_are_unchanged():
             "docs/157_real_tensor_r1_results.md", "docs/160_pe2_stage2_followup_submission.md", "results/pe2_s2", "results/pe2_s21", "results/pe2_rt", "results/pe1_5_docker", "model/pe2/numerics_p41.py", "rtl", "formal/pe2_s1", "formal/pe2_s2", "docs/87_pe1_5f3_results.md"]
     assert git("diff", "--stat", "a207b9a", "--", *keep).strip() == ""
     old = git("show", "a207b9a:docs/101_pe2_inherited_obligations.md"); now = open(R("docs", "101_pe2_inherited_obligations.md")).read()
-    assert now.startswith(old.rstrip("\n")) and "## 11." in now[len(old.rstrip("\n")):] and "| **new: IO-K** |" in now and "CLOSED" not in now[len(old.rstrip("\n")):].replace("NOT CLOSED", "")
+    assert now.startswith(old.rstrip("\n")) and "## 11." in now[len(old.rstrip("\n")):] and "| **new: IO-K** |" in now and "CLOSED" not in now[len(old.rstrip("\n")):].split("\n## 14.")[0].replace("NOT CLOSED", "")      # sections 11 to 13 close nothing; section 14 records the closures the owner authorized in docs/180 (S1-F; the AE-14 software component)
 
 
 def test_proof_decomposition_is_inside_its_budget_and_every_attempt_is_kept():

@@ -171,3 +171,5 @@ Job-length invariant at the candidate parameters: ESTABLISHED by induction at 4 
 The Stage 1 records (`f1_bmc`, `f4_reset_bmc`, `f6_induction`: TIMEOUT) and `s1abs_bmc_d20` (TIMEOUT) are unchanged. **This document does not close the Stage 1 formal obligation;** it reports what the three conditions now rest on. Open against closure: the guard and four-condition identity of the restated assertions; IO-K; everything outside the isolated engine.
 
 4,661.9 solver-seconds of the earlier activity and 2,294.1 of this one are unused and are not carried anywhere.
+
+> **Dated pointer, 2026-12-17 (appended; nothing above is changed).** Erratum E-TW, docs/182 section 1: wherever this document says "candidate parameters" for the checks with NC 2, NCB 1, CARB 1, NBW 2, TW 8, read "the candidate configuration's engine parameters except the tag width": the candidate configuration has TW = 10 (`spec/pe1_5/candidate_configuration.yaml`), and TW = 8 is the default of `mx_stream`. Found by the independent static review (docs/181 section 3, F-1). No check was rerun.
