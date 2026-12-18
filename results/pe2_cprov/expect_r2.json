@@ -1,0 +1,33 @@
+{
+ "expect": {
+  "r2_cand_16x16k128": {
+   "label": "CANDIDATE-REDUCED(C, CW, R, RW)",
+   "outcome": "ACCEPTED"
+  },
+  "r2_cand_4x4k4": {
+   "label": "CANDIDATE-REDUCED(AW, C, CW, KMAX, KW, R, RW)",
+   "outcome": "ACCEPTED"
+  },
+  "r2_cand_64x64k128": {
+   "label": "CANDIDATE",
+   "outcome": "ACCEPTED"
+  },
+  "r2_tw8_4x4k4": {
+   "label_not": "CANDIDATE",
+   "note": "the negative control: TW = 8 typed in as the earlier tools did; must be refused on the ELABORATED value, with TW the only undeclared difference",
+   "outcome": "REFUSED",
+   "undeclared": [
+    "TW"
+   ]
+  }
+ },
+ "limit": 10,
+ "passes": [
+  "r2_tw8_4x4k4",
+  "r2_cand_4x4k4",
+  "r2_cand_16x16k128",
+  "r2_cand_64x64k128"
+ ],
+ "tool_version": "cprov-1.1",
+ "used_before": 6
+}

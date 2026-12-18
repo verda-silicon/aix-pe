@@ -4,6 +4,8 @@
 #   derive: <expr>     computed from candidate keys as the candidate build computes it (cite = where the build does so); clog2, min, max available
 #   fixed: <value>     not a key of the candidate file; the value the candidate build elaborates, with the file and line that fix it
 # A parameter of a module that is absent here makes every consistency check of that module REFUSE. This table is data: it changes no RTL and no configuration.
+version: "pmap-1.1"     # 1.0: docs/208 (commit eec92aa; sha256 in results/pe2_cprov/dryrun.json). 1.1: docs/210 item 10: the two keys `version` and `scope` added; NO parameter entry changed
+scope: "the candidate configuration spec/pe1_5/candidate_configuration.yaml (PE-1.5 conditional closure) and the four design modules below at the pinned revision (tag pe1_5-conditional-closure). Applies to verification executed after commit eec92aa only; earlier records are PRE-CP and are not relabelled. A module or parameter of a LATER design revision (Stage 3 onward) is not covered until an entry is added under a new version"
 modules:
   mx_stream:
     R:    {candidate: R}

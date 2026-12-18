@@ -57,6 +57,7 @@ def sim(name, r, c, k):
 
 
 def passes():
+    raise SystemExit("the six passes of docs/208 were made on 2026-12-17 and are frozen (results/pe2_cprov/attempts.jsonl); the second authorization is `passes2`")
     os.makedirs(OUT, exist_ok=True)
     for name, fn in (("tw8_4x4k4", lambda: one("tw8_4x4k4", "4x4k4", 8)), ("tw10_4x4k4", lambda: one("tw10_4x4k4", "4x4k4", None)), ("tw10_16x16k128", lambda: one("tw10_16x16k128", "16x16k128", None)),
                      ("tw10_64x64k128", lambda: one("tw10_64x64k128", "64x64k128", None)), ("sim_8x8k16", lambda: sim("sim_8x8k16", 8, 8, 16)), ("sim_64x64k128", lambda: sim("sim_64x64k128", 64, 64, 128))):
@@ -99,5 +100,65 @@ def dryrun():
     json.dump(out, open(os.path.join(OUT, "dryrun.json"), "w"), indent=1, sort_keys=True)
 
 
+# ---------------------------------------------------------------- second authorization (docs/210 item 2): four passes, cumulative maximum ten; stop at the first unexpected failure
+R2 = [("r2_tw8_4x4k4", "4x4k4", 8), ("r2_cand_4x4k4", "4x4k4", None), ("r2_cand_16x16k128", "16x16k128", None), ("r2_cand_64x64k128", "64x64k128", None)]      # new names: the names of the failed passes 1 to 4 are not reused
+EXPECT_R2 = {"r2_tw8_4x4k4": dict(outcome="REFUSED", undeclared=["TW"], label_not="CANDIDATE", note="the negative control: TW = 8 typed in as the earlier tools did; must be refused on the ELABORATED value, with TW the only undeclared difference"),
+             "r2_cand_4x4k4": dict(outcome="ACCEPTED", label="CANDIDATE-REDUCED(AW, C, CW, KMAX, KW, R, RW)"), "r2_cand_16x16k128": dict(outcome="ACCEPTED", label="CANDIDATE-REDUCED(C, CW, R, RW)"),
+             "r2_cand_64x64k128": dict(outcome="ACCEPTED", label="CANDIDATE")}
+MODS = {"mx_stream": "rtl/matrix/mx_stream.v", "mx_cell": "rtl/matrix/mx_cell.v", "win2f32": "rtl/matrix/win2f32.v"}
+
+
+def evaluate(d):
+    """from a recorded pass file only (nothing elaborated): the consistency record of the engine and of the two leaf modules, and whether it is the declared expectation"""
+    cand = CP.candidate(); out = dict(name=d["name"], modules={}); exp = EXPECT_R2[d["name"]]; bad = []
+    extra = sorted(set(d["all_modules"]) - set(MODS) - {d["top"]})
+    if extra or sorted(set(MODS) - set(d["all_modules"])):
+        bad.append(f"modules read back: unexpected {extra}, missing {sorted(set(MODS) - set(d['all_modules']))}")
+    for mod, src in MODS.items():
+        decl = CP.declared_parameters(os.path.join(ROOT, src), mod); vs = d["all_modules"].get(mod, [])
+        if len(vs) != 1:
+            bad.append(f"{mod}: {len(vs)} elaborated variants, one expected"); continue
+        intent = {a: tuple(b) for a, b in d["intent"].items()} if mod == "mx_stream" else {}; dd = d["declared_differences"] if mod == "mx_stream" else {}
+        try:
+            rec = CP.consistency(mod, vs[0], intent, decl, cand, dd); out["modules"][mod] = dict(outcome="ACCEPTED", label=rec["label"], config_hash=rec["config_hash"], record=rec)
+        except CP.Refused as e:
+            out["modules"][mod] = dict(outcome="REFUSED", reasons=e.record["refused"], label=e.record["label"], config_hash=e.record["config_hash"], record=e.record)
+    e_ = out["modules"].get("mx_stream")
+    if e_:
+        und = sorted(q for q, r in e_["record"]["parameters"].items() if r["status"] not in ("EQUAL", "DIFFERENT BY DECLARATION"))
+        if e_["outcome"] != exp["outcome"] or ("label" in exp and e_["label"] != exp["label"]) or ("label_not" in exp and e_["label"].startswith(exp["label_not"])) or ("undeclared" in exp and (und != exp["undeclared"] or len(e_["reasons"]) != len(und))) or (exp["outcome"] == "ACCEPTED" and und):
+            bad.append(f"mx_stream: {e_['outcome']} {e_['label']} undeclared {und}; expected {exp}")
+    for mod in ("mx_cell", "win2f32"):
+        if mod in out["modules"] and (out["modules"][mod]["outcome"], out["modules"][mod]["label"]) != ("ACCEPTED", "CANDIDATE"):
+            bad.append(f"{mod}: {out['modules'][mod]['outcome']} {out['modules'][mod]['label']}")
+    out["expected"] = exp; out["as_expected"] = not bad; out["unexpected"] = bad
+    return out
+
+
+def passes2():
+    os.makedirs(OUT, exist_ok=True); json.dump(dict(passes=[n for n, _, _ in R2], expect=EXPECT_R2, tool_version=CP.VERSION, limit=CP.PASS_LIMIT, used_before=CP.passes_used()), open(os.path.join(OUT, "expect_r2.json"), "w"), indent=1, sort_keys=True) if not os.path.exists(os.path.join(OUT, "expect_r2.json")) else None
+    for name, size, tw in R2:
+        f = os.path.join(OUT, f"pass_{name}.json")
+        if os.path.exists(f):
+            print(name, "already recorded"); continue
+        try:
+            one(name, size, tw)
+        except Exception as e:
+            print(name, "FAILED; STOP", f"{type(e).__name__}: {e}"[-700:], flush=True); break
+        ev = evaluate(json.load(open(f))); print(name, {m: (v["outcome"], v["label"], v["config_hash"]) for m, v in ev["modules"].items()}, "as expected" if ev["as_expected"] else "UNEXPECTED", ev["unexpected"], flush=True)
+        if not ev["as_expected"]:
+            CP.mark_unexpected(name, "; ".join(ev["unexpected"])); print("STOP: unexpected outcome; no further pass"); break
+    print("passes used:", CP.passes_used(), "of", CP.PASS_LIMIT, "| stopped:", CP.stopped())
+
+
+def dryrun2():
+    out = {}
+    for name, _, _ in R2:
+        f = os.path.join(OUT, f"pass_{name}.json")
+        out[name] = evaluate(json.load(open(f))) if os.path.exists(f) else dict(outcome="NO READ-BACK")
+        print(name, {m: (v["outcome"], v["label"], v["config_hash"]) for m, v in out[name].get("modules", {}).items()} or out[name], out[name].get("unexpected", ""))
+    c = CP.candidate(); json.dump(dict(tool_version=CP.VERSION, map_version=c["map_version"], candidate_sha256=c["candidate_sha256"], map_sha256=c["map_sha256"], passes_used=CP.passes_used(), stopped=CP.stopped(), runs=out), open(os.path.join(OUT, "dryrun_r2.json"), "w"), indent=1, sort_keys=True)
+
+
 if __name__ == "__main__":
-    {"passes": passes, "dryrun": dryrun}[sys.argv[1]]()
+    {"passes": passes, "dryrun": dryrun, "passes2": passes2, "dryrun2": dryrun2}[sys.argv[1]]()

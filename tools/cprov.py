@@ -13,13 +13,17 @@ Components (docs/201 section 2):
   C-7  sources_closure()      every file that reaches the elaboration, `include targets as well
   C-8  doc_check()            every result a document cites resolves to a ledger line and carries the label and hash the infrastructure computed
 
-This module runs no solver and no simulation. A project elaboration made through record_pass() is counted (limit: docs/203 item 7) and every attempt is kept in results/pe2_cprov/attempts.jsonl.
+This module runs no solver and no simulation. A project elaboration made through record_pass() is counted (cumulative limit ten: docs/203 item 7 and docs/210 item 2) and every attempt is kept in results/pe2_cprov/attempts.jsonl (the first six, frozen) and attempts_r2.jsonl.
 tools/vinfra.py and the recorded stage runners are NOT modified (their hashes are in recorded manifests); new campaigns call this module from new runner files."""
 import hashlib, json, os, re, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CAND_FILE = "spec/pe1_5/candidate_configuration.yaml"; MAP_FILE = "tools/cprov_parameter_map.yaml"      # docs/201 named spec/pe2/parameter_map.yaml; it is kept out of spec/ because a historical record test requires spec/ to stay byte-identical (docs/208)
-ATTEMPTS = os.path.join(ROOT, "results", "pe2_cprov", "attempts.jsonl"); PASS_LIMIT = 6
+VERSION = "cprov-1.1"                 # 1.0: docs/208 (commit eec92aa). 1.1: docs/210 item 2 and item 10: cumulative pass limit ten; second attempts file; refusal of any pass after a failed one (fail-fast); versioned scope
+SCOPE = "PE-2 verification executed AFTER commit eec92aa. Records made before it (every ledger and manifest of results/pe2_s1, pe2_s2, pe2_s21, pe2_pd, pe2_fc, pe2_fr, pe2_t1a and earlier) are PRE-CP: this module does not relabel, rewrite or re-hash them"
+ATTEMPTS_1 = os.path.join(ROOT, "results", "pe2_cprov", "attempts.jsonl")          # the six passes of docs/208: FROZEN, never appended to again (a record test reads it)
+ATTEMPTS = os.path.join(ROOT, "results", "pe2_cprov", "attempts_r2.jsonl")         # the passes authorized by docs/210 item 2
+PASS_LIMIT = 10                                                                    # cumulative: six (docs/203 item 7) and four (docs/210 item 2)
 
 
 class Refused(Exception):
@@ -69,7 +73,7 @@ def candidate(root=ROOT, cand_file=CAND_FILE, map_file=MAP_FILE):
                 vals[mod][p] = int(eval(rule["derive"], {"__builtins__": {}}, env)); how[mod][p] = f"derived: {rule['derive']} ({rule.get('cite', '')})"
             else:
                 vals[mod][p] = int(rule["fixed"]); how[mod][p] = f"fixed by the candidate build: {rule['fixed']} ({rule.get('cite', '')})"
-    return dict(values=vals, how=how, candidate_sha256=sha(cp), map_sha256=sha(mp), candidate_file=cand_file, map_file=map_file)
+    return dict(values=vals, how=how, candidate_sha256=sha(cp), map_sha256=sha(mp), candidate_file=cand_file, map_file=map_file, map_version=pm.get("version"), map_scope=pm.get("scope"), tool_version=VERSION)
 
 
 def declared_parameters(source, module):
@@ -94,8 +98,28 @@ def _attempt(kind, what, ok, info):
     open(ATTEMPTS, "a").write(json.dumps(dict(time=time.strftime("%Y-%m-%dT%H:%M:%S"), kind=kind, what=what, ok=ok, **info), sort_keys=True) + "\n")
 
 
+def _lines(path):
+    return [json.loads(l) for l in open(path)] if os.path.exists(path) else []
+
+
 def passes_used():
-    return sum(1 for l in open(ATTEMPTS) if json.loads(l)["kind"].startswith("project-elaboration")) if os.path.exists(ATTEMPTS) else 0
+    """cumulative over both attempt files; failed passes count"""
+    return sum(1 for f in (ATTEMPTS_1, ATTEMPTS) for e in _lines(f) if e["kind"].startswith("project-elaboration"))
+
+
+def stopped():
+    """fail-fast (docs/210 item 2): once a pass of the current authorization has failed or was marked unexpected, no further pass is made by this tool. -> the reason, or None"""
+    for e in _lines(ATTEMPTS):
+        if e["kind"].startswith("project-elaboration") and not e["ok"]:
+            return f"pass {e.get('number')} ({e['what']}) failed"
+        if e["kind"] == "unexpected-outcome":
+            return f"unexpected outcome recorded for {e['what']}: {e.get('reason', '')}"
+    return None
+
+
+def mark_unexpected(what, reason):
+    """an elaboration that ran but whose outcome is not the declared expectation: recorded; every later pass is refused"""
+    _attempt("unexpected-outcome", what, False, dict(reason=reason[-500:]))
 
 
 def resolved_yosys(reads, top, params=None, defines=(), pre=(), work=None, cwd=ROOT):
@@ -164,7 +188,9 @@ def parse_verilator_tree(out_json, gparam_only=False):
 
 def record_pass(kind, what, fn):
     """one counted elaboration-only pass of a project design; refused beyond the limit; every attempt (also a failed one) is kept"""
-    n = passes_used()
+    n = passes_used(); why = stopped()
+    if why:
+        _attempt("refused-after-failure", what, False, dict(used=n, reason=why)); raise Refused(f"stopped: {why}; no further pass without a new authorization")
     if n >= PASS_LIMIT:
         _attempt("refused-over-limit", what, False, dict(used=n)); raise Refused(f"elaboration-pass limit {PASS_LIMIT} reached")
     try:
@@ -209,7 +235,7 @@ def consistency(module, resolved, intent, declared, cand, declared_differences=N
             rec[p]["declared_but_equal"] = True
     if expect_candidate_sha and expect_candidate_sha != cand["candidate_sha256"]:
         why.append(f"candidate file hash {cand['candidate_sha256'][:12]} differs from the preregistered {expect_candidate_sha[:12]}")
-    out = dict(module=module, parameters=rec, refused=why, candidate_sha256=cand["candidate_sha256"], map_sha256=cand["map_sha256"])
+    out = dict(module=module, parameters=rec, refused=why, candidate_sha256=cand["candidate_sha256"], map_sha256=cand["map_sha256"], tool_version=VERSION, map_version=cand.get("map_version"))
     out["config_hash"] = config_hash(out); out["label"] = label(out)
     if why:
         raise Refused("; ".join(why), out)
@@ -285,4 +311,4 @@ def doc_check(text, ledger_lines):
 
 
 if __name__ == "__main__":
-    c = candidate(); print(json.dumps(dict(candidate_sha256=c["candidate_sha256"], map_sha256=c["map_sha256"], values=c["values"], passes_used=passes_used()), indent=1))
+    c = candidate(); print(json.dumps(dict(tool_version=VERSION, scope=SCOPE, map_version=c["map_version"], candidate_sha256=c["candidate_sha256"], map_sha256=c["map_sha256"], values=c["values"], passes_used=passes_used()), indent=1))

@@ -59,7 +59,7 @@ def test_st2_toy_form_of_the_tag_width_error_and_the_candidate_passes(toy):
 
 
 def test_st2_on_the_recorded_read_back_of_the_real_engine():
-    p = os.path.join(ROOT, "results", "pe2_cprov", "pass_tw8_4x4k4.json")
+    p = os.path.join(ROOT, "results", "pe2_cprov", "pass_r2_tw8_4x4k4.json")           # the negative control of the second authorization (docs/210 item 2); the first one (pass 1 of docs/208) failed and left no read-back
     if not os.path.exists(p):
         pytest.skip("the counted elaboration passes have not been made")
     d = json.load(open(p)); cand = CP.candidate(); decl = CP.declared_parameters(os.path.join(ROOT, "rtl/matrix/mx_stream.v"), "mx_stream")
@@ -129,3 +129,137 @@ def test_the_real_parameter_map_covers_every_declared_parameter_and_gives_the_ca
     v = cand["values"]["mx_stream"]
     assert (v["TW"], v["R"], v["C"], v["KMAX"], v["RW"], v["CW"], v["KW"], v["NC"], v["NCB"], v["CARB"], v["NBW"], v["AW"], v["NAW"], v["SW"], v["W"], v["S"], v["PART"]) == (10, 64, 64, 128, 7, 7, 8, 2, 1, 1, 2, 128, 1, 1, 48, 24, 1)
     assert CP.declared_parameters(os.path.join(ROOT, "rtl/matrix/mx_stream.v"), "mx_stream")["TW"] == "8"      # the module default that was mistaken for the candidate value
+
+
+# ---------------------------------------------------------------- rehearsal before the four passes of docs/210 item 2: a toy with the FEATURES of the engine models
+ENG_TOY = '''module cellm #(parameter W = 48, parameter S = 24) (input wire clk, input wire rst_n, input wire [3:0] a, output wire [W-1:0] acc);
+  reg [W-1:0] r; always @(posedge clk or negedge rst_n) if (!rst_n) r <= 0; else r <= r + a;
+  assign acc = r;
+endmodule
+module eng #(parameter R = 2, parameter C = 2, parameter KMAX = 4, parameter W = 48, parameter S = 24, parameter RW = 2, parameter PART = 1, parameter TW = 8,
+             parameter AW = KMAX, parameter NBW = 1, parameter SW = 1, parameter CARB = 0) (
+  input wire clk, input wire rst_n, input wire start, input wire [TW-1:0] tag0, input wire [2*NBW-1:0] wb_valid, output reg [TW-1:0] out_tag, output wire [R*C*W-1:0] o);
+  reg [TW-1:0] stag [0:3]; reg [1:0] wp; reg [15:0] mem [0:KMAX-1];
+  integer i;
+  always @(posedge clk or negedge rst_n) if (!rst_n) begin wp <= 0; out_tag <= 0; end else begin if (start) begin stag[wp] <= tag0; wp <= wp + 2'd1; end out_tag <= stag[wp - 2'd1]; end
+  always @(posedge clk) if (wb_valid[0]) mem[wp] <= {tag0, tag0};
+  genvar gi, gj;
+  generate
+    for (gi = 0; gi < R; gi = gi + 1) begin : g_row
+      for (gj = 0; gj < C; gj = gj + 1) begin : g_col
+        cellm #(.W(W), .S(S)) u_cell (.clk(clk), .rst_n(rst_n), .a(mem[gj][3:0] ^ {3'b000, CARB[0]}), .acc(o[(gi*C+gj)*W +: W]));
+      end
+    end
+  endgenerate
+`include "eng_inst.vh"
+endmodule
+module htop #(parameter R = 2, parameter C = 2, parameter KMAX = 4, parameter RW = 2, parameter TW = 8, parameter W = 48, parameter NBW = 2, parameter CARB = 1) (
+  input wire clk, input wire rst_n, input wire start, input wire [TW-1:0] tag0);
+  wire [TW-1:0] ot; wire [R*C*W-1:0] o;
+  eng #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .PART(1), .TW(TW), .W(W), .NBW(NBW), .CARB(CARB)) dut (.clk(clk), .rst_n(rst_n), .start(start), .tag0(tag0), .wb_valid({(2*NBW){1'b0}}), .out_tag(ot), .o(o));
+  reg init = 1'b1; always @(posedge clk) init <= 1'b0;
+  always @(posedge clk) begin a_reset: assume (rst_n == !init); end
+endmodule
+module h2 #(parameter R = 2, parameter C = 2, parameter KMAX = 4, parameter RW = 2, parameter TW = 4) (input wire clk, input wire rst_n, input wire start, input wire [TW-1:0] tag0);
+  wire [TW-1:0] ot; wire [R*C*48-1:0] o;                 // as the original harness: it names sizes and TW only; the other engine parameters are set on the engine module itself
+  eng #(.R(R), .C(C), .KMAX(KMAX), .RW(RW), .PART(1), .TW(TW)) dut (.clk(clk), .rst_n(rst_n), .start(start), .tag0(tag0), .wb_valid(2'b00), .out_tag(ot), .o(o));
+endmodule
+module two (input wire clk, input wire rst_n, input wire start, input wire [9:0] tag0);
+  wire [9:0] a, b; wire [4*48-1:0] oa; wire [4*56-1:0] ob;
+  eng #(.TW(10), .W(48)) u48 (.clk(clk), .rst_n(rst_n), .start(start), .tag0(tag0), .wb_valid(2'b00), .out_tag(a), .o(oa));
+  eng #(.TW(10), .W(56)) u56 (.clk(clk), .rst_n(rst_n), .start(start), .tag0(tag0), .wb_valid(2'b00), .out_tag(b), .o(ob));
+endmodule
+'''
+ENG_INST = '''`ifdef PD_S1
+  reg [TW-1:0] pd_qt [0:7]; reg [2:0] pd_w; reg pd_live = 1'b0;
+  always @(posedge clk or negedge rst_n) if (!rst_n) pd_w <= 0; else if (start) begin pd_qt[pd_w] <= tag0; pd_w <= pd_w + 3'd1; end
+  always @(posedge clk) pd_live <= rst_n;
+  always @(posedge clk) if (rst_n) begin
+    g_tag0: assert (!pd_live || out_tag == $past(stag[wp - 2'd1]));
+    c_one: cover (pd_w == 3'd2);
+  end
+`endif
+'''
+ENGP = ("R", "C", "KMAX", "W", "S", "RW", "PART", "TW", "AW", "NBW", "SW", "CARB")
+
+
+@pytest.fixture()
+def etoy(tmp_path):
+    (tmp_path / "eng.sv").write_text(ENG_TOY); (tmp_path / "eng_inst.vh").write_text(ENG_INST)
+    def rb(top, params, pre=(), defines=("PD_S1",)):
+        r, s = CP.resolved_yosys(["eng.sv"], top, params, defines, pre, work=str(tmp_path / ("w_" + CP.H([top, params, list(pre)])[:8])), cwd=str(tmp_path)); return r, s
+    return tmp_path, rb
+
+
+def test_rehearsal_the_proc_read_back_keeps_the_elaborated_parameters_of_a_model_with_the_engines_features(etoy):
+    """clocked processes with asynchronous reset, memories, nested generate blocks, an included instrumentation file with labelled assertions, a cover and $past, a parameterized submodule,
+    a harness that passes some parameters and leaves others at the module default (among them a default that is an EXPRESSION of another parameter)"""
+    _, rb = etoy; r, script = rb("htop", dict(R=4, C=4, KMAX=4, RW=3, TW=10, NBW=2, CARB=1))
+    assert "\nproc\nwrite_json" in script and "flatten" not in script
+    assert set(r) == {"htop", "eng", "cellm"} and len(r["eng"]) == 1 and set(r["eng"][0]) == set(ENGP)             # every declared parameter is read back, none more
+    assert r["eng"][0] == dict(R=4, C=4, KMAX=4, W=48, S=24, RW=3, PART=1, TW=10, AW=4, NBW=2, SW=1, CARB=1)      # AW: the default expression `KMAX`, resolved by the elaborator to 4
+    assert r["cellm"] == [dict(W=48, S=24)]
+    assert rb("htop", dict(R=4, C=4, KMAX=4, RW=3, NBW=2, CARB=1))[0]["eng"][0]["TW"] == 8                        # the harness default, not the candidate's: seen in the read-back
+    assert rb("htop", dict(R=4, C=4, KMAX=8, RW=3, TW=10, W=56))[0]["eng"][0] == dict(R=4, C=4, KMAX=8, W=56, S=24, RW=3, PART=1, TW=10, AW=8, NBW=2, SW=1, CARB=1)
+    assert rb("htop", dict(TW=10, W=56))[0]["cellm"] == [dict(W=56, S=24)]                                       # the submodule's parameter follows the instance
+
+
+def test_rehearsal_the_three_parameter_recipes_of_the_recorded_checks(etoy):
+    _, rb = etoy
+    r, _ = rb("eng", dict(R=4, C=4, KMAX=4, RW=3, TW=10, NBW=2, CARB=1, W=56, PART=1))                            # recipe of xc2_*: the engine itself is the top and is given its parameters by chparam
+    assert len(r["eng"]) == 1 and r["eng"][0] == dict(R=4, C=4, KMAX=4, W=56, S=24, RW=3, PART=1, TW=10, AW=4, NBW=2, SW=1, CARB=1)
+    r, s = rb("h2", dict(R=4, C=4, KMAX=4, RW=3, TW=10), pre=["chparam -set NBW 2 -set CARB 1 eng"])              # recipe of the correspondence models: defaults of the engine module changed, then the harness's own parameters
+    assert s.index("chparam -set NBW 2 -set CARB 1 eng") < s.index("chparam -set R 4") and len(r["eng"]) == 1
+    assert r["eng"][0] == dict(R=4, C=4, KMAX=4, W=48, S=24, RW=3, PART=1, TW=10, AW=4, NBW=2, SW=1, CARB=1)
+    assert rb("h2", dict(R=4, C=4, KMAX=4, RW=3, TW=10))[0]["eng"][0]["CARB"] == 0                                # without that line the engine default shows
+    r, _ = rb("two", None)                                                                                        # two variants in one model: BOTH are reported, neither is hidden
+    assert len(r["eng"]) == 2 and sorted(v["W"] for v in r["eng"]) == [48, 56] and sorted(v["W"] for v in r["cellm"]) == [48, 56]
+
+
+def test_rehearsal_labels_come_from_the_read_back_not_from_what_the_plan_passed(etoy, tmp_path):
+    tmp, rb = etoy; (tmp / "spec").mkdir()
+    (tmp / "spec" / "cand.yaml").write_text("set_by_the_recorded_run:\n  R: 8\n  C: 8\n  KMAX: 8\n  NBW: 2\n  CARB: 1\nnot_named_by_the_run_so_at_the_rtl_default:\n  TW: '10'\n")
+    (tmp / "spec" / "map.yaml").write_text("version: t\nscope: toy\nmodules:\n  eng:\n" + "".join(f"    {p}: {r}\n" for p, r in dict(R="{candidate: R}", C="{candidate: C}", KMAX="{candidate: KMAX}", W="{fixed: 48}", S="{fixed: 24}",
+        RW="{derive: 'clog2(R) + 1'}", PART="{fixed: 1}", TW="{candidate: TW}", AW="{derive: 'KMAX'}", NBW="{candidate: NBW}", SW="{fixed: 1}", CARB="{candidate: CARB}").items()))
+    cand = CP.candidate(str(tmp), "spec/cand.yaml", "spec/map.yaml"); decl = CP.declared_parameters(str(tmp / "eng.sv"), "eng"); assert set(decl) == set(ENGP) and cand["map_version"] == "t"
+    claim = {p: ("candidate", "the plan says so") for p in ("R", "C", "KMAX", "RW", "TW", "NBW", "CARB")}
+    good = CP.consistency("eng", rb("htop", dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=2, CARB=1))[0]["eng"][0], claim, decl, cand); assert good["label"] == "CANDIDATE" and good["tool_version"] == CP.VERSION
+    for wrong, name in ((dict(R=8, C=8, KMAX=8, RW=4, TW=8, NBW=2, CARB=1), "TW"), (dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=1, CARB=1), "NBW"), (dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=2, CARB=0), "CARB")):
+        with pytest.raises(CP.Refused) as e:                                                                     # the SAME claim, a different elaboration: refused, and the label names the parameter
+            CP.consistency("eng", rb("htop", wrong)[0]["eng"][0], claim, decl, cand)
+        assert e.value.record["label"] == f"CUSTOM({name})" and e.value.record["config_hash"] != good["config_hash"] and len(e.value.record["refused"]) == 1
+    red = CP.consistency("eng", rb("htop", dict(R=4, C=4, KMAX=4, RW=3, TW=10, NBW=2, CARB=1))[0]["eng"][0], claim, decl, cand, {p: "declared reduced size" for p in ("R", "C", "KMAX", "RW", "AW")})
+    assert red["label"] == "CANDIDATE-REDUCED(AW, C, KMAX, R, RW)" and red["parameters"]["R"]["source"] == "override"      # claimed candidate, elaborated 4: the claim is not believed
+
+
+def test_rehearsal_fail_fast_and_cumulative_limit(tmp_path, monkeypatch):
+    a1 = tmp_path / "a1.jsonl"; a2 = tmp_path / "a2.jsonl"; monkeypatch.setattr(CP, "ATTEMPTS_1", str(a1)); monkeypatch.setattr(CP, "ATTEMPTS", str(a2))
+    a1.write_text("".join(json.dumps(dict(kind="project-elaboration-yosys", what=f"p{i}", ok=i > 3, number=i + 1)) + "\n" for i in range(6)))
+    assert CP.passes_used() == 6 and CP.stopped() is None                                                        # failures of the FIRST authorization do not block the second; they count
+    assert CP.record_pass("yosys", "r1", lambda: 7) == 7 and CP.passes_used() == 7
+    def boom(): raise RuntimeError("tool failed")
+    with pytest.raises(RuntimeError):
+        CP.record_pass("yosys", "r2", boom)
+    assert CP.passes_used() == 8 and "r2" in CP.stopped()
+    ran = []
+    with pytest.raises(CP.Refused) as e:                                                                         # after one failure NOTHING further is elaborated
+        CP.record_pass("yosys", "r3", lambda: ran.append(1))
+    assert not ran and "stopped" in str(e.value) and CP.passes_used() == 8
+    a2.write_text(""); assert CP.record_pass("yosys", "s1", lambda: 1) == 1
+    CP.mark_unexpected("s1", "outcome not the declared expectation")
+    with pytest.raises(CP.Refused):
+        CP.record_pass("yosys", "s2", lambda: ran.append(1))
+    assert not ran
+    a2.write_text("".join(json.dumps(dict(kind="project-elaboration-yosys", what=f"q{i}", ok=True, number=i + 7)) + "\n" for i in range(4)))
+    with pytest.raises(CP.Refused) as e:
+        CP.record_pass("yosys", "eleventh", lambda: ran.append(1))
+    assert not ran and "limit 10" in str(e.value)
+
+
+def test_versioned_scope_of_tool_and_map_and_the_first_six_attempts_are_frozen():
+    cand = CP.candidate(); assert CP.VERSION == "cprov-1.1" and cand["map_version"] == "pmap-1.1" and "after commit eec92aa" in cand["map_scope"] and "PRE-CP" in CP.SCOPE
+    import subprocess
+    old = subprocess.run(["git", "show", "eec92aa:tools/cprov_parameter_map.yaml"], cwd=ROOT, capture_output=True, text=True).stdout; now = open(os.path.join(ROOT, "tools/cprov_parameter_map.yaml")).read()
+    import yaml
+    assert yaml.safe_load(old)["modules"] == yaml.safe_load(now)["modules"]                                      # no parameter entry changed with the version
+    assert subprocess.run(["git", "diff", "--stat", "eec92aa", "--", "results/pe2_cprov/attempts.jsonl", "results/pe2_cprov/dryrun.json", "results/pe2_cprov/pass_sim_8x8k16.json", "results/pe2_cprov/pass_sim_64x64k128.json"], cwd=ROOT, capture_output=True, text=True).stdout.strip() == ""
