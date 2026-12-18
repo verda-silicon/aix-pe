@@ -431,3 +431,29 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 21 | unchanged; deadlines unchanged | - |
+
+## 23. Update at the Stage 3 residual formal completion (owner's decision docs/243). Nothing is waived or re-timed by this section; five integration obligations are ADDED
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 3 disposition | **STAGE 3 IMPLEMENTATION, FUNCTIONAL SIMULATION AND CONCRETE-ENGINE A-8 CLOSURE ACCEPTED WITHIN THE APPROVED SCOPE — RESIDUAL FORMAL OBLIGATIONS OPEN** (owner). Not unconditional acceptance | docs/243 section 1 |
+| **A-8 accumulator-domain invariant** | **CLOSED within approved scope** (owner): concrete engine, 4 x 4 and 64 x 64, W 56, single job, legal-shape assumption, validated converter domain. Not extrapolated | docs/243 section 2; docs/246 section 2 |
+| residual completion | **EXECUTED; SUBMITTED; STOPPED FOR THE STAGE 3 ACCEPTANCE DECISION.** Seven checks, once each: three established (base cases), **four TIMEOUT**; 1,204.7 of 1,920 solver-seconds | docs/247, docs/248 |
+| **scale snapshot (preregistered formal obligation of F-3)** | **NOT MET:** base case only; step, cover and negative control TIMEOUT | docs/247 section 1 |
+| **failed-launch behaviour (approved, docs/237)** | **NOT ESTABLISHED BY PROOF:** two formulations of the inductive step TIMEOUT. Simulation and F-5 stand | docs/247 sections 1, 4 |
+| cell bound at W 48 | base case ESTABLISHED: now base and step | docs/247 section 2 |
+| isolated fault reporting | limitation ACCEPTED for Stage 3 only; not complete integrated fault reporting; no RTL change | docs/243 section 8; docs/246 section 3 |
+| **IO-F1** (new) | OPEN: unambiguous command or product association of a fault. Deadline: the integrated command-interface contract | docs/246 section 3 |
+| **IO-F2** (new) | OPEN: reliable fault observation | docs/246 section 3 |
+| **IO-F3** (new) | OPEN: correct retirement of faulted commands | docs/246 section 3 |
+| **IO-F4** (new) | OPEN: correct handling of a concurrent earlier completion and a later fault | docs/246 section 3 |
+| **IO-F5** (new) | OPEN: applicable persistent-product invalidation | docs/246 section 3 |
+| abort coverage | abort-specific safety properties accepted; the sixteen interface assertions not established across aborts; **no original mandatory criterion requires it: no blocker** | docs/246 section 4 |
+| execution policy | dependency-aware stopping (policy 2) | docs/244 |
+| **IO-K** | OPEN | - |
+| Reference–Operand Binding; IO-G; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| AE-1 full-range W 56 converter; product-level overflow; persistent multi-K | OPEN (unchanged) | - |
+| T-1, AC-76, G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 22 | unchanged; deadlines unchanged | - |
