@@ -196,6 +196,15 @@
    "cfg": "c4x4k4"
   },
   {
+   "name": "refd_4x4k4",
+   "kind": "refd",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0,
+   "expect": null,
+   "cfg": "d4x4k4"
+  },
+  {
    "name": "eq_base_d4x4k4",
    "kind": "corr",
    "mode": "bmc",

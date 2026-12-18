@@ -267,6 +267,7 @@ def plan():
     for cfg in CFG:
         add(f"env_{cfg}", "env", cfg=cfg); add(f"samp_{cfg}", "samp", cfg=cfg)
     add("envneg_4x4k4", "envneg", cfg="c4x4k4")                    # amendment FR-A1 (docs/176 section 7a): negative control of ENV; must be reported NOT identical
+    add("refd_4x4k4", "refd", cfg="d4x4k4")                        # amendment FR-A2 (docs/176 section 7b): concrete-to-abstract control refinement at the DEFAULT parameters (docs/171 REF was at the candidate's)
     # ---- CORR-EQ: enables and conditions pointwise, engine outputs cut free, harness reset free after the first cycle (the plain reset is a special case)
     for cfg in CFG:
         add(f"eq_base_{cfg}", "corr", "bmc", 8, 120, E(39, 3, 24), cfg=cfg, cmode="eq", defs=["S1_RST_FREE"], scdefs=["SC_EQ"])
@@ -302,6 +303,8 @@ def plan():
 
 def sources(p):
     s = [INSTVH, STUBS, SNAPR + "mx_stream.v", INST, "tools/pe2_fr.py", "tools/vinfra.py"]
+    if p["kind"] == "refd":
+        return [os.path.join(ROOT, x) for x in ["formal/pe2_fc/ctl_top_c.sv", SNAPR + "mx_stream.v", SNAPR + "mx_cell.v", SNAPR + "win2f32.v", STUBS, "tools/pe2_fr.py", "tools/pe2_fc.py", "tools/pe2_fc_struct.py"]]
     if p["kind"] in ("env", "envneg", "samp", "corr"):
         s += [HARN, CFG[p["cfg"]][2]] + ([COUPLE] if p["kind"] == "corr" else []) + (["tools/pe2_fc_struct.py"] if p["kind"] != "corr" else [])
     else:
@@ -362,6 +365,15 @@ def run(names, solve=True):
         try:
             if p["mode"] == "structural":
                 work = os.path.join(BUILD, "struct", n)
+                if p["kind"] == "refd":                          # the recipe of the recorded `ref_*` checks (tools/pe2_fc.py, kind "ref"), with the engine parameters of the configuration
+                    import pe2_fc as FC, pe2_fc_struct as S
+                    (r, c, k), ep, _, _ = CFG[p["cfg"]]; q = dict(eng(r, c, k), **ep); os.makedirs(work, exist_ok=True); real = [SNAPR + "mx_stream.v", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]; absd = [SNAPR + "mx_stream.v", STUBS]; T = "formal/pe2_fc/ctl_top_c.sv"
+                    a, _ = S.closure(FC.js(work, "concrete", [T] + real, "ctl_top_c", dict(q, W=48)), root_outputs=CTRL); b, _ = S.closure(FC.js(work, "abstract", [T] + absd, "ctl_top_c", dict(q, W=48)), root_outputs=CTRL)
+                    a56, _ = S.closure(FC.js(work, "concrete56", [T] + real, "ctl_top_c", dict(q, W=56)), root_outputs=CTRL); same, diff = S.same(a, b); same56, diff56 = S.same(a, a56)
+                    ok = same and same56 and a["state_elements"] > 20 and len(a["roots"]) == len(CTRL) and a["free_unnamed"] == 0 == b["free_unnamed"]
+                    out = dict(concrete_equals_abstraction=same, concrete_w48_equals_concrete_w56=same56, state_elements=a["state_elements"], roots=len(a["roots"]), differences=(diff + diff56)[:10], engine_parameters=q)
+                    led.result(rid, m["key"], "ESTABLISHED" if ok else "NOT ESTABLISHED", 0, dict(name=n, solver_status="structural (Yosys elaboration; signatures; no solver)", seconds=round(time.time() - t0, 1), **out))
+                    print(n, "ESTABLISHED" if ok else "NOT ESTABLISHED", json.dumps(out)[:600], flush=True); continue
                 if p["kind"] == "envneg":
                     ok, out = env_check(p["cfg"], work, dict(CAND, NCB=1, CARB=0, NBW=1)); found = not any(v["identical"] for v in out.values())
                     led.result(rid, m["key"], "CANARY FOUND (non-vacuous)" if found else "VACUITY: CANARY NOT FOUND", 0, dict(name=n, solver_status="structural negative control", seconds=round(time.time() - t0, 1), **out))
