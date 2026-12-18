@@ -408,3 +408,26 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 20 | unchanged; deadlines unchanged | - |
+
+## 22. Update at the Stage 3 final acceptance completion (owner's decision docs/237). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 3 disposition | **STAGE 3 IMPLEMENTATION AND FUNCTIONAL SIMULATION ACCEPTED WITHIN DEMONSTRATED SCOPE — TARGETED FORMAL CHECKS COMPLETE; FINAL PROOF-SCOPE AND CONTRACT CLOSURE PENDING** (owner). Not unconditional acceptance | docs/237 section 1 |
+| final completion | **EXECUTED; SUBMITTED; STOPPED FOR FINAL STAGE 3 ACCEPTANCE.** 22 of 28 jobs attempted, 21 as required, **one TIMEOUT, six checks NOT RUN**; 271.1 of 3,600 solver-seconds; no RTL change | docs/241, docs/242 |
+| failed launch (Q-FL) | **DECIDED by the owner: post-acceptance fault; configuration EMPTY; RTL unchanged.** The numerical-contract amendment is the architecture owner's. **Formal establishment: base case only; the inductive step TIMEOUT** | docs/237 section 2; docs/241 section 1 |
+| **fault reporting at the isolated interface** | **NOT COMPLETE (recorded limitation):** untagged, unlatched one-cycle pulse; no failing index; no product-error state. Integration obligation | docs/238 section 2 |
+| **scale snapshot (preregistered formal obligation of F-3)** | **NOT MET: property written and reviewed, NOT RUN** | docs/241 section 1 |
+| accumulator-domain invariant (A-8) | complete for the concrete refined engine at 4 x 4 and 64 x 64, W 56, single job, **under NA-K**; abstraction correspondence and converter connectivity checked structurally | docs/238 section 3; docs/241 section 3 |
+| missing base cases | the four listed: ESTABLISHED. Cell bound at W 48: step only (found by review; not run) | docs/241 section 4 |
+| abort | reconciled with the original matrix; group AB established at 64 x 64. The sixteen interface assertions are not proved across aborts | docs/238 section 6; docs/241 section 6 |
+| source relocation | three smoke executions pass and equal their historical records; not campaign reproducibility | docs/241 section 7 |
+| non-author review | done, read-only, same model family; not independent toolchain verification, not human sign-off | docs/240 |
+| toy rehearsal of the previous round | recorded AUTHORIZATION DEVIATION; no toy run since | docs/238 section 1 |
+| **IO-K** | OPEN | - |
+| Reference–Operand Binding; IO-G; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| AE-1 full-range W 56 converter; product-level overflow; persistent multi-K | OPEN (unchanged) | - |
+| T-1, AC-76, G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 21 | unchanged; deadlines unchanged | - |
