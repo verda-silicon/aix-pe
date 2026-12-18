@@ -14,9 +14,9 @@ def test_register_is_append_only_and_nothing_protected_changed():
     assert now.startswith(old) and "\n## 16." in now[len(old):]
     s16 = now.split("\n## 16.")[1]
     assert "TW=10 candidate equivalence: NOT ESTABLISHED" in s16 and "NOT STARTED" in s16 and "265 of 265" in s16 and "NOT IMPLEMENTED" in s16
-    out = git("diff", "--name-only", "d71bea0", "--", "rtl", "formal", "tools", "results", "model", "spec", "config").strip()
+    out = git("diff", "--name-only", "d71bea0", "4fdbbae", "--", "rtl", "formal", "tools", "results", "model", "spec", "config").strip()
     assert out == "", out
-    changed = [f for f in git("diff", "--name-only", "d71bea0").split() if f.startswith("docs/") or f.startswith("tests/")]
+    changed = [f for f in git("diff", "--name-only", "d71bea0", "4fdbbae").split() if f.startswith("docs/") or f.startswith("tests/")]
     assert all(re.match(r"docs/(19[4-9]|20[0-2])_|docs/101_|tests/unit/test_pe2_joint_review_record\.py$", f) for f in changed), changed      # no earlier document or test touched
     assert git("diff", "--stat", "fe81ec6", "--", "docs/171_pe2_final_targeted_formal_activity.md").strip() == ""
 

@@ -100,3 +100,21 @@ it is in the baseline, and none may be added without separate approval.**
 Single jobs of the refined engine are cycle- and bit-identical to the existing engine (ENG-C1: to be verified). Every existing PE-1.x workload file
 runs unchanged through the integrated top by the lowering of docs/109. No production default of existing RTL is changed; new parameters default to
 the behaviour of the existing subsystem (`kpos` = SINGLE, no references, `one_product_per_pe` irrelevant).
+
+## AMENDMENT by the owner's decision docs/203 item 1 (2026-12-17): system-operation authority. It governs over the text above where they differ; the text above is preserved as written
+
+> PROPOSED text, as the whole document is: nothing here is an approved contract, and no RTL exists or is modified. The owner approved system-side allocation and release authority; REFILL and DRAIN are system-side operations as well; **the PE does not own an independent system-operation issuer.** The PE may REPORT demand, readiness, consumption completion and local retirement. Clause text: docs/204; interface: docs/197 as revised by docs/204; quiescence and binding requirements: docs/205.
+
+| above | superseded by |
+|---|---|
+| section 1: "a production external-service endpoint" among the exclusions; "profile 4 in flight / 8 credits as the starting configuration" | unchanged as an exclusion. The outstanding-operation and credit profile is a configuration of the SYSTEM-SIDE endpoint, not of a PE issuer |
+| section 2, row CMD | fields as amended in docs/115 (above); refusal now also covers an inadmissible region (docs/204 PA-U14) |
+| section 3, RES-8: "L1, DMA-IN / DMA-OUT, external credits, outstanding operations: one pool each; every descriptor, operation and credit is attributed to one command ... in TI's and SOI's tables" | DMA-IN and DMA-OUT descriptors stay attributed per command in TI's table. External operations and credits are the system-side endpoint's and are attributed by the SYSTEM MANAGER; the PE has no SOI table |
+| section 4, first sentence: "The PE issues system-side operations (ACQUIRE, REFILL, SEAL, DRAIN, RELEASE) and L1 transfers ONLY inside regions that an accepted command explicitly names" | **the PE issues L1 transfers (reads of named source ranges, writes of its named destination range) and the authorized SEAL of a destination it writes, ONLY inside regions that an accepted command explicitly names. It issues no ACQUIRE, REFILL, DRAIN, RELEASE or QUERY** |
+| AUTH-1 "every operation and every transfer descriptor" | every transfer descriptor and every PE-side SEAL |
+| AUTH-4 "or, for a resident handle, at the completion of its RELEASE" | unchanged: this RELEASE is the handle's (a PE command), not the L1's |
+| AUTH-5 "or returned by its own ACQUIRE for that command" | deleted: the PE uses only a generation given in the descriptor |
+| AUTH-7 "until then the region is not reused by the PE" | the PE never reuses a region: reuse is the system manager's, after region quiescence and observed FREE (docs/205) |
+| AUTH-8 "RELEASE is issued only when no accepted command names the entry" | restated as an obligation of the SYSTEM MANAGER (docs/205 RQ-5); the PE's part is that its completion is a truthful local-retirement report |
+| section 5, column "PE GUARANTEES (EXT-P)", rows requests, data, accounting, flush, capacities | **the PE has no external-service interface of its own.** EXT-P reduces to: the PE's L1 port obeys the L1 port and ownership contracts; its completion is issued only at local retirement. The rows "requests", "accounting" (SOI's table, Q-4), "flush" (the port flush issued by the PE's issuer) and "capacities" (XOPW, XOPR, XCR) describe the system manager's side of the endpoint. Columns EXT-E and EXT-U are unchanged. Q-5 = OB-8 stays NOT ESTABLISHED and is not narrowed |
+| section 2, rows X-1 .. X-10, Q-1 .. Q-5 | invariants that mention SOI (X-7 to X-9, Q-4) become obligations at the PE / system-manager boundary; their restatement is due with the Stage 8 contract. None is discharged or dropped |

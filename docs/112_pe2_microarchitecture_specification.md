@@ -271,3 +271,21 @@ configuration is the starting configuration of everything existing; no productio
 ## 14. Architecture discrepancies and inherited obligations
 
 docs/117 sections 4 and 5; register docs/101 section 6; decision request docs/116.
+
+## AMENDMENT by the owner's decision docs/203 item 1 (2026-12-17): system-operation authority. It governs over the text above where they differ; the text above is preserved as written
+
+> PROPOSED text, as the whole document is: nothing here is an approved contract, and no RTL exists or is modified. The owner approved system-side allocation and release authority; REFILL and DRAIN are system-side operations as well; **the PE does not own an independent system-operation issuer.** The PE may REPORT demand, readiness, consumption completion and local retirement. Clause text: docs/204; interface: docs/197 as revised by docs/204; quiescence and binding requirements: docs/205.
+
+| above | superseded by |
+|---|---|
+| section 1, module SOI (system-operation issuer) and its table | **removed from the PE.** The modules of the PE top are CQ, SEQ, PT, OCM, TI with the engine, L0, DMA engines and the L1 port client. What SOI did is the system manager's, outside the PE top's control logic. The L1 subsystem and the system-side port remain in the integrated top; the operations on the system-side port come from outside the PE's controllers |
+| section 3, SEQ, PREP: "for FIRST: ask TI / SOI for the references and the destination ACQUIRE" | PREP asks TI for the DMA-IN of the reference range and the operand ranges from SEALED regions the command names; no ACQUIRE |
+| section 3, SEQ, DRAIN: "SOI seals (and drains if `export`)" | the PE-side authorized SEAL is carried by the last read-out (seal by completion) or issued on the PE port; no drain is issued by the PE |
+| section 3, SEQ, ABORT: "wait until TI and SOI have accounted for everything outstanding of this command (S-G8)" | wait until TI has accounted for everything outstanding of this command; then the completion, which is the local-retirement report |
+| section 4, identity of an INLINE source and "equality of identity is the only ground for reuse" | restricted as docs/196 PA-C4 r1: captured content has its own lifetime; source-dependent content is invalidated when the PE's authorization of the region ends |
+| section 7, PE2-IF-EXT, rows "request", "credits", "what the PE side guarantees", "reset / abort" | "the PE side" in that table is the SYSTEM-SIDE ENDPOINT (XSE) under the system manager's operations. The PE's controllers neither ask requests nor hold credits |
+| section 8, queue and credit configuration for external operations (XOPW, XOPR, XCR; profiles 2 / 4, 4 / 8, 8 / 16) | capacities of the system-side endpoint; not sized or configured by the PE's CONFIGURE command |
+| section 9, backpressure, completion, abort, reset | completion = local retirement only; region quiescence, release and reuse are the system manager's (docs/205) |
+| section 10, invariants X-7 to X-9, Q-4 | as in the amendment of docs/128 |
+| section 12, storage of issuer tables: "(CQ, PT, OCM, TI, SOI)" | (CQ, PT, OCM, TI) |
+| section 9, FLUSH: "SOI issues the L1 port flush operation; XSE answers its in-flight operations ABORTED and raises `x_flush`" | a PE FLUSH flushes the PE's OWN L1 port (its clients' outstanding requests) and aborts every accepted command, each with its completion. It flushes nothing on the system-side port and releases no region; operations in flight on the system side are the system manager's to complete or abort (docs/205 RQ-7) |

@@ -1,0 +1,347 @@
+{
+ "sim_64x64k128": {
+  "config_hash": "04f59ef52dfc7cb1",
+  "label": "DEFAULT(C, CW, KMAX, KW, R, RW)",
+  "local_parameters_not_compared": [
+   "CDW",
+   "H",
+   "LBW"
+  ],
+  "outcome": "REFUSED AS CANDIDATE",
+  "reasons": [
+   "mx_stream.CARB: elaborated 0 (default: module default `0`), candidate 1 (candidate key CARB (set_by_the_recorded_run)): UNDECLARED DIFFERENCE",
+   "mx_stream.NBW: elaborated 1 (default: module default `1`), candidate 2 (candidate key BWR (set_by_the_recorded_run)): UNDECLARED DIFFERENCE"
+  ],
+  "record": {
+   "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+   "config_hash": "04f59ef52dfc7cb1",
+   "label": "DEFAULT(C, CW, KMAX, KW, R, RW)",
+   "map_sha256": "93c597d6b4c60556b7f42fc793efcc8d066cf53978ea9fd99999cd2089e6d3b7",
+   "module": "mx_stream",
+   "parameters": {
+    "AW": {
+     "candidate": 128,
+     "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+     "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 128
+    },
+    "C": {
+     "candidate": 64,
+     "candidate_from": "candidate key C (set_by_the_recorded_run)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 64
+    },
+    "CARB": {
+     "candidate": 1,
+     "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+     "note": "module default `0`",
+     "source": "default",
+     "status": "DIFFERENT UNDECLARED",
+     "value": 0
+    },
+    "CW": {
+     "candidate": 7,
+     "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 7
+    },
+    "KMAX": {
+     "candidate": 128,
+     "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 128
+    },
+    "KW": {
+     "candidate": 8,
+     "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 8
+    },
+    "NAW": {
+     "candidate": 1,
+     "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "NBW": {
+     "candidate": 2,
+     "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "DIFFERENT UNDECLARED",
+     "value": 1
+    },
+    "NC": {
+     "candidate": 2,
+     "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+     "note": "module default `2`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 2
+    },
+    "NCB": {
+     "candidate": 1,
+     "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "PART": {
+     "candidate": 1,
+     "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "R": {
+     "candidate": 64,
+     "candidate_from": "candidate key R (set_by_the_recorded_run)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 64
+    },
+    "RW": {
+     "candidate": 7,
+     "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "EQUAL",
+     "value": 7
+    },
+    "S": {
+     "candidate": 24,
+     "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+     "note": "module default `24`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 24
+    },
+    "SW": {
+     "candidate": 1,
+     "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "TW": {
+     "candidate": 10,
+     "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+     "note": "module default `8` (an expression, or not the literal: resolved by the elaborator)",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 10
+    },
+    "W": {
+     "candidate": 48,
+     "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+     "note": "module default `48`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 48
+    }
+   },
+   "refused": [
+    "mx_stream.CARB: elaborated 0 (default: module default `0`), candidate 1 (candidate key CARB (set_by_the_recorded_run)): UNDECLARED DIFFERENCE",
+    "mx_stream.NBW: elaborated 1 (default: module default `1`), candidate 2 (candidate key BWR (set_by_the_recorded_run)): UNDECLARED DIFFERENCE"
+   ]
+  }
+ },
+ "sim_8x8k16": {
+  "config_hash": "c9e64cf1e1cf54fa",
+  "label": "CUSTOM(AW, C, CARB, CW, KMAX, KW, NBW, R, RW)",
+  "local_parameters_not_compared": [
+   "CDW",
+   "H",
+   "LBW"
+  ],
+  "outcome": "REFUSED AS CANDIDATE",
+  "reasons": [
+   "mx_stream.CARB: elaborated 0 (default: module default `0`), candidate 1 (candidate key CARB (set_by_the_recorded_run)): UNDECLARED DIFFERENCE",
+   "mx_stream.NBW: elaborated 1 (default: module default `1`), candidate 2 (candidate key BWR (set_by_the_recorded_run)): UNDECLARED DIFFERENCE"
+  ],
+  "record": {
+   "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+   "config_hash": "c9e64cf1e1cf54fa",
+   "label": "CUSTOM(AW, C, CARB, CW, KMAX, KW, NBW, R, RW)",
+   "map_sha256": "93c597d6b4c60556b7f42fc793efcc8d066cf53978ea9fd99999cd2089e6d3b7",
+   "module": "mx_stream",
+   "parameters": {
+    "AW": {
+     "candidate": 128,
+     "candidate_from": "derived: min(BW if BW else max(KMAX, C), KMAX) (rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE))",
+     "declared_reason": "the bench run's size",
+     "note": "module default `KMAX` (an expression, or not the literal: resolved by the elaborator)",
+     "source": "default",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 16
+    },
+    "C": {
+     "candidate": 64,
+     "candidate_from": "candidate key C (set_by_the_recorded_run)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 8
+    },
+    "CARB": {
+     "candidate": 1,
+     "candidate_from": "candidate key CARB (set_by_the_recorded_run)",
+     "note": "module default `0`",
+     "source": "default",
+     "status": "DIFFERENT UNDECLARED",
+     "value": 0
+    },
+    "CW": {
+     "candidate": 7,
+     "candidate_from": "derived: clog2(C) + 1 (tools/gen_params.py:104)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 4
+    },
+    "KMAX": {
+     "candidate": 128,
+     "candidate_from": "candidate key KMAX (set_by_the_recorded_run)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 16
+    },
+    "KW": {
+     "candidate": 8,
+     "candidate_from": "derived: clog2(KMAX) + 1 (tools/gen_params.py:104)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 5
+    },
+    "NAW": {
+     "candidate": 1,
+     "candidate_from": "derived: 2 if TOPO == 2 else 1 (rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW))",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "NBW": {
+     "candidate": 2,
+     "candidate_from": "candidate key BWR (set_by_the_recorded_run)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "DIFFERENT UNDECLARED",
+     "value": 1
+    },
+    "NC": {
+     "candidate": 2,
+     "candidate_from": "candidate key NC (set_by_the_recorded_run)",
+     "note": "module default `2`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 2
+    },
+    "NCB": {
+     "candidate": 1,
+     "candidate_from": "candidate key NCB (set_by_the_recorded_run)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "PART": {
+     "candidate": 1,
+     "candidate_from": "fixed by the candidate build: 1 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "R": {
+     "candidate": 64,
+     "candidate_from": "candidate key R (set_by_the_recorded_run)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 8
+    },
+    "RW": {
+     "candidate": 7,
+     "candidate_from": "derived: clog2(R) + 1 (tools/gen_params.py:104)",
+     "declared_reason": "the bench run's size",
+     "note": "set by the bench build (-G)",
+     "source": "override",
+     "status": "DIFFERENT BY DECLARATION",
+     "value": 4
+    },
+    "S": {
+     "candidate": 24,
+     "candidate_from": "fixed by the candidate build: 24 (rtl/matrix/mx_stream.v default; not passed by the subsystem top)",
+     "note": "module default `24`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 24
+    },
+    "SW": {
+     "candidate": 1,
+     "candidate_from": "derived: clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1 (rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW))",
+     "note": "module default `1`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 1
+    },
+    "TW": {
+     "candidate": 10,
+     "candidate_from": "candidate key TW (not_named_by_the_run_so_at_the_rtl_default)",
+     "note": "module default `8` (an expression, or not the literal: resolved by the elaborator)",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 10
+    },
+    "W": {
+     "candidate": 48,
+     "candidate_from": "fixed by the candidate build: 48 (rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default)",
+     "note": "module default `48`",
+     "source": "default",
+     "status": "EQUAL",
+     "value": 48
+    }
+   },
+   "refused": [
+    "mx_stream.CARB: elaborated 0 (default: module default `0`), candidate 1 (candidate key CARB (set_by_the_recorded_run)): UNDECLARED DIFFERENCE",
+    "mx_stream.NBW: elaborated 1 (default: module default `1`), candidate 2 (candidate key BWR (set_by_the_recorded_run)): UNDECLARED DIFFERENCE"
+   ]
+  }
+ },
+ "tw10_16x16k128": {
+  "outcome": "NO READ-BACK: the counted elaboration attempt failed (results/pe2_cprov/attempts.jsonl); no configuration record, no label"
+ },
+ "tw10_4x4k4": {
+  "outcome": "NO READ-BACK: the counted elaboration attempt failed (results/pe2_cprov/attempts.jsonl); no configuration record, no label"
+ },
+ "tw10_64x64k128": {
+  "outcome": "NO READ-BACK: the counted elaboration attempt failed (results/pe2_cprov/attempts.jsonl); no configuration record, no label"
+ },
+ "tw8_4x4k4": {
+  "outcome": "NO READ-BACK: the counted elaboration attempt failed (results/pe2_cprov/attempts.jsonl); no configuration record, no label"
+ }
+}

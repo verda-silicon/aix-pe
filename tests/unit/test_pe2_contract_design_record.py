@@ -35,7 +35,7 @@ def test_amendment_is_proposed_covers_the_owners_list_and_freezes_nothing():
     ids = re.findall(r"^\| (PA-[A-Z]+\d+)\b", a.split("## 10.")[0], flags=re.M)
     assert len(ids) == len(set(ids)) and len(ids) > 70
     # the contract documents themselves are unchanged by this submission
-    out = subprocess.run(["git", "diff", "--name-only", "fe85565", "--", "docs/128_pe2_implementation_contract_proposed.md", "docs/115_pe2_command_and_descriptor_interface.md",
+    out = subprocess.run(["git", "diff", "--name-only", "fe85565", "9daae88", "--", "docs/128_pe2_implementation_contract_proposed.md", "docs/115_pe2_command_and_descriptor_interface.md",
                           "docs/125_pe2_conditional_numerical_architecture.md", "docs/60_pe1_5d_ownership_contract_proposed.md", "rtl", "formal", "tools", "results", "model", "spec"],
                          cwd=ROOT, capture_output=True, text=True).stdout.strip()
     assert out == "", out

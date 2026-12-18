@@ -1,0 +1,48 @@
+# PE-2 configuration provenance (docs/189 CP-3; docs/201 C-0): for every declared parameter of a design module under verification, where its CANDIDATE value comes from.
+# The candidate configuration is spec/pe1_5/candidate_configuration.yaml (keys of its sections set_by_the_recorded_run, not_named_by_the_run_so_at_the_rtl_default, named_by_the_owner).
+#   candidate: <key>   the value of that key in the candidate file
+#   derive: <expr>     computed from candidate keys as the candidate build computes it (cite = where the build does so); clog2, min, max available
+#   fixed: <value>     not a key of the candidate file; the value the candidate build elaborates, with the file and line that fix it
+# A parameter of a module that is absent here makes every consistency check of that module REFUSE. This table is data: it changes no RTL and no configuration.
+modules:
+  mx_stream:
+    R:    {candidate: R}
+    C:    {candidate: C}
+    KMAX: {candidate: KMAX}
+    W:    {fixed: 48, cite: "rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default"}
+    S:    {fixed: 24, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    RW:   {derive: "clog2(R) + 1", cite: "tools/gen_params.py:104"}
+    CW:   {derive: "clog2(C) + 1", cite: "tools/gen_params.py:104"}
+    KW:   {derive: "clog2(KMAX) + 1", cite: "tools/gen_params.py:104"}
+    PART: {fixed: 1, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    NC:   {candidate: NC}
+    TW:   {candidate: TW}
+    AW:   {derive: "min(BW if BW else max(KMAX, C), KMAX)", cite: "rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE)"}
+    NAW:  {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW)"}
+    NBW:  {candidate: BWR}
+    SW:   {derive: "clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1", cite: "rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW)"}
+    NCB:  {candidate: NCB}
+    CARB: {candidate: CARB}
+  mx_cell:
+    W:    {fixed: 48, cite: "passed by mx_stream as .W(W)"}
+    S:    {fixed: 24, cite: "passed by mx_stream as .S(S)"}
+  win2f32:
+    W:    {fixed: 48, cite: "passed by mx_stream as .W(W)"}
+  mx_feed:
+    R:    {candidate: R}
+    C:    {candidate: C}
+    KMAX: {candidate: KMAX}
+    RW:   {derive: "clog2(R) + 1", cite: "tools/gen_params.py:104"}
+    CW:   {derive: "clog2(C) + 1", cite: "tools/gen_params.py:104"}
+    KW:   {derive: "clog2(KMAX) + 1", cite: "tools/gen_params.py:104"}
+    NP:   {candidate: NP}
+    BW:   {derive: "BW if BW else max(KMAX, C)", cite: "rtl/matrix_subsystem_top.sv:71 (BWE), passed as .BW(BWE)"}
+    PF:   {candidate: PF}
+    BWR:  {candidate: BWR}
+    TOPO: {candidate: TOPO}
+    DENSE: {candidate: DENSE}
+    AW:   {derive: "min(BW if BW else max(KMAX, C), KMAX)", cite: "rtl/matrix_subsystem_top.sv:72 (AWE)"}
+    SW:   {derive: "clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1", cite: "rtl/matrix_subsystem_top.sv:73 (SWW)"}
+    PW:   {derive: "clog2(PF + 1)", cite: "rtl/matrix_subsystem_top.sv:74 (PWW)"}
+    NAW:  {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:75"}
+    NU:   {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:76"}

@@ -143,3 +143,22 @@ does not exist. None is proved, checked or simulated.** Column "relation to esta
 
 C1 to C3 stay open obligations with their confirmed deadline (before integrated RTL implementation). S-G1, S-G3, S-G4, S-G5 are the issuer-side
 statements they need; writing them here does not change the status of C1 to C3.
+
+## AMENDMENT by the owner's decision docs/203 item 1 (2026-12-17): system-operation authority. It governs over the text above where they differ; the text above is preserved as written
+
+> PROPOSED text, as the whole document is: nothing here is an approved contract, and no RTL exists or is modified. The owner approved system-side allocation and release authority; REFILL and DRAIN are system-side operations as well; **the PE does not own an independent system-operation issuer.** The PE may REPORT demand, readiness, consumption completion and local retirement. Clause text: docs/204; interface: docs/197 as revised by docs/204; quiescence and binding requirements: docs/205.
+
+| above | superseded by |
+|---|---|
+| section 3, EXECUTE, field `dst`: "the PE's issuer acquires it before the first block starts" | the SYSTEM MANAGER acquires the destination, with the PE port as its writer, before the command is issued; the descriptor carries the region reference (entry, generation). The PE port remains its writer and performs the authorized SEAL |
+| section 3a, field `gen`: "With `fetch` = 1 and for a DESTINATION: not given; the PE's ACQUIRE returns the generation" | the generation is ALWAYS given, for sources and destinations (docs/197 section 3.1) |
+| section 3a, field `fetch` ("the PE's system-operation issuer ACQUIREs the entry, issues a REFILL from `ext`, SEALs, then reads") and field `ext` | REMOVED from the PE's descriptors. ACQUIRE, REFILL and the SEAL of a system-written region are system-side operations performed before the command is issued; a source is sealed when the command names it |
+| section 3a, field `export` ("a DRAIN of the region to `ext` is issued") | REMOVED. DRAIN is a system-side operation after the PE's completion |
+| section 3a, field `release` ("the entry is RELEASEd after the last accepted command that names it has completed") | REMOVED. RELEASE is the system manager's decision and depends on region quiescence (docs/205), not on a descriptor flag |
+| section 3, CONFIGURE: `xop_w_lim`, `xop_r_lim`, `xcr_lim` | no PE meaning: they configure the system-side endpoint |
+| section 3, PREPARE / RELEASE of a handle | the handle's RELEASE is a PE command about the HANDLE; it is not the L1 RELEASE of the region |
+| section 4: "Token and ownership errors are NOT acceptance errors: they are found when the L1 refuses the request and are reported in the completion" | REVISED by docs/203 item 3: **a command naming an unsealed or otherwise inadmissible region must not be successfully accepted** (docs/204 PA-U14). What can be established at acceptance refuses the command; what changes only after acceptance is a post-acceptance FAULT. The PE still does not mirror the region table; how admissibility is established at acceptance is not fixed (docs/204 section 3) |
+| section 5, lifecycle: "PREP (contexts reserved; operand and reference transfers issued and finished)" | PREP is the DMA-IN from sealed regions and the context loads; no external transfer is issued by the PE |
+| section 5, L-5: the destination "is left unsealed and is its manager's to release" | the manager is the system manager; its RELEASE follows region quiescence |
+| section 6, "ownership operations it is entitled to (SEAL of a destination it writes)" | unchanged: this is the PE-side authorized SEAL, and the only region-control operation the PE issues |
+| new, PE reports (not encodings) | DEMAND (what a command would need: regions, ranges, roles); READINESS (the PE can accept work); CONSUMPTION COMPLETION (a named range has been captured into PE-local state and will not be read again by that command); LOCAL RETIREMENT (the completion: nothing of the command remains in the PE). None is a region-control operation; whether each is a separate indication or carried in existing channels is not fixed |

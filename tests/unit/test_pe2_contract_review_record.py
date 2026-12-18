@@ -32,7 +32,7 @@ def test_nothing_is_selected_and_nothing_protected_changed():
     for k in ("MP-1", "MP-2", "MP-3", "MP-4", "MC-1", "MC-3", "RS-1", "RS-3", "CI-1", "CI-4", "RL-1", "RL-4"): assert k in a, k
     for w in ("authority", "atomicity", "ordering", "arbitration", "progress dependencies", "verification impact"): assert "**" + w + "**" in a, w
     assert "OP_SEAL = 2'd1" in rd("rtl/l1/l1_own.v") and "a_rc_op[1:0] = 2'd1" in rd("rtl/matrix_subsystem_top.sv")     # the reading docs/190 section 0 rests on
-    out = git("diff", "--name-only", "9daae88", "--", "rtl", "formal", "tools", "results", "model", "spec", "config", "tests/unit/test_pe2_final_feasibility.py",
+    out = git("diff", "--name-only", "9daae88", "d71bea0", "--", "rtl", "formal", "tools", "results", "model", "spec", "config", "tests/unit/test_pe2_final_feasibility.py",
               "docs/128_pe2_implementation_contract_proposed.md", "docs/115_pe2_command_and_descriptor_interface.md", "docs/60_pe1_5d_ownership_contract_proposed.md").strip()
     assert out == "", out
 

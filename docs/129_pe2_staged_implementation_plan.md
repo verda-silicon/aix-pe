@@ -206,3 +206,17 @@ implementation", which is stage 7; OB-8 remains a mandatory integration entry ga
 | Stage 2 | budget reserved (64 / 4 solver-hours / 12 synthesis), NOT released; an isolated, reversible physical-feasibility investigation of widening only; no W = 64; preregistration docs/134 |
 | Stages 3 to 6; 7 to 9 | not authorized |
 | partition-local flush (stage 6) | an explicit future engine-refinement obligation; the existing whole-row-chain flush is not evidence for partition-local abort; not implemented in Stages 1 or 2 |
+
+## AMENDMENT by the owner's decision docs/203 item 1 (2026-12-17): system-operation authority. It governs over the text above where they differ; the text above is preserved as written
+
+> PROPOSED text, as the whole document is: nothing here is an approved contract, and no RTL exists or is modified. The owner approved system-side allocation and release authority; REFILL and DRAIN are system-side operations as well; **the PE does not own an independent system-operation issuer.** The PE may REPORT demand, readiness, consumption completion and local retirement. Clause text: docs/204; interface: docs/197 as revised by docs/204; quiescence and binding requirements: docs/205.
+
+| above | superseded by |
+|---|---|
+| stage 7, exact scope: "CQ, SEQ, PT, OCM, TI against the engine, L0 and the DMA engines; the L1 and the external side still driven by the existing harness models" | unchanged in scope; the L1 and the system side stay driven from outside the PE's controllers, which is now also the FINAL arrangement, not a stage-7 simplification. Stage 7 additionally carries: admissibility of named regions at acceptance (docs/204 PA-U14); the local-retirement report; the PE's obligations of docs/205 |
+| stage 8, exact scope: "SOI, the L1 subsystem and the system port with the stand-in agent under the PE's own issuer; AUTH-1 .. 8; profiles; `pe2_top`" | **stage 8: the integrated PE top with the L1 subsystem and the system-side port, the stand-in agent driven by a SYSTEM-MANAGER MODEL (a harness that performs ACQUIRE, REFILL, SEAL of system-written regions, DRAIN, RELEASE, QUERY under the obligations of docs/205); AUTH-1 .. 8 as amended; region quiescence and release safety verified at the PE / system-manager boundary; `pe2_top`.** No SOI. "Under the PE's own issuer" is withdrawn |
+| stage 8, entry gates: "OB-8 established (the system side now runs under the PE's own issuer ...)" | already amended by section 4: OB-8 is the entry gate of STAGE 7. Unchanged by this amendment; not narrowed by the removal of SOI |
+| stage 8, acceptance: "AUTH-1 .. 8 and Q-4 hold" | AUTH-1 .. 8 as amended in docs/128; Q-4 as a property of the system-manager model and the endpoint; plus the integrated verification of the system-manager guarantee of docs/205 (RQ-5), or its recording as OPEN with the statement whether additional enforcement is necessary |
+| section 2, acceptance matrix, row "AUTH-1 .. 8, X-7 .. 9, Q-4, EXT-P" | the same row with EXT-P as reduced in docs/128's amendment, and a new row: region quiescence and Reference–Operand Binding (docs/205): PE side ACCEPT at stage 7, integrated ACCEPT at stage 8 |
+| section 3, entry gates | **every gate and every deadline is unchanged.** Nothing is moved, waived or closed by this amendment |
+| budgets | unchanged as planning estimates; none released |

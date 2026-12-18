@@ -39,7 +39,10 @@ def test_dispositions_are_recorded_without_overclaiming():
 
 def test_earlier_records_engine_and_contract_are_untouched():
     diff = subprocess.run(["git", "diff", "--name-only", "fe81ec6", "HEAD", "--", "rtl", "legacy", "provenance", "model", "formal/pe2_s1", "formal/pe2_s2", "formal/pe2_pd", "formal/pe2_fc", "results/pe2_s1", "results/pe2_pd", "results/pe2_fc",
-                           "results/pe2_ae14", "results/pe2_ae14b", "docs/128_pe2_implementation_contract_proposed.md", "docs/115_pe2_command_and_descriptor_interface.md", "docs/171_pe2_final_targeted_formal_activity.md", "docs/163_pe2_proof_decomposition.md", "spec"],
+                           "results/pe2_ae14", "results/pe2_ae14b", "docs/171_pe2_final_targeted_formal_activity.md", "docs/163_pe2_proof_decomposition.md", "spec"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert diff == []
+    for doc in ("docs/128_pe2_implementation_contract_proposed.md", "docs/115_pe2_command_and_descriptor_interface.md"):      # the owner ordered these two PROPOSED texts revised (docs/203 item 1): the original text stays an unmodified prefix; the amendment is appended
+        old = subprocess.run(["git", "show", "fe81ec6:" + doc], cwd=ROOT, capture_output=True, text=True).stdout.rstrip("\n"); now = open(os.path.join(ROOT, doc)).read()
+        assert now.startswith(old) and (now.rstrip("\n") == old or now[len(old):].lstrip("\n").startswith("## AMENDMENT by the owner's decision"))
     tag = subprocess.run(["git", "rev-parse", "--short", "pe1_5-conditional-closure^{commit}"], cwd=ROOT, capture_output=True, text=True).stdout.strip(); assert tag == "be36f63"
