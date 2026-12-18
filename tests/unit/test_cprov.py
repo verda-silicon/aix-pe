@@ -263,7 +263,7 @@ def test_rehearsal_fail_fast_and_cumulative_limit(tmp_path, monkeypatch):
 
 
 def test_versioned_scope_of_tool_and_map_and_the_first_six_attempts_are_frozen():
-    cand = CP.candidate(); assert CP.VERSION == "cprov-1.2" and cand["map_version"] == "pmap-1.1" and "after commit eec92aa" in cand["map_scope"] and "PRE-CP" in CP.SCOPE
+    cand = CP.candidate(); assert CP.VERSION == "cprov-1.3" and cand["map_version"] == "pmap-1.1" and "after commit eec92aa" in cand["map_scope"] and "PRE-CP" in CP.SCOPE
     import subprocess
     old = subprocess.run(["git", "show", "eec92aa:tools/cprov_parameter_map.yaml"], cwd=ROOT, capture_output=True, text=True).stdout; now = open(os.path.join(ROOT, "tools/cprov_parameter_map.yaml")).read()
     import yaml
@@ -356,3 +356,21 @@ def test_campaign_plan_is_within_the_limits_takes_no_typed_engine_value_and_reus
         if os.path.exists(f):
             old |= {json.loads(l).get("name") for l in open(f)}
     assert not (set(P) & old)
+
+
+def test_stage3_map_records_cc1_explicitly_and_changes_no_value_of_the_frozen_map():
+    import yaml, subprocess
+    old = yaml.safe_load(open(os.path.join(ROOT, "tools/cprov_parameter_map.yaml"))); new = yaml.safe_load(open(os.path.join(ROOT, CP.MAP_FILE_S3)))
+    assert subprocess.run(["git", "diff", "--stat", "85e63ed", "--", "tools/cprov_parameter_map.yaml"], cwd=ROOT, capture_output=True, text=True).stdout.strip() == ""      # pmap-1.1 is byte-identical to the campaign's
+    assert old["version"] == "pmap-1.1" and new["version"] == "pmap-1.2" and set(new["modules"]) == set(old["modules"]) | {"mx_stream_r"}
+    for mod, ps in old["modules"].items():
+        for p, rule in ps.items():
+            assert {k: v for k, v in new["modules"][mod][p].items() if k in ("candidate", "derive", "fixed")} == {k: v for k, v in rule.items() if k in ("candidate", "derive", "fixed")}, (mod, p)
+            assert ("overrides_candidate_key" in new["modules"][mod][p]) == (p in ("RW", "CW", "KW")), (mod, p)
+    assert {p: {k: v for k, v in r.items() if k in ("candidate", "derive", "fixed")} for p, r in new["modules"]["mx_stream_r"].items()} == {p: {k: v for k, v in r.items() if k in ("candidate", "derive", "fixed")} for p, r in new["modules"]["mx_stream"].items()}
+    c0 = CP.candidate(); c3 = CP.candidate(map_file=CP.MAP_FILE_S3)
+    assert c0["overrides"] == {} and c3["values"]["mx_stream"] == c0["values"]["mx_stream"] == c3["values"]["mx_stream_r"] and (c3["values"]["mx_stream_r"]["RW"], c3["values"]["mx_stream_r"]["CW"], c3["values"]["mx_stream_r"]["KW"]) == (7, 7, 8)
+    assert c3["overrides"]["mx_stream"]["RW"] == dict(candidate_key="RW", literal=4, used=7) and c3["overrides"]["mx_stream"]["KW"] == dict(candidate_key="KW", literal=5, used=8) and "CC-1" in c3["how"]["mx_stream_r"]["CW"] and "OVERRIDES" in c3["how"]["mx_stream"]["RW"]
+    decl = {p: "x" for p in c3["values"]["mx_stream_r"]}; rec = CP.consistency("mx_stream_r", dict(c3["values"]["mx_stream_r"]), {}, decl, c3)
+    assert rec["label"] == "CANDIDATE" and rec["candidate_file_overrides"]["CW"]["literal"] == 4 and rec["map_version"] == "pmap-1.2"      # the override is visible in every consistency record
+    assert "candidate_file_overrides" not in CP.consistency("mx_stream", dict(c0["values"]["mx_stream"]), {}, decl, c0)

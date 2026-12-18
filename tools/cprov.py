@@ -19,8 +19,9 @@ import hashlib, json, os, re, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CAND_FILE = "spec/pe1_5/candidate_configuration.yaml"; MAP_FILE = "tools/cprov_parameter_map.yaml"      # docs/201 named spec/pe2/parameter_map.yaml; it is kept out of spec/ because a historical record test requires spec/ to stay byte-identical (docs/208)
-VERSION = "cprov-1.2"                 # 1.0: docs/208 (commit eec92aa). 1.2 (before the campaign of docs/210 item 3): parse_yosys_json() split out of resolved_yosys(), no change of behaviour; the four passes of docs/210 item 2 were made with 1.1. 1.1: docs/210 item 2 and item 10: cumulative pass limit ten; second attempts file; refusal of any pass after a failed one (fail-fast); versioned scope
+VERSION = "cprov-1.3"                 # 1.3 (Stage 3, docs/224 section 8): MAP_FILE_S3 (pmap-1.2) and the explicit CC-1 override note in `how` and in every consistency record; the default map and every earlier behaviour unchanged. 1.0: docs/208 (commit eec92aa). 1.2 (before the campaign of docs/210 item 3): parse_yosys_json() split out of resolved_yosys(), no change of behaviour; the four passes of docs/210 item 2 were made with 1.1. 1.1: docs/210 item 2 and item 10: cumulative pass limit ten; second attempts file; refusal of any pass after a failed one (fail-fast); versioned scope
 SCOPE = "PE-2 verification executed AFTER commit eec92aa. Records made before it (every ledger and manifest of results/pe2_s1, pe2_s2, pe2_s21, pe2_pd, pe2_fc, pe2_fr, pe2_t1a and earlier) are PRE-CP: this module does not relabel, rewrite or re-hash them"
+MAP_FILE_S3 = "tools/cprov_parameter_map_s3.yaml"                                # pmap-1.2: Stage 3 (CC-1 recorded on RW, CW, KW; mx_stream_r). The default MAP_FILE (pmap-1.1) stays frozen
 ATTEMPTS_1 = os.path.join(ROOT, "results", "pe2_cprov", "attempts.jsonl")          # the six passes of docs/208: FROZEN, never appended to again (a record test reads it)
 ATTEMPTS = os.path.join(ROOT, "results", "pe2_cprov", "attempts_r2.jsonl")         # the passes authorized by docs/210 item 2
 PASS_LIMIT = 10                                                                    # cumulative: six (docs/203 item 7) and four (docs/210 item 2)
@@ -60,7 +61,7 @@ def candidate(root=ROOT, cand_file=CAND_FILE, map_file=MAP_FILE):
     """-> dict(values={module: {param: candidate value}}, how={module: {param: text}}, hashes, keys)"""
     import yaml
     cp, mp = os.path.join(root, cand_file), os.path.join(root, map_file)
-    flat, where = _flat_candidate(cp); pm = yaml.safe_load(open(mp)); vals = {}; how = {}
+    flat, where = _flat_candidate(cp); pm = yaml.safe_load(open(mp)); vals = {}; how = {}; over = {}
     env = dict(flat, clog2=clog2, min=min, max=max)
     for mod, ps in pm["modules"].items():
         vals[mod] = {}; how[mod] = {}
@@ -71,9 +72,11 @@ def candidate(root=ROOT, cand_file=CAND_FILE, map_file=MAP_FILE):
                 vals[mod][p] = flat[rule["candidate"]]; how[mod][p] = f"candidate key {rule['candidate']} ({where[rule['candidate']]})"
             elif "derive" in rule:
                 vals[mod][p] = int(eval(rule["derive"], {"__builtins__": {}}, env)); how[mod][p] = f"derived: {rule['derive']} ({rule.get('cite', '')})"
+                if "overrides_candidate_key" in rule:               # CC-1: the override of a literal candidate-file entry is never silent
+                    k = rule["overrides_candidate_key"]; how[mod][p] += f"; OVERRIDES the candidate file's literal entry {k} = {flat.get(k)} ({rule.get('clarification', 'no clarification cited')})"; over.setdefault(mod, {})[p] = dict(candidate_key=k, literal=flat.get(k), used=vals[mod][p])
             else:
                 vals[mod][p] = int(rule["fixed"]); how[mod][p] = f"fixed by the candidate build: {rule['fixed']} ({rule.get('cite', '')})"
-    return dict(values=vals, how=how, candidate_sha256=sha(cp), map_sha256=sha(mp), candidate_file=cand_file, map_file=map_file, map_version=pm.get("version"), map_scope=pm.get("scope"), tool_version=VERSION)
+    return dict(values=vals, how=how, candidate_sha256=sha(cp), map_sha256=sha(mp), candidate_file=cand_file, map_file=map_file, map_version=pm.get("version"), map_scope=pm.get("scope"), tool_version=VERSION, overrides=over)
 
 
 def declared_parameters(source, module):
@@ -241,7 +244,7 @@ def consistency(module, resolved, intent, declared, cand, declared_differences=N
             rec[p]["declared_but_equal"] = True
     if expect_candidate_sha and expect_candidate_sha != cand["candidate_sha256"]:
         why.append(f"candidate file hash {cand['candidate_sha256'][:12]} differs from the preregistered {expect_candidate_sha[:12]}")
-    out = dict(module=module, parameters=rec, refused=why, candidate_sha256=cand["candidate_sha256"], map_sha256=cand["map_sha256"], tool_version=VERSION, map_version=cand.get("map_version"))
+    out = dict(module=module, parameters=rec, refused=why, candidate_sha256=cand["candidate_sha256"], map_sha256=cand["map_sha256"], tool_version=VERSION, map_version=cand.get("map_version"), **({"candidate_file_overrides": cand["overrides"][module]} if cand.get("overrides", {}).get(module) else {}))
     out["config_hash"] = config_hash(out); out["label"] = label(out)
     if why:
         raise Refused("; ".join(why), out)

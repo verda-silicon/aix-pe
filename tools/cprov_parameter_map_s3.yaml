@@ -1,0 +1,67 @@
+# PE-2 configuration provenance, parameter map for STAGE 3 (docs/224 section 8; docs/226 section 4). Version pmap-1.2.
+# tools/cprov_parameter_map.yaml (pmap-1.1) is FROZEN: the full-candidate campaign of docs/214 pinned its sha256 and its record tests read it. This file is its successor for verification
+# executed from Stage 3 on. Against pmap-1.1: (1) RW, CW, KW carry `overrides_candidate_key` and `clarification` (CC-1, docs/221): the derivation is used and the literal entry of the
+# candidate file is NOT, explicitly; (2) the module mx_stream_r (the Stage 3 refined engine, rtl/matrix/mx_stream_r.v) is added with the engine's seventeen parameters and the same rules.
+# No `candidate`, `derive` or `fixed` value of any pmap-1.1 entry is changed.
+version: "pmap-1.2"
+scope: "the candidate configuration spec/pe1_5/candidate_configuration.yaml (PE-1.5 conditional closure), the four design modules of the pinned revision and the Stage 3 refined engine mx_stream_r. Applies to verification executed from Stage 3 on (after commit 81b0445); earlier records keep the map they were made with"
+modules:
+  mx_stream:
+    R:    {candidate: R}
+    C:    {candidate: C}
+    KMAX: {candidate: KMAX}
+    W:    {fixed: 48, cite: "rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default"}
+    S:    {fixed: 24, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    RW:   {derive: "clog2(R) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: RW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of RW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    CW:   {derive: "clog2(C) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: CW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of CW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    KW:   {derive: "clog2(KMAX) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: KW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of KW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    PART: {fixed: 1, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    NC:   {candidate: NC}
+    TW:   {candidate: TW}
+    AW:   {derive: "min(BW if BW else max(KMAX, C), KMAX)", cite: "rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE)"}
+    NAW:  {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW)"}
+    NBW:  {candidate: BWR}
+    SW:   {derive: "clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1", cite: "rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW)"}
+    NCB:  {candidate: NCB}
+    CARB: {candidate: CARB}
+  mx_cell:
+    W:    {fixed: 48, cite: "passed by mx_stream as .W(W)"}
+    S:    {fixed: 24, cite: "passed by mx_stream as .S(S)"}
+  win2f32:
+    W:    {fixed: 48, cite: "passed by mx_stream as .W(W)"}
+  mx_feed:
+    R:    {candidate: R}
+    C:    {candidate: C}
+    KMAX: {candidate: KMAX}
+    RW:   {derive: "clog2(R) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: RW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of RW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    CW:   {derive: "clog2(C) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: CW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of CW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    KW:   {derive: "clog2(KMAX) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: KW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of KW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    NP:   {candidate: NP}
+    BW:   {derive: "BW if BW else max(KMAX, C)", cite: "rtl/matrix_subsystem_top.sv:71 (BWE), passed as .BW(BWE)"}
+    PF:   {candidate: PF}
+    BWR:  {candidate: BWR}
+    TOPO: {candidate: TOPO}
+    DENSE: {candidate: DENSE}
+    AW:   {derive: "min(BW if BW else max(KMAX, C), KMAX)", cite: "rtl/matrix_subsystem_top.sv:72 (AWE)"}
+    SW:   {derive: "clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1", cite: "rtl/matrix_subsystem_top.sv:73 (SWW)"}
+    PW:   {derive: "clog2(PF + 1)", cite: "rtl/matrix_subsystem_top.sv:74 (PWW)"}
+    NAW:  {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:75"}
+    NU:   {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:76"}
+  mx_stream_r:
+    R:    {candidate: R}
+    C:    {candidate: C}
+    KMAX: {candidate: KMAX}
+    W:    {fixed: 48, cite: "rtl/matrix/mx_stream.v default; rtl/matrix_subsystem_top.sv:473 does not pass W; W = 48 is the production default"}
+    S:    {fixed: 24, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    RW:   {derive: "clog2(R) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: RW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of RW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    CW:   {derive: "clog2(C) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: CW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of CW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    KW:   {derive: "clog2(KMAX) + 1", cite: "tools/gen_params.py:104", overrides_candidate_key: KW, clarification: "CC-1 (docs/221): the candidate file lists the LITERAL DEFAULT of KW under not_named_by_the_run; every build derives it from the size; the derived value is the candidate's"}
+    PART: {fixed: 1, cite: "rtl/matrix/mx_stream.v default; not passed by the subsystem top"}
+    NC:   {candidate: NC}
+    TW:   {candidate: TW}
+    AW:   {derive: "min(BW if BW else max(KMAX, C), KMAX)", cite: "rtl/matrix_subsystem_top.sv:71-72 (BWE, AWE), passed as .AW(AWE)"}
+    NAW:  {derive: "2 if TOPO == 2 else 1", cite: "rtl/matrix_subsystem_top.sv:75 (NAWW), passed as .NAW(NAWW)"}
+    NBW:  {candidate: BWR}
+    SW:   {derive: "clog2(KMAX // min(BW if BW else max(KMAX, C), KMAX)) if KMAX // min(BW if BW else max(KMAX, C), KMAX) > 1 else 1", cite: "rtl/matrix_subsystem_top.sv:73 (SWW), passed as .SW(SWW)"}
+    NCB:  {candidate: NCB}
+    CARB: {candidate: CARB}
