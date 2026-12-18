@@ -6,6 +6,10 @@
   integer mon_i, mon_n; reg mon_live = 1'b0; reg [1:0] mon_pv = 2'b00, mon_hv = 2'b00; reg [3:0] mon_sv = 4'b0000;
   reg [R-1:0] mon_dom;                       // one registered flag per row (small functions for the simulator's compiler; the count is of cycles, one cycle later)
   wire [R-1:0] mon_na; wire [C-1:0] mon_nb0, mon_nb1;
+`ifdef S3_REFS
+  reg [CW:0] mon_hn [0:1]; wire [CW:0] mon_n0 [0:C-1]; wire [CW:0] mon_n1 [0:C-1];
+  always @(posedge clk) begin if (launch_ok[0]) mon_hn[0] <= pn[0]; if (launch_ok[1]) mon_hn[1] <= pn[1]; end
+`endif
   genvar mgi, mgj;
   generate
     for (mgi = 0; mgi < R; mgi = mgi + 1) begin : mon_r
@@ -28,8 +32,17 @@
 `ifdef S3_REFS
       wire [18:0] mon_e0 = bufB0[(y0c[mgj]*KMAX + y0k[mgj][KW-1:0])*C + mgj];
       wire [18:0] mon_e1 = y1s[mgj] ? bufB0[(y1c[mgj]*KMAX + y1k[mgj][KW-1:0])*C + mgj] : bufB1[(y1c[mgj]*KMAX + y1k[mgj][KW-1:0])*C + mgj];
-      assign mon_nb0[mgj] = y0v[mgj] && y0u[mgj] && (rrb[mgj] < mon_e0[9:2]);
-      assign mon_nb1[mgj] = y1v[mgj] && y1u[mgj] && mode && (rrb[C + mgj] < mon_e1[9:2]);
+      // only the columns of the JOB (j < n): cells of the columns beyond n receive the row's stream as in the existing engine, their sums are never output (masked by n), and
+      // no reference exists for them. The job's n travels down the column chain beside the stream (a monitor-only shadow of the chain's `uses references` bit).
+      if (mgj == 0) begin : mon_h
+        assign mon_n0[mgj] = mon_hn[0]; assign mon_n1[mgj] = mon_hn[1];
+      end else begin : mon_s
+        reg [CW:0] q0, q1;
+        always @(posedge clk) begin if (enp[0]) q0 <= mon_n0[mgj-1]; if (enp[1]) q1 <= mon_n1[mgj-1]; end
+        assign mon_n0[mgj] = q0; assign mon_n1[mgj] = q1;
+      end
+      assign mon_nb0[mgj] = y0v[mgj] && y0u[mgj] && (mgj < mon_n0[mgj]) && (rrb[mgj] < mon_e0[9:2]);
+      assign mon_nb1[mgj] = y1v[mgj] && y1u[mgj] && mode && (mgj < mon_n1[mgj]) && (rrb[C + mgj] < mon_e1[9:2]);
 `else
       assign mon_nb0[mgj] = 1'b0; assign mon_nb1[mgj] = 1'b0;
 `endif
