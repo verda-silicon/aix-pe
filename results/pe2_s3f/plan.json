@@ -1,0 +1,466 @@
+{
+ "stage": "pe2_s3f",
+ "allocations": {
+  "A": {
+   "total": 600,
+   "per_job": 300
+  },
+  "B": {
+   "total": 1200,
+   "per_job": 300
+  },
+  "C": {
+   "total": 1200,
+   "per_job": 300
+  },
+  "D": {
+   "total": 600,
+   "per_job": 300
+  },
+  "RP1": {
+   "total": 1,
+   "per_job": 1
+  },
+  "RP2": {
+   "total": 1,
+   "per_job": 1
+  },
+  "RP3": {
+   "total": 1,
+   "per_job": 1
+  }
+ },
+ "models": {
+  "ss": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_SS",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 14,
+    "assumes": 33,
+    "covers": 2
+   },
+   "converted_group_L": 28
+  },
+  "ss_canary": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_SS",
+    "S3F_CANARY",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 15,
+    "assumes": 33,
+    "covers": 2
+   },
+   "converted_group_L": 28
+  },
+  "fl": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_FL",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict"
+   ],
+   "expect": {
+    "asserts": 19,
+    "assumes": 5,
+    "covers": 2
+   },
+   "converted_group_L": 0
+  },
+  "fl_canary": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_FL",
+    "S3F_CANARY",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict"
+   ],
+   "expect": {
+    "asserts": 20,
+    "assumes": 5,
+    "covers": 2
+   },
+   "converted_group_L": 0
+  },
+  "ab": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_AB",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 14,
+    "assumes": 5,
+    "covers": 2
+   },
+   "converted_group_L": 0
+  },
+  "ab_canary": {
+   "include": "formal/pe2_s3f/engr_props_f.vh",
+   "defines": [
+    "S3F_AB",
+    "S3F_CANARY",
+    "PD_RST_FREE"
+   ],
+   "size": "64x64k128",
+   "cuts": [
+    "conflict",
+    "chk_ok"
+   ],
+   "expect": {
+    "asserts": 15,
+    "assumes": 5,
+    "covers": 2
+   },
+   "converted_group_L": 0
+  }
+ },
+ "base_case_of_recorded_step": {
+  "s3:f4:16x16k128": "f4_ind_16x16k128",
+  "s3:f3:16x16k128": "f3_ind_16x16k128",
+  "s3:f5:16x16k128": "f5_ind_16x16k128",
+  "s3:f5:64x64k128": "f5_ind_64x64k128"
+ },
+ "structural_roots": [
+  "ready",
+  "busy",
+  "done",
+  "mode",
+  "out_valid",
+  "out_row",
+  "out_last",
+  "out_tag",
+  "out1_row",
+  "out1_last",
+  "out1_tag",
+  "a_use",
+  "b_use",
+  "cf_ok",
+  "cf_refused",
+  "st_refused",
+  "lc_fail",
+  "abt_done",
+  "cfg_state",
+  "slk_valid",
+  "slk_row",
+  "slk_col"
+ ],
+ "reproducibility": {
+  "rp_c1r_s64_split_shared": {
+   "kind": "sim_tied",
+   "original": "c1r_s64_split_shared",
+   "historical": "c1r_s64_split_shared__r2",
+   "reference": "c1o_s64_split_shared__r2"
+  },
+  "rp_sc_c_64_tmix": {
+   "kind": "sim_ref",
+   "original": "sc_c_64_tmix",
+   "historical": "sc_c_64_tmix"
+  },
+  "rp_y_mx_stream_r_w56": {
+   "kind": "synth",
+   "original": "y_mx_stream_r_w56",
+   "historical": "y_mx_stream_r_w56"
+  }
+ },
+ "checks": [
+  {
+   "name": "f5_base_64x64k128",
+   "allocation": "A",
+   "model": "s3:f5:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 150,
+   "essential": true
+  },
+  {
+   "name": "f5_base_16x16k128",
+   "allocation": "A",
+   "model": "s3:f5:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "f4_base_16x16k128",
+   "allocation": "A",
+   "model": "s3:f4:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 150,
+   "essential": true
+  },
+  {
+   "name": "f3_base_16x16k128",
+   "allocation": "A",
+   "model": "s3:f3:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 200,
+   "essential": true
+  },
+  {
+   "name": "fl_base_64x64k128",
+   "allocation": "B",
+   "model": "fl",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "essential": true
+  },
+  {
+   "name": "fl_ind_64x64k128",
+   "allocation": "B",
+   "model": "fl",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 240,
+   "essential": true,
+   "needs": [
+    "fl_base_64x64k128"
+   ]
+  },
+  {
+   "name": "ss_base_64x64k128",
+   "allocation": "B",
+   "model": "ss",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "essential": true
+  },
+  {
+   "name": "ss_ind_64x64k128",
+   "allocation": "B",
+   "model": "ss",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 240,
+   "essential": true,
+   "needs": [
+    "ss_base_64x64k128"
+   ]
+  },
+  {
+   "name": "ss_cover_64x64k128",
+   "allocation": "B",
+   "model": "ss",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "ss_canary_64x64k128",
+   "allocation": "B",
+   "model": "ss_canary",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 100,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "fl_cover_64x64k128",
+   "allocation": "B",
+   "model": "fl",
+   "mode": "cover",
+   "depth": 12,
+   "limit": 250,
+   "essential": true
+  },
+  {
+   "name": "fl_canary_64x64k128",
+   "allocation": "B",
+   "model": "fl_canary",
+   "mode": "bmc",
+   "depth": 12,
+   "limit": 150,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "c_ref_neg_4x4k4",
+   "allocation": "C",
+   "model": "refneg:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "c_ref_4x4k4",
+   "allocation": "C",
+   "model": "ref:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_xc_4x4k4",
+   "allocation": "C",
+   "model": "xc:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_inst_jl_4x4k4",
+   "allocation": "C",
+   "model": "inst:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_ref_16x16k128",
+   "allocation": "C",
+   "model": "ref:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_xc_16x16k128",
+   "allocation": "C",
+   "model": "xc:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_ref_64x64k128",
+   "allocation": "C",
+   "model": "ref:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_xc_64x64k128",
+   "allocation": "C",
+   "model": "xc:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "c_inst_jl_64x64k128",
+   "allocation": "C",
+   "model": "inst:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "essential": true
+  },
+  {
+   "name": "ab_base_64x64k128",
+   "allocation": "D",
+   "model": "ab",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "ab_ind_64x64k128",
+   "allocation": "D",
+   "model": "ab",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 200,
+   "essential": true,
+   "needs": [
+    "ab_base_64x64k128"
+   ]
+  },
+  {
+   "name": "ab_cover_64x64k128",
+   "allocation": "D",
+   "model": "ab",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 100,
+   "essential": true
+  },
+  {
+   "name": "ab_canary_64x64k128",
+   "allocation": "D",
+   "model": "ab_canary",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 100,
+   "essential": true,
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "rp_c1r_s64_split_shared",
+   "allocation": "RP1",
+   "model": "rp:sim_tied",
+   "mode": "execution",
+   "depth": 0,
+   "limit": 1,
+   "essential": false,
+   "original": "c1r_s64_split_shared",
+   "historical": "c1r_s64_split_shared__r2",
+   "reference": "c1o_s64_split_shared__r2"
+  },
+  {
+   "name": "rp_sc_c_64_tmix",
+   "allocation": "RP2",
+   "model": "rp:sim_ref",
+   "mode": "execution",
+   "depth": 0,
+   "limit": 1,
+   "essential": false,
+   "original": "sc_c_64_tmix",
+   "historical": "sc_c_64_tmix"
+  },
+  {
+   "name": "rp_y_mx_stream_r_w56",
+   "allocation": "RP3",
+   "model": "rp:synth",
+   "mode": "execution",
+   "depth": 0,
+   "limit": 1,
+   "essential": false,
+   "original": "y_mx_stream_r_w56",
+   "historical": "y_mx_stream_r_w56"
+  }
+ ]
+}
