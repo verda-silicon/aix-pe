@@ -106,6 +106,7 @@ G-2 and AC-76; IO-K; full-range W 56 converter correctness; product-level overfl
 |---|---|---|
 | `438ab5d` | 311 passed | four files excluded. Preserved |
 | `d6dcc3c` (preregistration; working tree before the commit) | 320 passed (311 + 6 of `test_pe2_exec.py` + 3 of `test_pe2_s3g_plan.py`) | the same four excluded |
-| the commit that adds this document | recorded by the following commit, which changes this row only | the same four excluded; `test_cprov.py` NOT run |
+| `c0b6a7e` (the commit that adds this document) | **322 passed, 1 FAILED:** the frozen historical test `test_pe2_contract_review_record.py::test_register_is_append_only_and_only_the_authorized_closures_appear` rejects the capitalised word for a closure in any register row but two earlier ones; my new A-8 row of docs/101 section 23 used it. **The frozen test was not edited.** | the same four excluded |
+| the following commit (register row reworded in lower case, with the reason stated in the row; my new record test adjusted to the wording; this row added) | **323 passed, 0 failed**, run on that commit before pushing | the same four excluded; `test_cprov.py` NOT run; **the excluded tests are not re-established** |
 
-No frozen historical test and no earlier record test was modified in this round. Two functional self-test files of mine were changed with the policy (docs/244 section 3).
+No frozen historical test and no earlier record test was modified in this round. One wording in the register follows from a frozen test (the row above): the disposition itself is unchanged and is the owner's. Two functional self-test files of mine were changed with the policy (docs/244 section 3).

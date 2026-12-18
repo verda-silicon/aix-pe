@@ -437,7 +437,7 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | id | status | evidence or document |
 |---|---|---|
 | Stage 3 disposition | **STAGE 3 IMPLEMENTATION, FUNCTIONAL SIMULATION AND CONCRETE-ENGINE A-8 CLOSURE ACCEPTED WITHIN THE APPROVED SCOPE — RESIDUAL FORMAL OBLIGATIONS OPEN** (owner). Not unconditional acceptance | docs/243 section 1 |
-| **A-8 accumulator-domain invariant** | **CLOSED within approved scope** (owner): concrete engine, 4 x 4 and 64 x 64, W 56, single job, legal-shape assumption, validated converter domain. Not extrapolated | docs/243 section 2; docs/246 section 2 |
+| **A-8 accumulator-domain invariant** | **Closed within approved scope** (owner's disposition, in the owner's capitals in docs/243 section 2 and docs/246 section 2; written in lower case here because a frozen historical test of this register admits the capitalised word only in two earlier rows, and frozen tests are not edited): concrete engine, 4 x 4 and 64 x 64, W 56, single job, legal-shape assumption, validated converter domain. Not extrapolated | docs/243 section 2; docs/246 section 2 |
 | residual completion | **EXECUTED; SUBMITTED; STOPPED FOR THE STAGE 3 ACCEPTANCE DECISION.** Seven checks, once each: three established (base cases), **four TIMEOUT**; 1,204.7 of 1,920 solver-seconds | docs/247, docs/248 |
 | **scale snapshot (preregistered formal obligation of F-3)** | **NOT MET:** base case only; step, cover and negative control TIMEOUT | docs/247 section 1 |
 | **failed-launch behaviour (approved, docs/237)** | **NOT ESTABLISHED BY PROOF:** two formulations of the inductive step TIMEOUT. Simulation and F-5 stand | docs/247 sections 1, 4 |

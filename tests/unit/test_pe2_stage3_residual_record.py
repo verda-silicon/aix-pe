@@ -43,5 +43,5 @@ def test_documents_say_what_the_ledger_says():
     for x in ("No unconditional acceptance is declared or proposed", "RESIDUAL FORMAL OBLIGATIONS OPEN", "| **NOT MET.**", "**NOT ESTABLISHED BY PROOF**", "IO-K OPEN", "No independent toolchain; no human sign-off", "The excluded tests were not re-established", "Stage 4 is not started",
               "NO RESULT — ACCOUNT BILLING REFUSAL", "IO-F1 to IO-F5"): assert x in s, x
     for x in ("**A-8 CLOSED**", "**IO-K** | **OPEN.**", "This interface is not complete integrated fault reporting", "**IO-F1**", "**IO-F5**", "There is no blocker from abort coverage", "No claim of complete reference-enabled lifecycle correctness is made"): assert x in d, x
-    reg = rd("docs/101_pe2_inherited_obligations.md").split("\n## 23.")[1]; assert "four TIMEOUT" in reg and "**IO-F3** (new)" in reg and "Stage 4 | NOT STARTED; NOT AUTHORIZED" in reg and "CLOSED within approved scope" in reg
+    reg = rd("docs/101_pe2_inherited_obligations.md").split("\n## 23.")[1]; assert "four TIMEOUT" in reg and "**IO-F3** (new)" in reg and "Stage 4 | NOT STARTED; NOT AUTHORIZED" in reg and "Closed within approved scope" in reg
     assert rd("docs/245_pe2_stage3_residual_completion_preregistration.md").rstrip().endswith("| id | date | amendment | why | what was already run |\n|---|---|---|---|---|")
