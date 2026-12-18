@@ -457,3 +457,28 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | Stage 4 | NOT STARTED; NOT AUTHORIZED | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 22 | unchanged; deadlines unchanged | - |
+
+## 24. Update at the Stage 3 final scoped acceptance and the Stage 4 contract preparation (owner's decision docs/249). Nothing is waived or re-timed by this section; two obligations are ADDED with a Stage 4 deadline
+
+| id | status | evidence or document |
+|---|---|---|
+| **Stage 3** | **ACCEPTED WITHIN THE APPROVED ISOLATED SINGLE-JOB CONTRACT AND EXPLICIT ASSUMPTIONS, WITH TWO RECORDED FORMAL VERIFICATION LIMITATIONS** (owner). Scoped acceptance approved; unconditional verification closure not claimed. Stage 3 execution ended: no further simulation, solver, synthesis, elaboration, toy-tool run or RTL change | docs/249; final record docs/250 |
+| **VL-1 scale snapshot** (formal) | **NOT ESTABLISHED:** base case within reset scope; inductive step, cover and negative control TIMEOUT; no formal non-vacuity. Proof-plan item of the preregistered F-3, incorporated into criterion A-7 only by reference: recorded both as an incomplete verification obligation and as approved acceptance exception AX-1. Simulation is not a substitute | docs/250 sections 3, 4 |
+| **VL-2 failed-launch lifecycle** (formal) | **NOT ESTABLISHED:** two base cases; two inductive steps TIMEOUT. The approved post-acceptance fault semantics remain the requirement | docs/250 section 3 |
+| cause of the timeouts | NOT ESTABLISHED. The launch-comparison hypothesis was not supported. Symbolic-index reads of the scale memories are an observed common feature, not an established cause | docs/250 section 3 |
+| **S4-SA** (new) | **OPEN, MANDATORY: scale association.** Evidence that the final conversion uses the reference-derived scale associated with the actual persistent accumulator and product, the single-job case included. **Deadline: inside Stage 4 (proposed criterion M-6); not deferred to general integrated verification** | docs/250 section 8; docs/251 section 5; docs/252 |
+| **S4-FL** (new) | **OPEN, MANDATORY: failed launch and fault invalidation in the product lifecycle** (refusal; first-block, continuation and LAST fault; abort; concurrent earlier completion; no successful result of a corrupted or incomplete product), the single-job transition included. Deadline: inside Stage 4 (proposed M-8, M-9) | docs/250 section 8; docs/251 section 6; docs/252 |
+| A-8 accumulator-domain invariant | closed within its approved scope (owner; lower case here for the reason given in section 23; the disposition is unchanged): concrete engine, 4 x 4 and 64 x 64, W 56, single job, legal-shape assumptions, validated W 48 converter domain. Not extended to products | docs/250 section 5 |
+| cell bound at W 48 | base and step established, the cell alone | docs/247 |
+| **IO-K** | OPEN | - |
+| **product-level overflow; persistent multi-K correctness** | OPEN. Not given by A-8. Proposed Stage 4 obligations PO-1 to PO-5 | docs/251 section 4.1 |
+| **AE-1 full-range W 56 converter correctness** | OPEN; not waived; not pulled into Stage 4. Proposed Stage 4 boundary CB-1: conversion claimed only inside the 48-bit domain | docs/251 section 7 |
+| IO-F1 to IO-F5 (integrated fault reporting) | OPEN (unchanged); the isolated pulse is not complete integrated fault reporting. Deadline: the integrated command-interface contract | docs/246 section 3 |
+| abort coverage | abort-specific safety accepted; the sixteen interface assertions not established across aborts (retained limitation; no original mandatory criterion requires it) | docs/246 section 4 |
+| Reference–Operand Binding; IO-G generation-safe reuse; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| T-1 target-technology feasibility; AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| execution policy | dependency-aware stopping accepted with its 19 mock-process self-tests | docs/244 |
+| **Stage 4 contract** | **PROPOSED; documentation only; submitted for the contract and implementation-release review.** Eighteen decisions open for joint approval | docs/251, docs/252, docs/253 |
+| **Stage 4 implementation** | **NOT AUTHORIZED; NOT STARTED.** No Stage 4 RTL, harness, tool, simulation, formal check, synthesis or numerical experiment exists | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 23 | unchanged; deadlines unchanged | - |
