@@ -234,6 +234,7 @@ def ob_used(led, ob, P):
 def run(names, retry=False):
     os.makedirs(RES, exist_ok=True); led = V.Ledger(STAGE, BUDGET, os.path.join(RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.formal()}; att = os.path.join(RES, "formal_attempts.jsonl")
     P["f1_eq_base_64x64k128"] = dict(name="f1_eq_base_64x64k128", obligation="F-1", kind="f1", size="64x64k128", mode="bmc", depth=2, timeout=440, essential=True, amendment="S3-A3")      # docs/227 section 10
+    P["f4_ind_16x16k128"] = dict(name="f4_ind_16x16k128", obligation="F-4", kind="f4", size="16x16k128", mode="induction", depth=2, timeout=300, essential=True, amendment="S3-A4")
     for n in names:
         p = dict(P[n]); started = [json.loads(l)["name"] for l in open(att)] if os.path.exists(att) else []; name = n
         if p["mode"] == "induction" and p["depth"] == 1:            # amendment S3-A1 (docs/227 section 10, committed before any check it changes): one hypothesis step is `-t 2`

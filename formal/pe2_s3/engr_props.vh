@@ -35,21 +35,21 @@
         end
       end
       always @(posedge clk) if (rst_n) begin
-        q2_shape: assert (st < CF_COMMITTED || (cm[s3p] >= 1 && cm[s3p] <= rows && cn[s3p] >= 1 && cn[s3p] <= C));                 // Q-2
-        q5_empty: assert (st != CF_EMPTY || (wra[s3p*R +: R] == {R{1'b0}} && wrb[s3p*C +: C] == {C{1'b0}}));                        // Q-5
-        q6_inuse: assert ((st == CF_INUSE) == (stg || l0 || l1));                                                                   // Q-6: IN USE exactly while one reference-using job of the partition is staged or live
-        q6_one:   assert (!(stg && l0) && !(stg && l1) && !(l0 && l1));                                                             //      and never two
-        q6_shape: assert (!stg || (pm[s3p] == cm[s3p] && pn[s3p] == cn[s3p]));
-        q6_plain: assert (!(acc[s3p] && !uref[s3p]) || st == CF_EMPTY);
-        q6_split: assert (s3p == 0 || mode || st == CF_EMPTY);                                                                      // partition 1 has a configuration only in SPLIT
+        /* q2_shape */ assert (st < CF_COMMITTED || (cm[s3p] >= 1 && cm[s3p] <= rows && cn[s3p] >= 1 && cn[s3p] <= C));                 // Q-2
+        /* q5_empty */ assert (st != CF_EMPTY || (wra[s3p*R +: R] == {R{1'b0}} && wrb[s3p*C +: C] == {C{1'b0}}));                        // Q-5
+        /* q6_inuse */ assert ((st == CF_INUSE) == (stg || l0 || l1));                                                                   // Q-6: IN USE exactly while one reference-using job of the partition is staged or live
+        /* q6_one */   assert (!(stg && l0) && !(stg && l1) && !(l0 && l1));                                                             //      and never two
+        /* q6_shape */ assert (!stg || (pm[s3p] == cm[s3p] && pn[s3p] == cn[s3p]));
+        /* q6_plain */ assert (!(acc[s3p] && !uref[s3p]) || st == CF_EMPTY);
+        /* q6_split */ assert (s3p == 0 || mode || st == CF_EMPTY);                                                                      // partition 1 has a configuration only in SPLIT
         if (s3_live) begin
-          q3_state: assert (!($past(st) >= CF_COMMITTED && st >= CF_COMMITTED) || (cm[s3p] == $past(cm[s3p]) && cn[s3p] == $past(cn[s3p])));      // Q-3
-          q4_state: assert (st == $past(st) || $past(cause));                                                                       // Q-4: the state changes only by a cause of this partition; a refused action is not one
-          q4_cm:    assert ((cm[s3p] == $past(cm[s3p]) && cn[s3p] == $past(cn[s3p])) || $past(cf_ok && cf_op == 2'd2 && cf_part == s3p));
-          q5_abort: assert (!$past(abort[s3p]) || st == CF_EMPTY);                                                                  // Q-5
+          /* q3_state */ assert (!($past(st) >= CF_COMMITTED && st >= CF_COMMITTED) || (cm[s3p] == $past(cm[s3p]) && cn[s3p] == $past(cn[s3p])));      // Q-3
+          /* q4_state */ assert (st == $past(st) || $past(cause));                                                                       // Q-4: the state changes only by a cause of this partition; a refused action is not one
+          /* q4_cm */    assert ((cm[s3p] == $past(cm[s3p]) && cn[s3p] == $past(cn[s3p])) || $past(cf_ok && cf_op == 2'd2 && cf_part == s3p));
+          /* q5_abort */ assert (!$past(abort[s3p]) || st == CF_EMPTY);                                                                  // Q-5
         end
-        if ($past(!rst_n)) begin q5_reset: assert (st == CF_EMPTY); end
-        c_inuse: cover (st == CF_INUSE && l0);                      // a reference-using job is live
+        if ($past(!rst_n)) begin /* q5_reset */ assert (st == CF_EMPTY); end
+        if (s3p == 0) begin c_inuse0: cover (st == CF_INUSE && l0); end else begin c_inuse1: cover (st == CF_INUSE && l0); end                      // a reference-using job is live
       end
 `endif
 `ifdef S3_F3
@@ -62,24 +62,24 @@
           assert (!(launch_ok[s3p] && pu[s3p] && s3i < pn[s3p]) || rrb[s3p*C + s3i] >= ((s3p == 1 && !psh) ? eb_max1[pbc[s3p]*C + s3i] : eb_max0[pbc[s3p]*C + s3i]));
       end
       always @(posedge clk) if (rst_n) begin
-        q7_gate: assert (!(launch_ok[s3p] && pu[s3p]) || cst[2*s3p +: 2] == CF_INUSE);
+        /* q7_gate */ assert (!(launch_ok[s3p] && pu[s3p]) || cst[2*s3p +: 2] == CF_INUSE);
         if (s3_live) begin
-          q7_fail: assert (lc_fail[s3p] == $past(launch_bad[s3p]));
+          /* q7_fail */ assert (lc_fail[s3p] == $past(launch_bad[s3p]));
         end
-        c_launch: cover (launch_ok[s3p] && pu[s3p]);                // a reference-using job is launched
-        c_fail:   cover (lc_fail[s3p]);                             // and one fails its launch check
+        if (s3p == 0) begin c_launch0: cover (launch_ok[s3p] && pu[s3p]); end else begin c_launch1: cover (launch_ok[s3p] && pu[s3p]); end                // a reference-using job is launched
+        if (s3p == 0) begin c_fail0: cover (lc_fail[s3p]); end else begin c_fail1: cover (lc_fail[s3p]); end                             // and one fails its launch check
       end
 `endif
 `ifdef S3_F5
       always @(posedge clk) if (rst_n) begin
-        q8_valid: assert (!out_valid[s3p] || (sv[{s3p[0], dsl[s3p]}] && !sq[{s3p[0], dsl[s3p]}]));                                  // Q-8: a row is offered only for a valid slot that was not aborted
+        /* q8_valid */ assert (!out_valid[s3p] || (sv[{s3p[0], dsl[s3p]}] && !sq[{s3p[0], dsl[s3p]}]));                                  // Q-8: a row is offered only for a valid slot that was not aborted
         if (s3_live) begin
-          q8_slot0: assert (!(sv[{s3p[0], 1'b0}] && !$past(sv[{s3p[0], 1'b0}])) || $past(launch_ok[s3p] && !wsl[s3p]));             //      a slot becomes valid only by a launch that passed
-          q8_slot1: assert (!(sv[{s3p[0], 1'b1}] && !$past(sv[{s3p[0], 1'b1}])) || $past(launch_ok[s3p] && wsl[s3p]));
-          q8_bad:   assert (!$past(launch_bad[s3p]) || (!pv[s3p] && sv[{s3p[0], 1'b0}] <= $past(sv[{s3p[0], 1'b0}]) && sv[{s3p[0], 1'b1}] <= $past(sv[{s3p[0], 1'b1}]) && hv[s3p] <= $past(hv[s3p])));
-          q8_done:  assert (!done[s3p] || $past(row_fire[s3p] && !sq[{s3p[0], dsl[s3p]}]));                                         //      no completion for an aborted job
-          q9_stage: assert (!(pv[s3p] && !$past(pv[s3p])) || $past(acc[s3p]));                                                      // Q-9: a job is staged only by an ACCEPTED start
-          q9_uref:  assert (pu[s3p] == $past(pu[s3p]) || $past(acc[s3p]));
+          /* q8_slot0 */ assert (!(sv[{s3p[0], 1'b0}] && !$past(sv[{s3p[0], 1'b0}])) || $past(launch_ok[s3p] && !wsl[s3p]));             //      a slot becomes valid only by a launch that passed
+          /* q8_slot1 */ assert (!(sv[{s3p[0], 1'b1}] && !$past(sv[{s3p[0], 1'b1}])) || $past(launch_ok[s3p] && wsl[s3p]));
+          /* q8_bad */   assert (!$past(launch_bad[s3p]) || (!pv[s3p] && sv[{s3p[0], 1'b0}] <= $past(sv[{s3p[0], 1'b0}]) && sv[{s3p[0], 1'b1}] <= $past(sv[{s3p[0], 1'b1}]) && hv[s3p] <= $past(hv[s3p])));
+          /* q8_done */  assert (!done[s3p] || $past(row_fire[s3p] && !sq[{s3p[0], dsl[s3p]}]));                                         //      no completion for an aborted job
+          /* q9_stage */ assert (!(pv[s3p] && !$past(pv[s3p])) || $past(acc[s3p]));                                                      // Q-9: a job is staged only by an ACCEPTED start
+          /* q9_uref */  assert (pu[s3p] == $past(pu[s3p]) || $past(acc[s3p]));
         end
       end
 `endif
