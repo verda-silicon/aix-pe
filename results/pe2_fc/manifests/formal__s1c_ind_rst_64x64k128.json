@@ -1,0 +1,59 @@
+{
+ "command": "vinfra.formal_check s1c_ind_rst_64x64k128",
+ "config": {
+  "defines": [
+   "PD_S1",
+   "PD_RST_FREE"
+  ],
+  "depth": 2,
+  "expect": {
+   "asserts": 36,
+   "assumes": 3,
+   "covers": 3
+  },
+  "mode": "induction",
+  "params": {
+   "C": 64,
+   "CARB": 1,
+   "CW": 7,
+   "KMAX": 128,
+   "KW": 8,
+   "NBW": 2,
+   "NC": 2,
+   "NCB": 1,
+   "R": 64,
+   "RW": 7,
+   "TW": 8
+  },
+  "post_prep": [
+   "flatten",
+   "opt_clean -purge"
+  ],
+  "timeout": 900,
+  "top": "fc_top"
+ },
+ "key": "6c878de62a82ca11",
+ "name": "formal__s1c_ind_rst_64x64k128",
+ "repository": {
+  "dirty": [],
+  "revision": "1b6a564d669e16a6773ca35e97d2ba3bc19f225e"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "build/pe2_pd/src/mx_stream.v": "d6650e457f214f4227cd2e30d2eaa09dfbb5bf6efadbdff2c4ded48bf80bb7ed",
+  "formal/pe2_fc/fc_top.sv": "95e2ff140dc7a7ed8e99d2e36b7273d7b11d633b430d0c186e2335ed197e57cc",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d"
+ },
+ "stage": "pe2_fc",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

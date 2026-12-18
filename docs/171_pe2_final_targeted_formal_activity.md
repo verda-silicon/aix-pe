@@ -59,3 +59,115 @@ Whatever the outcomes: the result concerns the INTERFACE properties of `mx_strea
 | `ghost_4x4k4` | all 87 ghost register bits of the instrumented copy have a harness counterpart with the SAME next-state signature (no clash, none missing); the asserted conditions are identical for 12 of the 16 properties and differ for `g_tag0`, `g_tag1`, `g_last0`, `g_last1` | those four read an element of the ghost queue with a variable index inside the guarded block; the front end builds that read through a multiplexer controlled by the guard, so the guard (the harness's start flag; the copy's `rst_n`) is INSIDE the asserted condition for exactly these four, and the two differ there by the one leaf `init`. This is the guard difference the preregistration set aside for the enable inputs, appearing in the condition. It is not a difference of the ghost state or of the compared expression, but the criterion "all sixteen identical" is not met and the check stays NOT ESTABLISHED |
 
 **Corrections, fixed now.** `xc2_<size>` at the four sizes: the same check with the accumulator leaves recognized as `acc_w[<index>][<bit>]`, row = index div C, column = index mod C, and an added condition that `acc_w[r x C + j]` is bit for bit the leaf net `g_row[r].g_col[j].u_cell.acc_l` of that cell (so the name cannot point at another cell). Everything else as preregistered; `xc_*` at the larger sizes is not run. **No corrected GHOST check is run:** its informative content is in the record (identical ghost registers; twelve identical conditions; four that differ only by where the guard sits) and is reported as that, with the check NOT ESTABLISHED.
+
+
+## 7. RESULTS (added after execution; everything above is unchanged)
+
+**Budget: 1,305.9 of 3,600 solver-seconds used; longest check 900.0 s (a timeout); 42 checks recorded (28 solver, 14 structural), all preserved.** Ledger `results/pe2_fc/ledger.jsonl`. No simulation, no synthesis, no RTL change; the depth-20 bounded check and the whole-engine miters were not run. One amendment (6a), recorded before the check it concerns.
+
+### 7.1 Every check, in the order executed
+
+| check | method, depth | outcome | solver s | asserts / assumes / covers | detail |
+|---|---|---|---|---|---|
+| `cellrst_base` | bmc, 6 | **ESTABLISHED** | 0.9 | 5 / 2 / 3 |  |
+| `cellrst_ind` | induction, 2 | **ESTABLISHED** | 0.6 | 5 / 2 / 3 |  |
+| `cellrst_cover` | cover, 6 | **ESTABLISHED** | 0.2 | 5 / 2 / 3 | covers at steps 4, 5, 5 |
+| `cellrst_canary` | bmc, 6 | **CANARY FOUND (non-vacuous)** | 0.1 | 6 / 2 / 3 | found: p_canary |
+| `b56rst_base` | bmc, 6 | **ESTABLISHED** | 0.2 | 2 / 2 / 2 |  |
+| `b56rst_ind` | induction, 2 | **ESTABLISHED** | 44.7 | 2 / 2 / 2 |  |
+| `ref_4x4k4` | structural | **ESTABLISHED** | (3.1 s elaboration) | - | concrete = abstraction: True; concrete W48 = W56: True; 74 state elements |
+| `idnc_4x4k4` | structural | **ESTABLISHED** | (2.1 s elaboration) | - | identical: True; 74 state elements |
+| `xc_4x4k4` | structural | **NOT ESTABLISHED** | (1.8 s elaboration) | - | interconnect identical: True; read-out bit-uniform from the right cells: False / False; same per-bit function: True; 16 cells, 4 converters, 119 roots |
+| `ghost_4x4k4` | structural | **NOT ESTABLISHED** | (1.0 s elaboration) | - | 87 ghost bits identical; conditions identical: 12 of 16 |
+| `xc2_4x4k4` | structural | **ESTABLISHED** | (1.7 s elaboration) | - | interconnect identical: True; read-out bit-uniform from the right cells: True / True; same per-bit function: True; 16 cells, 4 converters, 119 roots |
+| `s1c_base_4x4k4` | bmc, 10 | **ESTABLISHED** | 13.5 | 36 / 3 / 3 |  |
+| `s1c_ind_4x4k4` | induction, 2 | **ESTABLISHED** | 1.9 | 36 / 3 / 3 |  |
+| `s1c_ind_rst_4x4k4` | induction, 2 | **ESTABLISHED** | 1.9 | 36 / 3 / 3 |  |
+| `s1c_cover_4x4k4` | cover, 14 | **ESTABLISHED** | 0.2 | 36 / 3 / 3 | covers at steps 5, 6, 6 |
+| `s1c_canary_4x4k4` | bmc, 14 | **CANARY FOUND (non-vacuous)** | 0.6 | 37 / 3 / 3 | found: dut.p_canary |
+| `jlc_base_4x4k4` | bmc, 8 | **ESTABLISHED** | 0.9 | 60 / 3 / 2 |  |
+| `jlc_ind_4x4k4` | induction, 2 | **ESTABLISHED** | 0.4 | 60 / 3 / 2 |  |
+| `jlc_ind_rst_4x4k4` | induction, 2 | **ESTABLISHED** | 0.4 | 60 / 3 / 2 |  |
+| `ref_8x8k128` | structural | **ESTABLISHED** | (15.4 s elaboration) | - | concrete = abstraction: True; concrete W48 = W56: True; 110 state elements |
+| `idnc_8x8k128` | structural | **ESTABLISHED** | (10.2 s elaboration) | - | identical: True; 110 state elements |
+| `xc2_8x8k128` | structural | **ESTABLISHED** | (11.2 s elaboration) | - | interconnect identical: True; read-out bit-uniform from the right cells: True / True; same per-bit function: True; 64 cells, 8 converters, 415 roots |
+| `ref_16x16k128` | structural | **ESTABLISHED** | (23.8 s elaboration) | - | concrete = abstraction: True; concrete W48 = W56: True; 182 state elements |
+| `idnc_16x16k128` | structural | **ESTABLISHED** | (15.8 s elaboration) | - | identical: True; 182 state elements |
+| `xc2_16x16k128` | structural | **ESTABLISHED** | (18.8 s elaboration) | - | interconnect identical: True; read-out bit-uniform from the right cells: True / True; same per-bit function: True; 256 cells, 16 converters, 1583 roots |
+| `ref_64x64k128` | structural | **ESTABLISHED** | (1239.2 s elaboration) | - | concrete = abstraction: True; concrete W48 = W56: True; 614 state elements |
+| `idnc_64x64k128` | structural | **ESTABLISHED** | (1173.1 s elaboration) | - | identical: True; 614 state elements |
+| `xc2_64x64k128` | structural | **ESTABLISHED** | (1797.3 s elaboration) | - | interconnect identical: True; read-out bit-uniform from the right cells: True / True; same per-bit function: True; 4096 cells, 64 converters, 24719 roots |
+| `s1c_base_8x8k128` | bmc, 6 | **ESTABLISHED** | 0.7 | 36 / 3 / 3 |  |
+| `s1c_ind_8x8k128` | induction, 2 | **ESTABLISHED** | 2.3 | 36 / 3 / 3 |  |
+| `s1c_ind_rst_8x8k128` | induction, 2 | **ESTABLISHED** | 3.2 | 36 / 3 / 3 |  |
+| `s1c_base_16x16k128` | bmc, 4 | **ESTABLISHED** | 0.1 | 36 / 3 / 3 |  |
+| `s1c_ind_16x16k128` | induction, 2 | **ESTABLISHED** | 2.8 | 36 / 3 / 3 |  |
+| `s1c_ind_rst_16x16k128` | induction, 2 | **ESTABLISHED** | 3.2 | 36 / 3 / 3 |  |
+| `jlc_base_16x16k128` | bmc, 4 | **ESTABLISHED** | 1.0 | 804 / 3 / 2 |  |
+| `jlc_ind_16x16k128` | induction, 2 | **ESTABLISHED** | 109.6 | 804 / 3 / 2 |  |
+| `jlc_ind_rst_16x16k128` | induction, 2 | **ESTABLISHED** | 128.4 | 804 / 3 / 2 |  |
+| `s1c_base_64x64k128` | bmc, 3 | **ESTABLISHED** | 1.1 | 36 / 3 / 3 |  |
+| `s1c_ind_64x64k128` | induction, 2 | **ESTABLISHED** | 8.1 | 36 / 3 / 3 |  |
+| `s1c_ind_rst_64x64k128` | induction, 2 | **ESTABLISHED** | 12.2 | 36 / 3 / 3 |  |
+| `jlc_base_64x64k128` | bmc, 3 | **ESTABLISHED** | 66.7 | 12420 / 3 / 2 |  |
+| `jlc_ind_64x64k128` | induction, 2 | **TIMEOUT** | 900.0 | 12420 / 3 / 2 |  |
+
+Not established: `xc_4x4k4` (recipe defect, 6a; its corrected form `xc2_*` is established at all four sizes); `ghost_4x4k4` (criterion not met for four of sixteen conditions, 6a; not rerun); **`jlc_ind_64x64k128`: TIMEOUT at 900 s** (12,420 assertions; anticipated in section 3; not rerun).
+
+### 7.2 The read-out selection premise and connectivity (priority 1): ESTABLISHED structurally at 4 x 4, 8 x 8, 16 x 16 and 64 x 64 (KMAX 128 from 8 x 8 up), candidate parameters
+
+`xc2_*`. In the interconnect model, at W = 48 and W = 56: (X-a) every cell's inputs, every converter's flag and `ebase` inputs, `out_data`, `out1_data` and the control outputs are identical functions of the same leaves, inputs, state and memories (at 64 x 64: 24,719 compared roots, 4,096 cells, 64 converters); (X-b) bit i of every converter's accumulator input depends, among accumulator leaves, only on bit i of the cells of that converter's column, of every row; every bit of the vector has the same signature with the index abstracted; and that per-bit signature is the same at both widths. Hence: sign-extended accumulators at the cells give a sign-extended accumulator at every converter, with equal flags and equal `ebase`; and every cell receives the same operands, valid, first, enable and reset at both widths whenever the leaves agree. This was the composition premise with no machine-checked evidence (docs/163 8.6, P4), and the data-wiring half of "connectivity".
+
+### 7.3 Concrete-to-abstract control refinement (priority 2): ESTABLISHED at the four sizes
+
+`ref_*`. The logic and state that can influence the thirteen control and status outputs of the CONCRETE engine (real `mx_cell`, real `win2f32`) is the same expression graph as in the control abstraction, and the same at W = 48 and W = 56 in the concrete engine itself (74, 110, 182 and 614 state elements). The abstraction is therefore not an approximation of the control: for the control outputs and the control state behind them it IS the concrete engine's logic. With CELLCTL (docs/163: the cells' valid / first registers) every signal the interface assertions and the job-length property read is covered. `idnc_*` repeats the W = 48 / W = 56 control identity on the abstraction at the candidate parameters, at the four sizes.
+
+### 7.4 Applicability of the Stage 1 assertions across the required configurations (priority 3)
+
+| configuration (candidate engine parameters: NC 2, NCB 1, CARB 1, NBW 2, TW 8) | base from reset | induction, first-cycle reset | induction, free reset |
+|---|---|---|---|
+| 4 x 4, KMAX 4 | 10 cycles: ESTABLISHED | ESTABLISHED (1.9 s) | ESTABLISHED |
+| 8 x 8, KMAX 128 | 6 cycles: ESTABLISHED | ESTABLISHED (2.3 s) | ESTABLISHED |
+| 16 x 16, KMAX 128 | 4 cycles: ESTABLISHED | ESTABLISHED (2.8 s) | ESTABLISHED |
+| **64 x 64, KMAX 128 (the candidate's size)** | 3 cycles: ESTABLISHED | **ESTABLISHED (8.1 s)** | **ESTABLISHED (12.2 s)** |
+
+**The sixteen interface assertions are established by induction (AM-1) on the control abstraction at the candidate configuration's own size and parameters**, with the same invariant set as the accepted proof, unchanged. Covers and canary at 4 x 4.
+
+Job-length invariant at the candidate parameters: ESTABLISHED by induction at 4 x 4 (KMAX 4) and at 16 x 16 (KMAX 128), first-cycle and free reset. **At 64 x 64 the base case is ESTABLISHED (3 cycles) and the induction step TIMED OUT at 900 s: the job-length invariant is NOT established at the candidate's size.** (At the default parameters it holds at 4 x 4 and 8 x 8, docs/163.)
+
+### 7.5 Remaining composition assumptions (priority 4)
+
+| assumption of docs/163 8.6 / 8.9 | now |
+|---|---|
+| read-out selection in context (P4) | ESTABLISHED structurally at four sizes (7.2) |
+| data connectivity between cells | ESTABLISHED structurally with it (7.2, X-a) |
+| reset in the middle of a job (the cell proofs assumed reset in the first cycle only) | **`cellrst_*`, `b56rst_*`: both cell statements ESTABLISHED by induction with the reset free**; cover and canary |
+| the restated sixteen assertions against the harness | PARTLY: all 87 ghost register bits identical to the harness's; 12 of 16 asserted conditions identical; the four that read the ghost queue differ by where the guard sits (start flag against `rst_n`). `ghost_4x4k4` is recorded NOT ESTABLISHED; the identity of those four, and of all sixteen enable conditions, remains by inspection |
+| k <= KMAX at acceptance (**IO-K**) | **OPEN; assumed in S1C and JLC; not discharged** (docs/172) |
+| job length at 64 x 64 | NOT established (timeout) |
+| the composition itself | a written argument (7.6) |
+
+### 7.6 The composed W = 48 / W = 56 argument with the status of every premise (not a claim of establishment)
+
+| # | premise | status | sizes |
+|---|---|---|---|
+| P1 | control and status outputs and the control state are the same at both widths | ESTABLISHED (IDNC; REF for the concrete engine) | 4, 8, 16, 64 |
+| P2 | each cell accepts at most KMAX = 128 terms per job | ESTABLISHED by induction, **conditional on IO-K** | 4 (K4), 16 (K128); default parameters: 4, 8. **Not at 64** |
+| P3 | then each W = 56 cell is the sign extension of its W = 48 counterpart, with equal flags and pipeline registers, also across resets | accepted cell proof (AM-1) and CELLRST | size-independent |
+| P4 | identical interconnect; bit-uniform read-out from the right cells; equal converter side inputs | ESTABLISHED (XC) | 4, 8, 16, 64 |
+| P5 | the converter gives the same word on sign-extended input | `conv_equiv`: ESTABLISHED, differential, whole 48-bit domain | size-independent |
+| C | equal result words in the same cycles for every job with K <= KMAX | **every premise now has machine-checked evidence at 4 x 4 and 16 x 16 (candidate parameters), conditional on IO-K; at 64 x 64 premise P2 is missing.** The step from P1 to P5 to C is an induction over cycles written in section 2, not itself machine-checked |
+
+**Whole-engine equivalence W = 48 / W = 56 remains NOT ESTABLISHED as a disposition.** What exists is a compositional argument whose premises are all checked at the reduced sizes and all but one at the product size, under an open interface assumption. Whether that is accepted, and at which sizes, is the owner's decision. It is equivalence of two widths, not correctness of either.
+
+### 7.7 On the owner's three conditions for closing the Stage 1 formal obligation
+
+| condition | evidence now on record |
+|---|---|
+| abstraction refinement | REF at four sizes (control closure of the concrete engine = abstraction's), CELLCTL; GHOST partial (ghost state identical; four conditions and all guards by inspection) |
+| applicability to the required configurations | S1C ESTABLISHED at the candidate parameters at 4 x 4, 8 x 8, 16 x 16 and the candidate's 64 x 64, KMAX 128 |
+| relevant assumptions | job shapes at acceptance (IO-K: OPEN); registered `out_ready`; `mx_stream` in isolation: no feeder, no L1, no command stage; two contexts, one converter bank, PART = 1; numerics not addressed |
+
+The Stage 1 records (`f1_bmc`, `f4_reset_bmc`, `f6_induction`: TIMEOUT) and `s1abs_bmc_d20` (TIMEOUT) are unchanged. **This document does not close the Stage 1 formal obligation;** it reports what the three conditions now rest on. Open against closure: the guard and four-condition identity of the restated assertions; IO-K; everything outside the isolated engine.
+
+4,661.9 solver-seconds of the earlier activity and 2,294.1 of this one are unused and are not carried anywhere.

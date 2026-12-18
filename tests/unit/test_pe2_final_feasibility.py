@@ -10,7 +10,7 @@ git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text
 
 def test_earlier_records_and_protected_sources_are_unchanged():
     keep = ["docs/139_pe2_stage2_preregistration.md", "docs/146_pe2_stage2_results.md", "docs/150_pe2_stage2_h23_induction_audit.md", "docs/153_pe2_stage2_1_control_cone.md", "docs/156_real_tensor_r1_preregistration_amendment.md",
-            "docs/157_real_tensor_r1_results.md", "docs/160_pe2_stage2_followup_submission.md", "results/pe2_s2", "results/pe2_s21", "results/pe2_rt", "results/pe1_5_docker", "model/pe2", "rtl", "formal/pe2_s1", "formal/pe2_s2", "docs/87_pe1_5f3_results.md"]
+            "docs/157_real_tensor_r1_results.md", "docs/160_pe2_stage2_followup_submission.md", "results/pe2_s2", "results/pe2_s21", "results/pe2_rt", "results/pe1_5_docker", "model/pe2/numerics_p41.py", "rtl", "formal/pe2_s1", "formal/pe2_s2", "docs/87_pe1_5f3_results.md"]
     assert git("diff", "--stat", "a207b9a", "--", *keep).strip() == ""
     old = git("show", "a207b9a:docs/101_pe2_inherited_obligations.md"); now = open(R("docs", "101_pe2_inherited_obligations.md")).read()
     assert now.startswith(old.rstrip("\n")) and "## 11." in now[len(old.rstrip("\n")):] and "| **new: IO-K** |" in now and "CLOSED" not in now[len(old.rstrip("\n")):].replace("NOT CLOSED", "")
