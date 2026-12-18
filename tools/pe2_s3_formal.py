@@ -125,7 +125,7 @@ def jd_base_r(size, defs, work):
     il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json")
     if not (os.path.exists(il) and os.path.exists(js) and os.path.exists(os.path.join(work, "ok"))):
         q = params(size); src, _ = inst("jl"); d = " ".join("-D" + x for x in ["PD_JL", "PD_RST_FREE"] + list(defs)); rb = os.path.join(work, "rb.json")
-        FR.ys(f"read_verilog -formal -sv {d} {F3}fc_top_r.sv {src} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} fc_top\nprep -top fc_top\nwrite_json {rb}\nflatten\nopt_clean -purge\n"
+        FR.ys(f"read_verilog -formal -sv {d} {F3}fc_top_r.sv {src} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} fc_top\nprep -top fc_top\nwrite_json {rb}\nflatten\nrename -top fc_top\nopt_clean -purge\n"
               f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
         json.dump(CP.parse_yosys_json(rb), open(os.path.join(work, "rb_parameters.json"), "w")); os.remove(rb); open(os.path.join(work, "ok"), "w").write("1")
     return il, js
@@ -145,7 +145,7 @@ def b_jd(p):
 def f1_base(size, defs, work):
     """the flattened product machine with the observer cell inserted; -> (elaborated properties, parameter read-back, lists of compared nets)"""
     q = params(size); os.makedirs(work, exist_ok=True); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json")
-    FR.ys(f"read_verilog -formal -sv {F3}f1_top.sv {SNAPR}mx_stream.v {ENGR} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} f1_top\nprep -top f1_top\nwrite_json {rb}\nflatten\nopt_clean\n"
+    FR.ys(f"read_verilog -formal -sv {F3}f1_top.sv {SNAPR}mx_stream.v {ENGR} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} f1_top\nhierarchy -top f1_top\nproc\nwrite_json {rb}\nflatten\nrename -top f1_top\n"      # no clean-up here: the two instances drive nothing until the observer is inserted, and a clean-up would remove them (second attempt)      # with twelve parameters Yosys names the derived top by a hash: it is renamed back (found by the first attempt of f1_eq_base_4x4k4)
           f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
     par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["f1_top"]
     ffq = set()
@@ -157,20 +157,15 @@ def f1_base(size, defs, work):
         if not wv.get("hide_name", 0) and not n.startswith("$") and wv["bits"] and all(isinstance(b, int) and b in ffq for b in wv["bits"]):
             reg[n] = len(wv["bits"])
     grp = {k: [] for k in ("s", "a", "r", "c", "l", "z")}; bad = []
-    for n in sorted(reg):
-        if n.startswith("u0."):
-            s = n[3:]; g = "s" if s in CTRL_SCALAR else "a" if re.match(CTRL_ARRAY, s) else "r" if re.match(CTRL_ROW, s) else "c" if re.match(CTRL_COL, s) else "l" if re.match(CTRL_CELL, s) else None
-            if g:
-                if reg.get("u1." + s) != reg[n]: bad.append(f"{n}: no counterpart of the same width in u1")
-                grp[g].append((s, reg[n]))
-            elif not re.match(DATA, s): bad.append(f"{n}: a register of u0 that is neither compared nor a named data register")
-        elif n.startswith("u1."):
-            s = n[3:]
-            if re.match(TIED, s): grp["z"].append((s, reg[n]))
-            elif "u0." + s not in reg and not re.match(FREE_R, s) and not re.match(DATA, s): bad.append(f"{n}: a register of u1 only that is neither held at zero nor named as free")
+    cls = lambda s: "s" if s in CTRL_SCALAR else "a" if re.match(CTRL_ARRAY, s) else "r" if re.match(CTRL_ROW, s) else "c" if re.match(CTRL_COL, s) else "l" if re.match(CTRL_CELL, s) else None
+    for n in sorted(reg):                                           # the nets compared: selected by name among the registers of the uncleaned model
+        if n.startswith("u0.") and cls(n[3:]):
+            if reg.get("u1." + n[3:]) != reg[n]: bad.append(f"{n}: no counterpart of the same width in u1")
+            grp[cls(n[3:])].append((n[3:], reg[n]))
+        elif n.startswith("u1.") and re.match(TIED, n[3:]): grp["z"].append((n[3:], reg[n]))
     miss = [s for s in CTRL_SCALAR if s not in [x[0] for x in grp["s"]]]
     if bad or miss:
-        raise V.InfraError("F-1 register classification: " + "; ".join((bad + [f"u0.{m}: expected control register not found" for m in miss])[:8]))
+        raise V.InfraError("F-1 register selection: " + "; ".join((bad + [f"u0.{m}: expected control register not found" for m in miss])[:8]))
     outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in OUTS]; assert all(len(mod["netnames"]["u1." + o]["bits"]) == w for o, w in outs)
     vec = lambda pre, L: "{ " + " ".join(f"\\{pre}{s}" for s, _ in reversed(L)) + " }"; wd = lambda L: sum(w for _, w in L)
     con = dict(clk="\\clk", rst_n="\\rst_n", ao=vec("u0.", outs), bo=vec("u1.", outs), z=vec("u1.", grp["z"]), d0="\\u0.done [0]", d1="\\u0.done [1]", md="\\u0.mode")
@@ -180,12 +175,28 @@ def f1_base(size, defs, work):
     cell = "\n".join(["  cell \\f1_obs \\u_obs"] + [f"    parameter \\{a} {b}" for a, b in P.items()] + [f"    connect \\{a} {b}" for a, b in con.items()] + ["  end"])
     new, done = FR.edit(open(il).read(), lambda it: "keep", cell); pil = os.path.join(work, "patched.il"); open(pil, "w").write(new)
     lst = {kk: os.path.join(work, kk + ".txt") for kk in ("assert", "assume", "cover")}; d = " ".join("-D" + x for x in defs)
-    FR.ys(f"read_rtlil {pil}\nread_verilog -formal -sv {d} {F3}f1_obs.sv\nhierarchy -top f1_top\nprep -top f1_top\nflatten\nopt_clean -purge\nasync2sync\nchformal -lower\ndffunmap\n" +
+    FR.ys(f"read_rtlil {pil}\nread_verilog -formal -sv {d} {F3}f1_obs.sv\nhierarchy -top f1_top\nprep -top f1_top\nflatten\nopt_clean\nwrite_json {js}\nopt_clean -purge\nasync2sync\nchformal -lower\ndffunmap\n" +
           "".join(f"tee -q -o {p_} select -list t:${kk}\n" for kk, p_ in lst.items()) + f"write_smt2 -wires {os.path.join(work, 'model.smt2')}\n", work, "model")
+    # COMPLETENESS, on the model the solver gets: every register that survives the clean-up is compared, is held at zero, or is a named data / unconstrained register
+    m2 = json.load(open(js))["modules"]["f1_top"]; pub = {}; left = {}
+    for n, wv in m2["netnames"].items():
+        if not wv.get("hide_name", 0) and not n.startswith("$"):
+            for b in wv["bits"]:
+                if isinstance(b, int): pub.setdefault(b, []).append(n)
+    known = lambda n: (n[:3] in ("u0.", "u1.") and (cls(n[3:]) or re.match(DATA, n[3:]) or re.match(TIED, n[3:]) or re.match(FREE_R, n[3:]))) or n in ("init", "out_ready") or n.startswith("u_obs.")
+    nff = 0
+    for cn, c in m2["cells"].items():
+        if S.is_ff(c["type"]):
+            for b in c["connections"]["Q"]:
+                if isinstance(b, int):
+                    nff += 1
+                    if not any(known(n) for n in pub.get(b, [])): left[" | ".join(sorted(pub.get(b, ["<unnamed> " + cn]))[:3])[:120]] = 1
+    if left:
+        raise V.InfraError("F-1 completeness: registers in the model that are neither compared, held at zero, nor named: " + "; ".join(sorted(left)[:8]))
     os.remove(pil); os.remove(il); os.remove(js)
     names = lambda p_: sorted(l.strip().split("/", 1)[-1] for l in open(p_) if l.strip()) if os.path.exists(p_) else []
     return dict(el=dict(asserts=names(lst["assert"]), assumes=names(lst["assume"]), covers=names(lst["cover"])), rb=par,
-                compared={k: len(v) for k, v in grp.items()}, compared_bits=P, registers_of_u0=sum(1 for n in reg if n.startswith("u0.")), data_registers_not_compared=sorted({re.sub(r"\[\d+\]$", "", n[3:]) for n in reg if n.startswith("u0.") and re.match(DATA, n[3:])}))
+                compared={k: len(v) for k, v in grp.items()}, compared_bits=P, register_bits_in_the_model=nff, data_registers_not_compared=sorted({re.sub(r"\[\d+\]$", "", n[3:]) for b, ns in pub.items() for n in ns if n[:3] in ("u0.", "u1.") and (re.match(DATA, n[3:]) or re.match(FREE_R, n[3:]))})[:20])
 
 
 def b_f1(p):
@@ -220,7 +231,9 @@ def ob_used(led, ob, P):
 def run(names, retry=False):
     os.makedirs(RES, exist_ok=True); led = V.Ledger(STAGE, BUDGET, os.path.join(RES, "ledger.jsonl")); P = {p["name"]: p for p in PL.formal()}; att = os.path.join(RES, "formal_attempts.jsonl")
     for n in names:
-        p = P[n]; started = [json.loads(l)["name"] for l in open(att)] if os.path.exists(att) else []; name = n
+        p = dict(P[n]); started = [json.loads(l)["name"] for l in open(att)] if os.path.exists(att) else []; name = n
+        if p["mode"] == "induction" and p["depth"] == 1:            # amendment S3-A1 (docs/227 section 10, committed before any check it changes): one hypothesis step is `-t 2`
+            p["depth"] = 2; p["amendment"] = "S3-A1" 
         if retry:
             k = 2
             while f"{n}__r{k}" in started: k += 1

@@ -118,3 +118,11 @@ As docs/226 section 8. In addition: a failed run that revealed a defect is kept 
 ## 9. Inherited obligations
 
 docs/226 section 9. This preregistration closes none.
+
+## 10. Amendments (appended; each committed before the checks it changes)
+
+| id | date | amendment | why | what was already run |
+|---|---|---|---|---|
+| **S3-A1** | 2026-12-18 | every induction check that `plan.json` lists with depth 1 (`f1_eq_ind_*`, `f6_cell_ind_*`, `f4_ind_*`, `f3_ind_*`, `f5_ind_*`) is run with the solver's step count 2: ONE hypothesis step and one checked step. The properties, models, limits and names are unchanged | **an error of the preregistration (mine):** the runner passes the depth to `yosys-smtbmc -i -t <depth>`, where 1 means a single unconstrained state with no hypothesis, which no invariant survives. I meant "k = 1". The recorded inductions of earlier stages used 2 | `f1_eq_ind_4x4k4` was run as preregistered and is **NOT ESTABLISHED** for this reason (0.2 s); it stays in the ledger. Its amended form is `f1_eq_ind_4x4k4__r2` |
+| S3-A2 | 2026-12-18 | none of the plan; recorded here for completeness: the model of the F-1 product machine needed four corrected builds before its first solver run (derived top name; removal of unobserved instances by the clean-up; register classification on the uncleaned model; alias names after purge). Each failed build is an ERROR line at zero solver cost under the names `f1_eq_base_4x4k4`, `__r2`, `__r3`, `__r4`; `__r5` is the first run | defects of new verification code | no solver time was spent on the failed builds |
+
