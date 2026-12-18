@@ -109,6 +109,6 @@ G-2 and AC-76; IO-K; full-range W 56 converter correctness; product-level overfl
 |---|---|---|
 | `8b49eb8` | 304 passed | four files excluded. Preserved |
 | `c2f02d0` (preregistration; working tree before the commit) | 308 passed (304 + 4 of `test_pe2_s3f_plan.py`) | the same four excluded |
-| the commit that adds this document | recorded by the following commit, which changes this row only | the same four excluded; `test_cprov.py` NOT run |
+| `9ae9549` (the commit that adds this document; clean tree) | **311 passed, 0 failed** (304 + 4 of `test_pe2_s3f_plan.py` + 3 of the new record test). Recorded here by the following commit, which changes this row only; the suite was run again on that commit before pushing | the same four excluded; `test_cprov.py` NOT run; **the excluded tests are not re-established** |
 
 No frozen historical test and no earlier record test was modified in this round.
