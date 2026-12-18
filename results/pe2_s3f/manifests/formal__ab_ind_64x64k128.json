@@ -1,0 +1,59 @@
+{
+ "command": "python3 tools/pe2_s3f.py run D",
+ "config": {
+  "allocation": "D",
+  "cuts": [
+   "conflict",
+   "chk_ok"
+  ],
+  "defines": [
+   "S3F_AB",
+   "PD_RST_FREE"
+  ],
+  "depth": 2,
+  "essential": true,
+  "limit": 200,
+  "mode": "induction",
+  "model": "ab",
+  "model_sha256": "6b43ad933b38ef292a1606940143a6276019785e33fd692e468b109f83f6ca42",
+  "needs": [
+   "ab_base_64x64k128"
+  ]
+ },
+ "key": "3f3d4d598df05f5b",
+ "name": "formal__ab_ind_64x64k128",
+ "repository": {
+  "dirty": [],
+  "revision": "379f15a4f5f8b78debfa0c43a6134e46a8be1504"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "formal/pe2_pd/cell_ctl.vh": "54c31a9b4ef5169adb308da84a979610965143532be271ae9f4624a410448aa8",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d",
+  "formal/pe2_s3/engr_props.vh": "6bda38f5d72f25c552eb11829d5b232b27336709b956857650cd9227cc7fd926",
+  "formal/pe2_s3/fc_top_r.sv": "97b3ea279de7ed9d5cccd0d93f5f1f035f372e73b9168f021d33c3afebc37bfc",
+  "formal/pe2_s3c/life_list.vh": "68dd01856209163aa2dfbd6f87bdb43c34f1bf38963b1fb60b18b6c98b9e608f",
+  "formal/pe2_s3f/engr_props_f.vh": "acb067f96d41d097f98a46a0a7da1b62545b7c43df2c6be6d6247507592a9ad3",
+  "pe2/stage3/rtl/mx_stream_r.v": "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c",
+  "spec/pe1_5/candidate_configuration.yaml": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+  "tools/cprov.py": "48fdb779a02ef5d4fa15a9633aa2cd4bbfc7af03d9b8907dc6aa1daff62345b5",
+  "tools/cprov_parameter_map_s3.yaml": "0f1ef313fb7f08e08169e8686816fa277bc9f53305d2f5d237af26d1f9db3dd7",
+  "tools/pe2_exec.py": "16a3644f462fd48301aebfe25a44bb9dd91bde0251a939c3a1fa34c62926a52c",
+  "tools/pe2_s3_formal.py": "75bafbfb56e6a43eb0e05a2d72d31d7f5d4383f72a5dcd7ef8582dad6702f6e4",
+  "tools/pe2_s3c.py": "72abefa68c0fc3ffc147b3bac658039c7a5e84079eea8b982629f3b8e53aa993",
+  "tools/pe2_s3f.py": "4d243369676d74d1f7bff02d1846dd584d4fa64ce159f1e6ee3f00001607fe58",
+  "tools/vinfra.py": "9adfd6868850e25edde0fe24f6fec6fd821be938c697b3e9907ffdbe5ba663e2"
+ },
+ "stage": "pe2_s3f",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}
