@@ -344,3 +344,23 @@ Recorded at the owner's instruction: at commit `eec92aa` the committed tree pass
 | **IO-K** | OPEN (unchanged); assumed, not discharged, in every check of the campaign | docs/212 section 5 |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 17 | unchanged; deadlines unchanged | - |
+
+## 19. Update at the provenance acceptance and final Stage 3 readiness decisions (owner's decisions of docs/220). Nothing is waived or re-timed by this section
+
+Recorded at the owner's instruction: at commit `85e63ed` the committed tree passed 300 unit tests with the stated exclusions.
+
+| id | status | evidence or document |
+|---|---|---|
+| **configuration provenance** CP-1 to CP-8 | **COMPLETE (owner).** All ten passes preserved, four historical failures among them. Mandatory for future candidate-labelled verification. No further provenance elaboration | docs/221 section 1 |
+| **AE-4** compositional equivalence W 48 / W 56 | **CONFIRMED BY THE OWNER: CONDITIONAL COMPOSITIONAL EQUIVALENCE ESTABLISHED AT 4x4, 16x16 AND 64x64 UNDER THE RESOLVED CANDIDATE ISOLATED-ENGINE PARAMETERS, STATED ASSUMPTIONS AND VALIDATED DOMAINS.** Preserved: TW 10, CARB 1, NBW 2; IO-K assumed; sign-extended W 48 converter domain; one toolchain; no independent review; no candidate isolated-engine simulation evidence. Not generalized to full-range W 56 converter correctness or persistent multi-K accumulation. Unused budgets expired; no further formal campaign authorized | docs/214; docs/221 section 1 |
+| **S1-F**; Stage 2 | Stage 1 formal obligation CLOSED within its original scope (unchanged). Stage 2 feasibility research COMPLETE, conditionally accepted, not an unconditional PASS | - |
+| RW, CW, KW | clarification CC-1: literal defaults 4, 4, 5; derived by max(1, ceil(log2 x)) + 1; resolved 7, 7, 8 at the candidate size. The candidate file is unchanged; the map's use of the derivation for these three is declared; its annotation in the map is a first task of a future Stage 3 release | docs/221 section 2 |
+| campaign records | unexplained elaboration anomaly (not rerun, not investigated); corrected cover interpretation; essential checks before supporting checks in future plans | docs/221 section 3 |
+| admission | direction SELECTED: protected manager-issued authorization evidence with local validation; no synchronous QUERY per command; the acceptance / RELEASE race closed by protected lifetime on the manager's side; form of protection OPEN | docs/222 section 1 |
+| safe RELEASE | direction SELECTED: manager-side interlock behaviour (SR-1 safe release, SR-2 safe identity reuse, separate); Q1 if equivalent; Q3 fallback. **OPEN: no manager exists** | docs/222 section 2 |
+| **IO-G**; aliasing paths AL-1 to AL-11; generation-wraparound safety | **OPEN; NOT ESTABLISHED; every path open** (unchanged) | docs/206 |
+| Reference–Operand Binding | four identities kept apart (tensor, content version, operand view, physical authorization); tensor and version semantics are the architecture owner's; consumer checks the PE owner's. Upstream OPEN | docs/222 section 3 |
+| Stage 3 | **NOT STARTED; NOT AUTHORIZED.** Dual baseline, 14 reconciled workloads, reference configuration revision 2 with atomic refusal, ceilings 235 runs / 9,900 solver-seconds / 6 synthesis runs accepted in principle, nothing released. Unresolved for release: U-N1 to U-N6, U-C1 to U-C7, U-S1 to U-S4 (P-1, P-2, P-5 NOT MET) | docs/223 section 3 |
+| **IO-K**; AE-1 | OPEN (unchanged) | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 18 | unchanged; deadlines unchanged | - |
