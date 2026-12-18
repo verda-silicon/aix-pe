@@ -152,3 +152,66 @@ Interface properties and a job-length bound of `mx_stream` in isolation under it
 **Results so far (preserved; `results/pe2_fr/ledger.jsonl`).** All 179 preregistered solver checks, the 12 preregistered structural checks and `envneg_4x4k4` have been executed: 188 ESTABLISHED, 4 canaries found (the negative control of ENV included: reported different in both variants, by the B write ports and the grant register `dut.rr`), nothing not established, no timeout; 1,053.8 solver-seconds.
 
 **What is added, and why.** Writing the reconciliation of section 2.3 showed a gap in what it cites: section 2.3 names `abs3_4x4k4` for the refinement at the original configuration, but `abs3_*` (docs/163) compares the abstraction with the INSTRUMENTED abstraction; the comparison of the CONCRETE engine (real cell and converter) with the abstraction, `ref_*`, exists only at the CANDIDATE parameters (docs/171). At the default parameters the step from the abstraction to the concrete engine rests on CELLCTL and on the construction of the stubs, not on a machine-checked control comparison. One structural check is added: `refd_4x4k4`: the recipe of the recorded `ref_*` checks, unchanged (`tools/pe2_fc.py`: its elaboration helper and `formal/pe2_fc/ctl_top_c.sv`; signature tool `tools/pe2_fc_struct.py`), at 4 x 4, KMAX 4 with the DEFAULT engine parameters of the original harness (NC 2, NCB 1, CARB 0, NBW 1, TW 4). Criteria as for `ref_*`: control closure of the concrete engine identical to the abstraction's, and identical at W = 48 and W = 56; more than 20 state elements; all thirteen outputs; no unnamed free value; no reported problem. No solver, cost 0, run once. Whatever its outcome, it is reported; if it is not established, the closure proposal for the original configuration says that the refinement there rests on CELLCTL and construction only.
+
+## 8. RESULTS (added after execution; everything above is unchanged)
+
+**Budget: 1,053.8 of 3,600 solver-seconds used; longest check 19.0 s; no timeout. 193 checks recorded (179 solver, 14 structural): 189 ESTABLISHED, 4 canaries found (three solver, one structural negative control), none not established, no error, no audit failure, none incomplete.** Ledger `results/pe2_fr/ledger.jsonl`. No simulation, no synthesis, no RTL change. Two amendments, each recorded and committed before the check it adds: FR-A1 (negative control of ENV), FR-A2 (control refinement at the default parameters). The depth-20 bounded check, the monolithic job-length induction and the whole-engine miters were not run.
+
+### 8.1 Stage 1 assertion correspondence
+
+| check | `d4x4k4` (original harness's configuration, DEFAULT parameters) | `c4x4k4` | `c8x8k128` | `c16x16k128` | `c64x64k128` (candidate) |
+|---|---|---|---|---|---|
+| ENV: same engine inputs, assumptions, control outputs and state in the original harness and in the top the restated set was proved under; both reset variants | ESTABLISHED (76 state elements) | ESTABLISHED (76) | ESTABLISHED (112) | ESTABLISHED (184) | ESTABLISHED (616) |
+| SAMP: sixteen pairs, same kind, same trigger | ESTABLISHED | ESTABLISHED | ESTABLISHED | ESTABLISHED | ESTABLISHED |
+| CORR-EQ base (8 cycles) / induction (k = 2), engine outputs cut free | ESTABLISHED / ESTABLISHED (0.8 / 0.2 s) | both (0.9 / 0.2) | both (0.9 / 0.2) | both (1.3 / 0.2) | both (0.7 / 0.2) |
+| CORR-FWD base / induction, first-cycle reset | ESTABLISHED / ESTABLISHED (3.2 / 0.6 s) | both (2.8 / 0.6) | both (0.3 / 0.5) | both (0.2 / 0.6) | both (0.6 / 1.4) |
+| CORR-FWD base / induction, free reset | ESTABLISHED / ESTABLISHED (4.5 / 0.5 s) | both (5.5 / 0.6) | both (0.6 / 0.7) | both (0.2 / 0.6) | both (0.6 / 1.7) |
+
+Non-vacuity. `eq_cover_d4x4k4`, `eq_cover_c4x4k4`: all 24 covers reached (every one of the sixteen properties enabled and violated in harness and copy at once, by step 2 to 4; each queue-reading property through a written entry, holding and violated, at step 3). `eq_canary_d4x4k4`: found. `fwd_cover_d4x4k4`: the harness's five covers reached with the 36 restated properties assumed, at the same steps as in Stage 1 (5, 6, 6, 6, 7); `fwd_rst_cover_d4x4k4`: all six, the reset hitting a busy engine at step 2. `fwd_canary_d4x4k4`: the harness's own canary found. `envneg_4x4k4` (FR-A1): the deliberately wrong pairing is reported different in both variants (the five B write ports and the grant register `dut.rr`). `refd_4x4k4` (FR-A2): ESTABLISHED: at the default parameters the concrete engine's control closure equals the abstraction's, and is the same at W = 48 and W = 56 (74 state elements, thirteen outputs).
+
+What this establishes, item by item of docs/175 item 2:
+
+| item | result |
+|---|---|
+| the four remaining assertion conditions (`g_tag0/1`, `g_last0/1`) | equal in harness and copy whenever the queue entry read has been written or the read does not matter (`e_a_*`, CORR-EQ, any engine behaviour); and the entry read HAS been written whenever the restated set holds (`i_occ`, CORR-FWD). The harness's four hold in every reachable state |
+| all assertion guards | each of the sixteen enables is EQUAL in harness and copy in every cycle after the first (`e_en_*`): neither stronger nor weaker, under the harness's own reset assumption |
+| reset and initialization | ghost registers equal from the first reset on and through any later reset; `live` equals `pd_live`; `g_reset`'s two formulations of "first cycle out of reset" are the same enable; the queues, which have no reset and different arbitrary initial contents, agree on every entry ever written, in every cycle |
+| temporal sampling | all 32 cells are assertion checks triggered by the rising edge of the same clock input (SAMP); the `$past` terms are covered by the k = 2 induction |
+| original against restated assumptions | the three assumption cells have identical condition, enable, trigger and kind; the engine instance has identical inputs, control outputs and state (ENV), in both reset variants; negative control passed |
+| non-vacuity, no unintended strengthening | covers and canaries above; enables equal (no strengthening, no weakening); the harness's own covers are reachable under the assumed restated set |
+
+**Correspondence: ESTABLISHED at all five configurations by the criteria of section 6.** Stated exactly: in the model of the original harness with the control abstraction in place of cell and converter, under the harness's assumptions (job shapes at acceptance, IO-K among them; registered `out_ready`; write ports tied off), the ORIGINAL sixteen assertions hold in every reachable state, with first-cycle reset and with reset free afterwards, at 4 x 4 / KMAX 4 with the default parameters and at 4 x 4, 8 x 8, 16 x 16 and 64 x 64 / KMAX 128 with the candidate parameters. The step it composes: restated set established on model T (`s1inv_*`; `s1c_*`), T's engine and environment are the harness's (ENV), the original sixteen follow from the restated set in the combined model (CORR-FWD). The composition of these three is an argument of three machine-checked parts, not one solver run.
+
+### 8.2 Reconciliation with the original Stage 1 acceptance requirements (docs/132 section 4) and PROPOSAL
+
+| original requirement (4 x 4, KMAX 4, default parameters, real cell and converter) | original record (unchanged) | covered now by |
+|---|---|---|
+| `f1_bmc`: no assertion fails in 20 cycles from reset | TIMEOUT (3,600 s); `cf1_bmc_d12` ESTABLISHED to 12 | the sixteen hold at EVERY depth: `s1inv_base_a1`, `s1inv_ind_a1` (docs/163) + `env_d4x4k4`, `samp_d4x4k4`, `eq_*_d4x4k4`, `fwd_base_d4x4k4`, `fwd_ind_d4x4k4` (here) + refinement (below). Not by a 20-cycle bounded run: none was made (docs/170 item 1) |
+| `f4_reset_bmc`: none fails in 16 cycles with free reset | TIMEOUT; `cf2_reset_bmc_d10` ESTABLISHED to 10; `s1abs_rst_bmc_d16` ESTABLISHED on the abstraction (docs/163) | `s1inv_ind_rst_a1` + `fwd_base_rst_d4x4k4`, `fwd_ind_rst_d4x4k4` + the same |
+| `f2_cover`, `f5_reset_cover`: every cover reached | ESTABLISHED (Stage 1, concrete engine) | already met; reached again with the restated set assumed |
+| `f3_canary` | CANARY FOUND (Stage 1) | already met; found again |
+| `f6_induction` (reported either way; "what a later proof must add") | TIMEOUT | the k = 2 induction with twenty added invariants over the engine's state (docs/163), transferred to the original assertions here |
+| HF-1 "f1 and f4 hold to their depths", HF-2 | HF-1 not met by the original checks; HF-2 met | HF-1's statement is implied for every depth by the above; the original records remain TIMEOUT |
+| the model: REAL `mx_cell` and `win2f32` | - | the proofs are on the control abstraction. To the concrete engine: `refd_4x4k4` (FR-A2: control closure of the concrete engine = the abstraction's, default parameters), `cellctl_*` (docs/163: the abstraction's valid / first registers are the cell's), `inst3_4x4k4` and ENV (the instrumentation does not interfere). The sixteen assertions read only control and status outputs and the harness's own ghost |
+
+**PROPOSAL (the owner decides): close the original Stage 1 formal obligation (S1-F), with the wording: "the sixteen Stage 1 interface assertions hold in all reachable states of `mx_stream` in isolation at 4 x 4, KMAX 4, default parameters, and at the candidate parameters at 4 x 4, 8 x 8, 16 x 16 and 64 x 64 / KMAX 128, under the Stage 1 environment assumptions; established compositionally (induction on a control abstraction, structural refinement, assertion correspondence), not by the preregistered bounded checks, whose TIMEOUT records stand".** What the closure would NOT say: nothing about numerics; nothing beyond the isolated engine (no feeder, L1, command stage); the legal-shape assumption is IO-K and stays open; at the candidate parameters the refinement is `ref_*` (docs/171). What an independent reader should check before accepting: the composition steps written in 8.1 and 2.1 are arguments joining machine-checked parts; the observer and the tool that inserts it are new code of this activity (unit-tested text editing; canaries and covers on the result).
+
+### 8.3 The 64 x 64 job-length invariant (candidate parameters, free reset)
+
+| check | 4 x 4, KMAX 4 (method validation) | **64 x 64, KMAX 128** |
+|---|---|---|
+| `jd_part`: the groups partition the full model's assertions as expected; no property reads two rows | ESTABLISHED: 60 = 12 + 4 x 12 | **ESTABLISHED: 12,420 = 132 + 64 x 192** |
+| G0 base / induction | ESTABLISHED / ESTABLISHED (0.4 / 0.1 s) | **ESTABLISHED / ESTABLISHED (0.6 / 2.8 s)** |
+| rows, base (each) | 4 of 4 ESTABLISHED (0.2 to 0.3 s) | **64 of 64 ESTABLISHED (0.9 to 1.0 s each; 63.3 s)** |
+| rows, induction k = 2 (each) | 4 of 4 ESTABLISHED (0.1 s) | **64 of 64 ESTABLISHED (11.4 to 19.0 s each; 948.8 s)** |
+| covers, canary (G0 assumed) | both covers reached; canary found | not run at this size (as preregistered) |
+
+**The job-length invariant is ESTABLISHED at 64 x 64, KMAX 128, at the candidate parameters (NC 2, NCB 1, CARB 1, NBW 2, TW 8), by induction (AM-1) with the reset free after the first cycle (which includes the first-cycle-only reset), on the control abstraction, under the environment assumptions (IO-K: assumed, OPEN).** All 12,420 assertions of the accepted property set are covered, each in exactly one group; no premise is missing; nothing was assumed at an abstraction boundary: G0 is proved on the same model and is the only thing the row models assume. The relations of docs/175 item 4: global term generation and row distribution, with stalls, launches, mode flush and reset, are G0; column distribution and each cell's term acceptance are the 64 row groups on the full model's own wiring. To the concrete engine at W = 48 and W = 56: `ref_64x64k128`, `idnc_64x64k128`, `cellctl_*` (docs/171, docs/163), as for the reduced sizes.
+
+The monolithic record `jlc_ind_64x64k128` remains TIMEOUT. This is a different proof of the same statement, with a stronger reset environment.
+
+### 8.4 What this does to the composed W = 48 / W = 56 argument (docs/171 7.6), without changing any disposition
+
+Premise P2 (each cell accepts at most KMAX terms per job) now has machine-checked evidence at 64 x 64 at the candidate parameters, conditional on IO-K. With P1, P3, P4, P5 of docs/171 every premise of the composition is machine-checked at 64 x 64 as it is at 4 x 4 and 16 x 16. **Recorded disposition (owner, docs/175 item 3): CONDITIONAL COMPOSITIONAL EQUIVALENCE ESTABLISHED AT 4x4 AND 16x16 UNDER STATED ASSUMPTIONS; whole-engine equivalence at 64x64 remains NOT ESTABLISHED.** Whether the 64 x 64 premise list now supports extending the conditional disposition to 64 x 64 is the owner's decision; it is not claimed here. Restrictions that stay: IO-K open; the cell proofs' arithmetic scope; the converter proof is differential on the 48-bit domain (not the full W = 56 converter domain); nothing concerns Architecture B's persistent product accumulation, other configurations, or W = 64.
+
+2,546.2 solver-seconds of this budget are unused and are not carried anywhere.
