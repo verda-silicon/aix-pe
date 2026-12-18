@@ -28,7 +28,7 @@ def test_runner_goes_through_the_policy_and_every_name_is_defined():
     for mod, attrs in (("pe2_s3c", ("CUT1", "CUT2", "FC", "pre_tools")), ("pe2_cc", ("js10", "brief", "CTRL")), ("pe2_fc_struct", ("closure", "same", "Net", "bit_uniform")), ("pe2_s3_formal", ("b_props", "records", "params", "PROV", "SIZES", "ENGR", "STUBS", "SNAPR", "F3", "BUILD")),
                        ("pe2_s3", ("legacy_run", "s1_suite", "CMP", "ENGR", "MON", "BUILD", "RES", "STAGE")), ("pe2_s3_directed", ("run",)), ("vinfra", ("smtbmc", "manifest", "elaborate", "audit", "snapshot", "Ledger"))):
         m = __import__(mod); assert all(hasattr(m, a) for a in attrs), mod
-    assert "pe2_s3f" not in X.CLOSED and "pe2_s3" in X.CLOSED
+    assert {"pe2_s3", "pe2_s3c", "pe2_s3f"} <= set(X.CLOSED)                                                    # closed since docs/243: its unused budgets have expired
 
 
 def test_expected_property_counts_follow_from_the_property_text():

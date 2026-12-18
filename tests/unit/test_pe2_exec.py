@@ -23,7 +23,7 @@ def mock(tmp, name, code, timeout=20):
 
 
 OK, BAD, CRASH, GARBAGE = "print('Status: passed')", "print('Status: failed')", "import sys; sys.exit(3)", "print('segmentation fault')"
-def job(tmp, name, code, alloc="A", limit=10, **kw): return dict(name=name, allocation=alloc, limit=limit, kind="formal", execute=mock(tmp, name, code, kw.pop("timeout", 20)), **kw)
+def job(tmp, name, code, alloc="A", limit=10, **kw): kw.setdefault("needs", []); return dict(name=name, allocation=alloc, limit=limit, kind="formal", execute=mock(tmp, name, code, kw.pop("timeout", 20)), **kw)
 def batch(tmp, stage="mock"): return X.Batch(stage, os.path.join(tmp, "ledger.jsonl"), ALLOC)
 def started(tmp): return sorted(f[:-8] for f in os.listdir(tmp) if f.endswith(".started"))
 def quiet(*a): pass
@@ -52,31 +52,32 @@ def test_garbage_output_and_runner_exceptions_are_infrastructure_never_a_verdict
     assert b.run([job(t, "g", GARBAGE), job(t, "after", OK)], log=quiet) == dict(g=X.INFRA, after=X.NOT_RUN)
     b2 = X.Batch("mock", os.path.join(t, "l2.jsonl"), ALLOC)
     def boom(ctx): raise KeyError("config_label")
-    assert b2.run([dict(name="x", allocation="A", limit=1, execute=boom), job(t, "y", OK)], log=quiet) == dict(x=X.INFRA, y=X.NOT_RUN)
+    assert b2.run([dict(name="x", allocation="A", limit=1, needs=[], execute=boom), job(t, "y", OK)], log=quiet) == dict(x=X.INFRA, y=X.NOT_RUN)
     assert "KeyError" in b2.results()["x"]["data"]["error"] and "y" not in started(t)
 
 
-def test_a_dut_failure_stops_its_allocation_and_its_dependents_only(tmp_path):
+def test_a_dut_failure_stops_its_dependents_only_also_inside_its_allocation(tmp_path):
     t = str(tmp_path); b = batch(t)
     out = b.run([job(t, "base", BAD), job(t, "step", OK, needs=["base"]), job(t, "same_alloc", OK), job(t, "other", OK, alloc="B"), job(t, "dep_other", OK, alloc="B", needs=["step"])], log=quiet)
-    assert out == dict(base=X.DUT, step=X.NOT_RUN, same_alloc=X.NOT_RUN, other=X.PASS, dep_other=X.NOT_RUN) and started(t) == ["base", "other"]
-    r = {e["name"]: e["reason"] for e in b.lines() if e["event"] == "not_run"}
-    assert "prerequisite not established: base" in r["step"] and "allocation A stopped at base" in r["same_alloc"] and "prerequisite not established: step" in r["dep_other"]
+    assert out == dict(base=X.DUT, step=X.NOT_RUN, same_alloc=X.PASS, other=X.PASS, dep_other=X.NOT_RUN) and started(t) == ["base", "other", "same_alloc"]      # policy 2: the independent job of the SAME allocation runs
+    r = {e["name"]: e for e in b.lines() if e["event"] == "not_run"}
+    assert "prerequisite not established: base (DUT_FAILURE)" in r["step"]["reason"] and "prerequisite not established: step (NOT_RUN)" in r["dep_other"]["reason"] and {v["reason_class"] for v in r.values()} == {"PREREQUISITE"}
+    fin = [e for e in b.lines() if e["event"] == "attempt_final"]; assert len(fin) == 1 and fin[0]["dependents_not_run"] == ["dep_other", "step"] and not [e for e in b.lines() if e["event"] in ("allocation_stopped", "batch_stopped")]
     assert b.results()["base"]["class"] == X.DUT != X.INFRA                                                   # a verdict against the design is never recorded as infrastructure
 
 
 def test_expected_negative_controls_are_their_own_class(tmp_path):
     t = str(tmp_path); b = batch(t)
     out = b.run([job(t, "canary", BAD, expect="NEGATIVE"), job(t, "next", OK), job(t, "blind", OK, expect="NEGATIVE"), job(t, "never", OK)], log=quiet)
-    assert out == dict(canary=X.NEG, next=X.PASS, blind=X.VAC, never=X.NOT_RUN)                                # a control that is not found proves the harness blind: the batch stops
-    assert X.classify("FAIL") == X.DUT and X.classify("FAIL", "NEGATIVE") == X.NEG and X.classify("PASS", "NEGATIVE") == X.VAC and X.classify("VACUOUS") == X.VAC
+    assert out == dict(canary=X.NEG, next=X.PASS, blind=X.NEGF, never=X.NOT_RUN)                               # a control that is not found proves the harness blind: the batch stops
+    assert X.classify("FAIL") == X.DUT and X.classify("FAIL", "NEGATIVE") == X.NEG and X.classify("PASS", "NEGATIVE") == X.NEGF and X.classify("VACUOUS") == X.VAC and X.classify("VACUOUS", "NEGATIVE") == X.VAC
     assert X.classify("TIMEOUT", "NEGATIVE") == X.TMO and X.classify("ERROR") == X.INFRA and X.classify("AUDIT FAILED") == X.INFRA and X.classify("REFUSED: CONFIGURATION") == X.INFRA
 
 
 def test_a_timeout_is_final_ends_only_its_own_process_and_is_never_started_again(tmp_path):
     t = str(tmp_path); b = batch(t)
     out = b.run([job(t, "slow", "import time; time.sleep(30)", limit=1, timeout=1), job(t, "same", OK), job(t, "other", OK, alloc="B")], log=quiet)
-    assert out == dict(slow=X.TMO, same=X.NOT_RUN, other=X.PASS) and b.used("A") == 1
+    assert out == dict(slow=X.TMO, same=X.PASS, other=X.PASS) and b.used("A") == 2.5                           # policy 2: a timeout does not stop the independent job of its allocation
     again = b.run([job(t, "slow", OK)], log=quiet)                                                             # no retry: the name is refused at preflight and nothing is started
     assert again == dict(slow=X.NOT_RUN) and b.lines()[-2]["event"] == "preflight" and "never started again" in b.lines()[-2]["findings"][0]
     assert [e["name"] for e in b.lines() if e["event"] == "attempt"].count("slow") == 1 and not hasattr(X.Batch, "retry") and not hasattr(X, "retry")
@@ -107,11 +108,11 @@ def test_complete_attempt_accounting(tmp_path):
     t = str(tmp_path); b = batch(t)
     b.run([job(t, "p", OK), job(t, "c", BAD, expect="NEGATIVE"), job(t, "f", BAD), job(t, "n", OK), job(t, "q", OK, alloc="B"), job(t, "i", CRASH, alloc="B"), job(t, "z", OK, alloc="B")], log=quiet)
     acc = b.accounting(); L = b.lines()
-    assert acc["A"]["attempts"] == 3 and acc["A"]["by_class"] == {X.PASS: 1, X.NEG: 1, X.DUT: 1} and acc["A"]["not_run"] == ["n"] and acc["A"]["used"] == 4.5
+    assert acc["A"]["attempts"] == 4 and acc["A"]["by_class"] == {X.PASS: 2, X.NEG: 1, X.DUT: 1} and acc["A"]["not_run"] == [] and acc["A"]["used"] == 6.0
     assert acc["B"]["attempts"] == 2 and acc["B"]["by_class"] == {X.PASS: 1, X.INFRA: 1} and acc["B"]["not_run"] == ["z"]
     att = [e["name"] for e in L if e["event"] == "attempt"]; res = [e["name"] for e in L if e["event"] == "result"]; nr = [e["name"] for e in L if e["event"] == "not_run"]
     assert att == res == started(t) or sorted(att) == sorted(res) == started(t)
-    assert sorted(att + nr) == sorted("pcfnqiz") and not set(att) & set(nr)                                    # every job is exactly one of: attempted (with a result), not run (with a reason)
+    assert sorted(att + nr) == sorted("pcfnqiz") and nr == ["z"] and not set(att) & set(nr)                                    # every job is exactly one of: attempted (with a result), not run (with a reason)
     for e in L:
         if e["event"] == "attempt": assert L[e["n"] + 1]["event"] == "result" and L[e["n"] + 1]["name"] == e["name"]                                       # the attempt line precedes its result
     assert [e["n"] for e in L] == list(range(len(L)))
@@ -125,13 +126,15 @@ def test_the_closed_stage_3_runners_start_nothing(monkeypatch):
                  lambda: pe2_s3_formal.run(["f4_ind_4x4k4"], retry=True), lambda: pe2_s3_synth.run(["y_mx_stream_w48"])):
         with pytest.raises(X.Closed, match="CLOSED"): call()
     with pytest.raises(X.Closed): X.Batch("pe2_s3", "/nonexistent/ledger.jsonl", ALLOC)
-    assert X.CLOSED.keys() == {"pe2_s3"}
+    assert X.CLOSED.keys() == {"pe2_s3", "pe2_s3c", "pe2_s3f"}
+    for st in ("pe2_s3c", "pe2_s3f"):
+        with pytest.raises(X.Closed): X.Batch(st, "/nonexistent/ledger.jsonl", ALLOC)
 
 
 def test_every_module_level_name_the_runners_use_is_defined():
     """static preflight of the runners themselves: a name used and never defined (the S3-A6 edit left three definitions inside a comment, docs/232) is found without running anything"""
     import ast, builtins, importlib
-    for mod in ("pe2_s3", "pe2_s3_formal", "pe2_s3_synth", "pe2_s3_directed", "pe2_s3c", "pe2_exec"):
+    for mod in ("pe2_s3", "pe2_s3_formal", "pe2_s3_synth", "pe2_s3_directed", "pe2_s3c", "pe2_s3f", "pe2_exec"):
         m = importlib.import_module(mod); tree = ast.parse(open(m.__file__).read()); W = list(ast.walk(tree))
         used = {n.id for n in W if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
         bound = {n.id for n in W if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)} | {n.name for n in W if isinstance(n, (ast.FunctionDef, ast.ClassDef))} | {n.name for n in W if isinstance(n, ast.ExceptHandler) and n.name}
@@ -165,3 +168,46 @@ def test_expected_property_counts_follow_from_the_property_text():
     s1 = rd("formal/pe2_s3/engr_s1_inst.vh"); body = s1[s1.index("always @(posedge clk) if (rst_n) begin\n    g_onehot"):]
     assert len(re.findall(r"^\s+g_\w+:\s+assert", body, re.M)) == 16 and len(re.findall(r"^\s+assert \(", body, re.M)) == 10 and "v_sq: assert (sq == 4'b0000);" in rd("formal/pe2_s3c/engr_s1c_inst.vh")
     assert C.MODELS["s1_4"][4] == dict(asserts=16 + 2 * 10 + 1, assumes=4, covers=3) and C.MODELS["s1_4_canary"][4]["asserts"] == 38 and C.MODELS["s1_64"][3] == ["conflict", "chk_ok"]
+
+
+# ---------------------------------------------------------------- policy 2 (docs/243 section 3; docs/244): dependency-aware stopping
+def test_the_case_of_2026_12_18_a_timeout_no_longer_costs_the_independent_obligation(tmp_path):
+    """allocation B of docs/239 as it was: two independent obligations in ONE allocation; the first one's step times out"""
+    t = str(tmp_path); b = X.Batch("mock", os.path.join(t, "ledger.jsonl"), {"B": dict(total=1200, per_job=300)})
+    jobs = [job(t, "fl_base", OK, "B", 60), job(t, "fl_ind", "import time; time.sleep(30)", "B", 1, timeout=1, needs=["fl_base"]), job(t, "ss_base", OK, "B", 60), job(t, "ss_ind", OK, "B", 240, needs=["ss_base"]),
+            job(t, "ss_cover", OK, "B", 100), job(t, "ss_canary", BAD, "B", 100, expect="NEGATIVE"), job(t, "fl_after", OK, "B", 100, needs=["fl_ind"]), job(t, "fl_after2", OK, "B", 100, needs=["fl_after"])]
+    out = b.run(jobs, log=quiet)
+    assert out == dict(fl_base=X.PASS, fl_ind=X.TMO, ss_base=X.PASS, ss_ind=X.PASS, ss_cover=X.PASS, ss_canary=X.NEG, fl_after=X.NOT_RUN, fl_after2=X.NOT_RUN)
+    assert started(t) == ["fl_base", "fl_ind", "ss_base", "ss_canary", "ss_cover", "ss_ind"]                    # no process for what depends on the timed-out step, directly or transitively
+    fin = [e for e in b.lines() if e["event"] == "attempt_final"][0]; assert fin["class"] == X.TMO and fin["dependents_not_run"] == ["fl_after", "fl_after2"]
+    assert b.run([job(t, "fl_ind", OK, "B", 1)], log=quiet) == dict(fl_ind=X.NOT_RUN)                           # and still no retry
+
+
+def test_infrastructure_failure_and_failed_negative_control_still_stop_everything(tmp_path):
+    for bad, cls, kw in ((CRASH, X.INFRA, {}), (GARBAGE, X.INFRA, {}), (OK, X.NEGF, dict(expect="NEGATIVE"))):
+        d = os.path.join(str(tmp_path), cls + str(len(os.listdir(str(tmp_path))))); os.makedirs(d); b = batch(d)
+        out = b.run([job(d, "a", OK), job(d, "x", bad, **kw), job(d, "independent", OK), job(d, "other_alloc", OK, alloc="B")], log=quiet)
+        assert out == dict(a=X.PASS, x=cls, independent=X.NOT_RUN, other_alloc=X.NOT_RUN) and started(d) == ["a", "x"]
+        assert {e["reason_class"] for e in b.lines() if e["event"] == "not_run"} == {"BATCH_STOPPED"}
+
+
+def test_a_shared_prerequisite_that_fails_stops_every_job_that_shares_it(tmp_path):
+    t = str(tmp_path); b = batch(t)
+    out = b.run([job(t, "model_base", BAD), job(t, "u1", OK, needs=["model_base"]), job(t, "u2", OK, needs=["model_base"]), job(t, "u3", OK, needs=["u1", "u2"]), job(t, "free", OK)], log=quiet)
+    assert out == dict(model_base=X.DUT, u1=X.NOT_RUN, u2=X.NOT_RUN, u3=X.NOT_RUN, free=X.PASS) and started(t) == ["free", "model_base"]
+
+
+def test_budget_exhaustion_is_its_own_reason_and_does_not_stop_a_job_that_fits(tmp_path):
+    t = str(tmp_path); b = batch(t)                                                                             # allocation B: 50 in total
+    out = b.run([job(t, "b1", OK, "B", 40), job(t, "big", OK, "B", 49), job(t, "after_big", OK, "B", 5, needs=["big"]), job(t, "small", OK, "B", 5), job(t, "a", OK, "A", 100)], log=quiet)
+    assert out == dict(b1=X.PASS, big=X.NOT_RUN, after_big=X.NOT_RUN, small=X.PASS, a=X.PASS) and "big" not in started(t)
+    r = {e["name"]: e["reason_class"] for e in b.lines() if e["event"] == "not_run"}; assert r == dict(big="BUDGET_EXHAUSTED", after_big="PREREQUISITE") and b.used("B") == 3.0 and b.used("A") == 1.5
+
+
+def test_dependencies_must_be_explicit_and_the_six_outcomes_are_distinct(tmp_path):
+    t = str(tmp_path); b = batch(t); j = job(t, "nodeps", OK); del j["needs"]
+    assert b.run([j, job(t, "ok", OK)], log=quiet) == dict(nodeps=X.NOT_RUN, ok=X.NOT_RUN) and started(t) == [] and "no explicit `needs`" in b.lines()[0]["findings"][0]
+    assert {e["reason_class"] for e in b.lines() if e["event"] == "not_run"} == {"PREFLIGHT_REFUSED"}
+    six = [X.classify("TIMEOUT"), X.classify("ERROR"), X.classify("FAIL"), X.classify("PASS", "NEGATIVE"), X.classify("FAIL", "NEGATIVE")]
+    assert six == [X.TMO, X.INFRA, X.DUT, X.NEGF, X.NEG] and len(set(six + ["BUDGET_EXHAUSTED"])) == 6       # timeout; infrastructure; DUT or property; failed control; expected control; budget exhaustion
+    assert "dependency-aware" in X.POLICY and not hasattr(X.Batch, "retry") and "retry" not in [n for n in dir(X) if not n.startswith("_")]

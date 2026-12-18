@@ -10,12 +10,20 @@ what is started.
                    One finding: NOTHING is started; the findings are recorded.
     attempt        one line is written BEFORE a job is started. A started job is counted whatever happens to it, also when the process dies.
     classes        PASS | EXPECTED_NEGATIVE (a negative control that was found, as required) | DUT_FAILURE (the check ran to a verdict against the design: a property
-                   failed or a comparison differed; never relabelled as infrastructure) | VACUOUS (a negative control that was NOT found, or a cover that was not
-                   reached: the check proves nothing) | TIMEOUT | INFRA_FAILURE (build, audit, provenance refusal, tool error, crash: says nothing about the design)
+                   failed or a comparison differed; never relabelled as infrastructure) | NEGATIVE_CONTROL_FAILED (a negative control that was NOT found: the
+                   harness is blind) | VACUOUS (a cover that was not reached: the check proves nothing) | TIMEOUT | INFRA_FAILURE (build, audit, provenance refusal, tool error, crash: says nothing about the design)
                    | NOT_RUN (never started; with the reason).
-    fail-fast      INFRA_FAILURE or VACUOUS: the WHOLE BATCH stops at once; every later job is recorded NOT_RUN and no process is started for it.
-                   DUT_FAILURE or TIMEOUT: the job's ALLOCATION (its obligation) stops; so does every job that names the failed job as a prerequisite, directly or not.
-    prerequisite   a job is started only if every job it `needs` has class PASS or EXPECTED_NEGATIVE in this ledger.
+    stopping       POLICY 2, DEPENDENCY-AWARE (owner's decision docs/243 section 3; docs/244). It replaces policy 1 (docs/231), under which a DUT_FAILURE or TIMEOUT stopped the
+                   job's whole allocation: on 2026-12-18 one timeout thereby prevented four independent checks of the same allocation from running (docs/241).
+                     INFRA_FAILURE, NEGATIVE_CONTROL_FAILED, VACUOUS   the WHOLE BATCH stops at once (the infrastructure or the harness cannot be trusted): every later job
+                                                                       is recorded NOT_RUN and no process is started for it.
+                     TIMEOUT, DUT_FAILURE                              the attempt is final. Every job that needs its successful result, directly or through other jobs,
+                                                                       is NOT_RUN. INDEPENDENT jobs continue, in the same allocation too, within the allocation's budget.
+                     budget exhaustion                                 a job whose limit does not fit what is left of its allocation is NOT_RUN (BUDGET_EXHAUSTED), with its
+                                                                       dependents; a later independent job that fits still runs. Nothing is moved between allocations.
+    prerequisite   dependencies are EXPLICIT: every job carries `needs` (possibly empty); preflight refuses a batch with a job that does not. A job is started only if
+                   every job it needs has class PASS or EXPECTED_NEGATIVE in this ledger.
+    not-run lines  carry a reason class: PREFLIGHT_REFUSED | BATCH_STOPPED | PREREQUISITE | BUDGET_EXHAUSTED.
     budget         per allocation, separate and non-transferable: a job is started only if used + its limit <= the allocation's total. Used = cost of every result,
                    and the FULL limit of an attempt that has no result.
     no retry       this module has no retry entry. A name that has an attempt line is refused at preflight; a rerun is a NEW name in a plan a human committed.
@@ -25,9 +33,11 @@ The module starts no process itself and knows no tool: `prepare` and `execute` a
 mock processes only."""
 import json, os, time
 
-PASS, NEG, DUT, VAC, TMO, INFRA, NOT_RUN = "PASS", "EXPECTED_NEGATIVE", "DUT_FAILURE", "VACUOUS", "TIMEOUT", "INFRA_FAILURE", "NOT_RUN"
+PASS, NEG, DUT, VAC, TMO, INFRA, NOT_RUN, NEGF = "PASS", "EXPECTED_NEGATIVE", "DUT_FAILURE", "VACUOUS", "TIMEOUT", "INFRA_FAILURE", "NOT_RUN", "NEGATIVE_CONTROL_FAILED"
+POLICY = "pe2-exec-2: dependency-aware stopping (docs/244)"
 GOOD = (PASS, NEG)
-CLOSED = {"pe2_s3": "docs/230 section 2: the unused Stage 3 budgets of docs/226 section 8 have expired; nothing further is run under them. New work: a committed plan run through tools/pe2_exec.py"}
+CLOSED = {"pe2_s3": "docs/230 section 2: the unused Stage 3 budgets of docs/226 section 8 have expired; nothing further is run under them. New work: a committed plan run through tools/pe2_exec.py",
+          "pe2_s3c": "docs/237 section 1: the unused budgets of the targeted closure (docs/230) have expired", "pe2_s3f": "docs/243 section 1: the unused budgets of the final completion (docs/237) have expired"}
 
 
 class Closed(SystemExit):
@@ -53,7 +63,7 @@ def classify(status, expect="PASS"):
     if status not in ("PASS", "FAIL"):
         return INFRA
     if expect == "NEGATIVE":
-        return NEG if status == "FAIL" else VAC
+        return NEG if status == "FAIL" else NEGF
     return PASS if status == "PASS" else DUT
 
 
@@ -102,7 +112,9 @@ class Batch:
                 f.append(f"{n}: limit {j['limit']} outside the allocation's per-job maximum {a['per_job']}")
             if j.get("expect", "PASS") not in ("PASS", "NEGATIVE"):
                 f.append(f"{n}: expect must be PASS or NEGATIVE")
-            for d in j.get("needs", ()):
+            if not isinstance(j.get("needs"), (list, tuple)):
+                f.append(f"{n}: no explicit `needs` (dependencies must be stated, also when there are none)")
+            for d in j.get("needs") or ():
                 if d not in seen and self.results().get(d, {}).get("class") not in GOOD:
                     f.append(f"{n}: prerequisite {d} is neither earlier in the batch nor established in the ledger")
             seen.add(n)
@@ -120,22 +132,20 @@ class Batch:
         out = {}
         if self.preflight(jobs, checks):
             for j in jobs:
-                out[j["name"]] = NOT_RUN; self._w("not_run", name=j["name"], allocation=j.get("allocation"), reason="preflight refused the batch")
+                out[j["name"]] = NOT_RUN; self._w("not_run", name=j["name"], allocation=j.get("allocation"), reason="preflight refused the batch", reason_class="PREFLIGHT_REFUSED")
             log("PREFLIGHT REFUSED THE BATCH: nothing started"); return out
-        stop_batch = None; stop_alloc = {}; bad = {}
+        stop_batch = None
         for j in jobs:
-            n, a = j["name"], j["allocation"]; why = None
-            dep = [d for d in j.get("needs", ()) if (out.get(d) or self.results().get(d, {}).get("class")) not in GOOD]
+            n, a = j["name"], j["allocation"]; why = rc = None
+            dep = [d for d in j["needs"] if (out.get(d) or self.results().get(d, {}).get("class")) not in GOOD]
             if stop_batch:
-                why = f"batch stopped at {stop_batch}"
-            elif dep:
-                why = f"prerequisite not established: {', '.join(dep)}"
-            elif a in stop_alloc:
-                why = f"allocation {a} stopped at {stop_alloc[a]}"
+                why, rc = f"batch stopped at {stop_batch}", "BATCH_STOPPED"
+            elif dep:                                               # transitive: a job that was not run is not established either
+                why, rc = "prerequisite not established: " + ", ".join(f"{d} ({out.get(d) or self.results().get(d, {}).get('class') or 'no result'})" for d in dep), "PREREQUISITE"
             elif self.used(a) + j["limit"] > self.alloc[a]["total"]:
-                why = f"allocation {a}: used {self.used(a)} + limit {j['limit']} > {self.alloc[a]['total']}"; stop_alloc[a] = n + " (allocation reached)"
+                why, rc = f"allocation {a}: used {self.used(a)} + limit {j['limit']} > {self.alloc[a]['total']}", "BUDGET_EXHAUSTED"
             if why:
-                out[n] = NOT_RUN; self._w("not_run", name=n, allocation=a, reason=why); log(n, NOT_RUN, why); continue
+                out[n] = NOT_RUN; self._w("not_run", name=n, allocation=a, reason=why, reason_class=rc); log(n, NOT_RUN, rc, why); continue
             self._w("attempt", name=n, allocation=a, limit=j["limit"], kind=j.get("kind"), expect=j.get("expect", "PASS"), essential=j.get("essential", True), info=j.get("info", {}))
             t0 = time.time(); status, cost, data = "ERROR", 0, {}
             try:
@@ -148,11 +158,22 @@ class Batch:
             cls = classify(status, j.get("expect", "PASS")); out[n] = cls
             self._w("result", name=n, allocation=a, status=status, cost=cost, wall=round(time.time() - t0, 1), **{"class": cls}, data=data)
             log(n, cls, status, cost, str(data.get("error") or data.get("detail") or "")[:300])
-            if cls in (INFRA, VAC):
+            if cls in (INFRA, NEGF, VAC):
                 stop_batch = f"{n} ({cls})"; self._w("batch_stopped", at=n, **{"class": cls}); log("BATCH STOPPED at", n)
-            elif cls in (DUT, TMO):
-                stop_alloc[a] = f"{n} ({cls})"; self._w("allocation_stopped", allocation=a, at=n, **{"class": cls}); log("ALLOCATION", a, "STOPPED at", n)
+            elif cls in (DUT, TMO):                                 # final for this job; only what depends on it is affected (the `dep` test above)
+                self._w("attempt_final", at=n, **{"class": cls}, dependents_not_run=sorted(self._dependents(jobs, n))); log(n, "FINAL:", cls, "- independent jobs continue")
         return out
+
+    @staticmethod
+    def _dependents(jobs, name):
+        """every job of the batch that needs `name`, directly or through other jobs"""
+        hit = {name}; grew = True
+        while grew:
+            grew = False
+            for j in jobs:
+                if j["name"] not in hit and set(j["needs"]) & hit:
+                    hit.add(j["name"]); grew = True
+        return hit - {name}
 
     # ---------------------------------------------------------------- accounting
     def accounting(self):
