@@ -19,7 +19,7 @@ import hashlib, json, os, re, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CAND_FILE = "spec/pe1_5/candidate_configuration.yaml"; MAP_FILE = "tools/cprov_parameter_map.yaml"      # docs/201 named spec/pe2/parameter_map.yaml; it is kept out of spec/ because a historical record test requires spec/ to stay byte-identical (docs/208)
-VERSION = "cprov-1.1"                 # 1.0: docs/208 (commit eec92aa). 1.1: docs/210 item 2 and item 10: cumulative pass limit ten; second attempts file; refusal of any pass after a failed one (fail-fast); versioned scope
+VERSION = "cprov-1.2"                 # 1.0: docs/208 (commit eec92aa). 1.2 (before the campaign of docs/210 item 3): parse_yosys_json() split out of resolved_yosys(), no change of behaviour; the four passes of docs/210 item 2 were made with 1.1. 1.1: docs/210 item 2 and item 10: cumulative pass limit ten; second attempts file; refusal of any pass after a failed one (fail-fast); versioned scope
 SCOPE = "PE-2 verification executed AFTER commit eec92aa. Records made before it (every ledger and manifest of results/pe2_s1, pe2_s2, pe2_s21, pe2_pd, pe2_fc, pe2_fr, pe2_t1a and earlier) are PRE-CP: this module does not relabel, rewrite or re-hash them"
 ATTEMPTS_1 = os.path.join(ROOT, "results", "pe2_cprov", "attempts.jsonl")          # the six passes of docs/208: FROZEN, never appended to again (a record test reads it)
 ATTEMPTS = os.path.join(ROOT, "results", "pe2_cprov", "attempts_r2.jsonl")         # the passes authorized by docs/210 item 2
@@ -132,6 +132,12 @@ def resolved_yosys(reads, top, params=None, defines=(), pre=(), work=None, cwd=R
     r = subprocess.run(["yosys", "-q", "-s", os.path.join(work, "readback.ys")], capture_output=True, text=True, cwd=cwd)
     if r.returncode:
         raise RuntimeError("yosys read-back failed: " + (r.stdout + r.stderr)[-800:])
+    return parse_yosys_json(js), script
+
+
+def parse_yosys_json(js):
+    """the parameters of every parameterized module of a Yosys JSON written BEFORE `flatten` (after `hierarchy; proc` or `prep`): -> {hdl module name: [ {param: int}, ... one per elaborated variant ]}.
+    Used by resolved_yosys() and by a campaign runner that writes this JSON inside the script of the check itself, so that the read-back is of the very elaboration the check uses"""
     out = {}
     for name, m in json.load(open(js))["modules"].items():
         pv = m.get("parameter_default_values")
@@ -144,7 +150,7 @@ def resolved_yosys(reads, top, params=None, defines=(), pre=(), work=None, cwd=R
         out.setdefault(hdl, [])
         if vals not in out[hdl]:
             out[hdl].append(vals)
-    return out, script
+    return out
 
 
 def resolved_verilator(cmd_args, cwd, out_json):

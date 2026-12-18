@@ -1,7 +1,7 @@
 """Self-tests ST-1 to ST-9 of the configuration-provenance infrastructure (docs/201 section 3; tools/cprov.py), each on a deliberately broken example.
 They elaborate a TOY module with Yosys (no solver, no project design). The E-TW case on the real engine's parameter list (ST-2) is replayed from the recorded
 read-back of the counted elaboration passes (results/pe2_cprov/), without elaborating anything."""
-import json, os, shutil, sys, pytest
+import json, os, re, shutil, sys, pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0] = [os.path.join(ROOT, "tools")]
 import cprov as CP
@@ -170,7 +170,13 @@ module two (input wire clk, input wire rst_n, input wire start, input wire [9:0]
   eng #(.TW(10), .W(56)) u56 (.clk(clk), .rst_n(rst_n), .start(start), .tag0(tag0), .wb_valid(2'b00), .out_tag(b), .o(ob));
 endmodule
 '''
-ENG_INST = '''`ifdef PD_S1
+ENG_INST = '''`ifdef PD_JL
+  always @(posedge clk) if (rst_n) begin
+    jl_w: assert (wp <= 2'd3);
+    c_w: cover (wp == 2'd2);
+  end
+`endif
+`ifdef PD_S1
   reg [TW-1:0] pd_qt [0:7]; reg [2:0] pd_w; reg pd_live = 1'b0;
   always @(posedge clk or negedge rst_n) if (!rst_n) pd_w <= 0; else if (start) begin pd_qt[pd_w] <= tag0; pd_w <= pd_w + 3'd1; end
   always @(posedge clk) pd_live <= rst_n;
@@ -257,9 +263,96 @@ def test_rehearsal_fail_fast_and_cumulative_limit(tmp_path, monkeypatch):
 
 
 def test_versioned_scope_of_tool_and_map_and_the_first_six_attempts_are_frozen():
-    cand = CP.candidate(); assert CP.VERSION == "cprov-1.1" and cand["map_version"] == "pmap-1.1" and "after commit eec92aa" in cand["map_scope"] and "PRE-CP" in CP.SCOPE
+    cand = CP.candidate(); assert CP.VERSION == "cprov-1.2" and cand["map_version"] == "pmap-1.1" and "after commit eec92aa" in cand["map_scope"] and "PRE-CP" in CP.SCOPE
     import subprocess
     old = subprocess.run(["git", "show", "eec92aa:tools/cprov_parameter_map.yaml"], cwd=ROOT, capture_output=True, text=True).stdout; now = open(os.path.join(ROOT, "tools/cprov_parameter_map.yaml")).read()
     import yaml
     assert yaml.safe_load(old)["modules"] == yaml.safe_load(now)["modules"]                                      # no parameter entry changed with the version
     assert subprocess.run(["git", "diff", "--stat", "eec92aa", "--", "results/pe2_cprov/attempts.jsonl", "results/pe2_cprov/dryrun.json", "results/pe2_cprov/pass_sim_8x8k16.json", "results/pe2_cprov/pass_sim_64x64k128.json"], cwd=ROOT, capture_output=True, text=True).stdout.strip() == ""
+
+
+# ---------------------------------------------------------------- rehearsal of the campaign runner tools/pe2_cc.py on the toy (no project design, no solver)
+import pe2_cc as CC
+
+
+def _toy_cand(tmp):
+    (tmp / "spec").mkdir(exist_ok=True)
+    (tmp / "spec" / "cand.yaml").write_text("set_by_the_recorded_run:\n  R: 8\n  C: 8\n  KMAX: 8\n  NBW: 2\n  CARB: 1\nnot_named_by_the_run_so_at_the_rtl_default:\n  TW: '10'\n")
+    (tmp / "spec" / "map.yaml").write_text("version: t\nscope: toy\nmodules:\n  eng:\n" + "".join(f"    {p}: {r}\n" for p, r in dict(R="{candidate: R}", C="{candidate: C}", KMAX="{candidate: KMAX}", W="{fixed: 48}", S="{fixed: 24}",
+        RW="{derive: 'clog2(R) + 1'}", PART="{fixed: 1}", TW="{candidate: TW}", AW="{derive: 'KMAX'}", NBW="{candidate: NBW}", SW="{fixed: 1}", CARB="{candidate: CARB}").items()) + "  cellm:\n    W: {fixed: 48}\n    S: {fixed: 24}\n")
+    return CP.candidate(str(tmp), "spec/cand.yaml", "spec/map.yaml")
+
+
+def test_rehearsal_campaign_models_are_read_back_from_their_own_elaboration_and_checked_before_use(etoy, monkeypatch):
+    tmp, _ = etoy; cand = _toy_cand(tmp); monkeypatch.setattr(CC, "HARNESS", {"htop", "h2"}); design = {"eng": str(tmp / "eng.sv"), "cellm": str(tmp / "eng.sv")}; monkeypatch.chdir(tmp)
+    monkeypatch.setattr(CC.FR, "ROOT", str(tmp))                                                                 # the Yosys of the recipe runs in the toy directory (relative `include)
+    it = {p: ("candidate", "map") for p in ("R", "C", "KMAX", "RW", "TW", "NBW", "CARB", "W")}; it["PART"] = ("harness", "fixed")
+    for front in (None, "prep -top htop"):                                                                       # both elaboration fronts the recorded recipes use
+        mod, rb = CC.js10(str(tmp / "w1"), "a" + str(bool(front)), ["eng.sv"], "htop", dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=2, CARB=1, W=48), defs="-DPD_S1", front=front)
+        assert set(rb) == {"htop", "eng", "cellm"} and rb["eng"] == [dict(R=8, C=8, KMAX=8, W=48, S=24, RW=4, PART=1, TW=10, AW=8, NBW=2, SW=1, CARB=1)] and "cells" in mod and not os.path.exists(str(tmp / "w1" / "aTrue.rb.json"))
+        recs = CC.records(rb, it, {}, design, cand, cand["candidate_sha256"]); assert [r["label"] for r in recs] == ["CANDIDATE", "CANDIDATE"] and CP.combine(recs)[1] == "CANDIDATE"
+    _, rb56 = CC.js10(str(tmp / "w1"), "b56", ["eng.sv"], "htop", dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=2, CARB=1, W=56))
+    with pytest.raises(CP.Refused):                                                                              # W = 56 undeclared: refused, on the engine and it would be on the cell
+        CC.records(rb56, it, {}, design, cand, cand["candidate_sha256"])
+    r56 = CC.records(rb56, dict(it, W=("override", CC.W56)), dict(W=CC.W56), design, cand, cand["candidate_sha256"]); assert [r["label"] for r in r56] == ["CANDIDATE-REDUCED(W)", "CANDIDATE-REDUCED(W)"]
+    assert CC.brief_cfg(r56)[1]["values"] == dict(W=56, S=24) and CC.brief_cfg(r56)[0]["not_equal"] == {"W": "DIFFERENT BY DECLARATION"}
+    _, rb8 = CC.js10(str(tmp / "w1"), "c8", ["eng.sv"], "htop", dict(R=8, C=8, KMAX=8, RW=4, TW=8, NBW=2, CARB=1, W=48))
+    with pytest.raises(CP.Refused) as e:
+        CC.records(rb8, it, {}, design, cand, cand["candidate_sha256"])
+    assert "eng.TW: elaborated 8" in str(e.value)
+    with pytest.raises(CP.Refused):                                                                              # a changed candidate file after preregistration
+        CC.records(rb, it, {}, design, cand, "0" * 64)
+    _, rbe = CC.js10(str(tmp / "w1"), "top_is_engine", ["eng.sv"], "eng", dict(R=8, C=8, KMAX=8, RW=4, TW=10, NBW=2, CARB=1, W=48, PART=1), pre="opt_clean")
+    assert CC.records(rbe, it, {}, design, cand, cand["candidate_sha256"])[0]["label"] == "CANDIDATE"             # recipe of xc2: the engine is the top
+    _, rbh = CC.js10(str(tmp / "w1"), "h2", ["eng.sv"], "h2", dict(R=8, C=8, KMAX=8, RW=4, TW=10), front="prep -top h2", pre_lines=["chparam -set NBW 2 -set CARB 1 eng"])
+    assert CC.records(rbh, it, {}, design, cand, cand["candidate_sha256"])[0]["label"] == "CANDIDATE"             # recipe of the correspondence models
+
+
+def test_rehearsal_tag_width_independence_check_and_its_detector(etoy, monkeypatch):
+    tmp, _ = etoy; monkeypatch.setattr(CC.FR, "ROOT", str(tmp)); P = dict(R=2, C=2, KMAX=4, RW=2, NBW=2, CARB=1)
+    m = {(d, tw): CC.js10(str(tmp / "w2"), f"{d}_{tw}", ["eng.sv"], "htop", dict(P, TW=tw), defs="-D" + d, front="prep -top htop")[0] for d in ("PD_JL", "PD_S1") for tw in (10, 8)}
+    jl = CC.twi_compare(m[("PD_JL", 10)], m[("PD_JL", 8)])
+    assert jl["identical"] and jl["properties"] == [3, 3] and jl["tag_path_in_the_cone_new"] == [] and jl["signature_new"] == jl["signature_old"]      # a property that reads no tag: the same cone at both widths
+    s1 = CC.twi_compare(m[("PD_S1", 10)], m[("PD_S1", 8)])
+    assert not s1["identical"] and s1["tag_path_in_the_cone_new"] and any("stag" in x or "tag0" in x for x in s1["tag_path_in_the_cone_new"])           # a property that reads the tag: found, and the cones differ
+    assert CC.twi_compare(m[("PD_JL", 10)], m[("PD_S1", 10)])["identical"] is False
+
+
+def test_rehearsal_solver_model_with_read_back_is_built_by_the_existing_elaboration_function(etoy):
+    tmp, _ = etoy; rb = str(tmp / "w3" / "rb.json")
+    import subprocess                                                                                             # V.elaborate runs Yosys in the repository root: the toy's `include is relative, so the same script is run from the toy directory
+    ys = f"read_verilog -formal -sv -DPD_S1 eng.sv\nchparam -set TW 10 htop\nprep -top htop\nwrite_json {rb}\nflatten\nopt_clean -purge\nasync2sync\nchformal -lower\ndffunmap\nwrite_smt2 -wires {tmp / 'w3' / 'model.smt2'}\n"
+    os.makedirs(tmp / "w3"); r = subprocess.run(["yosys", "-q", "-p", ys.replace("\n", "; ")], cwd=str(tmp), capture_output=True, text=True); assert r.returncode == 0, r.stderr[-400:]
+    assert CP.parse_yosys_json(rb)["eng"][0]["TW"] == 10 and os.path.getsize(tmp / "w3" / "model.smt2") > 1000    # `prep`, the read-back, then the usual lowering: the model is still written
+
+
+def test_rehearsal_campaign_flow_stop_rule_single_execution_and_ledger_provenance(tmp_path, monkeypatch):
+    monkeypatch.setattr(CC, "RES", str(tmp_path / "res")); monkeypatch.setattr(CC, "BUILD", str(tmp_path / "build")); calls = []
+    rec = lambda lab, h: dict(module="m", label=lab, config_hash=h, parameters={"TW": dict(value=10, status="EQUAL")})
+    def ok(p, work): calls.append(p["name"]); return [rec("CANDIDATE", "aaaaaaaaaaaaaaaa")], {}, (lambda: ("ESTABLISHED", dict(x=1)))
+    def refused(p, work): calls.append(p["name"]); raise CP.Refused("m.TW: elaborated 8, candidate 10", dict(label="CUSTOM(TW)", config_hash="bbbbbbbbbbbbbbbb"))
+    def weak(p, work): calls.append(p["name"]); return [rec("CANDIDATE", "aaaaaaaaaaaaaaaa")], {}, (lambda: ("NOT ESTABLISHED", dict(x=0)))
+    P = {n: dict(name=n, kind=k, size="4x4k4", mode="structural", depth=0, timeout=0) for n, k in (("a", "ok"), ("b", "weak"), ("c", "ok"), ("d", "refused"), ("e", "ok"))}
+    src = lambda p: [os.path.join(ROOT, "tools", "pe2_cc.py")]
+    CC.run(["a", "b", "c"], P, dict(ok=ok, weak=weak, refused=refused), src); assert calls == ["a", "b", "c"]     # a substantive unfavourable outcome does not stop independent checks
+    CC.run(["a", "b"], P, dict(ok=ok, weak=weak, refused=refused), src); assert calls == ["a", "b", "c"]          # a name is never started twice
+    CC.run(["d", "e"], P, dict(ok=ok, weak=weak, refused=refused), src); assert calls == ["a", "b", "c", "d"]     # a refused configuration stops the campaign: `e` is never started
+    L = [json.loads(l) for l in open(tmp_path / "res" / "ledger.jsonl")]; pl = {e["name"]: e for e in L if e["event"] == "planned"}; rs = {e["name"]: e for e in L if e["event"] == "result"}
+    assert pl["a"]["config_label"] == "CANDIDATE" and pl["a"]["config_hash"] == "aaaaaaaaaaaaaaaa" and pl["a"]["tool_version"] == CP.VERSION and pl["d"]["config_label"] == "REFUSED: CUSTOM(TW)"
+    assert [rs[n]["outcome"] for n in "abcd"] == ["ESTABLISHED", "NOT ESTABLISHED", "ESTABLISHED", "REFUSED: CONFIGURATION"] and "e" not in pl and CC.stop_reason(CC.V.Ledger("x", {}, str(tmp_path / "res" / "ledger.jsonl"))) == "d: REFUSED: CONFIGURATION"
+    assert CP.doc_check("| `a` | CANDIDATE | `aaaaaaaaaaaaaaaa` | ESTABLISHED |\n", L) == [] and CP.doc_check("| `a` | CANDIDATE | `aaaaaaaaaaaaaaab` | ESTABLISHED |\n", L)
+    assert [json.loads(l)["name"] for l in open(tmp_path / "res" / "attempts.jsonl")] == ["a", "b", "c", "d"]
+
+
+def test_campaign_plan_is_within_the_limits_takes_no_typed_engine_value_and_reuses_no_name():
+    P = CC.plan(); st = [p for p in P.values() if p["mode"] == "structural"]; so = [p for p in P.values() if p["mode"] != "structural"]
+    assert len(st) == 13 and len(so) == 8 and sum(p["timeout"] for p in so) <= 7200 and max(p["timeout"] for p in so) <= 900 and sorted(CC.ORDER) == sorted(P)
+    cv = CP.candidate()["values"]["mx_stream"]; q, it, dd = CC.engine_params("64x64k128")
+    assert all(q[k] == cv[k] for k in q) and dd == {} and (q["TW"], q["CARB"], q["NBW"], q["NC"], q["NCB"]) == (10, 1, 2, 2, 1)
+    src = open(os.path.join(ROOT, "tools", "pe2_cc.py")).read(); assert not re.search(r"\b(TW|CARB|NBW|NCB)\s*=\s*\d", src.replace("tw=8", "").replace("TW = 8", "").replace("TW = 10", "").replace("NC = 2", ""))      # no engine parameter value typed (the declared comparison side TW 8 is passed as tw=8)
+    old = set()
+    for s in ("pe2_s1", "pe2_s2", "pe2_s21", "pe2_pd", "pe2_fc", "pe2_fr"):
+        f = os.path.join(ROOT, "results", s, "ledger.jsonl")
+        if os.path.exists(f):
+            old |= {json.loads(l).get("name") for l in open(f)}
+    assert not (set(P) & old)

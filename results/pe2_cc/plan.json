@@ -1,0 +1,382 @@
+{
+ "stage": "pe2_cc",
+ "budget": {
+  "formal": 7200
+ },
+ "max_timeout": 900,
+ "structural_checks": 13,
+ "solver_checks": 8,
+ "order": [
+  "idnc10neg_4x4k4",
+  "idnc10_4x4k4",
+  "ref10_4x4k4",
+  "xc210_4x4k4",
+  "twi_4x4k4",
+  "idnc10_16x16k128",
+  "ref10_16x16k128",
+  "xc210_16x16k128",
+  "twi_16x16k128",
+  "s1c10_base",
+  "s1c10_ind",
+  "s1c10_ind_rst",
+  "s1c10_cover",
+  "fwd10_base",
+  "fwd10_ind",
+  "fwd10_ind_rst",
+  "fwd10_canary",
+  "idnc10_64x64k128",
+  "ref10_64x64k128",
+  "twi_64x64k128",
+  "xc210_64x64k128"
+ ],
+ "candidate_sha256": "305a637633c13249658ed14c2a2b12fed7113220db7e7f89af11f0564ddc2c28",
+ "map_sha256": "e04f1eb62c9faedd0e03b09e2b04d9be1fecd221d6291976e794cd9bb37d9a13",
+ "tool_version": "cprov-1.2",
+ "map_version": "pmap-1.1",
+ "candidate_engine_parameters": {
+  "R": 64,
+  "C": 64,
+  "KMAX": 128,
+  "W": 48,
+  "S": 24,
+  "RW": 7,
+  "CW": 7,
+  "KW": 8,
+  "PART": 1,
+  "NC": 2,
+  "TW": 10,
+  "AW": 128,
+  "NAW": 1,
+  "NBW": 2,
+  "SW": 1,
+  "NCB": 1,
+  "CARB": 1
+ },
+ "candidate_leaf_parameters": {
+  "mx_cell": {
+   "W": 48,
+   "S": 24
+  },
+  "win2f32": {
+   "W": 48
+  }
+ },
+ "stop_rule": [
+  "ERROR",
+  "AUDIT FAILED",
+  "REFUSED: CONFIGURATION"
+ ],
+ "sizes": {
+  "4x4k4": {
+   "passed": {
+    "R": 4,
+    "C": 4,
+    "KMAX": 4,
+    "RW": 3,
+    "CW": 3,
+    "KW": 3,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 10,
+    "W": 48
+   },
+   "declared_differences": {
+    "R": "declared reduced size 4x4, KMAX 4",
+    "C": "declared reduced size 4x4, KMAX 4",
+    "KMAX": "declared reduced size 4x4, KMAX 4",
+    "RW": "declared reduced size 4x4, KMAX 4",
+    "CW": "declared reduced size 4x4, KMAX 4",
+    "KW": "declared reduced size 4x4, KMAX 4",
+    "AW": "the module default AW = KMAX follows the declared reduced KMAX"
+   }
+  },
+  "16x16k128": {
+   "passed": {
+    "R": 16,
+    "C": 16,
+    "KMAX": 128,
+    "RW": 5,
+    "CW": 5,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 10,
+    "W": 48
+   },
+   "declared_differences": {
+    "R": "declared reduced size 16x16, KMAX 128",
+    "C": "declared reduced size 16x16, KMAX 128",
+    "RW": "declared reduced size 16x16, KMAX 128",
+    "CW": "declared reduced size 16x16, KMAX 128"
+   }
+  },
+  "64x64k128": {
+   "passed": {
+    "R": 64,
+    "C": 64,
+    "KMAX": 128,
+    "RW": 7,
+    "CW": 7,
+    "KW": 8,
+    "NC": 2,
+    "NCB": 1,
+    "CARB": 1,
+    "NBW": 2,
+    "TW": 10,
+    "W": 48
+   },
+   "declared_differences": {}
+  }
+ },
+ "checks": [
+  {
+   "name": "idnc10neg_4x4k4",
+   "kind": "idncneg",
+   "size": "4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "idnc10_4x4k4",
+   "kind": "idnc",
+   "size": "4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "ref10_4x4k4",
+   "kind": "ref",
+   "size": "4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "xc210_4x4k4",
+   "kind": "xc2",
+   "size": "4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "twi_4x4k4",
+   "kind": "twi",
+   "size": "4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0,
+   "positive": true
+  },
+  {
+   "name": "idnc10_16x16k128",
+   "kind": "idnc",
+   "size": "16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "ref10_16x16k128",
+   "kind": "ref",
+   "size": "16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "xc210_16x16k128",
+   "kind": "xc2",
+   "size": "16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "twi_16x16k128",
+   "kind": "twi",
+   "size": "16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0,
+   "positive": false
+  },
+  {
+   "name": "s1c10_base",
+   "kind": "s1c",
+   "size": "64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "timeout": 600,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   },
+   "defines": [
+    "PD_S1"
+   ]
+  },
+  {
+   "name": "s1c10_ind",
+   "kind": "s1c",
+   "size": "64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   },
+   "defines": [
+    "PD_S1"
+   ]
+  },
+  {
+   "name": "s1c10_ind_rst",
+   "kind": "s1c",
+   "size": "64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   },
+   "defines": [
+    "PD_S1",
+    "PD_RST_FREE"
+   ]
+  },
+  {
+   "name": "s1c10_cover",
+   "kind": "s1c",
+   "size": "64x64k128",
+   "mode": "cover",
+   "depth": 48,
+   "timeout": 900,
+   "expect": {
+    "asserts": 36,
+    "assumes": 3,
+    "covers": 3
+   },
+   "defines": [
+    "PD_S1"
+   ]
+  },
+  {
+   "name": "fwd10_base",
+   "kind": "fwd",
+   "size": "64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "timeout": 600,
+   "expect": {
+    "asserts": 24,
+    "assumes": 39,
+    "covers": 5
+   },
+   "defs": [],
+   "scdefs": [
+    "SC_FWD"
+   ]
+  },
+  {
+   "name": "fwd10_ind",
+   "kind": "fwd",
+   "size": "64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 24,
+    "assumes": 39,
+    "covers": 5
+   },
+   "defs": [],
+   "scdefs": [
+    "SC_FWD"
+   ]
+  },
+  {
+   "name": "fwd10_ind_rst",
+   "kind": "fwd",
+   "size": "64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "timeout": 900,
+   "expect": {
+    "asserts": 24,
+    "assumes": 39,
+    "covers": 6
+   },
+   "defs": [
+    "S1_RST_FREE"
+   ],
+   "scdefs": [
+    "SC_FWD"
+   ]
+  },
+  {
+   "name": "fwd10_canary",
+   "kind": "fwd",
+   "size": "64x64k128",
+   "mode": "bmc",
+   "depth": 12,
+   "timeout": 600,
+   "expect": {
+    "asserts": 25,
+    "assumes": 39,
+    "covers": 5
+   },
+   "want": "FAIL",
+   "defs": [
+    "S1_CANARY"
+   ],
+   "scdefs": [
+    "SC_FWD"
+   ]
+  },
+  {
+   "name": "idnc10_64x64k128",
+   "kind": "idnc",
+   "size": "64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "ref10_64x64k128",
+   "kind": "ref",
+   "size": "64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  },
+  {
+   "name": "twi_64x64k128",
+   "kind": "twi",
+   "size": "64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0,
+   "positive": false
+  },
+  {
+   "name": "xc210_64x64k128",
+   "kind": "xc2",
+   "size": "64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "timeout": 0
+  }
+ ]
+}
