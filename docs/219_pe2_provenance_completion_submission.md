@@ -76,7 +76,7 @@ Rationale: the line compared the previous submission's base against the WORKING 
 
 ## 7. Committed-tree result
 
-@@TESTS@@
+At commit `4070ba0` (clean tree): **300 passed, 0 skipped, 0 failed**, three solver-invoking files excluded as stated in section 5. Against `eec92aa` (284 passed, 1 skipped): the skipped engine replay of the negative control now runs and passes; 10 further tests in `test_cprov.py`; 5 in the new record test. This section was added in the following commit, which changes this document only; the suite was run again on that commit before pushing.
 
 ## 8. Decisions requested
 
