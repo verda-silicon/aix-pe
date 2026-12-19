@@ -237,7 +237,7 @@
       end
       always @(posedge clk) if (rst_n) begin
         assert (g_rel <= 2'd1);  // [gh_release_once]: the product's slot is released at most once per product
-        assert (ps != PS_IDLE || !pslv[s4p]); assert (!(pv[s4p] && pp == P_FIRST && !g_fq) || g_rel == 2'd0); assert (g_rel == 2'd0 || !pslv[s4p]);  // [gh_idle_noslot], [gh_staged_first] (amendment 7, from review R-4: strengthening, asserted); [gh_rel_slot]: (strengthening) after the release the product has no slot
+        assert (!(pv[s4p] && pp == P_FIRST) || (!g_pq && !pslv[s4p])); assert (ps != PS_IDLE || !pslv[s4p]); assert (!(pv[s4p] && pp == P_FIRST && !g_fq) || g_rel == 2'd0); assert (g_rel == 2'd0 || !pslv[s4p]);  // [gh_first_noslot] (amendment 9), [gh_idle_noslot], [gh_staged_first] (amendment 7, from review R-4: strengthening, asserted); [gh_rel_slot]: (strengthening) after the release the product has no slot
         assert (!(s4_live && g_pq && !pslv[s4p]) || g_rel == 2'd0);  // [gh_rel_pending]: (strengthening) a release not yet counted
         assert (!g_slv || (g_sl == psl[s4p] && sv[{s4p[0], g_sl}] && (pslv[s4p] || rpr[s4p])));  // [gh_sl]: (strengthening) the ghost slot is the product's slot
         assert (!g_bad || g_inv);  // [gh_bad_inv]: (strengthening)

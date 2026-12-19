@@ -1,8 +1,11 @@
 """Record checks of the Stage 4 acceptance submission (docs/273) against the ledgers: pure Python, nothing is built or run."""
 import collections, hashlib, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-rd = lambda p: open(os.path.join(ROOT, p)).read()
-L = lambda p: [json.loads(l) for l in open(os.path.join(ROOT, p))]
+import subprocess
+REV = "1f3cb3d"                                                     # the submission revision: a record test compares a FIXED revision (Stage 4.1 grows the ledgers and changed the engine)
+show = lambda p: subprocess.run(["git", "show", f"{REV}:{p}"], cwd=ROOT, capture_output=True, check=True).stdout
+rd = lambda p: show(p).decode()
+L = lambda p: [json.loads(l) for l in rd(p).splitlines() if l.strip()]
 
 def test_ledgers_match_the_submission():
     s = L("results/pe2_s4/sim_ledger.jsonl"); att = [e for e in s if e["event"] == "attempt"]; res = {e["name"]: e["class"] for e in s if e["event"] == "result"}
@@ -17,6 +20,6 @@ def test_ledgers_match_the_submission():
 def test_submission_text_and_engine():
     d = rd("docs/" + [x for x in os.listdir(os.path.join(ROOT, "docs")) if x.startswith("273_")][0])
     for x in ("NOT A FULL ACCEPTANCE", "No unconditional verification closure is declared", "**Met: M-1, M-3 (listed properties), M-10, M-12. Partly met: M-4, M-8, M-9. Not met by required type: M-2, M-5, M-6, M-7, M-11.**", "62,529 VALIDATED", "57 OBSERVED-ONLY", "The Stage 3 limitation VL-1 is NOT discharged", "no human sign-off", "CI: NO RESULT"): assert x in d, x
-    assert hashlib.sha256(open(os.path.join(ROOT, "pe2/stage4/rtl/mx_stream_p.v"), "rb").read()).hexdigest() == "339281682e9b94afa6abedeb60dfe64004628cbb431f0168802ab828e785ba57"
-    assert hashlib.sha256(open(os.path.join(ROOT, "pe2/stage3/rtl/mx_stream_r.v"), "rb").read()).hexdigest().startswith("2cd7c9f3")
+    assert hashlib.sha256(show("pe2/stage4/rtl/mx_stream_p.v")).hexdigest() == "339281682e9b94afa6abedeb60dfe64004628cbb431f0168802ab828e785ba57"
+    assert hashlib.sha256(show("pe2/stage3/rtl/mx_stream_r.v")).hexdigest().startswith("2cd7c9f3")
     assert "## 28." in rd("docs/101_pe2_inherited_obligations.md")

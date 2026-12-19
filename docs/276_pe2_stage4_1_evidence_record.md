@@ -279,3 +279,25 @@ MA-7 fit: 714.7 of 1,412.3 s.
 `s41_gh3`: base 4 x 4 PASS (3.7 s); **step 4 x 4 DUT_FAILURE (0.5 s) on `gh_rel_slot`** (line 240, columns 111–147); cover PASS (11.8 s, three named covers); control EXPECTED_NEGATIVE (3.8 s). The 16 x 16 and 64 x 64 batches were refused by preflight (prerequisite): nothing started.
 
 **Amendment 8 (committed before it is started):** `s41_gh3_ind_4x4k4__trace`, MA-7, depth 2, 30 s: a diagnostic only. It is the last ghost diagnostic of Stage 4.1. If its trace does not show the missing invariant plainly, no further ghost formulation is attempted, and the ghost obligations stay NOT ESTABLISHED by induction.
+
+### Amendment 8 result, amendment 9 and review R-5
+
+`s41_gh3_ind_4x4k4__trace`: EXPECTED_NEGATIVE, 0.5 s. It fails on `gh_rel_slot`, and the trace is `results/pe2_s4/traces/s41_gh3_ind_4x4k4__trace.vcd`. In partition 1 at step 0:
+- the product is LIVE and a FIRST is staged and launching;
+- but `g_pq = 1` and `pslv = 0`. The window starts with a product slot "just released" beside a staged FIRST, and that release is counted when the FIRST creates the slot.
+
+This state cannot be reached. The missing invariant is plain from the trace: **a staged FIRST has no product slot, now or in the previous cycle.**
+
+**Amendment 9 (committed before its first check):**
+- the assertion `gh_first_noslot`, `!(pv && pp == P_FIRST) || (!g_pq && !pslv)`, in the ghost group (2 x 20 assertions), placed on an existing line;
+- the ladder `s41_gh4`, with the limits of `s41_gh3`;
+- the never-started `s41_gh3` 16 x 16 and 64 x 64 checks are withdrawn.
+
+MA-7 fit: 735.0 of 1,412.3 s. After this, no further ghost formulation is attempted in Stage 4.1.
+
+**R-5: non-author static review of `gh_first_noslot`** (reading only, same limitations). **Nothing blocking:**
+- the claim holds on every reachable run;
+- with free reset too (`async2sync`: in a reset cycle the slot flag reads 0, so `g_pq` is 0 after any reset cycle);
+- the assertion is 1-inductive given `gh_idle_noslot` and the lifecycle list.
+
+The ghost group's result depends on the lifecycle list, which is ASSUMED in the gh model. It is therefore sound only together with the established `e2_lc2` proof at the same size. The ladder already has that proof as a prerequisite (`needs`). No other `g_pq` / `g_fq` start state was found that could fail the step: `g_fq` without a staged FIRST is not excluded, but it is harmless (it only resets the count).

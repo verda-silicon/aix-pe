@@ -26,7 +26,7 @@ NLIST = 31                                                          # lines of t
 GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 14, 2 * 3, False), "sc": ("S4_SC", 2 * 16, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False),
           # Stage 4.1 (docs/275): the split scale-association models and the ghost group; define lists
           "sca": (["S4_SC", "S4_SCA"], 2 * 5, 2 * 1, False), "scb": (["S4_SC", "S4_SCB"], 2 * 1, 2 * 1, False), "scc": (["S4_SC", "S4_SCC"], 2 * 2, 2 * 1, False), "scd": (["S4_SC", "S4_SCD"], 2 * 5, 2 * 1, False),
-          "gh": ("S4_GH", 2 * 19, 2 * 3, False)}
+          "gh": ("S4_GH", 2 * 20, 2 * 3, False)}
 CUTS = {"4x4k4": [], "16x16k128": [], "64x64k128": C.CUT1}           # route T-b at 64 x 64: the row-conflict stall is a free input (a sound over-approximation; abstraction AB-1 of Stage 3)
 SRC = ["tools/pe2_s4_formal.py", "tools/pe2_exec.py", "tools/pe2_s3f.py", "tools/pe2_s3c.py", "tools/pe2_s3_formal.py", "tools/pe2_cc.py", "tools/pe2_fc_struct.py", "tools/vinfra.py", "tools/cprov.py", CP.MAP_FILE_S3, CP.CAND_FILE,
        ENGP, TOP, CTOP, PROPS, CELLB, STUBS, F4 + "pm1_top.sv", F4 + "pm2_top.sv", F4 + "pm_obs.sv", F.ENGR, "formal/pe2_fc/stubs_leaf.sv", SNAPR + "mx_stream.v", "formal/pe2_pd/cell_ctl.vh", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]
@@ -145,6 +145,7 @@ def plan41():
     j("s41_gh2_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason="docs/276 section 11 amendment 6: DIAGNOSTIC of s41_gh2_ind_4x4k4 (failed on gh_rel_slot): the identical model and depth with the counterexample written; never evidence")
     ladder("s41_gh3", "gh", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280))       # amendment 7 (docs/276 section 12): the release count reset one cycle after a FIRST's acceptance (trace of s41_gh2_ind_4x4k4); s41_gh2 16 x 16 / 64 x 64 withdrawn
     j("s41_gh3_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason="docs/276 section 13 amendment 8: DIAGNOSTIC of s41_gh3_ind_4x4k4 (failed on gh_rel_slot): identical model and depth, counterexample written; never evidence; the last ghost diagnostic of Stage 4.1")
+    ladder("s41_gh4", "gh", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280))       # amendment 9 (docs/276 section 13): strengthening gh_first_noslot from the amendment 8 trace; s41_gh3 16 x 16 / 64 x 64 withdrawn
     for q in P:                                                     # amendment 4: before its start a check's limit may be raised (never lowered below a started cost); the planned ladder entries below never started
         if q["name"] in ("s41_scd_ind_4x4k4",): q["limit"] = 60
         if q["name"] == "s41_scc_ind_64x64k128": q["limit"] = 150
@@ -153,7 +154,7 @@ def plan41():
         if q["name"] == "s41_relm_ind_64x64k128": q["limit"] = 240
         if q["name"] == "s41_relm_ind_16x16k128": q["limit"] = 200             # amendment 5, before its start (the 4 x 4 step needed 87.8 s)
         if q["name"] == "e2_pm2m_ind_64x64k128": q["limit"] = 600              # amendment 5: the 600 s maximum, justified: the same property kind on pm1 needed 373.2 s on E2 (487.5 s on E1); pm2m also compares the memories
-    WITHDRAWN_A5 = {"s41_gh2_base_16x16k128", "s41_gh2_ind_16x16k128", "s41_gh2_base_64x64k128", "s41_gh2_ind_64x64k128", "s41_gh_base_16x16k128", "s41_gh_ind_16x16k128", "s41_gh_base_64x64k128", "s41_gh_ind_64x64k128", "s41_relm_base_64x64k128", "s41_relm_ind_64x64k128"}      # never started; the relation at 64 x 64 does not fit MA-3 after the corrections
+    WITHDRAWN_A5 = {"s41_gh3_base_16x16k128", "s41_gh3_ind_16x16k128", "s41_gh3_base_64x64k128", "s41_gh3_ind_64x64k128", "s41_gh2_base_16x16k128", "s41_gh2_ind_16x16k128", "s41_gh2_base_64x64k128", "s41_gh2_ind_64x64k128", "s41_gh_base_16x16k128", "s41_gh_ind_16x16k128", "s41_gh_base_64x64k128", "s41_gh_ind_64x64k128", "s41_relm_base_64x64k128", "s41_relm_ind_64x64k128"}      # never started; the relation at 64 x 64 does not fit MA-3 after the corrections
     P = [q for q in P if q["name"] not in WITHDRAWN_A5]
     names = {q["name"] for q in P}
     for q in P:                                                     # a prerequisite superseded by a reformulation is the reformulation (never the reverse)
