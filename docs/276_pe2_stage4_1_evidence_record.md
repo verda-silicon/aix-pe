@@ -56,7 +56,30 @@ Engines: **E0** first ENG-P `b2047b0` (`661e1eea`); **E1** corrected `d3c2d56` (
 
 ## 4. Review records
 
-(to be completed before the first solver attempt of each new or changed group)
+### R-1: non-author static review of the Stage 4.1 harness (before any solver attempt on E2)
+
+| | |
+|---|---|
+| method | a separate agent instance that wrote none of the harness, briefed in writing by the author with six tasks (every new or changed assertion: truth, inductiveness, counter-traces; the relation; the product machines; property counts; cover reachability; conformance with docs/274); reading, read-only git, text inspection; it also read the solver front end's source to confirm how induction and covers are evaluated |
+| **limitations** | same model family as the author; briefed by the author; no tool run; cover steps are hand estimates; not checked: elaboration naming, `cell_ctl.vh`, the K, cell-bound and structural checks, solver feasibility at 16 x 16 and 64 x 64, the simulation evidence. Not human sign-off |
+
+| # | finding | disposition |
+|---|---|---|
+| B1 | BLOCKING: an AM-31 lifecycle line was false on two legal paths (a start without references after the abort; an abort in FINAL, whose slot is offerable); assumed elsewhere it would have excluded legal behaviour | FIXED: the two false conjuncts removed |
+| B2 | BLOCKING: the relation compared the refusal indications, which differ by construction | FIXED: the refusal indications and the acceptance pulse are not compared (docs/274 section 9); their effect is in the compared state |
+| M1-M3 | release, invalid-row and history ghosts true but not inductive | FIXED: strengthening lines (ghost slot = product slot; release counted once; ERROR only with a faulted block; LIVE / FINAL never invalidated; a product exists only after its FIRST) |
+| M4 | three scale-derivation lines not inductive and not needed | REMOVED; the derivation property is combinational |
+| M5 | no property stated the AM-31 protection itself | ADDED: an independent ghost of "an aborted LIVE / FINAL product's squashed slot remains"; asserted: then the protection flag is set and no configuration action is accepted |
+| M6 | the relation's negative control could fail on an output only | FIXED: it counts as found only when a STATE equality fails |
+| m1 | relation covers partition 0 only; a not-ready cover on the vector | cover corrected to partition 0's ready; **limitation recorded: no cover per refusal class beyond start, configuration action, acknowledgment, not-ready (ERROR, AM-31 and K-legality refusals are exercised in the relation's state space but not covered)** |
+| m2 | the environment's legal-shape assumption keeps illegal-length refusals (AM-3) out of the relation | **limitation recorded**; AM-3 refusals are evidenced by simulation (P-K) only |
+| m3 | a ghost assertion implied by assumed lines | removed |
+| m4 | stale comments, a misplaced tag | corrected |
+| m5 | "exactly one release per terminated product" and "no stale association" not formalized; one T5 sentence contradicts the engine (an acknowledgment is accepted in ERROR whatever the cleanup flag) | at most one release is formalized, exactly-one is not (progress); stale association rests on M-6 (scale association) and AM-31; the T5 sentence is withdrawn |
+| m6 | the relation does not cover accumulators, flags, KC or output data (the abstraction frees them) | **limitation recorded**: X-1 coverage of the relation is control, configuration, references, marks, product registers and data registers |
+| also found by the author afterwards | a ghost clear ordered after its set | corrected (the set wins) |
+
+The changes after the review were not reviewed again.
 
 ## 5. M-2: diagnosis of the product-machine data-equality failure (docs/274 section 4; plan T1)
 

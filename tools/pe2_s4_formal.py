@@ -21,12 +21,12 @@ ALLOC = {"MA-1": dict(total=2520, per_job=600), "MA-2": dict(total=760, per_job=
 F4 = "formal/pe2_s4/"; ENGP = "pe2/stage4/rtl/mx_stream_p.v"; TOP = F4 + "fc_top_p.sv"; CTOP = F4 + "ctl_top_p.sv"; PROPS = F4 + "engp_props.vh"; CELLB = F4 + "cell_bound_p.sv"; STUBS = F.STUBS; SNAPR = F.SNAPR
 ENV = ["a_reset", "a_shape0", "a_shape1"]; SYM = ["dut.a_ixr", "dut.a_ixc"]; SIZES = F.SIZES
 ROOTS = Fn.ROOTS + ["ack_ok", "ack_refused", "prod_state", "ka_state"]
-NLIST = 30                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 56 in a model
+NLIST = 30                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 60 in a model
 # property groups: (define, own assertions per model, covers per model, the lifecycle list is asserted here)
 GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 14, 2 * 3, False), "sc": ("S4_SC", 2 * 16, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False),
           # Stage 4.1 (docs/275): the split scale-association models and the ghost group; define lists
-          "sca": (["S4_SC", "S4_SCA"], 2 * 5, 2 * 1, False), "scb": (["S4_SC", "S4_SCB"], 2 * 4, 2 * 1, False), "scc": (["S4_SC", "S4_SCC"], 2 * 2, 2 * 1, False), "scd": (["S4_SC", "S4_SCD"], 2 * 5, 2 * 1, False),
-          "gh": ("S4_GH", 2 * 8, 2 * 3, False)}
+          "sca": (["S4_SC", "S4_SCA"], 2 * 5, 2 * 1, False), "scb": (["S4_SC", "S4_SCB"], 2 * 1, 2 * 1, False), "scc": (["S4_SC", "S4_SCC"], 2 * 2, 2 * 1, False), "scd": (["S4_SC", "S4_SCD"], 2 * 5, 2 * 1, False),
+          "gh": ("S4_GH", 2 * 17, 2 * 3, False)}
 CUTS = {"4x4k4": [], "16x16k128": [], "64x64k128": C.CUT1}           # route T-b at 64 x 64: the row-conflict stall is a free input (a sound over-approximation; abstraction AB-1 of Stage 3)
 SRC = ["tools/pe2_s4_formal.py", "tools/pe2_exec.py", "tools/pe2_s3f.py", "tools/pe2_s3c.py", "tools/pe2_s3_formal.py", "tools/pe2_cc.py", "tools/pe2_fc_struct.py", "tools/vinfra.py", "tools/cprov.py", CP.MAP_FILE_S3, CP.CAND_FILE,
        ENGP, TOP, CTOP, PROPS, CELLB, STUBS, F4 + "pm1_top.sv", F4 + "pm2_top.sv", F4 + "pm_obs.sv", F.ENGR, "formal/pe2_fc/stubs_leaf.sv", SNAPR + "mx_stream.v", "formal/pe2_pd/cell_ctl.vh", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]
@@ -238,8 +238,9 @@ def pm_base(v, size, defs, work):
     if bad or miss: raise V.InfraError(f"{v} register selection: " + "; ".join((bad + [f"expected register not found: {m}" for m in miss])[:8]))
     outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in F.OUTS]; assert all(len(mod["netnames"]["u1." + o]["bits"]) == w for o, w in outs)
     if v in ("pm2", "rel"):
-        r_outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in ("cf_ok", "cf_refused", "st_refused", "lc_fail", "abt_done", "cfg_state", "slk_valid", "slk_row", "slk_col") if "u0." + o in mod["netnames"]]
-        assert len(r_outs) == 9, r_outs; outs += r_outs
+        ro = ("cf_ok", "cf_refused", "st_refused", "lc_fail", "abt_done", "cfg_state", "slk_valid", "slk_row", "slk_col") if v == "pm2" else ("lc_fail", "abt_done", "cfg_state", "slk_valid", "slk_row", "slk_col")      # rel: the refusal diagnostics and the acceptance pulse differ by construction (docs/274 section 9 permits it): not compared; their effect is in the state
+        r_outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in ro if "u0." + o in mod["netnames"]]
+        assert len(r_outs) == len(ro), r_outs; outs += r_outs
     vec = lambda pre, L: "{ " + " ".join(f"\\{pre}{s}" for s, _ in reversed(L)) + " }" if L else "1'0"; wd = lambda L: max(1, sum(w for _, w in L))
     con = dict(clk="\\clk", rst_n="\\rst_n", ao=vec("u0.", outs), bo=vec("u1.", outs), z=vec("u1.", grp["z"]), d0="\\u0.done [0]", d1="\\u0.done [1]", md="\\u0.mode")
     for g, a_, b_ in (("s", "as", "bs"), ("a", "aa", "ba"), ("r", "ar", "br"), ("c", "ac", "bc"), ("l", "al", "bl"), ("x", "ax", "bx"), ("d", "ad", "bd")):
@@ -374,7 +375,7 @@ def run(alloc, rung=None, prefix=None):
                     rc, uc, _ = cover_cells(lg); d["covers_reached_cells"] = rc; d["covers_unreached"] = uc; d["covers_reached"] = rc
             cl = canary_lines()
             rel_ctl = p["model"].startswith("rel_canary")             # the relation's negative control: found when an equality assertion of the relation fails
-            if p.get("expect") == "NEGATIVE" and not p.get("trace") and stt == "FAIL" and [a for a in d["asserts_failed"] if not ((rel_ctl and re.search(r"u_obs\.e_\w+$", a)) or (not rel_ctl and (a.endswith("p_canary") or any(c in a for c in cl))))]:
+            if p.get("expect") == "NEGATIVE" and not p.get("trace") and stt == "FAIL" and ([a for a in d["asserts_failed"] if not ((rel_ctl and re.search(r"u_obs\.e_\w+$", a)) or (not rel_ctl and (a.endswith("p_canary") or any(c in a for c in cl))))] or (rel_ctl and not [a for a in d["asserts_failed"] if re.search(r"u_obs\.e_(ref|data|scalar|job)$", a)])):      # review M6: the relation's control must fail on STATE
                 stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the false one failed: {d['asserts_failed'][:6]}"
             if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
             return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],

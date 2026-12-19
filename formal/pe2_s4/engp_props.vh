@@ -78,8 +78,8 @@
         `S4_L (!cln[s4p] || (ps == PS_ERROR && pslv[s4p] && sq[sP]));                                                    // p_cleanup
         `S4_L (!(sv[sA] && snf[sA] && !sq[sA]) || (pslv[s4p] && psl[s4p] == 1'b0 && ps != PS_IDLE && ps != PS_FINAL));   // p_snf_a: a slot whose rows are not offerable is the product's
         `S4_L (!(sv[sB] && snf[sB] && !sq[sB]) || (pslv[s4p] && psl[s4p] == 1'b1 && ps != PS_IDLE && ps != PS_FINAL));   // p_snf_b
-        `S4_L (!hv[s4p] || !hn[s4p] || hu[s4p]);
-        `S4_L (!rpr[s4p] || (st == CF_EMPTY && ps == PS_IDLE && !pslv[s4p] && !pv[s4p] && sv[sP] && sq[sP] && su[sP] && snf[sP]));      // Stage 4.1 AM-31: protection only while the aborted product's squashed slot remains
+        `S4_L (!hv[s4p] || !hn[s4p] || hu[s4p]);  // p_head
+        `S4_L (!rpr[s4p] || (st == CF_EMPTY && ps == PS_IDLE && !pslv[s4p] && sv[sP] && sq[sP] && su[sP]));      // (review: `!pv` and `snf` removed, both false on legal paths)      // Stage 4.1 AM-31: protection only while the aborted product's squashed slot remains
         `S4_L (!rpr[s4p] || !(cf_ok && cf_part == s4p));                                                                 // Stage 4.1 AM-31: no configuration action accepted while it is set                                                                         // p_head: a continuing block uses references
         if (s4_live) begin
           `S4_L (!($past(st) >= CF_COMMITTED && st >= CF_COMMITTED) || (cm[s4p] == $past(cm[s4p]) && cn[s4p] == $past(cn[s4p])));      // l_shape_stable
@@ -193,15 +193,6 @@
 `endif
         // direct derivation (CMB): the scale of an offered row of reference-using work is formed from the stored references of the partition served, at that row and column
 `ifdef S4_SCB
-        assert (!sv[sA] || (sm[sA] >= 1 && sm[sA] <= rows && sel[sA] < sm[sA]));  // [sc_rows_a]
-`endif
-`ifdef S4_SCB
-        assert (!sv[sB] || (sm[sB] >= 1 && sm[sB] <= rows && sel[sB] < sm[sB]));  // [sc_rows_b]
-`endif
-`ifdef S4_SCB
-        assert (sv[sD] ? (dr[s4p] < sm[sD]) : (dr[s4p] == 0));  // [sc_dr]
-`endif
-`ifdef S4_SCB
         assert (!(out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && rin && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, vr}) + $signed({3'b0, vc}) - 11'sd268 - 11'sd24);  // [sc_scale]
 `endif
         // consequence asserted directly: the scale of an offered reference-using row is that of the references at acceptance
@@ -227,6 +218,7 @@
       reg       g_first = 1'b0; // a FIRST was accepted and its product has not ended
       reg [0:0] g_sl = 1'b0; reg g_slv = 1'b0;      // the slot index of the product, captured at its FIRST's launch
       always @(posedge clk) if (!rst_n) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b0; g_slv <= 1'b0; end else begin
+        if (ps == PS_IDLE && s4_live && $past(ps) != PS_IDLE) g_first <= 1'b0;      // (cleared first: a FIRST accepted in the same cycle wins)
         if (acc[s4p] && posn == P_FIRST) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b1; g_slv <= 1'b0; end
         else begin
           if (s4_live && $past(pslv[s4p]) && !pslv[s4p] && g_rel != 2'd3) g_rel <= g_rel + 2'd1;
@@ -235,11 +227,25 @@
         end
         if (launch_ok[s4p] && !pcl[s4p] && pp == P_FIRST) begin g_sl <= wsl[s4p]; g_slv <= 1'b1; end
         if (g_slv && row_fire[s4p] && dsl[s4p] == g_sl && dr[s4p] + 1'b1 == sm[{s4p[0], g_sl}]) g_slv <= 1'b0;
-        if (ps == PS_IDLE && s4_live && $past(ps) != PS_IDLE) g_first <= 1'b0;
       end
       wire g_slot_out = g_slv && out_valid[s4p] && dsl[s4p] == g_sl;                       // a row of the product's slot is offered
+      reg g_ab = 1'b0; reg [0:0] g_absl = 1'b0;   // AM-31 ghost: an aborted LIVE / FINAL product's squashed slot remains (independent of the engine's own flag)
+      always @(posedge clk) if (!rst_n) g_ab <= 1'b0; else begin
+        if (abort[s4p] && (ps == PS_LIVE || ps == PS_FINAL) && pslv[s4p] && !pret[s4p]) begin g_ab <= 1'b1; g_absl <= psl[s4p]; end
+        else if (g_ab && row_fire[s4p] && dsl[s4p] == g_absl && dr[s4p] + 1'b1 == sm[{s4p[0], g_absl}]) g_ab <= 1'b0;
+      end
       always @(posedge clk) if (rst_n) begin
         assert (g_rel <= 2'd1);  // [gh_release_once]: the product's slot is released at most once per product
+        assert (g_rel == 2'd0 || !pslv[s4p]);  // [gh_rel_slot]: (strengthening) after the release the product has no slot
+        assert (!(s4_live && $past(pslv[s4p]) && !pslv[s4p]) || g_rel == 2'd0);  // [gh_rel_pending]: (strengthening) a release not yet counted
+        assert (!g_slv || (g_sl == psl[s4p] && sv[{s4p[0], g_sl}] && (pslv[s4p] || rpr[s4p])));  // [gh_sl]: (strengthening) the ghost slot is the product's slot
+        assert (!g_bad || g_inv);  // [gh_bad_inv]: (strengthening)
+        assert (ps != PS_ERROR || (g_bad && g_inv));  // [gh_err]: (strengthening) ERROR only for a product with a faulted block
+        assert (ps == PS_IDLE || g_first);  // [gh_first]: (strengthening)
+        assert (!(ps == PS_LIVE || ps == PS_FINAL) || !g_inv);  // [gh_valid]: (strengthening) a LIVE or FINAL product is not invalidated
+        assert (!g_ab || rpr[s4p]);  // [gh_am31]: AM-31: while an aborted product's squashed slot remains, the reference storage is protected
+        assert (!g_ab || (g_absl == psl[s4p] && sv[{s4p[0], g_absl}] && sq[{s4p[0], g_absl}]));  // [gh_am31_slot]: (strengthening)
+        assert (!g_ab || !(cf_ok && cf_part == s4p));  // [gh_am31_cf]: AM-31: no configuration action is accepted then
         assert (!(g_inv && g_slot_out));  // [gh_no_row_invalid]: no row of an invalidated product is ever offered
         assert (!(g_inv && g_slv && sv[{s4p[0], g_sl}]) || sq[{s4p[0], g_sl}] || (ps == PS_ERROR && !cln[s4p]));  // [gh_squash]: an invalidated product's slot is squashed (or the error awaits its cleanup request)
         assert (!(done[s4p] && s4_live && $past(g_slv && row_fire[s4p] && dsl[s4p] == g_sl && dr[s4p] + 1'b1 == sm[{s4p[0], g_sl}])) || ($past(g_first) && !$past(g_bad) && !$past(g_inv)));  // [gh_history]: a completion of the product only if its FIRST was accepted, no block faulted and it was not invalidated
@@ -247,8 +253,7 @@
           assert (!$past(ack_ok[s4p] && !pslv[s4p]) || ps == PS_IDLE);  // [gh_ack_noslot]: an accepted acknowledgment with no slot ends the error at once
           assert (!$past(ack_ok[s4p] && pslv[s4p] && !pret[s4p] && !cln[s4p]) || (cln[s4p] && ps == PS_ERROR));  // [gh_ack_kept]: an accepted acknowledgment is not lost: the cleanup request is recorded
           assert (!$past(cln[s4p]) || cln[s4p] || ps == PS_IDLE || $past(abort[s4p]));  // [gh_cln_kept]: a cleanup request ends only with IDLE
-          assert (!cln[s4p] || (pslv[s4p] && sv[sP] && sq[sP]));  // [gh_cln_drains]: during a cleanup the product's slot is valid and squashed: it drains without output acceptance (safety form of progress; the drain also needs the partition not stalled: environment)
-        end
+          end
         cover (ack_ok[s4p] && abort[s4p]);  // [c_gh_ack_abort]: acknowledgment and abort in the same cycle
         cover (pret[s4p] && (ack[s4p] || abort[s4p]) && ps == PS_ERROR);  // [c_gh_ret_simul]: the faulted product's slot retires in the cycle of an acknowledgment or abort
         cover (rret[s4p] && cf_op != 2'd0 && cf_part == s4p);  // [c_gh_rpr_end]: the protection ends in a cycle with a configuration action presented

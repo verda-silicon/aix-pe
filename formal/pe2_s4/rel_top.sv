@@ -54,7 +54,7 @@ module pm_top #(parameter R = 4, parameter C = 4, parameter KMAX = 4, parameter 
       c_rel_start: cover (A_st_ref[0]);                              // each refusal class occurs: a refused start
       c_rel_cf:    cover (A_cf_ref);                                 // a refused configuration action
       c_rel_ack:   cover (A_ack_ref[0]);                             // a refused acknowledgment
-      c_rel_nr:    cover (start[0] && !rdy[0]);                      // a not-ready start
+      c_rel_nr:    cover (start[0] && !rdy[0][0]);                   // a not-ready start of partition 0
     end
   end
 endmodule
