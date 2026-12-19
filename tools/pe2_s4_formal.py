@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""PE-2 Stage 4 formal and structural checks (preregistration docs/272; contract S4C r3; matrix docs/269).
+
+    python3 tools/pe2_s4_formal.py plan             -> results/pe2_s4/plan_formal.json (builds and runs nothing)
+    python3 tools/pe2_s4_formal.py run <ALLOC>      the checks of ONE allocation, each ONCE, in the preregistered order, through tools/pe2_exec.py policy 2
+
+Allocations in solver-seconds, separate and non-transferable (docs/269 section 4): MA-2 760, MA-3 750, MA-4 1,040, MA-5 760, MA-6 1,050, MA-7 1,440, MA-8 570, MA-1 2,520;
+MA-9 is structural (no solver; cost 0). 300 s per check at most. There is no retry entry: a reformulated check is a NEW name in a committed amendment (AMEND below).
+PREFLIGHT: tools; plan, preregistration, harness and tools committed unchanged; every model of the batch built and audited (property counts, assumption names, cut points,
+configuration read-back) before the first solver process. Models: the control abstraction formal/pe2_pd/stubs.sv around an instrumented copy of ENG-P (one include line
+before `endmodule`); the cell model is the pinned mx_cell. ENG-P has exactly the parameter list of ENG-R: its read-back is checked against the candidate entry of
+mx_stream_r in the Stage 3 parameter map."""
+import json, os, re, shutil, subprocess, sys, time
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path[:0] = [os.path.dirname(__file__)]
+import vinfra as V, cprov as CP, pe2_exec as X, pe2_s3_formal as F, pe2_s3c as C, pe2_s3f as Fn, pe2_cc as CC, pe2_fc_struct as S  # noqa: E402
+
+STAGE = "pe2_s4"; RES = os.path.join(ROOT, "results", STAGE); BUILD = os.path.join(ROOT, "build", STAGE, "formal"); LEDGER = os.path.join(RES, "formal_ledger.jsonl")
+ALLOC = {"MA-1": dict(total=2520, per_job=600), "MA-2": dict(total=760, per_job=300), "MA-3": dict(total=750, per_job=300), "MA-4": dict(total=1040, per_job=300), "MA-5": dict(total=760, per_job=300),
+         "MA-6": dict(total=1050, per_job=300), "MA-7": dict(total=1440, per_job=300), "MA-8": dict(total=570, per_job=300), "MA-9": dict(total=0, per_job=0), "SA-1": dict(total=1800, per_job=300), "DG": dict(total=600, per_job=100)}
+F4 = "formal/pe2_s4/"; ENGP = "pe2/stage4/rtl/mx_stream_p.v"; TOP = F4 + "fc_top_p.sv"; CTOP = F4 + "ctl_top_p.sv"; PROPS = F4 + "engp_props.vh"; CELLB = F4 + "cell_bound_p.sv"; STUBS = F.STUBS; SNAPR = F.SNAPR
+ENV = ["a_reset", "a_shape0", "a_shape1"]; SYM = ["dut.a_ixr", "dut.a_ixc"]; SIZES = F.SIZES
+ROOTS = Fn.ROOTS + ["ack_ok", "ack_refused", "prod_state", "ka_state"]
+NLIST = 28                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 56 in a model
+# property groups: (define, own assertions per model, covers per model, the lifecycle list is asserted here)
+GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 16, 2 * 3, False), "sc": ("S4_SC", 2 * 13, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False)}
+CUTS = {"4x4k4": [], "16x16k128": [], "64x64k128": C.CUT1}           # route T-b at 64 x 64: the row-conflict stall is a free input (a sound over-approximation; abstraction AB-1 of Stage 3)
+SRC = ["tools/pe2_s4_formal.py", "tools/pe2_exec.py", "tools/pe2_s3f.py", "tools/pe2_s3c.py", "tools/pe2_s3_formal.py", "tools/pe2_cc.py", "tools/pe2_fc_struct.py", "tools/vinfra.py", "tools/cprov.py", CP.MAP_FILE_S3, CP.CAND_FILE,
+       ENGP, TOP, CTOP, PROPS, CELLB, STUBS, F4 + "pm1_top.sv", F4 + "pm2_top.sv", F4 + "pm_obs.sv", F.ENGR, "formal/pe2_fc/stubs_leaf.sv", SNAPR + "mx_stream.v", "formal/pe2_pd/cell_ctl.vh", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]
+AMEND = []                                                          # reformulated checks: dicts appended by committed amendments, each with a `reason`
+
+
+def plan():
+    P = []
+    def j(name, alloc, model, mode, depth, limit, needs=(), **kw):
+        P.append(dict(name=name, allocation=alloc, model=model, mode=mode, depth=depth, limit=limit, needs=list(needs), **kw))
+    # MA-4: the cell-level bound to 32,768 terms (M-5, premise B-1); independent of everything else
+    j("cb_base", "MA-4", "cell", "bmc", 6, 30); j("cb_ind", "MA-4", "cell", "induction", 1, 30, needs=["cb_base"]); j("cb_cover", "MA-4", "cell", "cover", 8, 30); j("cb_canary", "MA-4", "cell_canary", "bmc", 8, 30, expect="NEGATIVE")
+    # MA-9: abstraction correspondence of ENG-P (M-12), structural: negative control first, then small to large
+    j("st_neg_4x4k4", "MA-9", "refneg:4x4k4", "structural", 0, 0, expect="NEGATIVE")
+    for s in SIZES:
+        j(f"st_ref_{s}", "MA-9", f"ref:{s}", "structural", 0, 0); j(f"st_xc_{s}", "MA-9", f"xc:{s}", "structural", 0, 0)
+        if s != "16x16k128": j(f"st_inst_{s}", "MA-9", f"inst:{s}", "structural", 0, 0)
+    # MA-1: product machines (M-1: ENG-P tied off against the existing engine; M-2: ENG-P with free shared references against ENG-R). The one 600 s limit (pm1 step at
+    # 64 x 64) is the exception justified in docs/272 section 3: the same property kind completed in 396.8 s (Stage 3 f1_eq_ind_64x64k128); no other check exceeds 300 s
+    for v in ("pm1", "pm2"):
+        j(f"{v}_base_4x4k4", "MA-1", f"{v}:4x4k4", "bmc", 6, 30); j(f"{v}_ind_4x4k4", "MA-1", f"{v}:4x4k4", "induction", 1, 30, needs=[f"{v}_base_4x4k4"])
+        j(f"{v}_cover_4x4k4", "MA-1", f"{v}:4x4k4", "cover", 14, 30); j(f"{v}_canary_4x4k4", "MA-1", f"{v}_canary:4x4k4", "bmc", 14, 30, expect="NEGATIVE")
+        j(f"{v}_base_16x16k128", "MA-1", f"{v}:16x16k128", "bmc", 2, 60, needs=[f"{v}_ind_4x4k4"]); j(f"{v}_ind_16x16k128", "MA-1", f"{v}:16x16k128", "induction", 1, 60, needs=[f"{v}_base_16x16k128"])
+        j(f"{v}_base_64x64k128", "MA-1", f"{v}:64x64k128", "bmc", 2, 300, needs=[f"{v}_ind_16x16k128"]); j(f"{v}_ind_64x64k128", "MA-1", f"{v}:64x64k128", "induction", 1, 600 if v == "pm1" else 300, needs=[f"{v}_base_64x64k128"])
+    # property groups: lifecycle first (its list is assumed by the others)
+    for g, alloc in (("lc", "MA-2"), ("k", "MA-3"), ("sc", "MA-6"), ("fl", "MA-7")):
+        lc = (lambda s: [f"lc_ind_{s}"]) if g != "lc" else (lambda s: [])
+        j(f"{g}_base_4x4k4", alloc, f"{g}:4x4k4", "bmc", 10, 30); j(f"{g}_ind_4x4k4", alloc, f"{g}:4x4k4", "induction", 2, 30, needs=[f"{g}_base_4x4k4"] + lc("4x4k4"))
+        j(f"{g}_cover_4x4k4", alloc, f"{g}:4x4k4", "cover", 26, 60); j(f"{g}_canary_4x4k4", alloc, f"{g}_canary:4x4k4", "bmc", 26, 30, expect="NEGATIVE")
+        j(f"{g}_base_16x16k128", alloc, f"{g}:16x16k128", "bmc", 4, 60, needs=[f"{g}_ind_4x4k4"]); j(f"{g}_ind_16x16k128", alloc, f"{g}:16x16k128", "induction", 2, 60, needs=[f"{g}_base_16x16k128"] + lc("16x16k128"))
+        j(f"{g}_base_64x64k128", alloc, f"{g}:64x64k128", "bmc", 4, 100, needs=[f"{g}_ind_16x16k128"]); j(f"{g}_ind_64x64k128", alloc, f"{g}:64x64k128", "induction", 2, 280, needs=[f"{g}_base_64x64k128"] + lc("64x64k128"))
+    P += [dict(p) for p in AMEND]
+    for a, v in ALLOC.items():
+        L = [p["limit"] for p in P if p["allocation"] == a and "reason" not in p]
+        assert not L or (max(L) <= v["per_job"] and sum(L) <= v["total"]), a
+    assert [p["name"] for p in P if p["limit"] > 300] == ["pm1_ind_64x64k128"]
+    assert len({p["name"] for p in P}) == len(P)
+    return P
+
+
+def inst():
+    src = open(os.path.join(ROOT, ENGP)).read(); assert src.count("endmodule") == 1; i = src.rindex("endmodule")
+    out = src[:i] + f'`include "{PROPS}"\n' + src[i:]; p = os.path.join(BUILD, "src", "props", "mx_stream_p.v"); os.makedirs(os.path.dirname(p), exist_ok=True)
+    if not os.path.exists(p) or open(p).read() != out: open(p, "w").write(out)
+    return os.path.relpath(p, ROOT)
+
+
+def records(rb, size):
+    """ENG-P against the candidate entry of mx_stream_r (the same parameter list); the Stage 4 harness modules under the names the Stage 3 record function knows.
+    A model without the engine (the cell model) is checked for its cell only."""
+    rb = {{"mx_stream_p": "mx_stream_r", "cell_bound_p": "cell_bound"}.get(k, k): v for k, v in rb.items()}
+    return F.records(rb, size, mods=("mx_stream_r",) if "mx_stream_r" in rb else ())
+
+
+def canary_lines():
+    """file:line prefixes of the deliberately false assertions of the property file (tag [p_canary])"""
+    return [f"engp_props.vh:{i + 1}." for i, l in enumerate(open(os.path.join(ROOT, PROPS))) if l.rstrip().endswith("// [p_canary]")]
+
+
+TOOLS = [os.path.join(ROOT, "tools", x) for x in ("pe2_s4_formal.py", "pe2_s3f.py", "pe2_s3c.py", "pe2_s3_formal.py", "pe2_cc.py", "pe2_fc_struct.py", "cprov.py", "vinfra.py")]
+
+
+def build_group(ident):
+    g, size = ident.split(":"); canary = g.endswith("_canary"); g = g.replace("_canary", ""); define, na, nc, proves_list = GROUPS[g]; cuts = CUTS[size]; work = os.path.join(BUILD, "models", ident.replace(":", "_")); memo = os.path.join(work, "built.json")
+    defs = [define, "S4_ANY", "PD_RST_FREE"] + (["S4_CANARY"] if canary else [])
+    key = CP.cache_key(CP.sources_closure([TOP, ENGP, STUBS, "formal/pe2_pd/cell_ctl.vh", PROPS]), TOOLS, CP.H([F.params(size), defs, cuts]))
+    if os.path.exists(memo) and json.load(open(memo))["key"] == key and CP.sha(os.path.join(work, "model.smt2")) == json.load(open(memo))["sha"]:
+        d = json.load(open(memo))
+    else:
+        if os.path.exists(work): shutil.rmtree(work)
+        os.makedirs(work); rb = os.path.join(work, "rb.json"); cl = os.path.join(work, "cut.log"); t0 = time.time()
+        post = [f"write_json {rb}", "flatten"] + ([f"select -assert-count 1 w:dut.{c}" for c in cuts] + [f"tee -o {cl} cutpoint " + " ".join(f"w:dut.{c}" for c in cuts)] if cuts else []) + ["opt_clean -purge"]
+        el, model = V.elaborate(dict(top="fc_top", sources=[TOP, inst(), STUBS], params=F.params(size), defines=defs, post_prep=post), work)
+        d = dict(key=key, sha=CP.sha(model), el=el, rb=CP.parse_yosys_json(rb), cut_made=re.findall(r"Making wire fc_top\.dut\.(\w+) a cutpoint", open(cl).read()) if cuts else [], build_seconds=round(time.time() - t0, 1)); os.remove(rb); json.dump(d, open(memo, "w"))
+        rec_build(ident, d["build_seconds"], d["sha"])
+    f = []; el = d["el"]; exp = dict(asserts=na + (2 if canary else 0) + (2 * NLIST if proves_list else 0), assumes=len(ENV) + len(SYM) + (0 if proves_list else 2 * NLIST), covers=nc)
+    for k in ("asserts", "assumes", "covers"):
+        if len(el[k]) != exp[k]: f.append(f"{ident}: PROPERTY COUNT {k}: expected {exp[k]}, elaborated {len(el[k])}")
+    named = sorted(a for a in el["assumes"] if "engp_props.vh:" not in a)
+    if named != sorted(ENV + SYM): f.append(f"{ident}: ENVIRONMENT ASSUMPTIONS {named}, expected {sorted(ENV + SYM)}")
+    if sorted(d["cut_made"]) != sorted(cuts): f.append(f"{ident}: cut points made {d['cut_made']}, expected {cuts}")
+    label = h = "-"
+    try: h, label = CP.combine(records(d["rb"], size))
+    except CP.Refused as e: f.append(f"{ident}: CONFIGURATION REFUSED: {str(e)[-300:]}")
+    return dict(model=os.path.join(work, "model.smt2"), sha=d["sha"], el={k: len(v) for k, v in el.items()}, label=label, hash=h, cuts=cuts, defines=defs, size=size, findings=f, kind="props")
+
+
+def build_cell(ident):
+    canary = ident.endswith("_canary"); work = os.path.join(BUILD, "models", ident); t0 = time.time(); rb = os.path.join(work, "rb.json")
+    if os.path.exists(work): shutil.rmtree(work)
+    os.makedirs(work); defs = ["S4_CANARY"] if canary else []
+    el, model = V.elaborate(dict(top="cell_bound_p", sources=[CELLB, SNAPR + "mx_cell.v"], params=dict(W=56), defines=defs, post_prep=[f"write_json {rb}", "flatten", "opt_clean -purge"]), work)
+    d = CP.parse_yosys_json(rb); os.remove(rb); f = []; exp = dict(asserts=4 if canary else 3, assumes=2, covers=2); rec_build(ident, round(time.time() - t0, 1), CP.sha(model))
+    for k in exp:
+        if len(el[k]) != exp[k]: f.append(f"{ident}: PROPERTY COUNT {k}: expected {exp[k]}, elaborated {len(el[k])}")
+    if sorted(el["assumes"]) != ["a_reset", "a_terms"]: f.append(f"{ident}: assumptions {el['assumes']}")
+    label = h = "-"
+    try: h, label = CP.combine(records(d, "cell"))
+    except CP.Refused as e: f.append(f"{ident}: CONFIGURATION REFUSED: {str(e)[-300:]}")
+    return dict(model=model, sha=CP.sha(model), el={k: len(v) for k, v in el.items()}, label=label, hash=h, cuts=[], defines=defs, size="cell", findings=f, kind="props")
+
+
+def build_struct(ident):
+    kind, size = ident.split(":"); work = os.path.join(BUILD, "struct", kind + "_" + size); recs = []; m = {}; real = [ENGP, SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]; absd = [ENGP, STUBS]; t0 = time.time()
+    if kind == "ref":
+        for tag, src, w in (("concrete56", real, 56), ("abstract56", absd, 56), ("concrete48", real, 48)):
+            m[tag], rb = CC.js10(work, tag, [CTOP] + src, "ctl_top_c", F.params(size, w)); recs += records(rb, size)
+    elif kind == "inst":                                            # the instrumented copy of the property models against the plain engine, both on the abstraction
+        m["plain"], rb = CC.js10(work, "plain", [CTOP] + absd, "ctl_top_c", F.params(size, 56)); recs += records(rb, size)
+        m["inst"], rb = CC.js10(work, "inst", [CTOP, inst(), STUBS], "ctl_top_c", F.params(size, 56), defs="-DS4_ANY -DS4_SC -DS4_LC"); recs += records(rb, size)
+    elif kind == "xc":                                              # the recipe of the recorded xc checks: converter inputs from the accumulators of their column only; cell chain; W 48 = W 56
+        for w in (48, 56):
+            m[w], rb = CC.js10(work, f"x_{w}", [ENGP, "formal/pe2_fc/stubs_leaf.sv"], "mx_stream_p", dict(F.params(size, w), PART=1), pre="opt_clean"); recs += records(rb, size)
+    else:                                                           # negative control of the comparison: the abstraction with ONE engine parameter changed (CARB = 0)
+        m["concrete56"], rb = CC.js10(work, "concrete56", [CTOP] + real, "ctl_top_c", F.params(size, 56)); recs += records(rb, size)
+        m["wrong"], _ = CC.js10(work, "wrong", [CTOP] + absd, "ctl_top_c", dict(F.params(size, 56), CARB=0))
+    h, label = CP.combine(recs); rec_build(ident, round(time.time() - t0, 1), "-")
+    return dict(mods=m, label=label, hash=h, size=size, kind=kind, findings=[], el={}, cuts=[], defines=[], sha="-", model=None)
+
+
+def ex_struct(b):
+    if b["kind"] == "xc":
+        return Fn.ex_struct(b)
+    m = b["mods"]; pairs = {"ref": [("concrete56", "abstract56"), ("concrete56", "concrete48")], "inst": [("plain", "inst")], "refneg": [("concrete56", "wrong")]}[b["kind"]]
+    cl = {t: S.closure(m[t], root_outputs=ROOTS)[0] for t in m}; out = {t: CC.brief(v) for t, v in cl.items()}; ok = True; diffs = []
+    for a_, b_ in pairs:
+        same, diff = S.same(cl[a_], cl[b_]); out[f"{a_}_equals_{b_}"] = same; ok = ok and same; diffs += diff[:6]
+    sane = all(v["state_elements"] > 20 and len(v["roots"]) == len(ROOTS) and v["free_unnamed"] == 0 and not v["problems"] for v in cl.values())
+    if not sane: raise X.Infra("closure not well formed: " + json.dumps({t: (v["state_elements"], len(v["roots"]), v["free_unnamed"], v["problems"][:3]) for t, v in cl.items()}))
+    return ("PASS" if ok else "FAIL"), 0, dict(out, differences=diffs[:10], roots=ROOTS, detail=str(diffs[:3]) if not ok else "")
+
+
+PM_TOP = {"pm1": F4 + "pm1_top.sv", "pm2": F4 + "pm2_top.sv"}; PM_U0 = {"pm1": (SNAPR + "mx_stream.v", "mx_stream"), "pm2": (F.ENGR, "mx_stream_r")}
+REFR = r"^(cst|pu|hu|su|sq|wra|wrb|lc_fail|abt_done|slk_valid|slk_row|slk_col|g_row\[\d+\]\.g_stage\.su_|g_bfeed\[\d+\]\.g_stage\.(s0u|s1u))$|^(cm|cn)\[\d+\]$"      # the refinement registers
+DATAR = r"^(ea_max|eb_max0|eb_max1|rra|rrb)(\[\d+\])?$"           # data reaching the launch comparison (M-2: compared, equal at cycle 0)
+PRODR = r"^(pst|ppos|hn|psl|pslv|cln|snf|g_row\[\d+\]\.g_stage\.sn_)$|^(pkt|pka|prtag)\[\d+\]$"      # ENG-P's product registers: held at zero when the product inputs are
+FREED = r"^(bufA|bufB0|bufB1|sea|seb)(\[\d+\])?$"                   # data reaching only the abstraction's free data (operands of the stub cells; converter scale)
+
+
+def pm_base(v, size, defs, work):
+    """the flattened product machine with the observer cell inserted (the recipe of tools/pe2_s3_formal.py f1_base, with the register classes of ENG-P)"""
+    import pe2_fr as FR
+    q = F.params(size); os.makedirs(work, exist_ok=True); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json"); u0src, u0mod = PM_U0[v]
+    FR.ys(f"read_verilog -formal -sv {PM_TOP[v]} {u0src} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n"
+          f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
+    par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["pm_top"]; ffq = set()
+    for cn, c in mod["cells"].items():
+        if S.is_ff(c["type"]): ffq |= {b for b in c["connections"]["Q"] if isinstance(b, int)}
+    reg = {n: len(wv["bits"]) for n, wv in mod["netnames"].items() if not wv.get("hide_name", 0) and not n.startswith("$") and wv["bits"] and all(isinstance(b, int) and b in ffq for b in wv["bits"])}
+    grp = {k: [] for k in ("s", "a", "r", "c", "l", "x", "d", "z")}; bad = []
+    cls = lambda s: "s" if s in F.CTRL_SCALAR else "a" if re.match(F.CTRL_ARRAY, s) else "r" if re.match(F.CTRL_ROW, s) else "c" if re.match(F.CTRL_COL, s) else "l" if re.match(F.CTRL_CELL, s) else ("x" if v == "pm2" and re.match(REFR, s) else "d" if v == "pm2" and re.match(DATAR, s) else None)
+    for n in sorted(reg):
+        if n.startswith("u0.") and cls(n[3:]):
+            if reg.get("u1." + n[3:]) != reg[n]: bad.append(f"{n}: no counterpart of the same width in u1")
+            grp[cls(n[3:])].append((n[3:], reg[n]))
+        elif n.startswith("u1.") and (re.match(PRODR, n[3:]) or (v == "pm1" and re.match(F.TIED, n[3:]))): grp["z"].append((n[3:], reg[n]))
+    miss = [s for s in F.CTRL_SCALAR if s not in [x[0] for x in grp["s"]]] + ([s for s in ("cst", "pu", "hu", "su", "sq", "wra", "wrb") if s not in [x[0] for x in grp["x"]]] if v == "pm2" else [])
+    if bad or miss: raise V.InfraError(f"{v} register selection: " + "; ".join((bad + [f"expected register not found: {m}" for m in miss])[:8]))
+    outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in F.OUTS]; assert all(len(mod["netnames"]["u1." + o]["bits"]) == w for o, w in outs)
+    if v == "pm2":
+        r_outs = [(o, len(mod["netnames"]["u0." + o]["bits"])) for o in ("cf_ok", "cf_refused", "st_refused", "lc_fail", "abt_done", "cfg_state", "slk_valid", "slk_row", "slk_col") if "u0." + o in mod["netnames"]]
+        assert len(r_outs) == 9, r_outs; outs += r_outs
+    vec = lambda pre, L: "{ " + " ".join(f"\\{pre}{s}" for s, _ in reversed(L)) + " }" if L else "1'0"; wd = lambda L: max(1, sum(w for _, w in L))
+    con = dict(clk="\\clk", rst_n="\\rst_n", ao=vec("u0.", outs), bo=vec("u1.", outs), z=vec("u1.", grp["z"]), d0="\\u0.done [0]", d1="\\u0.done [1]", md="\\u0.mode")
+    for g, a_, b_ in (("s", "as", "bs"), ("a", "aa", "ba"), ("r", "ar", "br"), ("c", "ac", "bc"), ("l", "al", "bl"), ("x", "ax", "bx"), ("d", "ad", "bd")):
+        con[a_] = vec("u0.", grp[g]); con[b_] = vec("u1.", grp[g])
+    P = dict(NO=wd(outs), NS=wd(grp["s"]), NA=wd(grp["a"]), NR=wd(grp["r"]), NC=wd(grp["c"]), NL=wd(grp["l"]), NX=wd(grp["x"]), ND=wd(grp["d"]), NZ=wd(grp["z"]))
+    cell = "\n".join(["  cell \\pm_obs \\u_obs"] + [f"    parameter \\{a} {b}" for a, b in P.items()] + [f"    connect \\{a} {b}" for a, b in con.items()] + ["  end"])
+    new, done = FR.edit(open(il).read(), lambda it: "keep", cell); pil = os.path.join(work, "patched.il"); open(pil, "w").write(new)
+    lst = {kk: os.path.join(work, kk + ".txt") for kk in ("assert", "assume", "cover")}; d = " ".join("-D" + x for x in defs)
+    FR.ys(f"read_rtlil {pil}\nread_verilog -formal -sv {d} {F4}pm_obs.sv\nhierarchy -top pm_top\nprep -top pm_top\nflatten\nopt_clean\nwrite_json {js}\nopt_clean -purge\nasync2sync\nchformal -lower\ndffunmap\n" +
+          "".join(f"tee -q -o {p_} select -list t:${kk}\n" for kk, p_ in lst.items()) + f"write_smt2 -wires {os.path.join(work, 'model.smt2')}\n", work, "model")
+    m2 = json.load(open(js))["modules"]["pm_top"]; pub = {}; left = {}
+    for n, wv in m2["netnames"].items():
+        if not wv.get("hide_name", 0) and not n.startswith("$"):
+            for b in wv["bits"]:
+                if isinstance(b, int): pub.setdefault(b, []).append(n)
+    known = lambda n: (n[:3] in ("u0.", "u1.") and (cls(n[3:]) or re.match(FREED, n[3:]) or re.match(DATAR, n[3:]) or re.match(PRODR, n[3:]) or re.match(F.TIED, n[3:]) or re.match(F.FREE_R, n[3:]))) or n in ("init", "out_ready") or n.startswith("u_obs.")
+    nff = 0
+    for cn, c in m2["cells"].items():
+        if S.is_ff(c["type"]):
+            for b in c["connections"]["Q"]:
+                if isinstance(b, int):
+                    nff += 1
+                    if not any(known(n) for n in pub.get(b, [])): left[" | ".join(sorted(pub.get(b, ["<unnamed> " + cn]))[:3])[:120]] = 1
+    if left: raise V.InfraError(f"{v} completeness: registers neither compared, held at zero, nor named: " + "; ".join(sorted(left)[:8]))
+    os.remove(pil); os.remove(il); os.remove(js)
+    names = lambda p_: sorted(l.strip().split("/", 1)[-1] for l in open(p_) if l.strip()) if os.path.exists(p_) else []
+    return dict(el=dict(asserts=names(lst["assert"]), assumes=names(lst["assume"]), covers=names(lst["cover"])), rb=par, compared={k: len(x) for k, x in grp.items()}, compared_bits=P, register_bits_in_the_model=nff)
+
+
+def build_pm(ident):
+    v, size = ident.split(":"); canary = v.endswith("_canary"); v = v.replace("_canary", ""); defs = ["S4_CANARY"] if canary else []; work = os.path.join(BUILD, "models", ident.replace(":", "_")); t0 = time.time()
+    d = pm_base(v, size, defs, work); rec_build(ident, round(time.time() - t0, 1), CP.sha(os.path.join(work, "model.smt2"))); f = []
+    exp = dict(asserts=9 + (1 if canary else 0), assumes=4, covers=2)
+    for k in exp:
+        if len(d["el"][k]) != exp[k]: f.append(f"{ident}: PROPERTY COUNT {k}: expected {exp[k]}, elaborated {len(d['el'][k])}")
+    if v == "pm1" and (d["compared_bits"]["NX"] != 1 or d["compared_bits"]["ND"] != 1): f.append(f"{ident}: refinement or data groups not empty in M-1")
+    rb = dict(d["rb"]); top = rb.pop("pm_top", None); label = h = "-"
+    try:                                                             # each engine of the machine against the candidate on its own; the cells and converters once
+        eng = [("mx_stream", rb.pop("mx_stream"))] if v == "pm1" else [("mx_stream_r", rb.pop("mx_stream_r"))]
+        recs = F.records(dict({k: x for k, x in rb.items() if k != "mx_stream_p"}, **dict(eng)), size, mods=(eng[0][0],))
+        recs += F.records({"mx_stream_r": rb["mx_stream_p"]}, size); h, label = CP.combine(recs)
+    except CP.Refused as e: f.append(f"{ident}: CONFIGURATION REFUSED: {str(e)[-300:]}")
+    return dict(model=os.path.join(work, "model.smt2"), sha=CP.sha(os.path.join(work, "model.smt2")), el={k: len(x) for k, x in d["el"].items()}, label=label, hash=h, cuts=[], defines=defs, size=size, findings=f, kind="props", compared=d["compared"], compared_bits=d["compared_bits"])
+
+
+def rec_build(ident, sec, sha):
+    os.makedirs(RES, exist_ok=True)
+    with open(os.path.join(RES, "builds.jsonl"), "a") as f: f.write(json.dumps(dict(event="build", time=time.strftime("%Y-%m-%dT%H:%M:%S"), kind="formal model / structural elaboration (yosys)", build=ident, outcome="OK", wall_s=sec, model_sha256=sha)) + "\n")
+
+
+def build(m):
+    k = m.split(":")[0]
+    return build_cell(m) if m.startswith("cell") else build_struct(m) if k in ("ref", "refneg", "inst", "xc") else build_pm(m) if k.startswith("pm") else build_group(m)
+
+
+def pre_committed():
+    f = []
+    def g(*a):
+        r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode: f.append(f"git {' '.join(a[:3])}: exit {r.returncode}: {r.stderr.strip()[:200]}")
+        return r.stdout
+    try:
+        if json.loads(g("show", "HEAD:results/pe2_s4/plan_formal.json"))["checks"] != json.loads(json.dumps(plan())): f.append("results/pe2_s4/plan_formal.json in HEAD is not the plan of this runner")
+    except Exception:
+        f.append("results/pe2_s4/plan_formal.json is not committed")
+    if not g("log", "--format=%H", "-1", "--", "docs/272_pe2_stage4_formal_preregistration.md").strip(): f.append("the preregistration docs/272 is not committed")
+    dirty = g("status", "--short", "--", "tools", "formal", "pe2", "docs/272_pe2_stage4_formal_preregistration.md").strip()
+    if dirty: f.append("uncommitted changes in the tools, the harness, the engine or the preregistration: " + dirty[:300])
+    try: V.snapshot()
+    except Exception as e: f.append(f"pinned snapshot: {e}")
+    return f + [f"source missing: {s}" for s in SRC if not os.path.exists(os.path.join(ROOT, s))]
+
+
+def run(alloc):
+    P = [p for p in plan() if p["allocation"] == alloc]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done]; built = {}; early = []
+    if not P: print(alloc, "nothing left to start"); return {}
+    def pre_static():
+        early.extend(C.pre_tools() + pre_committed()); return list(early)
+    def pre_build():
+        if early: return []
+        f = []
+        for m in dict.fromkeys(p["model"] for p in P):
+            try: built[m] = build(m); f += built[m]["findings"]
+            except Exception as e: f.append(f"model {m}: BUILD FAILED: {type(e).__name__}: {e}"[-700:])
+        return f
+    def job(p):
+        def execute(ctx):
+            m = built[p["model"]]
+            man = V.manifest(STAGE, "formal__" + p["name"], [os.path.join(ROOT, x) for x in SRC], dict({k: v for k, v in p.items() if k != "name"}, model_sha256=m["sha"], cuts=m["cuts"], defines=m["defines"]), f"python3 tools/pe2_s4_formal.py run {alloc}", out=os.path.join(RES, "manifests"))
+            if p["mode"] == "structural":
+                stt, cost, d = ex_struct(m); return stt, cost, dict(d, manifest=man["name"], config_label=m["label"], config_hash=m["hash"], size=m["size"])
+            stt, cost, d = V.smtbmc(m["model"], p["mode"], p["depth"], p["limit"])
+            cl = canary_lines()
+            if p.get("expect") == "NEGATIVE" and stt == "FAIL" and [a for a in d["asserts_failed"] if not (a.endswith("p_canary") or any(c in a for c in cl))]:
+                stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the false one failed: {d['asserts_failed'][:6]}"
+            if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
+            return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],
+                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps") if k in d})
+        return dict(name=p["name"], allocation=p["allocation"], limit=p["limit"], kind="formal", expect=p.get("expect", "PASS"), essential=True, needs=p["needs"], execute=execute, info=dict(model=p["model"], mode=p["mode"], depth=p["depth"]))
+    out = b.run([job(p) for p in P], checks=[pre_static, pre_build])
+    print(json.dumps(b.accounting()[alloc]))
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a == ["plan"]:
+        os.makedirs(RES, exist_ok=True); json.dump(dict(stage=STAGE, policy=X.POLICY, allocations=ALLOC, groups=GROUPS, cuts=CUTS, checks=plan()), open(os.path.join(RES, "plan_formal.json"), "w"), indent=1)
+        print(len(plan()), {a_: sum(p["limit"] for p in plan() if p["allocation"] == a_) for a_ in ALLOC})
+    elif len(a) == 2 and a[0] == "run" and a[1] in ALLOC:
+        run(a[1])
+    else:
+        sys.exit(__doc__)

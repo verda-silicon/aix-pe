@@ -1,0 +1,713 @@
+{
+ "stage": "pe2_s4",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "allocations": {
+  "MA-1": {
+   "total": 2520,
+   "per_job": 600
+  },
+  "MA-2": {
+   "total": 760,
+   "per_job": 300
+  },
+  "MA-3": {
+   "total": 750,
+   "per_job": 300
+  },
+  "MA-4": {
+   "total": 1040,
+   "per_job": 300
+  },
+  "MA-5": {
+   "total": 760,
+   "per_job": 300
+  },
+  "MA-6": {
+   "total": 1050,
+   "per_job": 300
+  },
+  "MA-7": {
+   "total": 1440,
+   "per_job": 300
+  },
+  "MA-8": {
+   "total": 570,
+   "per_job": 300
+  },
+  "MA-9": {
+   "total": 0,
+   "per_job": 0
+  },
+  "SA-1": {
+   "total": 1800,
+   "per_job": 300
+  },
+  "DG": {
+   "total": 600,
+   "per_job": 100
+  }
+ },
+ "groups": {
+  "lc": [
+   "S4_LC",
+   16,
+   6,
+   true
+  ],
+  "k": [
+   "S4_K",
+   32,
+   6,
+   false
+  ],
+  "sc": [
+   "S4_SC",
+   26,
+   4,
+   false
+  ],
+  "fl": [
+   "S4_FL",
+   22,
+   4,
+   false
+  ]
+ },
+ "cuts": {
+  "4x4k4": [],
+  "16x16k128": [],
+  "64x64k128": [
+   "conflict"
+  ]
+ },
+ "checks": [
+  {
+   "name": "cb_base",
+   "allocation": "MA-4",
+   "model": "cell",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "cb_ind",
+   "allocation": "MA-4",
+   "model": "cell",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 30,
+   "needs": [
+    "cb_base"
+   ]
+  },
+  {
+   "name": "cb_cover",
+   "allocation": "MA-4",
+   "model": "cell",
+   "mode": "cover",
+   "depth": 8,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "cb_canary",
+   "allocation": "MA-4",
+   "model": "cell_canary",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "st_neg_4x4k4",
+   "allocation": "MA-9",
+   "model": "refneg:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "st_ref_4x4k4",
+   "allocation": "MA-9",
+   "model": "ref:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_xc_4x4k4",
+   "allocation": "MA-9",
+   "model": "xc:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_inst_4x4k4",
+   "allocation": "MA-9",
+   "model": "inst:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_ref_16x16k128",
+   "allocation": "MA-9",
+   "model": "ref:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_xc_16x16k128",
+   "allocation": "MA-9",
+   "model": "xc:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_ref_64x64k128",
+   "allocation": "MA-9",
+   "model": "ref:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_xc_64x64k128",
+   "allocation": "MA-9",
+   "model": "xc:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "st_inst_64x64k128",
+   "allocation": "MA-9",
+   "model": "inst:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": []
+  },
+  {
+   "name": "pm1_base_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm1:4x4k4",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "pm1_ind_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm1:4x4k4",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 30,
+   "needs": [
+    "pm1_base_4x4k4"
+   ]
+  },
+  {
+   "name": "pm1_cover_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm1:4x4k4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "pm1_canary_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm1_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 14,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "pm1_base_16x16k128",
+   "allocation": "MA-1",
+   "model": "pm1:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "pm1_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "pm1_ind_16x16k128",
+   "allocation": "MA-1",
+   "model": "pm1:16x16k128",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 60,
+   "needs": [
+    "pm1_base_16x16k128"
+   ]
+  },
+  {
+   "name": "pm1_base_64x64k128",
+   "allocation": "MA-1",
+   "model": "pm1:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 300,
+   "needs": [
+    "pm1_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "pm1_ind_64x64k128",
+   "allocation": "MA-1",
+   "model": "pm1:64x64k128",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 600,
+   "needs": [
+    "pm1_base_64x64k128"
+   ]
+  },
+  {
+   "name": "pm2_base_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "pm2_ind_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 30,
+   "needs": [
+    "pm2_base_4x4k4"
+   ]
+  },
+  {
+   "name": "pm2_cover_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "pm2_canary_4x4k4",
+   "allocation": "MA-1",
+   "model": "pm2_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 14,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "pm2_base_16x16k128",
+   "allocation": "MA-1",
+   "model": "pm2:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "pm2_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "pm2_ind_16x16k128",
+   "allocation": "MA-1",
+   "model": "pm2:16x16k128",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 60,
+   "needs": [
+    "pm2_base_16x16k128"
+   ]
+  },
+  {
+   "name": "pm2_base_64x64k128",
+   "allocation": "MA-1",
+   "model": "pm2:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 300,
+   "needs": [
+    "pm2_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "pm2_ind_64x64k128",
+   "allocation": "MA-1",
+   "model": "pm2:64x64k128",
+   "mode": "induction",
+   "depth": 1,
+   "limit": 300,
+   "needs": [
+    "pm2_base_64x64k128"
+   ]
+  },
+  {
+   "name": "lc_base_4x4k4",
+   "allocation": "MA-2",
+   "model": "lc:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "lc_ind_4x4k4",
+   "allocation": "MA-2",
+   "model": "lc:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "lc_base_4x4k4"
+   ]
+  },
+  {
+   "name": "lc_cover_4x4k4",
+   "allocation": "MA-2",
+   "model": "lc:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": []
+  },
+  {
+   "name": "lc_canary_4x4k4",
+   "allocation": "MA-2",
+   "model": "lc_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "lc_base_16x16k128",
+   "allocation": "MA-2",
+   "model": "lc:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "lc_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "lc_ind_16x16k128",
+   "allocation": "MA-2",
+   "model": "lc:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "lc_base_16x16k128"
+   ]
+  },
+  {
+   "name": "lc_base_64x64k128",
+   "allocation": "MA-2",
+   "model": "lc:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "lc_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "lc_ind_64x64k128",
+   "allocation": "MA-2",
+   "model": "lc:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "lc_base_64x64k128"
+   ]
+  },
+  {
+   "name": "k_base_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "k_ind_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "k_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "k_cover_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": []
+  },
+  {
+   "name": "k_canary_4x4k4",
+   "allocation": "MA-3",
+   "model": "k_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "k_base_16x16k128",
+   "allocation": "MA-3",
+   "model": "k:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "k_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "k_ind_16x16k128",
+   "allocation": "MA-3",
+   "model": "k:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "k_base_16x16k128",
+    "lc_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "k_base_64x64k128",
+   "allocation": "MA-3",
+   "model": "k:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "k_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "k_ind_64x64k128",
+   "allocation": "MA-3",
+   "model": "k:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "k_base_64x64k128",
+    "lc_ind_64x64k128"
+   ]
+  },
+  {
+   "name": "sc_base_4x4k4",
+   "allocation": "MA-6",
+   "model": "sc:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "sc_ind_4x4k4",
+   "allocation": "MA-6",
+   "model": "sc:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "sc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "sc_cover_4x4k4",
+   "allocation": "MA-6",
+   "model": "sc:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": []
+  },
+  {
+   "name": "sc_canary_4x4k4",
+   "allocation": "MA-6",
+   "model": "sc_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "sc_base_16x16k128",
+   "allocation": "MA-6",
+   "model": "sc:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "sc_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "sc_ind_16x16k128",
+   "allocation": "MA-6",
+   "model": "sc:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "sc_base_16x16k128",
+    "lc_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "sc_base_64x64k128",
+   "allocation": "MA-6",
+   "model": "sc:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "sc_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "sc_ind_64x64k128",
+   "allocation": "MA-6",
+   "model": "sc:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "sc_base_64x64k128",
+    "lc_ind_64x64k128"
+   ]
+  },
+  {
+   "name": "fl_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "fl:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": []
+  },
+  {
+   "name": "fl_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "fl:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "fl_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "fl_cover_4x4k4",
+   "allocation": "MA-7",
+   "model": "fl:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": []
+  },
+  {
+   "name": "fl_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "fl_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [],
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "fl_base_16x16k128",
+   "allocation": "MA-7",
+   "model": "fl:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "fl_ind_4x4k4"
+   ]
+  },
+  {
+   "name": "fl_ind_16x16k128",
+   "allocation": "MA-7",
+   "model": "fl:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "fl_base_16x16k128",
+    "lc_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "fl_base_64x64k128",
+   "allocation": "MA-7",
+   "model": "fl:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "fl_ind_16x16k128"
+   ]
+  },
+  {
+   "name": "fl_ind_64x64k128",
+   "allocation": "MA-7",
+   "model": "fl:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "fl_base_64x64k128",
+    "lc_ind_64x64k128"
+   ]
+  }
+ ]
+}
