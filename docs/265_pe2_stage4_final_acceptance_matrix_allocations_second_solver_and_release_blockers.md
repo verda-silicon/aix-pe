@@ -126,7 +126,7 @@ Not blockers: the deferred mechanisms (acknowledgment encoding and cleanup state
 |---|---|
 | non-author review RV-1 and its independence limitations | docs/261 section 5, unchanged |
 | unit tests | **330 passed at `e1864f0` and `58009c8`, four tool-invoking files excluded (`test_vinfra.py`, `test_pe2_s21_cone.py`, `test_pe1_4_closure.py`, `test_cprov.py`): preserved. The excluded tests are not re-established** |
-| the commit that adds this document | recorded by the following commit, which changes this row only |
+| `bf1580f` (the commit that adds this document; clean tree) | **334 passed, 0 failed** (330 + 4 of the record test of this round), the same four files excluded; recorded by the following commit, which changes this row only. Pure Python; no design tool is run by these tests; **the excluded tests are not re-established** |
 | Stage 3 record | docs/250, unchanged; execution closed |
 
 ## 9. Non-author review of this round (read-only; made before this commit)
