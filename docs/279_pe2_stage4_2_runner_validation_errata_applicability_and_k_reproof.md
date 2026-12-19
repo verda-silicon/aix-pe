@@ -66,4 +66,32 @@ The same group cost 30.5 s in all on E1. The never-startable `s41_relm_ind_16x16
 
 ## 4. K-accounting reproof results
 
-(section 4 is written after the execution)
+Executed once each, in the preregistered order, under policy 2 (ledger `results/pe2_s4/formal_ledger.jsonl`). Solver logs are kept per check.
+
+| check | class | cost s |
+|---|---|---|
+| `e2_k_base_4x4k4` | PASS | 5.1 |
+| `e2_k_ind_4x4k4` | PASS | 0.6 |
+| `e2_k_cover_4x4k4` | PASS (6 of 6 cover cells reached; solver status PASSED) | 5.9 |
+| `e2_k_canary_4x4k4` | EXPECTED_NEGATIVE (fails on the deliberately false line 140 only) | 5.6 |
+| `e2_k_base_16x16k128`, `e2_k_ind_16x16k128` | PASS, PASS | 0.6, 1.0 |
+| `e2_k_base_64x64k128`, `e2_k_ind_64x64k128` | PASS, PASS | 3.5, 14.3 |
+
+Total **36.6 s**. MA-3 used 450.6 of 1,039.5 s. **The K-accounting group is established on E2 at 4 x 4, 16 x 16 and 64 x 64.** It supersedes, for E2, the Stage 4 `k_*` results on E1. Those stay recorded as E1 evidence and are not transferred.
+
+### What the K group establishes, against docs/278 section 4
+
+Terms:
+- `pka`, `pkt`: the product's accepted K and declared K (16 bits).
+- `kwide`, `kawide`, `ktwide`: the block's K, the accepted K and the declared K, restated in 32-bit arithmetic independently of the engine's expressions.
+
+| required | K-group assertion(s) | status on E2 |
+|---|---|---|
+| accepted K never exceeds declared K | `k_chain`: `pka <= pkt` in every LIVE or FINAL state. Before acceptance: `k_cont` (`kawide + kwide < ktwide`) and `k_last` (`==`) | **ESTABLISHED, 3 sizes** |
+| accumulated K never exceeds accepted K | not in the K group. The engine keeps one K counter (docs/262); "accumulated" is the number of terms that reach a cell, which is the term-count link B-4 of M-5 | **NOT ESTABLISHED; obligation T-K1 of the M-5 premise matrix (docs/280)** |
+| each accepted contribution accumulated exactly once when required | not in the K group. The account-level part holds: `k_ka` (the account moves only by an acceptance), `k_ka_next` (by exactly the block's K). The cell-level part does not: the terms of an accepted block reach each cell once | **account level ESTABLISHED; cell level NOT ESTABLISHED (T-K1, T-K2)** |
+| no stale contribution crosses product boundaries | `k_ka_first`, `k_kt`: a FIRST sets the accounts and the tag from its own block only. Product boundary: `gh_history`, `gh_no_row_invalid` (gh group). The cell-level part (a cell's accumulator initialized by the product's FIRST) is not proved here | **account level ESTABLISHED; cell level NOT ESTABLISHED (T-K3)** |
+| abort and fault cleanup preserve the accounting semantics | `k_abort` (no acceptance together with an abort); `k_chain` excludes IDLE / ERROR; `fl_*` (no acceptance in ERROR) and the lifecycle list (an aborted or faulted product is IDLE or ERROR, so its accounts are dead) | **ESTABLISHED at account level, 3 sizes** |
+| successful finalization requires complete applicable K accounting | `k_final` (FINAL ⇒ `pka == pkt`), `k_fin_from` (FINAL only from a staged LAST), `k_last_stg`, `k_open`; `gh_history` (completion only after an accepted FIRST, no faulted block, not invalidated) | **ESTABLISHED, 3 sizes** |
+
+**Declared logical slice identity vs local accounting:** the group proves that the LOCAL accounts are consistent: the K accepted for a product never exceeds what it declared, and finalization happens exactly at `pka == pkt`. It does **not** prove that the accepted blocks are distinct logical operand slices, or that they together cover the declared reduction. The engine cannot observe slice identity, which is an upstream guarantee of the issuer (IO-K, open).
