@@ -269,7 +269,7 @@ def pre_committed():
 
 
 def run(alloc, rung=None, prefix=None):
-    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))];      # amendment 3: also one batch per product machine b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not any(q["name"].startswith(p["name"] + "__r") for q in AMEND)]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)
+    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not any(q["name"].startswith(p["name"] + "__r") for q in AMEND)]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)      # amendment 3: also one batch per product machine
     if not P: print(alloc, "nothing left to start"); return {}
     def pre_static():
         early.extend(C.pre_tools() + pre_committed()); return list(early)
