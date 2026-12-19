@@ -570,3 +570,14 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | IO-K; IO-F1 to IO-F5; AE-1; Reference–Operand Binding; N-10; T-1; AC-70, AC-73, AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 28 | unchanged | - |
+
+## 30. Update at the Stage 4.2 plan submission (docs/281). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED** (docs/278); Stage 4.1 evidence accepted within its demonstrated scope; Stage 4.2 revised execution plan SUBMITTED, not executed | docs/278, docs/281 |
+| M-4 K accounting | ESTABLISHED on E2 at 4 x 4, 16 x 16, 64 x 64 (account level); cell-level accumulated K open with M-5 | docs/279 section 4 |
+| M-5, M-11 | MANDATORY OPEN | docs/281 section 4 |
+| budgets | MA-3 + 320 / SA-1 − 320 (approved, recorded); K reproof 36.6 s; Stage 4.1 + 4.2 solver 2,449.8 of 10,393 s; simulation 26 of 40 | docs/279, docs/281 |
+| owner decisions open | D-1 to D-6 (allocation r2; CARB = 1 cross-partition progress; SPLIT shared B0 and write ports; M-11 larger sizes; M-2 scope; M-8 progress scope) | docs/281 section 6 |
+| every other row of sections 1 to 29 | unchanged | - |
