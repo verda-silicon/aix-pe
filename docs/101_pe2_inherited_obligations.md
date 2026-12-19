@@ -482,3 +482,23 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | **Stage 4 implementation** | **NOT AUTHORIZED; NOT STARTED.** No Stage 4 RTL, harness, tool, simulation, formal check, synthesis or numerical experiment exists | - |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 23 | unchanged; deadlines unchanged | - |
+
+## 25. Update at the Stage 4 contract review decisions and final alignment (owner's decision docs/254). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 3 | final record accepted; accepted within the approved isolated single-job contract and explicit assumptions, with two recorded formal verification limitations; execution ended | docs/254 section 1; docs/250 |
+| **S4-SA** scale association | **OPEN, MANDATORY, carried into Stage 4** (single-job case included): proposed criterion M-6 with evidence stated for either scale mechanism. Direct derivation from the protected reference state is the preferred direction, conditionally; mechanism not frozen | docs/255 R-3 to R-7; docs/258 section 2; docs/259 |
+| **S4-FL** failed launch and product invalidation | **OPEN, MANDATORY, carried into Stage 4** (single-job case included): proposed criteria M-8, M-9. Held product-error disposition selected by the owner | docs/255 X-clauses; docs/258 section 3; docs/259 |
+| Stage 4 contract | **S4C r1 PROPOSED, self-contained; direction accepted in principle; NOT APPROVED.** Twenty-one decisions open for joint approval; seventeen contradictions or gaps against the architecture-side text listed, none resolved | docs/255, docs/256, docs/261 |
+| **Stage 4 implementation** | **NOT AUTHORIZED; NOT STARTED.** No Stage 4 RTL, harness, tool, build, simulation, formal check, synthesis or numerical experiment exists | docs/254 section 2 |
+| **product-level overflow** | OPEN. The signed W 56 bound for KPRODUCT_MAX = 32,768 is DERIVED (holds at both endpoints, margin 511 x 2^39; arithmetic limit 33,025 terms); its premises B-1 to B-9 are unverified Stage 4 obligations (proposed M-5). KPRODUCT_MAX stays provisional until the owner confirms it | docs/257 |
+| persistent multi-K correctness | OPEN. Bounded multi-K differential verification approved as a mandatory Stage 4 component (proposed M-10); the long-K numerical-quality campaign stays in the following stage | docs/254 section 4; docs/259 |
+| **AE-1 full-range W 56 converter correctness** | OPEN; mandatory downstream dependency; retained in the following stage. Stage 4 boundary: accumulator state and converter-input tuple over the legal product domain; converted results only inside the validated 48-bit domain (declared total at most 129 is sufficient for that) | docs/257 section 7; docs/255 V-clauses |
+| **IO-K** | OPEN. Local block-length enforcement in the Stage 4 engine is required by the owner and is not the integrated admission chain | docs/255 K-2, N-1 |
+| named issuer and system assumptions | global product identity; tensor identity and content version; operand-view association; physical authorization and protected lifetime; distributed stale-command exclusion; reference producer guarantees: ASSUMED, not established | docs/255 N-2 to N-7 |
+| Reference–Operand Binding; IO-F1 to IO-F5; IO-G generation-safe reuse; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| T-1 target-technology feasibility; AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| budgets | the figures of docs/253 not released; the revised proposal of docs/260 not released; nothing may be executed | docs/254 section 14 |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 24 | unchanged; deadlines unchanged | - |
