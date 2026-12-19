@@ -151,3 +151,7 @@ Review R-7 (a model reviewer briefed by the author; read only; nothing executed;
 - The single-engine groups are not affected (uniform k-induction; their base depths ≥ 4; the earlier Stage 4 groups have the same form).
 
 **Reformulations (new names):** `s42_cell_bmc__r2` (depth 4, 30 s, needs the control) and `s42_cell_cover__r2` (depth 4, 30 s), within SA-1 (240 approved; 240 planned with these). The plan grows to 87 checks, 4,725 s.
+
+## 9. Amendment 10: diagnostic of the head-lemma step
+
+`s42_m5h_ind_4x4k4` FAILED on `m5_hgm_cm` (the review R-7 strengthening; base case PASS at depth 10). Preregistered: `s42_m5h_ind_4x4k4__trace` (MA-4, 30 s), the identical model and depth with the counterexample written (`expect` NEGATIVE). A diagnosis, never evidence. A reformulation, if the trace shows a missing strengthening, is a new name committed before it starts.

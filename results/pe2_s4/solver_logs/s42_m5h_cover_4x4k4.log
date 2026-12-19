@@ -1,0 +1,20 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Checking cover reachability in step 8..
+##   0:00:01  Checking cover reachability in step 9..
+##   0:00:03  Reached cover statement in step 9 at fc_top: formal/pe2_s42/s42_props.vh:104.9-104.61 ($flatten/dut.$formal/pe2_s42/s42_props.vh:104$cover$29711)
+##   0:00:03  Checking cover reachability in step 9..
+##   0:00:05  Reached cover statement in step 9 at fc_top: formal/pe2_s42/s42_props.vh:105.9-105.35 ($flatten/dut.$formal/pe2_s42/s42_props.vh:105$cover$29716)
+##   0:00:05  Checking cover reachability in step 9..
+##   0:00:05  Checking cover reachability in step 10..
+##   0:00:07  Reached cover statement in step 10 at fc_top: formal/pe2_s42/s42_props.vh:104.9-104.61 ($flatten/dut.$formal/pe2_s42/s42_props.vh:104$cover$29812)
+##   0:00:07  Checking cover reachability in step 10..
+##   0:00:09  Reached cover statement in step 10 at fc_top: formal/pe2_s42/s42_props.vh:105.9-105.35 ($flatten/dut.$formal/pe2_s42/s42_props.vh:105$cover$29817)
+##   0:00:09  Status: PASSED

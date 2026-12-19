@@ -469,6 +469,7 @@ def plan42():
     ladder("s42_dr", "dr", "MA-2", (30, 30, 20, 20, 40, 40, 60, 110), cover_depth=20, canary_depth=14)
     # MA-4 (870 of 940): M-5 per-cell accounting: the head lemma, then the chain and cell lemma (which assumes it)
     ladder("s42_m5h", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
+    j("s42_m5h_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h_ind_4x4k4 (failed on m5_hgm_cm): the identical model and depth with the counterexample written; never evidence")
     ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 250), extra=est("s42_m5h"))
     # MA-7 (650): M-8 drain timing, ownership and the cleanup rank (assumes the drain lemma)
     ladder("s42_m8", "m8", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280), extra=est("s42_dr"))
@@ -595,18 +596,21 @@ def run(alloc, rung=None, prefix=None):
             if p["mode"] == "structural":
                 stt, cost, d = S4.ex_struct(m); return stt, cost, dict(d, manifest=man["name"], config_label=m["label"], config_hash=m["hash"], size=m["size"])
             kept = os.path.join(RES, "solver_logs", p["name"] + ".log"); os.makedirs(os.path.dirname(kept), exist_ok=True)
-            stt, cost, d = S4.smtbmc_kept(m["model"], p["mode"], p["depth"], p["limit"], kept)
+            vcd = os.path.join(RES, "traces", p["name"] + ".vcd") if p.get("trace") else None      # a diagnostic: the identical check with the counterexample written
+            if vcd: os.makedirs(os.path.dirname(vcd), exist_ok=True)
+            stt, cost, d = S4.smtbmc_kept(m["model"], p["mode"], p["depth"], p["limit"], kept, vcd)
+            if vcd: d["trace"] = os.path.relpath(vcd, ROOT) if os.path.exists(vcd) else None
             d["solver_log"] = os.path.relpath(kept, ROOT); d["solver_log_sha256"] = CP.sha(kept)
             if stt in ("PASS", "FAIL"):
                 lg = open(kept).read()
                 if S4.log_status(lg) != stt: stt = "ERROR"; d["tail"] = f"runner status disagrees with the solver log ({S4.log_status(lg)})"
                 elif p["mode"] == "cover":
                     rc, uc, _ = S4.cover_cells(lg); d["covers_reached_cells"] = rc; d["covers_unreached"] = uc; d["covers_reached"] = rc
-            if p.get("expect") == "NEGATIVE" and stt == "FAIL" and not negative_ok(p["model"], d["asserts_failed"]):
+            if p.get("expect") == "NEGATIVE" and not p.get("trace") and stt == "FAIL" and not negative_ok(p["model"], d["asserts_failed"]):
                 stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the control's own failed: {d['asserts_failed'][:6]}"
             if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
             return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],
-                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "last_step") if k in d},
+                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "last_step", "trace") if k in d},
                                    **{k: m[k] for k in ("p_state_bits", "p_out_bits", "state_bits", "out_bits", "classified_bits", "compared_bits", "shared_reads_retargeted") if k in m})
         return dict(name=p["name"], allocation=p["allocation"], limit=p["limit"], kind="formal", expect=p.get("expect", "PASS"), essential=True, needs=p["needs"], execute=execute, info=dict(model=p["model"], mode=p["mode"], depth=p["depth"]))
     out = b.run([job(p) for p in P], checks=[pre_static, pre_build])
