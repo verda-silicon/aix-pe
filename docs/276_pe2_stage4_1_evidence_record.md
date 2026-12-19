@@ -21,11 +21,38 @@
 
 ## 2. Reference lifetime after abort or fault (docs/274 section 5): contract mapping
 
-(to be completed with T2)
+Implementation: AM-31 (docs/275 section 3), RTL `b1e0f11` (ENG-P sha256 `aced694c132cbb3af3b1acea15439eaf982d4b4595eeaf7f43f49e5b4061500d`). Internal bookkeeping `rpr` per partition; no externally visible state; the refusal is the existing configuration-action refusal indication.
 
-## 3. Evidence applicability matrix
+| owner's requirement (docs/274 section 5) | where it is met | architecture revision 3 clause it maps to |
+|---|---|---|
+| the reference configuration of an ABORTED product stays protected until every consumer has been retired or squashed | after an abort of a LIVE or FINAL product with a launched slot, `rpr` is set; while it is set, WRITE, COMMIT and CLEAR of that partition are refused; it is cleared in the cycle the product's squashed slot releases its last row | **E4-64** ("persistent state is reused only after safe retirement of outstanding work"); **E4-35** (reuse of the reference storage never changes what earlier work is converted with); **E4-37** (no reference of an ended product is usable, none of the next product's scale comes from elsewhere) |
+| ... of a FAULTED product | the held ERROR lasts until the cleanup has completed, i.e. until the faulted product's squashed slot has gone (S4C r2 AM-7, AM-9, r3 AM-25; established by the fl group at 3 sizes on E1); in ERROR every configuration action is refused | **E4-89**, **E4-64** r3 ("the held ERROR persists until its cleanup has COMPLETED") |
+| no new reference writes, commits or product initialization while unsafe consumers remain | configuration actions refused (above); a product initialization needs a COMMITTED configuration, which cannot be reached while they are refused; a reference-using standalone job likewise | E4-18 (a refused action changes nothing), E4-47 (a FIRST refused on the configuration state) |
+| suppress successful completion and stale effects of invalidated work | squashed slots offer no row and give no completion (Stage 3 abort semantics; abt_done instead of done) | E4-54, E4-62 |
+| acknowledgment, abort and cleanup progress stay available; acknowledgment is not cleanup completion | an acknowledgment is accepted in ERROR and requests the cleanup; ERROR ends only when the slot has gone; an abort is always accepted; the squashed slot releases its rows without output backpressure (discarded rows need no acceptance) | E4-91, E4-62, E4-64 |
+| simultaneous acknowledgment, abort, fault and final retirement | the retirement decides in its cycle (E1 correction); `rpr` is not set by an abort in the cycle the product's slot retires; set and clear cannot coincide (a product slot cannot exist while `rpr` is set: no FIRST can be accepted) | E4-99 (one outcome; release exactly once at cleanup) |
+| the five distinctions (invalidation, acknowledgment, cleanup, safe mutation, reuse eligibility) | invalidation: at the fault or the abort; acknowledgment: accepted in ERROR; cleanup: the squashed slot running out; safe mutation: when `rpr` is clear and no ERROR is held; reuse eligibility: product state IDLE with no ERROR, and for a reference-using product a new commit, which needs safe mutation | E4-88 to E4-91, E4-64 |
+| no global idleness; SPLIT independence | `rpr` is per partition; the other partition's configuration actions and starts are not affected | E4-67, E4-68 |
+| no unauthorized externally visible cleanup state | none added: the configuration state reads EMPTY, the product state IDLE (after an abort) as before | E4-62 (EMPTY at once), X-6 |
+| a standalone job | unchanged (accepted Stage 3 abort behaviour): `rpr` is set only for a persistent product | E4-2, E4-92 |
 
-(to be completed with T2 and kept current for every functional RTL change)
+**Contradiction check:** no clause of revision 3 requires a configuration action to be ACCEPTED after an abort while the aborted product's work runs out; E4-62's "the configuration is EMPTY at once" is kept as the observable state. **No normative contradiction found; no clarification request is submitted.** The PE text: S4C annex S-1 to S-3 (restated Stage 3 acceptance of WRITE, COMMIT, CLEAR) gains, for a partition whose persistent product was aborted, the condition "and no squashed slot of that product remains" (AM-31).
+
+## 3. Evidence applicability matrix (version 1, for E2 = `b1e0f11`; recomputed by `tools/pe2_s41_applicability.py` -> `results/pe2_s4/applicability.json`)
+
+Engines: **E0** first ENG-P `b2047b0` (`661e1eea`); **E1** corrected `d3c2d56` (`33928168`); **E2** AM-31 `b1e0f11` (`aced694c`). Both changes (E0 -> E1, E1 -> E2) sit only in the abort and acknowledgment branches of the product-state logic and in the configuration-action refusal (`rpr`, zero unless set by such an abort): neither is enabled without an abort or acknowledgment while a persistent product exists.
+
+| category (docs/274 section 2) | simulation attempts | formal attempts |
+|---|---|---|
+| earlier-engine evidence, UNAFFECTED with justified correspondence (no abort, no acknowledgment in the script) | 90 (E0) + 2 (E1) | 5: the cell bound (engine-independent) |
+| earlier-engine evidence, CONDITIONALLY REUSABLE (no product input: tied-off and single-job runs; both changes unreachable) | 82 (E0) + 3 (E1); **condition: pm1 and pm2 established on E2** | - |
+| corrected-engine (E1) evidence, conditionally reusable for E2 | 14 (abort / acknowledgment present; affected by E1 -> E2 only where a configuration action follows such an abort while the slot remains); re-establishment on E2 planned (S41-LIFE) | **44 established on E1 (lifecycle, K, failed launch, pm1, structural): the E1 -> E2 change is in their control cone: re-establishment on E2 REQUIRED (T9)** |
+| AFFECTED, re-establishment required | 40 (E0, abort or acknowledgment present) | - |
+| superseded or open (not passing) | 4 (E0) + 1 (E1), each with its own disposition | 7 |
+| diagnostic, never evidence | 1 (E0: `px_abort_wait_then_start_8_c`) is among the passing E0 runs above; counted there as a diagnostic | 1 (`pm2_ind_4x4k4__trace`) |
+| unresolved applicability | none | none |
+
+**Not transferred automatically:** the M-10 differential claim for E2 rests on the 92 unaffected runs plus the E2 re-runs; the 40 affected E0 runs are not counted for E2.
 
 ## 4. Review records
 
