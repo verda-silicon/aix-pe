@@ -91,3 +91,8 @@ First results (ledger `results/pe2_s4/formal_ledger.jsonl`): structural correspo
 | `cb_base` **TIMEOUT** at 30 s (depth 6) | not established; the step was also preregistered at depth 1 | `cb_base__r2` at depth 2 (the base case a depth-2 step needs), 100 s; `cb_ind__r2` at depth 2, 100 s. **This is a reformulation after a timeout; the limit is not justified by the timeout but by the depth change** |
 
 No property text, assumption or acceptance criterion is changed by this amendment. The failed and timed-out names stay as classified.
+
+## 9. Amendment 3 (committed before the attempts it governs)
+
+The MA-1 batches at 16 x 16 and 64 x 64 held the checks of BOTH product machines; the preflight refused each whole batch because pm2's 4 x 4 step had FAILED (`pm2_ind_4x4k4__r2`, assertion `e_data`). Batches of MA-1 are now one per size rung AND machine, so that pm1's remaining checks (`pm1_base_16x16k128`, `pm1_ind_16x16k128`, `pm1_base_64x64k128`, `pm1_ind_64x64k128` at its preregistered 600 s) can run. Nothing else changes. **No reformulation of the timed-out scale-association checks (`sc_base_4x4k4`, `sc_cover_4x4k4`, `sc_canary_4x4k4`) and none of the failed pm2 step is made in this campaign: neither cause has been analysed, and a reformulation chosen without analysis is what cost Stage 3 its timeouts.**
+

@@ -268,8 +268,8 @@ def pre_committed():
     return f + [f"source missing: {s}" for s in SRC if not os.path.exists(os.path.join(ROOT, s))]
 
 
-def run(alloc, rung=None):
-    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell")))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not any(q["name"].startswith(p["name"] + "__r") for q in AMEND)]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)
+def run(alloc, rung=None, prefix=None):
+    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))];      # amendment 3: also one batch per product machine b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not any(q["name"].startswith(p["name"] + "__r") for q in AMEND)]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)
     if not P: print(alloc, "nothing left to start"); return {}
     def pre_static():
         early.extend(C.pre_tools() + pre_committed()); return list(early)
@@ -308,7 +308,7 @@ if __name__ == "__main__":
     if a == ["plan"]:
         os.makedirs(RES, exist_ok=True); json.dump(dict(stage=STAGE, policy=X.POLICY, allocations=ALLOC, groups=GROUPS, cuts=CUTS, checks=plan()), open(os.path.join(RES, "plan_formal.json"), "w"), indent=1)
         print(len(plan()), {a_: sum(p["limit"] for p in plan() if p["allocation"] == a_) for a_ in ALLOC})
-    elif len(a) in (2, 3) and a[0] == "run" and a[1] in ALLOC:
-        run(a[1], a[2] if len(a) == 3 else None)                    # amendment 2: one batch per allocation AND size rung
+    elif len(a) in (2, 3, 4) and a[0] == "run" and a[1] in ALLOC:
+        run(a[1], a[2] if len(a) >= 3 else None, a[3] if len(a) == 4 else None)                    # amendment 2: one batch per allocation AND size rung
     else:
         sys.exit(__doc__)
