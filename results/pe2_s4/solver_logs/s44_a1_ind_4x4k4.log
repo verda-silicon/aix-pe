@@ -1,0 +1,6 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Trying induction in step 2..
+##   0:00:00  Trying induction in step 1..
+##   0:00:00  Trying induction in step 0..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/
+## RUNNER: the solver process group was killed at the check's limit; the lines above are its partial output (docs/276 erratum E-4)

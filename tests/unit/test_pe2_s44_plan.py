@@ -16,7 +16,9 @@ def test_ceilings():
 def test_prerequisites_and_names():
     P = U.plan44(); names = {p["name"] for p in P}
     good = {e["name"] for e in map(json.loads, open(U.T.LEDGER)) if e["event"] == "result" and e["class"] in ("PASS", "EXPECTED_NEGATIVE")}
-    assert not (names & {e["name"] for e in map(json.loads, open(U.T.LEDGER)) if e["event"] == "attempt"})
+    import subprocess                                                   # no Stage 4.4 name was attempted before the preregistration (the ledger at fc46b45)
+    pre = subprocess.check_output(["git", "-C", ROOT, "show", "fc46b45:results/pe2_s4/formal_ledger.jsonl"], text=True).splitlines()
+    assert not (names & {e["name"] for e in map(json.loads, pre) if e["event"] == "attempt"})
     for p in P:
         for d in p["needs"]: assert d in names or d in good, (p["name"], d)
     assert not any(p["name"].startswith("s44_m6ds") for p in P)          # withdrawn: repeat of a timed-out formulation (review R-9)
