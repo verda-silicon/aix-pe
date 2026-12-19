@@ -17,6 +17,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__)]
 import pe2_s42_formal as T  # noqa: E402
 V, CP, X, F, S4 = T.V, T.CP, T.X, T.F, T.S4
+_PLAN42 = T.plan42                                                   # the Stage 4.2 plan, captured before run44 patches T.plan42 (erratum E-8, docs/291 section 9)
 
 STAGE44 = "4.4"
 CAPS = {"MA-8": 290, "MA-1": 150, "MA-6": 180, "MA-3": 130, "MA-7": 220}          # docs/290 section 2: 970 s in all, charged only to these existing allocations
@@ -107,7 +108,7 @@ def plan44():
     est = lambda pre: (lambda s: [f"{pre}_base_{s}", f"{pre}_ind_{s}"])
     for m in PKGS: m.plan(j, lc, est)
     names = [p["name"] for p in P]; assert len(set(names)) == len(names)
-    old = {p["name"] for p in T.plan42()}; assert not (set(names) & old), set(names) & old
+    old = {p["name"] for p in _PLAN42()}; assert not (set(names) & old), set(names) & old
     for a in {p["allocation"] for p in P}:
         assert a in CAPS, a
         L = [p["limit"] for p in P if p["allocation"] == a]; assert max(L) <= 300 and sum(L) <= CAPS[a] - MARGIN, (a, sum(L))

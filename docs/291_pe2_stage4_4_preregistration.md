@@ -228,3 +228,13 @@ Five independent reviewers (none wrote the models) read the actual models and bu
   - The tie-off is complete and character for character the Stage 4.2 one. The memory audit holds.
   - The stale 16x16 directories built with live writes are not reused: every M-7 build starts from an empty directory.
   - F3 no longer applies.
+
+## 9. Erratum E-8 (runner defect; committed before any check started)
+
+**What happened.** The first `run MA-7` (ledger n 985) was REFUSED by the preflight with "results/pe2_s4/plan_formal_s44.json is not committed". The file was committed (`fc46b45`), so that message was wrong. **No check started**, and the 14 MA-7 checks were recorded NOT_RUN (PREFLIGHT_REFUSED, n 986 to 999).
+
+**Cause.** `run44` patches the Stage 4.2 module's `plan42` with the Stage 4.4 plan before it calls the Stage 4.2 `run`. The preflight's `plan44()` then compared the Stage 4.4 names with the patched `plan42`, found every name overlapping, and failed. The failure was reported as an uncommitted plan.
+
+**Fix.** The original `plan42` is captured at import (`_PLAN42`). Nothing in any model, plan entry, limit or allocation changes, and the plan file is unchanged. Precedent: erratum E-6 (docs/279).
+
+**Rerun.** The same MA-7 batch runs once; a refused preflight starts nothing, and `Batch.started()` counts attempts only.
