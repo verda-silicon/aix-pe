@@ -362,9 +362,10 @@ def gen_ps(p, g):
     elif case == "backpressure":                                     # output backpressure on one partition only, then on the other: values never change; whether the other partition
         for v in (0, 1):                                             # drains meanwhile depends on the shared converter bank's arbitration (the stated exception of P-1) and is recorded
             d = [setup(0, nb=2), setup(1, nb=2)]
-            for x in d:
-                while left(x): step(x)
-            g.L += [f"O {int(v != 0)} {int(v != 1)}", "D 400", f"H {X.FINAL if v == 0 else ANY} {X.FINAL if v == 1 else ANY}", "O 1 1"]; fin(d[1 - v]); fin(d[v])
+            for x in d: step(x)
+            g.L.append(f"O {int(v != 0)} {int(v != 1)}")              # the hold is in force BEFORE the LAST blocks are presented (run ps_backpressure_8_c applied it after them: the product had already drained)
+            for x in d: step(x)
+            g.L += ["D 400", f"H {X.FINAL if v == 0 else ANY} {X.FINAL if v == 1 else ANY}", "O 1 1"]; fin(d[1 - v]); fin(d[v])
         g.L.append("P 60"); d = [setup(0, nb=3, K=3 * g.KMAX), setup(1, nb=3, K=3 * g.KMAX)]
         for x in d + d + d: step(x)
         fin(d[0]); fin(d[1]); g.hit("output_backpressure_one_partition")
