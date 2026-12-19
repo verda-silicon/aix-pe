@@ -525,3 +525,21 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 25 | unchanged; deadlines unchanged | - |
 | addendum (after the push of docs/265) | the architecture-side contract moved to revision 2 (`aix-arch` docs/137 at `6938005e`) while the package was written. Against it: PA-1, PA-2, PA-4 RESOLVED; PA-3 remains for the evidence rule E4-95 only; **RB-2 (mode change while a configuration is not EMPTY) remains an unresolved semantic difference in the PE's reading; RB-1 remains as a tool decision;** RB-3 is no longer a semantic difference and becomes a release decision on the verified extent of SPLIT; the PE amendment AM-11 (successor index) and the proposal of AM-18 are withdrawn. A full re-mapping against revision 2 is owed and not done | docs/266 |
+
+## 27. Update at the final contract decisions and conditional implementation release (owner's decision docs/267). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 4 contract | **S4C r3**, mapped clause by clause against the architecture-side contract revision 3 (`aix-arch` docs/139 at `4f6c7f9b`, final and immutable): 101 clauses, none differs; one reading recorded (abort of a faulted product) | docs/268, docs/270 |
+| RB-1 tuple comparator | resolved by the owner: a verification-only checker derived from the numerical clauses; `model/` unchanged | docs/267 section 3; docs/269 section 3 |
+| RB-2 mode change | resolved by the owner: the accepted Stage 3 behaviour; architecture text amended (E4-66 revision 3) | docs/267 section 2; docs/268 AM-22 |
+| RB-3 / RD-1 two products in SPLIT | resolved by the owner: supported; basic two-product correctness is mandatory Stage 4 coverage | docs/267 section 4; docs/269 section 2.1 |
+| PA-1 to PA-4 | all resolved in the architecture text (revisions 2 and 3) | docs/268 section 5 |
+| **Stage 4 implementation** | **CONDITIONALLY AUTHORIZED by the owner; the ten release prerequisites recorded as satisfied; implementation proceeds from the commit after docs/270.** Budgets in force: 236 simulation attempts; 11,290 solver-seconds; 4 synthesis attempts | docs/267 section 10; docs/270 |
+| second solver | not installed, not executed; deferred option | docs/267 section 9 |
+| **S4-SA**, **S4-FL**, product-level overflow, persistent multi-K correctness | OPEN, mandatory Stage 4 criteria (M-6, M-8, M-5, M-10); nothing established yet | docs/269 |
+| **IO-K**; IO-F1 to IO-F5; **AE-1**; Reference–Operand Binding; IO-G; aliasing paths; distributed admission and progress; T-1; AC-70, AC-73, AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| successor-block identity and ordering, duplicate exclusion, operand views | NAMED ISSUER GUARANTEES (new N-10); not enforced by the isolated engine; integrated verification | docs/268 AM-24 |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 26 | unchanged; deadlines unchanged | - |
+
