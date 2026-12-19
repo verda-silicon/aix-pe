@@ -222,3 +222,25 @@ Minors and their dispositions:
 ## 10. Stage 4.1 simulation batch 2 on E2 (`build/pe2_s4/sim41b.out`)
 
 16 of 16 PASS: S41-K `pk_refusals_8_c__e2`, `pk_refusals_16_c__e2`, `px_fault_first_8_c__e2`, `px_fault_last_8_c__e2`, `px_refusal_no_effect_8_c__e2`, `pk_unequal_64_c__e2`; S41-SPLIT `ps_fault_p0_8_c__e2`, `ps_abort_p1_8_c__e2`, `ps_random_8_c__e2`, `ps_nested_8_c__e2`, `ps_backpressure_8_c__e2`, `ps_mode_8_c__e2`, `ps_random_64_c_bp__e2`, `ps_fault_p1_abort_64_c__e2`; S41-MON correspondence samples `ph1_two_tiles__e2`, `pr_sd_ir13_abort_in_use__e2`. Stage 4.1 attempts: 26 of 40 (LIFE 8/12, SPLIT 8/8, K 6/8, MON 4/6, M2 0/6); Stage 4 unchanged at 236/236. The runner's closing line "attempts started so far: 262 of ceiling 236" counts both stages against the Stage 4 ceiling: a display defect only. The preflight enforces the two ceilings separately (`tools/pe2_s4.py` lines 168–169).
+
+## 11. Amendment 5 results (batch `build/pe2_s4/formal44.out`) and amendment 6
+
+| check | class | cost s | reading |
+|---|---|---|---|
+| `s41_gh2_base_4x4k4` | PASS | 3.8 | |
+| `s41_gh2_ind_4x4k4` | **DUT_FAILURE** | 0.5 | fails on `gh_rel_slot` (line 240): with the release counted, the product holds a slot again in the step's last state. The `gh_release_once` failure of `s41_gh` is gone |
+| `s41_gh2_cover_4x4k4` | PASS | 10.4 | all three named covers reached |
+| `s41_gh2_canary_4x4k4` | EXPECTED_NEGATIVE | 4.1 | |
+| `s41_relm_canary_4x4k4__r3` | **EXPECTED_NEGATIVE** | 4.6 | **the first effective control of the relation: it fails on `u_obs.e_data`** (state). This makes `s41_relm_ind_4x4k4__r2` a controlled result |
+| `s41_scd_base_4x4k4__r2`, `s41_scd_ind_4x4k4` | PASS, PASS | 0.2, 1.2 | snapshot properties established at 4 x 4 |
+| `s41_scd_canary_4x4k4__r2` | EXPECTED_NEGATIVE | 71.0 | |
+| `s41_scd_base_16x16k128` | PASS | 1.0 | |
+| `s41_scd_ind_16x16k128` | TIMEOUT | 60.0 | killed in step 0 |
+| `s41_relm_base_16x16k128__r2` | TIMEOUT | 150.0 | killed before step 0. **The relation at 16 x 16 is NOT ESTABLISHED** |
+| `e2_pm2m_ind_16x16k128__r2` | TIMEOUT | 300.0 | killed in step 0. **M-2's product machine with the memories compared is established at 4 x 4 only** |
+| `s41_scc_base_64x64k128__r2` | PASS | 19.7 | |
+| `s41_scc_ind_64x64k128` | TIMEOUT | 150.0 | killed in step 1 |
+
+No further reformulation of the timed-out checks is preregistered. The only available form is the unchanged formulation at a longer limit, and that is no discriminating objective (docs/274 sections 8 and 14). They stay TIMEOUT, and their properties are NOT ESTABLISHED at those sizes. Their never-started dependents stay NOT RUN.
+
+**Amendment 6 (committed before it is started):** `s41_gh2_ind_4x4k4__trace`, MA-7, depth 2, limit 30 s. It is the identical model and depth with the counterexample written: a diagnostic only, never evidence. MA-7 fit: 594.3 of 1,412.3 s, with the remaining `s41_gh2` 16 x 16 and 64 x 64 checks at their limits.

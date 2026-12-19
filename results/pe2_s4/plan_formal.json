@@ -2355,6 +2355,19 @@
    ],
    "stage": "4.1",
    "reason": "docs/276 section 9 amendment 5: e2_pm2m_ind_16x16k128 TIMED OUT at 60 s inside step 0 (its log); the 4 x 4 step needed 66.9 s, so 60 s at 16 x 16 could not have sufficed: one attempt at 300 s"
+  },
+  {
+   "name": "s41_gh2_ind_4x4k4__trace",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 11 amendment 6: DIAGNOSTIC of s41_gh2_ind_4x4k4 (failed on gh_rel_slot): the identical model and depth with the counterexample written; never evidence"
   }
  ]
 }

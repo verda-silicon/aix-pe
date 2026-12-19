@@ -142,6 +142,7 @@ def plan41():
     j("s41_relm_canary_4x4k4__r3", "MA-3", "rel_canary:4x4k4", "bmc", 8, 60, expect="NEGATIVE", reason=A5 + "erratum E-5: both earlier relation controls ran on the PLAIN relation model (the define did not reach rel_top.sv); the first effective control")
     j("s41_relm_base_16x16k128__r2", "MA-3", "rel:16x16k128", "bmc", 2, 150, ["s41_relm_ind_4x4k4__r2"], reason=A5 + "s41_relm_base_16x16k128 TIMED OUT at 40 s before the solver began step 0 (its log): one attempt at 150 s that discriminates set-up cost from a hard base case")
     j("e2_pm2m_ind_16x16k128__r2", "MA-1", "pm2:16x16k128", "induction", 2, 300, ["e2_pm2m_base_16x16k128"], reason=A5 + "e2_pm2m_ind_16x16k128 TIMED OUT at 60 s inside step 0 (its log); the 4 x 4 step needed 66.9 s, so 60 s at 16 x 16 could not have sufficed: one attempt at 300 s")
+    j("s41_gh2_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason="docs/276 section 11 amendment 6: DIAGNOSTIC of s41_gh2_ind_4x4k4 (failed on gh_rel_slot): the identical model and depth with the counterexample written; never evidence")
     for q in P:                                                     # amendment 4: before its start a check's limit may be raised (never lowered below a started cost); the planned ladder entries below never started
         if q["name"] in ("s41_scd_ind_4x4k4",): q["limit"] = 60
         if q["name"] == "s41_scc_ind_64x64k128": q["limit"] = 150

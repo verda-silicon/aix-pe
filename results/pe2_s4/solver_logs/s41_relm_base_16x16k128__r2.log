@@ -1,0 +1,3 @@
+##   0:00:00  Solver: z3
+
+## RUNNER: the solver process group was killed at the check's limit; the lines above are its partial output (docs/276 erratum E-4)
