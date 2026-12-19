@@ -610,3 +610,20 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | content versions (aix-arch docs/144 CVH-P2) | confirmed: no generation, entry or PE context identity used as a content version | docs/288 section 4 |
 | solver time | 275.6 s of the 870 s MA-4 release; cumulative 3,719.3 of 10,393 s | docs/289 section 6 |
 | every other row of sections 1 to 31 | unchanged | - |
+
+## 33. Update at the Stage 4.4 submission (docs/290 to docs/294). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED**; Stage 4.4 submitted on `pe2/stage4.4`; E2 `b1e0f11` unchanged | docs/294 |
+| M-5 | head lemma (3 sizes) and per-cell 4x4 / 16x16 accepted as scoped evidence (docs/290); 64x64 and finalization OPEN; plan docs/292 | docs/290, docs/292 |
+| M-8 | M8-K established (4x4); M8-T step FAILED on `m8t_own`; last-contribution lemma `m8l_last` formulated and reviewed, NOT RUN | docs/294 |
+| M-2 | L1b and O established at 4x4; L3 TIMEOUT; output data OPEN | docs/294 |
+| M-6 | M6-DP (16), M6-L2 (16), M6-FL (16, 64) established; frame M6-FS TIMEOUT; 64x64 derivation OPEN | docs/294 |
+| M-7 | 16x16 components TIMEOUT | docs/294 |
+| M-11 | ctl / arr components established at 4x4; out component FAILED (undiagnosed); condition LC-W (lifecycle list under live writes) not established | docs/294 |
+| D-3 | ILK-0 registered as a strengthening after the earlier failure; I-1, I-2 planned; failed records retained | docs/292 |
+| D-2 | HS-A (shared converter with holding stages) recommended; E4-106 stable stream | docs/293 |
+| E4-102 | approved by aix-arch docs/152; RPI-A / RPI-B supplement requested; VR-1 safe-retirement check planned | docs/293 |
+| solver time | 384.9 s of 970 s; cumulative 4,104.2 of 10,393 s | docs/294 |
+| every other row of sections 1 to 32 | unchanged | - |
