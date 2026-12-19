@@ -244,6 +244,10 @@ def pm_base(v, size, defs, work):
     FR.ys(f"read_verilog -formal -sv {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
           f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
     par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["pm_top"]; ffq = set()
+    if mm:                                                          # review R-2: the memories left UNMAPPED must be exactly those that reach only free data; anything else refuses the build
+        left_mem = sorted(c["parameters"].get("MEMID", "").lstrip("\\") for c in mod["cells"].values() if c["type"].startswith("$mem"))
+        want = sorted(f"u{i}.{x}" for x in (("bufA", "bufB0", "bufB1") + (("sea", "seb") if v == "pm2" else ())) for i in (0, 1))
+        if left_mem != want: raise V.InfraError(f"{v} memories left unmapped: {left_mem}, expected {want}")
     for cn, c in mod["cells"].items():
         if S.is_ff(c["type"]): ffq |= {b for b in c["connections"]["Q"] if isinstance(b, int)}
     reg = {n: len(wv["bits"]) for n, wv in mod["netnames"].items() if not wv.get("hide_name", 0) and not n.startswith("$") and wv["bits"] and all(isinstance(b, int) and b in ffq for b in wv["bits"])}

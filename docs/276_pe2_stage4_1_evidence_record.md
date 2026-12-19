@@ -121,3 +121,7 @@ The changes after the review were not reviewed again.
 
 Not an RTL defect in any of the three. The superseded 4 x 4 checks stay in the ledger with their classes; their seconds count against their allocations.
 
+### R-2: focused non-author review of the two changes of section 7 (before any solver attempt on them)
+
+Same method and limitations as R-1 (same model family, briefed by the author, reading only, no tool run, not human sign-off). Scope: the lifecycle line `p_slot_su` and the memory mapping of the product machine and the relation. Findings: nothing blocking or major. It argues `p_slot_su` true (the only writer of a slot's reference flag is a launch into a FREE slot; a FIRST always uses references) and that, with it, the AM-31 line is inductive at depth 2; that the memories left unmapped (operand buffers; in pm2 the scale snapshots) reach only data the abstraction leaves free, every read in both engines checked; that the mapped words match the classification and the widths are as expected (pm2 320 bits, rel 576); that their equality is inductive. MINOR: the completeness check still saw flip-flops only, so an unexpected memory would again be silently uncompared: **adopted** (the build now refuses unless the unmapped memories are exactly the expected list). NOTE: a misplaced comment tag: corrected. Not checked: the built netlist, 16 x 16 and 64 x 64, the other lifecycle lines.
+
