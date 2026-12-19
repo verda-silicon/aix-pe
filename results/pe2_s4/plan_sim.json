@@ -3607,6 +3607,21 @@
    "serves": "M-8",
    "allocation": "SIM-M",
    "bench": "directed4"
+  },
+  {
+   "name": "px_abort_staged_resident_8_c",
+   "size": "8",
+   "args": {
+    "case": "abort_staged",
+    "resident": 1
+   },
+   "diagnostic_of": "px_abort_staged_8_c__r2",
+   "reason": "px_abort_staged_8_c__r2 (on the corrected engine) FAILED on a bench timeout only: under total backpressure the scenario waited for an operand context that a stalled stream still read; every tuple and event otherwise as expected. SCENARIO defect. This variant loads the staged product's operands first and lets the earlier jobs share the other context. Last contingency attempt; the failed run stays FAILED",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4"
   }
  ]
 }

@@ -245,9 +245,17 @@ def gen_px(p, g):
     elif case in ("abort_live", "abort_final", "abort_staged"):
         m, n = max(2, g.shape(pp)[0]), max(2, g.shape(pp)[1]); ks = [g.KMAX, g.KMAX, max(1, g.KMAX // 2)]; blocks, ra, rb = g.product_ops(m, n, ks); g.refs(pp, ra, rb); g.tag += 1; tag = g.tag; g.none.add(tag)
         if case == "abort_staged":                              # two earlier jobs hold both slots under backpressure, so the accepted FIRST stays staged; the abort drops all three
-            g.o._empty(pp); g.L.append(f"L {pp} 1"); g.L.append("P 100")
-            for _ in range(2): g.single(pp, m, g.KMAX, n, wait=False); g.none.add(g.pending[1])
-            g.L.append("D 100"); g.refs(pp, ra, rb); A, B = blocks[0]; c = g.load(pp, A, B); _, ok = g.start(pp, X.FIRST, 1, m, ks[0], n, c, kt=sum(ks), tag=tag); assert ok
+            g.o._empty(pp); g.L.append(f"L {pp} 1")
+            if a.get("resident"):                                   # (amendment after px_abort_staged_8_c__r2: the staged product's operands are loaded FIRST into context 0 and the
+                A, B = blocks[0]; c = g.load(pp, A, B, ctx=0)       # two earlier jobs share context 1 by residency, so no load waits for a context that a stalled stream still reads)
+                As, Bs = g.ops(m, g.KMAX, n); cs = g.load(pp, As, Bs, ctx=1); g.L.append("P 100")
+                for _ in range(2):
+                    ts, ok = g.start(pp, X.SINGLE, 0, m, g.KMAX, n, cs); assert ok and g.launched(pp, As, Bs) == "OK"; g.none.add(ts)
+                g.L.append("D 100"); g.refs(pp, ra, rb); _, ok = g.start(pp, X.FIRST, 1, m, ks[0], n, c, kt=sum(ks), tag=tag); assert ok
+            else:
+                g.L.append("P 100")
+                for _ in range(2): g.single(pp, m, g.KMAX, n, wait=False); g.none.add(g.pending[1])
+                g.L.append("D 100"); g.refs(pp, ra, rb); A, B = blocks[0]; c = g.load(pp, A, B); _, ok = g.start(pp, X.FIRST, 1, m, ks[0], n, c, kt=sum(ks), tag=tag); assert ok
             g.L += ["D 60", f"H {X.LIVE} {ANY}" if pp == 0 else f"H {ANY} {X.LIVE}"]
         else:
             if case == "abort_final": g.L.append("P 100")
