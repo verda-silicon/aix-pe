@@ -12,6 +12,10 @@ def test_cover_counting_by_cell_on_the_recorded_log_of_the_erratum():
 def test_cover_counting_synthetic():
     log = "Reached cover statement in step 9 at top: f.vh:1.1-1.2 ($c$1)\nReached cover statement in step 10 at top: f.vh:1.1-1.2 ($c$2)\nUnreached cover statement at top: f.vh:2.1-2.2 ($c$3)\nStatus: FAILED\n"
     rc, uc, st = F.cover_cells(log); assert rc == ["$c$1", "$c$2"] and len(uc) == 1 and st == "FAILED"
+    named = "Reached cover statement in step 6 at pm_top: u_obs.c_split\nReached cover statement in step 6 at pm_top: u_obs.c_done\nStatus: PASSED\n"      # erratum E-3
+    assert F.cover_cells(named)[0] == ["u_obs.c_done", "u_obs.c_split"]
+    for n in ("e2_pm1_cover_4x4k4", "e2_pm2_cover_4x4k4", "s41_rel_cover_4x4k4"):       # the recorded logs of the three misclassified covers
+        lg = open(os.path.join(ROOT, "results/pe2_s4/solver_logs", n + ".log")).read(); rc, uc, st = F.cover_cells(lg); assert st == "PASSED" and uc == [] and len(rc) == (6 if n.startswith("s41") else 2)
     assert F.log_status("##  Status: passed\n") == "PASS" and F.log_status("Status: FAILED") == "FAIL" and F.log_status("crash") is None
 
 def test_classification():

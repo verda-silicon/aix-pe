@@ -103,7 +103,7 @@ def plan41():
     ladder("s41_sca", "sca", "MA-5", (30, 30, 60, 30, 40, 60, 40, 130)); ladder("s41_scc", "scc", "MA-5", (30, 30, 60, 30, 40, 60, 40, 50))
     ladder("s41_scb", "scb", "MA-6", (30, 30, 60, 30, 40, 60, 40, 130)); ladder("s41_scd", "scd", "MA-6", (30, 30, 60, 30, 40, 60, 40, 130))
     for v, alloc, l64 in (("pm1", "MA-1", 600), ("pm2", "MA-1", 300), ("rel", "MA-3", 300)):     # pm1 at 64 x 64: the 600 s exception of docs/272 section 3 (completed in 487.5 s on E1)
-        pre = {"pm1": "e2_pm1", "pm2": "e2_pm2", "rel": "s41_rel"}[v]; b64 = 130 if v == "rel" else 60 if v == "pm1" else 300
+        pre = {"pm1": "e2_pm1", "pm2": "e2_pm2", "rel": "s41_rel"}[v]; b64 = 80 if v == "rel" else 60 if v == "pm1" else 300      # rel: 130 -> 80 by amendment (before its start), to fit MA-3 with the diagnostic and the cover rerun
         j(f"{pre}_base_4x4k4", alloc, f"{v}:4x4k4", "bmc", 6, 30); j(f"{pre}_ind_4x4k4", alloc, f"{v}:4x4k4", "induction", 2, 30, [f"{pre}_base_4x4k4"])
         j(f"{pre}_cover_4x4k4", alloc, f"{v}:4x4k4", "cover", 14, 60 if v == "rel" else 30); j(f"{pre}_canary_4x4k4", alloc, f"{v}_canary:4x4k4", "bmc", 14, 30, expect="NEGATIVE")
         j(f"{pre}_base_16x16k128", alloc, f"{v}:16x16k128", "bmc", 2, 60, [f"{pre}_ind_4x4k4"]); j(f"{pre}_ind_16x16k128", alloc, f"{v}:16x16k128", "induction", 2, 60, [f"{pre}_base_16x16k128"])
@@ -112,6 +112,10 @@ def plan41():
     for s in SIZES:
         j(f"e2_st_ref_{s}", "MA-9", f"ref:{s}", "structural", 0, 0); j(f"e2_st_xc_{s}", "MA-9", f"xc:{s}", "structural", 0, 0)
         if s != "16x16k128": j(f"e2_st_inst_{s}", "MA-9", f"inst:{s}", "structural", 0, 0)
+    for nm, alloc, model in (("e2_lc_ind_4x4k4", "MA-2", "lc:4x4k4"), ("e2_pm2_ind_4x4k4", "MA-1", "pm2:4x4k4"), ("s41_rel_ind_4x4k4", "MA-3", "rel:4x4k4")):      # amendment: the three failed steps, re-run with the counterexample written
+        j(nm + "__trace", alloc, model, "induction", 2, 30, trace=True, expect="NEGATIVE", reason=f"DIAGNOSTIC of {nm} (failed): the identical model and depth with the counterexample written; never evidence")
+    for v, alloc in (("e2_pm1", "MA-1"), ("e2_pm2", "MA-1"), ("s41_rel", "MA-3")):     # amendment, erratum E-3: the covers classified VACUOUS by the runner (the solver reached every cover)
+        j(f"{v}_cover_4x4k4__r2", alloc, f"{v.split('_')[1]}:4x4k4", "cover", 14, 30, reason="erratum E-3: runner miscount of labelled covers")
     for s in ("4x4k4", "64x64k128"):                                 # amendment: the property file was edited while e2_st_inst_* ran; which version their models used cannot be shown: run again on the final file
         j(f"e2_st_inst_{s}__r2", "MA-9", f"inst:{s}", "structural", 0, 0, reason="e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file")
     for a in REMAINDER:
@@ -294,7 +298,7 @@ HISTORICAL_DEPTH1 = {"pm1_ind_4x4k4", "pm2_ind_4x4k4", "cb_ind"}   # depth-1 ste
 
 def cover_cells(log):
     """Stage 4.1 T0: reached and unreached covers counted by COVER CELL from a solver log, and the solver's own status line"""
-    reached = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: \S+ \((\S+)\)", log)))
+    reached = sorted(set(c or nm for nm, c in re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: (\S+)(?: \((\S+)\))?", log)))      # erratum E-3: a LABELLED cover is logged by name only
     unreached = sorted(set(re.findall(r"Unreached cover statement at \S+: \S+(?: \((\S+)\))?", log)))
     st = "PASSED" if re.search(r"Status: (passed|PASSED)", log) else "FAILED" if re.search(r"Status: (failed|FAILED)", log) else None
     return reached, unreached, st

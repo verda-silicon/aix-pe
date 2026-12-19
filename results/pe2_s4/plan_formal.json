@@ -1873,7 +1873,7 @@
    "model": "rel:64x64k128",
    "mode": "bmc",
    "depth": 2,
-   "limit": 130,
+   "limit": 80,
    "needs": [
     "s41_rel_ind_16x16k128"
    ],
@@ -1981,6 +1981,78 @@
    "limit": 0,
    "needs": [],
    "stage": "4.1"
+  },
+  {
+   "name": "e2_lc_ind_4x4k4__trace",
+   "allocation": "MA-2",
+   "model": "lc:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "DIAGNOSTIC of e2_lc_ind_4x4k4 (failed): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "e2_pm2_ind_4x4k4__trace",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "DIAGNOSTIC of e2_pm2_ind_4x4k4 (failed): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s41_rel_ind_4x4k4__trace",
+   "allocation": "MA-3",
+   "model": "rel:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "DIAGNOSTIC of s41_rel_ind_4x4k4 (failed): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "e2_pm1_cover_4x4k4__r2",
+   "allocation": "MA-1",
+   "model": "pm1:4x4k4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "erratum E-3: runner miscount of labelled covers"
+  },
+  {
+   "name": "e2_pm2_cover_4x4k4__r2",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "erratum E-3: runner miscount of labelled covers"
+  },
+  {
+   "name": "s41_rel_cover_4x4k4__r2",
+   "allocation": "MA-3",
+   "model": "rel:4x4k4",
+   "mode": "cover",
+   "depth": 14,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "erratum E-3: runner miscount of labelled covers"
   },
   {
    "name": "e2_st_inst_4x4k4__r2",

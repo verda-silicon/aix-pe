@@ -19,6 +19,10 @@
 
 `pm1_ind_4x4k4`, `pm2_ind_4x4k4` (DUT_FAILURE) were run at depth 1, which gives the induction no hypothesis. Their class stays as recorded; they are no evidence about equality either way. The plan now refuses a depth-1 step at plan time (`check_plan_depths`). The depth-1 log of `pm2_ind_4x4k4` was overwritten by `pm2_ind_4x4k4__r2` (same model directory; defect of E-1); its ledger line records the failed assertions.
 
+### E-3 (version 1): three covers classified VACUOUS by the Stage 4.1 counting
+
+`e2_pm1_cover_4x4k4`, `e2_pm2_cover_4x4k4`, `s41_rel_cover_4x4k4` (recorded class VACUOUS, kept; their seconds charged): the solver logs (`results/pe2_s4/solver_logs/<name>.log`) show every cover reached and "Status: PASSED". The E-1 correction counted covers by cell, and a LABELLED cover is logged by name with no cell, so none was counted. My T0 validation tested unlabelled covers only. Corrected (a cover is keyed by its cell when the log gives one, by its name otherwise); tested on the three recorded logs; the covers are run again as `__r2`.
+
 ## 2. Reference lifetime after abort or fault (docs/274 section 5): contract mapping
 
 Implementation: AM-31 (docs/275 section 3), RTL `b1e0f11` (ENG-P sha256 `aced694c132cbb3af3b1acea15439eaf982d4b4595eeaf7f43f49e5b4061500d`). Internal bookkeeping `rpr` per partition; no externally visible state; the refusal is the existing configuration-action refusal indication.
