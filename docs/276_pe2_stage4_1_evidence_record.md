@@ -206,3 +206,19 @@ In partition 1, the window's first state has `g_rel = 1`, `pslv = 0`, no FIRST a
 | `e2_pm2m_ind_64x64k128` (never started) | MA-1 | 2 / 300 → 600 | the 600 s maximum, justified: the same property kind on pm1 needed 373.2 s on E2 (487.5 s on E1), and pm2m also compares the memories |
 
 The `s41_scd` 4 x 4 checks and the `s41_scc` 64 x 64 checks of amendment 4 are run as preregistered there (never started; E-6). Fit (started at actual cost, the rest at limit): MA-1 1,844.0 / 1,959.3; MA-3 669.4 / 719.5; MA-5 549.6 / 760.0; MA-6 761.8 / 930.0; MA-7 695.5 / 1,412.3.
+
+### R-3: non-author static review of the two harness corrections of section 9 (before any solver attempt on them)
+
+Same method and limitations as R-1/R-2: same model family, briefed by the author, reading only (the diff and the sources; no yosys, solver or test run; generated netlists not inspected), not human sign-off. Findings: **nothing blocking or major.**
+- `g_pq` is equivalent to the `$past` registers it replaces in every reachable run, also with a free reset: every use is guarded by `s4_live`, which is 0 initially. It removes the diagnosed counterexample: with one register, the increment condition is exactly what `gh_rel_pending` excludes. No legal behaviour is excluded and no assertion is weakened.
+- The define fix is complete for the current sources: the only first-pass `ifdef` is `S4_RELCANARY` in `rel_top.sv`.
+- The relation's control can fail only on STATE: an accepted WRITE diverges `sea`/`seb` (`e_data`), and COMMIT or CLEAR diverges `cst`/`cm`/`cn` (`e_ref`).
+
+Minors and their dispositions:
+1. **Applied:** every define now reaches both build passes, so a future define cannot be lost silently. The product-machine control models stay byte-identical to the recorded ones: `pm1_canary` `c88fc729…`, `pm2_canary` `c6b51695…`.
+2. **Applied:** the findings of the plain build made for the guard now count.
+3. **Recorded, not applied:** the `g_first` clear still reads its own `$past(ps)`. No assertion pairs a second copy with it, and the reviewer expects it cannot make the step fail (it is recommended, not required). The guard's extra plain-model builds are yosys elaborations; docs/274 does not count them, and they are recorded in `builds.jsonl`.
+
+## 10. Stage 4.1 simulation batch 2 on E2 (`build/pe2_s4/sim41b.out`)
+
+16 of 16 PASS: S41-K `pk_refusals_8_c__e2`, `pk_refusals_16_c__e2`, `px_fault_first_8_c__e2`, `px_fault_last_8_c__e2`, `px_refusal_no_effect_8_c__e2`, `pk_unequal_64_c__e2`; S41-SPLIT `ps_fault_p0_8_c__e2`, `ps_abort_p1_8_c__e2`, `ps_random_8_c__e2`, `ps_nested_8_c__e2`, `ps_backpressure_8_c__e2`, `ps_mode_8_c__e2`, `ps_random_64_c_bp__e2`, `ps_fault_p1_abort_64_c__e2`; S41-MON correspondence samples `ph1_two_tiles__e2`, `pr_sd_ir13_abort_in_use__e2`. Stage 4.1 attempts: 26 of 40 (LIFE 8/12, SPLIT 8/8, K 6/8, MON 4/6, M2 0/6); Stage 4 unchanged at 236/236. The runner's closing line "attempts started so far: 262 of ceiling 236" counts both stages against the Stage 4 ceiling: a display defect only. The preflight enforces the two ceilings separately (`tools/pe2_s4.py` lines 168–169).

@@ -272,7 +272,7 @@ def pm_base(v, size, defs, work):
     q = F.params(size); os.makedirs(work, exist_ok=True); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json"); u0src, u0mod = PM_U0[v]
     mm = {"pm2": ("ea_max", "rra", "rrb"), "rel": ("ea_max", "rra", "rrb", "sea", "seb")}.get(v, ())      # Stage 4.1 (traces e2_pm2 / s41_rel): these MEMORIES feed the launch comparison (and in rel the scale): mapped to registers and compared; the operand buffers stay memories (they reach only the abstraction's free data)
     mml = ("memory_collect\nmemory_map " + " ".join(f"pm_top/u{i}.{x}" for x in mm for i in (0, 1)) + "\n") if mm else ""
-    FR.ys(f"read_verilog -formal -sv {' '.join('-D' + x for x in defs if x == 'S4_RELCANARY')} {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
+    FR.ys(f"read_verilog -formal -sv {' '.join('-D' + x for x in defs)} {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
           f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
     par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["pm_top"]; ffq = set()
     if mm:                                                          # review R-2: the memories left UNMAPPED must be exactly those that reach only free data; anything else refuses the build
@@ -465,7 +465,7 @@ def run(alloc, rung=None, prefix=None):
         for m in [m for m in built if m.split(":")[0].endswith("_canary")]:      # amendment 5 (erratum E-5): a negative-control model must differ from its plain model
             plain = m.replace("_canary", "")
             try:
-                if plain not in built: built[plain] = build(plain)
+                if plain not in built: built[plain] = build(plain); f += built[plain]["findings"]      # review R-3 minor 6: its findings count too
                 if built[plain]["sha"] == built[m]["sha"]: f.append(f"{m}: NEGATIVE CONTROL INEFFECTIVE: its model is identical to {plain} (sha {built[m]['sha'][:12]})")
             except Exception as e: f.append(f"model {plain} (control comparison): BUILD FAILED: {type(e).__name__}: {e}"[-700:])
         return f
