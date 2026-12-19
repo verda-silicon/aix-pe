@@ -144,8 +144,8 @@ def run_directed(p, name):
 
 
 def sim(sel):
-    P = PL.sim(); names = [p for p in P if p["name"] in sel or p["group"] in sel]; assert names, "nothing selected"
-    b = EX.Batch(STAGE, LEDGER, PL.ALLOC)
+    P = PL.sim(); b = EX.Batch(STAGE, LEDGER, PL.ALLOC); done = set(b.started())
+    names = [p for p in P if (p["name"] in sel or p["group"] in sel or "rest" in sel) and not ("rest" in sel and p["name"] in done)]; assert names, "nothing selected"      # `rest`: every planned name not started yet
     def job(p):
         return dict(name=p["name"], allocation=p["allocation"], limit=1, kind="sim", needs=[], info=dict(group=p["group"], serves=p["serves"], bench=p["bench"], config=p["config"]),
                     execute=(lambda ctx, p=p: run_legacy(p)) if p["bench"] == "legacy" else (lambda ctx, p=p: run_directed(p, p["name"])))
