@@ -476,6 +476,7 @@ def plan42():
         if q["name"].startswith("s42_m5h_"): q["superseded_by"] = "s42_m5h2"
     ladder("s42_m5h2", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
     j("s42_m5h_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h_ind_4x4k4 (failed on m5_hgm_cm): the identical model and depth with the counterexample written; never evidence")
+    j("s42_m5h2_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h2_ind_4x4k4 (failed on m5_acct): the identical model and depth with the counterexample written; never evidence")
     ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 250), extra=est("s42_m5h2"))
     # MA-7 (650): M-8 drain timing, ownership and the cleanup rank (assumes the drain lemma)
     ladder("s42_m8", "m8", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280), extra=est("s42_dr"))

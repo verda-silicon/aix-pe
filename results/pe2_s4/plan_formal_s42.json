@@ -402,6 +402,19 @@
    "reason": "DIAGNOSTIC of s42_m5h_ind_4x4k4 (failed on m5_hgm_cm): the identical model and depth with the counterexample written; never evidence"
   },
   {
+   "name": "s42_m5h2_ind_4x4k4__trace",
+   "allocation": "MA-4",
+   "model": "g42:m5h:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.2",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "DIAGNOSTIC of s42_m5h2_ind_4x4k4 (failed on m5_acct): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
    "name": "s42_m5c_base_4x4k4",
    "allocation": "MA-4",
    "model": "g42:m5c:4x4k4",
