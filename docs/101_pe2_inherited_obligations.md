@@ -556,3 +556,17 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 27 | unchanged | - |
 
+
+## 29. Update at the Stage 4.1 verification closure submission (docs/277). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED (docs/274); Stage 4.1 verification closure executed and SUBMITTED; NOT A FULL ACCEPTANCE.** Final candidate E2 `pe2/stage4/rtl/mx_stream_p.v` at `b1e0f11` (AM-31) | docs/277 |
+| criteria on E2 | met: M-1, M-3, M-9, M-10, M-12, M-8 (safety); partly met: M-2, M-4, M-6, M-7 (at the listed sizes); not met by required type: M-5, M-11 | docs/277 section 3 |
+| **S4-SA** (Stage 3 VL-1, scale association) | PARTLY ESTABLISHED: lifetime at 3 sizes; derivation and association at 4 x 4 and 16 x 16; 64 x 64 steps TIMEOUT | docs/277, docs/276 |
+| **S4-FL** (Stage 3 VL-2, failed launch) | established on E2 for the listed properties and the release / cleanup ghosts at 3 sizes; progress not proved | docs/277 |
+| AM-31 reference protection after abort (docs/274 section 5) | implemented (E2); mapped to r3 with no contradiction; proved (lifecycle lines, independent ghost) at 3 sizes; simulated | docs/276 section 2, docs/277 |
+| budgets (Stage 4.1) | solver 2,413.2 of 10,393 s; simulation 26 of 40; synthesis 0; requested adjustment MA-3 + 320 s from SA-1 not executed | docs/277 sections 7, 8 |
+| IO-K; IO-F1 to IO-F5; AE-1; Reference–Operand Binding; N-10; T-1; AC-70, AC-73, AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 28 | unchanged | - |
