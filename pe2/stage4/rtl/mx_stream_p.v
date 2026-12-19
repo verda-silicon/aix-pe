@@ -198,6 +198,8 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
   wire [1:0] pos0 = pos[1:0], pos1 = pos[3:2];
   wire prod_idle = (pst == 4'b0000);
   wire [1:0] pret;                           // the partition's product slot retires in this cycle (its last row is accepted or discarded)
+  reg  [1:0] rpr;                            // Stage 4.1 AM-31: the reference storage stays protected after the abort of a LIVE or FINAL product until its squashed slot has gone
+  wire [1:0] rret;                           // ... that slot retires in this cycle
   wire [1:0] slot_w0 = {1'b0, wsl[0]}, slot_w1 = {1'b1, wsl[1]};
   wire [1:0] slot_d0 = {1'b0, dsl[0]}, slot_d1 = {1'b1, dsl[1]};
   wire [1:0] slot_n0 = {1'b0, ~wsl[0]}, slot_n1 = {1'b1, ~wsl[1]};   // newest launched job
@@ -254,7 +256,7 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
     pv <= 2'b00; hv <= 2'b00; sv <= 4'b0000; wsl <= 2'b00; dsl <= 2'b00; done <= 2'b00; mode <= 1'b0; own <= {R{1'b0}};
     pac <= 2'b00; pbc <= 2'b00; psh <= 1'b0; hac <= 2'b00; hbc <= 2'b00; hsh <= 1'b0;
     pu <= 2'b00; hu <= 2'b00; su <= 4'b0000; sq <= 4'b0000; lc_fail <= 2'b00; abt_done <= 2'b00;
-    pst <= 4'b0000; ppos <= 4'b0000; hn <= 2'b00; psl <= 2'b00; pslv <= 2'b00; cln <= 2'b00; snf <= 4'b0000;
+    pst <= 4'b0000; ppos <= 4'b0000; hn <= 2'b00; psl <= 2'b00; pslv <= 2'b00; cln <= 2'b00; snf <= 4'b0000; rpr <= 2'b00;
     for (p = 0; p < 2; p = p + 1) begin
       pkt[p] <= 16'd0; pka[p] <= 16'd0; prtag[p] <= 0;
       pm[p] <= 0; pk[p] <= 0; pn[p] <= 0; ptag[p] <= 0; hk[p] <= 0; hkl[p] <= 0; hm[p] <= 0; dr[p] <= 0;
@@ -301,6 +303,7 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
         end
         else dr[p] <= dr[p] + 1'b1;
       end
+      if (rret[p]) rpr[p] <= 1'b0;                          // AM-31: the aborted product's squashed slot has gone
       // a faulted product: the acknowledgment requests the cleanup; ERROR lasts until nothing of the product remains. In the cycle in which the product's slot
       // retires the retirement above decides (correction after the non-author review of docs/272: an acknowledgment or abort in that cycle set the cleanup flag again)
       if (ack_ok[p] && !cln[p] && !pret[p]) begin
@@ -313,7 +316,7 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
         // a LIVE or FINAL product is discarded with the abort; a faulted one stays in ERROR until its slot has gone (immediately if it never had one)
         // a LIVE or FINAL product is discarded and its slot is no longer the product's (it runs out as aborted work)
         if (pst[p*2 +: 2] == PS_ERROR && pslv[p]) begin if (!pret[p]) cln[p] <= 1'b1; end
-        else begin pst[p*2 +: 2] <= PS_IDLE; cln[p] <= 1'b0; pslv[p] <= 1'b0; end
+        else begin pst[p*2 +: 2] <= PS_IDLE; cln[p] <= 1'b0; pslv[p] <= 1'b0; if (pslv[p] && !pret[p]) rpr[p] <= 1'b1; end      // AM-31: the aborted product's slot may still consume the references
         pv[p] <= 1'b0;
         if (sv[{p[0], 1'b0}]) sq[{p[0], 1'b0}] <= 1'b1;
         if (sv[{p[0], 1'b1}]) sq[{p[0], 1'b1}] <= 1'b1;
@@ -531,6 +534,8 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
   // the job that uses the configuration has ended: its last row was accepted (an aborted job ended the configuration at the abort)
   assign pret[0] = row_fire[0] && (dr[0] + 1'b1 == sm[slot_d0]) && pslv[0] && (psl[0] == dsl[0]);
   assign pret[1] = row_fire[1] && (dr[1] + 1'b1 == sm[slot_d1]) && pslv[1] && (psl[1] == dsl[1]);
+  assign rret[0] = row_fire[0] && (dr[0] + 1'b1 == sm[slot_d0]) && rpr[0] && (psl[0] == dsl[0]);
+  assign rret[1] = row_fire[1] && (dr[1] + 1'b1 == sm[slot_d1]) && rpr[1] && (psl[1] == dsl[1]);
   assign end_ref[0] = row_fire[0] && (dr[0] + 1'b1 == sm[slot_d0]) && su[slot_d0] && !sq[slot_d0];
   assign end_ref[1] = row_fire[1] && (dr[1] + 1'b1 == sm[slot_d1]) && su[slot_d1] && !sq[slot_d1];
   // one configuration action per cycle, decided from the action and the engine's own state; a refused action has no effect
@@ -538,7 +543,7 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
   wire [1:0]  cs = cp ? cst[3:2] : cst[1:0];
   wire        c_exists = !cp || (mode && (PART != 0));
   wire [RW:0] c_rows = (cp || mode) ? H : R;                   // row range of the partition in the current mode
-  wire        c_blocked = abort[cp] || mode_flush || launch_bad[cp] || end_ref[cp] || (acc[cp] && uref[cp]) || ((cp ? ps1 : ps0) == PS_ERROR);      // Stage 4: no configuration action in ERROR (AM-8)
+  wire        c_blocked = abort[cp] || mode_flush || launch_bad[cp] || end_ref[cp] || (acc[cp] && uref[cp]) || ((cp ? ps1 : ps0) == PS_ERROR) || rpr[cp];      // Stage 4: no configuration action in ERROR (AM-8); Stage 4.1 AM-31: none while an aborted product's slot remains
   wire        c_inrange = cf_axis ? (cf_idx < C) : (cf_idx < c_rows);
   wire        c_written = c_inrange && (cf_axis ? wrb[cp*C + cf_idx] : wra[cp*R + cf_idx]);
   wire        w_ok = (cs == CF_EMPTY || cs == CF_OPEN) && c_exists && c_inrange && (cf_val >= 8'd1) && (cf_val <= 8'd254) && !c_written;
