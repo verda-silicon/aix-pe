@@ -103,6 +103,7 @@ def dir_build(R, C, KMAX, cfg):
         for v in rb.get(mod, []): recs.append(CP.consistency(mod, v, {"W": ("harness", "passed by the engine")}, CP.declared_parameters(fn, mod), cand, {"W": dd["W"]}))
     h, lab = CP.combine(recs)
     if not (os.path.exists(exe) and os.path.exists(stamp) and open(stamp).read() == key):
+        os.makedirs(mdir, exist_ok=True)                        # the simulator's generator does not create the parents of its output directory (attempts 1 and 2 failed on this)
         t0 = time.time(); r = subprocess.run(["verilator", "--binary", "-j", "0", "-CFLAGS", "-std=gnu++20"] + base + ["--Mdir", mdir, "-o", "sim"], cwd=ROOT, capture_output=True, text=True)
         record_build(kind="simulator build (verilator --binary)", build=tag, outcome="OK" if not r.returncode else "FAILED", wall_s=round(time.time() - t0, 1), key=key, parameters=par)
         if r.returncode: raise EX.Infra("BUILD: " + (r.stdout + r.stderr)[-1500:])
@@ -152,12 +153,15 @@ def sim(sel):
         f = [] if subprocess.run(["verilator", "--version"], capture_output=True).returncode == 0 else ["verilator not runnable"]
         f += [f"missing source {x}" for x in (ENGP, TB, MON, AUTO, CELL, CONV) if not os.path.exists(x)]
         if V.sha(os.path.join(ROOT, "pe2/stage3/rtl/mx_stream_r.v")) != "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c": f.append("the immutable Stage 3 engine has changed")
-        used = sum(b.used(a) for a in PL.ALLOC)
-        if used + len(names) > PL.CEILING: f.append(f"ceiling: {used} used + {len(names)} > {PL.CEILING}")
+        used = len(b.started())                                 # every started attempt counts, whatever its result (docs/267 section 8)
+        if used + len(names) > PL.CEILING: f.append(f"ceiling: {used} attempts + {len(names)} > {PL.CEILING}")
+        for key in sorted({(D4.SIZES[p["size"]] if p["bench"] == "directed4" else D3.SIZES[(p.get("profile") or "8").split("_")[0]]) + (p["config"],) for p in names if p["bench"] != "legacy"}):
+            try: dir_build(*key)                                    # PREFLIGHT BUILD of every directed bench the batch needs: a build failure starts nothing and consumes no attempt
+            except Exception as e: f.append(f"preflight build {key}: {type(e).__name__}: {str(e)[-300:]}")
         return f
     out = b.run([job(p) for p in names], checks=[tools])
     from collections import Counter
-    print(Counter(out.values()), "| attempts used:", {a: b.used(a) for a in PL.ALLOC}, "of ceiling", PL.CEILING)
+    print(Counter(out.values()), "| attempts started so far:", len(b.started()), "of ceiling", PL.CEILING)
 
 
 if __name__ == "__main__":

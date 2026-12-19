@@ -17,7 +17,8 @@ SD = ["ir1_row_first", "ir3_missing", "ir5_duplicate", "ir8_in_use", "ir9_reconf
 BH = ["two_tiles", "special_values", "split_shared_mix", "mode_transitions"]; BC = ["two_tiles", "split_independent", "random_stalls", "s64_split_shared"]
 ALLK = ["mid", "special", "wide", "low", "high", "near"]
 # Contingency reruns (amendments of the plan, each committed BEFORE its rerun is started): (planned name, rerun number, reason)
-RERUNS = [("pr_sc_8_t1", 2, "attempt 1 of the campaign: INFRA_FAILURE. The simulator build could not write its output directory (the process was started inside a sandbox that forbids it); nothing was simulated. Rerun started outside the sandbox")]
+RERUNS = [("pr_sc_8_t1", 2, "attempt 1 of the campaign: INFRA_FAILURE. The simulator build could not write its output directory (the process was started inside a sandbox that forbids it); nothing was simulated. Rerun started outside the sandbox"),
+          ("pr_sc_8_t1", 3, "attempt 2 (pr_sc_8_t1__r2): INFRA_FAILURE again, the same message. THE REASON GIVEN FOR RERUN 2 WAS WRONG: it was not the sandbox. Cause, established by building outside any attempt: the runner did not create the parent of the simulator output directory. Corrected in tools/pe2_s4.py; every directed bench is now built in the PREFLIGHT, where a build failure starts nothing. Two attempts were consumed by this defect of verification infrastructure; nothing was simulated in either")]
 
 
 def sim():
