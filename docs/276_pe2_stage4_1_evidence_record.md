@@ -301,3 +301,28 @@ MA-7 fit: 735.0 of 1,412.3 s. After this, no further ghost formulation is attemp
 - the assertion is 1-inductive given `gh_idle_noslot` and the lifecycle list.
 
 The ghost group's result depends on the lifecycle list, which is ASSUMED in the gh model. It is therefore sound only together with the established `e2_lc2` proof at the same size. The ladder already has that proof as a prerequisite (`needs`). No other `g_pq` / `g_fq` start state was found that could fail the step: `g_fq` without a staged FIRST is not excluded, but it is harmless (it only resets the count).
+
+### Amendment 9 results
+
+`s41_gh4`: 4 x 4 base PASS (3.0 s), step PASS (0.4 s), cover PASS (9.0 s, all three named covers), control EXPECTED_NEGATIVE (4.0 s); 16 x 16 base PASS (0.6 s), step PASS (1.2 s); 64 x 64 base PASS (3.5 s), step PASS (7.0 s). **The ghost group is established at 4 x 4, 16 x 16 and 64 x 64.** It covers release-once, the release attribution, the AM-31 protection by an independent ghost, no row of an invalidated product, no lost acknowledgment, the cleanup kept until IDLE, and the completion history. This rests on the lifecycle list being established at the same size (`e2_lc2`; see R-5).
+
+## 14. Evidence applicability matrix, version 2 (E2 = `b1e0f11` is the final candidate: no RTL change after it; `tools/pe2_s41_applicability.py` -> `results/pe2_s4/applicability.json`)
+
+Version 1 classed every formal attempt as E1 and did not recognise the Stage 4.1 runs. Version 2 identifies the engine from the check names (`e2_*`, `s41_*` = E2) and from the plan's `engine_rev`. It evaluates the single-job reuse condition from the ledger instead of stating it.
+
+| evidence | category | count |
+|---|---|---|
+| simulation on E2 (Stage 4.1) | FINAL-ENGINE EVIDENCE | 24 |
+| simulation on E2 | open: `life_fault_ack_abort_8_h` (scenario defect, section 6) | 1 |
+| simulation on E0 (Stage 4.1 monitor control) | NEGATIVE CONTROL: discrepancy found as expected | 1 |
+| simulation, single job (E0 / E1) | REUSABLE ON E2: no product input; condition met (pm1 established on E2 at three sizes) | 82 + 3 |
+| simulation without abort or acknowledgment (E0 / E1) | UNAFFECTED WITH JUSTIFIED CORRESPONDENCE | 90 + 2 |
+| simulation with abort or acknowledgment on E0 | AFFECTED (re-established on E1 / E2 where listed) | 40 |
+| simulation with abort or acknowledgment on E1 | CONDITIONALLY REUSABLE; the AM-31 behaviour re-established on E2 (S41-LIFE) | 14 |
+| simulation not passing (E0 / E1) | SUPERSEDED or OPEN, by its own disposition | 4 + 1 |
+| formal on E2 | FINAL-ENGINE EVIDENCE (PASS or control found) | 93 |
+| formal on E2 | SUPERSEDED or OPEN (failed, timed out or vacuous) | 24 |
+| formal on E2 | DIAGNOSTIC (traces), never evidence | 6 |
+| formal Stage 4 on E0 / E1 (including the K group) | ON E1: the E1 -> E2 change is in the control cone; NOT transferred to E2 | 44 |
+| formal Stage 4 not established | SUPERSEDED or OPEN | 7 + 1 diagnostic |
+| cell-level bound `cb_*` | UNAFFECTED: pinned cell, engine-independent | 5 |

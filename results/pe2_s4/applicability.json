@@ -19,7 +19,7 @@
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pn_00_4_c",
@@ -33,21 +33,21 @@
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bh_two_tiles",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir1_row_first",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pk_refusals_4_c",
@@ -208,546 +208,546 @@
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_resident_operands",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_special_values",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_split_shared_mix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_split_p1_only",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_mode_transitions",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_backpressure_split_1",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_random_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_stalls_resident",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_input_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_fifo_1",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_reset_mid_run",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_reset_split",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_s16_wide_exponents",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph1_s64_special_irregular",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_two_tiles",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_long_sequence",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_resident_operands",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_special_values",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_split_shared_mix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_split_p1_only",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_mode_transitions",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "ph2_backpressure_split_1",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_two_tiles",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_resident_operands",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_split_independent",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_split_shared_weights",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_split_shared_mix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_split_p1_only",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_mode_transitions",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_backpressure_split_1",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_random_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_input_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_reset_split",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_reset_mid_run",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_s64_stream_full",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc1_s64_split_shared",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_two_tiles",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_resident_operands",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_split_independent",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_split_shared_weights",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_split_shared_mix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_split_p1_only",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_mode_transitions",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_backpressure_split_1",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_random_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_input_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_reset_split",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_reset_mid_run",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_s64_stream_full",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_s64_split_shared",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t2",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t8",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t23",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t24",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t25",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_t40",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_tmix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_tmax",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_8_split_tmix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_16_tmix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sc_64_tmix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir3_missing",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir5_duplicate",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir8_in_use",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir9_reconfiguration",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir10_mode_change",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir11_reset_in_use",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir13_abort_in_use",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir13_abort_other_partition",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir14_start_without_references_while_configured",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bh_special_values",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bh_split_shared_mix",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bh_mode_transitions",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bc_two_tiles",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bc_split_independent",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bc_random_stalls",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_bc_s64_split_shared",
    "engine": "E0",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pl_4_c_full_bp",
@@ -1517,14 +1517,14 @@
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_abort_final_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_abort_staged_8_c__r2",
@@ -1538,77 +1538,77 @@
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_fault_first_8_h_abort__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_fault_cont_16_c_abort__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_fault_last_8_c_split_p0_abort__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_cross_p1_abort_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_ack_states_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_fault_cont_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "px_earlier_completion_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "ps_abort_p1_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "ps_fault_p0_8_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "ps_fault_p1_abort_64_c__r2",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
   },
   {
    "name": "ps_random_64_c_bp__r2",
@@ -1629,372 +1629,1292 @@
    "engine": "E1",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pc2_s64_split_shared__r2",
    "engine": "E1",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "pr_sd_ir13_abort_in_use__r2",
    "engine": "E1",
    "kind": "single-job",
    "result": "PASS",
-   "category": "CONDITIONALLY REUSABLE: no product input; both changes unreachable; condition: the product machines pm1 / pm2 established on E2"
+   "category": "REUSABLE ON E2: no product input; both changes unreachable; condition met: the pm1 product machine (ENG-P tied off = ENG-R) established on E2 at 4 x 4, 16 x 16, 64 x 64"
   },
   {
    "name": "px_abort_staged_resident_8_c",
    "engine": "E1",
    "kind": "abort/ack",
    "result": "PASS",
-   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE, re-establishment on E2 planned (S41-LIFE)"
+   "category": "AFFECTED BY E1 -> E2 ONLY IF a configuration action follows an abort of a LIVE / FINAL product while its slot remains: CONDITIONALLY REUSABLE; the AM-31 behaviour itself re-established on E2 by the S41-LIFE runs (7 PASS, 1 scenario defect)"
+  },
+  {
+   "name": "life_abort_live_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_abort_live_16_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_abort_live_64_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_abort_final_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_abort_staged_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_fault_ack_abort_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "life_fault_ack_abort_8_h",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not passing: its own disposition in docs/273, docs/276)"
+  },
+  {
+   "name": "life_abort_live_split_p1_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "mon_abort_then_start_8_c",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "mon_abort_then_start_8_c__e0",
+   "engine": "E0",
+   "kind": "stage 4.1",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "NEGATIVE CONTROL ON E0: the monitor discrepancy found, as expected"
+  },
+  {
+   "name": "ph1_two_tiles__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "pr_sd_ir13_abort_in_use__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "pk_refusals_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "pk_refusals_16_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "px_fault_first_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "px_fault_last_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "px_refusal_no_effect_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "pk_unequal_64_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_fault_p0_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_abort_p1_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_random_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_nested_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_backpressure_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_mode_8_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_random_64_c_bp__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "ps_fault_p1_abort_64_c__e2",
+   "engine": "E2",
+   "kind": "stage 4.1",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
   }
  ],
  "formal": [
   {
    "name": "cb_base",
-   "engine": "E1",
+   "engine": "cell",
    "result": "TIMEOUT",
    "category": "UNAFFECTED: the pinned cell only; engine-independent"
   },
   {
    "name": "cb_cover",
-   "engine": "E1",
+   "engine": "cell",
    "result": "PASS",
    "category": "UNAFFECTED: the pinned cell only; engine-independent"
   },
   {
    "name": "cb_canary",
-   "engine": "E1",
+   "engine": "cell",
    "result": "EXPECTED_NEGATIVE",
    "category": "UNAFFECTED: the pinned cell only; engine-independent"
   },
   {
    "name": "st_neg_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_ref_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_xc_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_inst_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_ref_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_xc_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_ref_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_xc_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "st_inst_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_ind_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "VACUOUS",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "pm1_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_ind_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "DUT_FAILURE",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "pm1_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm2_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm2_ind_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "DUT_FAILURE",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "pm2_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm2_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "cb_base__r2",
-   "engine": "E1",
+   "engine": "cell",
    "result": "PASS",
    "category": "UNAFFECTED: the pinned cell only; engine-independent"
   },
   {
    "name": "cb_ind__r2",
-   "engine": "E1",
+   "engine": "cell",
    "result": "PASS",
    "category": "UNAFFECTED: the pinned cell only; engine-independent"
   },
   {
    "name": "lc_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_cover_4x4k4__r2",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_ind_4x4k4__r2",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm2_ind_4x4k4__r2",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "DUT_FAILURE",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "lc_base_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_ind_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_base_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "lc_ind_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_ind_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "sc_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "TIMEOUT",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "sc_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "TIMEOUT",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "sc_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "TIMEOUT",
    "category": "SUPERSEDED or OPEN (not established)"
   },
   {
    "name": "fl_base_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_ind_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_cover_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_canary_4x4k4",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_base_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_ind_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_base_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_ind_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_base_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "k_ind_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_base_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "fl_ind_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_base_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_ind_16x16k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_base_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm1_ind_64x64k128",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "PASS",
    "category": "ON E1: the E1 -> E2 change is in the control cone; re-establishment on the final engine required (T9)"
   },
   {
    "name": "pm2_ind_4x4k4__trace",
-   "engine": "E1",
+   "engine": "E0/E1",
    "result": "EXPECTED_NEGATIVE",
    "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "e2_st_neg_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_ref_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_xc_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_inst_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_ref_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_xc_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_ref_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_xc_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_inst_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_inst_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_st_inst_64x64k128__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_lc_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_rel_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_rel_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_rel_cover_4x4k4",
+   "engine": "E2",
+   "result": "VACUOUS",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm1_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_cover_4x4k4",
+   "engine": "E2",
+   "result": "VACUOUS",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm2_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2_cover_4x4k4",
+   "engine": "E2",
+   "result": "VACUOUS",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm1_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_ind_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "e2_pm2_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "s41_rel_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "e2_pm1_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm1_cover_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_cover_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_scc_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_base_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_scd_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_canary_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_relm_base_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_relm_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_canary_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2m_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm2m_ind_4x4k4",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2m_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm2m_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_lc2_ind_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_fl_ind_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_sca_ind_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_base_64x64k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_scb_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scb_ind_64x64k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "s41_relm_base_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_ind_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_canary_4x4k4__r2",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2m_ind_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_cover_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_base_16x16k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2m_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "e2_pm2m_ind_16x16k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh2_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh2_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh2_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh2_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_canary_4x4k4__r3",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_base_4x4k4__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_canary_4x4k4__r2",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_relm_base_16x16k128__r2",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_scd_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scd_ind_16x16k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "e2_pm2m_ind_16x16k128__r2",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_scc_base_64x64k128__r2",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_scc_ind_64x64k128",
+   "engine": "E2",
+   "result": "TIMEOUT",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh2_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "s41_gh3_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh3_ind_4x4k4",
+   "engine": "E2",
+   "result": "DUT_FAILURE",
+   "category": "SUPERSEDED or OPEN (not established)"
+  },
+  {
+   "name": "s41_gh3_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh3_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh3_ind_4x4k4__trace",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "DIAGNOSTIC: never evidence"
+  },
+  {
+   "name": "s41_gh4_base_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_ind_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_cover_4x4k4",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_canary_4x4k4",
+   "engine": "E2",
+   "result": "EXPECTED_NEGATIVE",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_base_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_ind_16x16k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_base_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
+  },
+  {
+   "name": "s41_gh4_ind_64x64k128",
+   "engine": "E2",
+   "result": "PASS",
+   "category": "FINAL-ENGINE (E2) EVIDENCE"
   }
  ]
 }
