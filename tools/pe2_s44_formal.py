@@ -17,7 +17,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path[:0] = [os.path.dirname(__file__)]
 import pe2_s42_formal as T  # noqa: E402
 V, CP, X, F, S4 = T.V, T.CP, T.X, T.F, T.S4
-_PLAN42 = T.plan42                                                   # the Stage 4.2 plan, captured before run44 patches T.plan42 (erratum E-8, docs/291 section 9)
+_PLAN42 = T.plan42; _BUILD42 = T.build; _NEG42 = T.negative_ok   # captured before run44 patches the Stage 4.2 module (errata E-8, E-9; docs/291 sections 9-10)
 
 STAGE44 = "4.4"
 CAPS = {"MA-8": 290, "MA-1": 150, "MA-6": 180, "MA-3": 130, "MA-7": 220}          # docs/290 section 2: 970 s in all, charged only to these existing allocations
@@ -96,7 +96,7 @@ def negative_ok44(model, failed):
         if kk in getattr(m, "NEG_OK", {}):
             ok = m.NEG_OK[kk]; must = getattr(m, "NEG_MUST", {}).get(kk, set()); hit = lambda a, x: a == x or a.endswith("." + x.split(".")[-1])
             return bool(failed) and all(any(hit(a, x) for x in ok) for a in failed) and all(any(hit(a, x) for a in failed) for x in must)
-    return T.negative_ok(model, failed)
+    return _NEG42(model, failed)
 
 
 # ---------------------------------------------------------------- the plan (docs/291)
@@ -122,7 +122,7 @@ def build44(m):
     for pk in PKGS:
         for pre, fn in getattr(pk, "BUILDERS", {}).items():
             if k == pre or k == pre + "_canary": return fn(m)
-    return T.build(m)
+    return _BUILD42(m)
 
 
 def pre_committed44():

@@ -238,3 +238,11 @@ Five independent reviewers (none wrote the models) read the actual models and bu
 **Fix.** The original `plan42` is captured at import (`_PLAN42`). Nothing in any model, plan entry, limit or allocation changes, and the plan file is unchanged. Precedent: erratum E-6 (docs/279).
 
 **Rerun.** The same MA-7 batch runs once; a refused preflight starts nothing, and `Batch.started()` counts attempts only.
+
+## 10. Erratum E-9 (runner defect of the same class; committed before any MA-6 check started)
+
+**What happened.** The first `run MA-6` was REFUSED by the preflight: "model g42:m6a:16x16k128: BUILD FAILED: RecursionError". **No check started.**
+
+**Cause.** `build44` falls back to the Stage 4.2 builder for `g42:` models (M6-L2 reuses `g42:m6a`). Inside `run44`, `T.build` is patched to `build44`, so the fallback called itself. `negative_ok44`'s fallback to the Stage 4.2 control rule had the same latent defect (unused so far).
+
+**Fix.** The original Stage 4.2 builder and control rule are captured at import (`_BUILD42`, `_NEG42`). No model, plan entry, limit or allocation changes. MA-7 and MA-1 had already run correctly: they use only Stage 4.4 builders.

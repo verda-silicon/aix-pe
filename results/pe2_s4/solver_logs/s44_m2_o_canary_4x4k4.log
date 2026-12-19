@@ -1,0 +1,15 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:01  BMC failed!
+##   0:00:01  Value for anyconst pm_top.r (formal/pe2_s44/m2_obs.sv:27.57-27.58): 0
+##   0:00:01  Value for anyconst pm_top.s (formal/pe2_s44/m2_obs.sv:27.28-27.29): 0
+##   0:00:01  Value for anyconst pm_top.c (formal/pe2_s44/m2_obs.sv:27.86-27.87): 0
+##   0:00:01  Value for anyconst pm_top.s4_ic (formal/pe2_s4/engp_props.vh:16.29-16.34): 0
+##   0:00:01  Value for anyconst pm_top.s4_ir (formal/pe2_s4/engp_props.vh:15.29-15.34): 0
+##   0:00:01  Assert failed in pm_top: u_obs.p_canary
+##   0:00:01  Status: FAILED
