@@ -3276,6 +3276,310 @@
    "rerun_reason": "attempt 2 (pr_sc_8_t1__r2): INFRA_FAILURE again, the same message. THE REASON GIVEN FOR RERUN 2 WAS WRONG: it was not the sandbox. Cause, established by building outside any attempt: the runner did not create the parent of the simulator output directory. Corrected in tools/pe2_s4.py; every directed bench is now built in the PREFLIGHT, where a build failure starts nothing. Two attempts were consumed by this defect of verification infrastructure; nothing was simulated in either"
   },
   {
+   "name": "px_abort_live_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_live"
+   },
+   "rerun_of": "px_abort_live_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_abort_final_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_final"
+   },
+   "rerun_of": "px_abort_final_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_abort_staged_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_staged"
+   },
+   "rerun_of": "px_abort_staged_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_abort_then_start_16_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "abort_then_start"
+   },
+   "rerun_of": "px_abort_then_start_16_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_fault_first_8_h_abort__r2",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_first",
+    "how": "abort",
+    "axis": 1
+   },
+   "rerun_of": "px_fault_first_8_h_abort",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_fault_cont_16_c_abort__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "fault_cont",
+    "how": "abort",
+    "axis": 1
+   },
+   "rerun_of": "px_fault_cont_16_c_abort",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_fault_last_8_c_split_p0_abort__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_last",
+    "split": 1,
+    "part": 0,
+    "how": "abort"
+   },
+   "rerun_of": "px_fault_last_8_c_split_p0_abort",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_cross_p1_abort_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "cross",
+    "split": 1,
+    "part": 1,
+    "how": "abort"
+   },
+   "rerun_of": "px_cross_p1_abort_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_ack_states_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "ack_states"
+   },
+   "rerun_of": "px_ack_states_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_fault_cont_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_cont"
+   },
+   "rerun_of": "px_fault_cont_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "px_earlier_completion_8_c__r2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "earlier_completion"
+   },
+   "rerun_of": "px_earlier_completion_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "ps_abort_p1_8_c__r2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort",
+    "part": 1
+   },
+   "rerun_of": "ps_abort_p1_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "ps_fault_p0_8_c__r2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault",
+    "part": 0
+   },
+   "rerun_of": "ps_fault_p0_8_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "ps_fault_p1_abort_64_c__r2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "fault",
+    "part": 1,
+    "how": "abort",
+    "at": 1
+   },
+   "rerun_of": "ps_fault_p1_abort_64_c",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "ps_random_64_c_bp__r2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "random",
+    "bp": 20,
+    "n": 1
+   },
+   "rerun_of": "ps_random_64_c_bp",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "pn_29_64_h__r2",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 200,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "split": 1,
+    "part": 1,
+    "bp": 20
+   },
+   "rerun_of": "pn_29_64_h",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "ph1_two_tiles__r2",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s1",
+    "two_tiles"
+   ],
+   "rerun_of": "ph1_two_tiles",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "pc2_s64_split_shared__r2",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "s64_split_shared",
+   "reference": [
+    "pe2_s3",
+    "c1o_s64_split_shared"
+   ],
+   "rerun_of": "pc2_s64_split_shared",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
+   "name": "pr_sd_ir13_abort_in_use__r2",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir13_abort_in_use",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir13_abort_in_use"
+   ],
+   "rerun_of": "pr_sd_ir13_abort_in_use",
+   "rerun_reason": "repetition on the CORRECTED engine (commit d3c2d56, ENG-P sha256 339281682e9b...; docs/272 amendment 1, finding 1): every earlier result is on the earlier engine"
+  },
+  {
    "name": "ps_backpressure_8_c__r2",
    "group": "P-S",
    "config": "C",

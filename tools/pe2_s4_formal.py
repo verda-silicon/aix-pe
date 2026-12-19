@@ -23,7 +23,7 @@ ENV = ["a_reset", "a_shape0", "a_shape1"]; SYM = ["dut.a_ixr", "dut.a_ixc"]; SIZ
 ROOTS = Fn.ROOTS + ["ack_ok", "ack_refused", "prod_state", "ka_state"]
 NLIST = 28                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 56 in a model
 # property groups: (define, own assertions per model, covers per model, the lifecycle list is asserted here)
-GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 16, 2 * 3, False), "sc": ("S4_SC", 2 * 13, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False)}
+GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 14, 2 * 3, False), "sc": ("S4_SC", 2 * 16, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False)}
 CUTS = {"4x4k4": [], "16x16k128": [], "64x64k128": C.CUT1}           # route T-b at 64 x 64: the row-conflict stall is a free input (a sound over-approximation; abstraction AB-1 of Stage 3)
 SRC = ["tools/pe2_s4_formal.py", "tools/pe2_exec.py", "tools/pe2_s3f.py", "tools/pe2_s3c.py", "tools/pe2_s3_formal.py", "tools/pe2_cc.py", "tools/pe2_fc_struct.py", "tools/vinfra.py", "tools/cprov.py", CP.MAP_FILE_S3, CP.CAND_FILE,
        ENGP, TOP, CTOP, PROPS, CELLB, STUBS, F4 + "pm1_top.sv", F4 + "pm2_top.sv", F4 + "pm_obs.sv", F.ENGR, "formal/pe2_fc/stubs_leaf.sv", SNAPR + "mx_stream.v", "formal/pe2_pd/cell_ctl.vh", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]
@@ -50,11 +50,11 @@ def plan():
         j(f"{v}_base_64x64k128", "MA-1", f"{v}:64x64k128", "bmc", 2, 300, needs=[f"{v}_ind_16x16k128"]); j(f"{v}_ind_64x64k128", "MA-1", f"{v}:64x64k128", "induction", 1, 600 if v == "pm1" else 300, needs=[f"{v}_base_64x64k128"])
     # property groups: lifecycle first (its list is assumed by the others)
     for g, alloc in (("lc", "MA-2"), ("k", "MA-3"), ("sc", "MA-6"), ("fl", "MA-7")):
-        lc = (lambda s: [f"lc_ind_{s}"]) if g != "lc" else (lambda s: [])
-        j(f"{g}_base_4x4k4", alloc, f"{g}:4x4k4", "bmc", 10, 30); j(f"{g}_ind_4x4k4", alloc, f"{g}:4x4k4", "induction", 2, 30, needs=[f"{g}_base_4x4k4"] + lc("4x4k4"))
-        j(f"{g}_cover_4x4k4", alloc, f"{g}:4x4k4", "cover", 26, 60); j(f"{g}_canary_4x4k4", alloc, f"{g}_canary:4x4k4", "bmc", 26, 30, expect="NEGATIVE")
-        j(f"{g}_base_16x16k128", alloc, f"{g}:16x16k128", "bmc", 4, 60, needs=[f"{g}_ind_4x4k4"]); j(f"{g}_ind_16x16k128", alloc, f"{g}:16x16k128", "induction", 2, 60, needs=[f"{g}_base_16x16k128"] + lc("16x16k128"))
-        j(f"{g}_base_64x64k128", alloc, f"{g}:64x64k128", "bmc", 4, 100, needs=[f"{g}_ind_16x16k128"]); j(f"{g}_ind_64x64k128", alloc, f"{g}:64x64k128", "induction", 2, 280, needs=[f"{g}_base_64x64k128"] + lc("64x64k128"))
+        lc = (lambda s: [f"lc_base_{s}", f"lc_ind_{s}"]) if g != "lc" else (lambda s: [])      # every check of a group that ASSUMES the lifecycle list needs it established at that size (review finding 4)
+        j(f"{g}_base_4x4k4", alloc, f"{g}:4x4k4", "bmc", 10, 30, needs=lc("4x4k4")); j(f"{g}_ind_4x4k4", alloc, f"{g}:4x4k4", "induction", 2, 30, needs=[f"{g}_base_4x4k4"] + lc("4x4k4"))
+        j(f"{g}_cover_4x4k4", alloc, f"{g}:4x4k4", "cover", 26, 60, needs=lc("4x4k4")); j(f"{g}_canary_4x4k4", alloc, f"{g}_canary:4x4k4", "bmc", 26, 30, expect="NEGATIVE", needs=lc("4x4k4"))
+        j(f"{g}_base_16x16k128", alloc, f"{g}:16x16k128", "bmc", 4, 60, needs=[f"{g}_ind_4x4k4"] + lc("16x16k128")); j(f"{g}_ind_16x16k128", alloc, f"{g}:16x16k128", "induction", 2, 60, needs=[f"{g}_base_16x16k128"] + lc("16x16k128"))
+        j(f"{g}_base_64x64k128", alloc, f"{g}:64x64k128", "bmc", 4, 100, needs=[f"{g}_ind_16x16k128"] + lc("64x64k128")); j(f"{g}_ind_64x64k128", alloc, f"{g}:64x64k128", "induction", 2, 280, needs=[f"{g}_base_64x64k128"] + lc("64x64k128"))
     P += [dict(p) for p in AMEND]
     for a, v in ALLOC.items():
         L = [p["limit"] for p in P if p["allocation"] == a and "reason" not in p]

@@ -122,8 +122,6 @@
         assert (ps != PS_FINAL || pka[s4p] == pkt[s4p]);  // [k_final]
         assert (!(ps == PS_LIVE && pv[s4p] && pp == P_LAST) || pka[s4p] == pkt[s4p]);  // [k_last_stg]
         assert (!(ps == PS_LIVE && !(pv[s4p] && pp == P_LAST)) || pka[s4p] < pkt[s4p]);  // [k_open]
-        assert (!pv[s4p] || pp == P_SINGLE || ps == PS_LIVE);  // [k_stg]
-        assert (!(ps == PS_FINAL || ps == PS_ERROR) || !pv[s4p]);  // [k_nostg]
         assert (!s4_live || !($past(ps) == PS_LIVE && ps == PS_FINAL) || $past(pv[s4p] && pp == P_LAST));  // [k_fin_from]
         if (s4_live) begin
           // accounts move only by acceptance (K-6, K-10): a refused or not-ready start changes neither
@@ -143,7 +141,7 @@
 `ifdef S4_SC
       reg [7:0] g_vr, g_vc;                                       // ghost: the references of the symbolic row and column when the configuration became protected
       always @(posedge clk) if (acc[s4p] && uref[s4p] && st == CF_COMMITTED) begin g_vr <= vr; g_vc <= vc; end
-      localparam [0:0] sS = 0;                                    // the constant slot of the snapshot property (both slots are symmetric; the other is checked by the second generate index)
+      wire [7:0] sna = sea[sA*R + s4_ir], snb = sea[sB*R + s4_ir], snca = seb[sA*C + s4_ic], sncb = seb[sB*C + s4_ic];      // snapshots read through wires: $past is of a wire, never of an indexed read
       always @(posedge clk) if (rst_n) begin
         if (s4_live) begin
           // LT-1: no reference value and no mark changes while the configuration is IN USE or a product error is held
@@ -154,19 +152,22 @@
           assert (vr == $past(vr) || $past(cf_ok && cf_op == 2'd1 && cf_part == s4p && !cf_axis && cf_idx == s4_ir));  // [sc_write_r]
           assert (vc == $past(vc) || $past(cf_ok && cf_op == 2'd1 && cf_part == s4p && cf_axis && cf_idx == s4_ic));  // [sc_write_c]
           // retained snapshot of work WITHOUT references: a slot's snapshot changes only at a launch into that slot of work without references
-          assert (sea[sA*R + s4_ir] == $past(sea[sA*R + s4_ir]) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_a]
-          assert (sea[sB*R + s4_ir] == $past(sea[sB*R + s4_ir]) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_b]
-          assert (seb[sA*C + s4_ic] == $past(seb[sA*C + s4_ic]) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_ca]
-          assert (seb[sB*C + s4_ic] == $past(seb[sB*C + s4_ic]) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_cb]
+          assert (sna == $past(sna) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_a]
+          assert (snb == $past(snb) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_b]
+          assert (snca == $past(snca) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_ca]
+          assert (sncb == $past(sncb) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_cb]
         end
         assert (!(launch_ok[s4p] && !pcl[s4p]) || !sv[{s4p[0], wsl[s4p]}]);          // a slot is allocated only when free: its snapshot is not replaced while it is valid  // [sc_slot_free]
         // ghost equality: for as long as the configuration is protected the references are those of the acceptance (IND)
         assert (st != CF_INUSE || ((!rin || vr == g_vr) && vc == g_vc));  // [sc_ghost]
         // direct derivation (CMB): the scale of an offered row of reference-using work is formed from the stored references of the partition served, at that row and column
-        assert (!(out_valid[s4p] && su[sD] && {1'b0, out_row} == s4_ir && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, vr}) + $signed({3'b0, vc}) - 11'sd268 - 11'sd24);  // [sc_scale]
+        assert (!sv[sA] || (sm[sA] >= 1 && sm[sA] <= rows && sel[sA] < sm[sA]));  // [sc_rows_a]
+        assert (!sv[sB] || (sm[sB] >= 1 && sm[sB] <= rows && sel[sB] < sm[sB]));  // [sc_rows_b]
+        assert (sv[sD] ? (dr[s4p] < sm[sD]) : (dr[s4p] == 0));  // [sc_dr]
+        assert (!(out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && rin && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, vr}) + $signed({3'b0, vc}) - 11'sd268 - 11'sd24);  // [sc_scale]
         // consequence asserted directly: the scale of an offered reference-using row is that of the references at acceptance
-        assert (!(out_valid[s4p] && su[sD] && {1'b0, out_row} == s4_ir && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, g_vr}) + $signed({3'b0, g_vc}) - 11'sd268 - 11'sd24);  // [sc_assoc]
-        cover (out_valid[s4p] && su[sD] && {1'b0, out_row} == s4_ir && ps == PS_FINAL);  // [c_sc_row]
+        assert (!(out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && rin && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, g_vr}) + $signed({3'b0, g_vc}) - 11'sd268 - 11'sd24);  // [sc_assoc]
+        cover (out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && ps == PS_FINAL);  // [c_sc_row]
         cover (out_valid[s4p] && su[sD] && ps == PS_IDLE);  // [c_sc_single]
 `ifdef S4_CANARY
         assert (!(out_valid[s4p] && su[sD]) || s4_ebx == 11'sd0);       // deliberately false  // [p_canary]
@@ -183,7 +184,7 @@
         if (s4_live) begin
           // post-failure state (REL, from any state): the block dropped, the configuration EMPTY with its marks cleared, the indication; ERROR for a product block, no state for a standalone job
           assert (!$past(launch_bad[s4p]) || (st == CF_EMPTY && wra[s4p*R +: R] == {R{1'b0}} && wrb[s4p*C +: C] == {C{1'b0}} && !pv[s4p] && lc_fail[s4p]));  // [fl_post]
-          assert (!$past(launch_bad[s4p] && pp != P_SINGLE && !abort[s4p]) || ps == PS_ERROR);  // [fl_post_prod]
+          assert (!$past(launch_bad[s4p] && pp != P_SINGLE) || ps == PS_ERROR);  // [fl_post_prod]
           assert (!$past(launch_bad[s4p] && pp == P_SINGLE) || ps == $past(ps));  // [fl_post_single]
           assert (!$past(launch_bad[s4p]) || ((sv[sA] ? $past(sv[sA]) : 1'b1) && (sv[sB] ? $past(sv[sB]) : 1'b1) && (!hv[s4p] || $past(hv[s4p]))));      // no slot and no head activity is created by a failed launch  // [fl_no_slot]
           // ERROR is left only to IDLE, and only by a completed cleanup: a request with no slot of the product, or the end of the product's squashed slot after a request

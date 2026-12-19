@@ -25,7 +25,7 @@ module pm_obs #(parameter NO = 1, parameter NS = 1, parameter NA = 1, parameter 
 `ifdef S4_CANARY
       p_canary: assert (!d0);                                      // deliberately false: a job completes
 `endif
-      c_done:   cover (d0 && d1);
+      c_done:   cover (d0);                                        // (d0 && d1 is unreachable with one converter bank: found by the non-author review)
       c_split:  cover (md && d1);
     end
   end

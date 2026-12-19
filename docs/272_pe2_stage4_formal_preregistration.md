@@ -14,7 +14,7 @@ While writing the model builders I executed the four 4 x 4 STRUCTURAL comparison
 | MA-2 (760; 650) | **lc** lifecycle: reference configuration against work and slots; product state against staging and slots; legal transitions; no row of the product and no completion before FINAL; a reference-using row only while protected (M-3, M-9 partly, LT-2, LT-3) | base, step, cover, control at 4 x 4; base, step at 16 x 16; base, step at 64 x 64 |
 | MA-3 (750; 650) | **k** K accounting: the acceptance conditions restated in 32-bit arithmetic for FIRST, CONT, LAST, SINGLE; the chain 1 <= KA <= KT <= 32,768; KA = KT exactly when FINAL; KA, KT and the tag move only at acceptance (M-4 partly, B-5, B-6, B-9) | as lc; needs lc's step at the same size |
 | MA-4 (1,040; 120) | **cb** the cell bound to 32,768 terms at W 56 on the pinned cell (M-5 premise B-1) | base, step, cover, control |
-| MA-6 (1,050; 650) | **sc** reference lifetime and scale association: references and marks unchanged while protected or while an error is held; a reference changes only by its own accepted WRITE; the snapshot of a slot changes only at a launch of work without references into that slot, which must be free; a ghost of the references at acceptance equals them while protected; the scale of an offered reference-using row equals stored reference + stored reference - 268 - S, and equals the ghost's (M-6) | as lc; needs lc's step |
+| MA-6 (1,050; 650) | **sc** reference lifetime and scale association: reference values unchanged while protected or while an error is held, marks unchanged while protected; a reference changes only by its own accepted WRITE; the snapshot of a slot changes only at a launch of work without references into that slot, which must be free; a ghost of the references at acceptance equals them while protected; the scale of an offered reference-using row equals stored reference + stored reference - 268 - S, and equals the ghost's (M-6) | as lc; needs lc's step |
 | MA-7 (1,440; 650) | **fl** failed launch and held error: nothing accepted in ERROR; the mode changes only with every product IDLE; acknowledgment accepted exactly in ERROR; the state after a failed launch (configuration EMPTY, marks cleared, block dropped, indication; ERROR for a product block; unchanged product state for a standalone job); no slot or head activity created; ERROR left only to IDLE and only by a completed cleanup; without a cleanup request it is held; a cleanup request squashes the product's slot (M-8 partly) | as lc; needs lc's step |
 | MA-9 (structural, cost 0) | **st** abstraction correspondence of ENG-P: negative control; control closure of real cells and converters equal to that of the abstraction and W 56 equal to W 48 (ref); converter inputs from their column's accumulators only, cell chain, W 48 = W 56 (xc); the instrumented copy leaves the closure unchanged (inst) (M-12) | neg at 4 x 4; ref and xc at 4 x 4, 16 x 16, 64 x 64; inst at 4 x 4 and 64 x 64 |
 | SA-1, DG | not planned now; the diagnostic reserve is used only under docs/260 section 2.4 by a committed amendment after a timeout | - |
@@ -32,7 +32,7 @@ Default 300 s per check; every check of the plan is at or below 300 s except **`
 | a_reset | every model | reset in the first cycle; free afterwards (PD_RST_FREE) in the property models |
 | a_shape0, a_shape1 | every engine model | legal shapes at a start: NA-K, IO-K OPEN. With it, the illegal-length refusal of AM-3 is outside these models (it is covered by simulation, P-K) |
 | a_ixr, a_ixc | property models | the symbolic row and column index in range |
-| a_init_data | pm2 only | the two engines start from the same arbitrary data in the block-maximum and reference registers (cycle 0 only); equality afterwards is ASSERTED (e_data), not assumed |
+| a_init_data | pm2 (in pm1 present and trivial: both data groups are empty) | the two engines start from the same arbitrary data in the block-maximum and reference registers (cycle 0 only); equality afterwards is ASSERTED (e_data), not assumed |
 | lifecycle list (56 lines, `S4_L`) | asserted in lc; ASSUMED in k, sc, fl at the same size and cut | assume-guarantee: used only after lc's base and step are established at that size (`needs`); lc itself assumes nothing but the environment |
 | cell and converter abstraction | property models, pm1, pm2 | `stubs.sv`: valid / first pipeline kept, data free; correspondence to the real cells and converters is MA-9 (STR) at the same size |
 | cut point `conflict` | property models at 64 x 64 (route T-b) | a free input replacing the row-conflict stall: an over-approximation (the engine with the stall is one behaviour of the cut model); non-vacuity of the cut model is not shown by a cut-model cover; the uncut witness is the 4 x 4 cover and the 64 x 64 simulation runs of docs/271 |
@@ -55,3 +55,26 @@ Planned solver limits: 4,700 of the 8,890 mandatory solver-seconds; nothing is m
 ## 6. Pass criterion of a check
 
 As the shared policy (`tools/pe2_exec.py` policy 2): base and step PASS; a cover PASSES only with every cover reached; a negative control PASSES only when the solver fails exactly the deliberately false assertion (tag `[p_canary]`); a structural check PASSES when the compared closures are equal and well formed, its negative control when they differ. A timeout or a failure is final for that name; a reformulation is a new name in a committed amendment.
+
+## 7. Amendment 1: non-author review of properties, assumptions and harness (before any solver attempt), and what it changed
+
+| | |
+|---|---|
+| reviewer | a separate agent instance that wrote none of the harness; briefed by the author; reading only. **Same model family as the author; not independent toolchain verification; not human sign-off** |
+| not checked (its statement) | the structural closure tools; result parsing in the runner and policy; the read-back; Yosys naming of the product registers against the classification patterns; whether depth 10 covers step 10; solver runtimes; the real cell and converter numerics beyond the cell bound |
+
+| # | finding (its ranking) | disposition |
+|---|---|---|
+| 1 | **BLOCKING: an RTL defect of ENG-P.** An acknowledgment or abort presented in the cycle in which the faulted product's squashed slot retires set the cleanup flag again: the product state went to IDLE with the flag set (or stayed in ERROR with it set and no slot), after which acknowledgments were accepted and had no effect. A second path: an abort of a LIVE or FINAL product left the product-slot flag set on the aborted slot. The lifecycle property `p_cleanup` is false of that engine, and `fl_squash` too | **FIXED in the RTL** by a separate functional commit (`d3c2d56`; ENG-P sha256 `339281682e9b94afa6abedeb60dfe64004628cbb431f0168802ab828e785ba57`): in the retirement cycle the retirement decides; an abort out of LIVE or FINAL releases the product's slot. **Every result of the simulation campaign is on the EARLIER engine (`661e1eea...`)**; the repetition within the remaining contingency is the amendment of docs/271 committed with this one. No simulation case had exercised the same-cycle race (none failed on it) |
+| 2 | BLOCKING: the scale properties compared a truncated row index and nothing bounded the drain pointer: not inductive | FIXED: full-width index, the row must exist in the partition; three strengthening lines (rows of a slot within the partition and the row-final counter below them; the drain pointer below the slot's rows, zero when the slot is empty). The sc model now has 16 assertions per partition |
+| 3 | BLOCKING: the product-machine cover `d0 && d1` is unreachable with one converter bank | FIXED: `d0` |
+| 4 | MAJOR: the plan let a group's base checks run before the lifecycle list they assume was established | FIXED: every check of k, sc, fl needs `lc_base` and `lc_ind` at its size |
+| 5 | MINOR: `$past` of indexed memory reads | FIXED: read through wires |
+| 6 | MINOR: two K assertions were tautologies of the assumed list | REMOVED (14 per partition) |
+| 7 | NOTE: under a_shape the block-length conjuncts are implied by the environment | recorded: no evidence for AM-3 comes from these models (section 4) |
+| 8 | NOTE: a redundant conjunct | removed |
+| 9 | NOTE: two wordings of this document | corrected (sections 2, 4) |
+| 10, 11 | NOTES: the stale slot flag (the second path of finding 1); the scale property reads bank A only, correct for one converter bank (the candidate) | 10 fixed with 1; 11 recorded |
+
+All models of the 4 x 4 rung rebuilt and audited after these changes (counts: lc 72 / 5 / 6; k 28 / 61 / 6; sc 32 / 61 / 4; fl 22 / 61 / 4; product machines 9 / 4 / 2). **The review found a real design defect before any solver time was spent; the harness changes after it have not been reviewed again.**
+

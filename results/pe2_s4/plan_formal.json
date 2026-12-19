@@ -56,13 +56,13 @@
   ],
   "k": [
    "S4_K",
-   32,
+   28,
    6,
    false
   ],
   "sc": [
    "S4_SC",
-   26,
+   32,
    4,
    false
   ],
@@ -458,7 +458,10 @@
    "mode": "bmc",
    "depth": 10,
    "limit": 30,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "k_ind_4x4k4",
@@ -469,6 +472,7 @@
    "limit": 30,
    "needs": [
     "k_base_4x4k4",
+    "lc_base_4x4k4",
     "lc_ind_4x4k4"
    ]
   },
@@ -479,7 +483,10 @@
    "mode": "cover",
    "depth": 26,
    "limit": 60,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "k_canary_4x4k4",
@@ -488,7 +495,10 @@
    "mode": "bmc",
    "depth": 26,
    "limit": 30,
-   "needs": [],
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ],
    "expect": "NEGATIVE"
   },
   {
@@ -499,7 +509,9 @@
    "depth": 4,
    "limit": 60,
    "needs": [
-    "k_ind_4x4k4"
+    "k_ind_4x4k4",
+    "lc_base_16x16k128",
+    "lc_ind_16x16k128"
    ]
   },
   {
@@ -511,6 +523,7 @@
    "limit": 60,
    "needs": [
     "k_base_16x16k128",
+    "lc_base_16x16k128",
     "lc_ind_16x16k128"
    ]
   },
@@ -522,7 +535,9 @@
    "depth": 4,
    "limit": 100,
    "needs": [
-    "k_ind_16x16k128"
+    "k_ind_16x16k128",
+    "lc_base_64x64k128",
+    "lc_ind_64x64k128"
    ]
   },
   {
@@ -534,6 +549,7 @@
    "limit": 280,
    "needs": [
     "k_base_64x64k128",
+    "lc_base_64x64k128",
     "lc_ind_64x64k128"
    ]
   },
@@ -544,7 +560,10 @@
    "mode": "bmc",
    "depth": 10,
    "limit": 30,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "sc_ind_4x4k4",
@@ -555,6 +574,7 @@
    "limit": 30,
    "needs": [
     "sc_base_4x4k4",
+    "lc_base_4x4k4",
     "lc_ind_4x4k4"
    ]
   },
@@ -565,7 +585,10 @@
    "mode": "cover",
    "depth": 26,
    "limit": 60,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "sc_canary_4x4k4",
@@ -574,7 +597,10 @@
    "mode": "bmc",
    "depth": 26,
    "limit": 30,
-   "needs": [],
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ],
    "expect": "NEGATIVE"
   },
   {
@@ -585,7 +611,9 @@
    "depth": 4,
    "limit": 60,
    "needs": [
-    "sc_ind_4x4k4"
+    "sc_ind_4x4k4",
+    "lc_base_16x16k128",
+    "lc_ind_16x16k128"
    ]
   },
   {
@@ -597,6 +625,7 @@
    "limit": 60,
    "needs": [
     "sc_base_16x16k128",
+    "lc_base_16x16k128",
     "lc_ind_16x16k128"
    ]
   },
@@ -608,7 +637,9 @@
    "depth": 4,
    "limit": 100,
    "needs": [
-    "sc_ind_16x16k128"
+    "sc_ind_16x16k128",
+    "lc_base_64x64k128",
+    "lc_ind_64x64k128"
    ]
   },
   {
@@ -620,6 +651,7 @@
    "limit": 280,
    "needs": [
     "sc_base_64x64k128",
+    "lc_base_64x64k128",
     "lc_ind_64x64k128"
    ]
   },
@@ -630,7 +662,10 @@
    "mode": "bmc",
    "depth": 10,
    "limit": 30,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "fl_ind_4x4k4",
@@ -641,6 +676,7 @@
    "limit": 30,
    "needs": [
     "fl_base_4x4k4",
+    "lc_base_4x4k4",
     "lc_ind_4x4k4"
    ]
   },
@@ -651,7 +687,10 @@
    "mode": "cover",
    "depth": 26,
    "limit": 60,
-   "needs": []
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ]
   },
   {
    "name": "fl_canary_4x4k4",
@@ -660,7 +699,10 @@
    "mode": "bmc",
    "depth": 26,
    "limit": 30,
-   "needs": [],
+   "needs": [
+    "lc_base_4x4k4",
+    "lc_ind_4x4k4"
+   ],
    "expect": "NEGATIVE"
   },
   {
@@ -671,7 +713,9 @@
    "depth": 4,
    "limit": 60,
    "needs": [
-    "fl_ind_4x4k4"
+    "fl_ind_4x4k4",
+    "lc_base_16x16k128",
+    "lc_ind_16x16k128"
    ]
   },
   {
@@ -683,6 +727,7 @@
    "limit": 60,
    "needs": [
     "fl_base_16x16k128",
+    "lc_base_16x16k128",
     "lc_ind_16x16k128"
    ]
   },
@@ -694,7 +739,9 @@
    "depth": 4,
    "limit": 100,
    "needs": [
-    "fl_ind_16x16k128"
+    "fl_ind_16x16k128",
+    "lc_base_64x64k128",
+    "lc_ind_64x64k128"
    ]
   },
   {
@@ -706,6 +753,7 @@
    "limit": 280,
    "needs": [
     "fl_base_64x64k128",
+    "lc_base_64x64k128",
     "lc_ind_64x64k128"
    ]
   }
