@@ -34,6 +34,9 @@ AMEND = [                                                           # reformulat
     dict(name="cb_ind__r2", allocation="MA-4", model="cell", mode="induction", depth=2, limit=100, needs=["cb_base__r2"], reason=A2 + ": the step was preregistered at depth 1, which has no induction hypothesis (a mistake recorded in Stage 3 as S3-A1 and repeated here)"),
     dict(name="pm1_ind_4x4k4__r2", allocation="MA-1", model="pm1:4x4k4", mode="induction", depth=2, limit=30, needs=["pm1_base_4x4k4"], reason=A2 + ": pm1_ind_4x4k4 FAILED at depth 1, which has no induction hypothesis (Stage 3 S3-A1, repeated)"),
     dict(name="pm2_ind_4x4k4__r2", allocation="MA-1", model="pm2:4x4k4", mode="induction", depth=2, limit=30, needs=["pm2_base_4x4k4"], reason=A2 + ": as pm1_ind_4x4k4__r2"),
+    # ---- Stage 4.1 (plan of record docs/275)
+    dict(name="pm2_ind_4x4k4__trace", allocation="MA-1", model="pm2:4x4k4", mode="induction", depth=2, limit=30, needs=[], trace=True, expect="NEGATIVE",
+         reason="docs/275 T1: DIAGNOSTIC. The identical model and depth of pm2_ind_4x4k4__r2 (which FAILED on e_data) with the counterexample written; expected to fail again (expect NEGATIVE). Its result is a diagnosis, never evidence for a criterion"),
 ]
 
 
@@ -67,6 +70,7 @@ def plan():
         L = [p["limit"] for p in P if p["allocation"] == a and "reason" not in p]
         assert not L or (max(L) <= v["per_job"] and sum(L) <= v["total"]), a
     assert [p["name"] for p in P if p["limit"] > 300] == ["pm1_ind_64x64k128"]
+    assert not check_plan_depths(P), check_plan_depths(P)
     for a, v in ALLOC.items():                                      # with the amendments: still inside each allocation
         assert sum(p["limit"] for p in P if p["allocation"] == a) <= v["total"], a
     assert len({p["name"] for p in P}) == len(P)
@@ -240,6 +244,27 @@ def build_pm(ident):
     return dict(model=os.path.join(work, "model.smt2"), sha=CP.sha(os.path.join(work, "model.smt2")), el={k: len(x) for k, x in d["el"].items()}, label=label, hash=h, cuts=[], defines=defs, size=size, findings=f, kind="props", compared=d["compared"], compared_bits=d["compared_bits"])
 
 
+HISTORICAL_DEPTH1 = {"pm1_ind_4x4k4", "pm2_ind_4x4k4", "cb_ind"}   # depth-1 steps of docs/272 as first preregistered (no hypothesis; recorded, superseded)
+
+
+def cover_cells(log):
+    """Stage 4.1 T0: reached and unreached covers counted by COVER CELL from a solver log, and the solver's own status line"""
+    reached = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: \S+ \((\S+)\)", log)))
+    unreached = sorted(set(re.findall(r"Unreached cover statement at \S+: \S+(?: \((\S+)\))?", log)))
+    st = "PASSED" if re.search(r"Status: (passed|PASSED)", log) else "FAILED" if re.search(r"Status: (failed|FAILED)", log) else None
+    return reached, unreached, st
+
+
+def log_status(log):
+    """the solver's own verdict from its log: PASS | FAIL | None (no status line)"""
+    return "PASS" if re.search(r"Status: (passed|PASSED)", log) else "FAIL" if re.search(r"Status: (failed|FAILED)", log) else None
+
+
+def check_plan_depths(P):
+    """Stage 4.1 T0: an induction step needs depth >= 2 (depth 1 gives the step no hypothesis: Stage 3 S3-A1, repeated in docs/272). Returns findings"""
+    return [f"{p['name']}: induction at depth {p['depth']} has no hypothesis" for p in P if p["mode"] == "induction" and p["depth"] < 2 and p["name"] not in HISTORICAL_DEPTH1]
+
+
 def rec_build(ident, sec, sha):
     os.makedirs(RES, exist_ok=True)
     with open(os.path.join(RES, "builds.jsonl"), "a") as f: f.write(json.dumps(dict(event="build", time=time.strftime("%Y-%m-%dT%H:%M:%S"), kind="formal model / structural elaboration (yosys)", build=ident, outcome="OK", wall_s=sec, model_sha256=sha)) + "\n")
@@ -286,17 +311,31 @@ def run(alloc, rung=None, prefix=None):
             man = V.manifest(STAGE, "formal__" + p["name"], [os.path.join(ROOT, x) for x in SRC], dict({k: v for k, v in p.items() if k != "name"}, model_sha256=m["sha"], cuts=m["cuts"], defines=m["defines"]), f"python3 tools/pe2_s4_formal.py run {alloc}", out=os.path.join(RES, "manifests"))
             if p["mode"] == "structural":
                 stt, cost, d = ex_struct(m); return stt, cost, dict(d, manifest=man["name"], config_label=m["label"], config_hash=m["hash"], size=m["size"])
-            stt, cost, d = V.smtbmc(m["model"], p["mode"], p["depth"], p["limit"])
-            if p["mode"] == "cover" and stt == "PASS":                 # amendment 2: count reached covers by CELL (the two partitions share source-line names)
-                lg = open(os.path.join(os.path.dirname(m["model"]), "smtbmc_cover.log")).read()
-                d["covers_reached_cells"] = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: \S+ \((\S+)\)", lg)))
-                d["covers_unreached"] = sorted(set(re.findall(r"Unreached cover statement at \S+: (\S+)", lg))); d["covers_reached"] = d["covers_reached_cells"]
+            if p.get("trace"):                                          # Stage 4.1 T1: the identical check with the counterexample written (yosys-smtbmc --dump-vcd); the solver is the same
+                vcd = os.path.join(RES, "traces", p["name"] + ".vcd"); os.makedirs(os.path.dirname(vcd), exist_ok=True)
+                cmd = ["yosys-smtbmc", "-s", "z3", "-t", str(p["depth"])] + (["-i"] if p["mode"] == "induction" else []) + ["--dump-vcd", vcd, m["model"]]; t0 = time.time()
+                try:
+                    r = V.SOLVER.run(cmd, p["limit"]); out = r.stdout; open(os.path.join(os.path.dirname(m["model"]), f"smtbmc_{p['mode']}.log"), "w").write(out)
+                    stt, cost = ("PASS" if log_status(out) == "PASS" else "FAIL" if log_status(out) == "FAIL" else "ERROR"), round(time.time() - t0, 1)
+                    d = dict(command=" ".join(cmd), asserts_failed=sorted(set(re.findall(r"Assert failed in \S+: (\S+)", out))), trace=os.path.relpath(vcd, ROOT) if os.path.exists(vcd) else None)
+                except subprocess.TimeoutExpired:
+                    stt, cost, d = "TIMEOUT", round(time.time() - t0, 1), dict(command=" ".join(cmd))
+            else:
+                stt, cost, d = V.smtbmc(m["model"], p["mode"], p["depth"], p["limit"])
+            src_log = os.path.join(os.path.dirname(m["model"]), f"smtbmc_{p['mode']}.log")
+            if os.path.exists(src_log):                                 # Stage 4.1 T0: one log PER CHECK, versioned (the model directory's log is overwritten by the next check of the same model)
+                kept = os.path.join(RES, "solver_logs", p["name"] + ".log"); os.makedirs(os.path.dirname(kept), exist_ok=True); shutil.copyfile(src_log, kept); d["solver_log"] = os.path.relpath(kept, ROOT); d["solver_log_sha256"] = CP.sha(kept)
+            if stt in ("PASS", "FAIL"):                                # Stage 4.1 T0: the solver's own log is the authority; a disagreement is an infrastructure failure
+                lg = open(src_log).read()
+                if log_status(lg) != stt: stt = "ERROR"; d["tail"] = f"runner status disagrees with the solver log ({log_status(lg)})"
+                elif p["mode"] == "cover":                              # amendment 2: count reached covers by CELL (the two partitions share source-line names)
+                    rc, uc, _ = cover_cells(lg); d["covers_reached_cells"] = rc; d["covers_unreached"] = uc; d["covers_reached"] = rc
             cl = canary_lines()
-            if p.get("expect") == "NEGATIVE" and stt == "FAIL" and [a for a in d["asserts_failed"] if not (a.endswith("p_canary") or any(c in a for c in cl))]:
+            if p.get("expect") == "NEGATIVE" and not p.get("trace") and stt == "FAIL" and [a for a in d["asserts_failed"] if not (a.endswith("p_canary") or any(c in a for c in cl))]:
                 stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the false one failed: {d['asserts_failed'][:6]}"
             if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
             return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],
-                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps") if k in d})
+                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "trace") if k in d})
         return dict(name=p["name"], allocation=p["allocation"], limit=p["limit"], kind="formal", expect=p.get("expect", "PASS"), essential=True, needs=p["needs"], execute=execute, info=dict(model=p["model"], mode=p["mode"], depth=p["depth"]))
     out = b.run([job(p) for p in P], checks=[pre_static, pre_build])
     print(json.dumps(b.accounting()[alloc]))

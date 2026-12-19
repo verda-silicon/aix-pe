@@ -1,6 +1,6 @@
 # 275. PE-2 Stage 4.1 verification closure: plan of record
 
-> Status: **PLAN OF RECORD, committed before any Stage 4.1 execution** (owner, docs/274 section 3). Branch `pe2/stage4.1` from `1f3cb3d`. Contract S4C r3 (docs/268) with the amendment AM-31 proposed here (section 3); architecture pin `aix-arch` docs/139 at `4f6c7f9b` (read only). Ledgers continue: `results/pe2_s4/sim_ledger.jsonl` (the Stage 4.1 attempts are added with allocations `S41-*`) and `results/pe2_s4/formal_ledger.jsonl`. Every new check is preregistered by name in `tools/pe2_s4_formal.py` / `tools/pe2_s4_plan.py` and committed before its first attempt. **No new acceptance criterion is weakened; the twelve criteria and their required evidence types are those of docs/259, docs/265 section 1 and docs/269.**
+> Status: **PLAN OF RECORD, committed before any Stage 4.1 execution** (editorial correction of the MA-3 row of section 4.1 made before any execution; first version `a2322f4`) (owner, docs/274 section 3). Branch `pe2/stage4.1` from `1f3cb3d`. Contract S4C r3 (docs/268) with the amendment AM-31 proposed here (section 3); architecture pin `aix-arch` docs/139 at `4f6c7f9b` (read only). Ledgers continue: `results/pe2_s4/sim_ledger.jsonl` (the Stage 4.1 attempts are added with allocations `S41-*`) and `results/pe2_s4/formal_ledger.jsonl`. Every new check is preregistered by name in `tools/pe2_s4_formal.py` / `tools/pe2_s4_plan.py` and committed before its first attempt. **No new acceptance criterion is weakened; the twelve criteria and their required evidence types are those of docs/259, docs/265 section 1 and docs/269.**
 
 ## 1. The twelve criteria: what is missing, what controls it, what is planned
 
@@ -47,7 +47,7 @@
 |---|---|---|---|
 | MA-1 (M-1, M-2) | 1,960.0 | 1,680 | T1 diagnostic 30; pm2 corrected 4 x 4 (base 30, step 30, cover 30, control 30), 16 x 16 (60, 60), 64 x 64 (300, 300); pm1 on the final engine 4 x 4 (30, 30), 16 x 16 (60, 60), 64 x 64 (60, 600: the 600 s exception of docs/272 section 3, justified by the completed 487.5 s) |
 | MA-2 (M-3, M-9) | 682.6 | 610 | lifecycle re-established with the AM-31 bookkeeping and the M-9 history ghost: 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (100, 240) |
-| MA-3 (M-4, M-7) | 719.5 | 700 | REL two-run (T4) 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (130, 300); K group re-established 4 x 4, 16 x 16, 64 x 64 is NOT planned in MA-3 (no room): it is the M-4 part of the re-run lifecycle model? No: it stays on the corrected engine and its applicability is assessed (section 5) |
+| MA-3 (M-4, M-7) | 719.5 | 700 | REL two-run (T4) 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (130, 300). The K group of docs/272 is NOT re-run in MA-3 (no room); its applicability to the final engine is assessed (docs/276 section 3) |
 | MA-4 (M-5) | 958.3 | 950 | term-count ghost 4 x 4 (30, 30, 60, 30), 16 x 16 (100, 100), 64 x 64 (300, 300) |
 | MA-5 (M-6 lifetime) | 760.0 | 740 | T7 (a), (c), (e): 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (170, 300) |
 | MA-6 (M-6 scale) | 930.0 | 900 | T7 (b), (d): 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (300, 300) |

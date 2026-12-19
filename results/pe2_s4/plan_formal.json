@@ -812,6 +812,18 @@
     "pm2_base_4x4k4"
    ],
    "reason": "docs/272 amendment 2: as pm1_ind_4x4k4__r2"
+  },
+  {
+   "name": "pm2_ind_4x4k4__trace",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "docs/275 T1: DIAGNOSTIC. The identical model and depth of pm2_ind_4x4k4__r2 (which FAILED on e_data) with the counterexample written; expected to fail again (expect NEGATIVE). Its result is a diagnosis, never evidence for a criterion"
   }
  ]
 }
