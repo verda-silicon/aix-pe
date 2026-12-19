@@ -10,7 +10,7 @@ def test_plan_within_the_approval():
     P = T.plan42(); tot = {}                                         # a started check counts with its recorded cost, the others with their limit
     cost = {e["name"]: e["cost"] for e in map(json.loads, open(T.LEDGER)) if e["event"] == "result"}
     for p in P:
-        assert p["limit"] <= 300 and p["stage"] == "4.2"
+        assert p["limit"] <= 300 and p["stage"] in ("4.2", "4.3")     # 4.3: amendment 13 (docs/286), within MA-4; tests/unit/test_pe2_s43_amendment13.py
         tot[p["allocation"]] = tot.get(p["allocation"], 0) + cost.get(p["name"], p["limit"])
     assert sum(T.APPROVED.values()) == 4895
     for a, v in tot.items():

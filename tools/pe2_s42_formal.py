@@ -20,6 +20,7 @@ USED_AT_PREREG = {"MA-1": 1504.7, "MA-2": 183.7, "MA-3": 481.1, "MA-4": 81.7, "M
 APPROVED = {"MA-1": 1005, "MA-2": 350, "MA-3": 490, "MA-4": 940, "MA-5": 290, "MA-6": 510, "MA-7": 650, "MA-8": 420, "MA-9": 0, "SA-1": 240}
 assert sum(APPROVED.values()) == 4895
 ALLOC = {a: dict(total=round(USED_AT_PREREG[a] + APPROVED[a], 1), per_job=300 if a != "MA-9" else 0) for a in APPROVED}
+S43_MA4_CAP = 870; S43_MARGIN = 5                                  # Stage 4.3 (docs/285 section 3): the only execution release, within MA-4; no expansion or transfer
 SRC = S4.SRC + ["tools/pe2_s42_formal.py", PROPS42] + [F42 + x for x in ("cell_stall.sv", "rel1_top.sv", "obs1.sv", "m11u_top.sv", "m11u_obs.sv", "pm2s_obs.sv")]
 ENV = S4.ENV; SYM = S4.SYM; NLIST = S4.NLIST
 
@@ -29,7 +30,7 @@ def gcount(g, size, role):
     """(asserts, unnamed assumes, covers, canary asserts) contributed by group g in role 'assert' or 'assume' at size"""
     r, c, _ = SIZES[size]
     if g == "dr":   return (2 * 14, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 14, 0, 0)
-    if g == "m5h":  return (2 * 15, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 15, 0, 0)
+    if g == "m5h":  return (2 * 17, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 17, 0, 0)     # 17 lines per partition since amendment 13 (m5_first, m5_first_k)
     if g == "m5c":  return (3 * r + 2 * (r - 1) + 2 + c + 3 * (c - 1) + 4, 0, 1, 1)
     if g == "m8":   return (2 * 17 + 2 * r + 4, 0, 2 * 3, 2)
     if g == "m6a":  return (2 * 1, 2 * 2, 2 * 1, 0)
@@ -477,7 +478,15 @@ def plan42():
     ladder("s42_m5h2", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
     j("s42_m5h_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h_ind_4x4k4 (failed on m5_hgm_cm): the identical model and depth with the counterexample written; never evidence")
     j("s42_m5h2_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h2_ind_4x4k4 (failed on m5_acct): the identical model and depth with the counterexample written; never evidence")
-    ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 250), extra=est("s42_m5h2"))
+    # amendment 13 (docs/286, Stage 4.3 release docs/285 section 3): the four 4 x 4 checks of s42_m5h2 stay as records of the amendment 11 model; its 16 x 16 / 64 x 64 checks
+    # never started and are withdrawn; the head lemma with m5_first is the new ladder s42_m5h3; s42_m5c (never attempted) now needs s42_m5h3 at its size
+    P[:] = [q for q in P if q["name"] not in {"s42_m5h2_base_16x16k128", "s42_m5h2_ind_16x16k128", "s42_m5h2_base_64x64k128", "s42_m5h2_ind_64x64k128"}]
+    for q in P:
+        if q["name"].startswith("s42_m5h2_") and "__trace" not in q["name"]: q["superseded_by"] = "s42_m5h3"
+    n0 = len(P); ladder("s42_m5h3", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
+    ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 245), extra=est("s42_m5h3"))     # 245 (review R-8): 5 s margin under the 870 s cap for timeout overrun
+    for q in P[n0:]: q["stage"] = "4.3"; q["release"] = "docs/285"; q["preregistration"] = "docs/286"
+    assert sum(q["limit"] for q in P[n0:]) == S43_MA4_CAP - S43_MARGIN, sum(q["limit"] for q in P[n0:])
     # MA-7 (650): M-8 drain timing, ownership and the cleanup rank (assumes the drain lemma)
     ladder("s42_m8", "m8", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280), extra=est("s42_dr"))
     # MA-5 (290): M6-L2 association at 64 x 64 (the s41_sca hold lines assumed where established)
@@ -582,6 +591,12 @@ def run(alloc, rung=None, prefix=None):
     PL = plan42(); P = [p for p in PL if p["allocation"] == alloc and (rung is None or p["model"].endswith(rung) or (rung == "4x4k4" and p["model"].startswith("cell42"))) and (prefix is None or p["name"].startswith(prefix))]
     b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = S4.dep_order([p for p in P if p["name"] not in done]); built = {}; early = []
     if not P: print(alloc, "nothing left to start"); return {}
+    if alloc == "MA-4":                                             # Stage 4.3 (docs/285 section 3): verify the exact MA-4 balance first; below the release, stop and report
+        left = round(ALLOC["MA-4"]["total"] - b.used("MA-4"), 1); want = sum(p["limit"] for p in P if p.get("stage") == "4.3")
+        res = b.results(); spent43 = round(sum(res[q["name"]]["cost"] for q in PL if q.get("stage") == "4.3" and q["name"] in res), 1)   # review R-8b: exact aggregate
+        if any(p.get("stage") != "4.3" for p in P) or want > S43_MA4_CAP - S43_MARGIN or left < want + S43_MARGIN or spent43 + want > S43_MA4_CAP:
+            print(f"MA-4: STOP before starting: remaining balance {left} s, requested {want} s (cap {S43_MA4_CAP} s); checks {[p['name'] for p in P if p.get('stage') != '4.3']} are not of the Stage 4.3 release"); return {}
+        print(f"MA-4: remaining balance {left} s >= requested {want} s; Stage 4.3 recorded {spent43} s + pending {want} s <= cap {S43_MA4_CAP} s")
     def pre_static():
         early.extend(S4.C.pre_tools() + pre_committed()); return list(early)
     def pre_build():
@@ -629,7 +644,7 @@ def run(alloc, rung=None, prefix=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["plan"]:
-        os.makedirs(RES, exist_ok=True); json.dump(dict(stage=STAGE, release="docs/282", preregistration="docs/283", policy=X.POLICY, allocations=ALLOC, approved=APPROVED, used_at_preregistration=USED_AT_PREREG, checks=plan42()), open(os.path.join(RES, "plan_formal_s42.json"), "w"), indent=1)
+        os.makedirs(RES, exist_ok=True); json.dump(dict(stage=STAGE, release="docs/282", preregistration="docs/283", stage43=dict(release="docs/285", preregistration="docs/286", ma4_cap=S43_MA4_CAP), policy=X.POLICY, allocations=ALLOC, approved=APPROVED, used_at_preregistration=USED_AT_PREREG, checks=plan42()), open(os.path.join(RES, "plan_formal_s42.json"), "w"), indent=1)
         print(len(plan42()), {a_: sum(p["limit"] for p in plan42() if p["allocation"] == a_) for a_ in APPROVED})
     elif len(a) == 2 and a[0] == "build":
         b = build(a[1]); print(json.dumps({k: v for k, v in b.items() if k not in ("mods",)}, indent=1, default=str)[:3000])

@@ -101,6 +101,8 @@
         `S42_M5HL (!(pv[s42p] && ppos[2*s42p +: 2] == P_SINGLE) || ps == PS_IDLE);                             // [m5_single] (review R-7 finding 6) a staged SINGLE only beside an IDLE product
         `S42_M5HL (ps != PS_IDLE || !pslv[s42p]);                                                              // [m5_idle_noslot] (amendment 11, trace of s42_m5h_ind_4x4k4: gh_idle_noslot of s41_gh4, restated and proved here)
         `S42_M5HL (!(lvf && pslv[s42p]) || hgm == cm[s42p]);                                                  // [m5_hgm_cm] (review R-7 finding 7) the rows ghost of a live product is its committed shape
+        `S42_M5HL (!(pv[s42p] && ppos[2*s42p +: 2] == P_FIRST) || !pslv[s42p]);                                // [m5_first] (amendment 13, docs/286, trace of s42_m5h2_ind_4x4k4): implied by gh_first_noslot of s41_gh4 (its second conjunct), restated and proved here
+        `S42_M5HL (!(pv[s42p] && ppos[2*s42p +: 2] == P_FIRST) || {1'b0, pka[s42p]} == pk17);                 // [m5_first_k] (amendment 13, docs/286, review R-8 finding 10) a staged FIRST's accepted K is its own block length (E2 lines 270 / 276); NOT implied by s41_gh4: asserted and proved here only
 `ifdef S42_M5H
         cover (hv[s42p] && hn[s42p] && hk[s42p] == 0 && lvf);                                                 // [c_m5_cont]: a continuing block starts at the head
         cover (lvf && g_lk > KMAX);                                                                           // [c_m5_lk]: launched K beyond one block
