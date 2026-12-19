@@ -596,3 +596,17 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | D-4 larger-size M-11 | proposal only (840 s, not run) | docs/284 section 5 |
 | amendment 13 (head lemma) | prepared, blocked by the session permission control, NOT run; owner decision | docs/284 section 8 |
 | every other row of sections 1 to 30 | unchanged | - |
+
+## 32. Update at the Stage 4.3 submission (docs/285 to docs/289). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED**; Stage 4.3 submitted for acceptance review on `pe2/stage4.3`; E2 `b1e0f11` unchanged | docs/289 |
+| M-5 | head lemma established at 3 sizes (64x64 by T-b); per-cell accounting established at 4x4 and 16x16 (4x4 control TIMEOUT, not found); **64x64 not established; MANDATORY OPEN** | docs/289 sections 1 and 2 |
+| M-2, M-6 (rest), M-7 (larger), M-8 progress, M-11, D-3 interlock | open; revised compositional plans proposed, not run | docs/287 |
+| D-2 converter progress | separate blocker; corrective designs compared, nothing selected | docs/288 section 1 |
+| D-3 retained guarantees (`wa_row` < R, destination, footprint) | retained as loader guarantees; PE obligations open | docs/288 section 2 |
+| E4-102 (aix-arch docs/142, proposed) against AM-31 | compared; interpretation questions RPI-A, RPI-B open; nothing changed | docs/288 section 3 |
+| content versions (aix-arch docs/144 CVH-P2) | confirmed: no generation, entry or PE context identity used as a content version | docs/288 section 4 |
+| solver time | 275.6 s of the 870 s MA-4 release; cumulative 3,719.3 of 10,393 s | docs/289 section 6 |
+| every other row of sections 1 to 31 | unchanged | - |
