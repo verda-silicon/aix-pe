@@ -21,7 +21,7 @@ ALLOC = {"MA-1": dict(total=2520, per_job=600), "MA-2": dict(total=760, per_job=
 F4 = "formal/pe2_s4/"; ENGP = "pe2/stage4/rtl/mx_stream_p.v"; TOP = F4 + "fc_top_p.sv"; CTOP = F4 + "ctl_top_p.sv"; PROPS = F4 + "engp_props.vh"; CELLB = F4 + "cell_bound_p.sv"; STUBS = F.STUBS; SNAPR = F.SNAPR
 ENV = ["a_reset", "a_shape0", "a_shape1"]; SYM = ["dut.a_ixr", "dut.a_ixc"]; SIZES = F.SIZES
 ROOTS = Fn.ROOTS + ["ack_ok", "ack_refused", "prod_state", "ka_state"]
-NLIST = 30                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 60 in a model
+NLIST = 31                                                          # lines of the lifecycle list per partition (formal/pe2_s4/engp_props.vh, `S4_L): 60 in a model
 # property groups: (define, own assertions per model, covers per model, the lifecycle list is asserted here)
 GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 14, 2 * 3, False), "sc": ("S4_SC", 2 * 16, 2 * 2, False), "fl": ("S4_FL", 2 * 11, 2 * 2, False),
           # Stage 4.1 (docs/275): the split scale-association models and the ghost group; define lists
@@ -90,37 +90,49 @@ def plan41():
     P = []
     def j(name, alloc, model, mode, depth, limit, needs=(), **kw):
         P.append(dict(name=name, allocation=alloc, model=model, mode=mode, depth=depth, limit=limit, needs=list(needs), stage="4.1", **kw))
-    lc = lambda s: [f"e2_lc_base_{s}", f"e2_lc_ind_{s}"]
+    lc = lambda s: [f"e2_lc2_base_{s}", f"e2_lc2_ind_{s}"]
     def ladder(pre, g, alloc, L, assumes_lc=True):                 # L: 4x4 (base, ind, cover, canary), 16 (base, ind), 64 (base, ind)
         need = lc if assumes_lc else (lambda s: [])
         j(f"{pre}_base_4x4k4", alloc, f"{g}:4x4k4", "bmc", 10, L[0], need("4x4k4")); j(f"{pre}_ind_4x4k4", alloc, f"{g}:4x4k4", "induction", 2, L[1], [f"{pre}_base_4x4k4"] + need("4x4k4"))
         j(f"{pre}_cover_4x4k4", alloc, f"{g}:4x4k4", "cover", 26, L[2], need("4x4k4")); j(f"{pre}_canary_4x4k4", alloc, f"{g}_canary:4x4k4", "bmc", 26, L[3], need("4x4k4"), expect="NEGATIVE")
         j(f"{pre}_base_16x16k128", alloc, f"{g}:16x16k128", "bmc", 4, L[4], [f"{pre}_ind_4x4k4"] + need("16x16k128")); j(f"{pre}_ind_16x16k128", alloc, f"{g}:16x16k128", "induction", 2, L[5], [f"{pre}_base_16x16k128"] + need("16x16k128"))
         j(f"{pre}_base_64x64k128", alloc, f"{g}:64x64k128", "bmc", 4, L[6], [f"{pre}_ind_16x16k128"] + need("64x64k128")); j(f"{pre}_ind_64x64k128", alloc, f"{g}:64x64k128", "induction", 2, L[7], [f"{pre}_base_64x64k128"] + need("64x64k128"))
-    ladder("e2_lc", "lc", "MA-2", (30, 30, 60, 30, 60, 60, 100, 240), assumes_lc=False)
+    ladder("e2_lc2", "lc", "MA-2", (30, 30, 60, 30, 60, 60, 100, 240), assumes_lc=False)      # amendment 3: the lifecycle list with p_slot_su (e2_lc_* 4 x 4 recorded below, superseded)
+    for nm, mode, d, lim, ex in (("e2_lc_base_4x4k4", "bmc", 10, 30, "PASS"), ("e2_lc_ind_4x4k4", "induction", 2, 30, "PASS"), ("e2_lc_cover_4x4k4", "cover", 26, 60, "PASS"), ("e2_lc_canary_4x4k4", "bmc", 26, 30, "NEGATIVE")):
+        j(nm, "MA-2", "lc_canary:4x4k4" if "canary" in nm else "lc:4x4k4", mode, d, lim, expect=ex, superseded_by="e2_lc2")
     ladder("e2_fl", "fl", "MA-7", (30, 30, 60, 30, 60, 60, 100, 240))
     ladder("s41_gh", "gh", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280))
     ladder("s41_sca", "sca", "MA-5", (30, 30, 60, 30, 40, 60, 40, 130)); ladder("s41_scc", "scc", "MA-5", (30, 30, 60, 30, 40, 60, 40, 50))
     ladder("s41_scb", "scb", "MA-6", (30, 30, 60, 30, 40, 60, 40, 130)); ladder("s41_scd", "scd", "MA-6", (30, 30, 60, 30, 40, 60, 40, 130))
     for v, alloc, l64 in (("pm1", "MA-1", 600), ("pm2", "MA-1", 300), ("rel", "MA-3", 300)):     # pm1 at 64 x 64: the 600 s exception of docs/272 section 3 (completed in 487.5 s on E1)
-        pre = {"pm1": "e2_pm1", "pm2": "e2_pm2", "rel": "s41_rel"}[v]; b64 = 80 if v == "rel" else 60 if v == "pm1" else 300      # rel: 130 -> 80 by amendment (before its start), to fit MA-3 with the diagnostic and the cover rerun
+        # amendment 3: pm2 and rel with the launch-comparison memories compared (e2_pm2_* / s41_rel_* 4 x 4 recorded below)
+        pre = {"pm1": "e2_pm1", "pm2": "e2_pm2m", "rel": "s41_relm"}[v]; b64 = 80 if v == "rel" else 60 if v == "pm1" else 300      # rel: 130 -> 80 by amendment (before its start), to fit MA-3 with the diagnostic and the cover rerun
         j(f"{pre}_base_4x4k4", alloc, f"{v}:4x4k4", "bmc", 6, 30); j(f"{pre}_ind_4x4k4", alloc, f"{v}:4x4k4", "induction", 2, 30, [f"{pre}_base_4x4k4"])
         j(f"{pre}_cover_4x4k4", alloc, f"{v}:4x4k4", "cover", 14, 60 if v == "rel" else 30); j(f"{pre}_canary_4x4k4", alloc, f"{v}_canary:4x4k4", "bmc", 14, 30, expect="NEGATIVE")
         j(f"{pre}_base_16x16k128", alloc, f"{v}:16x16k128", "bmc", 2, 60, [f"{pre}_ind_4x4k4"]); j(f"{pre}_ind_16x16k128", alloc, f"{v}:16x16k128", "induction", 2, 60, [f"{pre}_base_16x16k128"])
         j(f"{pre}_base_64x64k128", alloc, f"{v}:64x64k128", "bmc", 2, b64, [f"{pre}_ind_16x16k128"]); j(f"{pre}_ind_64x64k128", alloc, f"{v}:64x64k128", "induction", 2, l64, [f"{pre}_base_64x64k128"])
+    for pre, v, alloc in (("e2_pm2", "pm2", "MA-1"), ("s41_rel", "rel", "MA-3")):          # the started 4 x 4 checks of the superseded models, kept as records
+        j(f"{pre}_base_4x4k4", alloc, f"{v}:4x4k4", "bmc", 6, 30, superseded_by=pre + "m"); j(f"{pre}_ind_4x4k4", alloc, f"{v}:4x4k4", "induction", 2, 30, superseded_by=pre + "m")
+        j(f"{pre}_cover_4x4k4", alloc, f"{v}:4x4k4", "cover", 14, 60 if v == "rel" else 30, superseded_by=pre + "m"); j(f"{pre}_canary_4x4k4", alloc, f"{v}_canary:4x4k4", "bmc", 14, 30, expect="NEGATIVE", superseded_by=pre + "m")
     j("e2_st_neg_4x4k4", "MA-9", "refneg:4x4k4", "structural", 0, 0, expect="NEGATIVE")
     for s in SIZES:
         j(f"e2_st_ref_{s}", "MA-9", f"ref:{s}", "structural", 0, 0); j(f"e2_st_xc_{s}", "MA-9", f"xc:{s}", "structural", 0, 0)
         if s != "16x16k128": j(f"e2_st_inst_{s}", "MA-9", f"inst:{s}", "structural", 0, 0)
     for nm, alloc, model in (("e2_lc_ind_4x4k4", "MA-2", "lc:4x4k4"), ("e2_pm2_ind_4x4k4", "MA-1", "pm2:4x4k4"), ("s41_rel_ind_4x4k4", "MA-3", "rel:4x4k4")):      # amendment: the three failed steps, re-run with the counterexample written
         j(nm + "__trace", alloc, model, "induction", 2, 30, trace=True, expect="NEGATIVE", reason=f"DIAGNOSTIC of {nm} (failed): the identical model and depth with the counterexample written; never evidence")
-    for v, alloc in (("e2_pm1", "MA-1"), ("e2_pm2", "MA-1"), ("s41_rel", "MA-3")):     # amendment, erratum E-3: the covers classified VACUOUS by the runner (the solver reached every cover)
+    for v, alloc in (("e2_pm1", "MA-1"),):                                              # amendment, erratum E-3: the cover classified VACUOUS by the runner (the solver reached every cover); pm2 and rel: covered by their new ladders
         j(f"{v}_cover_4x4k4__r2", alloc, f"{v.split('_')[1]}:4x4k4", "cover", 14, 30, reason="erratum E-3: runner miscount of labelled covers")
     for s in ("4x4k4", "64x64k128"):                                 # amendment: the property file was edited while e2_st_inst_* ran; which version their models used cannot be shown: run again on the final file
         j(f"e2_st_inst_{s}__r2", "MA-9", f"inst:{s}", "structural", 0, 0, reason="e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file")
+    started = {}                                                    # amendment 3: started checks count with their ACTUAL cost (failures included), the others with their limit
+    if os.path.exists(LEDGER):
+        L = [json.loads(l) for l in open(LEDGER)]; res = {e["name"]: e for e in L if e["event"] == "result"}
+        started = {e["name"]: (res[e["name"]]["cost"] if e["name"] in res else e["limit"]) for e in L if e["event"] == "attempt"}
+    P = [p for p in P if p["name"] in started or not p.get("superseded_by")]
     for a in REMAINDER:
-        assert sum(p["limit"] for p in P if p["allocation"] == a) <= REMAINDER[a], (a, sum(p["limit"] for p in P if p["allocation"] == a))
+        tot = sum(started.get(p["name"], p["limit"]) for p in P if p["allocation"] == a); assert tot <= REMAINDER[a], (a, tot)
     assert not check_plan_depths(P) and [p["name"] for p in P if p["limit"] > 300] == ["e2_pm1_ind_64x64k128"]
+    assert all(p["name"] in started for p in P if p.get("superseded_by"))
     return P
 
 
@@ -227,7 +239,9 @@ def pm_base(v, size, defs, work):
     """the flattened product machine with the observer cell inserted (the recipe of tools/pe2_s3_formal.py f1_base, with the register classes of ENG-P)"""
     import pe2_fr as FR
     q = F.params(size); os.makedirs(work, exist_ok=True); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json"); u0src, u0mod = PM_U0[v]
-    FR.ys(f"read_verilog -formal -sv {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n"
+    mm = {"pm2": ("ea_max", "rra", "rrb"), "rel": ("ea_max", "rra", "rrb", "sea", "seb")}.get(v, ())      # Stage 4.1 (traces e2_pm2 / s41_rel): these MEMORIES feed the launch comparison (and in rel the scale): mapped to registers and compared; the operand buffers stay memories (they reach only the abstraction's free data)
+    mml = ("memory_collect\nmemory_map " + " ".join(f"pm_top/u{i}.{x}" for x in mm for i in (0, 1)) + "\n") if mm else ""
+    FR.ys(f"read_verilog -formal -sv {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
           f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
     par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["pm_top"]; ffq = set()
     for cn, c in mod["cells"].items():

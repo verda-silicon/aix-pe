@@ -66,6 +66,7 @@
         `S4_L (!(launch_ok[s4p] && pu[s4p]) || st == CF_INUSE);                                                          // l_gate
         // product state against staging and slots
         `S4_L (!pslv[s4p] || sv[sP]);                                                                                    // p_slot_valid
+        `S4_L (!pslv[s4p] || su[sP]);                                                                                   // p_slot_su (Stage 4.1: strengthening found by e2_lc_ind_4x4k4__trace): a product's slot is reference-using
         `S4_L (ps != PS_IDLE || !pown);                                                                                  // p_idle
         `S4_L (ps != PS_IDLE || !pv[s4p] || pp == P_SINGLE);                                                             // p_idle_stg
         `S4_L (!pv[s4p] || pp == P_SINGLE || (ps == PS_LIVE && pu[s4p]));                                                // p_stg_live

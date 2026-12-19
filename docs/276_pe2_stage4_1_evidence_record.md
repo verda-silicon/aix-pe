@@ -111,3 +111,13 @@ The changes after the review were not reviewed again.
 
 **Monitor diagnosis (docs/274 section 6).** The flagged terms are run-out terms of the aborted product, whose reference configuration was mutated (by an accepted WRITE) while those terms were still being aligned: a reference-lifetime gap of the first engine (and of E1), not a monitor misalignment and not contamination of any OUTPUT (the run-out is discarded; every tuple matched). The discriminating pair shows that the monitor, UNCHANGED, still detects the mutation when the protection is absent, and that AM-31 removes it. The monitor was not modified. Architectural state (configuration, product state, results), discarded internal work (the squashed slot's terms) and monitor observation (the alignment check of every reference-using term, discarded or not) are reported separately above.
 
+## 7. Diagnoses of the three failed E2 steps (traces `results/pe2_s4/traces/*__trace.vcd`, one counted attempt each)
+
+| check | first divergent state | cause | correction (new names) |
+|---|---|---|---|
+| `e2_lc_ind_4x4k4` (the AM-31 lifecycle line) | none: the window starts in partition 1 with a product slot that is squashed and NOT reference-using, the protection flag being set at the next step | **missing reachable-state invariant**: a product's slot is always reference-using (a FIRST needs references; a slot's flag cannot change while the slot is occupied); the list did not say so for a squashed slot | lifecycle line `p_slot_su`; `e2_lc2_*` |
+| `e2_pm2_ind_4x4k4` (ENG-R / ENG-P product machine) | none: the block-maximum store `ea_max` and the reference stores `rra`, `rrb` differ between the two engines from the first step; the launch comparison then diverges and the control state with it | **harness defect: these stores are MEMORIES in the model, and the register classification of the product machine sees flip-flops only**, so they were neither compared nor caught by the completeness check; the "data group" held the two column-maximum arrays only (128 bits). The Stage 4 product machines and the Stage 3 recipe had the same blind spot; pm1 (tied off) is not affected: there the references are never read and the block maxima reach only data the abstraction frees | the three memories mapped to registers and compared in every cycle (320 data bits); `e2_pm2m_*` |
+| `s41_rel_ind_4x4k4` (two-run relation) | as pm2 | as pm2 | the same memories and the scale snapshots `sea`, `seb` mapped and compared (576 data bits); `s41_relm_*` |
+
+Not an RTL defect in any of the three. The superseded 4 x 4 checks stay in the ledger with their classes; their seconds count against their allocations.
+
