@@ -2422,6 +2422,19 @@
     "e2_lc2_ind_64x64k128"
    ],
    "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_ind_4x4k4__trace",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 13 amendment 8: DIAGNOSTIC of s41_gh3_ind_4x4k4 (failed on gh_rel_slot): identical model and depth, counterexample written; never evidence; the last ghost diagnostic of Stage 4.1"
   }
  ]
 }

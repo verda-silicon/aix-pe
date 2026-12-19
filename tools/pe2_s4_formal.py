@@ -144,6 +144,7 @@ def plan41():
     j("e2_pm2m_ind_16x16k128__r2", "MA-1", "pm2:16x16k128", "induction", 2, 300, ["e2_pm2m_base_16x16k128"], reason=A5 + "e2_pm2m_ind_16x16k128 TIMED OUT at 60 s inside step 0 (its log); the 4 x 4 step needed 66.9 s, so 60 s at 16 x 16 could not have sufficed: one attempt at 300 s")
     j("s41_gh2_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason="docs/276 section 11 amendment 6: DIAGNOSTIC of s41_gh2_ind_4x4k4 (failed on gh_rel_slot): the identical model and depth with the counterexample written; never evidence")
     ladder("s41_gh3", "gh", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280))       # amendment 7 (docs/276 section 12): the release count reset one cycle after a FIRST's acceptance (trace of s41_gh2_ind_4x4k4); s41_gh2 16 x 16 / 64 x 64 withdrawn
+    j("s41_gh3_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason="docs/276 section 13 amendment 8: DIAGNOSTIC of s41_gh3_ind_4x4k4 (failed on gh_rel_slot): identical model and depth, counterexample written; never evidence; the last ghost diagnostic of Stage 4.1")
     for q in P:                                                     # amendment 4: before its start a check's limit may be raised (never lowered below a started cost); the planned ladder entries below never started
         if q["name"] in ("s41_scd_ind_4x4k4",): q["limit"] = 60
         if q["name"] == "s41_scc_ind_64x64k128": q["limit"] = 150

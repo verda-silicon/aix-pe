@@ -273,3 +273,9 @@ Same method and limitations as R-1 to R-3: reading only, no tool run. Its hand i
 - the never-started `s41_gh2` 16 x 16 and 64 x 64 checks are withdrawn.
 
 MA-7 fit: 714.7 of 1,412.3 s.
+
+## 13. Amendment 7 results and amendment 8
+
+`s41_gh3`: base 4 x 4 PASS (3.7 s); **step 4 x 4 DUT_FAILURE (0.5 s) on `gh_rel_slot`** (line 240, columns 111–147); cover PASS (11.8 s, three named covers); control EXPECTED_NEGATIVE (3.8 s). The 16 x 16 and 64 x 64 batches were refused by preflight (prerequisite): nothing started.
+
+**Amendment 8 (committed before it is started):** `s41_gh3_ind_4x4k4__trace`, MA-7, depth 2, 30 s: a diagnostic only. It is the last ghost diagnostic of Stage 4.1. If its trace does not show the missing invariant plainly, no further ghost formulation is attempted, and the ghost obligations stay NOT ESTABLISHED by induction.
