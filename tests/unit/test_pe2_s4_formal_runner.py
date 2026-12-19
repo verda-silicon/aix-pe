@@ -27,5 +27,8 @@ def test_attempt_accounting_matches_the_ledger():
     res = {e["name"]: e for e in L if e["event"] == "result"}; tot = {}
     for e in L:
         if e["event"] == "attempt": tot[e["allocation"]] = tot.get(e["allocation"], 0) + (res[e["name"]]["cost"] if e["name"] in res else e["limit"])
-    assert all(abs(b.used(a) - v) < 1e-6 for a, v in tot.items()) and round(sum(tot.values()), 1) == 897.3
+    assert all(abs(b.used(a) - v) < 1e-6 for a, v in tot.items())
+    import subprocess                                               # the Stage 4 total is checked on the FIXED revision of the submission (the ledger grows in Stage 4.1)
+    old = [json.loads(l) for l in subprocess.run(["git", "show", "1f3cb3d:results/pe2_s4/formal_ledger.jsonl"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()]
+    ores = {e["name"]: e for e in old if e["event"] == "result"}; assert round(sum(ores[e["name"]]["cost"] for e in old if e["event"] == "attempt"), 1) == 897.3
     assert all(e["name"] in res for e in L if e["event"] == "attempt")      # no attempt without a result

@@ -71,3 +71,16 @@ Engines: **E0** first ENG-P `b2047b0` (`661e1eea`); **E1** corrected `d3c2d56` (
 | correction | the data-equality assertion is stated in every cycle (unguarded by reset), with the same observer otherwise. Initialization: `a_init_data` at cycle 0. Preservation: argued above; to be established by the solver as `pm2_*` under new names. No assumption added. ENG-P unchanged by this diagnosis |
 | dependent claims | none was made while the counterexample was unexplained |
 
+## 6. Stage 4.1 simulation on the final engine E2 (first batch: AM-31 and the monitor pair)
+
+| run | result | reading |
+|---|---|---|
+| `life_abort_live_8_c`, `_16_c`, `_64_c`; `life_abort_final_8_c`; `life_abort_live_split_p1_8_c` | PASS | after the abort of a LIVE or FINAL product with a launched slot, WRITE and CLEAR are refused while its slot remains and accepted once it has gone; the next product's tuples correct; in SPLIT the other partition completes its product meanwhile |
+| `life_abort_staged_8_c` | PASS | abort of a product whose FIRST was only staged: no protection; configuration actions accepted at once |
+| `life_fault_ack_abort_8_c` | PASS | faulted product, acknowledged, then aborted during its cleanup: ERROR until the slot has gone, then IDLE; reuse correct |
+| `life_fault_ack_abort_8_h` | **FAILED (DUT_FAILURE, class kept)** | **scenario defect, engine conforming:** the squashed slot finished in the cycle of the abort (`ABTDONE` at cycle 53), so the cleanup had completed and the partition was IDLE when the WRITE came (cycle 54); acceptance is the contracted behaviour. The oracle expected refusal until the scenario's explicit wait. The following product completed with every tuple correct. This run also exercised a near-simultaneous abort and final retirement without deadlock. Not rerun: the `_8_c` variant covers the path |
+| `mon_abort_then_start_8_c` (E2) | PASS, **monitor 0** | the script that reconfigures right after the abort: the writes are refused while the aborted product's slot remains; no term aligned below its operand |
+| `mon_abort_then_start_8_c__e0` (the SAME script on the first engine `b2047b0`) | **control FOUND: monitor 9** | on the engine without AM-31 the writes are accepted while the run-out continues, and the monitor fires |
+
+**Monitor diagnosis (docs/274 section 6).** The flagged terms are run-out terms of the aborted product, whose reference configuration was mutated (by an accepted WRITE) while those terms were still being aligned: a reference-lifetime gap of the first engine (and of E1), not a monitor misalignment and not contamination of any OUTPUT (the run-out is discarded; every tuple matched). The discriminating pair shows that the monitor, UNCHANGED, still detects the mutation when the protection is absent, and that AM-31 removes it. The monitor was not modified. Architectural state (configuration, product state, results), discarded internal work (the squashed slot's terms) and monitor observation (the alignment check of every reference-using term, discarded or not) are reported separately above.
+
