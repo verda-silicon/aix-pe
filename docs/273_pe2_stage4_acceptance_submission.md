@@ -56,7 +56,7 @@ Element conversions compared in simulation: **62,529 VALIDATED** (converter-inpu
 
 ## 5. Preserved
 
-Unit-test baseline 335 with four exclusions; the excluded tests are not re-established. IO-K, IO-F1 to IO-F5, OB-2, OB-3, OB-8, AC-70, AC-73, AC-76, G-2, AE-1, distributed Reference–Operand Binding, the issuer guarantees N-10: all OPEN. No second solver, no toy run, no Stage 5, no change to `aix-arch`, `aix-isa`, `aix-compiler`, production defaults or the PE-1.5 tag. CI: NO RESULT — ACCOUNT BILLING REFUSAL; not triggered.
+Unit-test baseline 335 with four exclusions preserved; on the committed tree `22ef617` the suite gives **354 passed, 0 failed** (335 + 19 new tests of this stage), the same four files excluded; the excluded tests are not re-established. IO-K, IO-F1 to IO-F5, OB-2, OB-3, OB-8, AC-70, AC-73, AC-76, G-2, AE-1, distributed Reference–Operand Binding, the issuer guarantees N-10: all OPEN. No second solver, no toy run, no Stage 5, no change to `aix-arch`, `aix-isa`, `aix-compiler`, production defaults or the PE-1.5 tag. CI: NO RESULT — ACCOUNT BILLING REFUSAL; not triggered.
 
 ## 6. Decisions requested
 
