@@ -93,3 +93,7 @@
 {"allocation": "MA-1", "event": "not_run", "n": 92, "name": "pm2_ind_16x16k128", "reason": "prerequisite not established: pm2_base_16x16k128 (NOT_RUN)", "reason_class": "PREREQUISITE", "time": "2026-12-18T18:40:34"}
 {"allocation": "MA-1", "event": "not_run", "n": 93, "name": "pm2_base_64x64k128", "reason": "prerequisite not established: pm2_ind_16x16k128 (NOT_RUN)", "reason_class": "PREREQUISITE", "time": "2026-12-18T18:40:34"}
 {"allocation": "MA-1", "event": "not_run", "n": 94, "name": "pm2_ind_64x64k128", "reason": "prerequisite not established: pm2_base_64x64k128 (NOT_RUN)", "reason_class": "PREREQUISITE", "time": "2026-12-18T18:40:34"}
+{"event": "preflight", "findings": ["cb_ind: prerequisite cb_base is neither earlier in the batch nor established in the ledger"], "jobs": ["cb_ind", "cb_base__r2", "cb_ind__r2"], "n": 95, "outcome": "REFUSED: nothing started", "time": "2026-12-18T18:42:46"}
+{"allocation": "MA-4", "event": "not_run", "n": 96, "name": "cb_ind", "reason": "preflight refused the batch", "reason_class": "PREFLIGHT_REFUSED", "time": "2026-12-18T18:42:46"}
+{"allocation": "MA-4", "event": "not_run", "n": 97, "name": "cb_base__r2", "reason": "preflight refused the batch", "reason_class": "PREFLIGHT_REFUSED", "time": "2026-12-18T18:42:46"}
+{"allocation": "MA-4", "event": "not_run", "n": 98, "name": "cb_ind__r2", "reason": "preflight refused the batch", "reason_class": "PREFLIGHT_REFUSED", "time": "2026-12-18T18:42:46"}
