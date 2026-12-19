@@ -36,3 +36,16 @@ def test_attempt_accounting_matches_the_ledger():
     old = [json.loads(l) for l in subprocess.run(["git", "show", "1f3cb3d:results/pe2_s4/formal_ledger.jsonl"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()]
     ores = {e["name"]: e for e in old if e["event"] == "result"}; assert round(sum(ores[e["name"]]["cost"] for e in old if e["event"] == "attempt"), 1) == 897.3
     assert all(e["name"] in res for e in L if e["event"] == "attempt")      # no attempt without a result
+
+def test_kept_log_is_the_checks_own_and_partial_on_timeout(tmp_path):
+    """amendment 4, erratum E-4: a stale log is never kept for a later check; a killed job keeps its partial output (no solver: a shell stands in)"""
+    log = str(tmp_path / "c.log"); open(log, "w").write("Status: PASSED\n")      # the stale log of an earlier check
+    out, to = F.solve_kept(["sh", "-c", "echo '##   0:00:00  Checking assertions in step 0..'; echo '##   0:00:01  Checking assertions in step 1..'; sleep 30"], 1, log)
+    assert to and "Status: PASSED" not in out and F.KILLED in out and F.log_status(out) is None and F.last_step(out) == "Checking assertions in step 1"
+    out, to = F.solve_kept(["sh", "-c", "echo 'Status: FAILED'"], 10, log); assert not to and F.log_status(out) == "FAIL" and open(log).read() == out
+
+def test_reformulation_supersedes_and_is_the_prerequisite():
+    P = {p["name"]: p for p in F.plan()}; N = set(P)
+    assert F.superseded_by_r("s41_relm_ind_4x4k4", N) and not F.superseded_by_r("s41_relm_ind_4x4k4__r2", N) and not F.superseded_by_r("s41_relm_ind_16x16k128", N)
+    assert P["s41_relm_base_16x16k128"]["needs"] == ["s41_relm_ind_4x4k4__r2"] and P["e2_pm2m_base_16x16k128"]["needs"] == ["e2_pm2m_ind_4x4k4__r2"]
+    assert P["s41_relm_ind_4x4k4__r2"]["needs"] == ["s41_relm_base_4x4k4__r2"]

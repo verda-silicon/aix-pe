@@ -125,3 +125,43 @@ Not an RTL defect in any of the three. The superseded 4 x 4 checks stay in the l
 
 Same method and limitations as R-1 (same model family, briefed by the author, reading only, no tool run, not human sign-off). Scope: the lifecycle line `p_slot_su` and the memory mapping of the product machine and the relation. Findings: nothing blocking or major. It argues `p_slot_su` true (the only writer of a slot's reference flag is a launch into a FREE slot; a FIRST always uses references) and that, with it, the AM-31 line is inductive at depth 2; that the memories left unmapped (operand buffers; in pm2 the scale snapshots) reach only data the abstraction leaves free, every read in both engines checked; that the mapped words match the classification and the widths are as expected (pm2 320 bits, rel 576); that their equality is inductive. MINOR: the completeness check still saw flip-flops only, so an unexpected memory would again be silently uncompared: **adopted** (the build now refuses unless the unmapped memories are exactly the expected list). NOTE: a misplaced comment tag: corrected. Not checked: the built netlist, 16 x 16 and 64 x 64, the other lifecycle lines.
 
+
+## 8. E2 formal round 2 (corrected models; batch `build/pe2_s4/formal42.out`, ledger entries 432–592) and amendment 4
+
+Read from the solver logs and the ledger, not from the batch summary (docs/274 section 13). "Established at a size" = base and step PASS at that size.
+
+| group (allocation) | 4 x 4 | 16 x 16 | 64 x 64 | cover / control (4 x 4) |
+|---|---|---|---|---|
+| `e2_lc2` lifecycle incl. AM-31 lines and `p_slot_su` (MA-2) | established | established | established (step 11.3 s) | cover PASS; control found (line 111) |
+| `e2_fl` failed launch (MA-7) | established | established | established | cover PASS; control found |
+| `s41_gh` release-once / cleanup ghosts (MA-7) | base PASS, **step FAILED on `gh_release_once`** | NOT RUN (prerequisite) | NOT RUN | cover PASS (all 3 named covers); control found |
+| `s41_sca` LT-1 hold / write-only change (MA-5) | established | established | established | cover PASS; control found |
+| `s41_scc` ghost equality + association (MA-5) | established | established | **base TIMEOUT 40 s** | **cover TIMEOUT 60 s**; control found |
+| `s41_scb` direct derivation (MA-6) | established | established | base PASS, **step TIMEOUT 130 s** | cover PASS; control found |
+| `s41_scd` snapshot of reference-free work (MA-6) | **base TIMEOUT 30 s**; step NOT RUN | NOT RUN | NOT RUN | cover PASS; **control TIMEOUT 30 s** |
+| `s41_relm` two-run relation, memories compared (MA-3) | **base TIMEOUT 30 s**; step NOT RUN | NOT RUN | NOT RUN | cover PASS (6 covers by step 6); **control TIMEOUT 30 s** |
+| `e2_pm2m` ENG-R / ENG-P, memories compared (MA-1) | base PASS (depth 6); **step TIMEOUT 30 s** | NOT RUN (preflight refused: prerequisite) | NOT RUN | cover PASS; control found (`p_canary`, step 6) |
+
+Nothing else was started. The 16 x 16 and 64 x 64 batches of `s41_gh`, `e2_pm2m`, `s41_relm` and `s41_scd` were refused by preflight (their 4 x 4 prerequisite not established): nothing started, no cost.
+
+### E-4 (version 1): the kept log of two TIMEOUT checks is another check's log (runner defect)
+
+On a timeout the solver wrapper (`tools/vinfra.py`, frozen) returns before writing a log, but the Stage 4.1 runner then copied the model directory's log, which was that of the EARLIER check of the same model. Affected (found by comparing the kept logs' sha-256 with every other result's): `s41_relm_base_4x4k4` (its kept log is that of `s41_rel_base_4x4k4`, PASSED) and `e2_pm2m_ind_4x4k4` (that of `e2_pm2_ind_4x4k4__trace`, FAILED). The ledger CLASSES are right (both were killed at their limit: cost 30.0 s); the `solver_log` and `solver_log_sha256` fields of these two entries are wrong and are not evidence of anything. The entries and the files stay as recorded. The other ten TIMEOUT entries carry no log. Correction (runner, before any further attempt): `solve_kept`/`smtbmc_kept` in `tools/pe2_s4_formal.py` delete any earlier log, write the check's OWN output to its log (unbuffered, so the partial output of a killed job survives, ending with a "killed at the limit" line), and record the last step started (`last_step`) for a timeout; same command line, process-group handling and parsing as `vinfra.smtbmc`. Validated by unit tests with a shell standing in for the solver (stale log not kept; partial output and last step kept on a kill), no solver run.
+
+### Amendment 4 (committed before any of its checks is started)
+
+No assumption, assertion, harness or engine line changes. Each reformulation is a NEW name (`__r2`, or `__trace` for a diagnostic); the started checks keep their classes and costs; the superseded never-started entries are not scheduled (`superseded_by_r`), and a prerequisite on a superseded check now names its reformulation.
+
+| new check | alloc | depth / limit s | discriminating reason |
+|---|---|---|---|
+| `s41_gh_ind_4x4k4__trace` | MA-7 | 2 / 30 | DIAGNOSTIC of the failed ghost step: identical model and depth, counterexample written; never evidence |
+| `s41_relm_base_4x4k4__r2` | MA-3 | 3 / 40 | depth 6 timed out; a depth-2 step's base needs depth 3 at most (precedent `cb_base__r2`); the log now records the step reached |
+| `s41_relm_ind_4x4k4__r2` | MA-3 | 2 / 150 | never started; limit raised before its start because the analogous memory-compared step `e2_pm2m` did not finish in 30 s |
+| `s41_relm_canary_4x4k4__r2` | MA-3 | 8 / 40 | depth 14 timed out; all relation covers are reached by step 6, so depth 8 holds a divergence caused by an action accepted in run A only |
+| `e2_pm2m_ind_4x4k4__r2` | MA-1 | 2 / 240 | the step has never completed with the memories compared; one attempt whose log records where the solver is (stalled in an early step versus a slow final solve) |
+| `s41_scd_base_4x4k4__r2` | MA-6 | 3 / 60 | depth 10 timed out; depth 3 suffices for a depth-2 step's base |
+| `s41_scd_canary_4x4k4__r2` | MA-6 | 10 / 90 | depth 26 timed out; the same false assertion fails at step 8 in the sca, scb and scc models |
+| `s41_scc_cover_4x4k4__r2` | MA-5 | 20 / 240 | timed out at 60 s with no progress record; one attempt with its progress recorded (`c_sc_row` needs a FINAL product's row) |
+| `s41_scc_base_64x64k128__r2` | MA-5 | 3 / 150 | depth 4 timed out; depth 3 suffices |
+
+Never-started limits changed before their start: `s41_scd_ind_4x4k4` 30 → 60, `s41_scc_ind_64x64k128` 50 → 150, `s41_relm_base_16x16k128` 60 → 40, `s41_relm_base_64x64k128` 80 → 60, `s41_relm_ind_64x64k128` 300 → 240. **Not repeated:** `s41_scb_ind_64x64k128` (TIMEOUT 130 s): no discriminating reformulation within the plan; it stays TIMEOUT and the 64 x 64 direct-derivation step is NOT ESTABLISHED (docs/274 section 8). Fit (started checks at actual cost, the rest at limit, against the docs/274 remainders): MA-1 1,471.5 / 1,959.3; MA-3 717.1 / 719.5; MA-5 697.0 / 760.0; MA-6 761.8 / 930.0; MA-7 575.1 / 1,412.3. No adjustment is needed.

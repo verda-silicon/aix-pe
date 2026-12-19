@@ -1,0 +1,19 @@
+##   0:00:00  Solver: z3
+##   0:00:02  Checking cover reachability in step 0..
+##   0:00:02  Checking cover reachability in step 1..
+##   0:00:02  Checking cover reachability in step 2..
+##   0:00:04  Reached cover statement in step 2 at pm_top: c_rel_ack
+##   0:00:04  Reached cover statement in step 2 at pm_top: c_rel_cf
+##   0:00:04  Checking cover reachability in step 2..
+##   0:00:05  Reached cover statement in step 2 at pm_top: c_rel_start
+##   0:00:05  Checking cover reachability in step 2..
+##   0:00:05  Checking cover reachability in step 3..
+##   0:00:07  Reached cover statement in step 3 at pm_top: c_rel_nr
+##   0:00:07  Checking cover reachability in step 3..
+##   0:00:07  Checking cover reachability in step 4..
+##   0:00:07  Checking cover reachability in step 5..
+##   0:00:07  Checking cover reachability in step 6..
+##   0:00:09  Reached cover statement in step 6 at pm_top: u_obs.c_split
+##   0:00:09  Checking cover reachability in step 6..
+##   0:00:11  Reached cover statement in step 6 at pm_top: u_obs.c_done
+##   0:00:11  Status: PASSED

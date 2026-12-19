@@ -1,0 +1,23 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:01  Checking cover reachability in step 8..
+##   0:00:02  Checking cover reachability in step 9..
+##   0:00:04  Reached cover statement in step 9 at fc_top: formal/pe2_s4/engp_props.vh:107.9-107.49 ($flatten/dut.$formal/pe2_s4/engp_props.vh:107$cover$29497)
+##   0:00:04  Checking cover reachability in step 9..
+##   0:00:07  Reached cover statement in step 9 at fc_top: formal/pe2_s4/engp_props.vh:108.9-108.39 ($flatten/dut.$formal/pe2_s4/engp_props.vh:108$cover$29500)
+##   0:00:07  Checking cover reachability in step 9..
+##   0:00:09  Checking cover reachability in step 10..
+##   0:00:12  Reached cover statement in step 10 at fc_top: formal/pe2_s4/engp_props.vh:109.9-109.42 ($flatten/dut.$formal/pe2_s4/engp_props.vh:109$cover$29850)
+##   0:00:12  Reached cover statement in step 10 at fc_top: formal/pe2_s4/engp_props.vh:109.9-109.42 ($flatten/dut.$formal/pe2_s4/engp_props.vh:109$cover$29503)
+##   0:00:12  Checking cover reachability in step 10..
+##   0:00:13  Reached cover statement in step 10 at fc_top: formal/pe2_s4/engp_props.vh:107.9-107.49 ($flatten/dut.$formal/pe2_s4/engp_props.vh:107$cover$29844)
+##   0:00:13  Checking cover reachability in step 10..
+##   0:00:14  Reached cover statement in step 10 at fc_top: formal/pe2_s4/engp_props.vh:108.9-108.39 ($flatten/dut.$formal/pe2_s4/engp_props.vh:108$cover$29847)
+##   0:00:14  Status: PASSED

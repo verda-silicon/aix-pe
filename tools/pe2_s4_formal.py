@@ -124,13 +124,34 @@ def plan41():
         j(f"{v}_cover_4x4k4__r2", alloc, f"{v.split('_')[1]}:4x4k4", "cover", 14, 30, reason="erratum E-3: runner miscount of labelled covers")
     for s in ("4x4k4", "64x64k128"):                                 # amendment: the property file was edited while e2_st_inst_* ran; which version their models used cannot be shown: run again on the final file
         j(f"e2_st_inst_{s}__r2", "MA-9", f"inst:{s}", "structural", 0, 0, reason="e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file")
+    # ---- amendment 4 (docs/276 section 8), committed before any of these is started. Each reformulation is a NEW name with a discriminating reason (docs/274 sections 8, 14);
+    # every log is now the check's own (erratum E-4) and a timeout records the last step started. No assumption, assertion or harness line changes.
+    A4 = "docs/276 section 8 amendment 4: "
+    j("s41_gh_ind_4x4k4__trace", "MA-7", "gh:4x4k4", "induction", 2, 30, trace=True, expect="NEGATIVE", reason=A4 + "DIAGNOSTIC of s41_gh_ind_4x4k4 (failed on gh_release_once): the identical model and depth with the counterexample written; never evidence")
+    j("s41_relm_base_4x4k4__r2", "MA-3", "rel:4x4k4", "bmc", 3, 40, reason=A4 + "s41_relm_base_4x4k4 (depth 6) TIMED OUT at 30 s; the base case of a depth-2 step needs depth 3 at most (precedent cb_base__r2); the log now shows the step reached")
+    j("s41_relm_ind_4x4k4__r2", "MA-3", "rel:4x4k4", "induction", 2, 150, ["s41_relm_base_4x4k4__r2"], reason=A4 + "never started (its base timed out); limit 30 -> 150 before its start: the step of the memory-compared product machine (e2_pm2m) did not complete in 30 s")
+    j("s41_relm_canary_4x4k4__r2", "MA-3", "rel_canary:4x4k4", "bmc", 8, 40, expect="NEGATIVE", reason=A4 + "s41_relm_canary_4x4k4 (depth 14) TIMED OUT at 30 s; the relation's covers are all reached by step 6 (s41_relm_cover_4x4k4), so depth 8 holds the first divergence an accepted-in-A-only action can cause")
+    j("e2_pm2m_ind_4x4k4__r2", "MA-1", "pm2:4x4k4", "induction", 2, 240, ["e2_pm2m_base_4x4k4"], reason=A4 + "e2_pm2m_ind_4x4k4 TIMED OUT at 30 s (its kept log was another check's: erratum E-4); the step has never completed with the memories compared: one attempt at 240 s whose log records the step reached (the discriminating datum: a step that stalls in step 0 or 1 versus a slow final solve)")
+    j("s41_scd_base_4x4k4__r2", "MA-6", "scd:4x4k4", "bmc", 3, 60, lc("4x4k4"), reason=A4 + "s41_scd_base_4x4k4 (depth 10) TIMED OUT at 30 s; depth 3 suffices for the base of a depth-2 step")
+    j("s41_scd_canary_4x4k4__r2", "MA-6", "scd_canary:4x4k4", "bmc", 10, 90, lc("4x4k4"), expect="NEGATIVE", reason=A4 + "s41_scd_canary_4x4k4 (depth 26) TIMED OUT at 30 s; the identical false assertion fails at step 8 in the sca, scb and scc models, so depth 10 suffices")
+    j("s41_scc_cover_4x4k4__r2", "MA-5", "scc:4x4k4", "cover", 20, 240, lc("4x4k4"), reason=A4 + "s41_scc_cover_4x4k4 (depth 26) TIMED OUT at 60 s with no record of its progress; one attempt whose log records the step reached (c_sc_row needs a FINAL product's row; c_sca and c_gh covers are reached by step 11)")
+    j("s41_scc_base_64x64k128__r2", "MA-5", "scc:64x64k128", "bmc", 3, 150, ["s41_scc_ind_16x16k128"] + lc("64x64k128"), reason=A4 + "s41_scc_base_64x64k128 (depth 4) TIMED OUT at 40 s; depth 3 suffices for the base of a depth-2 step")
+    for q in P:                                                     # amendment 4: before its start a check's limit may be raised (never lowered below a started cost); the planned ladder entries below never started
+        if q["name"] in ("s41_scd_ind_4x4k4",): q["limit"] = 60
+        if q["name"] == "s41_scc_ind_64x64k128": q["limit"] = 150
+        if q["name"] == "s41_relm_base_16x16k128": q["limit"] = 40
+        if q["name"] == "s41_relm_base_64x64k128": q["limit"] = 60
+        if q["name"] == "s41_relm_ind_64x64k128": q["limit"] = 240
+    names = {q["name"] for q in P}
+    for q in P:                                                     # a prerequisite superseded by a reformulation is the reformulation (never the reverse)
+        q["needs"] = [n + "__r2" if n + "__r2" in names and q["name"] != n + "__r2" else n for n in q["needs"]]
     started = {}                                                    # amendment 3: started checks count with their ACTUAL cost (failures included), the others with their limit
     if os.path.exists(LEDGER):
         L = [json.loads(l) for l in open(LEDGER)]; res = {e["name"]: e for e in L if e["event"] == "result"}
         started = {e["name"]: (res[e["name"]]["cost"] if e["name"] in res else e["limit"]) for e in L if e["event"] == "attempt"}
     P = [p for p in P if p["name"] in started or not p.get("superseded_by")]
     for a in REMAINDER:
-        tot = sum(started.get(p["name"], p["limit"]) for p in P if p["allocation"] == a); assert tot <= REMAINDER[a], (a, tot)
+        tot = sum(started.get(p["name"], p["limit"]) for p in P if p["allocation"] == a and (p["name"] in started or not superseded_by_r(p["name"], names))); assert tot <= REMAINDER[a], (a, tot)
     assert not check_plan_depths(P) and [p["name"] for p in P if p["limit"] > 300] == ["e2_pm1_ind_64x64k128"]
     assert all(p["name"] in started for p in P if p.get("superseded_by"))
     return P
@@ -327,6 +348,52 @@ def log_status(log):
     return "PASS" if re.search(r"Status: (passed|PASSED)", log) else "FAIL" if re.search(r"Status: (failed|FAILED)", log) else None
 
 
+KILLED = "## RUNNER: the solver process group was killed at the check's limit; the lines above are its partial output (docs/276 erratum E-4)"
+
+
+def solve_kept(cmd, limit, log):
+    """Stage 4.1 amendment 4 (erratum E-4): one solver job whose OWN log is always written to `log` (partial output on a timeout, with the KILLED footer).
+    Same process-group handling as formal/solver.py (a timeout ends this job's processes only); unbuffered so that partial output survives the kill.
+    -> (stdout, timed_out)"""
+    if os.path.exists(log): os.remove(log)                              # a log of an earlier check can never be taken for this one's
+    env = dict(os.environ, PYTHONUNBUFFERED="1")
+    with open(log, "w") as f:
+        p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, text=True, start_new_session=True, env=env)
+        try:
+            p.wait(timeout=limit); to = False
+        except subprocess.TimeoutExpired:
+            try: os.killpg(p.pid, 9)
+            except ProcessLookupError: pass
+            p.wait(); to = True
+    if to:
+        with open(log, "a") as f: f.write("\n" + KILLED + "\n")
+    return open(log).read(), to
+
+
+def smtbmc_kept(model, mode, depth, limit, log, vcd=None):
+    """the result tuple of vinfra.smtbmc (identical command line and parsing) with the log kept by solve_kept"""
+    cmd = ["yosys-smtbmc", "-s", "z3", "-t", str(depth)] + (["-i"] if mode == "induction" else ["-c"] if mode == "cover" else []) + (["--dump-vcd", vcd] if vcd else []) + [model]
+    t0 = time.time(); out, to = solve_kept(cmd, limit, log); sec = round(time.time() - t0, 1)
+    shutil.copyfile(log, os.path.join(os.path.dirname(model), f"smtbmc_{mode}.log"))
+    if to: return "TIMEOUT", sec, dict(command=" ".join(cmd), last_step=last_step(out))
+    steps = {n: int(st_) for st_, n in re.findall(r"Reached cover statement in step (\d+) at \S+: (\S+)", out)}
+    reached = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: (\S+)", out))); unreached = sorted(set(re.findall(r"Unreached cover statement at \S+: (\S+)", out)))
+    failed = sorted(set(re.findall(r"Assert failed in \S+: (\S+)", out)))
+    st = "PASS" if log_status(out) == "PASS" else "FAIL" if log_status(out) == "FAIL" else "ERROR"
+    return st, sec, dict(command=" ".join(cmd), covers_reached=reached, covers_unreached=unreached, asserts_failed=failed, cover_steps=steps, tail=out[-400:] if st == "ERROR" else "")
+
+
+def last_step(log):
+    """the last step the solver started, from a (partial) log: the discriminating datum of a timeout (amendment 4)"""
+    s = re.findall(r"(Checking assertions in step|Trying induction in step|Checking cover reachability in step) (\d+)", log)
+    return f"{s[-1][0]} {s[-1][1]}" if s else None
+
+
+def superseded_by_r(name, names):
+    """a check is superseded when a reformulation name + '__r<n>' is in the plan (AMEND or plan41)"""
+    return any(re.fullmatch(re.escape(name) + r"__r\d+", n) for n in names)
+
+
 def check_plan_depths(P):
     """Stage 4.1 T0: an induction step needs depth >= 2 (depth 1 gives the step no hypothesis: Stage 3 S3-A1, repeated in docs/272). Returns findings"""
     return [f"{p['name']}: induction at depth {p['depth']} has no hypothesis" for p in P if p["mode"] == "induction" and p["depth"] < 2 and p["name"] not in HISTORICAL_DEPTH1]
@@ -361,7 +428,8 @@ def pre_committed():
 
 
 def run(alloc, rung=None, prefix=None):
-    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not any(q["name"].startswith(p["name"] + "__r") for q in AMEND) and p["name"] not in SUPERSEDED_41]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)      # amendment 3: also one batch per product machine
+    PL = plan(); ALLN = {q["name"] for q in PL}      # amendment 4: a reformulation (name + "__r<n>") anywhere in the plan supersedes its original
+    P = [p for p in PL if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not superseded_by_r(p["name"], ALLN) and p["name"] not in SUPERSEDED_41]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)      # amendment 3: also one batch per product machine
     if not P: print(alloc, "nothing left to start"); return {}
     def pre_static():
         early.extend(C.pre_tools() + pre_committed()); return list(early)
@@ -378,20 +446,12 @@ def run(alloc, rung=None, prefix=None):
             man = V.manifest(STAGE, "formal__" + p["name"], [os.path.join(ROOT, x) for x in SRC], dict({k: v for k, v in p.items() if k != "name"}, model_sha256=m["sha"], cuts=m["cuts"], defines=m["defines"]), f"python3 tools/pe2_s4_formal.py run {alloc}", out=os.path.join(RES, "manifests"))
             if p["mode"] == "structural":
                 stt, cost, d = ex_struct(m); return stt, cost, dict(d, manifest=man["name"], config_label=m["label"], config_hash=m["hash"], size=m["size"])
-            if p.get("trace"):                                          # Stage 4.1 T1: the identical check with the counterexample written (yosys-smtbmc --dump-vcd); the solver is the same
-                vcd = os.path.join(RES, "traces", p["name"] + ".vcd"); os.makedirs(os.path.dirname(vcd), exist_ok=True)
-                cmd = ["yosys-smtbmc", "-s", "z3", "-t", str(p["depth"])] + (["-i"] if p["mode"] == "induction" else []) + ["--dump-vcd", vcd, m["model"]]; t0 = time.time()
-                try:
-                    r = V.SOLVER.run(cmd, p["limit"]); out = r.stdout; open(os.path.join(os.path.dirname(m["model"]), f"smtbmc_{p['mode']}.log"), "w").write(out)
-                    stt, cost = ("PASS" if log_status(out) == "PASS" else "FAIL" if log_status(out) == "FAIL" else "ERROR"), round(time.time() - t0, 1)
-                    d = dict(command=" ".join(cmd), asserts_failed=sorted(set(re.findall(r"Assert failed in \S+: (\S+)", out))), trace=os.path.relpath(vcd, ROOT) if os.path.exists(vcd) else None)
-                except subprocess.TimeoutExpired:
-                    stt, cost, d = "TIMEOUT", round(time.time() - t0, 1), dict(command=" ".join(cmd))
-            else:
-                stt, cost, d = V.smtbmc(m["model"], p["mode"], p["depth"], p["limit"])
-            src_log = os.path.join(os.path.dirname(m["model"]), f"smtbmc_{p['mode']}.log")
-            if os.path.exists(src_log):                                 # Stage 4.1 T0: one log PER CHECK, versioned (the model directory's log is overwritten by the next check of the same model)
-                kept = os.path.join(RES, "solver_logs", p["name"] + ".log"); os.makedirs(os.path.dirname(kept), exist_ok=True); shutil.copyfile(src_log, kept); d["solver_log"] = os.path.relpath(kept, ROOT); d["solver_log_sha256"] = CP.sha(kept)
+            kept = os.path.join(RES, "solver_logs", p["name"] + ".log"); os.makedirs(os.path.dirname(kept), exist_ok=True)      # amendment 4 (erratum E-4): the check's own log, written by this check only
+            vcd = os.path.join(RES, "traces", p["name"] + ".vcd") if p.get("trace") else None      # Stage 4.1 T1: the identical check with the counterexample written (yosys-smtbmc --dump-vcd)
+            if vcd: os.makedirs(os.path.dirname(vcd), exist_ok=True)
+            stt, cost, d = smtbmc_kept(m["model"], p["mode"], p["depth"], p["limit"], kept, vcd)
+            if vcd: d["trace"] = os.path.relpath(vcd, ROOT) if os.path.exists(vcd) else None
+            src_log = kept; d["solver_log"] = os.path.relpath(kept, ROOT); d["solver_log_sha256"] = CP.sha(kept)
             if stt in ("PASS", "FAIL"):                                # Stage 4.1 T0: the solver's own log is the authority; a disagreement is an infrastructure failure
                 lg = open(src_log).read()
                 if log_status(lg) != stt: stt = "ERROR"; d["tail"] = f"runner status disagrees with the solver log ({log_status(lg)})"

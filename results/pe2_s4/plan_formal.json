@@ -1438,9 +1438,9 @@
    "model": "scc:64x64k128",
    "mode": "induction",
    "depth": 2,
-   "limit": 50,
+   "limit": 150,
    "needs": [
-    "s41_scc_base_64x64k128",
+    "s41_scc_base_64x64k128__r2",
     "e2_lc2_base_64x64k128",
     "e2_lc2_ind_64x64k128"
    ],
@@ -1575,9 +1575,9 @@
    "model": "scd:4x4k4",
    "mode": "induction",
    "depth": 2,
-   "limit": 30,
+   "limit": 60,
    "needs": [
-    "s41_scd_base_4x4k4",
+    "s41_scd_base_4x4k4__r2",
     "e2_lc2_base_4x4k4",
     "e2_lc2_ind_4x4k4"
    ],
@@ -1808,7 +1808,7 @@
    "depth": 2,
    "limit": 60,
    "needs": [
-    "e2_pm2m_ind_4x4k4"
+    "e2_pm2m_ind_4x4k4__r2"
    ],
    "stage": "4.1"
   },
@@ -1866,7 +1866,7 @@
    "depth": 2,
    "limit": 30,
    "needs": [
-    "s41_relm_base_4x4k4"
+    "s41_relm_base_4x4k4__r2"
    ],
    "stage": "4.1"
   },
@@ -1897,9 +1897,9 @@
    "model": "rel:16x16k128",
    "mode": "bmc",
    "depth": 2,
-   "limit": 60,
+   "limit": 40,
    "needs": [
-    "s41_relm_ind_4x4k4"
+    "s41_relm_ind_4x4k4__r2"
    ],
    "stage": "4.1"
   },
@@ -1921,7 +1921,7 @@
    "model": "rel:64x64k128",
    "mode": "bmc",
    "depth": 2,
-   "limit": 80,
+   "limit": 60,
    "needs": [
     "s41_relm_ind_16x16k128"
    ],
@@ -1933,7 +1933,7 @@
    "model": "rel:64x64k128",
    "mode": "induction",
    "depth": 2,
-   "limit": 300,
+   "limit": 240,
    "needs": [
     "s41_relm_base_64x64k128"
    ],
@@ -2167,6 +2167,126 @@
    "needs": [],
    "stage": "4.1",
    "reason": "e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file"
+  },
+  {
+   "name": "s41_gh_ind_4x4k4__trace",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.1",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 8 amendment 4: DIAGNOSTIC of s41_gh_ind_4x4k4 (failed on gh_release_once): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s41_relm_base_4x4k4__r2",
+   "allocation": "MA-3",
+   "model": "rel:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 40,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: s41_relm_base_4x4k4 (depth 6) TIMED OUT at 30 s; the base case of a depth-2 step needs depth 3 at most (precedent cb_base__r2); the log now shows the step reached"
+  },
+  {
+   "name": "s41_relm_ind_4x4k4__r2",
+   "allocation": "MA-3",
+   "model": "rel:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 150,
+   "needs": [
+    "s41_relm_base_4x4k4__r2"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: never started (its base timed out); limit 30 -> 150 before its start: the step of the memory-compared product machine (e2_pm2m) did not complete in 30 s"
+  },
+  {
+   "name": "s41_relm_canary_4x4k4__r2",
+   "allocation": "MA-3",
+   "model": "rel_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 40,
+   "needs": [],
+   "stage": "4.1",
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 8 amendment 4: s41_relm_canary_4x4k4 (depth 14) TIMED OUT at 30 s; the relation's covers are all reached by step 6 (s41_relm_cover_4x4k4), so depth 8 holds the first divergence an accepted-in-A-only action can cause"
+  },
+  {
+   "name": "e2_pm2m_ind_4x4k4__r2",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 240,
+   "needs": [
+    "e2_pm2m_base_4x4k4"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: e2_pm2m_ind_4x4k4 TIMED OUT at 30 s (its kept log was another check's: erratum E-4); the step has never completed with the memories compared: one attempt at 240 s whose log records the step reached (the discriminating datum: a step that stalls in step 0 or 1 versus a slow final solve)"
+  },
+  {
+   "name": "s41_scd_base_4x4k4__r2",
+   "allocation": "MA-6",
+   "model": "scd:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 60,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: s41_scd_base_4x4k4 (depth 10) TIMED OUT at 30 s; depth 3 suffices for the base of a depth-2 step"
+  },
+  {
+   "name": "s41_scd_canary_4x4k4__r2",
+   "allocation": "MA-6",
+   "model": "scd_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 90,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 8 amendment 4: s41_scd_canary_4x4k4 (depth 26) TIMED OUT at 30 s; the identical false assertion fails at step 8 in the sca, scb and scc models, so depth 10 suffices"
+  },
+  {
+   "name": "s41_scc_cover_4x4k4__r2",
+   "allocation": "MA-5",
+   "model": "scc:4x4k4",
+   "mode": "cover",
+   "depth": 20,
+   "limit": 240,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: s41_scc_cover_4x4k4 (depth 26) TIMED OUT at 60 s with no record of its progress; one attempt whose log records the step reached (c_sc_row needs a FINAL product's row; c_sca and c_gh covers are reached by step 11)"
+  },
+  {
+   "name": "s41_scc_base_64x64k128__r2",
+   "allocation": "MA-5",
+   "model": "scc:64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 150,
+   "needs": [
+    "s41_scc_ind_16x16k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 8 amendment 4: s41_scc_base_64x64k128 (depth 4) TIMED OUT at 40 s; depth 3 suffices for the base of a depth-2 step"
   }
  ]
 }
