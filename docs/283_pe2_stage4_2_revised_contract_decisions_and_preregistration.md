@@ -155,3 +155,9 @@ Review R-7 (a model reviewer briefed by the author; read only; nothing executed;
 ## 9. Amendment 10: diagnostic of the head-lemma step
 
 `s42_m5h_ind_4x4k4` FAILED on `m5_hgm_cm` (the review R-7 strengthening; base case PASS at depth 10). Preregistered: `s42_m5h_ind_4x4k4__trace` (MA-4, 30 s), the identical model and depth with the counterexample written (`expect` NEGATIVE). A diagnosis, never evidence. A reformulation, if the trace shows a missing strengthening, is a new name committed before it starts.
+
+## 10. Amendment 11: head lemma reformulated
+
+**Trace diagnosis (`s42_m5h_ind_4x4k4__trace`, 0.4 s):** the step started from an unreachable state in which partition 0's product is IDLE while it still records a (squashed) product slot; a FIRST accepted from there makes the product LIVE with that stale slot, so the rows ghost need not equal the committed shape. The lifecycle list does not exclude IDLE with a product slot; the ghost group of Stage 4.1 does (`gh_idle_noslot`, established at three sizes by `s41_gh4`).
+
+**Reformulation:** the line `ps != IDLE || !pslv` is restated in the head group and ASSERTED there (`m5_idle_noslot`). New ladder `s42_m5h2` (base, step, cover, control at 4 x 4; base and step at 16 x 16 and 64 x 64; the limits of `s42_m5h`). The four started `s42_m5h` checks stay as records of the earlier model (`s42_m5h_ind_4x4k4` FAILED as an induction step: an unreachable-state gap, not a reachable counterexample: its base case at depth 10 PASSED); its four larger-size checks never started and are withdrawn. `s42_m5c` now needs `s42_m5h2` and assumes the head group with the new line. MA-4 then plans 32.7 s spent + 870 s = 902.7 s of 940.

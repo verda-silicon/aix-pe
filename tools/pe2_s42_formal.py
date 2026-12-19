@@ -29,7 +29,7 @@ def gcount(g, size, role):
     """(asserts, unnamed assumes, covers, canary asserts) contributed by group g in role 'assert' or 'assume' at size"""
     r, c, _ = SIZES[size]
     if g == "dr":   return (2 * 14, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 14, 0, 0)
-    if g == "m5h":  return (2 * 14, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 14, 0, 0)
+    if g == "m5h":  return (2 * 15, 0, 2 * 2, 2) if role == "assert" else (0, 2 * 15, 0, 0)
     if g == "m5c":  return (3 * r + 2 * (r - 1) + 2 + c + 3 * (c - 1) + 4, 0, 1, 1)
     if g == "m8":   return (2 * 17 + 2 * r + 4, 0, 2 * 3, 2)
     if g == "m6a":  return (2 * 1, 2 * 2, 2 * 1, 0)
@@ -469,8 +469,14 @@ def plan42():
     ladder("s42_dr", "dr", "MA-2", (30, 30, 20, 20, 40, 40, 60, 110), cover_depth=20, canary_depth=14)
     # MA-4 (870 of 940): M-5 per-cell accounting: the head lemma, then the chain and cell lemma (which assumes it)
     ladder("s42_m5h", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
+    # amendment 11 (docs/283 section 10): the four 4 x 4 checks of s42_m5h stay as records of the earlier model; its 16 x 16 / 64 x 64 checks never started and are withdrawn;
+    # the head lemma with m5_idle_noslot is the new ladder s42_m5h2
+    P[:] = [q for q in P if q["name"] not in {"s42_m5h_base_16x16k128", "s42_m5h_ind_16x16k128", "s42_m5h_base_64x64k128", "s42_m5h_ind_64x64k128"}]
+    for q in P:
+        if q["name"].startswith("s42_m5h_"): q["superseded_by"] = "s42_m5h2"
+    ladder("s42_m5h2", "m5h", "MA-4", (20, 20, 30, 20, 30, 30, 40, 80), cover_depth=26, canary_depth=20)
     j("s42_m5h_ind_4x4k4__trace", "MA-4", "g42:m5h:4x4k4", "induction", 2, 30, [], trace=True, expect="NEGATIVE", reason="DIAGNOSTIC of s42_m5h_ind_4x4k4 (failed on m5_hgm_cm): the identical model and depth with the counterexample written; never evidence")
-    ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 250), extra=est("s42_m5h"))
+    ladder("s42_m5c", "m5c", "MA-4", (30, 30, 40, 30, 60, 60, 100, 250), extra=est("s42_m5h2"))
     # MA-7 (650): M-8 drain timing, ownership and the cleanup rank (assumes the drain lemma)
     ladder("s42_m8", "m8", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280), extra=est("s42_dr"))
     # MA-5 (290): M6-L2 association at 64 x 64 (the s41_sca hold lines assumed where established)
@@ -512,8 +518,9 @@ def plan42():
     # amendment E-7: s42_cell_bmc (depth 3) checked s_hold only; s_shift / s_acc (cycle 2) are read in solver step 3; s42_cell_cover was VACUOUS for the same reason.
     # Reformulated with depth 4, committed before they start; the depth-3 results stay recorded (s42_cell_bmc establishes s_hold only)
     j("s42_cell_bmc__r2", "SA-1", "cell42", "bmc", 4, 30, ["s42_cell_canary"], reason="erratum E-7: depth 3 did not reach the cycle-2 assertions"); j("s42_cell_cover__r2", "SA-1", "cell42", "cover", 4, 30, reason="erratum E-7: the cycle-2 cover is read in solver step 3")
-    for a in APPROVED:
-        L = [p["limit"] for p in P if p["allocation"] == a]
+    for a in APPROVED:                                              # checks already started count with their recorded cost, the others with their limit
+        led = [json.loads(l) for l in open(LEDGER)] if os.path.exists(LEDGER) else []; cost = {e["name"]: e["cost"] for e in led if e["event"] == "result"}
+        L = [cost.get(p["name"], p["limit"]) for p in P if p["allocation"] == a]
         assert not L or (max(L) <= ALLOC[a]["per_job"] and sum(L) <= APPROVED[a]), (a, sum(L))
     assert len({p["name"] for p in P}) == len(P) and not S4.check_plan_depths(P)
     return P

@@ -99,6 +99,7 @@
         `S42_M5HL (h_last <= S42_KMAXP);                                                                     // [m5_hb]
         `S42_M5HL (!hv[s42p] || hgm == hm[s42p]);                                                             // [m5_hgm]
         `S42_M5HL (!(pv[s42p] && ppos[2*s42p +: 2] == P_SINGLE) || ps == PS_IDLE);                             // [m5_single] (review R-7 finding 6) a staged SINGLE only beside an IDLE product
+        `S42_M5HL (ps != PS_IDLE || !pslv[s42p]);                                                              // [m5_idle_noslot] (amendment 11, trace of s42_m5h_ind_4x4k4: gh_idle_noslot of s41_gh4, restated and proved here)
         `S42_M5HL (!(lvf && pslv[s42p]) || hgm == cm[s42p]);                                                  // [m5_hgm_cm] (review R-7 finding 7) the rows ghost of a live product is its committed shape
 `ifdef S42_M5H
         cover (hv[s42p] && hn[s42p] && hk[s42p] == 0 && lvf);                                                 // [c_m5_cont]: a continuing block starts at the head

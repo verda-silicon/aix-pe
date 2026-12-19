@@ -7,10 +7,11 @@ import pe2_s42_formal as T  # noqa: E402
 
 
 def test_plan_within_the_approval():
-    P = T.plan42(); tot = {}
+    P = T.plan42(); tot = {}                                         # a started check counts with its recorded cost, the others with their limit
+    cost = {e["name"]: e["cost"] for e in map(json.loads, open(T.LEDGER)) if e["event"] == "result"}
     for p in P:
         assert p["limit"] <= 300 and p["stage"] == "4.2"
-        tot[p["allocation"]] = tot.get(p["allocation"], 0) + p["limit"]
+        tot[p["allocation"]] = tot.get(p["allocation"], 0) + cost.get(p["name"], p["limit"])
     assert sum(T.APPROVED.values()) == 4895
     for a, v in tot.items():
         assert v <= T.APPROVED[a], (a, v)
@@ -31,7 +32,7 @@ def test_prerequisites_are_established_or_earlier():
         for d in p["needs"]:
             assert d in names or d in good, (p["name"], d)
     for p in P:                                                     # every model that assumes the lifecycle list needs it at its size
-        if p["model"].startswith(("g42:", "rel1", "m11u")):
+        if p["model"].startswith(("g42:", "rel1", "m11u")) and not p.get("trace"):              # a diagnostic trace needs nothing (never evidence)
             s = p["model"].split(":")[-1]; assert f"e2_lc2_ind_{s}" in p["needs"], p["name"]
 
 
