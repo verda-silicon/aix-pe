@@ -627,3 +627,19 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | E4-102 | approved by aix-arch docs/152; RPI-A / RPI-B supplement requested; VR-1 safe-retirement check planned | docs/293 |
 | solver time | 384.9 s of 970 s; cumulative 4,104.2 of 10,393 s | docs/294 |
 | every other row of sections 1 to 32 | unchanged | - |
+
+## 34. Update at the Stage 4.5 submission (docs/295 to docs/298). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED**; Stage 4.5 submitted on `pe2/stage4.5`; E2 `b1e0f11` unchanged | docs/298 |
+| M-5 | row chain (I-r) ESTABLISHED at 4x4, 16x16, 64x64; symbolic-row/cell (I-l) at 4x4 / 16x16, 64x64 base TIMEOUT; finalization OPEN (needs M8-L) | docs/298 |
+| M-8 | M8-T failure diagnosed: counterexample to induction excluded by ILK-0; RF-1 prepared, not run; M8-L, M8-A not run | docs/298 |
+| M-11 | out failures diagnosed: an invalid token's index overflow (not observable; unreachable by the RTL argument, lemma XK-0 prepared); RF-2 prepared, not run; MANDATORY OPEN | docs/298 |
+| LC-W | lifecycle list at 4x4 with live legal-index writes: base and step ESTABLISHED, control found, cover TIMEOUT; larger sizes planned, not authorized | docs/298 |
+| D-3 | ILK-0 ESTABLISHED at 3 sizes (nothing assumed); I-1 interlock completeness ESTABLISHED at 3 sizes (tied writes); I-2 OPEN (control TIMEOUT) | docs/298 |
+| NA-K / isolation | E2 accepts a SINGLE start without references with k > KMAX; such a start would read and accumulate the other partition's buffer by index overflow. Partition isolation therefore depends on the upstream block-length guarantee (IO-K); decision S45-8 requested | docs/298 |
+| E4-102 | aix-arch docs/155 at `2bb1e175` adopted (RPI-A, RPI-B, E4-103..108); VR-1 held until M8-L; MA-7 balance 594.5 s | docs/295, docs/298 |
+| D-2 | HS-A selected; corrective release proposed (docs/297), not authorized; CL-1, CL-2 open | docs/297 |
+| solver time | 197.1 s of 1,005 s; cumulative 4,301.3 of 10,393 s; unreleased reserve 2,558.2 s | docs/298 |
+| every other row of sections 1 to 33 | unchanged | - |
