@@ -1,0 +1,883 @@
+{
+ "stage": "4.5",
+ "release": "docs/295",
+ "preregistration": "docs/296",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "R45-T": 90,
+  "R45-L": 120,
+  "MA-4": 515,
+  "R45-I": 280
+ },
+ "new_allocations": {
+  "R45-T": {
+   "total": 90,
+   "per_job": 30
+  },
+  "R45-L": {
+   "total": 120,
+   "per_job": 40
+  },
+  "R45-I": {
+   "total": 280,
+   "per_job": 60
+  }
+ },
+ "checks": [
+  {
+   "name": "s44_m8t_ind_4x4k4__trace",
+   "allocation": "R45-T",
+   "model": "g44:m8t:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "recorded_model_sha256": "50bb842abfad1c15a945ffd4205eb97f7d0562a428b8de8fa0d1fbdfb91d21f7",
+   "reason": "docs/295 section 2: DIAGNOSTIC of s44_m8t_ind_4x4k4 (DUT_FAILURE in Stage 4.4, preserved): the identical model (sha checked at preflight), mode and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s44_m11_out0_4x4k4__trace",
+   "allocation": "R45-T",
+   "model": "m11c0_out:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "recorded_model_sha256": "9c7d40d840ad36ba1cdbe4cbcf34ed2e1048686259b556346f80042c4001d8d0",
+   "reason": "docs/295 section 2: DIAGNOSTIC of s44_m11_out0_4x4k4 (DUT_FAILURE in Stage 4.4, preserved): the identical model (sha checked at preflight), mode and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s44_m11_out1_4x4k4__trace",
+   "allocation": "R45-T",
+   "model": "m11c1_out:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "recorded_model_sha256": "7660e0d559271b8df051e566f71faa90c867829f09e4e010033553716a4e6a6e",
+   "reason": "docs/295 section 2: DIAGNOSTIC of s44_m11_out1_4x4k4 (DUT_FAILURE in Stage 4.4, preserved): the identical model (sha checked at preflight), mode and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s45_lcw_base_4x4k4",
+   "allocation": "R45-L",
+   "model": "g45:lw:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_lcw_ind_4x4k4",
+   "allocation": "R45-L",
+   "model": "g45:lw:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 40,
+   "needs": [
+    "s45_lcw_base_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_lcw_cover_4x4k4",
+   "allocation": "R45-L",
+   "model": "g45:lw:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 25,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_lcw_canary_4x4k4",
+   "allocation": "R45-L",
+   "model": "g45:lw_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 25,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s45_m5x_base_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5x:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 10,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5x_ind_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5x:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "s45_m5x_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5x_base_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5x:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5x_ind_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5x:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s45_m5x_base_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_base_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5r:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_ind_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5r:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "s45_m5r_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_base_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5l:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_ind_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5l:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "s45_m5l_base_4x4k4",
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_cover_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5r:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 25,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_canary_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5r_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 14,
+   "limit": 10,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s45_m5l_cover_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5l:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 30,
+   "needs": [
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_nopred_ind_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5rnp:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE",
+   "reason": "review R-10 control: the I-r step with the predecessor assumption dropped must fail (on an I-r line only): the assumption is necessary, not decorative"
+  },
+  {
+   "name": "s45_m5l_canary_4x4k4",
+   "allocation": "MA-4",
+   "model": "g45:m5l_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 14,
+   "limit": 10,
+   "needs": [
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s45_m5r_base_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5r:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_ind_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5r:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s45_m5r_base_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_base_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5l:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_ind_16x16k128",
+   "allocation": "MA-4",
+   "model": "g45:m5l:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s45_m5l_base_16x16k128",
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128",
+    "s42_m5h3_base_16x16k128",
+    "s42_m5h3_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_base_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5r:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128",
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "s45_m5l_base_4x4k4",
+    "s45_m5l_ind_4x4k4",
+    "s45_m5r_nopred_ind_4x4k4",
+    "s45_m5r_cover_4x4k4",
+    "s45_m5r_canary_4x4k4",
+    "s45_m5l_cover_4x4k4",
+    "s45_m5l_canary_4x4k4",
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "s45_m5l_base_16x16k128",
+    "s45_m5l_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5r_ind_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5r:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "s45_m5r_base_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128",
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "s45_m5l_base_4x4k4",
+    "s45_m5l_ind_4x4k4",
+    "s45_m5r_nopred_ind_4x4k4",
+    "s45_m5r_cover_4x4k4",
+    "s45_m5r_canary_4x4k4",
+    "s45_m5l_cover_4x4k4",
+    "s45_m5l_canary_4x4k4",
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "s45_m5l_base_16x16k128",
+    "s45_m5l_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_base_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5l:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 30,
+   "needs": [
+    "s45_m5r_base_64x64k128",
+    "s45_m5r_ind_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128",
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "s45_m5l_base_4x4k4",
+    "s45_m5l_ind_4x4k4",
+    "s45_m5r_nopred_ind_4x4k4",
+    "s45_m5r_cover_4x4k4",
+    "s45_m5r_canary_4x4k4",
+    "s45_m5l_cover_4x4k4",
+    "s45_m5l_canary_4x4k4",
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "s45_m5l_base_16x16k128",
+    "s45_m5l_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5l_ind_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5l:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "s45_m5l_base_64x64k128",
+    "s45_m5r_base_64x64k128",
+    "s45_m5r_ind_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128",
+    "s45_m5r_base_4x4k4",
+    "s45_m5r_ind_4x4k4",
+    "s45_m5l_base_4x4k4",
+    "s45_m5l_ind_4x4k4",
+    "s45_m5r_nopred_ind_4x4k4",
+    "s45_m5r_cover_4x4k4",
+    "s45_m5r_canary_4x4k4",
+    "s45_m5l_cover_4x4k4",
+    "s45_m5l_canary_4x4k4",
+    "s45_m5r_base_16x16k128",
+    "s45_m5r_ind_16x16k128",
+    "s45_m5l_base_16x16k128",
+    "s45_m5l_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5x_base_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5x:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 20,
+   "needs": [
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_m5x_ind_64x64k128",
+   "allocation": "MA-4",
+   "model": "g45:m5x:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s45_m5x_base_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128",
+    "s42_m5h3_base_64x64k128",
+    "s42_m5h3_ind_64x64k128",
+    "s45_m5x_base_4x4k4",
+    "s45_m5x_ind_4x4k4",
+    "s45_m5x_base_16x16k128",
+    "s45_m5x_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_base_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_ind_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "s45_ilk0_base_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_cover_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:4x4k4",
+   "mode": "cover",
+   "depth": 20,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_canary_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:ilk0_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 20,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s45_ilk0_base_16x16k128",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 10,
+   "needs": [
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_ind_16x16k128",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s45_ilk0_base_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_base_64x64k128",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 20,
+   "needs": [
+    "s45_ilk0_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_ilk0_ind_64x64k128",
+   "allocation": "R45-I",
+   "model": "g45:ilk0:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 40,
+   "needs": [
+    "s45_ilk0_base_64x64k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_base_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:i1:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 5,
+   "needs": [
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_ind_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:i1:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [
+    "s45_i1_base_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_base_16x16k128",
+   "allocation": "R45-I",
+   "model": "g45:i1:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 10,
+   "needs": [
+    "s45_ilk0_base_16x16k128",
+    "s45_ilk0_ind_16x16k128",
+    "s45_i1_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_ind_16x16k128",
+   "allocation": "R45-I",
+   "model": "g45:i1:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s45_i1_base_16x16k128",
+    "s45_ilk0_base_16x16k128",
+    "s45_ilk0_ind_16x16k128",
+    "s45_i1_ind_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_base_64x64k128",
+   "allocation": "R45-I",
+   "model": "g45:i1:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 20,
+   "needs": [
+    "s45_ilk0_base_64x64k128",
+    "s45_ilk0_ind_64x64k128",
+    "s45_i1_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i1_ind_64x64k128",
+   "allocation": "R45-I",
+   "model": "g45:i1:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 40,
+   "needs": [
+    "s45_i1_base_64x64k128",
+    "s45_ilk0_base_64x64k128",
+    "s45_ilk0_ind_64x64k128",
+    "s45_i1_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i2_canary_4x4k4",
+   "allocation": "R45-I",
+   "model": "g45:i2_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s45_i2_ind_16x16k128",
+   "allocation": "R45-I",
+   "model": "g45:i2:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s45_i2_canary_4x4k4"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  },
+  {
+   "name": "s45_i2_ind_64x64k128",
+   "allocation": "R45-I",
+   "model": "g45:i2:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s45_i2_ind_16x16k128"
+   ],
+   "stage": "4.5",
+   "release": "docs/295",
+   "preregistration": "docs/296"
+  }
+ ]
+}
