@@ -1,0 +1,15 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:00  Checking assertions in step 6..
+##   0:00:01  BMC failed!
+##   0:00:01  Value for anyconst fc_top.s45_r (formal/pe2_s45/s45_props.vh:128.29-128.34): 0
+##   0:00:01  Value for anyconst fc_top.s45_l (formal/pe2_s45/s45_props.vh:199.29-199.34): 1
+##   0:00:01  Value for anyconst fc_top.s4_ic (formal/pe2_s4/engp_props.vh:16.29-16.34): 0
+##   0:00:01  Value for anyconst fc_top.s4_ir (formal/pe2_s4/engp_props.vh:15.29-15.34): 0
+##   0:00:01  Assert failed in fc_top: formal/pe2_s45/s45_props.vh:241.5-241.76 ($flatten/dut.$formal/pe2_s45/s45_props.vh:241$assert$29563)
+##   0:00:01  Status: FAILED

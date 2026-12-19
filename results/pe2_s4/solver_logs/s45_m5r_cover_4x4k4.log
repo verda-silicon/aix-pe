@@ -1,0 +1,12 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Reached cover statement in step 5 at fc_top: formal/pe2_s45/s45_props.vh:190.5-190.66 ($flatten/dut.$formal/pe2_s45/s45_props.vh:190$cover$29156)
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Reached cover statement in step 6 at fc_top: formal/pe2_s45/s45_props.vh:191.5-191.63 ($flatten/dut.$formal/pe2_s45/s45_props.vh:191$cover$29163)
+##   0:00:00  Status: PASSED

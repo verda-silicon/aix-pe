@@ -1,0 +1,6 @@
+##   0:00:00  Solver: z3
+##   0:00:02  Trying induction in step 2..
+##   0:00:03  Trying induction in step 1..
+##   0:00:05  Trying induction in step 0..
+##   0:00:05  Temporal induction successful.
+##   0:00:06  Status: PASSED

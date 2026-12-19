@@ -1,0 +1,10 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Trying induction in step 2..
+##   0:00:00  Trying induction in step 1..
+##   0:00:00  Trying induction in step 0..
+##   0:00:00  Temporal induction failed!
+##   0:00:00  Value for anyconst fc_top.s4_ic (formal/pe2_s4/engp_props.vh:16.29-16.34): 0
+##   0:00:00  Value for anyconst fc_top.s4_ir (formal/pe2_s4/engp_props.vh:15.29-15.34): 0
+##   0:00:00  Assert failed in fc_top: formal/pe2_s44/m8_props.vh:216.7-216.123 ($flatten/dut.$formal/pe2_s44/m8_props.vh:216$assert$33216)
+##   0:00:00  Writing trace to VCD file: /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/results/pe2_s4/traces/s44_m8t_ind_4x4k4__trace.vcd
+##   0:00:00  Status: FAILED
