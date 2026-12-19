@@ -27,7 +27,14 @@ GROUPS = {"lc": ("S4_LC", 2 * 8, 2 * 3, True), "k": ("S4_K", 2 * 14, 2 * 3, Fals
 CUTS = {"4x4k4": [], "16x16k128": [], "64x64k128": C.CUT1}           # route T-b at 64 x 64: the row-conflict stall is a free input (a sound over-approximation; abstraction AB-1 of Stage 3)
 SRC = ["tools/pe2_s4_formal.py", "tools/pe2_exec.py", "tools/pe2_s3f.py", "tools/pe2_s3c.py", "tools/pe2_s3_formal.py", "tools/pe2_cc.py", "tools/pe2_fc_struct.py", "tools/vinfra.py", "tools/cprov.py", CP.MAP_FILE_S3, CP.CAND_FILE,
        ENGP, TOP, CTOP, PROPS, CELLB, STUBS, F4 + "pm1_top.sv", F4 + "pm2_top.sv", F4 + "pm_obs.sv", F.ENGR, "formal/pe2_fc/stubs_leaf.sv", SNAPR + "mx_stream.v", "formal/pe2_pd/cell_ctl.vh", SNAPR + "mx_cell.v", SNAPR + "win2f32.v"]
-AMEND = []                                                          # reformulated checks: dicts appended by committed amendments, each with a `reason`
+A2 = "docs/272 amendment 2"
+AMEND = [                                                           # reformulated checks: NEW names, committed before they are started, each with its reason
+    dict(name="lc_cover_4x4k4__r2", allocation="MA-2", model="lc:4x4k4", mode="cover", depth=26, limit=60, needs=[], reason=A2 + ": lc_cover_4x4k4 was classified VACUOUS by a RUNNER defect: covers were counted by source line, which merges the two partitions; the solver log shows all six reached and status PASSED. Counting is now by cover cell. The recorded class stays VACUOUS"),
+    dict(name="cb_base__r2", allocation="MA-4", model="cell", mode="bmc", depth=2, limit=100, needs=[], reason=A2 + ": cb_base (depth 6) TIMED OUT at 30 s; the base case of a depth-2 induction needs depth 2 only"),
+    dict(name="cb_ind__r2", allocation="MA-4", model="cell", mode="induction", depth=2, limit=100, needs=["cb_base__r2"], reason=A2 + ": the step was preregistered at depth 1, which has no induction hypothesis (a mistake recorded in Stage 3 as S3-A1 and repeated here)"),
+    dict(name="pm1_ind_4x4k4__r2", allocation="MA-1", model="pm1:4x4k4", mode="induction", depth=2, limit=30, needs=["pm1_base_4x4k4"], reason=A2 + ": pm1_ind_4x4k4 FAILED at depth 1, which has no induction hypothesis (Stage 3 S3-A1, repeated)"),
+    dict(name="pm2_ind_4x4k4__r2", allocation="MA-1", model="pm2:4x4k4", mode="induction", depth=2, limit=30, needs=["pm2_base_4x4k4"], reason=A2 + ": as pm1_ind_4x4k4__r2"),
+]
 
 
 def plan():
@@ -46,8 +53,8 @@ def plan():
     for v in ("pm1", "pm2"):
         j(f"{v}_base_4x4k4", "MA-1", f"{v}:4x4k4", "bmc", 6, 30); j(f"{v}_ind_4x4k4", "MA-1", f"{v}:4x4k4", "induction", 1, 30, needs=[f"{v}_base_4x4k4"])
         j(f"{v}_cover_4x4k4", "MA-1", f"{v}:4x4k4", "cover", 14, 30); j(f"{v}_canary_4x4k4", "MA-1", f"{v}_canary:4x4k4", "bmc", 14, 30, expect="NEGATIVE")
-        j(f"{v}_base_16x16k128", "MA-1", f"{v}:16x16k128", "bmc", 2, 60, needs=[f"{v}_ind_4x4k4"]); j(f"{v}_ind_16x16k128", "MA-1", f"{v}:16x16k128", "induction", 1, 60, needs=[f"{v}_base_16x16k128"])
-        j(f"{v}_base_64x64k128", "MA-1", f"{v}:64x64k128", "bmc", 2, 300, needs=[f"{v}_ind_16x16k128"]); j(f"{v}_ind_64x64k128", "MA-1", f"{v}:64x64k128", "induction", 1, 600 if v == "pm1" else 300, needs=[f"{v}_base_64x64k128"])
+        j(f"{v}_base_16x16k128", "MA-1", f"{v}:16x16k128", "bmc", 2, 60, needs=[f"{v}_ind_4x4k4__r2"]); j(f"{v}_ind_16x16k128", "MA-1", f"{v}:16x16k128", "induction", 2, 60, needs=[f"{v}_base_16x16k128"])      # amendment 2: depth 2; the 4 x 4 step is __r2
+        j(f"{v}_base_64x64k128", "MA-1", f"{v}:64x64k128", "bmc", 2, 300, needs=[f"{v}_ind_16x16k128"]); j(f"{v}_ind_64x64k128", "MA-1", f"{v}:64x64k128", "induction", 2, 600 if v == "pm1" else 300, needs=[f"{v}_base_64x64k128"])
     # property groups: lifecycle first (its list is assumed by the others)
     for g, alloc in (("lc", "MA-2"), ("k", "MA-3"), ("sc", "MA-6"), ("fl", "MA-7")):
         lc = (lambda s: [f"lc_base_{s}", f"lc_ind_{s}"]) if g != "lc" else (lambda s: [])      # every check of a group that ASSUMES the lifecycle list needs it established at that size (review finding 4)
@@ -60,6 +67,8 @@ def plan():
         L = [p["limit"] for p in P if p["allocation"] == a and "reason" not in p]
         assert not L or (max(L) <= v["per_job"] and sum(L) <= v["total"]), a
     assert [p["name"] for p in P if p["limit"] > 300] == ["pm1_ind_64x64k128"]
+    for a, v in ALLOC.items():                                      # with the amendments: still inside each allocation
+        assert sum(p["limit"] for p in P if p["allocation"] == a) <= v["total"], a
     assert len({p["name"] for p in P}) == len(P)
     return P
 
@@ -259,8 +268,8 @@ def pre_committed():
     return f + [f"source missing: {s}" for s in SRC if not os.path.exists(os.path.join(ROOT, s))]
 
 
-def run(alloc):
-    P = [p for p in plan() if p["allocation"] == alloc]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done]; built = {}; early = []
+def run(alloc, rung=None):
+    P = [p for p in plan() if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell")))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done]; built = {}; early = []
     if not P: print(alloc, "nothing left to start"); return {}
     def pre_static():
         early.extend(C.pre_tools() + pre_committed()); return list(early)
@@ -278,6 +287,10 @@ def run(alloc):
             if p["mode"] == "structural":
                 stt, cost, d = ex_struct(m); return stt, cost, dict(d, manifest=man["name"], config_label=m["label"], config_hash=m["hash"], size=m["size"])
             stt, cost, d = V.smtbmc(m["model"], p["mode"], p["depth"], p["limit"])
+            if p["mode"] == "cover" and stt == "PASS":                 # amendment 2: count reached covers by CELL (the two partitions share source-line names)
+                lg = open(os.path.join(os.path.dirname(m["model"]), "smtbmc_cover.log")).read()
+                d["covers_reached_cells"] = sorted(set(re.findall(r"Reached cover statement (?:in step \d+ )?at \S+: \S+ \((\S+)\)", lg)))
+                d["covers_unreached"] = sorted(set(re.findall(r"Unreached cover statement at \S+: (\S+)", lg))); d["covers_reached"] = d["covers_reached_cells"]
             cl = canary_lines()
             if p.get("expect") == "NEGATIVE" and stt == "FAIL" and [a for a in d["asserts_failed"] if not (a.endswith("p_canary") or any(c in a for c in cl))]:
                 stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the false one failed: {d['asserts_failed'][:6]}"
@@ -295,7 +308,7 @@ if __name__ == "__main__":
     if a == ["plan"]:
         os.makedirs(RES, exist_ok=True); json.dump(dict(stage=STAGE, policy=X.POLICY, allocations=ALLOC, groups=GROUPS, cuts=CUTS, checks=plan()), open(os.path.join(RES, "plan_formal.json"), "w"), indent=1)
         print(len(plan()), {a_: sum(p["limit"] for p in plan() if p["allocation"] == a_) for a_ in ALLOC})
-    elif len(a) == 2 and a[0] == "run" and a[1] in ALLOC:
-        run(a[1])
+    elif len(a) in (2, 3) and a[0] == "run" and a[1] in ALLOC:
+        run(a[1], a[2] if len(a) == 3 else None)                    # amendment 2: one batch per allocation AND size rung
     else:
         sys.exit(__doc__)

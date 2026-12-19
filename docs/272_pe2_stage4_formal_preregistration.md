@@ -78,3 +78,16 @@ As the shared policy (`tools/pe2_exec.py` policy 2): base and step PASS; a cover
 
 All models of the 4 x 4 rung rebuilt and audited after these changes (counts: lc 72 / 5 / 6; k 28 / 61 / 6; sc 32 / 61 / 4; fl 22 / 61 / 4; product machines 9 / 4 / 2). **The review found a real design defect before any solver time was spent; the harness changes after it have not been reviewed again.**
 
+
+## 8. Amendment 2 (after the first batches; committed before any further attempt)
+
+First results (ledger `results/pe2_s4/formal_ledger.jsonl`): structural correspondence, 9 of 9 as required (the negative control found its difference; abstraction, converter connectivity and instrumented copy equal at 4 x 4, 16 x 16 and 64 x 64); lifecycle base and step ESTABLISHED at 4 x 4; cell-bound cover reached and its negative control found; product-machine bases PASS at 4 x 4 and negative controls found. Then:
+
+| result | cause | amendment |
+|---|---|---|
+| `lc_cover_4x4k4` classified **VACUOUS**, which stopped the MA-2 batch | **runner defect:** reached covers were counted by source line; the two partitions' covers share the line, so 3 names were counted against 6 covers. The solver's own log (kept beside the model) shows all six reached and "Status: PASSED". **The recorded class stays VACUOUS** | covers are now counted by cover cell; the cover is run again as `lc_cover_4x4k4__r2` |
+| MA-3, MA-6, MA-7: preflight refused each batch, nothing started | their 16 x 16 and 64 x 64 checks need lifecycle results that the stopped batch had not produced | batches are now ONE PER ALLOCATION AND SIZE RUNG, so that the 4 x 4 checks are not held by the larger rungs |
+| `pm1_ind_4x4k4`, `pm2_ind_4x4k4` **FAILED** (DUT_FAILURE) | the step was preregistered at depth 1, which gives the induction no hypothesis: **the same mistake was recorded in Stage 3 (amendment S3-A1) and I repeated it; the non-author review did not catch it either.** The failure says nothing about equality | `pm*_ind_4x4k4__r2` at depth 2; the not-yet-started 16 x 16 and 64 x 64 steps at depth 2 |
+| `cb_base` **TIMEOUT** at 30 s (depth 6) | not established; the step was also preregistered at depth 1 | `cb_base__r2` at depth 2 (the base case a depth-2 step needs), 100 s; `cb_ind__r2` at depth 2, 100 s. **This is a reformulation after a timeout; the limit is not justified by the timeout but by the depth change** |
+
+No property text, assumption or acceptance criterion is changed by this amendment. The failed and timed-out names stay as classified.

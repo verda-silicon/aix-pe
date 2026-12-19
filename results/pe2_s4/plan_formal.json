@@ -249,7 +249,7 @@
    "depth": 2,
    "limit": 60,
    "needs": [
-    "pm1_ind_4x4k4"
+    "pm1_ind_4x4k4__r2"
    ]
   },
   {
@@ -257,7 +257,7 @@
    "allocation": "MA-1",
    "model": "pm1:16x16k128",
    "mode": "induction",
-   "depth": 1,
+   "depth": 2,
    "limit": 60,
    "needs": [
     "pm1_base_16x16k128"
@@ -279,7 +279,7 @@
    "allocation": "MA-1",
    "model": "pm1:64x64k128",
    "mode": "induction",
-   "depth": 1,
+   "depth": 2,
    "limit": 600,
    "needs": [
     "pm1_base_64x64k128"
@@ -332,7 +332,7 @@
    "depth": 2,
    "limit": 60,
    "needs": [
-    "pm2_ind_4x4k4"
+    "pm2_ind_4x4k4__r2"
    ]
   },
   {
@@ -340,7 +340,7 @@
    "allocation": "MA-1",
    "model": "pm2:16x16k128",
    "mode": "induction",
-   "depth": 1,
+   "depth": 2,
    "limit": 60,
    "needs": [
     "pm2_base_16x16k128"
@@ -362,7 +362,7 @@
    "allocation": "MA-1",
    "model": "pm2:64x64k128",
    "mode": "induction",
-   "depth": 1,
+   "depth": 2,
    "limit": 300,
    "needs": [
     "pm2_base_64x64k128"
@@ -756,6 +756,62 @@
     "lc_base_64x64k128",
     "lc_ind_64x64k128"
    ]
+  },
+  {
+   "name": "lc_cover_4x4k4__r2",
+   "allocation": "MA-2",
+   "model": "lc:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": [],
+   "reason": "docs/272 amendment 2: lc_cover_4x4k4 was classified VACUOUS by a RUNNER defect: covers were counted by source line, which merges the two partitions; the solver log shows all six reached and status PASSED. Counting is now by cover cell. The recorded class stays VACUOUS"
+  },
+  {
+   "name": "cb_base__r2",
+   "allocation": "MA-4",
+   "model": "cell",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [],
+   "reason": "docs/272 amendment 2: cb_base (depth 6) TIMED OUT at 30 s; the base case of a depth-2 induction needs depth 2 only"
+  },
+  {
+   "name": "cb_ind__r2",
+   "allocation": "MA-4",
+   "model": "cell",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "cb_base__r2"
+   ],
+   "reason": "docs/272 amendment 2: the step was preregistered at depth 1, which has no induction hypothesis (a mistake recorded in Stage 3 as S3-A1 and repeated here)"
+  },
+  {
+   "name": "pm1_ind_4x4k4__r2",
+   "allocation": "MA-1",
+   "model": "pm1:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "pm1_base_4x4k4"
+   ],
+   "reason": "docs/272 amendment 2: pm1_ind_4x4k4 FAILED at depth 1, which has no induction hypothesis (Stage 3 S3-A1, repeated)"
+  },
+  {
+   "name": "pm2_ind_4x4k4__r2",
+   "allocation": "MA-1",
+   "model": "pm2:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "pm2_base_4x4k4"
+   ],
+   "reason": "docs/272 amendment 2: as pm1_ind_4x4k4__r2"
   }
  ]
 }
