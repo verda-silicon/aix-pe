@@ -33,9 +33,17 @@ def record_build(**kw):
     with open(BUILDS, "a") as f: f.write(json.dumps(dict(event="build", time=time.strftime("%Y-%m-%dT%H:%M:%S"), **kw)) + "\n")
 
 
-def variant(kind, w):
+def rev_source(rev):
+    """an earlier engine revision as a file (Stage 4.1 discriminating control): git show <rev>:pe2/stage4/rtl/mx_stream_p.v"""
+    p = os.path.join(BUILD, "src_rev", rev, "mx_stream_p.v"); os.makedirs(os.path.dirname(p), exist_ok=True)
+    t = subprocess.run(["git", "show", f"{rev}:pe2/stage4/rtl/mx_stream_p.v"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    if not os.path.exists(p) or open(p).read() != t: open(p, "w").write(t)
+    return p
+
+
+def variant(kind, w, engine=None):
     """-> (path of the generated engine source, derivation record). Checked textual substitutions of pe2/stage4/rtl/mx_stream_p.v, recorded with both hashes."""
-    d = os.path.join(BUILD, "src", f"{kind}_w{w}"); os.makedirs(d, exist_ok=True); p = os.path.join(d, "mx_stream.v" if kind != "dir" else "mx_stream_p.v"); subs = []; t = open(ENGP).read()
+    eng = engine or ENGP; d = os.path.join(BUILD, "src", f"{kind}_w{w}" + ("" if engine is None else "_" + os.path.basename(os.path.dirname(engine)))); os.makedirs(d, exist_ok=True); p = os.path.join(d, "mx_stream.v" if kind != "dir" else "mx_stream_p.v"); subs = []; t = open(eng).read()
     defs = "`define S3_REFS\n`define S3_ACC (acc)\n"
     if kind != "dir":
         assert t.count("module mx_stream_p #(") == 1; t = t.replace("module mx_stream_p #(", "module mx_stream #("); subs.append("module mx_stream_p -> module mx_stream")
@@ -50,7 +58,7 @@ def variant(kind, w):
     i = t.rindex("endmodule"); assert t.count("endmodule") == 1
     t = defs + t[:i] + (f'`include "{AUTO}"\n' if kind == "auto" else "") + f'`include "{MON}"\n' + t[i:]; subs.append("defines; include of the Stage 3 monitors" + (" and of the auto-reference driver" if kind == "auto" else "") + " before endmodule")
     if not os.path.exists(p) or open(p).read() != t: open(p, "w").write(t)
-    return p, dict(kind=kind, W=w, derived_from=os.path.relpath(ENGP, ROOT), original_sha256=V.sha(ENGP), derived_sha256=V.sha(p), substitutions=subs, includes={os.path.relpath(x, ROOT): V.sha(x) for x in ([AUTO] if kind == "auto" else []) + [MON]})
+    return p, dict(kind=kind, W=w, derived_from=os.path.relpath(eng, ROOT), original_sha256=V.sha(eng), derived_sha256=V.sha(p), substitutions=subs, includes={os.path.relpath(x, ROOT): V.sha(x) for x in ([AUTO] if kind == "auto" else []) + [MON]})
 
 
 def s3_record(stage, name):
@@ -81,9 +89,9 @@ def run_legacy(p):
 
 
 # ---------------------------------------------------------------- directed bench (Stage 3 scripts and Stage 4 scenarios)
-def dir_build(R, C, KMAX, cfg):
+def dir_build(R, C, KMAX, cfg, rev=None):
     """the directed bench for one size and baseline: read-back (provenance), then the simulator binary. -> (exe, label, hash, parameters, derivation). Cached by source hashes."""
-    par = dict(R=R, C=C, KMAX=KMAX, RW=lg(R), CW=lg(C), KW=lg(KMAX), TW=10, W=56, NCB=1, **D3.ENGP[cfg]); tag = f"dir_{cfg.lower()}_{R}x{C}x{KMAX}"; src, deriv = variant("dir", 56)
+    par = dict(R=R, C=C, KMAX=KMAX, RW=lg(R), CW=lg(C), KW=lg(KMAX), TW=10, W=56, NCB=1, **D3.ENGP[cfg]); tag = f"dir_{cfg.lower()}_{R}x{C}x{KMAX}" + (f"_{rev}" if rev else ""); src, deriv = variant("dir", 56, rev_source(rev) if rev else None)
     base = ["--timing", "-Wno-fatal", "-Wno-WIDTH", "-Wno-UNOPTFLAT", "-Wno-UNUSED", "-Wno-CASEINCOMPLETE", "-Wno-MULTIDRIVEN", "-Wno-BLKSEQ", "-Wno-LATCH"] + [f"-G{a}={b}" for a, b in par.items()] + ["--top-module", "tb_s4", TB, src, CELL, CONV]
     mdir = os.path.join(BUILD, "obj", "obj_" + tag); exe = os.path.join(mdir, "sim"); stamp = os.path.join(mdir, "stamp"); key = CP.H([V.sha(s) for s in (TB, src, MON, CELL, CONV)] + [par]); work = os.path.join(BUILD, "directed", tag); os.makedirs(work, exist_ok=True)
     memo = os.path.join(BUILD, "readback", tag + ".json"); os.makedirs(os.path.dirname(memo), exist_ok=True)
@@ -117,7 +125,7 @@ def run_directed(p, name):
     else:
         g = D4.generate(p); R, C, KMAX = g.R, g.C, g.KMAX
     try:
-        exe, lab, h, par, deriv, work, res = dir_build(R, C, KMAX, p["config"])
+        exe, lab, h, par, deriv, work, res = dir_build(R, C, KMAX, p["config"], p.get("engine_rev"))
     except CP.Refused as e:
         raise EX.Infra("CONFIGURATION REFUSED: " + str(e)[-600:])
     script = os.path.join(work, name + ".script"); open(script, "w").write(g.text()); pfx = os.path.join(work, name)
@@ -138,6 +146,8 @@ def run_directed(p, name):
         f, summ = D4.check(g, pfx)
         if obs.get("mon_negdef"): f.append(f"monitor: {obs.get('mon_negdef')} cycles with a term of reference-using work aligned below its operand's exponent")
         if g.observe: f = [x for x in f if x.startswith("monitor")]      # observation runs: no pass criterion on what the engine did with an illegal shape
+        if p.get("expect") == "NEGATIVE":                         # Stage 4.1 discriminating control: FAIL (= control found) exactly when the monitor fires; the other findings are recorded, not deciding
+            data.update(findings=f[:12], summary=summ, detail=f"monitor events {obs.get('mon_negdef')}; other findings {len(f)}"); return ("FAIL" if obs.get("mon_negdef") else "PASS"), 1, data
     if not ok and not (p["bench"] == "directed4" and g.observe): f.append("bench: " + bench)
     data.update(findings=f[:12], summary=summ, detail="; ".join(f[:3]))
     return ("PASS" if not f else "FAIL"), 1, data
@@ -147,15 +157,17 @@ def sim(sel):
     P = PL.sim(); b = EX.Batch(STAGE, LEDGER, PL.ALLOC); done = set(b.started())
     names = [p for p in P if (p["name"] in sel or p["group"] in sel or "rest" in sel) and not ("rest" in sel and p["name"] in done)]; assert names, "nothing selected"      # `rest`: every planned name not started yet
     def job(p):
-        return dict(name=p["name"], allocation=p["allocation"], limit=1, kind="sim", needs=[], info=dict(group=p["group"], serves=p["serves"], bench=p["bench"], config=p["config"]),
+        return dict(name=p["name"], allocation=p["allocation"], limit=1, kind="sim", needs=[], expect=p.get("expect", "PASS"), info=dict(group=p["group"], serves=p["serves"], bench=p["bench"], config=p["config"]),
                     execute=(lambda ctx, p=p: run_legacy(p)) if p["bench"] == "legacy" else (lambda ctx, p=p: run_directed(p, p["name"])))
     def tools():
         f = [] if subprocess.run(["verilator", "--version"], capture_output=True).returncode == 0 else ["verilator not runnable"]
         f += [f"missing source {x}" for x in (ENGP, TB, MON, AUTO, CELL, CONV) if not os.path.exists(x)]
         if V.sha(os.path.join(ROOT, "pe2/stage3/rtl/mx_stream_r.v")) != "2cd7c9f35f988603b56e39b691d8c198fa64bcf8e6f542c9c30700fdef51456c": f.append("the immutable Stage 3 engine has changed")
-        used = len(b.started())                                 # every started attempt counts, whatever its result (docs/267 section 8)
-        if used + len(names) > PL.CEILING: f.append(f"ceiling: {used} attempts + {len(names)} > {PL.CEILING}")
-        for key in sorted({(D4.SIZES[p["size"]] if p["bench"] == "directed4" else D3.SIZES[(p.get("profile") or "8").split("_")[0]]) + (p["config"],) for p in names if p["bench"] != "legacy"}):
+        used = len([n for n in b.started() if n in {q["name"] for q in P if q.get("stage") != "4.1"}]); used41 = len([n for n in b.started() if n in {q["name"] for q in P if q.get("stage") == "4.1"}])      # every started attempt counts, whatever its result
+        new = [p for p in names if p.get("stage") != "4.1"]; new41 = [p for p in names if p.get("stage") == "4.1"]
+        if used + len(new) > PL.CEILING: f.append(f"Stage 4 ceiling: {used} attempts + {len(new)} > {PL.CEILING}")
+        if used41 + len(new41) > PL.CEILING_S41: f.append(f"Stage 4.1 ceiling: {used41} attempts + {len(new41)} > {PL.CEILING_S41}")
+        for key in sorted({(D4.SIZES[p["size"]] if p["bench"] == "directed4" else D3.SIZES[(p.get("profile") or "8").split("_")[0]]) + (p["config"], p.get("engine_rev")) for p in names if p["bench"] != "legacy"}, key=str):
             try: dir_build(*key)                                    # PREFLIGHT BUILD of every directed bench the batch needs: a build failure starts nothing and consumes no attempt
             except Exception as e: f.append(f"preflight build {key}: {type(e).__name__}: {str(e)[-300:]}")
         return f

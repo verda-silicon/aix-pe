@@ -4,8 +4,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 import pe2_s4_plan as PL, pe2_s4_directed as D  # noqa: E402
 
 def test_plan_counts_and_ceiling():
-    A = PL.sim(); assert json.load(open(os.path.join(ROOT, "results/pe2_s4/plan_sim.json")))["sim"] == json.loads(json.dumps(A)) and len(A) - 212 == len(PL.RERUNS) + len(PL.DIAG) <= 24
-    P = [p for p in A if "rerun_of" not in p and "diagnostic_of" not in p]; c = collections.Counter(p["group"] for p in P)
+    A = PL.sim(); assert json.load(open(os.path.join(ROOT, "results/pe2_s4/plan_sim.json")))["sim"] == json.loads(json.dumps(A)) and len([p for p in A if p.get("stage") != "4.1"]) - 212 == len(PL.RERUNS) + len(PL.DIAG) <= 24 and len([p for p in A if p.get("stage") == "4.1"]) == 26 <= PL.CEILING_S41
+    P = [p for p in A if "rerun_of" not in p and "diagnostic_of" not in p and p.get("stage") != "4.1"]; c = collections.Counter(p["group"] for p in P)
     assert c == {"P-H": 52, "P-R": 30, "P-L": 28, "P-K": 18, "P-X": 36, "P-N": 30, "P-S": 12, "P-E": 6} and sum(c.values()) - 6 == 206 and 206 + 6 + 24 == PL.CEILING == 236
     assert PL.ALLOC["SIM-M"]["total"] + PL.ALLOC["SIM-S"]["total"] == 236 and all(p["allocation"] == ("SIM-S" if p["group"] == "P-E" else "SIM-M") for p in P)
     assert {p["size"] for p in P if p["group"] == "P-S"} == {"8", "16", "64"} and sum(p["size"] == "64" for p in P if p["group"] == "P-S") == 2

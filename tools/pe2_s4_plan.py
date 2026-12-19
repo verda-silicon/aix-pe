@@ -7,7 +7,10 @@
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CEILING = 236; PLANNED = dict(mandatory=206, supporting=6, contingency=24)
-ALLOC = {"SIM-M": dict(total=230, per_job=1), "SIM-S": dict(total=6, per_job=1)}      # SIM-M: the 206 planned mandatory runs and their contingency of 24; SIM-S: supporting observation
+ALLOC = {"SIM-M": dict(total=230, per_job=1), "SIM-S": dict(total=6, per_job=1),
+         # Stage 4.1 (owner docs/274 section 14: at most 40 further attempts, in these ceilings; plan of record docs/275 section 4.2)
+         "S41-M2": dict(total=6, per_job=1), "S41-LIFE": dict(total=12, per_job=1), "S41-K": dict(total=8, per_job=1), "S41-SPLIT": dict(total=8, per_job=1), "S41-MON": dict(total=6, per_job=1)}
+CEILING_S41 = 40      # SIM-M: the 206 planned mandatory runs and their contingency of 24; SIM-S: supporting observation
 H16 = ["two_tiles", "long_sequence", "resident_operands", "special_values", "split_shared_mix", "split_p1_only", "mode_transitions", "backpressure_split_1", "random_stalls", "stalls_resident", "input_stalls", "fifo_1", "reset_mid_run",
        "reset_split", "s16_wide_exponents", "s64_special_irregular"]
 C14 = ["two_tiles", "resident_operands", "split_independent", "split_shared_weights", "split_shared_mix", "split_p1_only", "mode_transitions", "backpressure_split_1", "random_stalls", "input_stalls", "reset_split", "reset_mid_run",
@@ -114,6 +117,20 @@ def sim():
     for name, n, why in RERUNS:                                     # contingency reruns: a NEW name, the same run; each is one of the 24
         q = dict(by[name]); q["name"] = f"{name}__r{n}"; q["rerun_of"] = name; q["rerun_reason"] = why; P.append(q)
     for q in DIAG: P.append(dict(q, group="P-X", config="C", serves="M-8", allocation="SIM-M", bench="directed4"))
+    # ---- Stage 4.1 (docs/275): on the final engine E2 unless `engine_rev` names another; new names; preregistered before their first attempt
+    def s41(name, alloc, **kw): P.append(dict(dict(name=name, allocation=alloc, stage="4.1"), **kw))
+    life = lambda case, size, cfg="C", **x: dict(group="S41-LIFE", bench="directed4", size=size, config=cfg, serves="M-8, M-6", args=dict(case=case, **x))
+    for nm, kw in (("life_abort_live_8_c", life("abort_live", "8")), ("life_abort_live_16_c", life("abort_live", "16")), ("life_abort_live_64_c", life("abort_live", "64")),
+                   ("life_abort_final_8_c", life("abort_final", "8")), ("life_abort_staged_8_c", life("abort_staged", "8")), ("life_fault_ack_abort_8_c", life("fault_ack_abort", "8")),
+                   ("life_fault_ack_abort_8_h", life("fault_ack_abort", "8", "H")), ("life_abort_live_split_p1_8_c", life("abort_live", "8", split=1, part=1))):
+        s41(nm, "S41-LIFE", **kw)
+    s41("mon_abort_then_start_8_c", "S41-MON", seed_name="mon_abort_then_start", **life("abort_then_start", "8"))
+    s41("mon_abort_then_start_8_c__e0", "S41-MON", seed_name="mon_abort_then_start", engine_rev="b2047b0", expect="NEGATIVE", **life("abort_then_start", "8"))      # discriminating control: the SAME script on the first engine, which lacks AM-31: the monitor must fire
+    for n_, al in (("ph1_two_tiles", "S41-MON"), ("pr_sd_ir13_abort_in_use", "S41-MON"), ("pk_refusals_8_c", "S41-K"), ("pk_refusals_16_c", "S41-K"), ("px_fault_first_8_c", "S41-K"), ("px_fault_last_8_c", "S41-K"),
+                   ("px_refusal_no_effect_8_c", "S41-K"), ("pk_unequal_64_c", "S41-K"), ("ps_fault_p0_8_c", "S41-SPLIT"), ("ps_abort_p1_8_c", "S41-SPLIT"), ("ps_random_8_c", "S41-SPLIT"), ("ps_nested_8_c", "S41-SPLIT"),
+                   ("ps_backpressure_8_c", "S41-SPLIT"), ("ps_mode_8_c", "S41-SPLIT"), ("ps_random_64_c_bp", "S41-SPLIT"), ("ps_fault_p1_abort_64_c", "S41-SPLIT")):
+        q = dict(by[n_]); q.update(name=n_ + "__e2", allocation=al, stage="4.1", rerun_of=n_, rerun_reason="Stage 4.1 re-establishment on the final engine E2"); P.append(q)
+    assert sum(1 for p in P if p.get("stage") == "4.1") <= CEILING_S41 and all(sum(1 for p in P if p["allocation"] == a) <= v["total"] for a, v in ALLOC.items() if a.startswith("S41"))
     assert len(RERUNS) + len(DIAG) <= PLANNED["contingency"] and all(by[n]["group"] != "P-E" for n, _, _ in RERUNS) and len({p["name"] for p in P}) == len(P)
     return P
 

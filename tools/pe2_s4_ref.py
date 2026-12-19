@@ -162,6 +162,7 @@ class Oracle:
         self.cfg = [EMPTY, EMPTY]; self.wa = [set(), set()]; self.wb = [set(), set()]; self.ra = [{}, {}]; self.rb = [{}, {}]; self.cmn = [None, None]
         self.ps = [IDLE, IDLE]; self.kt = [0, 0]; self.ka = [0, 0]; self.tag = [None, None]; self.shape = [None, None]; self.prod = [None, None]
         self.flight = [0, 0]; self.staged = [None, None]; self.cleaning = [False, False]
+        self.pslot = [False, False]; self.rpr = [False, False]      # Stage 4.1 AM-31: the product has a launched slot; reference storage protected after an abort
 
     def rows(self, p):
         return self.H if (p == 1 or self.mode == 1) else self.R
@@ -171,19 +172,19 @@ class Oracle:
 
     # configuration actions (annex S-1 to S-3; AM-8)
     def write(self, p, axis, idx, val):
-        ok = self.ps[p] != ERROR and self.cfg[p] in (EMPTY, OPEN) and (p == 0 or self.mode == 1) and idx < (self.C if axis else self.rows(p)) and 1 <= val <= 254 and idx not in (self.wb[p] if axis else self.wa[p])
+        ok = self.ps[p] != ERROR and not self.rpr[p] and self.cfg[p] in (EMPTY, OPEN) and (p == 0 or self.mode == 1) and idx < (self.C if axis else self.rows(p)) and 1 <= val <= 254 and idx not in (self.wb[p] if axis else self.wa[p])
         if ok:
             (self.wb[p] if axis else self.wa[p]).add(idx); (self.rb[p] if axis else self.ra[p])[idx] = val; self.cfg[p] = OPEN
         return ok
 
     def commit(self, p, m, n):
-        ok = self.ps[p] != ERROR and self.cfg[p] == OPEN and (p == 0 or self.mode == 1) and 1 <= m <= self.rows(p) and 1 <= n <= self.C and self.wa[p] == set(range(m)) and self.wb[p] == set(range(n))
+        ok = self.ps[p] != ERROR and not self.rpr[p] and self.cfg[p] == OPEN and (p == 0 or self.mode == 1) and 1 <= m <= self.rows(p) and 1 <= n <= self.C and self.wa[p] == set(range(m)) and self.wb[p] == set(range(n))
         if ok:
             self.cfg[p] = COMMITTED; self.cmn[p] = (m, n)
         return ok
 
     def clear(self, p):
-        ok = self.ps[p] != ERROR and self.cfg[p] != INUSE
+        ok = self.ps[p] != ERROR and not self.rpr[p] and self.cfg[p] != INUSE
         if ok:
             self._empty(p)
         return ok
@@ -254,6 +255,7 @@ class Oracle:
             self.single = pr; self.flight[p] += 1
         elif pos == LAST:
             self.ps[p] = FINAL; self.flight[p] += 1
+        if pos == FIRST: self.pslot[p] = True
         return "OK", sl
 
     def retire(self, p, uref=True, product=False):
@@ -263,7 +265,7 @@ class Oracle:
             self._empty(p)
         if product:
             assert self.ps[p] == FINAL and self.ka[p] == self.kt[p] == self.prod[p].kc      # K-8: complete valid coverage, no fault
-            self.ps[p] = IDLE; self.prod[p] = None
+            self.ps[p] = IDLE; self.prod[p] = None; self.pslot[p] = False
 
     def ack(self, p):
         """-> accepted? (X-5: only in ERROR). The product is discarded; the state is IDLE once the cleanup has completed (`gone`)"""
@@ -276,15 +278,16 @@ class Oracle:
         """X-6: staged block dropped; configuration EMPTY at once; a LIVE or FINAL product discarded (IDLE); a faulted product: ERROR until the cleanup has completed"""
         self.staged[p] = None; self._empty(p)
         if self.ps[p] in (LIVE, FINAL):
-            self.ps[p] = IDLE; self.prod[p] = None
+            if self.pslot[p]: self.rpr[p] = True                # AM-31: until the aborted product's squashed slot has gone (`gone`)
+            self.ps[p] = IDLE; self.prod[p] = None; self.pslot[p] = False
         elif self.ps[p] == ERROR:
             self.cleaning[p] = True
 
     def gone(self, p):
         """nothing of partition p's discarded or aborted work remains"""
-        self.flight[p] = 0
+        self.flight[p] = 0; self.rpr[p] = False
         if self.cleaning[p]:
-            self.cleaning[p] = False; self.ps[p] = IDLE; self.prod[p] = None
+            self.cleaning[p] = False; self.ps[p] = IDLE; self.prod[p] = None; self.pslot[p] = False
 
 
 # ---------------------------------------------------------------- scoreboard: two tallies, never merged (AM-13)

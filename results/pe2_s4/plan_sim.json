@@ -13,6 +13,26 @@
   "SIM-S": {
    "total": 6,
    "per_job": 1
+  },
+  "S41-M2": {
+   "total": 6,
+   "per_job": 1
+  },
+  "S41-LIFE": {
+   "total": 12,
+   "per_job": 1
+  },
+  "S41-K": {
+   "total": 8,
+   "per_job": 1
+  },
+  "S41-SPLIT": {
+   "total": 8,
+   "per_job": 1
+  },
+  "S41-MON": {
+   "total": 6,
+   "per_job": 1
   }
  },
  "sim": [
@@ -3622,6 +3642,395 @@
    "serves": "M-8",
    "allocation": "SIM-M",
    "bench": "directed4"
+  },
+  {
+   "name": "life_abort_live_8_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_live"
+   }
+  },
+  {
+   "name": "life_abort_live_16_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "16",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_live"
+   }
+  },
+  {
+   "name": "life_abort_live_64_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "64",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_live"
+   }
+  },
+  {
+   "name": "life_abort_final_8_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_final"
+   }
+  },
+  {
+   "name": "life_abort_staged_8_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_staged"
+   }
+  },
+  {
+   "name": "life_fault_ack_abort_8_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "fault_ack_abort"
+   }
+  },
+  {
+   "name": "life_fault_ack_abort_8_h",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "H",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "fault_ack_abort"
+   }
+  },
+  {
+   "name": "life_abort_live_split_p1_8_c",
+   "allocation": "S41-LIFE",
+   "stage": "4.1",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_live",
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "mon_abort_then_start_8_c",
+   "allocation": "S41-MON",
+   "stage": "4.1",
+   "seed_name": "mon_abort_then_start",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_then_start"
+   }
+  },
+  {
+   "name": "mon_abort_then_start_8_c__e0",
+   "allocation": "S41-MON",
+   "stage": "4.1",
+   "seed_name": "mon_abort_then_start",
+   "engine_rev": "b2047b0",
+   "expect": "NEGATIVE",
+   "group": "S41-LIFE",
+   "bench": "directed4",
+   "size": "8",
+   "config": "C",
+   "serves": "M-8, M-6",
+   "args": {
+    "case": "abort_then_start"
+   }
+  },
+  {
+   "name": "ph1_two_tiles__e2",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "S41-MON",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s1",
+    "two_tiles"
+   ],
+   "stage": "4.1",
+   "rerun_of": "ph1_two_tiles",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "pr_sd_ir13_abort_in_use__e2",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "S41-MON",
+   "bench": "directed3",
+   "case": "ir13_abort_in_use",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir13_abort_in_use"
+   ],
+   "stage": "4.1",
+   "rerun_of": "pr_sd_ir13_abort_in_use",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "pk_refusals_8_c__e2",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "refusals"
+   },
+   "stage": "4.1",
+   "rerun_of": "pk_refusals_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "pk_refusals_16_c__e2",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "refusals"
+   },
+   "stage": "4.1",
+   "rerun_of": "pk_refusals_16_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "px_fault_first_8_c__e2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_first"
+   },
+   "stage": "4.1",
+   "rerun_of": "px_fault_first_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "px_fault_last_8_c__e2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_last"
+   },
+   "stage": "4.1",
+   "rerun_of": "px_fault_last_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "px_refusal_no_effect_8_c__e2",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-7",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "refusal_no_effect_live"
+   },
+   "stage": "4.1",
+   "rerun_of": "px_refusal_no_effect_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "pk_unequal_64_c__e2",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "S41-K",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "unequal",
+    "n": 2,
+    "K": 500
+   },
+   "stage": "4.1",
+   "rerun_of": "pk_unequal_64_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_fault_p0_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault",
+    "part": 0
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_fault_p0_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_abort_p1_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort",
+    "part": 1
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_abort_p1_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_random_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "random"
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_random_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_nested_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "nested"
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_nested_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_backpressure_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "backpressure"
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_backpressure_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_mode_8_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "mode"
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_mode_8_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_random_64_c_bp__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "random",
+    "bp": 20,
+    "n": 1
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_random_64_c_bp",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
+  },
+  {
+   "name": "ps_fault_p1_abort_64_c__e2",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "S41-SPLIT",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "fault",
+    "part": 1,
+    "how": "abort",
+    "at": 1
+   },
+   "stage": "4.1",
+   "rerun_of": "ps_fault_p1_abort_64_c",
+   "rerun_reason": "Stage 4.1 re-establishment on the final engine E2"
   }
  ]
 }

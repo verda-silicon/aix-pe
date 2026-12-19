@@ -300,7 +300,43 @@ def gen_px(p, g):
         g.product(q, *g.shape(q), [1, 1]); g.hit("cross_partition")
 
 
-# ---------------------------------------------------------------- P-N: bounded multi-K differential set
+# ---------------------------------------------------------------- Stage 4.1 S41-LIFE / S41-MON: reference protection after abort (AM-31; docs/275, docs/276 section 2)
+def gen_life(p, g):
+    a = p["args"]; case = a["case"]; pp = a.get("part", 0)
+    if a.get("split"): g.to_split()
+    m, n = (g.H if pp == 1 or g.o.mode == 1 else g.R), g.C
+    def try_cf(expect):                                             # every configuration action presented right after the abort: accepted only when the oracle says so
+        assert g.cf("W", pp, 0, 0, 120) == expect and g.cf("L", pp) == expect
+    if case in ("abort_live", "abort_final", "abort_then_start"):
+        ks = [g.KMAX, g.KMAX, g.KMAX]; blocks, ra, rb = g.product_ops(m, n, ks); g.refs(pp, ra, rb); g.tag += 1; tag = g.tag; g.none.add(tag)
+        other = None
+        if a.get("split"):                                          # the other partition runs a product meanwhile: its configuration actions stay available (partition-local)
+            q = 1 - pp; mq, nq = g.shape(q); other = dict(p=q, ks=[g.KMAX, 2], m=mq, n=nq); ob, ora, orb = g.product_ops(mq, nq, other["ks"]); other.update(blocks=ob); g.refs(q, ora, orb); g.tag += 1; other["tag"] = g.tag
+            assert g.block(q, 0, ob, other["ks"], mq, nq, other["tag"]) == "OK"
+        nb = 3 if case == "abort_final" else 2
+        if case == "abort_final": g.L.append(f"P 100")
+        for i in range(nb): assert g.block(pp, i, blocks, ks, m, n, tag) == "OK"
+        if case == "abort_final": g.L += ["D 300", f"H {X.FINAL if pp == 0 else ANY} {X.FINAL if pp == 1 else ANY}"]
+        g.o.abort(pp); g.L.append(f"X {pp}"); assert g.o.rpr[pp]; g.hit("rpr_set")
+        try_cf(False); g.hit("cf_refused_while_slot_remains")
+        if other: g.cf("W", other["p"], 1, 0, 120)                 # the other partition: decided by its OWN state (its configuration is IN USE by its product)
+        if other: assert g.block(other["p"], 1, other["blocks"], other["ks"], other["m"], other["n"], other["tag"]) == "OK"; g.done(other["p"], other["tag"], g.o.prod[other["p"]], product=True); g.hit("other_partition_progress")
+        g.L += ["P 0", f"Q {pp} 2"]; g.o.gone(pp); assert not g.o.rpr[pp]
+        try_cf(True); g.hit("cf_accepted_after_slot_gone")
+        g.product(pp, m, n, [g.KMAX, 1]); g.single(pp, max(1, m // 2), 3, n, slack=2)
+    elif case == "abort_staged":                                    # a FIRST still staged: no slot, no protection needed: configuration actions accepted at once
+        A, B = g.ops(m, g.KMAX, n); ma, mb = X.maxima([(A, B)]); c0 = g.load(pp, A, B, ctx=0); As, Bs = g.ops(m, g.KMAX, n); cs = g.load(pp, As, Bs, ctx=1); g.L.append("P 100")
+        for _ in range(2):
+            ts, ok = g.start(pp, X.SINGLE, 0, m, g.KMAX, n, cs); assert ok and g.launched(pp, As, Bs) == "OK"; g.none.add(ts)
+        g.L.append("D 100"); g.refs(pp, ma, mb); g.tag += 1; tag = g.tag; _, ok = g.start(pp, X.FIRST, 1, m, g.KMAX, n, c0, kt=2 * g.KMAX, tag=tag); assert ok
+        g.L += ["D 60"]; g.o.abort(pp); g.L.append(f"X {pp}"); assert not g.o.rpr[pp]; try_cf(True); g.hit("cf_accepted_no_slot")
+        g.L += ["P 0", f"Q {pp} 3"]; g.o.gone(pp); g.product(pp, m, n, [g.KMAX, 2])
+    elif case == "fault_ack_abort":                                 # a faulted product (slot exists), acknowledged, then aborted during its cleanup: ERROR until the slot has gone
+        tag, m2, n2 = faulted(g, pp, 1, nb=3); assert g.o.ack(pp); g.L.append(f"Y {pp} 1"); g.o.abort(pp); g.L.append(f"X {pp}"); g.hit("ack_then_abort")
+        try_cf(False); g.L += [f"V {pp} 5"]; g.o.gone(pp); try_cf(True); g.product(pp, m2, n2, g.cuts(2 * g.KMAX))
+
+
+
 def gen_pn(p, g):
     a = p["args"]
     if a.get("bp"): g.L.append(f"P {a['bp']}")
@@ -396,11 +432,11 @@ def gen_pe(p, g):
             m, n = g.shape(); g.product(0, m, n, g.cuts(a["K"], a["K"] // g.KMAX + 1), "near", 0)
 
 
-GEN = {"P-L": gen_pl, "P-K": gen_pk, "P-X": gen_px, "P-N": gen_pn, "P-S": gen_ps, "P-E": gen_pe}
+GEN = {"S41-LIFE": gen_life, "P-L": gen_pl, "P-K": gen_pk, "P-X": gen_px, "P-N": gen_pn, "P-S": gen_ps, "P-E": gen_pe}
 
 
 def generate(p):
-    g = G(p["size"], p["config"], seed_of(p["name"])); g.observe_domain = False; GEN[p["group"]](p, g); return g
+    g = G(p["size"], p["config"], seed_of(p.get("seed_name") or p["name"])); g.observe_domain = False; GEN[p["group"]](p, g); return g
 
 
 # ---------------------------------------------------------------- the check of a run's logs
