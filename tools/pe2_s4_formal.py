@@ -112,6 +112,8 @@ def plan41():
     for s in SIZES:
         j(f"e2_st_ref_{s}", "MA-9", f"ref:{s}", "structural", 0, 0); j(f"e2_st_xc_{s}", "MA-9", f"xc:{s}", "structural", 0, 0)
         if s != "16x16k128": j(f"e2_st_inst_{s}", "MA-9", f"inst:{s}", "structural", 0, 0)
+    for s in ("4x4k4", "64x64k128"):                                 # amendment: the property file was edited while e2_st_inst_* ran; which version their models used cannot be shown: run again on the final file
+        j(f"e2_st_inst_{s}__r2", "MA-9", f"inst:{s}", "structural", 0, 0, reason="e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file")
     for a in REMAINDER:
         assert sum(p["limit"] for p in P if p["allocation"] == a) <= REMAINDER[a], (a, sum(p["limit"] for p in P if p["allocation"] == a))
     assert not check_plan_depths(P) and [p["name"] for p in P if p["limit"] > 300] == ["e2_pm1_ind_64x64k128"]

@@ -1981,6 +1981,28 @@
    "limit": 0,
    "needs": [],
    "stage": "4.1"
+  },
+  {
+   "name": "e2_st_inst_4x4k4__r2",
+   "allocation": "MA-9",
+   "model": "inst:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file"
+  },
+  {
+   "name": "e2_st_inst_64x64k128__r2",
+   "allocation": "MA-9",
+   "model": "inst:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "stage": "4.1",
+   "reason": "e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file"
   }
  ]
 }

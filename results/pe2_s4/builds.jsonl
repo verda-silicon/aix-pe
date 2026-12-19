@@ -169,3 +169,4 @@
 {"event": "build", "time": "2026-12-18T20:06:30", "kind": "formal model / structural elaboration (yosys)", "build": "fl:4x4k4", "outcome": "OK", "wall_s": 2.2, "model_sha256": "55ad5bdcc52e7e88d939861e306c39417ab282f22342ddf35daef59583d8842f"}
 {"event": "build", "time": "2026-12-18T20:06:33", "kind": "formal model / structural elaboration (yosys)", "build": "sca:4x4k4", "outcome": "OK", "wall_s": 2.2, "model_sha256": "3cf9c24fa284321cfc376caf40483581acef0e1c1f6a691b7a64931f0cb15cb5"}
 {"event": "build", "time": "2026-12-18T20:07:06", "kind": "formal model / structural elaboration (yosys)", "build": "gh:4x4k4", "outcome": "OK", "wall_s": 2.3, "model_sha256": "df7667965602ccba85e5173ffd79cae31b845a822043644a0eaec2e53795878f"}
+{"event": "build", "time": "2026-12-18T20:08:52", "kind": "formal model / structural elaboration (yosys)", "build": "inst:64x64k128", "outcome": "OK", "wall_s": 269.9, "model_sha256": "-"}
