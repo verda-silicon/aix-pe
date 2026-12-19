@@ -1,0 +1,10 @@
+##   0:00:00  Solver: z3
+##   0:00:02  Checking assertions in step 0..
+##   0:00:02  Checking assertions in step 1..
+##   0:00:02  BMC failed!
+##   0:00:03  Value for anyconst rel1_top.s4_ic (formal/pe2_s4/engp_props.vh:16.29-16.34): 0
+##   0:00:03  Value for anyconst rel1_top.s4_ir (formal/pe2_s4/engp_props.vh:15.29-15.34): 0
+##   0:00:03  Value for anyconst rel1_top.s4_ic (formal/pe2_s4/engp_props.vh:16.29-16.34): 0
+##   0:00:03  Value for anyconst rel1_top.s4_ir (formal/pe2_s4/engp_props.vh:15.29-15.34): 0
+##   0:00:03  Assert failed in rel1_top: u_obs.r_out
+##   0:00:03  Status: FAILED

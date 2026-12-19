@@ -581,3 +581,18 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | budgets | MA-3 + 320 / SA-1 − 320 (approved, recorded); K reproof 36.6 s; Stage 4.1 + 4.2 solver 2,449.8 of 10,393 s; simulation 26 of 40 | docs/279, docs/281 |
 | owner decisions open | D-1 to D-6 (allocation r2; CARB = 1 cross-partition progress; SPLIT shared B0 and write ports; M-11 larger sizes; M-2 scope; M-8 progress scope) | docs/281 section 6 |
 | every other row of sections 1 to 29 | unchanged | - |
+
+## 31. Update at the Stage 4.2 execution submission (docs/282 to docs/284). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| owner's decision | execution release of 4,895 s; D-2 to D-6 decided (docs/282) | docs/282 |
+| preregistration | formulations revision 3, model inventory, 85 checks + amendments E-7, 10 to 12 | docs/283 |
+| execution | 62 checks, 993.9 s; Stage 4.1 + 4.2 solver 3,443.7 of 10,393 s; simulation 26 of 40 (none run) | docs/284 section 0 |
+| newly established on E2 | M6-L0 (3 sizes), M6-L2 (64 x 64), slot allocation (16 / 64 x 64), P11 at 16 x 16, cell stall invariance, props read-only | docs/284 section 3 |
+| M-2 output data, M-5 per-cell, M-7 larger sizes, M-8 progress, M-11 | OPEN (timeouts or failed induction steps; no functional counterexample) | docs/284 sections 3, 9 |
+| D-2 converter fairness | separate conditional-progress blocker; clarification C-1 to C-5 and corrective options R-A to R-C proposed | docs/284 section 1 |
+| D-3 responsibility matrix | recorded; interlock completeness not established; contract note: no `wa_row` range check in E2 | docs/284 section 2 |
+| D-4 larger-size M-11 | proposal only (840 s, not run) | docs/284 section 5 |
+| amendment 13 (head lemma) | prepared, blocked by the session permission control, NOT run; owner decision | docs/284 section 8 |
+| every other row of sections 1 to 30 | unchanged | - |
