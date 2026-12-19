@@ -244,3 +244,32 @@ Minors and their dispositions:
 No further reformulation of the timed-out checks is preregistered. The only available form is the unchanged formulation at a longer limit, and that is no discriminating objective (docs/274 sections 8 and 14). They stay TIMEOUT, and their properties are NOT ESTABLISHED at those sizes. Their never-started dependents stay NOT RUN.
 
 **Amendment 6 (committed before it is started):** `s41_gh2_ind_4x4k4__trace`, MA-7, depth 2, limit 30 s. It is the identical model and depth with the counterexample written: a diagnostic only, never evidence. MA-7 fit: 594.3 of 1,412.3 s, with the remaining `s41_gh2` 16 x 16 and 64 x 64 checks at their limits.
+
+## 12. Second ghost-step diagnosis (amendment 6 trace), review R-4 and amendment 7
+
+`s41_gh2_ind_4x4k4__trace`: EXPECTED_NEGATIVE, 0.4 s. It fails on `gh_rel_slot` again, and the trace is `results/pe2_s4/traces/s41_gh2_ind_4x4k4__trace.vcd`. In partition 1:
+- **Step 0:** the product is LIVE with `g_first = 1`, `g_rel = 0` and `pslv = 0`, but `g_pq = 1`. So the product's slot flag fell at the edge into the window while the product stayed LIVE, and a FIRST launches in step 0.
+- **Step 1:** `pslv = 1` and the ghost had counted the fall (`g_rel = 1`), so `gh_rel_slot` fails.
+
+**My first reading was wrong.** I read the pre-state as legal back-to-back operation: the previous product's slot released at the edge at which the new FIRST was accepted. Review R-4 showed it cannot be reached. A FIRST is accepted only from IDLE, and every path into IDLE clears the slot flag at the same edge or needs it already clear. So IDLE implies no product slot on every reachable path, but the lemma set did not state it.
+
+**Cause: missing strengthening of the ghost group (an unreachable start state), not an engine defect.**
+
+### R-4: non-author static review of the timing correction (before any solver attempt on it)
+
+Same method and limitations as R-1 to R-3: reading only, no tool run. Its hand inductions over `mx_stream_p.v` were not checked by a tool. Not human sign-off. Findings:
+- **Nothing blocking.**
+- **The timing correction is sound and weakens nothing:** `g_rel` now resets one cycle after a FIRST's acceptance (`g_fq`), with one driver. A block is never accepted and launched in the same cycle, and two FIRSTs are never accepted in consecutive cycles of one partition. So a release seen in the `g_fq` cycle is never the new product's own.
+- **MAJOR 1:** the counterexample's pre-state is unreachable, and the record must not call it legal. Proposed strengthening: `ps != IDLE || !pslv`.
+- **MAJOR 2:** a further unexcluded unreachable start state would fail the step: a staged FIRST with `g_rel = 1`. Proposed strengthening: `!(pv && pp == FIRST && !g_fq) || g_rel == 0`.
+- **MINOR:** the comment of `g_rel` is now inexact; the count can briefly include the previous product's release.
+
+### Amendment 7 (committed before its first check)
+
+**Engine and other models:** the timing correction stays. The two strengthenings proposed by R-4 are added as **assertions** of the ghost group (`gh_idle_noslot`, `gh_staged_first`), proved in the same induction. Assertions exclude no behaviour; they only add proof obligations. They are not added to the lifecycle list, which would change every model that assumes it. The gh model now has 2 x 19 assertions. Both edits were placed on existing lines, so no source line moves. `lc` and `fl` at 4 x 4 are byte-identical to the recorded models; the `gh` model is now `2aba953a…`.
+
+**Checks:**
+- the ladder `s41_gh3` (gh model), with limits 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60) and 64 x 64 (100, 280);
+- the never-started `s41_gh2` 16 x 16 and 64 x 64 checks are withdrawn.
+
+MA-7 fit: 714.7 of 1,412.3 s.

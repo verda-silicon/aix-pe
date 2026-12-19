@@ -110,7 +110,7 @@
   ],
   "gh": [
    "S4_GH",
-   34,
+   38,
    6,
    false
   ]
@@ -2263,62 +2263,6 @@
    "expect": "NEGATIVE"
   },
   {
-   "name": "s41_gh2_base_16x16k128",
-   "allocation": "MA-7",
-   "model": "gh:16x16k128",
-   "mode": "bmc",
-   "depth": 4,
-   "limit": 60,
-   "needs": [
-    "s41_gh2_ind_4x4k4",
-    "e2_lc2_base_16x16k128",
-    "e2_lc2_ind_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh2_ind_16x16k128",
-   "allocation": "MA-7",
-   "model": "gh:16x16k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 60,
-   "needs": [
-    "s41_gh2_base_16x16k128",
-    "e2_lc2_base_16x16k128",
-    "e2_lc2_ind_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh2_base_64x64k128",
-   "allocation": "MA-7",
-   "model": "gh:64x64k128",
-   "mode": "bmc",
-   "depth": 4,
-   "limit": 100,
-   "needs": [
-    "s41_gh2_ind_16x16k128",
-    "e2_lc2_base_64x64k128",
-    "e2_lc2_ind_64x64k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh2_ind_64x64k128",
-   "allocation": "MA-7",
-   "model": "gh:64x64k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 280,
-   "needs": [
-    "s41_gh2_base_64x64k128",
-    "e2_lc2_base_64x64k128",
-    "e2_lc2_ind_64x64k128"
-   ],
-   "stage": "4.1"
-  },
-  {
    "name": "s41_relm_canary_4x4k4__r3",
    "allocation": "MA-3",
    "model": "rel_canary:4x4k4",
@@ -2368,6 +2312,116 @@
    "trace": true,
    "expect": "NEGATIVE",
    "reason": "docs/276 section 11 amendment 6: DIAGNOSTIC of s41_gh2_ind_4x4k4 (failed on gh_rel_slot): the identical model and depth with the counterexample written; never evidence"
+  },
+  {
+   "name": "s41_gh3_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s41_gh3_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_cover_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s41_gh3_base_16x16k128",
+   "allocation": "MA-7",
+   "model": "gh:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "s41_gh3_ind_4x4k4",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_ind_16x16k128",
+   "allocation": "MA-7",
+   "model": "gh:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "s41_gh3_base_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_base_64x64k128",
+   "allocation": "MA-7",
+   "model": "gh:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "s41_gh3_ind_16x16k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh3_ind_64x64k128",
+   "allocation": "MA-7",
+   "model": "gh:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "s41_gh3_base_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
   }
  ]
 }
