@@ -77,3 +77,14 @@ Every property group: base and step (depth >= 2) at 4 x 4, 16 x 16, 64 x 64 (64 
 ## 6. Review
 
 A non-author static review of every new or materially changed property, assumption, relational harness and ghost, before the first solver attempt of that group; recorded with its method and limitations in docs/276.
+
+## 7. Amendment 1 (committed before the first Stage 4.1 solver attempt on the final engine)
+
+| item | change |
+|---|---|
+| preregistered names | `tools/pe2_s4_formal.py plan41()`: 89 checks on E2 (`e2_*`: re-establishment of lifecycle, failed launch, pm1, pm2 with the corrected data property, structural; `s41_*`: ghosts `gh`, the four scale-association models `sca`, `scb`, `scc`, `scd`, the relation `rel`). Limits per allocation within the released remainders: MA-1 1,740 of 1,959.3; MA-2 610 of 682.6; MA-3 700 of 719.5; MA-5 760 of 760.0; MA-6 840 of 930.0; MA-7 1,260 of 1,412.3 |
+| superseded, never started | `sc_ind_4x4k4` and the sc 16 x 16 and 64 x 64 checks; the pm2 16 x 16 and 64 x 64 checks of docs/272: not scheduled |
+| **requested adjustment (not executed without approval)** | **the K-accounting group on E2 (`k` at 4 x 4, 16 x 16, 64 x 64): MA-3 has no room after the relation (19.5 s left). Requested: MA-3 + 320 s from SA-1.** The E1 -> E2 change is in the K group's cone (configuration-action refusal); until approved, M-4's K-accounting evidence stays on E1 and is assessed as not applicable to E2 |
+| **not planned in Stage 4.1** | the cell-level term-count link of M-5 (B-4: terms at a cell <= KA): its inductive strengthening is the per-row delay relation that took Stage 3 a 125-check decomposition; I do not preregister a formulation I expect to be false. A launched-K ghost was considered and is not a substitute. **M-5 stays NOT MET by proof.** The M-11 relation (two-run with one partition's activity removed and stuttering-aligned comparison) is not planned either: **M-11 stays NOT MET by its required type** |
+| M-11 partial | none beyond the Stage 4 structural closure and the E2 two-product simulations |
+

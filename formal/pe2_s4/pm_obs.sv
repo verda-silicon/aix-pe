@@ -12,6 +12,7 @@ module pm_obs #(parameter NO = 1, parameter NS = 1, parameter NA = 1, parameter 
   reg init = 1'b1; always @(posedge clk) init <= 1'b0;
   always @(posedge clk) begin
     if (init) a_init_data: assume (ad == bd);                     // the two engines start from the same arbitrary data (cycle 0 only)
+    e_data: assert (ad == bd);                                     // Stage 4.1 (docs/276 section 5): in EVERY cycle, reset included: these registers have no reset; asserted only outside reset, the step's hypothesis omitted them
     if (rst_n) begin
       e_out:    assert (ao == bo);
       e_scalar: assert (as == bs);
@@ -20,7 +21,6 @@ module pm_obs #(parameter NO = 1, parameter NS = 1, parameter NA = 1, parameter 
       e_col:    assert (ac == bc);
       e_cell:   assert (al == bl);
       e_ref:    assert (ax == bx);
-      e_data:   assert (ad == bd);
       e_tied:   assert (z == {NZ{1'b0}});
 `ifdef S4_CANARY
       p_canary: assert (!d0);                                      // deliberately false: a job completes

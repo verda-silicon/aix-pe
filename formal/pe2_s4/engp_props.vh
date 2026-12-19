@@ -78,7 +78,9 @@
         `S4_L (!cln[s4p] || (ps == PS_ERROR && pslv[s4p] && sq[sP]));                                                    // p_cleanup
         `S4_L (!(sv[sA] && snf[sA] && !sq[sA]) || (pslv[s4p] && psl[s4p] == 1'b0 && ps != PS_IDLE && ps != PS_FINAL));   // p_snf_a: a slot whose rows are not offerable is the product's
         `S4_L (!(sv[sB] && snf[sB] && !sq[sB]) || (pslv[s4p] && psl[s4p] == 1'b1 && ps != PS_IDLE && ps != PS_FINAL));   // p_snf_b
-        `S4_L (!hv[s4p] || !hn[s4p] || hu[s4p]);                                                                         // p_head: a continuing block uses references
+        `S4_L (!hv[s4p] || !hn[s4p] || hu[s4p]);
+        `S4_L (!rpr[s4p] || (st == CF_EMPTY && ps == PS_IDLE && !pslv[s4p] && !pv[s4p] && sv[sP] && sq[sP] && su[sP] && snf[sP]));      // Stage 4.1 AM-31: protection only while the aborted product's squashed slot remains
+        `S4_L (!rpr[s4p] || !(cf_ok && cf_part == s4p));                                                                 // Stage 4.1 AM-31: no configuration action accepted while it is set                                                                         // p_head: a continuing block uses references
         if (s4_live) begin
           `S4_L (!($past(st) >= CF_COMMITTED && st >= CF_COMMITTED) || (cm[s4p] == $past(cm[s4p]) && cn[s4p] == $past(cn[s4p])));      // l_shape_stable
           `S4_L (st == $past(st) || $past(cause));                                                                       // l_cause
@@ -139,38 +141,119 @@
       end
 `endif
 `ifdef S4_SC
+      // Stage 4.1 (docs/275 T7): the timed-out combined model is split into four models: SCA lifetime, SCB derivation, SCC association (ghost), SCD retained snapshot
       reg [7:0] g_vr, g_vc;                                       // ghost: the references of the symbolic row and column when the configuration became protected
       always @(posedge clk) if (acc[s4p] && uref[s4p] && st == CF_COMMITTED) begin g_vr <= vr; g_vc <= vc; end
       wire [7:0] sna = sea[sA*R + s4_ir], snb = sea[sB*R + s4_ir], snca = seb[sA*C + s4_ic], sncb = seb[sB*C + s4_ic];      // snapshots read through wires: $past is of a wire, never of an indexed read
       always @(posedge clk) if (rst_n) begin
         if (s4_live) begin
           // LT-1: no reference value and no mark changes while the configuration is IN USE or a product error is held
+`ifdef S4_SCA
+          cover (s4_live && $past(st) == CF_INUSE && st == CF_INUSE && $past(cf_op) != 2'd0 && $past(cf_part) == s4p);  // [c_sca]: a configuration action presented while the configuration is protected
+`endif
+`ifdef S4_SCA
           assert (!($past(st) == CF_INUSE || $past(held)) || !rin || (vr == $past(vr)));  // [sc_hold_r]
+`endif
+`ifdef S4_SCA
           assert (!($past(st) == CF_INUSE || $past(held)) || (vc == $past(vc)));  // [sc_hold_c]
+`endif
+`ifdef S4_SCA
           assert (!($past(st) == CF_INUSE && st == CF_INUSE) || (mr == $past(mr) && mc == $past(mc)));  // [sc_hold_m]
+`endif
           // a reference changes only by an accepted WRITE to that index
+`ifdef S4_SCA
           assert (vr == $past(vr) || $past(cf_ok && cf_op == 2'd1 && cf_part == s4p && !cf_axis && cf_idx == s4_ir));  // [sc_write_r]
+`endif
+`ifdef S4_SCA
           assert (vc == $past(vc) || $past(cf_ok && cf_op == 2'd1 && cf_part == s4p && cf_axis && cf_idx == s4_ic));  // [sc_write_c]
+`endif
           // retained snapshot of work WITHOUT references: a slot's snapshot changes only at a launch into that slot of work without references
+`ifdef S4_SCD
+        cover (launch_ok[s4p] && !pu[s4p] && !pcl[s4p]);  // [c_scd]: a launch of work without references (a snapshot is taken)
+`endif
+`ifdef S4_SCD
           assert (sna == $past(sna) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_a]
+`endif
+`ifdef S4_SCD
           assert (snb == $past(snb) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_b]
+`endif
+`ifdef S4_SCD
           assert (snca == $past(snca) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b0));  // [sc_snap_ca]
+`endif
+`ifdef S4_SCD
           assert (sncb == $past(sncb) || $past(launch_ok[s4p] && !pu[s4p] && !pcl[s4p] && wsl[s4p] == 1'b1));  // [sc_snap_cb]
+`endif
         end
+`ifdef S4_SCD
         assert (!(launch_ok[s4p] && !pcl[s4p]) || !sv[{s4p[0], wsl[s4p]}]);          // a slot is allocated only when free: its snapshot is not replaced while it is valid  // [sc_slot_free]
+`endif
         // ghost equality: for as long as the configuration is protected the references are those of the acceptance (IND)
+`ifdef S4_SCC
         assert (st != CF_INUSE || ((!rin || vr == g_vr) && vc == g_vc));  // [sc_ghost]
+`endif
         // direct derivation (CMB): the scale of an offered row of reference-using work is formed from the stored references of the partition served, at that row and column
+`ifdef S4_SCB
         assert (!sv[sA] || (sm[sA] >= 1 && sm[sA] <= rows && sel[sA] < sm[sA]));  // [sc_rows_a]
+`endif
+`ifdef S4_SCB
         assert (!sv[sB] || (sm[sB] >= 1 && sm[sB] <= rows && sel[sB] < sm[sB]));  // [sc_rows_b]
+`endif
+`ifdef S4_SCB
         assert (sv[sD] ? (dr[s4p] < sm[sD]) : (dr[s4p] == 0));  // [sc_dr]
+`endif
+`ifdef S4_SCB
         assert (!(out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && rin && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, vr}) + $signed({3'b0, vc}) - 11'sd268 - 11'sd24);  // [sc_scale]
+`endif
         // consequence asserted directly: the scale of an offered reference-using row is that of the references at acceptance
+`ifdef S4_SCC
         assert (!(out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && rin && s4_ic < sn[sD]) || s4_ebx == $signed({3'b0, g_vr}) + $signed({3'b0, g_vc}) - 11'sd268 - 11'sd24);  // [sc_assoc]
+`endif
+`ifdef S4_SCC
         cover (out_valid[s4p] && su[sD] && dr[s4p] == s4_ir && ps == PS_FINAL);  // [c_sc_row]
+`endif
+`ifdef S4_SCB
         cover (out_valid[s4p] && su[sD] && ps == PS_IDLE);  // [c_sc_single]
+`endif
 `ifdef S4_CANARY
         assert (!(out_valid[s4p] && su[sD]) || s4_ebx == 11'sd0);       // deliberately false  // [p_canary]
+`endif
+      end
+`endif
+`ifdef S4_GH
+      // Stage 4.1 (docs/275 T5) verification-only ghosts; they read engine signals only
+      reg [1:0] g_rel = 2'd0;   // releases of the product slot since the product's FIRST was accepted (pslv falling)
+      reg       g_inv = 1'b0;   // the current (or last) product was invalidated (fault of one of its blocks, or abort while LIVE / FINAL / ERROR)
+      reg       g_bad = 1'b0;   // one of the product's blocks failed its launch check
+      reg       g_first = 1'b0; // a FIRST was accepted and its product has not ended
+      reg [0:0] g_sl = 1'b0; reg g_slv = 1'b0;      // the slot index of the product, captured at its FIRST's launch
+      always @(posedge clk) if (!rst_n) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b0; g_slv <= 1'b0; end else begin
+        if (acc[s4p] && posn == P_FIRST) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b1; g_slv <= 1'b0; end
+        else begin
+          if (s4_live && $past(pslv[s4p]) && !pslv[s4p] && g_rel != 2'd3) g_rel <= g_rel + 2'd1;
+          if ((launch_bad[s4p] && pp != P_SINGLE) || (abort[s4p] && ps != PS_IDLE)) g_inv <= 1'b1;
+          if (launch_bad[s4p] && pp != P_SINGLE) g_bad <= 1'b1;
+        end
+        if (launch_ok[s4p] && !pcl[s4p] && pp == P_FIRST) begin g_sl <= wsl[s4p]; g_slv <= 1'b1; end
+        if (g_slv && row_fire[s4p] && dsl[s4p] == g_sl && dr[s4p] + 1'b1 == sm[{s4p[0], g_sl}]) g_slv <= 1'b0;
+        if (ps == PS_IDLE && s4_live && $past(ps) != PS_IDLE) g_first <= 1'b0;
+      end
+      wire g_slot_out = g_slv && out_valid[s4p] && dsl[s4p] == g_sl;                       // a row of the product's slot is offered
+      always @(posedge clk) if (rst_n) begin
+        assert (g_rel <= 2'd1);  // [gh_release_once]: the product's slot is released at most once per product
+        assert (!(g_inv && g_slot_out));  // [gh_no_row_invalid]: no row of an invalidated product is ever offered
+        assert (!(g_inv && g_slv && sv[{s4p[0], g_sl}]) || sq[{s4p[0], g_sl}] || (ps == PS_ERROR && !cln[s4p]));  // [gh_squash]: an invalidated product's slot is squashed (or the error awaits its cleanup request)
+        assert (!(done[s4p] && s4_live && $past(g_slv && row_fire[s4p] && dsl[s4p] == g_sl && dr[s4p] + 1'b1 == sm[{s4p[0], g_sl}])) || ($past(g_first) && !$past(g_bad) && !$past(g_inv)));  // [gh_history]: a completion of the product only if its FIRST was accepted, no block faulted and it was not invalidated
+        if (s4_live) begin
+          assert (!$past(ack_ok[s4p] && !pslv[s4p]) || ps == PS_IDLE);  // [gh_ack_noslot]: an accepted acknowledgment with no slot ends the error at once
+          assert (!$past(ack_ok[s4p] && pslv[s4p] && !pret[s4p] && !cln[s4p]) || (cln[s4p] && ps == PS_ERROR));  // [gh_ack_kept]: an accepted acknowledgment is not lost: the cleanup request is recorded
+          assert (!$past(cln[s4p]) || cln[s4p] || ps == PS_IDLE || $past(abort[s4p]));  // [gh_cln_kept]: a cleanup request ends only with IDLE
+          assert (!cln[s4p] || (pslv[s4p] && sv[sP] && sq[sP]));  // [gh_cln_drains]: during a cleanup the product's slot is valid and squashed: it drains without output acceptance (safety form of progress; the drain also needs the partition not stalled: environment)
+        end
+        cover (ack_ok[s4p] && abort[s4p]);  // [c_gh_ack_abort]: acknowledgment and abort in the same cycle
+        cover (pret[s4p] && (ack[s4p] || abort[s4p]) && ps == PS_ERROR);  // [c_gh_ret_simul]: the faulted product's slot retires in the cycle of an acknowledgment or abort
+        cover (rret[s4p] && cf_op != 2'd0 && cf_part == s4p);  // [c_gh_rpr_end]: the protection ends in a cycle with a configuration action presented
+`ifdef S4_CANARY
+        assert (g_rel == 2'd0);  // [p_canary]
 `endif
       end
 `endif
