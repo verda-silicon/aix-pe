@@ -1,0 +1,3249 @@
+{
+ "ceiling": 236,
+ "planned": {
+  "mandatory": 206,
+  "supporting": 6,
+  "contingency": 24
+ },
+ "allocations": {
+  "SIM-M": {
+   "total": 230,
+   "per_job": 1
+  },
+  "SIM-S": {
+   "total": 6,
+   "per_job": 1
+  }
+ },
+ "sim": [
+  {
+   "name": "ph1_two_tiles",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s1",
+    "two_tiles"
+   ]
+  },
+  {
+   "name": "ph1_long_sequence",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "long_sequence",
+   "reference": [
+    "pe2_s1",
+    "long_sequence"
+   ]
+  },
+  {
+   "name": "ph1_resident_operands",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "resident_operands",
+   "reference": [
+    "pe2_s1",
+    "resident_operands"
+   ]
+  },
+  {
+   "name": "ph1_special_values",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "special_values",
+   "reference": [
+    "pe2_s1",
+    "special_values"
+   ]
+  },
+  {
+   "name": "ph1_split_shared_mix",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_shared_mix",
+   "reference": [
+    "pe2_s1",
+    "split_shared_mix"
+   ]
+  },
+  {
+   "name": "ph1_split_p1_only",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_p1_only",
+   "reference": [
+    "pe2_s1",
+    "split_p1_only"
+   ]
+  },
+  {
+   "name": "ph1_mode_transitions",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "mode_transitions",
+   "reference": [
+    "pe2_s1",
+    "mode_transitions"
+   ]
+  },
+  {
+   "name": "ph1_backpressure_split_1",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "backpressure_split_1",
+   "reference": [
+    "pe2_s1",
+    "backpressure_split_1"
+   ]
+  },
+  {
+   "name": "ph1_random_stalls",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "random_stalls",
+   "reference": [
+    "pe2_s1",
+    "random_stalls"
+   ]
+  },
+  {
+   "name": "ph1_stalls_resident",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "stalls_resident",
+   "reference": [
+    "pe2_s1",
+    "stalls_resident"
+   ]
+  },
+  {
+   "name": "ph1_input_stalls",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "input_stalls",
+   "reference": [
+    "pe2_s1",
+    "input_stalls"
+   ]
+  },
+  {
+   "name": "ph1_fifo_1",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "fifo_1",
+   "reference": [
+    "pe2_s1",
+    "fifo_1"
+   ]
+  },
+  {
+   "name": "ph1_reset_mid_run",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "reset_mid_run",
+   "reference": [
+    "pe2_s1",
+    "reset_mid_run"
+   ]
+  },
+  {
+   "name": "ph1_reset_split",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "reset_split",
+   "reference": [
+    "pe2_s1",
+    "reset_split"
+   ]
+  },
+  {
+   "name": "ph1_s16_wide_exponents",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "s16_wide_exponents",
+   "reference": [
+    "pe2_s1",
+    "s16_wide_exponents"
+   ]
+  },
+  {
+   "name": "ph1_s64_special_irregular",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "s64_special_irregular",
+   "reference": [
+    "pe2_s1",
+    "s64_special_irregular"
+   ]
+  },
+  {
+   "name": "ph2_two_tiles",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s2",
+    "a_two_tiles"
+   ]
+  },
+  {
+   "name": "ph2_long_sequence",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "long_sequence",
+   "reference": [
+    "pe2_s2",
+    "a_long_sequence"
+   ]
+  },
+  {
+   "name": "ph2_resident_operands",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "resident_operands",
+   "reference": [
+    "pe2_s2",
+    "a_resident_operands"
+   ]
+  },
+  {
+   "name": "ph2_special_values",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "special_values",
+   "reference": [
+    "pe2_s2",
+    "a_special_values"
+   ]
+  },
+  {
+   "name": "ph2_split_shared_mix",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_shared_mix",
+   "reference": [
+    "pe2_s2",
+    "a_split_shared_mix"
+   ]
+  },
+  {
+   "name": "ph2_split_p1_only",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_p1_only",
+   "reference": [
+    "pe2_s2",
+    "a_split_p1_only"
+   ]
+  },
+  {
+   "name": "ph2_mode_transitions",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "mode_transitions",
+   "reference": [
+    "pe2_s2",
+    "a_mode_transitions"
+   ]
+  },
+  {
+   "name": "ph2_backpressure_split_1",
+   "group": "P-H",
+   "config": "H",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "backpressure_split_1",
+   "reference": [
+    "pe2_s2",
+    "a_backpressure_split_1"
+   ]
+  },
+  {
+   "name": "pc1_two_tiles",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s3",
+    "c1o_two_tiles"
+   ]
+  },
+  {
+   "name": "pc1_resident_operands",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "resident_operands",
+   "reference": [
+    "pe2_s3",
+    "c1o_resident_operands"
+   ]
+  },
+  {
+   "name": "pc1_split_independent",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_independent",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_independent"
+   ]
+  },
+  {
+   "name": "pc1_split_shared_weights",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_shared_weights",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_shared_weights"
+   ]
+  },
+  {
+   "name": "pc1_split_shared_mix",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_shared_mix",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_shared_mix"
+   ]
+  },
+  {
+   "name": "pc1_split_p1_only",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "split_p1_only",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_p1_only"
+   ]
+  },
+  {
+   "name": "pc1_mode_transitions",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "mode_transitions",
+   "reference": [
+    "pe2_s3",
+    "c1o_mode_transitions"
+   ]
+  },
+  {
+   "name": "pc1_backpressure_split_1",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "backpressure_split_1",
+   "reference": [
+    "pe2_s3",
+    "c1o_backpressure_split_1"
+   ]
+  },
+  {
+   "name": "pc1_random_stalls",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "random_stalls",
+   "reference": [
+    "pe2_s3",
+    "c1o_random_stalls"
+   ]
+  },
+  {
+   "name": "pc1_input_stalls",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "input_stalls",
+   "reference": [
+    "pe2_s3",
+    "c1o_input_stalls"
+   ]
+  },
+  {
+   "name": "pc1_reset_split",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "reset_split",
+   "reference": [
+    "pe2_s3",
+    "c1o_reset_split"
+   ]
+  },
+  {
+   "name": "pc1_reset_mid_run",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "reset_mid_run",
+   "reference": [
+    "pe2_s3",
+    "c1o_reset_mid_run"
+   ]
+  },
+  {
+   "name": "pc1_s64_stream_full",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "s64_stream_full",
+   "reference": [
+    "pe2_s3",
+    "c1o_s64_stream_full"
+   ]
+  },
+  {
+   "name": "pc1_s64_split_shared",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 48,
+   "workload": "s64_split_shared",
+   "reference": [
+    "pe2_s3",
+    "c1o_s64_split_shared"
+   ]
+  },
+  {
+   "name": "pc2_two_tiles",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s3",
+    "c1o_two_tiles"
+   ]
+  },
+  {
+   "name": "pc2_resident_operands",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "resident_operands",
+   "reference": [
+    "pe2_s3",
+    "c1o_resident_operands"
+   ]
+  },
+  {
+   "name": "pc2_split_independent",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_independent",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_independent"
+   ]
+  },
+  {
+   "name": "pc2_split_shared_weights",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_shared_weights",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_shared_weights"
+   ]
+  },
+  {
+   "name": "pc2_split_shared_mix",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_shared_mix",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_shared_mix"
+   ]
+  },
+  {
+   "name": "pc2_split_p1_only",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "split_p1_only",
+   "reference": [
+    "pe2_s3",
+    "c1o_split_p1_only"
+   ]
+  },
+  {
+   "name": "pc2_mode_transitions",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "mode_transitions",
+   "reference": [
+    "pe2_s3",
+    "c1o_mode_transitions"
+   ]
+  },
+  {
+   "name": "pc2_backpressure_split_1",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "backpressure_split_1",
+   "reference": [
+    "pe2_s3",
+    "c1o_backpressure_split_1"
+   ]
+  },
+  {
+   "name": "pc2_random_stalls",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "random_stalls",
+   "reference": [
+    "pe2_s3",
+    "c1o_random_stalls"
+   ]
+  },
+  {
+   "name": "pc2_input_stalls",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "input_stalls",
+   "reference": [
+    "pe2_s3",
+    "c1o_input_stalls"
+   ]
+  },
+  {
+   "name": "pc2_reset_split",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "reset_split",
+   "reference": [
+    "pe2_s3",
+    "c1o_reset_split"
+   ]
+  },
+  {
+   "name": "pc2_reset_mid_run",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "reset_mid_run",
+   "reference": [
+    "pe2_s3",
+    "c1o_reset_mid_run"
+   ]
+  },
+  {
+   "name": "pc2_s64_stream_full",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "s64_stream_full",
+   "reference": [
+    "pe2_s3",
+    "c1o_s64_stream_full"
+   ]
+  },
+  {
+   "name": "pc2_s64_split_shared",
+   "group": "P-H",
+   "config": "C",
+   "serves": "M-1",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "tied",
+   "W": 56,
+   "workload": "s64_split_shared",
+   "reference": [
+    "pe2_s3",
+    "c1o_s64_split_shared"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t1",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t1",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t1"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t2",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t2",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t2"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t8",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t8",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t8"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t23",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t23",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t23"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t24",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t24",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t24"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t25",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t25",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t25"
+   ]
+  },
+  {
+   "name": "pr_sc_8_t40",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t40",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t40"
+   ]
+  },
+  {
+   "name": "pr_sc_8_tmix",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_tmix",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_tmix"
+   ]
+  },
+  {
+   "name": "pr_sc_8_tmax",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_tmax",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_tmax"
+   ]
+  },
+  {
+   "name": "pr_sc_8_split_tmix",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_split_tmix",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_split_tmix"
+   ]
+  },
+  {
+   "name": "pr_sc_16_tmix",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "16_tmix",
+   "reference": [
+    "pe2_s3",
+    "sc_c_16_tmix"
+   ]
+  },
+  {
+   "name": "pr_sc_64_tmix",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "64_tmix",
+   "reference": [
+    "pe2_s3",
+    "sc_c_64_tmix"
+   ]
+  },
+  {
+   "name": "pr_sd_ir1_row_first",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir1_row_first",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir1_row_first"
+   ]
+  },
+  {
+   "name": "pr_sd_ir3_missing",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir3_missing",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir3_missing"
+   ]
+  },
+  {
+   "name": "pr_sd_ir5_duplicate",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir5_duplicate",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir5_duplicate"
+   ]
+  },
+  {
+   "name": "pr_sd_ir8_in_use",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir8_in_use",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir8_in_use"
+   ]
+  },
+  {
+   "name": "pr_sd_ir9_reconfiguration",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir9_reconfiguration",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir9_reconfiguration"
+   ]
+  },
+  {
+   "name": "pr_sd_ir10_mode_change",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir10_mode_change",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir10_mode_change"
+   ]
+  },
+  {
+   "name": "pr_sd_ir11_reset_in_use",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir11_reset_in_use",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir11_reset_in_use"
+   ]
+  },
+  {
+   "name": "pr_sd_ir13_abort_in_use",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir13_abort_in_use",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir13_abort_in_use"
+   ]
+  },
+  {
+   "name": "pr_sd_ir13_abort_other_partition",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir13_abort_other_partition",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir13_abort_other_partition"
+   ]
+  },
+  {
+   "name": "pr_sd_ir14_start_without_references_while_configured",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "case": "ir14_start_without_references_while_configured",
+   "reference": [
+    "pe2_s3",
+    "sd_c_ir14_start_without_references_while_configured"
+   ]
+  },
+  {
+   "name": "pr_bh_two_tiles",
+   "group": "P-R",
+   "config": "H",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s3",
+    "bh_two_tiles"
+   ]
+  },
+  {
+   "name": "pr_bh_special_values",
+   "group": "P-R",
+   "config": "H",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "special_values",
+   "reference": [
+    "pe2_s3",
+    "bh_special_values"
+   ]
+  },
+  {
+   "name": "pr_bh_split_shared_mix",
+   "group": "P-R",
+   "config": "H",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "split_shared_mix",
+   "reference": [
+    "pe2_s3",
+    "bh_split_shared_mix"
+   ]
+  },
+  {
+   "name": "pr_bh_mode_transitions",
+   "group": "P-R",
+   "config": "H",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "mode_transitions",
+   "reference": [
+    "pe2_s3",
+    "bh_mode_transitions"
+   ]
+  },
+  {
+   "name": "pr_bc_two_tiles",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "two_tiles",
+   "reference": [
+    "pe2_s3",
+    "bc_two_tiles"
+   ]
+  },
+  {
+   "name": "pr_bc_split_independent",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "split_independent",
+   "reference": [
+    "pe2_s3",
+    "bc_split_independent"
+   ]
+  },
+  {
+   "name": "pr_bc_random_stalls",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "random_stalls",
+   "reference": [
+    "pe2_s3",
+    "bc_random_stalls"
+   ]
+  },
+  {
+   "name": "pr_bc_s64_split_shared",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "legacy",
+   "kind": "auto",
+   "W": 56,
+   "workload": "s64_split_shared",
+   "reference": [
+    "pe2_s3",
+    "bc_s64_split_shared"
+   ]
+  },
+  {
+   "name": "pl_4_c_full",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16
+   }
+  },
+  {
+   "name": "pl_4_c_full_bp",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_4_c_split_p1",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pl_4_c_split_p0",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "mode": "split",
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pl_4_c_maxshape",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 4,
+    "kmax_total": 16,
+    "maxshape": 1
+   }
+  },
+  {
+   "name": "pl_4_h_full",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16
+   }
+  },
+  {
+   "name": "pl_4_h_full_bp",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_4_h_split_p1",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pl_4_h_split_p0",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 12,
+    "kmax_total": 16,
+    "mode": "split",
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pl_4_h_maxshape",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 4,
+    "kmax_total": 16,
+    "maxshape": 1
+   }
+  },
+  {
+   "name": "pl_16_c_full",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400
+   }
+  },
+  {
+   "name": "pl_16_c_full_bp",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_16_c_split_p1",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pl_16_c_split_p0",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "mode": "split",
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pl_16_c_maxshape",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 2,
+    "kmax_total": 400,
+    "maxshape": 1
+   }
+  },
+  {
+   "name": "pl_16_h_full",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400
+   }
+  },
+  {
+   "name": "pl_16_h_full_bp",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_16_h_split_p1",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pl_16_h_split_p0",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 8,
+    "kmax_total": 400,
+    "mode": "split",
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pl_16_h_maxshape",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 2,
+    "kmax_total": 400,
+    "maxshape": 1
+   }
+  },
+  {
+   "name": "pl_64_c_full",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300
+   }
+  },
+  {
+   "name": "pl_64_c_full_bp",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_64_c_split_p1",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pl_64_c_split_p0",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300,
+    "mode": "split",
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pl_64_c_maxshape",
+   "group": "P-L",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "kmax_total": 300,
+    "maxshape": 1
+   }
+  },
+  {
+   "name": "pl_64_h_full",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300
+   }
+  },
+  {
+   "name": "pl_64_h_full_bp",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300,
+    "bp": 35
+   }
+  },
+  {
+   "name": "pl_64_h_split_p1",
+   "group": "P-L",
+   "config": "H",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 3,
+    "kmax_total": 300,
+    "mode": "split",
+    "part": 1
+   }
+  },
+  {
+   "name": "pk_refusals_4_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "refusals"
+   }
+  },
+  {
+   "name": "pk_refusals_8_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "refusals"
+   }
+  },
+  {
+   "name": "pk_refusals_8_h",
+   "group": "P-K",
+   "config": "H",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "refusals"
+   }
+  },
+  {
+   "name": "pk_refusals_16_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "refusals"
+   }
+  },
+  {
+   "name": "pk_ext32768_4_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-5",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "ext32768"
+   }
+  },
+  {
+   "name": "pk_ext32768_4k_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-5",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4k",
+   "args": {
+    "case": "ext32768"
+   }
+  },
+  {
+   "name": "pk_ext32768_4k_h",
+   "group": "P-K",
+   "config": "H",
+   "serves": "M-5",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4k",
+   "args": {
+    "case": "ext32768"
+   }
+  },
+  {
+   "name": "pk_ext129_4_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "ext129"
+   }
+  },
+  {
+   "name": "pk_ext130_4_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "ext130"
+   }
+  },
+  {
+   "name": "pk_ext129_4k_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4k",
+   "args": {
+    "case": "ext129"
+   }
+  },
+  {
+   "name": "pk_ext130_4k_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4k",
+   "args": {
+    "case": "ext130"
+   }
+  },
+  {
+   "name": "pk_ext_mixed_16_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-5",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "ext_mixed",
+    "K": 4096
+   }
+  },
+  {
+   "name": "pk_unequal_8_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "unequal",
+    "n": 6,
+    "K": 120
+   }
+  },
+  {
+   "name": "pk_unequal_16_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "unequal",
+    "n": 4,
+    "K": 1000
+   }
+  },
+  {
+   "name": "pk_unequal_64_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "unequal",
+    "n": 2,
+    "K": 500
+   }
+  },
+  {
+   "name": "pk_ones_4_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "ones",
+    "K": 40
+   }
+  },
+  {
+   "name": "pk_ones_8_h",
+   "group": "P-K",
+   "config": "H",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "ones",
+    "K": 64
+   }
+  },
+  {
+   "name": "pk_kmax_blocks_16_c",
+   "group": "P-K",
+   "config": "C",
+   "serves": "M-4",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "kmax_blocks",
+    "nb": 8
+   }
+  },
+  {
+   "name": "px_fault_first_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_first"
+   }
+  },
+  {
+   "name": "px_fault_first_8_h_abort",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_first",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_first_4_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "fault_first"
+   }
+  },
+  {
+   "name": "px_fault_first_16_c_abort",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "fault_first",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_cont_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_cont"
+   }
+  },
+  {
+   "name": "px_fault_cont_8_h_abort",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_cont",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_cont_4_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "fault_cont"
+   }
+  },
+  {
+   "name": "px_fault_cont_16_c_abort",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "fault_cont",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_last_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_last"
+   }
+  },
+  {
+   "name": "px_fault_last_8_h_abort",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_last",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_last_4_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "case": "fault_last"
+   }
+  },
+  {
+   "name": "px_fault_last_16_c_abort",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "fault_last",
+    "how": "abort",
+    "axis": 1
+   }
+  },
+  {
+   "name": "px_fault_cont_8_c_split_p1",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_cont",
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "px_fault_last_8_c_split_p0_abort",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_last",
+    "split": 1,
+    "part": 0,
+    "how": "abort"
+   }
+  },
+  {
+   "name": "px_fault_single_ref_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_single_ref"
+   }
+  },
+  {
+   "name": "px_fault_single_ref_8_h",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault_single_ref"
+   }
+  },
+  {
+   "name": "px_fault_single_ref_16_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "fault_single_ref"
+   }
+  },
+  {
+   "name": "px_abort_live_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_live"
+   }
+  },
+  {
+   "name": "px_abort_live_8_h",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_live"
+   }
+  },
+  {
+   "name": "px_abort_live_16_c_split_p1",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "abort_live",
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "px_abort_final_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_final"
+   }
+  },
+  {
+   "name": "px_abort_final_16_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "abort_final"
+   }
+  },
+  {
+   "name": "px_abort_final_8_c_split_p1",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_final",
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "px_abort_staged_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_staged"
+   }
+  },
+  {
+   "name": "px_abort_then_start_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort_then_start"
+   }
+  },
+  {
+   "name": "px_abort_then_start_16_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "abort_then_start"
+   }
+  },
+  {
+   "name": "px_earlier_completion_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "earlier_completion"
+   }
+  },
+  {
+   "name": "px_earlier_completion_8_h",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "earlier_completion"
+   }
+  },
+  {
+   "name": "px_ack_states_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "ack_states"
+   }
+  },
+  {
+   "name": "px_refusal_no_effect_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-7",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "refusal_no_effect_live"
+   }
+  },
+  {
+   "name": "px_refusal_no_effect_16_h",
+   "group": "P-X",
+   "config": "H",
+   "serves": "M-7",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "refusal_no_effect_live"
+   }
+  },
+  {
+   "name": "px_mode_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "mode"
+   }
+  },
+  {
+   "name": "px_mode_16_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-3",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "mode"
+   }
+  },
+  {
+   "name": "px_cross_p0_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "cross",
+    "split": 1,
+    "part": 0
+   }
+  },
+  {
+   "name": "px_cross_p1_abort_8_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "cross",
+    "split": 1,
+    "part": 1,
+    "how": "abort"
+   }
+  },
+  {
+   "name": "px_cross_p0_last_16_c",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "cross",
+    "split": 1,
+    "part": 0,
+    "at": 2
+   }
+  },
+  {
+   "name": "pn_00_4_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 10,
+    "K": 40,
+    "kinds": [
+     "mid",
+     "special",
+     "wide"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "pn_01_4_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 10,
+    "K": 40,
+    "kinds": [
+     "special",
+     "wide",
+     "low"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "bp": 40
+   }
+  },
+  {
+   "name": "pn_02_4_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 8,
+    "K": 40,
+    "kinds": [
+     "wide",
+     "low",
+     "high"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ],
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "pn_03_4_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 8,
+    "K": 129,
+    "kinds": [
+     "low",
+     "high",
+     "near"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ],
+    "fixK": 1
+   }
+  },
+  {
+   "name": "pn_04_4_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 10,
+    "K": 40,
+    "kinds": [
+     "high",
+     "near",
+     "mid"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "pn_05_4_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "4",
+   "args": {
+    "n": 8,
+    "K": 40,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "split": 1,
+    "part": 0,
+    "bp": 25
+   }
+  },
+  {
+   "name": "pn_06_8_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "n": 8,
+    "K": 160,
+    "kinds": [
+     "mid",
+     "special",
+     "wide"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ]
+   }
+  },
+  {
+   "name": "pn_07_8_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "n": 8,
+    "K": 160,
+    "kinds": [
+     "special",
+     "wide",
+     "low"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ],
+    "bp": 30
+   }
+  },
+  {
+   "name": "pn_08_8_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "n": 8,
+    "K": 160,
+    "kinds": [
+     "wide",
+     "low",
+     "high"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ],
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "pn_09_8_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "n": 6,
+    "K": 300,
+    "kinds": [
+     "low",
+     "high",
+     "near"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "nb": null
+   }
+  },
+  {
+   "name": "pn_10_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 2000,
+    "kinds": [
+     "high",
+     "near",
+     "mid"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ]
+   }
+  },
+  {
+   "name": "pn_11_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 1000,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ],
+    "bp": 30
+   }
+  },
+  {
+   "name": "pn_12_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 800,
+    "kinds": [
+     "mid",
+     "special",
+     "wide"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ],
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "pn_13_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 800,
+    "kinds": [
+     "special",
+     "wide",
+     "low"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "split": 1,
+    "part": 0,
+    "bp": 20
+   }
+  },
+  {
+   "name": "pn_14_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 6,
+    "K": 129,
+    "kinds": [
+     "wide",
+     "low",
+     "high"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ],
+    "fixK": 1
+   }
+  },
+  {
+   "name": "pn_15_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 6,
+    "K": 500,
+    "kinds": [
+     "low",
+     "high",
+     "near"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ]
+   }
+  },
+  {
+   "name": "pn_16_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 4,
+    "K": 1500,
+    "kinds": [
+     "high",
+     "near",
+     "mid"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "pn_17_16_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 6,
+    "K": 256,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "fixK": 1
+   }
+  },
+  {
+   "name": "pn_18_16_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 1000,
+    "kinds": [
+     "mid",
+     "special",
+     "wide"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ]
+   }
+  },
+  {
+   "name": "pn_19_16_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 800,
+    "kinds": [
+     "special",
+     "wide",
+     "low"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ],
+    "bp": 30
+   }
+  },
+  {
+   "name": "pn_20_16_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 5,
+    "K": 600,
+    "kinds": [
+     "wide",
+     "low",
+     "high"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ],
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "pn_21_16_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "n": 6,
+    "K": 300,
+    "kinds": [
+     "low",
+     "high",
+     "near"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ]
+   }
+  },
+  {
+   "name": "pn_22_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 400,
+    "kinds": [
+     "high",
+     "near",
+     "mid"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ]
+   }
+  },
+  {
+   "name": "pn_23_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 300,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ],
+    "bp": 25
+   }
+  },
+  {
+   "name": "pn_24_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 300,
+    "kinds": [
+     "mid",
+     "special",
+     "wide"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ],
+    "split": 1,
+    "part": 1
+   }
+  },
+  {
+   "name": "pn_25_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 300,
+    "kinds": [
+     "special",
+     "wide",
+     "low"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "split": 1,
+    "part": 0
+   }
+  },
+  {
+   "name": "pn_26_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 129,
+    "kinds": [
+     "wide",
+     "low",
+     "high"
+    ],
+    "slacks": [
+     0,
+     2,
+     40
+    ],
+    "fixK": 1
+   }
+  },
+  {
+   "name": "pn_27_64_c",
+   "group": "P-N",
+   "config": "C",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 260,
+    "kinds": [
+     "low",
+     "high",
+     "near"
+    ],
+    "slacks": [
+     "mix",
+     "mix",
+     8
+    ]
+   }
+  },
+  {
+   "name": "pn_28_64_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 300,
+    "kinds": [
+     "high",
+     "near",
+     "mid"
+    ],
+    "slacks": [
+     "mix",
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "pn_29_64_h",
+   "group": "P-N",
+   "config": "H",
+   "serves": "M-10",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "n": 2,
+    "K": 200,
+    "kinds": [
+     "near",
+     "mid",
+     "special"
+    ],
+    "slacks": [
+     24,
+     25,
+     "mix"
+    ],
+    "split": 1,
+    "part": 1,
+    "bp": 20
+   }
+  },
+  {
+   "name": "ps_alternate_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "alternate"
+   }
+  },
+  {
+   "name": "ps_random_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "random"
+   }
+  },
+  {
+   "name": "ps_nested_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "nested"
+   }
+  },
+  {
+   "name": "ps_simultaneous_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "simultaneous"
+   }
+  },
+  {
+   "name": "ps_finalize_while_live_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "finalize_while_live"
+   }
+  },
+  {
+   "name": "ps_backpressure_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "backpressure"
+   }
+  },
+  {
+   "name": "ps_mode_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "mode"
+   }
+  },
+  {
+   "name": "ps_fault_p0_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "fault",
+    "part": 0
+   }
+  },
+  {
+   "name": "ps_abort_p1_8_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "abort",
+    "part": 1
+   }
+  },
+  {
+   "name": "ps_random_16_c_bp",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "random",
+    "bp": 30,
+    "n": 2
+   }
+  },
+  {
+   "name": "ps_random_64_c_bp",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "random",
+    "bp": 20,
+    "n": 1
+   }
+  },
+  {
+   "name": "ps_fault_p1_abort_64_c",
+   "group": "P-S",
+   "config": "C",
+   "serves": "M-11",
+   "allocation": "SIM-M",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "fault",
+    "part": 1,
+    "how": "abort",
+    "at": 1
+   }
+  },
+  {
+   "name": "pe_k_zero_8_h",
+   "group": "P-E",
+   "config": "H",
+   "serves": "VO-6",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "k_zero"
+   }
+  },
+  {
+   "name": "pe_k_above_kmax_8_h",
+   "group": "P-E",
+   "config": "H",
+   "serves": "VO-6",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "k_above_kmax"
+   }
+  },
+  {
+   "name": "pe_leave_4k_c",
+   "group": "P-E",
+   "config": "C",
+   "serves": "S-4",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "4k",
+   "args": {
+    "case": "leave",
+    "n": 2,
+    "K": 300
+   }
+  },
+  {
+   "name": "pe_leave_8_c",
+   "group": "P-E",
+   "config": "C",
+   "serves": "S-4",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "8",
+   "args": {
+    "case": "leave",
+    "n": 3,
+    "K": 200
+   }
+  },
+  {
+   "name": "pe_leave_16_c",
+   "group": "P-E",
+   "config": "C",
+   "serves": "S-4",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "16",
+   "args": {
+    "case": "leave",
+    "n": 2,
+    "K": 600
+   }
+  },
+  {
+   "name": "pe_leave_64_c",
+   "group": "P-E",
+   "config": "C",
+   "serves": "S-4",
+   "allocation": "SIM-S",
+   "bench": "directed4",
+   "size": "64",
+   "args": {
+    "case": "leave",
+    "n": 1,
+    "K": 400
+   }
+  }
+ ]
+}
