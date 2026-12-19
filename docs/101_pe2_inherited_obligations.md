@@ -502,3 +502,25 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | budgets | the figures of docs/253 not released; the revised proposal of docs/260 not released; nothing may be executed | docs/254 section 14 |
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 24 | unchanged; deadlines unchanged | - |
+
+## 26. Update at the Stage 4 design decisions and final joint contract freeze preparation (owner's decision docs/262). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 4 contract | **S4C r2 PROPOSED FOR THE FINAL JOINT FREEZE** (docs/255 with amendments AM-1 to AM-19). Direction accepted by the owner within the decisions of docs/262. Reconciled clause by clause against the architecture-side Stage 4 contract (`aix-arch` docs/134 r1 at `f59d8d75`, read only) | docs/263, docs/264 |
+| **Stage 4 implementation** | **NOT YET AUTHORIZED; NOT STARTED.** No Stage 4 RTL, harness, tool, build, simulation, formal check, synthesis or installed tool exists | docs/262 section 1 |
+| **release blockers** | **RB-1** the reference source of the converter-input tuple (no agreed comparator for the bounded multi-K verification). **RB-2** mode change while a configuration is not EMPTY (the two texts differ). **RB-3** two simultaneously live products in SPLIT (permitted by the PE text, outside the architecture text, unverified) | docs/265 section 5.1 |
+| freeze conditions | PA-1 to PA-4: architecture-side amendments still to be made so that both texts agree with the owner's decisions (local block-length check; standalone single job without held state; evidence by proof type; editorial) | docs/264 section 5 |
+| W 56 / S 24 / KPRODUCT_MAX = 32,768 | **APPROVED for isolated Stage 4** (owner); hard ceiling; no programmable limit; not a production parameter selection | docs/262 sections 2, 3 |
+| **product-level overflow** | OPEN. The nine premises of the bound are mandatory implementation and verification obligations (proposed M-5); the derivation alone establishes nothing about an engine | docs/263 AM-14 |
+| **S4-SA** scale association | OPEN, MANDATORY (single job included). Direct derivation approved for reference-enabled execution, snapshot retained otherwise; three lifetime conditions to be established | docs/263 AM-10; docs/265 M-6 |
+| **S4-FL** failed launch and product invalidation | OPEN, MANDATORY (single job included). Standalone single job: accepted Stage 3 behaviour, no held state. Persistent product: held ERROR; configuration actions and every start not accepted; explicit cleanup, never by acknowledgment alone | docs/263 AM-6 to AM-9; docs/265 M-8, M-9 |
+| **IO-K** | OPEN. Local block-length checks are required for reference-enabled single jobs and every product block; the legacy path is unchanged; the integrated admission chain is not established | docs/263 AM-3 |
+| **AE-1 full-range W 56 converter correctness** | OPEN; mandatory downstream dependency; stays in the following stage. Declared total at most 129 is sufficient for the validated domain; nothing is claimed for 130 | docs/263 AM-12, AM-13 |
+| persistent multi-K correctness | OPEN; bounded differential verification mandatory in Stage 4 (M-10), blocked on RB-1 | docs/265 |
+| budgets | planning ceilings accepted, NOT released: 236 simulation runs; 11,290 solver-seconds (8,890 mandatory, 1,800 supporting, 600 diagnostic); 4 synthesis runs | docs/265 section 3 |
+| second solver | direction approved; proposal made (one solver, solver-level diversity only); nothing installed or run | docs/265 section 4 |
+| Reference–Operand Binding; IO-F1 to IO-F5; IO-G generation-safe reuse; aliasing paths AL-1 to AL-11; distributed admission and progress | OPEN (unchanged) | - |
+| T-1 target-technology feasibility; AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 25 | unchanged; deadlines unchanged | - |
