@@ -3244,6 +3244,21 @@
     "n": 1,
     "K": 400
    }
+  },
+  {
+   "name": "pr_sc_8_t1__r2",
+   "group": "P-R",
+   "config": "C",
+   "serves": "M-2",
+   "allocation": "SIM-M",
+   "bench": "directed3",
+   "profile": "8_t1",
+   "reference": [
+    "pe2_s3",
+    "sc_c_8_t1"
+   ],
+   "rerun_of": "pr_sc_8_t1",
+   "rerun_reason": "attempt 1 of the campaign: INFRA_FAILURE. The simulator build could not write its output directory (the process was started inside a sandbox that forbids it); nothing was simulated. Rerun started outside the sandbox"
   }
  ]
 }

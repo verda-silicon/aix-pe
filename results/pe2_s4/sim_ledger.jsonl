@@ -1,0 +1,4 @@
+{"event": "preflight", "findings": [], "jobs": ["pr_sc_8_t1"], "n": 0, "outcome": "OK", "time": "2026-12-18T17:25:31"}
+{"allocation": "SIM-M", "essential": true, "event": "attempt", "expect": "PASS", "info": {"bench": "directed3", "config": "C", "group": "P-R", "serves": "M-2"}, "kind": "sim", "limit": 1, "n": 1, "name": "pr_sc_8_t1", "time": "2026-12-18T17:25:31"}
+{"allocation": "SIM-M", "class": "INFRA_FAILURE", "cost": 0, "data": {"error": "Infra: BUILD: %Error: Can't write file: /Users/kevinli/Documents/workspace/verda-silicon/aix-pe/build/pe2_s4/obj/obj_dir_c_8x8x16/Vtb_s4__Syms__Slow.cpp\n        ... See the manual at https://verilator.org/verilator_doc.html?v=5.054 for more assistance.\n"}, "event": "result", "n": 2, "name": "pr_sc_8_t1", "status": "ERROR", "time": "2026-12-18T17:25:32", "wall": 0.5}
+{"at": "pr_sc_8_t1", "class": "INFRA_FAILURE", "event": "batch_stopped", "n": 3, "time": "2026-12-18T17:25:32"}

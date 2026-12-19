@@ -16,6 +16,8 @@ SC = ["8_t1", "8_t2", "8_t8", "8_t23", "8_t24", "8_t25", "8_t40", "8_tmix", "8_t
 SD = ["ir1_row_first", "ir3_missing", "ir5_duplicate", "ir8_in_use", "ir9_reconfiguration", "ir10_mode_change", "ir11_reset_in_use", "ir13_abort_in_use", "ir13_abort_other_partition", "ir14_start_without_references_while_configured"]
 BH = ["two_tiles", "special_values", "split_shared_mix", "mode_transitions"]; BC = ["two_tiles", "split_independent", "random_stalls", "s64_split_shared"]
 ALLK = ["mid", "special", "wide", "low", "high", "near"]
+# Contingency reruns (amendments of the plan, each committed BEFORE its rerun is started): (planned name, rerun number, reason)
+RERUNS = [("pr_sc_8_t1", 2, "attempt 1 of the campaign: INFRA_FAILURE. The simulator build could not write its output directory (the process was started inside a sandbox that forbids it); nothing was simulated. Rerun started outside the sandbox")]
 
 
 def sim():
@@ -81,6 +83,10 @@ def sim():
     from collections import Counter
     c = Counter(p["group"] for p in P); assert c == Counter({"P-H": 52, "P-R": 30, "P-L": 28, "P-K": 18, "P-X": 36, "P-N": 30, "P-S": 12, "P-E": 6}), c
     assert len({p["name"] for p in P}) == len(P) == PLANNED["mandatory"] + PLANNED["supporting"] and sum(PLANNED.values()) == CEILING
+    by = {p["name"]: p for p in P}
+    for name, n, why in RERUNS:                                     # contingency reruns: a NEW name, the same run; each is one of the 24
+        q = dict(by[name]); q["name"] = f"{name}__r{n}"; q["rerun_of"] = name; q["rerun_reason"] = why; P.append(q)
+    assert len(RERUNS) <= PLANNED["contingency"] and all(by[n]["group"] != "P-E" for n, _, _ in RERUNS) and len({p["name"] for p in P}) == len(P)
     return P
 
 
