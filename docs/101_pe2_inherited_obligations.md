@@ -543,3 +543,16 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
 | every other row of sections 1 to 26 | unchanged; deadlines unchanged | - |
 
+## 28. Update at the Stage 4 acceptance submission (docs/273). Nothing is waived or re-timed by this section
+
+| id | status | evidence or document |
+|---|---|---|
+| Stage 4 | **IMPLEMENTED AND VERIFIED IN PART; SUBMITTED FOR THE ACCEPTANCE REVIEW; NOT A FULL ACCEPTANCE.** ENG-P `pe2/stage4/rtl/mx_stream_p.v` at `d3c2d56` | docs/273 |
+| criteria | met: M-1, M-3 (listed properties), M-10, M-12; partly met: M-4, M-8, M-9; not met by required type: M-2, M-5, M-6, M-7, M-11 | docs/273 section 3 |
+| **S4-SA** (Stage 3 VL-1, scale association) | NOT ESTABLISHED by proof (timeouts at 4 x 4); simulation only | docs/273 |
+| **S4-FL** (Stage 3 VL-2, failed launch) | established for the listed properties at 4 x 4, 16 x 16, 64 x 64; release-once ghost not planned | docs/273 |
+| budgets | simulation 236 of 236 used; solver 897.3 of 11,290 s used; synthesis 0 of 4 | docs/273 section 2 |
+| IO-K; IO-F1 to IO-F5; AE-1; Reference–Operand Binding; N-10; T-1; AC-70, AC-73, AC-76; G-2; OB-2, OB-3, OB-8; C1 to C3 | OPEN (unchanged) | - |
+| AC-38 / AC-81 | NO RESULT — ACCOUNT BILLING REFUSAL; not triggered | - |
+| every other row of sections 1 to 27 | unchanged | - |
+
