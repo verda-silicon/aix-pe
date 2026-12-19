@@ -258,7 +258,9 @@ def gen_px(p, g):
     elif case == "abort_then_start":                                 # the discarded product still runs out while the next product is configured and started
         m, n = max(2, g.shape()[0]), max(2, g.shape()[1]); ks = [g.KMAX, g.KMAX, g.KMAX]; blocks, ra, rb = g.product_ops(m, n, ks); g.refs(0, ra, rb); g.tag += 1; tag = g.tag; g.none.add(tag)
         for i in range(2): assert g.block(0, i, blocks, ks, m, n, tag) == "OK"
-        g.o.abort(0); g.L.append("X 0"); g.o.gone(0); g.product(0, m, n, [g.KMAX, 1]); g.product(0, *g.shape(), g.cuts(g.KMAX + 2)); g.hit(case)
+        g.o.abort(0); g.L.append("X 0")
+        if a.get("wait"): g.L += ["Q 0 2", "Q 0 3"]                # DIAGNOSTIC variant (docs/271 amendment): the next product is configured only after the aborted work has gone
+        g.o.gone(0); g.product(0, m, n, [g.KMAX, 1]); g.product(0, *g.shape(), g.cuts(g.KMAX + 2)); g.hit(case)
     elif case == "earlier_completion":                               # an earlier job that reached its drain completes while a later product faults and while the error is held
         m, n = max(2, g.shape(pp)[0]), max(2, g.shape(pp)[1]); g.L.append("P 100"); g.single(pp, m, g.KMAX, n, wait=False); p0, t0, pr0, _ = g.pending; g.L.append("D 200")
         faulted(g, pp, a.get("at", 0), m=m, n=n); in_error(g, pp); g.L.append("P 0"); g.done(p0, t0, pr0, uref=False); g.L.append(f"H {X.ERROR} {ANY}" if pp == 0 else f"H {ANY} {X.ERROR}")

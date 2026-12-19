@@ -3288,6 +3288,21 @@
    },
    "rerun_of": "ps_backpressure_8_c",
    "rerun_reason": "the run FAILED on a bench state check (product state IDLE where FINAL was expected). Cause: a defect of the SCENARIO, not of the engine: the output hold was applied after both LAST blocks had been presented, and the small product had drained before it took effect. The scenario now applies the hold before the LAST blocks. The failed run stays recorded as it was classified"
+  },
+  {
+   "name": "px_abort_wait_then_start_8_c",
+   "size": "8",
+   "args": {
+    "case": "abort_then_start",
+    "wait": 1
+   },
+   "diagnostic_of": "px_abort_then_start_8_c",
+   "reason": "px_abort_then_start_8_c FAILED its preregistered monitor criterion (2 cycles with a term of reference-using work aligned below its operand) with every tuple correct. Hypothesis: the flagged terms are terms of the ABORTED product still running out of the array, aligned against the next product's newly written references; they are discarded. This variant configures the next product only after the aborted work has gone: if the monitor reads zero, the hypothesis is supported; otherwise it is refuted. The failed run stays FAILED",
+   "group": "P-X",
+   "config": "C",
+   "serves": "M-8",
+   "allocation": "SIM-M",
+   "bench": "directed4"
   }
  ]
 }

@@ -16,6 +16,9 @@ SC = ["8_t1", "8_t2", "8_t8", "8_t23", "8_t24", "8_t25", "8_t40", "8_tmix", "8_t
 SD = ["ir1_row_first", "ir3_missing", "ir5_duplicate", "ir8_in_use", "ir9_reconfiguration", "ir10_mode_change", "ir11_reset_in_use", "ir13_abort_in_use", "ir13_abort_other_partition", "ir14_start_without_references_while_configured"]
 BH = ["two_tiles", "special_values", "split_shared_mix", "mode_transitions"]; BC = ["two_tiles", "split_independent", "random_stalls", "s64_split_shared"]
 ALLK = ["mid", "special", "wide", "low", "high", "near"]
+# Diagnostic runs (contingency attempts, committed before they are started): they do not replace a failed run and never change its classification
+DIAG = [dict(name="px_abort_wait_then_start_8_c", size="8", args=dict(case="abort_then_start", wait=1), diagnostic_of="px_abort_then_start_8_c",
+             reason="px_abort_then_start_8_c FAILED its preregistered monitor criterion (2 cycles with a term of reference-using work aligned below its operand) with every tuple correct. Hypothesis: the flagged terms are terms of the ABORTED product still running out of the array, aligned against the next product's newly written references; they are discarded. This variant configures the next product only after the aborted work has gone: if the monitor reads zero, the hypothesis is supported; otherwise it is refuted. The failed run stays FAILED")]
 # Contingency reruns (amendments of the plan, each committed BEFORE its rerun is started): (planned name, rerun number, reason)
 RERUNS = [("pr_sc_8_t1", 2, "attempt 1 of the campaign: INFRA_FAILURE. The simulator build could not write its output directory (the process was started inside a sandbox that forbids it); nothing was simulated. Rerun started outside the sandbox"),
           ("pr_sc_8_t1", 3, "attempt 2 (pr_sc_8_t1__r2): INFRA_FAILURE again, the same message. THE REASON GIVEN FOR RERUN 2 WAS WRONG: it was not the sandbox. Cause, established by building outside any attempt: the runner did not create the parent of the simulator output directory. Corrected in tools/pe2_s4.py; every directed bench is now built in the PREFLIGHT, where a build failure starts nothing. Two attempts were consumed by this defect of verification infrastructure; nothing was simulated in either"),
@@ -82,13 +85,15 @@ def sim():
     # ---- P-E (6, supporting): observation only
     d("pe_k_zero_8_h", "P-E", "8", "H", "VO-6", case="k_zero"); d("pe_k_above_kmax_8_h", "P-E", "8", "H", "VO-6", case="k_above_kmax")
     d("pe_leave_4k_c", "P-E", "4k", "C", "S-4", case="leave", n=2, K=300); d("pe_leave_8_c", "P-E", "8", "C", "S-4", case="leave", n=3, K=200); d("pe_leave_16_c", "P-E", "16", "C", "S-4", case="leave", n=2, K=600); d("pe_leave_64_c", "P-E", "64", "C", "S-4", case="leave", n=1, K=400)
+    P0 = list(P); P = [p for p in P if "diagnostic_of" not in p]
     from collections import Counter
     c = Counter(p["group"] for p in P); assert c == Counter({"P-H": 52, "P-R": 30, "P-L": 28, "P-K": 18, "P-X": 36, "P-N": 30, "P-S": 12, "P-E": 6}), c
     assert len({p["name"] for p in P}) == len(P) == PLANNED["mandatory"] + PLANNED["supporting"] and sum(PLANNED.values()) == CEILING
     by = {p["name"]: p for p in P}
     for name, n, why in RERUNS:                                     # contingency reruns: a NEW name, the same run; each is one of the 24
         q = dict(by[name]); q["name"] = f"{name}__r{n}"; q["rerun_of"] = name; q["rerun_reason"] = why; P.append(q)
-    assert len(RERUNS) <= PLANNED["contingency"] and all(by[n]["group"] != "P-E" for n, _, _ in RERUNS) and len({p["name"] for p in P}) == len(P)
+    for q in DIAG: P.append(dict(q, group="P-X", config="C", serves="M-8", allocation="SIM-M", bench="directed4"))
+    assert len(RERUNS) + len(DIAG) <= PLANNED["contingency"] and all(by[n]["group"] != "P-E" for n, _, _ in RERUNS) and len({p["name"] for p in P}) == len(P)
     return P
 
 
