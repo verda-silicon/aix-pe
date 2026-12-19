@@ -760,7 +760,7 @@
    "allocation": "MA-3",
    "model": "rel1:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -773,7 +773,7 @@
    "allocation": "MA-3",
    "model": "rel1:16x16k128",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 60,
    "needs": [
     "e2_lc2_base_16x16k128",
@@ -786,7 +786,7 @@
    "allocation": "MA-3",
    "model": "rel1:64x64k128",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 250,
    "needs": [
     "e2_lc2_base_64x64k128",
@@ -799,7 +799,7 @@
    "allocation": "MA-3",
    "model": "rel1_canary:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -813,7 +813,7 @@
    "allocation": "MA-3",
    "model": "rel1_canary:64x64k128",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 60,
    "needs": [
     "e2_lc2_base_64x64k128",
@@ -1025,7 +1025,7 @@
    "allocation": "MA-8",
    "model": "m11u0:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -1040,7 +1040,7 @@
    "allocation": "MA-8",
    "model": "m11u0_canary:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -1056,7 +1056,7 @@
    "allocation": "MA-8",
    "model": "m11u1:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -1071,7 +1071,7 @@
    "allocation": "MA-8",
    "model": "m11u1_canary:4x4k4",
    "mode": "bmc",
-   "depth": 2,
+   "depth": 3,
    "limit": 30,
    "needs": [
     "e2_lc2_base_4x4k4",
@@ -1233,6 +1233,30 @@
    "limit": 60,
    "needs": [],
    "stage": "4.2"
+  },
+  {
+   "name": "s42_cell_bmc__r2",
+   "allocation": "SA-1",
+   "model": "cell42",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 30,
+   "needs": [
+    "s42_cell_canary"
+   ],
+   "stage": "4.2",
+   "reason": "erratum E-7: depth 3 did not reach the cycle-2 assertions"
+  },
+  {
+   "name": "s42_cell_cover__r2",
+   "allocation": "SA-1",
+   "model": "cell42",
+   "mode": "cover",
+   "depth": 4,
+   "limit": 30,
+   "needs": [],
+   "stage": "4.2",
+   "reason": "erratum E-7: the cycle-2 cover is read in solver step 3"
   }
  ]
 }

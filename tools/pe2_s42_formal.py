@@ -484,8 +484,10 @@ def plan42():
     j("s42_m6sf_base_16x16k128", "MA-6", "g42:m6sf:16x16k128", "bmc", 4, 20, lc("16x16k128")); j("s42_m6sf_ind_16x16k128", "MA-6", "g42:m6sf:16x16k128", "induction", 2, 20, ["s42_m6sf_base_16x16k128"] + lc("16x16k128"))
     j("s42_m6sf_base_64x64k128", "MA-6", "g42:m6sf:64x64k128", "bmc", 4, 40, lc("64x64k128")); j("s42_m6sf_ind_64x64k128", "MA-6", "g42:m6sf:64x64k128", "induction", 2, 50, ["s42_m6sf_base_64x64k128"] + lc("64x64k128"))
     # MA-3 (490): M7-L1 one transition from the same arbitrary state (BMC over cycles 0 and 1), controls, refusal covers from reset at 16 x 16 (the Stage 4.1 relation model)
-    for s, lim in (("4x4k4", 30), ("16x16k128", 60), ("64x64k128", 250)): j(f"s42_m7_one_{s}", "MA-3", f"rel1:{s}", "bmc", 2, lim, lc(s))
-    j("s42_m7_canary_4x4k4", "MA-3", "rel1_canary:4x4k4", "bmc", 2, 30, lc("4x4k4"), expect="NEGATIVE"); j("s42_m7_canary_64x64k128", "MA-3", "rel1_canary:64x64k128", "bmc", 2, 60, lc("64x64k128"), expect="NEGATIVE")
+    # amendment E-7 (docs/283 section 6, before any of these started): a clocked immediate assertion is checked one solver step after the cycle whose values it reads, so the
+    # cycle-1 equality needs BMC depth 3 (steps 0..2), not 2
+    for s, lim in (("4x4k4", 30), ("16x16k128", 60), ("64x64k128", 250)): j(f"s42_m7_one_{s}", "MA-3", f"rel1:{s}", "bmc", 3, lim, lc(s))
+    j("s42_m7_canary_4x4k4", "MA-3", "rel1_canary:4x4k4", "bmc", 3, 30, lc("4x4k4"), expect="NEGATIVE"); j("s42_m7_canary_64x64k128", "MA-3", "rel1_canary:64x64k128", "bmc", 3, 60, lc("64x64k128"), expect="NEGATIVE")
     j("s42_m7_cover_16x16k128", "MA-3", "rel:16x16k128", "cover", 8, 60)
     # MA-1 (1,005): M-2 output-data correspondence: M2-L1 (control, write ports, cell-array inputs; shared memories), M2-L3 (snapshot refinement and converter scale)
     for v, L in (("m2s", (30, 60, 30, 30, 40, 100, 60, 300)), ("m2d", (20, 30, None, 30, 30, 60, 40, 145))):
@@ -497,8 +499,8 @@ def plan42():
         j(f"{pre}_base_64x64k128", "MA-1", f"{v}:64x64k128", "bmc", 2, L[6], [f"{pre}_ind_16x16k128"] + nd("64x64k128")); j(f"{pre}_ind_64x64k128", "MA-1", f"{v}:64x64k128", "induction", 2, L[7], [f"{pre}_base_64x64k128"] + nd("64x64k128"))
     # MA-8 (150 of 420): M-11 one-step unwinding per partition at 4 x 4 (free states, BMC over cycles 0 and 1), controls, reachability covers from reset
     for p in (0, 1):
-        j(f"s42_m11u{p}_4x4k4", "MA-8", f"m11u{p}:4x4k4", "bmc", 2, 30, lc("4x4k4") + est("s42_dr")("4x4k4"))
-        j(f"s42_m11u{p}_canary_4x4k4", "MA-8", f"m11u{p}_canary:4x4k4", "bmc", 2, 30, lc("4x4k4") + est("s42_dr")("4x4k4"), expect="NEGATIVE")
+        j(f"s42_m11u{p}_4x4k4", "MA-8", f"m11u{p}:4x4k4", "bmc", 3, 30, lc("4x4k4") + est("s42_dr")("4x4k4"))          # depth 3: amendment E-7
+        j(f"s42_m11u{p}_canary_4x4k4", "MA-8", f"m11u{p}_canary:4x4k4", "bmc", 3, 30, lc("4x4k4") + est("s42_dr")("4x4k4"), expect="NEGATIVE")
     j("s42_m11c_cover_4x4k4", "MA-8", "g42:m11c:4x4k4", "cover", 26, 30, lc("4x4k4"))
     # MA-8 (130): D-3 interlock completeness (a combinational property: induction steps), control at 4 x 4 (the other context), reachability of a shared B0 read
     j("s42_ilk_canary_4x4k4", "MA-8", "g42:ilk_canary:4x4k4", "bmc", 10, 20, lc("4x4k4"), expect="NEGATIVE"); j("s42_ilk_cover_4x4k4", "MA-8", "g42:ilk:4x4k4", "cover", 20, 20, lc("4x4k4"))
@@ -506,6 +508,9 @@ def plan42():
         j(f"s42_ilk_base_{s_}", "MA-8", f"g42:ilk:{s_}", "bmc", 4, lb, lc(s_)); j(f"s42_ilk_ind_{s_}", "MA-8", f"g42:ilk:{s_}", "induction", 2, li, [f"s42_ilk_base_{s_}"] + lc(s_))
     # SA-1 (180 of 240): cell stall invariance
     j("s42_cell_bmc", "SA-1", "cell42", "bmc", 3, 60); j("s42_cell_canary", "SA-1", "cell42_canary", "bmc", 3, 60, expect="NEGATIVE"); j("s42_cell_cover", "SA-1", "cell42", "cover", 3, 60)
+    # amendment E-7: s42_cell_bmc (depth 3) checked s_hold only; s_shift / s_acc (cycle 2) are read in solver step 3; s42_cell_cover was VACUOUS for the same reason.
+    # Reformulated with depth 4, committed before they start; the depth-3 results stay recorded (s42_cell_bmc establishes s_hold only)
+    j("s42_cell_bmc__r2", "SA-1", "cell42", "bmc", 4, 30, ["s42_cell_canary"], reason="erratum E-7: depth 3 did not reach the cycle-2 assertions"); j("s42_cell_cover__r2", "SA-1", "cell42", "cover", 4, 30, reason="erratum E-7: the cycle-2 cover is read in solver step 3")
     for a in APPROVED:
         L = [p["limit"] for p in P if p["allocation"] == a]
         assert not L or (max(L) <= ALLOC[a]["per_job"] and sum(L) <= APPROVED[a]), (a, sum(L))
