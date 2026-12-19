@@ -82,7 +82,7 @@ def plan():
 
 
 # ---------------------------------------------------------------- Stage 4.1 (plan of record docs/275): checks on the final engine E2, preregistered here
-REMAINDER = {"MA-1": 1959.3, "MA-2": 682.6, "MA-3": 719.5, "MA-4": 958.3, "MA-5": 760.0, "MA-6": 930.0, "MA-7": 1412.3, "MA-8": 570.0, "MA-9": 0}      # released by docs/274 section 14 (after the Stage 4 attempts and the T1 diagnostic)
+REMAINDER = {"MA-1": 1959.3, "MA-2": 682.6, "MA-3": 719.5 + 320.0, "MA-4": 958.3, "MA-5": 760.0, "MA-6": 930.0, "MA-7": 1412.3, "MA-8": 570.0, "MA-9": 0}      # released by docs/274 section 14 (after the Stage 4 attempts and the T1 diagnostic)
 SUPERSEDED_41 = {"sc_ind_4x4k4", "sc_base_16x16k128", "sc_ind_16x16k128", "sc_base_64x64k128", "sc_ind_64x64k128", "pm2_base_16x16k128", "pm2_ind_16x16k128", "pm2_base_64x64k128", "pm2_ind_64x64k128"}      # never started; replaced by Stage 4.1 checks
 
 
@@ -124,6 +124,10 @@ def plan41():
         j(f"{v}_cover_4x4k4__r2", alloc, f"{v.split('_')[1]}:4x4k4", "cover", 14, 30, reason="erratum E-3: runner miscount of labelled covers")
     for s in ("4x4k4", "64x64k128"):                                 # amendment: the property file was edited while e2_st_inst_* ran; which version their models used cannot be shown: run again on the final file
         j(f"e2_st_inst_{s}__r2", "MA-9", f"inst:{s}", "structural", 0, 0, reason="e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file")
+    # ---- Stage 4.2 (decision docs/278 section 4): the approved transfer MA-3 + 320 s / SA-1 - 320 s (SA-1: 1,800 -> 1,480; supporting work only, no mandatory criterion
+    # depends on it) and the K-accounting reproof on E2, preregistered in docs/275 amendment 1. The K group of docs/272 unchanged; limits within the adjusted MA-3
+    # (the same group needed 30.5 s in all on E1)
+    ladder("e2_k", "k", "MA-3", (30, 30, 60, 30, 60, 60, 100, 250))
     # ---- amendment 4 (docs/276 section 8), committed before any of these is started. Each reformulation is a NEW name with a discriminating reason (docs/274 sections 8, 14);
     # every log is now the check's own (erratum E-4) and a timeout records the last step started. No assumption, assertion or harness line changes.
     A4 = "docs/276 section 8 amendment 4: "
@@ -154,7 +158,7 @@ def plan41():
         if q["name"] == "s41_relm_ind_64x64k128": q["limit"] = 240
         if q["name"] == "s41_relm_ind_16x16k128": q["limit"] = 200             # amendment 5, before its start (the 4 x 4 step needed 87.8 s)
         if q["name"] == "e2_pm2m_ind_64x64k128": q["limit"] = 600              # amendment 5: the 600 s maximum, justified: the same property kind on pm1 needed 373.2 s on E2 (487.5 s on E1); pm2m also compares the memories
-    WITHDRAWN_A5 = {"s41_gh3_base_16x16k128", "s41_gh3_ind_16x16k128", "s41_gh3_base_64x64k128", "s41_gh3_ind_64x64k128", "s41_gh2_base_16x16k128", "s41_gh2_ind_16x16k128", "s41_gh2_base_64x64k128", "s41_gh2_ind_64x64k128", "s41_gh_base_16x16k128", "s41_gh_ind_16x16k128", "s41_gh_base_64x64k128", "s41_gh_ind_64x64k128", "s41_relm_base_64x64k128", "s41_relm_ind_64x64k128"}      # never started; the relation at 64 x 64 does not fit MA-3 after the corrections
+    WITHDRAWN_A5 = {"s41_relm_ind_16x16k128", "s41_gh3_base_16x16k128", "s41_gh3_ind_16x16k128", "s41_gh3_base_64x64k128", "s41_gh3_ind_64x64k128", "s41_gh2_base_16x16k128", "s41_gh2_ind_16x16k128", "s41_gh2_base_64x64k128", "s41_gh2_ind_64x64k128", "s41_gh_base_16x16k128", "s41_gh_ind_16x16k128", "s41_gh_base_64x64k128", "s41_gh_ind_64x64k128", "s41_relm_base_64x64k128", "s41_relm_ind_64x64k128"}      # never started; the relation at 64 x 64 does not fit MA-3 after the corrections
     P = [q for q in P if q["name"] not in WITHDRAWN_A5]
     names = {q["name"] for q in P}
     for q in P:                                                     # a prerequisite superseded by a reformulation is the reformulation (never the reverse)

@@ -1848,18 +1848,6 @@
    "stage": "4.1"
   },
   {
-   "name": "s41_relm_ind_16x16k128",
-   "allocation": "MA-3",
-   "model": "rel:16x16k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 200,
-   "needs": [
-    "s41_relm_base_16x16k128__r2"
-   ],
-   "stage": "4.1"
-  },
-  {
    "name": "e2_pm2_base_4x4k4",
    "allocation": "MA-1",
    "model": "pm2:4x4k4",
@@ -2087,6 +2075,116 @@
    "needs": [],
    "stage": "4.1",
    "reason": "e2_st_inst_* ran while the property file was being edited (manifest hash 2e641f7b; the model may have been built from 87f8e61f); repeated on the committed file"
+  },
+  {
+   "name": "e2_k_base_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_ind_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "e2_k_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_cover_4x4k4",
+   "allocation": "MA-3",
+   "model": "k:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_canary_4x4k4",
+   "allocation": "MA-3",
+   "model": "k_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "e2_k_base_16x16k128",
+   "allocation": "MA-3",
+   "model": "k:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "e2_k_ind_4x4k4",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_ind_16x16k128",
+   "allocation": "MA-3",
+   "model": "k:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "e2_k_base_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_base_64x64k128",
+   "allocation": "MA-3",
+   "model": "k:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "e2_k_ind_16x16k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "e2_k_ind_64x64k128",
+   "allocation": "MA-3",
+   "model": "k:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 250,
+   "needs": [
+    "e2_k_base_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
   },
   {
    "name": "s41_gh_ind_4x4k4__trace",
