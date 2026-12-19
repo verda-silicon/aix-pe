@@ -197,6 +197,7 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
   wire [1:0] ps0 = pst[1:0], ps1 = pst[3:2];
   wire [1:0] pos0 = pos[1:0], pos1 = pos[3:2];
   wire prod_idle = (pst == 4'b0000);
+  wire [1:0] pret;                           // the partition's product slot retires in this cycle (its last row is accepted or discarded)
   wire [1:0] slot_w0 = {1'b0, wsl[0]}, slot_w1 = {1'b1, wsl[1]};
   wire [1:0] slot_d0 = {1'b0, dsl[0]}, slot_d1 = {1'b1, dsl[1]};
   wire [1:0] slot_n0 = {1'b0, ~wsl[0]}, slot_n1 = {1'b1, ~wsl[1]};   // newest launched job
@@ -300,8 +301,9 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
         end
         else dr[p] <= dr[p] + 1'b1;
       end
-      // a faulted product: the acknowledgment requests the cleanup; ERROR lasts until nothing of the product remains
-      if (ack_ok[p] && !cln[p]) begin
+      // a faulted product: the acknowledgment requests the cleanup; ERROR lasts until nothing of the product remains. In the cycle in which the product's slot
+      // retires the retirement above decides (correction after the non-author review of docs/272: an acknowledgment or abort in that cycle set the cleanup flag again)
+      if (ack_ok[p] && !cln[p] && !pret[p]) begin
         if (pslv[p]) begin cln[p] <= 1'b1; sq[{p[0], psl[p]}] <= 1'b1; end
         else pst[p*2 +: 2] <= PS_IDLE;
       end
@@ -309,7 +311,9 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
       if (launch_bad[p]) begin pv[p] <= 1'b0; if (ppos[p*2 +: 2] != P_SINGLE) pst[p*2 +: 2] <= PS_ERROR; end
       if (abort[p]) begin
         // a LIVE or FINAL product is discarded with the abort; a faulted one stays in ERROR until its slot has gone (immediately if it never had one)
-        if (pst[p*2 +: 2] == PS_ERROR && pslv[p]) cln[p] <= 1'b1; else begin pst[p*2 +: 2] <= PS_IDLE; cln[p] <= 1'b0; end
+        // a LIVE or FINAL product is discarded and its slot is no longer the product's (it runs out as aborted work)
+        if (pst[p*2 +: 2] == PS_ERROR && pslv[p]) begin if (!pret[p]) cln[p] <= 1'b1; end
+        else begin pst[p*2 +: 2] <= PS_IDLE; cln[p] <= 1'b0; pslv[p] <= 1'b0; end
         pv[p] <= 1'b0;
         if (sv[{p[0], 1'b0}]) sq[{p[0], 1'b0}] <= 1'b1;
         if (sv[{p[0], 1'b1}]) sq[{p[0], 1'b1}] <= 1'b1;
@@ -525,6 +529,8 @@ module mx_stream_p #(parameter R = 8, parameter C = 8, parameter KMAX = 16, para
     end
   end
   // the job that uses the configuration has ended: its last row was accepted (an aborted job ended the configuration at the abort)
+  assign pret[0] = row_fire[0] && (dr[0] + 1'b1 == sm[slot_d0]) && pslv[0] && (psl[0] == dsl[0]);
+  assign pret[1] = row_fire[1] && (dr[1] + 1'b1 == sm[slot_d1]) && pslv[1] && (psl[1] == dsl[1]);
   assign end_ref[0] = row_fire[0] && (dr[0] + 1'b1 == sm[slot_d0]) && su[slot_d0] && !sq[slot_d0];
   assign end_ref[1] = row_fire[1] && (dr[1] + 1'b1 == sm[slot_d1]) && su[slot_d1] && !sq[slot_d1];
   // one configuration action per cycle, decided from the action and the engine's own state; a refused action has no effect
