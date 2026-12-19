@@ -1171,62 +1171,6 @@
    "expect": "NEGATIVE"
   },
   {
-   "name": "s41_gh_base_16x16k128",
-   "allocation": "MA-7",
-   "model": "gh:16x16k128",
-   "mode": "bmc",
-   "depth": 4,
-   "limit": 60,
-   "needs": [
-    "s41_gh_ind_4x4k4",
-    "e2_lc2_base_16x16k128",
-    "e2_lc2_ind_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh_ind_16x16k128",
-   "allocation": "MA-7",
-   "model": "gh:16x16k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 60,
-   "needs": [
-    "s41_gh_base_16x16k128",
-    "e2_lc2_base_16x16k128",
-    "e2_lc2_ind_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh_base_64x64k128",
-   "allocation": "MA-7",
-   "model": "gh:64x64k128",
-   "mode": "bmc",
-   "depth": 4,
-   "limit": 100,
-   "needs": [
-    "s41_gh_ind_16x16k128",
-    "e2_lc2_base_64x64k128",
-    "e2_lc2_ind_64x64k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_gh_ind_64x64k128",
-   "allocation": "MA-7",
-   "model": "gh:64x64k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 280,
-   "needs": [
-    "s41_gh_base_64x64k128",
-    "e2_lc2_base_64x64k128",
-    "e2_lc2_ind_64x64k128"
-   ],
-   "stage": "4.1"
-  },
-  {
    "name": "s41_sca_base_4x4k4",
    "allocation": "MA-5",
    "model": "sca:4x4k4",
@@ -1832,7 +1776,7 @@
    "depth": 2,
    "limit": 300,
    "needs": [
-    "e2_pm2m_ind_16x16k128"
+    "e2_pm2m_ind_16x16k128__r2"
    ],
    "stage": "4.1"
   },
@@ -1842,7 +1786,7 @@
    "model": "pm2:64x64k128",
    "mode": "induction",
    "depth": 2,
-   "limit": 300,
+   "limit": 600,
    "needs": [
     "e2_pm2m_base_64x64k128"
    ],
@@ -1909,33 +1853,9 @@
    "model": "rel:16x16k128",
    "mode": "induction",
    "depth": 2,
-   "limit": 60,
+   "limit": 200,
    "needs": [
-    "s41_relm_base_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_relm_base_64x64k128",
-   "allocation": "MA-3",
-   "model": "rel:64x64k128",
-   "mode": "bmc",
-   "depth": 2,
-   "limit": 60,
-   "needs": [
-    "s41_relm_ind_16x16k128"
-   ],
-   "stage": "4.1"
-  },
-  {
-   "name": "s41_relm_ind_64x64k128",
-   "allocation": "MA-3",
-   "model": "rel:64x64k128",
-   "mode": "induction",
-   "depth": 2,
-   "limit": 240,
-   "needs": [
-    "s41_relm_base_64x64k128"
+    "s41_relm_base_16x16k128__r2"
    ],
    "stage": "4.1"
   },
@@ -2287,6 +2207,154 @@
    ],
    "stage": "4.1",
    "reason": "docs/276 section 8 amendment 4: s41_scc_base_64x64k128 (depth 4) TIMED OUT at 40 s; depth 3 suffices for the base of a depth-2 step"
+  },
+  {
+   "name": "s41_gh2_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s41_gh2_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_cover_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 60,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "gh_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 26,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4"
+   ],
+   "stage": "4.1",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s41_gh2_base_16x16k128",
+   "allocation": "MA-7",
+   "model": "gh:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 60,
+   "needs": [
+    "s41_gh2_ind_4x4k4",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_ind_16x16k128",
+   "allocation": "MA-7",
+   "model": "gh:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "s41_gh2_base_16x16k128",
+    "e2_lc2_base_16x16k128",
+    "e2_lc2_ind_16x16k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_base_64x64k128",
+   "allocation": "MA-7",
+   "model": "gh:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 100,
+   "needs": [
+    "s41_gh2_ind_16x16k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_gh2_ind_64x64k128",
+   "allocation": "MA-7",
+   "model": "gh:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 280,
+   "needs": [
+    "s41_gh2_base_64x64k128",
+    "e2_lc2_base_64x64k128",
+    "e2_lc2_ind_64x64k128"
+   ],
+   "stage": "4.1"
+  },
+  {
+   "name": "s41_relm_canary_4x4k4__r3",
+   "allocation": "MA-3",
+   "model": "rel_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 60,
+   "needs": [],
+   "stage": "4.1",
+   "expect": "NEGATIVE",
+   "reason": "docs/276 section 9 amendment 5: erratum E-5: both earlier relation controls ran on the PLAIN relation model (the define did not reach rel_top.sv); the first effective control"
+  },
+  {
+   "name": "s41_relm_base_16x16k128__r2",
+   "allocation": "MA-3",
+   "model": "rel:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 150,
+   "needs": [
+    "s41_relm_ind_4x4k4__r2"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 9 amendment 5: s41_relm_base_16x16k128 TIMED OUT at 40 s before the solver began step 0 (its log): one attempt at 150 s that discriminates set-up cost from a hard base case"
+  },
+  {
+   "name": "e2_pm2m_ind_16x16k128__r2",
+   "allocation": "MA-1",
+   "model": "pm2:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 300,
+   "needs": [
+    "e2_pm2m_base_16x16k128"
+   ],
+   "stage": "4.1",
+   "reason": "docs/276 section 9 amendment 5: e2_pm2m_ind_16x16k128 TIMED OUT at 60 s inside step 0 (its log); the 4 x 4 step needed 66.9 s, so 60 s at 16 x 16 could not have sufficed: one attempt at 300 s"
   }
  ]
 }

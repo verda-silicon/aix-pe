@@ -73,7 +73,7 @@ def plan():
     for a, v in ALLOC.items():
         L = [p["limit"] for p in P if p["allocation"] == a and "reason" not in p and p.get("stage") != "4.1"]
         assert not L or (max(L) <= v["per_job"] and sum(L) <= v["total"]), a
-    assert [p["name"] for p in P if p["limit"] > 300] == ["pm1_ind_64x64k128", "e2_pm1_ind_64x64k128"]
+    assert [p["name"] for p in P if p["limit"] > 300] == ["pm1_ind_64x64k128", "e2_pm1_ind_64x64k128", "e2_pm2m_ind_64x64k128"]      # amendment 5: the pm2m 64 x 64 step (justified in plan41)
     assert not check_plan_depths(P), check_plan_depths(P)
     for a, v in ALLOC.items():                                      # with the amendments: still inside each allocation (Stage 4.1 checks against the released remainder, in plan41)
         assert sum(p["limit"] for p in P if p["allocation"] == a and p.get("stage") != "4.1") <= v["total"], a
@@ -136,12 +136,22 @@ def plan41():
     j("s41_scd_canary_4x4k4__r2", "MA-6", "scd_canary:4x4k4", "bmc", 10, 90, lc("4x4k4"), expect="NEGATIVE", reason=A4 + "s41_scd_canary_4x4k4 (depth 26) TIMED OUT at 30 s; the identical false assertion fails at step 8 in the sca, scb and scc models, so depth 10 suffices")
     j("s41_scc_cover_4x4k4__r2", "MA-5", "scc:4x4k4", "cover", 20, 240, lc("4x4k4"), reason=A4 + "s41_scc_cover_4x4k4 (depth 26) TIMED OUT at 60 s with no record of its progress; one attempt whose log records the step reached (c_sc_row needs a FINAL product's row; c_sca and c_gh covers are reached by step 11)")
     j("s41_scc_base_64x64k128__r2", "MA-5", "scc:64x64k128", "bmc", 3, 150, ["s41_scc_ind_16x16k128"] + lc("64x64k128"), reason=A4 + "s41_scc_base_64x64k128 (depth 4) TIMED OUT at 40 s; depth 3 suffices for the base of a depth-2 step")
+    # ---- amendment 5 (docs/276 section 9), committed before any of these is started; non-author review R-3 of the two harness corrections before the first of them
+    A5 = "docs/276 section 9 amendment 5: "
+    ladder("s41_gh2", "gh", "MA-7", (30, 30, 60, 30, 60, 60, 100, 280))       # the ghost group with ONE previous-slot-flag register (trace diagnosis of s41_gh_ind_4x4k4); s41_gh_* 16 x 16 / 64 x 64 withdrawn
+    j("s41_relm_canary_4x4k4__r3", "MA-3", "rel_canary:4x4k4", "bmc", 8, 60, expect="NEGATIVE", reason=A5 + "erratum E-5: both earlier relation controls ran on the PLAIN relation model (the define did not reach rel_top.sv); the first effective control")
+    j("s41_relm_base_16x16k128__r2", "MA-3", "rel:16x16k128", "bmc", 2, 150, ["s41_relm_ind_4x4k4__r2"], reason=A5 + "s41_relm_base_16x16k128 TIMED OUT at 40 s before the solver began step 0 (its log): one attempt at 150 s that discriminates set-up cost from a hard base case")
+    j("e2_pm2m_ind_16x16k128__r2", "MA-1", "pm2:16x16k128", "induction", 2, 300, ["e2_pm2m_base_16x16k128"], reason=A5 + "e2_pm2m_ind_16x16k128 TIMED OUT at 60 s inside step 0 (its log); the 4 x 4 step needed 66.9 s, so 60 s at 16 x 16 could not have sufficed: one attempt at 300 s")
     for q in P:                                                     # amendment 4: before its start a check's limit may be raised (never lowered below a started cost); the planned ladder entries below never started
         if q["name"] in ("s41_scd_ind_4x4k4",): q["limit"] = 60
         if q["name"] == "s41_scc_ind_64x64k128": q["limit"] = 150
         if q["name"] == "s41_relm_base_16x16k128": q["limit"] = 40
         if q["name"] == "s41_relm_base_64x64k128": q["limit"] = 60
         if q["name"] == "s41_relm_ind_64x64k128": q["limit"] = 240
+        if q["name"] == "s41_relm_ind_16x16k128": q["limit"] = 200             # amendment 5, before its start (the 4 x 4 step needed 87.8 s)
+        if q["name"] == "e2_pm2m_ind_64x64k128": q["limit"] = 600              # amendment 5: the 600 s maximum, justified: the same property kind on pm1 needed 373.2 s on E2 (487.5 s on E1); pm2m also compares the memories
+    WITHDRAWN_A5 = {"s41_gh_base_16x16k128", "s41_gh_ind_16x16k128", "s41_gh_base_64x64k128", "s41_gh_ind_64x64k128", "s41_relm_base_64x64k128", "s41_relm_ind_64x64k128"}      # never started; the relation at 64 x 64 does not fit MA-3 after the corrections
+    P = [q for q in P if q["name"] not in WITHDRAWN_A5]
     names = {q["name"] for q in P}
     for q in P:                                                     # a prerequisite superseded by a reformulation is the reformulation (never the reverse)
         q["needs"] = [n + "__r2" if n + "__r2" in names and q["name"] != n + "__r2" else n for n in q["needs"]]
@@ -152,7 +162,7 @@ def plan41():
     P = [p for p in P if p["name"] in started or not p.get("superseded_by")]
     for a in REMAINDER:
         tot = sum(started.get(p["name"], p["limit"]) for p in P if p["allocation"] == a and (p["name"] in started or not superseded_by_r(p["name"], names))); assert tot <= REMAINDER[a], (a, tot)
-    assert not check_plan_depths(P) and [p["name"] for p in P if p["limit"] > 300] == ["e2_pm1_ind_64x64k128"]
+    assert not check_plan_depths(P) and [p["name"] for p in P if p["limit"] > 300] == ["e2_pm1_ind_64x64k128", "e2_pm2m_ind_64x64k128"] and max(p["limit"] for p in P) <= 600
     assert all(p["name"] in started for p in P if p.get("superseded_by"))
     return P
 
@@ -262,7 +272,7 @@ def pm_base(v, size, defs, work):
     q = F.params(size); os.makedirs(work, exist_ok=True); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json"); u0src, u0mod = PM_U0[v]
     mm = {"pm2": ("ea_max", "rra", "rrb"), "rel": ("ea_max", "rra", "rrb", "sea", "seb")}.get(v, ())      # Stage 4.1 (traces e2_pm2 / s41_rel): these MEMORIES feed the launch comparison (and in rel the scale): mapped to registers and compared; the operand buffers stay memories (they reach only the abstraction's free data)
     mml = ("memory_collect\nmemory_map " + " ".join(f"pm_top/u{i}.{x}" for x in mm for i in (0, 1)) + "\n") if mm else ""
-    FR.ys(f"read_verilog -formal -sv {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
+    FR.ys(f"read_verilog -formal -sv {' '.join('-D' + x for x in defs if x == 'S4_RELCANARY')} {PM_TOP[v]} {u0src or ''} {ENGP} {STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} pm_top\nhierarchy -top pm_top\nproc\nwrite_json {rb}\nflatten\nrename -top pm_top\n{mml}"
           f"write_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
     par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["pm_top"]; ffq = set()
     if mm:                                                          # review R-2: the memories left UNMAPPED must be exactly those that reach only free data; anything else refuses the build
@@ -389,6 +399,19 @@ def last_step(log):
     return f"{s[-1][0]} {s[-1][1]}" if s else None
 
 
+def dep_order(P):
+    """amendment 4 (batch-order defect): a stable order in which every job comes after the jobs of the batch it needs (a reformulation is appended to the plan after its dependents)"""
+    out, seen, names = [], set(), {p["name"] for p in P}; by = {p["name"]: p for p in P}
+    def visit(p, stack=()):
+        if p["name"] in seen: return
+        assert p["name"] not in stack, ("dependency cycle", p["name"])
+        for d in p["needs"]:
+            if d in names: visit(by[d], stack + (p["name"],))
+        seen.add(p["name"]); out.append(p)
+    for p in P: visit(p)
+    return out
+
+
 def superseded_by_r(name, names):
     """a check is superseded when a reformulation name + '__r<n>' is in the plan (AMEND or plan41)"""
     return any(re.fullmatch(re.escape(name) + r"__r\d+", n) for n in names)
@@ -429,7 +452,7 @@ def pre_committed():
 
 def run(alloc, rung=None, prefix=None):
     PL = plan(); ALLN = {q["name"] for q in PL}      # amendment 4: a reformulation (name + "__r<n>") anywhere in the plan supersedes its original
-    P = [p for p in PL if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not superseded_by_r(p["name"], ALLN) and p["name"] not in SUPERSEDED_41]; built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)      # amendment 3: also one batch per product machine
+    P = [p for p in PL if p["allocation"] == alloc and (rung is None or p.get("model", "").endswith(rung) or (rung == "4x4k4" and p.get("model", "").startswith("cell"))) and (prefix is None or p["name"].startswith(prefix))]; b = X.Batch(STAGE, LEDGER, ALLOC); done = set(b.started()); P = [p for p in P if p["name"] not in done and not superseded_by_r(p["name"], ALLN) and p["name"] not in SUPERSEDED_41]; P = dep_order(P); built = {}; early = []      # a name superseded by a reformulation is not scheduled (it stays NOT_RUN)      # amendment 3: also one batch per product machine
     if not P: print(alloc, "nothing left to start"); return {}
     def pre_static():
         early.extend(C.pre_tools() + pre_committed()); return list(early)
@@ -439,6 +462,12 @@ def run(alloc, rung=None, prefix=None):
         for m in dict.fromkeys(p["model"] for p in P):
             try: built[m] = build(m); f += built[m]["findings"]
             except Exception as e: f.append(f"model {m}: BUILD FAILED: {type(e).__name__}: {e}"[-700:])
+        for m in [m for m in built if m.split(":")[0].endswith("_canary")]:      # amendment 5 (erratum E-5): a negative-control model must differ from its plain model
+            plain = m.replace("_canary", "")
+            try:
+                if plain not in built: built[plain] = build(plain)
+                if built[plain]["sha"] == built[m]["sha"]: f.append(f"{m}: NEGATIVE CONTROL INEFFECTIVE: its model is identical to {plain} (sha {built[m]['sha'][:12]})")
+            except Exception as e: f.append(f"model {plain} (control comparison): BUILD FAILED: {type(e).__name__}: {e}"[-700:])
         return f
     def job(p):
         def execute(ctx):
@@ -463,7 +492,7 @@ def run(alloc, rung=None, prefix=None):
                 stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the false one failed: {d['asserts_failed'][:6]}"
             if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
             return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],
-                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "trace") if k in d})
+                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "trace", "last_step") if k in d})
         return dict(name=p["name"], allocation=p["allocation"], limit=p["limit"], kind="formal", expect=p.get("expect", "PASS"), essential=True, needs=p["needs"], execute=execute, info=dict(model=p["model"], mode=p["mode"], depth=p["depth"]))
     out = b.run([job(p) for p in P], checks=[pre_static, pre_build])
     print(json.dumps(b.accounting()[alloc]))

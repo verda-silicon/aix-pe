@@ -49,3 +49,9 @@ def test_reformulation_supersedes_and_is_the_prerequisite():
     assert F.superseded_by_r("s41_relm_ind_4x4k4", N) and not F.superseded_by_r("s41_relm_ind_4x4k4__r2", N) and not F.superseded_by_r("s41_relm_ind_16x16k128", N)
     assert P["s41_relm_base_16x16k128"]["needs"] == ["s41_relm_ind_4x4k4__r2"] and P["e2_pm2m_base_16x16k128"]["needs"] == ["e2_pm2m_ind_4x4k4__r2"]
     assert P["s41_relm_ind_4x4k4__r2"]["needs"] == ["s41_relm_base_4x4k4__r2"]
+
+def test_batch_order_puts_prerequisites_first():
+    P = [dict(name="ind", needs=["base__r2", "lc"]), dict(name="cover", needs=[]), dict(name="base__r2", needs=["lc"])]
+    assert [p["name"] for p in F.dep_order(P)] == ["base__r2", "ind", "cover"]
+    Q = [p for p in F.plan() if p["allocation"] == "MA-6" and p["name"].startswith("s41_scd") and p["model"].endswith("4x4k4")]
+    o = [p["name"] for p in F.dep_order(Q)]; assert o.index("s41_scd_base_4x4k4__r2") < o.index("s41_scd_ind_4x4k4")

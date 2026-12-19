@@ -217,12 +217,12 @@
       reg       g_inv = 1'b0;   // the current (or last) product was invalidated (fault of one of its blocks, or abort while LIVE / FINAL / ERROR)
       reg       g_bad = 1'b0;   // one of the product's blocks failed its launch check
       reg       g_first = 1'b0; // a FIRST was accepted and its product has not ended
-      reg [0:0] g_sl = 1'b0; reg g_slv = 1'b0;      // the slot index of the product, captured at its FIRST's launch
+      reg g_pq = 1'b0; always @(posedge clk) g_pq <= pslv[s4p]; reg [0:0] g_sl = 1'b0; reg g_slv = 1'b0;      // g_pq (amendment 5): ONE previous-slot-flag register for the release count and gh_rel_pending; the slot index of the product, captured at its FIRST's launch
       always @(posedge clk) if (!rst_n) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b0; g_slv <= 1'b0; end else begin
         if (ps == PS_IDLE && s4_live && $past(ps) != PS_IDLE) g_first <= 1'b0;      // (cleared first: a FIRST accepted in the same cycle wins)
         if (acc[s4p] && posn == P_FIRST) begin g_rel <= 2'd0; g_inv <= 1'b0; g_bad <= 1'b0; g_first <= 1'b1; g_slv <= 1'b0; end
         else begin
-          if (s4_live && $past(pslv[s4p]) && !pslv[s4p] && g_rel != 2'd3) g_rel <= g_rel + 2'd1;
+          if (s4_live && g_pq && !pslv[s4p] && g_rel != 2'd3) g_rel <= g_rel + 2'd1;
           if ((launch_bad[s4p] && pp != P_SINGLE) || (abort[s4p] && ps != PS_IDLE)) g_inv <= 1'b1;
           if (launch_bad[s4p] && pp != P_SINGLE) g_bad <= 1'b1;
         end
@@ -238,7 +238,7 @@
       always @(posedge clk) if (rst_n) begin
         assert (g_rel <= 2'd1);  // [gh_release_once]: the product's slot is released at most once per product
         assert (g_rel == 2'd0 || !pslv[s4p]);  // [gh_rel_slot]: (strengthening) after the release the product has no slot
-        assert (!(s4_live && $past(pslv[s4p]) && !pslv[s4p]) || g_rel == 2'd0);  // [gh_rel_pending]: (strengthening) a release not yet counted
+        assert (!(s4_live && g_pq && !pslv[s4p]) || g_rel == 2'd0);  // [gh_rel_pending]: (strengthening) a release not yet counted
         assert (!g_slv || (g_sl == psl[s4p] && sv[{s4p[0], g_sl}] && (pslv[s4p] || rpr[s4p])));  // [gh_sl]: (strengthening) the ghost slot is the product's slot
         assert (!g_bad || g_inv);  // [gh_bad_inv]: (strengthening)
         assert (ps != PS_ERROR || (g_bad && g_inv));  // [gh_err]: (strengthening) ERROR only for a product with a faulted block

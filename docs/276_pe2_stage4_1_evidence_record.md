@@ -165,3 +165,44 @@ No assumption, assertion, harness or engine line changes. Each reformulation is 
 | `s41_scc_base_64x64k128__r2` | MA-5 | 3 / 150 | depth 4 timed out; depth 3 suffices |
 
 Never-started limits changed before their start: `s41_scd_ind_4x4k4` 30 → 60, `s41_scc_ind_64x64k128` 50 → 150, `s41_relm_base_16x16k128` 60 → 40, `s41_relm_base_64x64k128` 80 → 60, `s41_relm_ind_64x64k128` 300 → 240. **Not repeated:** `s41_scb_ind_64x64k128` (TIMEOUT 130 s): no discriminating reformulation within the plan; it stays TIMEOUT and the 64 x 64 direct-derivation step is NOT ESTABLISHED (docs/274 section 8). Fit (started checks at actual cost, the rest at limit, against the docs/274 remainders): MA-1 1,471.5 / 1,959.3; MA-3 717.1 / 719.5; MA-5 697.0 / 760.0; MA-6 761.8 / 930.0; MA-7 575.1 / 1,412.3. No adjustment is needed.
+
+## 9. Amendment 4 results (batch `build/pe2_s4/formal43.out`), errata E-5 and E-6, ghost-step diagnosis, amendment 5
+
+| check | class | cost s | solver log (own, erratum E-4 corrected) |
+|---|---|---|---|
+| `s41_gh_ind_4x4k4__trace` | EXPECTED_NEGATIVE (diagnostic, not evidence) | 0.4 | fails on `gh_release_once`; trace `results/pe2_s4/traces/s41_gh_ind_4x4k4__trace.vcd` |
+| `s41_relm_base_4x4k4__r2` | PASS | 4.5 | steps 0–2 |
+| `s41_relm_ind_4x4k4__r2` | **PASS** | 87.8 | **the two-run relation's step with every register and the memories compared holds at 4 x 4** |
+| `s41_relm_canary_4x4k4__r2` | TIMEOUT | 40.0 | killed in step 5; **ran on the plain relation model: erratum E-5** |
+| `e2_pm2m_ind_4x4k4__r2` | **PASS** | 66.9 | **the ENG-R / ENG-P product-machine step with the memories compared holds at 4 x 4 (M-2)** |
+| `s41_scc_cover_4x4k4__r2` | PASS | 92.6 | both `c_sc_row` cells reached (steps 10, 11): the association model is non-vacuous at 4 x 4 |
+| `e2_pm2m_base_16x16k128` | PASS | 5.6 | |
+| `e2_pm2m_ind_16x16k128` | TIMEOUT | 60.0 | killed inside step 0 |
+| `s41_relm_base_16x16k128` | TIMEOUT | 40.0 | killed before the solver began step 0 |
+| the `s41_scd` 4 x 4 batch and `s41_scc` 64 x 64 batch | refused by preflight, nothing started | 0 | erratum E-6 |
+
+### E-5 (version 1): every relation negative control so far ran on the plain relation model (harness-builder defect)
+
+`S4_RELCANARY` is used in `formal/pe2_s4/rel_top.sv`, which the builder reads in its FIRST pass; the defines were given only to the second pass (the observer `pm_obs.sv`, where `S4_CANARY` of the product machines lives). The model of `s41_relm_canary_4x4k4` and of `s41_relm_canary_4x4k4__r2` has the sha-256 of the plain relation model (`c489a86f…`). Their TIMEOUT classes stand; **they are not a negative control of anything**, and no relation result has had an effective control. (`s41_rel_canary_4x4k4`, on the superseded model, was never started.) Correction: the first pass gets `S4_RELCANARY`; the product machines' `S4_CANARY` stays in the second pass (their models and the recorded ones are byte-identical: `pm2_canary:4x4k4` = `c6b51695…`, as recorded); the relation's control model is now `ac76e395…`. **New preflight guard:** a batch is refused if any `*_canary` model's sha-256 equals its plain model's.
+
+### E-6 (version 1): batch order (runner defect, no cost)
+
+A reformulation appended to the plan after the ladder checks that now need it (`s41_scd_base_4x4k4__r2` before `s41_scd_ind_4x4k4`; `s41_scc_base_64x64k128__r2` before `s41_scc_ind_64x64k128`) put the prerequisite after its dependent in the batch, and preflight refused both batches: nothing started. Correction: each batch is ordered by its prerequisites (`dep_order`, stable), unit-tested.
+
+### Ghost step: diagnosis from the trace
+
+In partition 1, the window's first state has `g_rel = 1`, `pslv = 0`, no FIRST accepted; the next state has `g_rel = 2` with `pslv` still 0. The release count's update reads `$past(pslv)`, and so does the strengthening `gh_rel_pending`, but yosys makes ONE flip-flop PER `$past` occurrence: in the step's unconstrained first state the update's copy was 1 and the assertion's copy 0, so the hypothesis did not constrain the update. **Cause: ghost formulation defect (an unreachable start state that the strengthening could not exclude), not an engine defect.** Correction: one register `g_pq <= pslv[s4p]` read by both. It has the same reset-less initial value 0 as the `$past` registers it replaces, so it equals `$past(pslv[s4p])` in every run from the initial state. It was placed at the start of an existing line so that no source line moves. The rebuilt `lc`, `fl` (incl. its control), `sca`, `scb`, `scc` and `scd` models at 4 x 4, and `lc`, `fl` at 16 x 16 and 64 x 64, are byte-identical to the recorded ones; only the `gh` model changes (`6fe75967…`).
+
+### Amendment 5 (committed before any of its checks is started; after review R-3)
+
+| new or changed | alloc | depth / limit s | reason |
+|---|---|---|---|
+| ladder `s41_gh2` (gh model with `g_pq`) at 4 x 4 (30, 30, 60, 30), 16 x 16 (60, 60), 64 x 64 (100, 280) | MA-7 | | replaces `s41_gh`; the never-started `s41_gh` 16 x 16 and 64 x 64 checks are withdrawn |
+| `s41_relm_canary_4x4k4__r3` | MA-3 | 8 / 60 | the first effective relation control (E-5) |
+| `s41_relm_base_16x16k128__r2` | MA-3 | 2 / 150 | killed before step 0 at 40 s: one attempt that separates set-up cost from a hard base case |
+| `s41_relm_ind_16x16k128` (never started) | MA-3 | 2 / 60 → 200 | the 4 x 4 step needed 87.8 s |
+| `s41_relm_base_64x64k128`, `s41_relm_ind_64x64k128` (never started) | MA-3 | withdrawn | they do not fit MA-3 after the corrections: **the relation at 64 x 64 is NOT ESTABLISHED** |
+| `e2_pm2m_ind_16x16k128__r2` | MA-1 | 2 / 300 | killed inside step 0 at 60 s; the 4 x 4 step needed 66.9 s |
+| `e2_pm2m_ind_64x64k128` (never started) | MA-1 | 2 / 300 → 600 | the 600 s maximum, justified: the same property kind on pm1 needed 373.2 s on E2 (487.5 s on E1), and pm2m also compares the memories |
+
+The `s41_scd` 4 x 4 checks and the `s41_scc` 64 x 64 checks of amendment 4 are run as preregistered there (never started; E-6). Fit (started at actual cost, the rest at limit): MA-1 1,844.0 / 1,959.3; MA-3 669.4 / 719.5; MA-5 549.6 / 760.0; MA-6 761.8 / 930.0; MA-7 695.5 / 1,412.3.
