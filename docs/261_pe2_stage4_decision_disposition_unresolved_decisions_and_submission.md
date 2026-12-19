@@ -143,4 +143,4 @@ What the review does not provide: section 5 head. **Two blocking defects in a co
 | revision | result | scope |
 |---|---|---|
 | `4e6d130`, `00495bf` | 326 passed | four tool-invoking files excluded. Preserved. The excluded tests are not re-established |
-| the commit that adds this document | recorded by the following commit, which changes this row only | the same four excluded; pure Python; no design tool is run by these tests |
+| `e1864f0` (the commit that adds this document; clean tree) | **330 passed, 0 failed** (326 + 4 of the record test of this round). Recorded by the following commit, which changes this row only | the same four excluded; pure Python; no design tool is run by these tests; **the excluded tests are not re-established** |
