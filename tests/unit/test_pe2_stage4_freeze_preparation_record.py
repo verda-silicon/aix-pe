@@ -50,3 +50,10 @@ def test_release_package():
     assert 194 + 6 + 36 == 236 and 8890 + 1800 + 600 == 11290 and 2520 + 760 + 750 + 1040 + 760 + 1050 + 1440 + 570 == 8890 and 129 * 65025 < 2 ** 23 < 130 * 65025
     reg = rd("docs/101_pe2_inherited_obligations.md").split("\n## 26.")[1]
     for x in ("**NOT YET AUTHORIZED; NOT STARTED.**", "**RB-1**", "**RB-2**", "**RB-3**", "PA-1 to PA-4", "**IO-K** | OPEN", "IO-F1 to IO-F5", "OB-2, OB-3, OB-8; C1 to C3", "NOT released"): assert x in reg, x
+
+
+def test_addendum_against_the_architecture_revision_2_is_recorded_as_partial():
+    a = rd("docs/" + [f for f in os.listdir(os.path.join(ROOT, "docs")) if f.startswith("266_")][0])
+    for x in ("`6938005e`", "It is NOT a full clause-by-clause re-mapping", "**AM-11 is WITHDRAWN.**", "**AM-18's proposal is WITHDRAWN**", "**STILL OPEN: RB-2 remains.**", "**NOT DONE in this round.**", "**NOT GIVEN.**", "freeze condition PA-3 remains, for E4-95 only",
+              "RD-1 (was RB-3)", "not read by a non-author", "`aix-arch` was read with `git show` only and not modified"): assert x in a, x
+    assert "docs/266" in rd("docs/101_pe2_inherited_obligations.md").split("\n## 26.")[1]
