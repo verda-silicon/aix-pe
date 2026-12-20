@@ -751,3 +751,14 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | KL-1, KL-2, KL-4 premises | NOT ESTABLISHED / not evaluated | docs/339 |
 | solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4: 5 of 6 elaborations remain | docs/339 |
 | every other row of sections 1 to 41 | unchanged | - |
+
+## 43. Update at the Stage 4.14 submission (docs/340 to docs/345). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.14 submitted on `pe2/stage4.14`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/345 |
+| D-K′ KL-1 / KL-2 | A1 stopped at its C-S control (INFRA, a one-copy width reduction); NOT ESTABLISHED | docs/344 |
+| KL-4 premises | the lifecycle list and S42_DR ESTABLISHED on the intermediate at 4x4 by direct reproof (Route C), subject to the item L premise for use in KL-4; KL-4 not released | docs/344 |
+| historical audit | structural transfers CONDITIONAL on definedness; S1-F, TW = 10, W48 / W56, A-8 concrete, M-12, M-11 ctl / arr AT RISK | docs/343 |
+| solver time | 22.2 s; cumulative 4,948.6 of 10,393 s; S411-4 2 of 6 elaborations used; S414-C 4 of 4 | docs/345 |
+| every other row of sections 1 to 42 | unchanged | - |

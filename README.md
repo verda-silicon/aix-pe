@@ -421,6 +421,12 @@ FORMALLY-VERIFIED (local properties with stated assumptions), ANALYTICAL, ASSUMP
 | [337 PE-2 Stage 4.13 decision](docs/337_pe2_stage4_13_decision.md) | DECISION RECORD: S412-1 accepted; S412-R2 conditional on the U-1 / U-2 soundness gate |
 | [338 PE-2 undefined-bit semantics](docs/338_pe2_undefined_bit_semantics.md) | GATE RECORD: shared-x premise NOT established (opt_expr / wreduce exploit x before the SMT 0-encoding); alternatives A1 to A5; review R-22 |
 | [339 PE-2 Stage 4.13 submission](docs/339_pe2_stage4_13_submission.md) | SUBMISSION: nothing run; Stage 4 NOT accepted; decisions S413-1..5 |
+| [340 PE-2 Stage 4.14 decision](docs/340_pe2_stage4_14_decision.md) | DECISION RECORD: A1 released behind a soundness gate; Route C selected; historical audit |
+| [341 PE-2 Stage 4.14 A1 preregistration](docs/341_pe2_stage4_14_a1_preregistration.md) | PREREGISTRATION: final pre-SMT netlist correspondence, premises P-1 to P-8; review R-23 |
+| [342 PE-2 Stage 4.14 Route C preregistration](docs/342_pe2_stage4_14_route_c_preregistration.md) | PREREGISTRATION: direct reproof of KL-4's premises on the intermediate; review R-24 |
+| [343 PE-2 structural-evidence audit](docs/343_pe2_structural_evidence_audit.md) | AUDIT: structural transfers CONDITIONAL on definedness; accepted conclusions AT RISK listed |
+| [344 PE-2 Stage 4.14 results](docs/344_pe2_stage4_14_results.md) | RESULTS: A1 control INFRA (width normalisation); Route C ESTABLISHED at 4x4 (22.2 s) |
+| [345 PE-2 Stage 4.14 submission](docs/345_pe2_stage4_14_submission.md) | SUBMISSION: Stage 4 NOT accepted; decisions S414-1..5 |
 | [70 PE-1.5d.1 refinement plan](docs/70_pe1_5d1_refinement_plan.md) | recorded before execution: the registered permission check and registered control operations, experiments XR1 to XR5, obligations FR1 to FR13, budgets |
 | [67 PE-1.5d implementation and verification](docs/67_pe1_5d_implementation_and_verification.md) | GENERATED: stage d (review stop 3): what was built, the resolution of finding F-1, the reference checker, the protocol scenarios in two harnesses, the formal results by class with the expected counterexamples and the seeded bugs, the mechanisms off, synthesis cost and depth, performance on the RTL with the overheads separated, findings and limits, reproduction |
 | [68 PE-1.5d acceptance, risks, stage-e plan](docs/68_pe1_5d_acceptance_risks_and_stage_e_plan.md) | the stage-d acceptance matrix against the evidence and its limits, the unresolved-risk register, the updated stage-e integration plan, what is asked of the owner |
