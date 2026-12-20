@@ -661,3 +661,20 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | M-5 64x64 I-l | reformulation plan docs/301, not executed | docs/301 |
 | solver time | 196.3 s of 838 s; cumulative 4,497.6 of 10,393 s; unreleased reserve 1,985.2 s | docs/303 |
 | every other row of sections 1 to 34 | unchanged | - |
+
+## 36. Update at the Stage 4.7 submission (docs/304 to docs/310). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED**; Stage 4.7 submitted on `pe2/stage4.7`; E2 `b1e0f11` unchanged; Stage 5 closed | docs/310 |
+| M-8 | RF-1 counterexample DIAGNOSED (staged SINGLE with n = 0 makes row 0 final at launch); excluded under NA-K by a text argument, not by a check; RF-1b planned; M8-L, M8-A not run; VR-1 held | docs/306 |
+| M-5 64x64 I-l | Q-1: CR-1 established (4x4, 16x16) with SJ; Q-1 I-l 4x4, 16x16 established; 64x64 base PASS, **step TIMEOUT**; M-5 OPEN | docs/310 |
+| M-11 | MANDATORY OPEN; RF-2 componentwise decomposition planned | docs/306 |
+| XK-0 | 16x16 separate covers and 64x64 planned | docs/306 |
+| D-3 | I-2 OPEN; control timeouts explained (zero search-depth margin); I-2C2 planned | docs/306 |
+| M-2 | M2-A1 PROPOSED with the exact CLR-3 definition (aix-arch docs/159 at `9e49b72f`), non-author reviewed (R-14), not recorded; M-2 unamended and OPEN | docs/308 |
+| NA-K / IO-K | NA-K also carries M8-T's n >= 1 premise on E2; D-K' (whole-shape local check) specified and reviewed, intermediate candidate written, not built; IO-K and loader obligations open upstream | docs/307 |
+| D-2 / E3 | revised package: D-K', D-HS, D-CLEAN (SQR); reconciled with CLR-1..7, PLS-1..7, KXI-1..7; CL-3 (DO-A versus cycle identity) open with the Architecture; not authorized | docs/307 |
+| evidence transfer | per-criterion E2 -> E3 matrix; nothing transfers automatically; new E3 budget proposed (7,000 solver-s, 120 sim runs) | docs/309 |
+| solver time | 103.1 s of 220 s; cumulative 4,600.7 of 10,393 s; unreleased reserve 1,765.2 s | docs/310 |
+| every other row of sections 1 to 35 | unchanged | - |
