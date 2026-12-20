@@ -1,0 +1,376 @@
+{
+ "stage": "4.14-A1",
+ "release": "docs/340",
+ "preregistration": "docs/341",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "S411-4": 180,
+  "S411-16": 240,
+  "S411-64": 480
+ },
+ "elaboration_caps": {
+  "S411-4": 6,
+  "S411-16": 6,
+  "S411-64": 6
+ },
+ "used_before": {
+  "S411-4": 1,
+  "S411-16": 0,
+  "S411-64": 0
+ },
+ "per_job": {
+  "S411-4": 120,
+  "S411-16": 120,
+  "S411-64": 180
+ },
+ "allocations": {
+  "S411-4": {
+   "total": 180,
+   "per_job": 120
+  },
+  "S411-16": {
+   "total": 240,
+   "per_job": 120
+  },
+  "S411-64": {
+   "total": 480,
+   "per_job": 180
+  }
+ },
+ "outputs": [
+  "a_use",
+  "abt_done",
+  "ack_ok",
+  "ack_refused",
+  "b_use",
+  "busy",
+  "cf_ok",
+  "cf_refused",
+  "cfg_state",
+  "done",
+  "ka_state",
+  "lc_fail",
+  "mode",
+  "o1d",
+  "o1l",
+  "o1r",
+  "o1t",
+  "out_data",
+  "out_last",
+  "out_row",
+  "out_tag",
+  "out_valid",
+  "prod_state",
+  "ready",
+  "slk_col",
+  "slk_row",
+  "slk_valid",
+  "st_refused"
+ ],
+ "excluded": [
+  "o1d",
+  "out_data"
+ ],
+ "boundary": [
+  "st_refused"
+ ],
+ "checks": [
+  {
+   "name": "s414_cs_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:cs:4x4k4",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "expect": "NEGATIVE",
+   "reason": "control C-S on the proof model: the injected dr next-state delta and done start leak, exactly"
+  },
+  {
+   "name": "s414_cb1_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl1mut:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s414_cs_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "expect": "NEGATIVE",
+   "reason": "control C-B1 (docs/328)"
+  },
+  {
+   "name": "s414_cb2_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl2c:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s414_cs_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "expect": "NEGATIVE",
+   "trace": true,
+   "reason": "control C-B2 (docs/328), trace attribution"
+  },
+  {
+   "name": "s414_s1_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl1:4x4k4",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "theorem S on the KL-1 proof model"
+  },
+  {
+   "name": "s414_b1_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl1:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s414_cb1_4x4k4",
+    "s414_s1_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B1 (docs/328) on the same model"
+  },
+  {
+   "name": "s414_s2_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl2:4x4k4",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "the start-free identity on the KL-2 proof model"
+  },
+  {
+   "name": "s414_b2_4x4k4",
+   "allocation": "S411-4",
+   "model": "a1:kl2:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s414_cb2_4x4k4",
+    "s414_s2_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B2 (docs/328) on the same model"
+  },
+  {
+   "name": "s414_s1_16x16k128",
+   "allocation": "S411-16",
+   "model": "a1:kl1:16x16k128",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "theorem S on the KL-1 proof model"
+  },
+  {
+   "name": "s414_b1_16x16k128",
+   "allocation": "S411-16",
+   "model": "a1:kl1:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s414_s1_16x16k128",
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B1 (docs/328) on the same model"
+  },
+  {
+   "name": "s414_s2_16x16k128",
+   "allocation": "S411-16",
+   "model": "a1:kl2:16x16k128",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "the start-free identity on the KL-2 proof model"
+  },
+  {
+   "name": "s414_b2_16x16k128",
+   "allocation": "S411-16",
+   "model": "a1:kl2:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s414_s2_16x16k128",
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B2 (docs/328) on the same model"
+  },
+  {
+   "name": "s414_s1_64x64k128",
+   "allocation": "S411-64",
+   "model": "a1:kl1:64x64k128",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4",
+    "s414_s1_16x16k128",
+    "s414_b1_16x16k128",
+    "s414_s2_16x16k128",
+    "s414_b2_16x16k128"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "theorem S on the KL-1 proof model"
+  },
+  {
+   "name": "s414_b1_64x64k128",
+   "allocation": "S411-64",
+   "model": "a1:kl1:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s414_s1_64x64k128",
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4",
+    "s414_s1_16x16k128",
+    "s414_b1_16x16k128",
+    "s414_s2_16x16k128",
+    "s414_b2_16x16k128"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B1 (docs/328) on the same model"
+  },
+  {
+   "name": "s414_s2_64x64k128",
+   "allocation": "S411-64",
+   "model": "a1:kl2:64x64k128",
+   "mode": "final",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4",
+    "s414_s1_16x16k128",
+    "s414_b1_16x16k128",
+    "s414_s2_16x16k128",
+    "s414_b2_16x16k128"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "the start-free identity on the KL-2 proof model"
+  },
+  {
+   "name": "s414_b2_64x64k128",
+   "allocation": "S411-64",
+   "model": "a1:kl2:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s414_s2_64x64k128",
+    "s414_cs_4x4k4",
+    "s414_cb1_4x4k4",
+    "s414_cb2_4x4k4",
+    "s414_s1_4x4k4",
+    "s414_b1_4x4k4",
+    "s414_s2_4x4k4",
+    "s414_b2_4x4k4",
+    "s414_s1_16x16k128",
+    "s414_b1_16x16k128",
+    "s414_s2_16x16k128",
+    "s414_b2_16x16k128"
+   ],
+   "stage": "4.14-A1",
+   "release": "docs/340",
+   "preregistration": "docs/341",
+   "reason": "B2 (docs/328) on the same model"
+  }
+ ]
+}

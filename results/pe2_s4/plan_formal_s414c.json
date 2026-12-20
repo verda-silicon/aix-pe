@@ -1,0 +1,162 @@
+{
+ "stage": "4.14-C",
+ "release": "docs/340",
+ "preregistration": "docs/342",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "allocation": {
+  "S414-C": {
+   "total": 140,
+   "per_job": 60
+  }
+ },
+ "elaboration_cap": 4,
+ "groups": {
+  "drc": {
+   "defines": [
+    "S4_LC",
+    "S4_ANY",
+    "S42_DR"
+   ],
+   "counts": [
+    106,
+    0,
+    10
+   ],
+   "mirrors": "g46:drc"
+  },
+  "drcv": {
+   "defines": [
+    "S4_ANY",
+    "S42_DR",
+    "S45_LW"
+   ],
+   "counts": [
+    28,
+    62,
+    6
+   ],
+   "mirrors": "g46:drcv + g46:lwcw (the live-write covers c_lw_wr, c_lw_lb; review R-24 C-3)"
+  },
+  "drcv_c": {
+   "defines": [
+    "S4_ANY",
+    "S42_DR",
+    "S42_CANARY"
+   ],
+   "counts": [
+    30,
+    62,
+    4
+   ],
+   "ctrl": "formal/pe2_s42/s42_props.vh:67",
+   "mirrors": "g46:drcv_c"
+  },
+  "lwc": {
+   "defines": [
+    "S4_LC",
+    "S4_ANY",
+    "S45_LW",
+    "S45_CANARY"
+   ],
+   "counts": [
+    79,
+    0,
+    8
+   ],
+   "ctrl": "formal/pe2_s45/s45_props.vh:32",
+   "mirrors": "g45:lw_canary (review R-24 C-2, C-3), with the grant cut"
+  }
+ },
+ "named": [
+  "a_lw_bk",
+  "a_lw_cnt",
+  "a_lw_row",
+  "a_lw_seg",
+  "a_reset",
+  "dut.a_ixc",
+  "dut.a_ixr"
+ ],
+ "cuts": [
+  "g"
+ ],
+ "checks": [
+  {
+   "name": "s414c_drc_base_4x4k4",
+   "allocation": "S414-C",
+   "model": "c:drc:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 50,
+   "needs": [],
+   "stage": "4.14-C",
+   "release": "docs/340",
+   "preregistration": "docs/342",
+   "mirrors": "s46_drc_base_4x4k4 (E2: 25.8 s of 28)"
+  },
+  {
+   "name": "s414c_drc_ind_4x4k4",
+   "allocation": "S414-C",
+   "model": "c:drc:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 35,
+   "needs": [
+    "s414c_drc_base_4x4k4"
+   ],
+   "stage": "4.14-C",
+   "release": "docs/340",
+   "preregistration": "docs/342",
+   "mirrors": "s46_drc_ind_4x4k4 (E2: 2.5 s of 20)"
+  },
+  {
+   "name": "s414c_drc_cover_4x4k4",
+   "allocation": "S414-C",
+   "model": "c:drcv:4x4k4",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 25,
+   "needs": [
+    "s414c_drc_base_4x4k4",
+    "s414c_drc_ind_4x4k4"
+   ],
+   "stage": "4.14-C",
+   "release": "docs/340",
+   "preregistration": "docs/342",
+   "mirrors": "s46_drc_cover_4x4k4 (E2: 2.3 s of 15) + s46_lcw_covw_4x4k4 (E2: 1.9 s of 20)"
+  },
+  {
+   "name": "s414c_drc_canary_4x4k4",
+   "allocation": "S414-C",
+   "model": "c:drcv_c:4x4k4",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 15,
+   "needs": [
+    "s414c_drc_base_4x4k4",
+    "s414c_drc_ind_4x4k4"
+   ],
+   "stage": "4.14-C",
+   "release": "docs/340",
+   "preregistration": "docs/342",
+   "expect": "NEGATIVE",
+   "mirrors": "s46_drc_canary_4x4k4 (E2: 0.7 s of 15)"
+  },
+  {
+   "name": "s414c_lw_canary_4x4k4",
+   "allocation": "S414-C",
+   "model": "c:lwc:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 15,
+   "needs": [
+    "s414c_drc_base_4x4k4",
+    "s414c_drc_ind_4x4k4"
+   ],
+   "stage": "4.14-C",
+   "release": "docs/340",
+   "preregistration": "docs/342",
+   "expect": "NEGATIVE",
+   "mirrors": "s45_lcw_canary_4x4k4 (E2: failed at step 3, 0.4 s of 25), with the grant cut"
+  }
+ ]
+}
