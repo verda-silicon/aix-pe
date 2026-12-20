@@ -678,3 +678,21 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | evidence transfer | per-criterion E2 -> E3 matrix; nothing transfers automatically; new E3 budget proposed (7,000 solver-s, 120 sim runs) | docs/309 |
 | solver time | 103.1 s of 220 s; cumulative 4,600.7 of 10,393 s; unreleased reserve 1,765.2 s | docs/310 |
 | every other row of sections 1 to 35 | unchanged | - |
+
+## 37. Update at the Stage 4.8 submission (docs/311 to docs/316). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.8 submitted on `pe2/stage4.8`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/316 |
+| Architecture input | aix-arch `docs/161`, `docs/162` at `44a9dd77` (HSR, CUD, STL, DKS) controlling | docs/311 |
+| M-8 | RF-1b step FAILED on `m8t_pnew` (undiagnosed); M8-L, M8-A not run; VR-1 held | docs/316 |
+| M-11 | RF-2 decomposition: controls found, 1 of 24 components PASS, 23 TIMEOUT; MANDATORY OPEN | docs/316 |
+| XK-0 | 16x16 `c_xk_pk` reached; `c_xk_row`, `c_xk_col` TIMEOUT; 64x64 not run | docs/316 |
+| D-3 | I-2 OPEN (I-2C2 TIMEOUT) | docs/316 |
+| M-5 | mandatory OPEN; 64x64 base-only; E3 per-assertion decomposition prepared | docs/314 |
+| M-2 | M2-A1 r2 (HSR-3 (a) to (e); `fin` kept, HSR-2 returned as AQ-1) reviewed, not recorded; M2-A2 drafted (CUD-3) | docs/313, docs/314 |
+| D-K′ | R − H with an even-R parameter domain; KL-0 added; **P1 not executed** (solver estimate 1,150 > 1,000 s; elaboration unit undefined) | docs/314 |
+| D-CLEAN | S-1 selected in direction; D-A (regimes N / F, flushing only aborted work), DF-1; SQR withdrawn | docs/314 |
+| handoff | AQ-1 to AQ-7 | docs/315 |
+| solver time | 283.0 s of 745 s; cumulative 4,883.7 of 10,393 s; reserve 1,285.2 s; MA-7 571.6 s; R45-I 198.4 s | docs/316 |
+| every other row of sections 1 to 36 | unchanged | - |
