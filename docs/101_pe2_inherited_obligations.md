@@ -696,3 +696,17 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | handoff | AQ-1 to AQ-7 | docs/315 |
 | solver time | 283.0 s of 745 s; cumulative 4,883.7 of 10,393 s; reserve 1,285.2 s; MA-7 571.6 s; R45-I 198.4 s | docs/316 |
 | every other row of sections 1 to 36 | unchanged | - |
+
+## 38. Update at the Stage 4.9 submission (docs/317 to docs/321). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.9 submitted on `pe2/stage4.9`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/321 |
+| Architecture input | aix-arch `docs/163`, `docs/164` at `ee1295cf` (CTN, CLB, CLP, DKP) | docs/317 |
+| M-8 | RF-1b CTI (`m8t_pnew`) diagnosed: excluded by the established head lemma `[m5_idle_noslot]`; not a reachable state; M8-L, M8-A NOT_RUN; progress carried to E3 | docs/320 |
+| D-K′ P1a | 3 lint + 1 model elaboration; the KL-2 control failed on `u_out` (cycle 0) instead of the preregistered `u_state`: INFRA, batch stopped; KL-0, KL-1, KL-2 NOT established; P1a-R and P1b proposed | docs/320, docs/321 |
+| M-2 | M2-A1 r3 (`fin` controlling, CLB-2 to CLB-4) and M2-A2 (r6 text, abort only) for contract review; not effective | docs/319 |
+| D-CLEAN | D-A (`xs` slot bit, registered per-row cell reset) and DF-1 stale-term argument; SQR vs D-A to the Architecture (AQ-9) | docs/319 |
+| record corrections | M8-L, M8-A, XK-0 64x64, I-2 steps NOT_RUN in the present-status records; the docs/316 ledger controls | docs/320 |
+| solver time | 1.4 s; cumulative 4,885.1 of 10,393 s; MA-7 571.1 s | docs/321 |
+| every other row of sections 1 to 37 | unchanged | - |
