@@ -741,3 +741,13 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | KL-4 | not released; Route A conditions preregistered, not evaluated (T-0 and T-4 met); no fallback selected | docs/335 |
 | solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4: 1 of 6 elaborations used, 5 remain | docs/336 |
 | every other row of sections 1 to 40 | unchanged | - |
+
+## 42. Update at the Stage 4.13 submission (docs/337 to docs/339). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.13 submitted on `pe2/stage4.13`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/339 |
+| D-K′ | the U-1 / U-2 soundness gate: x / z encoded as 0 by the SMT back end, but exploited earlier by `opt_expr` / `wreduce` in the boundary models; **the shared-x premise NOT established**; recovery stopped, nothing run; alternatives A1 to A5 | docs/338 |
+| KL-1, KL-2, KL-4 premises | NOT ESTABLISHED / not evaluated | docs/339 |
+| solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4: 5 of 6 elaborations remain | docs/339 |
+| every other row of sections 1 to 41 | unchanged | - |
