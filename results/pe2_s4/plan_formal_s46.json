@@ -1,0 +1,793 @@
+{
+ "stage": "4.6",
+ "release": "docs/299",
+ "preregistration": "docs/300",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "MA-7": 200,
+  "R46-L": 165,
+  "R46-D": 80,
+  "R46-X4": 50,
+  "R46-X16": 70,
+  "R46-X64": 120,
+  "R46-O": 88,
+  "R45-I": 65
+ },
+ "allocations": {
+  "MA-7": {
+   "total": 396.9,
+   "per_job": 30
+  },
+  "R46-L": {
+   "total": 165.0,
+   "per_job": 60
+  },
+  "R46-D": {
+   "total": 80.0,
+   "per_job": 28
+  },
+  "R46-X4": {
+   "total": 50.0,
+   "per_job": 15
+  },
+  "R46-X16": {
+   "total": 70.0,
+   "per_job": 20
+  },
+  "R46-X64": {
+   "total": 120.0,
+   "per_job": 50
+  },
+  "R46-O": {
+   "total": 88.0,
+   "per_job": 24
+  },
+  "R45-I": {
+   "total": 106.6,
+   "per_job": 30
+  }
+ },
+ "reserve": {
+  "before": 2558.2,
+  "released": 573,
+  "after": 1985.2
+ },
+ "checks": [
+  {
+   "name": "s46_m8t_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8t:4x4k4",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 25,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8t_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8t:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s46_m8t_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8t_cover_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8t:4x4k4",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 15,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8t_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8t_c:4x4k4",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 12,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s46_m8l_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8l:4x4k4",
+   "mode": "bmc",
+   "depth": 8,
+   "limit": 30,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8l_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8l:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s46_m8l_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8l_cover_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8l:4x4k4",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 20,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8l_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8l_c:4x4k4",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 14,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4",
+    "s42_m5h3_base_4x4k4",
+    "s42_m5h3_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s46_m8a_base_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8a:4x4k4",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 12,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8a_ind_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8a:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 12,
+   "needs": [
+    "s46_m8a_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m8a_canary_4x4k4",
+   "allocation": "MA-7",
+   "model": "g46:m8a_c:4x4k4",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 10,
+   "needs": [
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4",
+    "s46_m8t_base_4x4k4",
+    "s46_m8t_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s46_lcw_covw_4x4k4",
+   "allocation": "R46-L",
+   "model": "g46:lwcw:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 20,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "reason": "docs/298 LW-COV: the two write covers alone, the list assumed (established live at 4 x 4); a new formulation, not a rerun of s45_lcw_cover_4x4k4 (TIMEOUT, preserved)"
+  },
+  {
+   "name": "s46_lcw_covl_4x4k4",
+   "allocation": "R46-L",
+   "model": "g46:lwcl:4x4k4",
+   "mode": "cover",
+   "depth": 26,
+   "limit": 20,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "reason": "docs/298 LW-COV: the six S4_LC covers alone (the list asserted, as S4_LC requires); a new formulation"
+  },
+  {
+   "name": "s46_lcw_base_16x16k128",
+   "allocation": "R46-L",
+   "model": "g46:lw:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_lcw_ind_16x16k128",
+   "allocation": "R46-L",
+   "model": "g46:lw:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s46_lcw_base_16x16k128",
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_lcw_base_64x64k128",
+   "allocation": "R46-L",
+   "model": "g46:lw:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 30,
+   "needs": [
+    "s46_lcw_ind_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_lcw_ind_64x64k128",
+   "allocation": "R46-L",
+   "model": "g46:lw:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 60,
+   "needs": [
+    "s46_lcw_base_64x64k128",
+    "s46_lcw_ind_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_drc_base_4x4k4",
+   "allocation": "R46-D",
+   "model": "g46:drc:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 28,
+   "needs": [],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_drc_ind_4x4k4",
+   "allocation": "R46-D",
+   "model": "g46:drc:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s46_drc_base_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_drc_cover_4x4k4",
+   "allocation": "R46-D",
+   "model": "g46:drcv:4x4k4",
+   "mode": "cover",
+   "depth": 16,
+   "limit": 15,
+   "needs": [
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_drc_canary_4x4k4",
+   "allocation": "R46-D",
+   "model": "g46:drcv_c:4x4k4",
+   "mode": "bmc",
+   "depth": 16,
+   "limit": 15,
+   "needs": [
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE"
+  },
+  {
+   "name": "s46_xk0_base_4x4k4",
+   "allocation": "R46-X4",
+   "model": "g46:xk0:4x4k4",
+   "mode": "bmc",
+   "depth": 10,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_ind_4x4k4",
+   "allocation": "R46-X4",
+   "model": "g46:xk0:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s46_xk0_base_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_cover_4x4k4",
+   "allocation": "R46-X4",
+   "model": "g46:xk0:4x4k4",
+   "mode": "cover",
+   "depth": 12,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_canary_4x4k4",
+   "allocation": "R46-X4",
+   "model": "g46:xk0_c:4x4k4",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "discriminating control: the block-length bounds of NA-K dropped; must fail on XK-0 lines only (the dependence S45-8)"
+  },
+  {
+   "name": "s46_xk0_base_16x16k128",
+   "allocation": "R46-X16",
+   "model": "g46:xk0:16x16k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 15,
+   "needs": [
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_ind_16x16k128",
+   "allocation": "R46-X16",
+   "model": "g46:xk0:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s46_xk0_base_16x16k128",
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_cover_16x16k128",
+   "allocation": "R46-X16",
+   "model": "g46:xk0:16x16k128",
+   "mode": "cover",
+   "depth": 12,
+   "limit": 15,
+   "needs": [
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_canary_16x16k128",
+   "allocation": "R46-X16",
+   "model": "g46:xk0_c:16x16k128",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 15,
+   "needs": [
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "discriminating control: the block-length bounds of NA-K dropped; must fail on XK-0 lines only (the dependence S45-8)"
+  },
+  {
+   "name": "s46_xk0_base_64x64k128",
+   "allocation": "R46-X64",
+   "model": "g46:xk0:64x64k128",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 30,
+   "needs": [
+    "s46_xk0_base_16x16k128",
+    "s46_xk0_ind_16x16k128",
+    "s46_xk0_cover_16x16k128",
+    "s46_xk0_canary_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_ind_64x64k128",
+   "allocation": "R46-X64",
+   "model": "g46:xk0:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 50,
+   "needs": [
+    "s46_xk0_base_64x64k128",
+    "s46_xk0_base_16x16k128",
+    "s46_xk0_ind_16x16k128",
+    "s46_xk0_cover_16x16k128",
+    "s46_xk0_canary_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_cover_64x64k128",
+   "allocation": "R46-X64",
+   "model": "g46:xk0:64x64k128",
+   "mode": "cover",
+   "depth": 12,
+   "limit": 20,
+   "needs": [
+    "s46_xk0_base_16x16k128",
+    "s46_xk0_ind_16x16k128",
+    "s46_xk0_cover_16x16k128",
+    "s46_xk0_canary_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_xk0_canary_64x64k128",
+   "allocation": "R46-X64",
+   "model": "g46:xk0_c:64x64k128",
+   "mode": "bmc",
+   "depth": 6,
+   "limit": 20,
+   "needs": [
+    "s46_xk0_base_16x16k128",
+    "s46_xk0_ind_16x16k128",
+    "s46_xk0_cover_16x16k128",
+    "s46_xk0_canary_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "discriminating control: the block-length bounds of NA-K dropped; must fail on XK-0 lines only (the dependence S45-8)"
+  },
+  {
+   "name": "s46_m11_outctl0_4x4k4",
+   "allocation": "R46-O",
+   "model": "m11o0_out_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4",
+    "s46_drc_cover_4x4k4",
+    "s46_drc_canary_4x4k4",
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "control: P's abort free per copy; the out comparison must fail"
+  },
+  {
+   "name": "s46_m11_out0_4x4k4",
+   "allocation": "R46-O",
+   "model": "m11o0_out:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 24,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4",
+    "s46_drc_cover_4x4k4",
+    "s46_drc_canary_4x4k4",
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4",
+    "s46_m11_outctl0_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_m11_outctl1_4x4k4",
+   "allocation": "R46-O",
+   "model": "m11o1_out_canary:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4",
+    "s46_drc_cover_4x4k4",
+    "s46_drc_canary_4x4k4",
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "control: P's abort free per copy; the out comparison must fail"
+  },
+  {
+   "name": "s46_m11_out1_4x4k4",
+   "allocation": "R46-O",
+   "model": "m11o1_out:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 24,
+   "needs": [
+    "s45_lcw_base_4x4k4",
+    "s45_lcw_ind_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s46_drc_base_4x4k4",
+    "s46_drc_ind_4x4k4",
+    "s46_drc_cover_4x4k4",
+    "s46_drc_canary_4x4k4",
+    "s46_xk0_base_4x4k4",
+    "s46_xk0_ind_4x4k4",
+    "s46_xk0_cover_4x4k4",
+    "s46_xk0_canary_4x4k4",
+    "s46_m11_outctl1_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_i2_canary_4x4k4",
+   "allocation": "R45-I",
+   "model": "g46:i2_c:4x4k4",
+   "mode": "bmc",
+   "depth": 4,
+   "limit": 20,
+   "needs": [],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300",
+   "expect": "NEGATIVE",
+   "reason": "new I-2 control: the neighbouring element selected by ^ 1 (no remainder); s45_i2_canary_4x4k4 (TIMEOUT) preserved"
+  },
+  {
+   "name": "s46_i2_ind_16x16k128",
+   "allocation": "R45-I",
+   "model": "g46:i2:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s46_i2_canary_4x4k4"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  },
+  {
+   "name": "s46_i2_ind_64x64k128",
+   "allocation": "R45-I",
+   "model": "g46:i2:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s46_i2_ind_16x16k128"
+   ],
+   "stage": "4.6",
+   "release": "docs/299",
+   "preregistration": "docs/300"
+  }
+ ]
+}
