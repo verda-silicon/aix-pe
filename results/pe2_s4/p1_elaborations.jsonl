@@ -1,0 +1,8 @@
+{"event": "begin", "kind": "lint", "ident": "lint:4x4k4", "n": 1, "time": "2026-12-19T23:47:18"}
+{"event": "end", "kind": "lint", "ident": "lint:4x4k4", "outcome": "OK", "time": "2026-12-19T23:47:27", "findings": [], "wall_s": 8.7}
+{"event": "begin", "kind": "lint", "ident": "lint:16x16k128", "n": 2, "time": "2026-12-19T23:47:36"}
+{"event": "end", "kind": "lint", "ident": "lint:16x16k128", "outcome": "OK", "time": "2026-12-19T23:48:28", "findings": [], "wall_s": 51.7}
+{"event": "begin", "kind": "lint", "ident": "lint:64x64k128", "n": 3, "time": "2026-12-19T23:48:28"}
+{"event": "end", "kind": "lint", "ident": "lint:64x64k128", "outcome": "OK", "time": "2026-12-20T00:00:03", "findings": [], "wall_s": 694.6}
+{"event": "begin", "kind": "model", "ident": "kl2c:4x4k4", "n": 1, "time": "2026-12-20T00:00:21"}
+{"event": "end", "kind": "model", "ident": "kl2c:4x4k4", "outcome": "OK", "time": "2026-12-20T00:00:24", "findings": [], "sha": "b30d55b746bcfae68a2f51fff98b233c0cb395981b4a196a72bcc4cc6944d849", "paired_bits": 919, "wall_s": 2.8}
