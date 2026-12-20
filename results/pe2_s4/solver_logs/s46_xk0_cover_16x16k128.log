@@ -1,0 +1,12 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/              ##   0:00:06  Reached cover statement in step 3 at fc_top: formal/pe2_s46/s46_props.vh:49.5-49.35 ($flatten/dut.$formal/pe2_s46/s46_props.vh:49$cover$62020)
+##   0:00:06  Checking cover reachability in step 3..
+##   0:00:06  Checking cover reachability in step 4..
+##   0:00:06  Checking cover reachability in step 5..
+##   0:00:06  Checking cover reachability in step 6..
+ (2 seconds) /-\|/               (3 seconds) -\|/-\|/-\               (4 seconds) |/-\|/-\|/               (5 seconds) -\|/-\|/-\               (6 seconds) |/-\|/-\|/               (7 seconds) -\|/-\|/
+## RUNNER: the solver process group was killed at the check's limit; the lines above are its partial output (docs/276 erratum E-4)
