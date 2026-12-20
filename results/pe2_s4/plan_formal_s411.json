@@ -1,0 +1,281 @@
+{
+ "stage": "4.11",
+ "release": "docs/327",
+ "preregistration": "docs/328",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "S411-4": 180,
+  "S411-16": 240,
+  "S411-64": 480
+ },
+ "elaboration_caps": {
+  "S411-4": 6,
+  "S411-16": 6,
+  "S411-64": 6
+ },
+ "per_job": {
+  "S411-4": 120,
+  "S411-16": 120,
+  "S411-64": 180
+ },
+ "allocations": {
+  "S411-4": {
+   "total": 180,
+   "per_job": 120
+  },
+  "S411-16": {
+   "total": 240,
+   "per_job": 120
+  },
+  "S411-64": {
+   "total": 480,
+   "per_job": 180
+  }
+ },
+ "cut": "acc",
+ "boundary_outputs": [
+  "st_refused"
+ ],
+ "excluded_outputs": [
+  "out1_data",
+  "out_data"
+ ],
+ "mutants": {
+  "ns": [
+   [
+    "else dr[p] <= dr[p] + 1'b1;",
+    "else dr[p] <= dr[p] + 2'd2;"
+   ],
+   [
+    "else done[p] <= 1'b1;",
+    "else done[p] <= !start[p];"
+   ]
+  ],
+  "adm": [
+   [
+    "(k0 <= KMAX) && (n0 != 0)",
+    "(k0 < KMAX) && (n0 != 0)"
+   ]
+  ]
+ },
+ "checks": [
+  {
+   "name": "s411_cs_4x4k4",
+   "allocation": "S411-4",
+   "model": "st:e2mut:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328",
+   "expect": "NEGATIVE",
+   "reason": "control C-S: an injected next-state delta (dr) and a start leak (done) in a verification-only mutant must be detected, and nothing else"
+  },
+  {
+   "name": "s411_cb1_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl1mut:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s411_st_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328",
+   "expect": "NEGATIVE",
+   "reason": "control C-B1: an injected admission delta (partition 0 refuses k0 = KMAX) must fail the KL-1 boundary lemma"
+  },
+  {
+   "name": "s411_cb2_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl2c:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s411_st_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328",
+   "expect": "NEGATIVE",
+   "trace": true,
+   "reason": "control C-B2: E2 in both copies (the KL-2 control's setting) must fail the KL-2 boundary lemma, the cause attributed from the trace"
+  },
+  {
+   "name": "s411_st_4x4k4",
+   "allocation": "S411-4",
+   "model": "st:e2pk:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s411_cs_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b1_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl1:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s411_cb1_4x4k4",
+    "s411_st_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b2_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl2:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_st_16x16k128",
+   "allocation": "S411-16",
+   "model": "st:e2pk:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b1_16x16k128",
+   "allocation": "S411-16",
+   "model": "b:kl1:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s411_st_16x16k128",
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b2_16x16k128",
+   "allocation": "S411-16",
+   "model": "b:kl2:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s411_st_16x16k128",
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_st_64x64k128",
+   "allocation": "S411-64",
+   "model": "st:e2pk:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4",
+    "s411_st_16x16k128",
+    "s411_b1_16x16k128",
+    "s411_b2_16x16k128"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b1_64x64k128",
+   "allocation": "S411-64",
+   "model": "b:kl1:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s411_st_64x64k128",
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4",
+    "s411_st_16x16k128",
+    "s411_b1_16x16k128",
+    "s411_b2_16x16k128"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  },
+  {
+   "name": "s411_b2_64x64k128",
+   "allocation": "S411-64",
+   "model": "b:kl2:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s411_st_64x64k128",
+    "s411_cs_4x4k4",
+    "s411_cb1_4x4k4",
+    "s411_cb2_4x4k4",
+    "s411_st_4x4k4",
+    "s411_b1_4x4k4",
+    "s411_b2_4x4k4",
+    "s411_st_16x16k128",
+    "s411_b1_16x16k128",
+    "s411_b2_16x16k128"
+   ],
+   "stage": "4.11",
+   "release": "docs/327",
+   "preregistration": "docs/328"
+  }
+ ]
+}
