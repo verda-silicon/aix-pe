@@ -1503,3 +1503,12 @@
 {"at": "s410_kl2_4x4k4", "class": "TIMEOUT", "dependents_not_run": ["s410_kl2_16x16k128", "s410_kl2_64x64k128"], "event": "attempt_final", "n": 1502, "time": "2026-12-20T04:57:03"}
 {"allocation": "P1A", "event": "not_run", "n": 1503, "name": "s410_kl2_16x16k128", "reason": "prerequisite not established: s410_kl2_4x4k4 (TIMEOUT)", "reason_class": "PREREQUISITE", "time": "2026-12-20T04:57:03"}
 {"allocation": "P1A", "event": "not_run", "n": 1504, "name": "s410_kl2_64x64k128", "reason": "prerequisite not established: s410_kl2_4x4k4 (TIMEOUT), s410_kl2_16x16k128 (NOT_RUN)", "reason_class": "PREREQUISITE", "time": "2026-12-20T04:57:03"}
+{"event": "preflight", "findings": [], "jobs": ["s411_cs_4x4k4", "s411_st_4x4k4", "s411_cb1_4x4k4", "s411_cb2_4x4k4", "s411_b1_4x4k4", "s411_b2_4x4k4"], "n": 1505, "outcome": "OK", "time": "2026-12-20T06:18:47"}
+{"allocation": "S411-4", "essential": true, "event": "attempt", "expect": "NEGATIVE", "info": {"depth": 0, "mode": "structural", "model": "st:e2mut:4x4k4"}, "kind": "structural", "limit": 0, "n": 1506, "name": "s411_cs_4x4k4", "time": "2026-12-20T06:18:47"}
+{"allocation": "S411-4", "class": "INFRA_FAILURE", "cost": 0.0, "data": {"detail": "model st:e2mut:4x4k4: BUILD FAILED: KeyError: 'mx_stream_p'"}, "event": "result", "n": 1507, "name": "s411_cs_4x4k4", "status": "ERROR", "time": "2026-12-20T06:18:49", "wall": 2.3}
+{"at": "s411_cs_4x4k4", "class": "INFRA_FAILURE", "event": "batch_stopped", "n": 1508, "time": "2026-12-20T06:18:49"}
+{"allocation": "S411-4", "event": "not_run", "n": 1509, "name": "s411_st_4x4k4", "reason": "batch stopped at s411_cs_4x4k4 (INFRA_FAILURE)", "reason_class": "BATCH_STOPPED", "time": "2026-12-20T06:18:49"}
+{"allocation": "S411-4", "event": "not_run", "n": 1510, "name": "s411_cb1_4x4k4", "reason": "batch stopped at s411_cs_4x4k4 (INFRA_FAILURE)", "reason_class": "BATCH_STOPPED", "time": "2026-12-20T06:18:49"}
+{"allocation": "S411-4", "event": "not_run", "n": 1511, "name": "s411_cb2_4x4k4", "reason": "batch stopped at s411_cs_4x4k4 (INFRA_FAILURE)", "reason_class": "BATCH_STOPPED", "time": "2026-12-20T06:18:49"}
+{"allocation": "S411-4", "event": "not_run", "n": 1512, "name": "s411_b1_4x4k4", "reason": "batch stopped at s411_cs_4x4k4 (INFRA_FAILURE)", "reason_class": "BATCH_STOPPED", "time": "2026-12-20T06:18:49"}
+{"allocation": "S411-4", "event": "not_run", "n": 1513, "name": "s411_b2_4x4k4", "reason": "batch stopped at s411_cs_4x4k4 (INFRA_FAILURE)", "reason_class": "BATCH_STOPPED", "time": "2026-12-20T06:18:49"}
