@@ -731,3 +731,13 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | KL-4 | not released; premise-transfer assessment (Route A structural, B / C fallbacks) | docs/330 |
 | solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4 1 of 6 elaborations used | docs/331 |
 | every other row of sections 1 to 39 | unchanged | - |
+
+## 41. Update at the Stage 4.12 submission (docs/332 to docs/336). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.12 submitted on `pe2/stage4.12`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/336 |
+| D-K′ | S411-R executed: the corrected loader verified; the re-analysed control INFRA (the comparator's x / z rule); KL-1, KL-2 NOT ESTABLISHED | docs/334 |
+| KL-4 | not released; Route A conditions preregistered, not evaluated (T-0 and T-4 met); no fallback selected | docs/335 |
+| solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4: 1 of 6 elaborations used, 5 remain | docs/336 |
+| every other row of sections 1 to 40 | unchanged | - |
