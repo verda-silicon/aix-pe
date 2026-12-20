@@ -43,6 +43,8 @@ def test_nothing_instantiates_the_candidate():
     for d in ("formal", "tools", "pe2", "tb", "rtl"):
         for r, _, fs in os.walk(os.path.join(ROOT, d)):
             for f in fs:
+                q = os.path.relpath(os.path.join(r, f), ROOT)
+                if q.startswith("formal/pe2_p1/") or q == "tools/pe2_s49_formal.py": continue      # Stage 4.9 P1a, authorized by docs/317 (AM-P1): the only harness that instantiates the candidate
                 if f.endswith((".v", ".sv", ".vh", ".py", ".ys")) and os.path.join(r, f) != PK:
                     if "mx_stream_pk" in open(os.path.join(r, f), errors="ignore").read(): hits.append(os.path.join(r, f))
     assert hits == []

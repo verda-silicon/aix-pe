@@ -1,0 +1,190 @@
+{
+ "stage": "4.9",
+ "release": "docs/317",
+ "preregistration": "docs/318",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "MA-7": 30,
+  "P1A": 575
+ },
+ "elaboration_caps": {
+  "lint": 3,
+  "model": 10
+ },
+ "allocations": {
+  "MA-7": {
+   "total": 249.8,
+   "per_job": 30
+  },
+  "P1A": {
+   "total": 575,
+   "per_job": 180
+  }
+ },
+ "checks": [
+  {
+   "name": "s48_m8t_ind_4x4k4__trace",
+   "allocation": "MA-7",
+   "model": "g48:m8t:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s48_m8t_base_4x4k4",
+    "e2_lc2_base_4x4k4",
+    "e2_lc2_ind_4x4k4",
+    "s42_dr_base_4x4k4",
+    "s42_dr_ind_4x4k4",
+    "s45_ilk0_base_4x4k4",
+    "s45_ilk0_ind_4x4k4"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318",
+   "trace": true,
+   "expect": "NEGATIVE",
+   "reason": "docs/317 S48-2: DIAGNOSTIC of s48_m8t_ind_4x4k4 (DUT_FAILURE on m8t_pnew in Stage 4.8, preserved): the identical model (sha checked), mode and depth; never evidence"
+  },
+  {
+   "name": "s49_kl2c_4x4k4",
+   "allocation": "P1A",
+   "model": "kl2c:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318",
+   "expect": "NEGATIVE",
+   "reason": "KL-2 control: E2 in both copies accepts an illegal non-reference SINGLE: the frame or the refusal must fail"
+  },
+  {
+   "name": "s49_kl0_4x4k4",
+   "allocation": "P1A",
+   "model": "kl0:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl0_16x16k128",
+   "allocation": "P1A",
+   "model": "kl0:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s49_kl0_4x4k4"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl0_64x64k128",
+   "allocation": "P1A",
+   "model": "kl0:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 40,
+   "needs": [
+    "s49_kl0_4x4k4",
+    "s49_kl0_16x16k128"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl1_4x4k4",
+   "allocation": "P1A",
+   "model": "kl1:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl1_16x16k128",
+   "allocation": "P1A",
+   "model": "kl1:16x16k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 40,
+   "needs": [
+    "s49_kl1_4x4k4"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl1_64x64k128",
+   "allocation": "P1A",
+   "model": "kl1:64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 150,
+   "needs": [
+    "s49_kl1_4x4k4",
+    "s49_kl1_16x16k128"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl2_4x4k4",
+   "allocation": "P1A",
+   "model": "kl2:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [
+    "s49_kl2c_4x4k4"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl2_16x16k128",
+   "allocation": "P1A",
+   "model": "kl2:16x16k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 40,
+   "needs": [
+    "s49_kl2c_4x4k4",
+    "s49_kl2_4x4k4"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  },
+  {
+   "name": "s49_kl2_64x64k128",
+   "allocation": "P1A",
+   "model": "kl2:64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 180,
+   "needs": [
+    "s49_kl2c_4x4k4",
+    "s49_kl2_4x4k4",
+    "s49_kl2_16x16k128"
+   ],
+   "stage": "4.9",
+   "release": "docs/317",
+   "preregistration": "docs/318"
+  }
+ ]
+}

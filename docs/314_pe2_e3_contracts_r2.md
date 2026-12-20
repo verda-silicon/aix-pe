@@ -172,12 +172,12 @@ The estimate exceeds P1's 1,000 s, before any margin; it also depends on the R48
 |---|---|---|
 | **M-2** | M2-A1 r2 (docs/313); M2-A2 (§3.6) | **X**: X-6 from any R-related state under no `fin` contention, X-6a, X-7 (after M2-A1), X-7f (FULL after a mode change); **X-A2** for regime F (after M2-A2) |
 | **M-5** | S47-1: Q-1 4x4 / 16x16 accepted, 64x64 base-only | **R**: I-r, I-l by the §2 decomposition at 64x64 (D-1 to D-3 first); finalization after M8-L |
-| **M-8** | RF-1b, M8-L, M8-A run on E2 this round (docs/316) | **R** M8-T with the shape lines (they hold without NA-K by D-K′), M8-L; **S**: M8-A restated in engine-enabled cycles from the abort, `stall[p]` free, with the E2 control (CUD-4); **N**: DF-1 (F-c) from the request; (F-a), (F-b) separately |
-| **M-11** | RF-2 decomposition run on E2 (R48-O) | **R** with HS_p and the D-A / D-F state in P's state; **N**: KL-4 |
-| **XK-0** | 64x64 and the separate covers run on E2 (R48-X) | **N**: KL-3 including the partition row-index bounds |
+| **M-8** | RF-1b run on E2 (step DUT_FAILURE on `m8t_pnew`); **M8-L and M8-A NOT_RUN**; **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | **R** M8-T with the shape lines (they hold without NA-K by D-K′), M8-L; **S**: M8-A restated in engine-enabled cycles from the abort, `stall[p]` free, with the E2 control (CUD-4); **N**: DF-1 (F-c) from the request; (F-a), (F-b) separately |
+| **M-11** | RF-2 decomposition run on E2 (`en0` PASS, 4 controls found, 23 TIMEOUT); E2 RF-2 execution stopped (S48-3); **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | **R** with HS_p and the D-A / D-F state in P's state; **N**: KL-4 |
+| **XK-0** | the 16x16 separate covers run on E2 (one reached, two TIMEOUT); **64x64 NOT_RUN**; carried into KL-3 (S48-4); **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | **N**: KL-3 including the partition row-index bounds |
 | **D-K′** | KL-0 added; R − H; P1 stopped (§1.5) | **N**: KL-0 to KL-4, KL-2c |
 | **D-CLEAN** | SQR withdrawn; D-A regimes N / F; DF-1 | **N**: DA-1 to DA-5 evidence (§3.3), (F-a) / (F-b) / (F-c) (§3.4), the regime-N identity (CUD-3), X-A2 |
-| **I-2** | I-2C2 run on E2 (R45-I) | **R** after it is established on E2 |
+| **I-2** | I-2C2 run on E2: TIMEOUT; steps NOT_RUN; no fourth control (S48-4); **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | **R** after it is established on E2 |
 | every other row | unchanged from docs/309 | as docs/309 |
 
 **Local shape-check evidence (KL-0 to KL-4) versus upstream obligations:** unchanged from docs/309 — IO-K (XOM-44, C-ISS) and the loader (XOM-35, C-LDR, L-1a) stay open and are not discharged.

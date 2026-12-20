@@ -33,12 +33,12 @@
 
 | XOM | PE status after Stage 4.8 | record |
 |---|---|---|
-| XOM-24 / XOM-24a | RF-1 diagnosed (Stage 4.7: staged n = 0); RF-1b, M8-L, M8-A executed this round — results in docs/316; M-5 I-l 64x64 base-only (accepted S47-1); Stage 4 not accepted | docs/306, docs/316 |
-| XOM-23 | I-2C2 executed this round — docs/316 | docs/316 |
+| XOM-24 / XOM-24a | RF-1 diagnosed (Stage 4.7: staged n = 0); RF-1b executed (step DUT_FAILURE on `m8t_pnew`); **M8-L and M8-A NOT_RUN** (prerequisite); **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** M-5 I-l 64x64 base-only (accepted S47-1); Stage 4 not accepted | docs/306, docs/316 |
+| XOM-23 | I-2C2 executed: TIMEOUT; the two steps NOT_RUN; I-2 open **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | docs/316 |
 | XOM-42 | M2-A1 r2 proposed with HSR-3 (a) to (e) and the `fin` definition (AQ-1); not recorded | docs/313 |
 | XOM-51, XOM-56 to XOM-58 | D-A (regimes N / F), DF-1, S-1; M2-A2 drafted; nothing implemented | docs/314 |
 | XOM-52, XOM-59 | D-K′ with R − H and KL-0; P1 **not executed**: the revised obligations need about 1,150 solver-s against 1,000 released, and the elaboration unit is undefined (amendment AM-P1) | docs/314 section 1.5 |
-| XOM-54 | XK-0 separate covers and 64x64 executed this round — docs/316 | docs/316 |
+| XOM-54 | XK-0 16x16 separate covers executed (`c_xk_pk` reached; `c_xk_row`, `c_xk_col` TIMEOUT); **XK-0 at 64x64 NOT_RUN** (cover prerequisite); **[Corrected in Stage 4.9 (docs/320): the docs/316 ledger controls]** | docs/316 |
 | XOM-44 (IO-K) | open upstream; not discharged by D-K′ | docs/314 section 1.2 |
 | XOM-62 (WP-I) | the PE inputs to C-LDR (`stall[p]` meaning, OB-8) and C-ISS (engine refusals, zero extents) are in docs/314 sections 1.2 and 3.1 | — |
 
