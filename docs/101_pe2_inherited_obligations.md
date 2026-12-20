@@ -643,3 +643,21 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | D-2 | HS-A selected; corrective release proposed (docs/297), not authorized; CL-1, CL-2 open | docs/297 |
 | solver time | 197.1 s of 1,005 s; cumulative 4,301.3 of 10,393 s; unreleased reserve 2,558.2 s | docs/298 |
 | every other row of sections 1 to 33 | unchanged | - |
+
+## 35. Update at the Stage 4.6 submission (docs/299 to docs/303). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT FULLY ACCEPTED**; Stage 4.6 submitted on `pe2/stage4.6`; E2 `b1e0f11` unchanged | docs/303 |
+| M-8 | RF-1 (M8-T with ILK-0): step FAILED on `m8t_fs_d`, undiagnosed (no trace authorized); M8-L, M8-A not run; VR-1 held | docs/303 |
+| M-11 | RF-2 out components TIMEOUT (both partitions) with XK-0 assumed; controls found; MANDATORY OPEN; partition independence NOT claimed | docs/303 |
+| LC-W | lifecycle list with live legal-index writes ESTABLISHED at 4x4, 16x16, 64x64 (base and step); live covers not completed | docs/303 |
+| drain under the grant cut | list + S42_DR ESTABLISHED at 4x4 with live writes and a free converter grant (cover, control) | docs/303 |
+| XK-0 | ESTABLISHED at 4x4; 16x16 base/step PASS, cover TIMEOUT; 64x64 not run; control shows the NA-K dependence | docs/303 |
+| D-3 | I-2 OPEN (second control TIMEOUT) | docs/303 |
+| NA-K / IO-K | kept as named assumptions for E2 evidence; local `1 <= k <= KMAX` check REQUIRED for the final engine (D-K, proposed in docs/302); whole-shape check D-K' recommended | docs/299, docs/302 |
+| M-2 | amendment M2-A1 PROPOSED (SPLIT under contention, timing only), not recorded; M-2 unchanged and OPEN | docs/302 |
+| D-2 / E3 | HS-A confirmed; E3 release proposed against aix-arch docs/157 at `ce05a3e0` (BRA-1..16, MTX-1..5); CL-1, CL-2 revised; not authorized | docs/302 |
+| M-5 64x64 I-l | reformulation plan docs/301, not executed | docs/301 |
+| solver time | 196.3 s of 838 s; cumulative 4,497.6 of 10,393 s; unreleased reserve 1,985.2 s | docs/303 |
+| every other row of sections 1 to 34 | unchanged | - |
