@@ -31,9 +31,9 @@ def test_candidate_differs_only_as_declared():
     code = [l for l in added if not l.strip().startswith("//")]
     other = [l for l in code if "pos_ok[" not in l and "PS_LIVE" not in l]
     assert [strip(l) for l in other] == [strip(x) for x in (
-        "wire [1:0] shp_ok = {(m1 != 0) && (m1 <= H) && (k1 != 0) && (k1 <= KMAX) && (n1 != 0) && (n1 <= C),",
+        "wire [1:0] shp_ok = {(m1 != 0) && (m1 <= (R - H)) && (k1 != 0) && (k1 <= KMAX) && (n1 != 0) && (n1 <= C),",
         "(m0 != 0) && (m0 <= (((PART != 0) && mode_req) ? H : R)) && (k0 != 0) && (k0 <= KMAX) && (n0 != 0) && (n0 <= C)};",
-        "generate if ((R > (1 << (RW + 1)) - 1) || (C > (1 << (CW + 1)) - 1) || (KMAX > (1 << (KW + 1)) - 1)) begin : g_dk_param_check",
+        "generate if ((R > (1 << (RW + 1)) - 1) || (C > (1 << (CW + 1)) - 1) || (KMAX > (1 << (KW + 1)) - 1) || ((PART != 0) && (R % 2 != 0))) begin : g_dk_param_check",
         "D_K_PRIME_FIELD_WIDTH_TOO_NARROW u_fail ();",
         "end endgenerate")]
 

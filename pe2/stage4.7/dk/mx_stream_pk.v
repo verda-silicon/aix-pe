@@ -1,7 +1,7 @@
 // D-K' INTERMEDIATE SOURCE CANDIDATE (PE-2 Stage 4.7, owner's decision docs/304 section 3; specification docs/307 section 3, reviewed by R-14 before this file was
 // written). NOT BUILT, NOT SIMULATED, NOT FORMALLY EXECUTED under this release; nothing instantiates it. It is pe2/stage4/rtl/mx_stream_p.v (E2, b1e0f11, unchanged and
 // immutable) with exactly the D-K' delta: the module is renamed mx_stream_pk; an elaboration-time parameter check; the wire shp_ok (the whole legal PE shape of a
-// presented start: 1 <= m <= rows of the partition in the requested mode, 1 <= k <= KMAX, 1 <= n <= C, compared on the whole presented fields); and shp_ok conjoined
+// presented start: 1 <= m <= rows of the partition in the requested mode (partition 1: R - H; Stage 4.8), 1 <= k <= KMAX, 1 <= n <= C, compared on the whole presented fields); and shp_ok conjoined
 // into pos_ok for every position. tests/unit/test_pe2_s47_dk_candidate.py checks that no other line differs. The E2 header follows.
 // Stage 4 product-capable streaming matrix engine ENG-P (PE-2, isolated and reversible; governing contract S4C r3: docs/255 + docs/263 + docs/266 section 2 + docs/268;
 // architecture-side contract aix-arch docs/139, E4 revision 3, at 4f6c7f9b). It is pe2/stage3/rtl/mx_stream_r.v (ENG-R, unchanged and immutable) with:
@@ -227,10 +227,11 @@ module mx_stream_pk #(parameter R = 8, parameter C = 8, parameter KMAX = 16, par
   wire [1:0] assoc = {uref[1] && (mode_req == mode) && (m1 == cm[1]) && (n1 == cn[1]) && (tag1 == prtag[1]), uref[0] && (mode_req == mode) && (m0 == cm[0]) && (n0 == cn[0]) && (tag0 == prtag[0])};
   wire [1:0] pos_ok;
   // D-K' (docs/307 section 3.1): the whole legal PE shape on the whole presented fields; constants are untyped parameters, so each comparison is at least 32 bits wide
-  wire [1:0] shp_ok = {(m1 != 0) && (m1 <= H) && (k1 != 0) && (k1 <= KMAX) && (n1 != 0) && (n1 <= C),
+  wire [1:0] shp_ok = {(m1 != 0) && (m1 <= (R - H)) && (k1 != 0) && (k1 <= KMAX) && (n1 != 0) && (n1 <= C),
                        (m0 != 0) && (m0 <= (((PART != 0) && mode_req) ? H : R)) && (k0 != 0) && (k0 <= KMAX) && (n0 != 0) && (n0 <= C)};
   // D-K' representability (docs/307 section 3.1, review R-14 finding B2): every bound must be representable in its presented field; elaboration fails otherwise
-  generate if ((R > (1 << (RW + 1)) - 1) || (C > (1 << (CW + 1)) - 1) || (KMAX > (1 << (KW + 1)) - 1)) begin : g_dk_param_check
+  // Stage 4.8 (docs/311 section 3, aix-arch docs/161 DKS-3 / DKS-4): partition 1 has R - H rows; the parameter domain requires R even when PART != 0, so that R - H = H = R / 2 (NA-K's bound)
+  generate if ((R > (1 << (RW + 1)) - 1) || (C > (1 << (CW + 1)) - 1) || (KMAX > (1 << (KW + 1)) - 1) || ((PART != 0) && (R % 2 != 0))) begin : g_dk_param_check
     D_K_PRIME_FIELD_WIDTH_TOO_NARROW u_fail ();
   end endgenerate
   assign pos_ok[0] = shp_ok[0] && ((pos0 == P_SINGLE) ? ((ps0 == PS_IDLE) && cfg_s[0] && (!uref[0] || klen_ok[0]))
