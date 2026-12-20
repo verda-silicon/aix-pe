@@ -1,0 +1,333 @@
+{
+ "stage": "4.12",
+ "release": "docs/332",
+ "preregistration": "docs/333",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "S411-4": 180,
+  "S411-16": 240,
+  "S411-64": 480
+ },
+ "elaboration_caps": {
+  "S411-4": 6,
+  "S411-16": 6,
+  "S411-64": 6
+ },
+ "per_job": {
+  "S411-4": 120,
+  "S411-16": 120,
+  "S411-64": 180
+ },
+ "allocations": {
+  "S411-4": {
+   "total": 180,
+   "per_job": 120
+  },
+  "S411-16": {
+   "total": 240,
+   "per_job": 120
+  },
+  "S411-64": {
+   "total": 480,
+   "per_job": 180
+  }
+ },
+ "cuts": {
+  "theorem_s": [
+   "acc"
+  ],
+  "grant": [
+   "acc",
+   "g"
+  ]
+ },
+ "retained": {
+  "a.json": "3f046a791fdaf3dea254e08dbf48e94b23b0873fae5de2c55c0892669531ccf7",
+  "b.json": "a57ee47c9b039d4a5504f3489129767b1ea7c8271c522f822904eca0edaabab9",
+  "a_rb.json": "68396c714c6e176ee654ddbf3ecb750dc03632886b977ecee8c21b18b5089c76",
+  "b_rb.json": "f225611ceda4f5de801525d84cb7ffbf2edb493ab7c808f02560e99762af7abc",
+  "struct.ys": "3849b3fc8b42083bb8a954e08b228494def2097404e674b6126cd41e5cb9dc48"
+ },
+ "observed_names": [
+  "abort",
+  "acc",
+  "cf_ok",
+  "cf_part",
+  "cln",
+  "cm",
+  "cn",
+  "cst",
+  "dr",
+  "dsl",
+  "end_ref",
+  "hn",
+  "hu",
+  "hv",
+  "launch_bad",
+  "launch_ok",
+  "lc_fail",
+  "mode",
+  "mode_flush",
+  "pm",
+  "pn",
+  "ppos",
+  "psl",
+  "pslv",
+  "pst",
+  "pu",
+  "pv",
+  "rpr",
+  "scd",
+  "sel",
+  "sm",
+  "snf",
+  "sq",
+  "su",
+  "sv",
+  "uref",
+  "wra",
+  "wrb",
+  "wsl"
+ ],
+ "observed_constants": [
+  "C",
+  "CF_COMMITTED",
+  "CF_EMPTY",
+  "CF_INUSE",
+  "H",
+  "PS_ERROR",
+  "PS_FINAL",
+  "PS_IDLE",
+  "PS_LIVE",
+  "P_FIRST",
+  "P_SINGLE",
+  "R",
+  "RW"
+ ],
+ "forbidden_reads": [
+  "start",
+  "st_refused",
+  "out_data",
+  "out1_data"
+ ],
+ "checks": [
+  {
+   "name": "s412_csr_4x4k4",
+   "allocation": "S411-4",
+   "model": "st:e2mut:4x4k4",
+   "mode": "reanalysis",
+   "depth": 0,
+   "limit": 0,
+   "needs": [],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333",
+   "expect": "NEGATIVE",
+   "reason": "control C-S re-analysed from the retained Stage 4.11 netlists (no elaboration): every docs/328 section 4 criterion"
+  },
+  {
+   "name": "s412_st_4x4k4",
+   "allocation": "S411-4",
+   "model": "st:e2pk:4x4k4",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s412_csr_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_cb1_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl1mut:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s412_st_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333",
+   "expect": "NEGATIVE",
+   "reason": "control C-B1: an injected admission delta (partition 0 refuses k0 = KMAX) must fail the KL-1 boundary lemma"
+  },
+  {
+   "name": "s412_cb2_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl2c:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 20,
+   "needs": [
+    "s412_st_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333",
+   "expect": "NEGATIVE",
+   "trace": true,
+   "reason": "control C-B2: E2 in both copies (the KL-2 control's setting) must fail the KL-2 boundary lemma, the cause attributed from the trace"
+  },
+  {
+   "name": "s412_b1_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl1:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s412_cb1_4x4k4",
+    "s412_st_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_b2_4x4k4",
+   "allocation": "S411-4",
+   "model": "b:kl2:4x4k4",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 30,
+   "needs": [
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_st_16x16k128",
+   "allocation": "S411-16",
+   "model": "st:e2pk:16x16k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_b1_16x16k128",
+   "allocation": "S411-16",
+   "model": "b:kl1:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s412_st_16x16k128",
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_b2_16x16k128",
+   "allocation": "S411-16",
+   "model": "b:kl2:16x16k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 100,
+   "needs": [
+    "s412_st_16x16k128",
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_st_64x64k128",
+   "allocation": "S411-64",
+   "model": "st:e2pk:64x64k128",
+   "mode": "structural",
+   "depth": 0,
+   "limit": 0,
+   "needs": [
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4",
+    "s412_st_16x16k128",
+    "s412_b1_16x16k128",
+    "s412_b2_16x16k128"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_b1_64x64k128",
+   "allocation": "S411-64",
+   "model": "b:kl1:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s412_st_64x64k128",
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4",
+    "s412_st_16x16k128",
+    "s412_b1_16x16k128",
+    "s412_b2_16x16k128"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  },
+  {
+   "name": "s412_b2_64x64k128",
+   "allocation": "S411-64",
+   "model": "b:kl2:64x64k128",
+   "mode": "bmc",
+   "depth": 2,
+   "limit": 170,
+   "needs": [
+    "s412_st_64x64k128",
+    "s412_csr_4x4k4",
+    "s412_cb1_4x4k4",
+    "s412_cb2_4x4k4",
+    "s412_st_4x4k4",
+    "s412_b1_4x4k4",
+    "s412_b2_4x4k4",
+    "s412_st_16x16k128",
+    "s412_b1_16x16k128",
+    "s412_b2_16x16k128"
+   ],
+   "stage": "4.12",
+   "release": "docs/332",
+   "preregistration": "docs/333"
+  }
+ ]
+}

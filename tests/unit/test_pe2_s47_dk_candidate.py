@@ -44,7 +44,7 @@ def test_nothing_instantiates_the_candidate():
         for r, _, fs in os.walk(os.path.join(ROOT, d)):
             for f in fs:
                 q = os.path.relpath(os.path.join(r, f), ROOT)
-                if q.startswith("formal/pe2_p1/") or q in ("tools/pe2_s49_formal.py", "tools/pe2_s411_formal.py"): continue      # Stage 4.9 P1a (docs/317, AM-P1) and Stage 4.11 (docs/327): the only harnesses that instantiate the candidate
+                if q.startswith("formal/pe2_p1/") or q in ("tools/pe2_s49_formal.py", "tools/pe2_s411_formal.py", "tools/pe2_s412_formal.py"): continue      # Stage 4.9 P1a (docs/317, AM-P1), Stage 4.11 (docs/327) and Stage 4.12 S411-R (docs/332): the only harnesses that instantiate the candidate
                 if f.endswith((".v", ".sv", ".vh", ".py", ".ys")) and os.path.join(r, f) != PK:
                     if "mx_stream_pk" in open(os.path.join(r, f), errors="ignore").read(): hits.append(os.path.join(r, f))
     assert hits == []
