@@ -1,0 +1,160 @@
+DRAFT (Stage 4.10), NOT RELEASED: P1b was not released (docs/323 section 3; docs/325). Not reviewed, not committed as a preregistration, never elaborated or run. Kept as inert text for a future decision only.
+
+# DRAFT P1b preregistration (not issued; the number docs/325 went to the P1a-R results): KL-3 and KL-4 on the D-K′ intermediate without NA-K
+
+> Status: **PREREGISTRATION** (owner, docs/322 S49-3). P1b is released by docs/323 section 3, without another owner round, because every P1a-R check has its required class (docs/326 section 1). Committed before any P1b elaboration or solver run, after the non-author review R-19 (section 6).
+> - Runner `tools/pe2_s410b_formal.py`; plan `results/pe2_s4/plan_formal_s410b.json`; test `tests/unit/test_pe2_s410b_plan.py`.
+> - Harness: `formal/pe2_p1/fc_top_lwk.sv`, `m11_top_pk.sv`, `kl3_props.vh` (new); `formal/pe2_s46/m11o_obs.sv` and every earlier property file unchanged.
+> - E2 `b1e0f11` and the intermediate `pe2/stage4.7/dk/mx_stream_pk.v` unchanged. The stopped E2 RF-2 campaign is **not** repeated (S48-3).
+
+## 1. The allocation arithmetic, reconciled (S49-3)
+
+| obligation | docs/320 section 4 per-check caps | sum |
+|---|---|---|
+| KL-3 at 4x4 | base 10, step 10, covers 5 / 10 / 10, control 10 | 55 |
+| KL-3 at 16x16 | base 15, step 20, covers 10 / 45 / 45 | 135 |
+| KL-3 at 64x64 | base 30, step 60, covers 30 / 60 / 60 | 240 |
+| **KL-3** | | **430** |
+| **KL-4** | 4 controls × 25 + 24 components × 30 | **820** |
+| **P1b** | | **1,250** |
+
+**Reconciliation:**
+- **The cause:** docs/320's "KL-3 ≈ 545 s" was an arithmetic error. No check stood behind the 115 s difference; the per-check caps above are the ones docs/320 listed, and they are preregistered unchanged.
+- **The P1b ceiling:** 1,250 s in two separate allocations, P1B-3 (430 s) and P1B-4 (820 s).
+- **The remaining 115 s of the 1,365 s hard limit are UNALLOCATED.** They cannot be used, whether for a retry, a larger limit, an added check or a transfer, and they lapse with P1b.
+- **Elaborations:** P1B-3 has 13 model elaborations and P1B-4 has 28, so 41 = the hard limit, with no margin.
+  - They are counted in `results/pe2_s4/p1b_elaborations.jsonl`, failed attempts and builds with findings included.
+  - A model is elaborated at most once (the runner refuses a second elaboration of the same model). A base and a step of one model are one elaboration.
+
+## 2. KL-3: XK-0 and the partition row-index bounds without NA-K (allocation P1B-3)
+
+### 2.1 Model
+
+**Environment:** `fc_top_lwk.sv` = `formal/pe2_s45/fc_top_lw.sv` (live writes, L-1a) with exactly two changes:
+- the engine is `` `P1_ENG `` (the intermediate; E2 under `P1_ENG_E2`);
+- **`a_shape0` / `a_shape1` are removed**, so m, k and n are free.
+
+**Unchanged from the Stage 4.8 XK-0 models (`g48:xk0`):**
+- `PD_RST_FREE`;
+- the grant `g` cut (every grant schedule), and route T-b at 64x64;
+- the property files of the Stage 4.8 single-engine models;
+- named assumptions `a_reset`, `dut.a_ixr`, `dut.a_ixc`, `a_lw_*`.
+
+**Asserted, in one base / step model per size (`k3:xr`):**
+- the 11 + R + 2C XK-0 lines (`s46_props.vh`, `S46_XK0`);
+- the 12 **row-index-bound** lines (`kl3_props.vh`, `P1_RB`):
+
+| tag | statement | in docs/314 section 1.3 |
+|---|---|---|
+| `[rb_sm]` (4 slots) | a valid slot has 1 ≤ `sm` ≤ M(p, mode) | `sm ≤ M(p, mode)` |
+| `[rb_dr]` (2) | `dr[p] < sm` of a valid draining slot | yes |
+| `[rb_pr0]` | `prow0 < M(0, mode)` with partition 0's draining slot valid | yes |
+| `[rb_pr1]` | `H ≤ prow1 < R` with partition 1's draining slot valid | yes |
+| `[rb_pm]` (2) | a staged job has 1 ≤ `pm` ≤ M(p, mode) | **added** (inductiveness: `sm` is loaded from `pm` at launch, line 331) |
+| `[rb_dr0]` (2) | a free draining slot has `dr[p] = 0` | **added** (inductiveness: `dr` advances only with a valid draining slot and is zeroed at retirement, lines 296-304; otherwise a launch into a free draining slot could start from a stale `dr`) |
+
+Here M(0, mode) = H in SPLIT and R in FULL; M(1) = R − H.
+
+The guards bound the docs/314 statements to the states in which they are meaningful: the drain pointer of a free slot is not a row index. The added lines are stronger premises, not weaker claims.
+
+### 2.2 Checks and acceptance
+
+| check | model | mode, depth | limit | accepted if |
+|---|---|---|---|---|
+| `s410_kl3c_4x4k4` (control) | `k3:xr_c:4x4k4` (E2) | bmc 6 | 10 | FAIL, and every failed assertion is a KL-3 line (an XK-0 or a row-index-bound tag) |
+| `s410_kl3_base_<s>` | `k3:xr:<s>` | bmc 10 / 4 / 4 | 10 / 15 / 30 | PASS |
+| `s410_kl3_ind_<s>` | `k3:xr:<s>` | induction 2 | 10 / 20 / 60 | PASS |
+| `s410_kl3_xc0_<s>`, `xc1`, `xc2` | `k3:xc<i>:<s>` (XK-0 assumed; one cover each, s48 statements) | cover 6 / 10 / 10 | 4x4: 5 / 10 / 10; 16x16: 10 / 45 / 45; 64x64: 30 / 60 / 60 | the cover reached (else VACUOUS) |
+
+**The control's acceptance, derived from every observable consequence:**
+- An illegal start accepted by E2 (no local check) enters the staging registers one cycle later (`pm`, `pk`, `pn`, lines 272, 278).
+- With reset in cycle 0 (`PD_RST_FREE`), the earliest such step is solver step 3; depth 6 leaves margin.
+- The first consequences that any asserted line reads are:
+  - `pm` = 0 or `pm` > M, read by `[rb_pm]`;
+  - `pk` = 0, read by `[xk_pv]`;
+  - `pk` > KMAX, read by `[xk_pk]`.
+- An illegal n alone violates no asserted line at the staging step.
+- Later consequences reach `[rb_sm]`, `[rb_dr]`, `[xk_hkl]` etc. Every one of them is a KL-3 line, and the model has no other assertion.
+- So the acceptance set is all KL-3 tags, of the XK-0 or row-index-bound kind.
+- docs/320 said "fails on an XK-0 line" when the model had no row-index lines; with them in the model, a failure of `[rb_pm]` alone is an equally direct consequence and is accepted.
+- **Limitation:** the control shows that the lines discriminate an engine without the local check in this environment; it does not show which line fails first.
+
+**Dependencies (actual):**
+- the control first;
+- each size after every KL-3 check of the smaller size;
+- the covers after their size's base and step (XK-0 assumed);
+- **every 64x64 check after every 16x16 KL-3 cover** (S48-4, S49-3).
+
+A TIMEOUT or DUT_FAILURE is final; its dependents are NOT_RUN. An INFRA_FAILURE or NEGATIVE_CONTROL_FAILED stops the P1B-3 batch only.
+
+### 2.3 What KL-3 establishes at a size if its base, step and three covers pass (with the control)
+
+On the intermediate, **without any shape assumption**, with live legal-index writes (L-1a), every grant schedule and the control abstraction:
+- every element index the engine holds is inside the block (XK-0);
+- the partition row-index bounds hold.
+
+**At 64x64, route T-b over-approximates the row-conflict stall.**
+
+**Not established:** odd R (AQ-3); illegal write indices (L-1a stays an upstream obligation); cell data.
+
+## 3. KL-4: the RF-2 decomposition without NA-K (allocation P1B-4)
+
+### 3.1 Model
+
+**Environment:** `m11_top_pk.sv` = `formal/pe2_s46/m11_top_lw.sv` with exactly two changes:
+- both copies are the intermediate;
+- **the four `a_shape*` assumptions (both copies) are removed**, so m, k and n are free in both copies.
+
+**The construction is Stage 4.8's `build_m11d` step for step:**
+- the grant cut, R_P, the equal grant schedule;
+- the component restriction of the `u_out` vectors;
+- the observer `formal/pe2_s46/m11o_obs.sv` unchanged;
+- the classification of P's state, checked against E2's Stage 4.4 counts at 4x4.
+
+There are 24 components (oif, e0 to e3, a0, a1, b0 to b3, en per partition) and 4 controls (P's abort free per copy, `S42_CANARY`: the O-IF component and the O-A component of P's first row must fail on `u_out`).
+
+### 3.2 Assumed lemmas: a SCOPE CONDITION of KL-4
+
+**Assumed in both copies:**
+- the lifecycle list (`S4_ANY`);
+- `S42_DR`;
+- XK-0.
+
+| lemma | established where | on the intermediate without NA-K |
+|---|---|---|
+| XK-0 | E2, NA-K, 4x4 | **KL-3 at 4x4** (a prerequisite of every KL-4 check) |
+| lifecycle list, `S42_DR` | E2, NA-K, live writes (Stage 4.5, 4.6) | **NOT established**; P1a-R's KL-1 / KL-2 give a correspondence only with the writes tied (docs/323 section 2.4) |
+
+**Therefore a KL-4 PASS is recorded as "established relative to the lifecycle list and `S42_DR` assumed on the intermediate", not as an unconditional M-11 result on the intermediate.**
+- This follows the principle of docs/322 S49-1: a lemma is re-established, or valid correspondence evidence is given, before it is relied on.
+- Here it is neither, so it is a named open premise.
+- Closing it needs the two lemmas on the intermediate without NA-K, or a live-write KL-1 / KL-2. Neither is authorized.
+
+### 3.3 Checks and acceptance
+
+| check | limit | needs | accepted if |
+|---|---|---|---|
+| `s410_kl4_ctloif<P>_4x4k4`, `s410_kl4_ctla0<P>_4x4k4` (P = 0, 1) | 25 | KL-3 control, base and step at 4x4 | FAIL on `u_obs.u_out` only |
+| `s410_kl4_<comp><P>_4x4k4` (12 per P) | 30 | as above, and the gating control: `a*`, `b*` → `ctla0<P>`; `oif`, `e*`, `en` → `ctloif<P>` (R-15 finding 1) | PASS (bmc 3, one step from R_P, E-7) |
+
+- **Every component is its own obligation.** A TIMEOUT or DUT_FAILURE stops nothing but its own dependents (it has none).
+- **Limits:** 30 s covers the model load (≈ 5 s in R48-O) and step 2. R48-O reached step 2 at 7 s and timed out there; Stage 4.6's full bundle reached step 2 at 24 s.
+- **KL-3 and KL-4 are separate batches.** A failure of KL-3 at 16x16 or 64x64 does not affect KL-4; a failure of KL-3 at 4x4 makes KL-4 NOT_RUN (an actual dependency).
+
+## 4. Order of execution
+
+1. P1B-3.
+2. Then P1B-4, which needs KL-3 at 4x4.
+
+Each runs once. No retry, resumption, limit change or transfer.
+
+## 5. Not done
+
+- No E2 change and no change to the intermediate.
+- No E3 build.
+- No simulation, synthesis, second solver or remote CI.
+- No use of the 115 s.
+
+## 6. Non-author review R-19 (before any P1b elaboration or run)
+
+(Recorded with its dispositions.)

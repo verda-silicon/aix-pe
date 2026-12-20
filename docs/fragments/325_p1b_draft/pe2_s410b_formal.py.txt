@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""PE-2 Stage 4.10 P1b (owner's decision docs/322 S49-3; preregistration docs/325): KL-3 and KL-4 on the D-K' intermediate (pe2/stage4.7/dk/mx_stream_pk.v) WITHOUT
+NA-K's shape bounds, live legal-index writes (L-1a). Released only if every P1a-R check (docs/323) has its required class; the runner refuses otherwise.
+
+    python3 tools/pe2_s410b_formal.py plan          -> results/pe2_s4/plan_formal_s410b.json (builds and runs nothing)
+    python3 tools/pe2_s410b_formal.py run <ALLOC>   the checks of ONE allocation, each ONCE, through tools/pe2_exec.py policy 2
+
+Allocations (docs/325 section 2; hard limits 1,365 solver-seconds and 41 model elaborations, docs/322 S49-3; SEPARATE batches, no transfer):
+    P1B-3  430 s, 13 model elaborations   KL-3: XK-0 and the partition row-index bounds, 3 sizes (base, step, three single-cover models), the E2 control at 4x4
+    P1B-4  820 s, 28 model elaborations   KL-4: the RF-2 decomposition of docs/306 section 2 (Stage 4.8 R48-O construction) at 4x4: 24 components and 4 controls
+    unallocated 115 s: NOT usable (no retry, no expansion, no transfer); it lapses with P1b.
+Every elaboration is counted in results/pe2_s4/p1b_elaborations.jsonl, failed attempts included; a memoized model reused for another check of the same model is not a
+new elaboration. Like the Stage 4.5 to 4.10 runners this runner PATCHES NOTHING. No retry."""
+import json, os, re, shutil, subprocess, sys, time
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path[:0] = [os.path.dirname(__file__)]
+import pe2_s42_formal as T  # noqa: E402
+import pe2_s44_formal as S44  # noqa: E402
+import pe2_s44_m8 as M8  # noqa: E402
+import pe2_s44_m11 as M11  # noqa: E402
+import pe2_s45_formal as S45  # noqa: E402
+import pe2_s46_formal as S46  # noqa: E402
+import pe2_s47_formal as S47  # noqa: E402
+import pe2_s48_formal as S48  # noqa: E402
+import pe2_s49_formal as S49  # noqa: E402
+import pe2_s410_formal as S410  # noqa: E402
+V, CP, X, F, S4, FR = T.V, T.CP, T.X, T.F, T.S4, T.FR
+
+STAGE = "4.10"
+CAPS = {"P1B-3": 430, "P1B-4": 820}
+HARD = dict(seconds=1365, elaborations=41)
+UNALLOCATED = HARD["seconds"] - sum(CAPS.values())                                  # 115 s, not usable
+ELAB_CAPS = {"P1B-3": 13, "P1B-4": 28}
+assert sum(ELAB_CAPS.values()) == HARD["elaborations"] and UNALLOCATED == 115
+PER_JOB = {"P1B-3": 60, "P1B-4": 30}
+ALLOCB = {a: dict(total=CAPS[a], per_job=PER_JOB[a]) for a in CAPS}
+P1 = "formal/pe2_p1/"; PK = S49.PK; TOPLWK = P1 + "fc_top_lwk.sv"; M11PK = P1 + "m11_top_pk.sv"; KL3PROPS = P1 + "kl3_props.vh"
+BUILDB = os.path.join(ROOT, "build", T.STAGE, "formal410b")
+ELAB = os.path.join(T.RES, "p1b_elaborations.jsonl")
+PLANB = os.path.join(T.RES, "plan_formal_s410b.json"); PREREG = "docs/325_pe2_stage4_10_p1b_preregistration.md"
+SRCB = S410.SRC410 + ["tools/pe2_s410b_formal.py", TOPLWK, M11PK, KL3PROPS]
+P1AR = [p["name"] for p in S410.plan410()]                                          # the release condition: every P1a-R check with its required class
+LWN = S45.LWN; NL = 2 * T.NLIST
+SINGLE_PROPS = [T.PROPS, T.PROPS42, M8.PROPS44, S45.PROPS45, S46.PROPS46, S48.PROPS48, KL3PROPS]      # inst48's list (Stage 4.8 XK-0 models) + KL-3's file
+M11_PROPS = [T.PROPS, T.PROPS42, S46.PROPS46]                                                         # inst46('m11')'s list (Stage 4.6 / 4.8 RF-2 models)
+RBT = {"rb_pm", "rb_dr0", "rb_dr", "rb_sm", "rb_pr0", "rb_pr1"}
+NRB = 2 * 3 + 4 + 2
+KL3 = {   # group -> defines, engine, (asserts, assumes beyond the named ones, covers)
+    "xr":   dict(defines=["S46_XK0", "P1_RB"], eng="pk", counts=lambda s: (S46._xkn(s) + NRB, 0, 3)),
+    "xr_c": dict(defines=["S46_XK0", "P1_RB", "P1_ENG_E2"], eng="e2", counts=lambda s: (S46._xkn(s) + NRB, 0, 3)),
+    "xc0":  dict(defines=["S46_XK0_A", "S48_XKC0"], eng="pk", counts=lambda s: (0, S46._xkn(s), 1), cover="[c_xk_pk]"),
+    "xc1":  dict(defines=["S46_XK0_A", "S48_XKC1"], eng="pk", counts=lambda s: (0, S46._xkn(s), 1), cover="[c_xk_row]"),
+    "xc2":  dict(defines=["S46_XK0_A", "S48_XKC2"], eng="pk", counts=lambda s: (0, S46._xkn(s), 1), cover="[c_xk_col]"),
+}
+NAMED3 = sorted(["a_reset"] + T.SYM + LWN)                                          # NA-K's a_shape0 / a_shape1 removed (fc_top_lwk.sv)
+WANT_M11PK = sorted(set(S46.WANT_M11O) - {"a_shape0", "a_shape0b", "a_shape1", "a_shape1b"})
+
+
+# ---------------------------------------------------------------- the elaboration ledger
+def elaborations():
+    return [json.loads(l) for l in open(ELAB)] if os.path.exists(ELAB) else []
+
+
+def _alloc_of(ident): return "P1B-3" if ident.startswith("k3:") else "P1B-4"
+
+
+def _elab_begin(ident):
+    a = _alloc_of(ident); used = [e for e in elaborations() if e["event"] == "begin" and e["alloc"] == a]
+    if len(used) >= ELAB_CAPS[a]: raise V.InfraError(f"ELABORATION CAP: {a} {len(used)} of {ELAB_CAPS[a]} used; {ident} refused")
+    if [e for e in elaborations() if e["event"] == "begin" and e["ident"] == ident]: raise V.InfraError(f"{ident}: already elaborated once in P1b; not elaborated again")
+    os.makedirs(T.RES, exist_ok=True)
+    with open(ELAB, "a") as f: f.write(json.dumps(dict(event="begin", alloc=a, ident=ident, n=len(used) + 1, time=time.strftime("%Y-%m-%dT%H:%M:%S"))) + "\n")
+
+
+def _elab_end(ident, outcome, **kw):
+    with open(ELAB, "a") as f: f.write(json.dumps(dict(event="end", alloc=_alloc_of(ident), ident=ident, outcome=outcome, time=time.strftime("%Y-%m-%dT%H:%M:%S"), **kw)) + "\n")
+
+
+# ---------------------------------------------------------------- engine copies with the property files
+def inst(eng, props):
+    src_p = PK if eng == "pk" else T.ENGP
+    src = open(os.path.join(ROOT, src_p)).read(); assert src.count("endmodule") == 1; i = src.rindex("endmodule")
+    out = src[:i] + "".join(f'`include "{p}"\n' for p in props) + src[i:]
+    tag = ("single" if props == SINGLE_PROPS else "m11") + "_" + eng
+    p = os.path.join(BUILDB, "src", tag, os.path.basename(src_p)); os.makedirs(os.path.dirname(p), exist_ok=True)
+    if not os.path.exists(p) or open(p).read() != out: open(p, "w").write(out)
+    return os.path.relpath(p, ROOT)
+
+
+def _key(ident, files):
+    return CP.cache_key(CP.sources_closure(files), T.TOOLS + [os.path.abspath(__file__)], CP.H([F.params(ident.split(":")[-1]), ident]))
+
+
+def _memo(work, key):
+    memo = os.path.join(work, "built.json")
+    if os.path.exists(memo):
+        d = json.load(open(memo))
+        if d.get("key") == key and os.path.exists(d["model"]) and CP.sha(d["model"]) == d["sha"]: return d
+    return None
+
+
+def provenance(rb, size, mod):
+    f = []; vs = rb.get(mod, [])
+    if len(vs) != 1: return [f"{mod}: {len(vs)} elaborated parameter variants, exactly one expected"], "-", "-"
+    if vs[0].get("PART") != 1 or vs[0].get("R", 1) % 2 != 0: f.append(f"{mod} outside the D-K' domain: PART={vs[0].get('PART')} R={vs[0].get('R')}")
+    extra = sorted(set(rb) - {mod, "mx_cell", "win2f32", "fc_top", "m11_top"})
+    if extra: f.append(f"parameterized modules outside the design list: {extra}")
+    label = h = "-"
+    try: h, label = CP.combine(S4.records({"mx_stream_p": vs, **{k: v for k, v in rb.items() if k in ("mx_cell", "win2f32")}}, size))
+    except CP.Refused as e: f.append(f"CONFIGURATION REFUSED: {str(e)[-300:]}")
+    return f, label, h
+
+
+# ---------------------------------------------------------------- KL-3 models: k3:<group>:<size> (the Stage 4.8 build_g48 construction, engine and top replaced)
+def build_k3(ident):
+    _, g, size = ident.split(":"); G = KL3[g]
+    cuts = ["g"] + S4.CUTS[size]; defs = ["PD_RST_FREE"] + G["defines"]
+    eng = inst(G["eng"], SINGLE_PROPS); mod = "mx_stream_pk" if G["eng"] == "pk" else "mx_stream_p"
+    work = os.path.join(BUILDB, "models", ident.replace(":", "_"))
+    key = _key(ident, [TOPLWK, PK, T.ENGP, T.STUBS, "formal/pe2_pd/cell_ctl.vh"] + SINGLE_PROPS)
+    d = _memo(work, key)
+    if not d:
+        if not os.path.exists(os.path.join(ROOT, eng)): raise V.InfraError(f"{ident}: engine copy missing")
+        _elab_begin(ident); t0 = time.time()
+        if os.path.exists(work): shutil.rmtree(work)
+        os.makedirs(work); rb = os.path.join(work, "rb.json"); cl = os.path.join(work, "cut.log")
+        post = [f"write_json {rb}", "flatten"] + [f"select -assert-count 1 w:dut.{c}" for c in cuts] + [f"tee -o {cl} cutpoint " + " ".join(f"w:dut.{c}" for c in cuts), "opt_clean -purge"]
+        try:
+            el, model = V.elaborate(dict(top="fc_top", sources=[TOPLWK, eng, T.STUBS], params=F.params(size), defines=defs, post_prep=post), work)
+            f, label, h = provenance(CP.parse_yosys_json(rb), size, mod); os.remove(rb)
+            cut_made = re.findall(r"Making wire fc_top\.dut\.(\w+) a cutpoint", open(cl).read())
+        except Exception as e:
+            _elab_end(ident, "FAILED", error=f"{type(e).__name__}: {e}"[-600:], wall_s=round(time.time() - t0, 1)); raise
+        d = dict(model=model, sha=CP.sha(model), el=el, label=label, hash=h, prov=f, cut_made=cut_made, key=key, wall_s=round(time.time() - t0, 1))
+        json.dump(d, open(os.path.join(work, "built.json"), "w")); S4.rec_build(ident, d["wall_s"], d["sha"])
+        _elab_end(ident, "OK", sha=d["sha"], wall_s=d["wall_s"])
+    a, u, c = G["counts"](size); el = d["el"]; f = list(d["prov"])
+    named = sorted(x for x in el["assumes"] if "props.vh:" not in x)
+    exp = dict(asserts=a, assumes=len(NAMED3) + u, covers=c)
+    f += [f"{ident}: PROPERTY COUNT {k}: expected {exp[k]}, elaborated {len(el[k])}" for k in exp if len(el[k]) != exp[k]]
+    if named != NAMED3: f.append(f"{ident}: NAMED ASSUMPTIONS {named}, expected {NAMED3}")
+    if sorted(d["cut_made"]) != sorted(cuts): f.append(f"{ident}: cut points made {d['cut_made']}, expected {cuts}")
+    if g.startswith("xr"):                                                       # the asserted lines are exactly the XK-0 lines and the row-index bounds
+        files = S48._locs(el["asserts"]); want = {"s46_props.vh", "kl3_props.vh"}
+        if {k.split(":")[0] for k in files} != want: f.append(f"{ident}: asserted lines from {sorted({k.split(':')[0] for k in files})}, expected {sorted(want)}")
+    if "cover" in G:
+        lines = [i + 1 for i, l in enumerate(open(os.path.join(ROOT, S48.PROPS48))) if G["cover"] in l]
+        if list(S48._locs(el["covers"])) != [f"s48_props.vh:{n}" for n in lines]: f.append(f"{ident}: covers {dict(S48._locs(el['covers']))}, expected only {G['cover']}")
+    return dict(model=d["model"], sha=d["sha"], el={k: len(v) for k, v in el.items()}, label=d["label"], hash=d["hash"], cuts=cuts, defines=defs, size=size, findings=f, top=TOPLWK, engine=mod)
+
+
+# ---------------------------------------------------------------- KL-4 models: k4:m11d<P>_<comp>[_canary]:4x4k4 (the Stage 4.8 build_m11d construction, top replaced)
+def build_k4(ident):
+    _, v, size = ident.split(":"); canary = v.endswith("_canary"); v = v.replace("_canary", ""); P = int(v[4]); comp = v.split("_", 1)[1]
+    assert v == f"m11d{P}_{comp}" and comp in S48.comps(size)
+    eng = inst("pk", M11_PROPS); work = os.path.join(BUILDB, "models", ident.replace(":", "_"))
+    defs = ["S4_ANY", "S42_DR_A", "S46_XK0_A"] + (["S42_CANARY"] if canary else []); dd = " ".join("-D" + x for x in defs)
+    key = _key(ident, [M11PK, PK, T.STUBS, "formal/pe2_pd/cell_ctl.vh", S46.M11OBS] + M11_PROPS)
+    d = _memo(work, key)
+    if d: return d["out"]
+    _elab_begin(ident); t0 = time.time()
+    if os.path.exists(work): shutil.rmtree(work)
+    os.makedirs(work)
+    try: out = _build_k4(ident, work, eng, P, comp, size, defs, dd)
+    except Exception as e:
+        _elab_end(ident, "FAILED", error=f"{type(e).__name__}: {e}"[-600:], wall_s=round(time.time() - t0, 1)); raise
+    json.dump(dict(key=key, model=out["model"], sha=out["sha"], out=out), open(os.path.join(work, "built.json"), "w")); S4.rec_build(ident, round(time.time() - t0, 1), out["sha"])
+    _elab_end(ident, "OK" if not out["findings"] else "FINDINGS", findings=out["findings"][:6], sha=out["sha"], wall_s=round(time.time() - t0, 1))
+    return out
+
+
+def _build_k4(ident, work, eng, P, comp, size, defs, dd):
+    q = dict(F.params(size), P=P); il = os.path.join(work, "base.il"); js = os.path.join(work, "base.json"); rb = os.path.join(work, "rb.json"); cl = os.path.join(work, "cut.log")
+    FR.ys(f"read_verilog -formal -sv {dd} {M11PK} {eng} {T.STUBS}\nchparam {' '.join(f'-set {a} {b}' for a, b in q.items())} m11_top\nhierarchy -top m11_top\nproc\nwrite_json {rb}\nflatten\n"
+          f"select -assert-count 1 w:u0.g\nselect -assert-count 1 w:u1.g\ntee -o {cl} cutpoint w:u0.g w:u1.g\n"
+          f"rename -top m11_top\nmemory_collect\nmemory_map\nwrite_rtlil -readable {il}\nwrite_json {js}\n", work, "base")
+    par = CP.parse_yosys_json(rb); os.remove(rb); mod = json.load(open(js))["modules"]["m11_top"]
+    pf, label, hh = provenance(par, size, "mx_stream_pk"); f = [f"{ident}: {x}" for x in pf]
+    cut = re.findall(r"Making wire \S*m11_top\.(u[01]\.g) a cutpoint", open(cl).read())
+    if sorted(cut) != ["u0.g", "u1.g"]: f.append(f"{ident}: grant cut points made {cut}, expected u0.g, u1.g")
+    cls, unknown, counts = T.classify_ff(mod, size, lambda pv_: pv_ == P or pv_ == "both")
+    if unknown: f.append(f"{ident}: UNCLASSIFIED FLIP-FLOP BITS: {unknown[:8]}")
+    pa, pb = cls[0], cls[1]
+    if [x[0][3:] + str(x[1]) for x in pa] != [x[0][3:] + str(x[1]) for x in pb]: f.append(f"{ident}: the two copies' P-state lists differ")
+    grp = {e: {c: [x for x in (pa if e == 0 else pb) if M11.comp_of(x[0]) == c] for c in ("ctl", "mem", "buf", "arr")} for e in (0, 1)}
+    nbits = {c: len(grp[0][c]) for c in ("ctl", "mem", "buf", "arr")}
+    nets = mod["netnames"]; po = [("pout_a", i) for i in range(len(nets["pout_a"]["bits"]))]; pq = [("pout_b", i) for i in range(len(nets["pout_b"]["bits"]))]
+    r_, c_, _ = T.SIZES[size]; h = r_ // 2
+    rows = list(range(0, h) if P == 0 else range(h, r_))
+    cin_rows = [[f"a_h[{i * (c_ + 1)}]", f"v_h[{i * (c_ + 1)}]", f"f_h[{i * (c_ + 1)}]"] for i in rows]
+    cin_cols = [(f"b_v[{j}]" if P == 0 else f"cut_w[{j}]") for j in range(c_)]
+    cin = [x[0] for x in cin_rows] + [x[1] for x in cin_rows] + [x[2] for x in cin_rows] + cin_cols
+    for x in cin:
+        for e in ("u0.", "u1."):
+            if e + x not in nets: f.append(f"{ident}: cell-input net {e + x} not found")
+    cin = [x for x in cin if "u0." + x in nets and "u1." + x in nets]
+    ia = [("u0." + x, i) for x in cin for i in range(len(nets["u0." + x]["bits"]))] + [("u0.en", P)]
+    ib = [("u1." + x, i) for x in cin for i in range(len(nets["u1." + x]["bits"]))] + [("u1.en", P)]
+    eb = [f"g_conv[{j}].ebase" for j in range(c_)]
+    ea_ = [("u0." + x, i) for x in eb if "u0." + x in nets for i in range(len(nets["u0." + x]["bits"]))]
+    eb_ = [("u1." + x, i) for x in eb if "u1." + x in nets for i in range(len(nets["u1." + x]["bits"]))]
+    parts, pf = S48.partition_bits(P, size, po, pq, ia, ib, ea_, eb_, cin_rows, cin_cols); f += [f"{ident}: {x}" for x in pf]
+    so, sq_, si, sj, se, sf = parts[comp]
+    par_ = dict(NC_=max(1, nbits["ctl"]), NM=max(1, nbits["mem"]), NB=max(1, nbits["buf"]), NA=max(1, nbits["arr"]), NO=max(1, len(so)), NI=max(1, len(si)), NE=max(1, len(se)))
+    con = dict(clk="\\clk", ca_=T.vec(grp[0]["ctl"]), cb_=T.vec(grp[1]["ctl"]), ma=T.vec(grp[0]["mem"]), mb=T.vec(grp[1]["mem"]), ba=T.vec(grp[0]["buf"]), bb=T.vec(grp[1]["buf"]),
+               aa=T.vec(grp[0]["arr"]), ab=T.vec(grp[1]["arr"]), oa=T.vec(so), ob=T.vec(sq_), ia=T.vec(si), ib=T.vec(sj), ea=T.vec(se), eb=T.vec(sf),
+               va=f"\\u0.out_valid [{P}]", vb=f"\\u1.out_valid [{P}]", ga="\\u0.g", gb="\\u1.g")
+    cell = T.cell_text("\\u_obs", "\\m11o_obs", par_, con)
+    new, _ = FR.edit(open(il).read(), lambda it: "keep", cell); pil = os.path.join(work, "patched.il"); open(pil, "w").write(new)
+    lst = {kk: os.path.join(work, kk + ".txt") for kk in ("assert", "assume", "cover")}; fj = os.path.join(work, "final.json")
+    FR.ys(f"read_rtlil {pil}\nread_verilog -formal -sv {dd} {S46.M11OBS}\nhierarchy -top m11_top\nprep -top m11_top\nflatten\nopt_clean\nwrite_json {fj}\nasync2sync\nchformal -lower\ndffunmap\n" +
+          "".join(f"tee -q -o {p_} select -list t:${kk}\n" for kk, p_ in lst.items()) + f"write_smt2 -wires {os.path.join(work, 'model.smt2')}\n", work, "model")
+    os.remove(pil); os.remove(il); os.remove(js)
+    live_tmp = S46.temps_alive46(fj); os.remove(fj)
+    if live_tmp: f.append(f"{ident}: EXCLUDED PROCESS TEMPORARIES SURVIVE IN THE MODEL: {live_tmp[:6]}")
+    names = lambda p_: sorted(l.strip().split("/", 1)[-1] for l in open(p_) if l.strip()) if os.path.exists(p_) else []
+    el = dict(asserts=names(lst["assert"]), assumes=names(lst["assume"]), covers=names(lst["cover"])); model = os.path.join(work, "model.smt2")
+    named = sorted(a for a in el["assumes"] if "props.vh:" not in a)
+    if named != WANT_M11PK: f.append(f"{ident}: NAMED ASSUMPTIONS {named}, expected {WANT_M11PK}")
+    if sorted(el["asserts"]) != ["u_obs.u_out"]: f.append(f"{ident}: ASSERTIONS {el['asserts']}, expected ['u_obs.u_out']")
+    exp = dict(assumes=len(WANT_M11PK) + 2 * (NL + 2 * 14 + S46._xkn(size)), covers=1)
+    for kk in exp:
+        if len(el[kk]) != exp[kk]: f.append(f"{ident}: PROPERTY COUNT {kk}: expected {exp[kk]}, elaborated {len(el[kk])}")
+    ref = S46.REF_M11[P]
+    if size == "4x4k4" and (len(pa) != ref[0] or {"comp_" + c: nbits[c] for c in nbits} != ref[1]): f.append(f"{ident}: P-state classification {len(pa)} {nbits} differs from E2's (Stage 4.4) {ref}")
+    return dict(model=model, sha=CP.sha(model), el={kk: len(x) for kk, x in el.items()}, label=label, hash=hh, cuts=["u0.g", "u1.g"], defines=defs, size=size, findings=f,
+                component=comp, component_bits=dict(oa=len(so), ia=len(si), ea=len(se)), top=M11PK, engine="mx_stream_pk")
+
+
+def buildb(m):
+    return build_k3(m) if m.startswith("k3:") else build_k4(m)
+
+
+def negative_okb(model, failed):
+    if not failed: return False
+    if model.startswith("k4:"): return sorted(failed) == ["u_obs.u_out"]
+    ok = S46.XKT | RBT; cache = {}
+    def tag(a):
+        mm = re.search(r"(formal/[\w/]+\.vh):(\d+)", a)
+        if not mm or not mm.group(1).endswith(("s46_props.vh", "kl3_props.vh")): return None
+        if mm.group(1) not in cache: cache[mm.group(1)] = S46._tags(mm.group(1))
+        return cache[mm.group(1)].get(int(mm.group(2)))
+    return all(tag(a) in ok for a in failed)
+
+
+# ---------------------------------------------------------------- the plan (docs/325)
+SIZES = ("4x4k4", "16x16k128", "64x64k128")
+L3 = {"4x4k4": dict(base=(10, 10), ind=10, cov=(5, 10, 10)), "16x16k128": dict(base=(4, 15), ind=20, cov=(10, 45, 45)), "64x64k128": dict(base=(4, 30), ind=60, cov=(30, 60, 60))}
+COVD = (6, 10, 10)
+
+
+def planb():
+    P = []
+    def j(name, alloc, model, mode, depth, limit, needs=(), **kw):
+        P.append(dict(name=name, allocation=alloc, model=model, mode=mode, depth=depth, limit=limit, needs=list(needs), stage=STAGE, release="docs/322", preregistration="docs/325", **kw))
+    # ---- P1B-3 (KL-3): the control first; each size after every KL-3 check of the smaller size; covers after their size's base and step; every 64x64 check after
+    #      every 16x16 KL-3 cover (S48-4 / docs/322 S49-3)
+    ctl = "s410_kl3c_4x4k4"
+    j(ctl, "P1B-3", "k3:xr_c:4x4k4", "bmc", 6, 10, expect="NEGATIVE", reason="KL-3 control: E2 in the same environment (no shape assumption): must fail, on XK-0 or row-index-bound lines only")
+    prev = [ctl]
+    for s in SIZES:
+        (db, lb), li, lc = L3[s]["base"], L3[s]["ind"], L3[s]["cov"]
+        b, i = f"s410_kl3_base_{s}", f"s410_kl3_ind_{s}"
+        j(b, "P1B-3", f"k3:xr:{s}", "bmc", db, lb, prev)
+        j(i, "P1B-3", f"k3:xr:{s}", "induction", 2, li, [b] + prev)
+        cov = []
+        for g, d, lim in zip(("xc0", "xc1", "xc2"), COVD, lc):
+            n = f"s410_kl3_{g}_{s}"; j(n, "P1B-3", f"k3:{g}:{s}", "cover", d, lim, [b, i] + prev, reason="XK-0 assumed: established at the size by its base and step first"); cov.append(n)
+        prev = prev + [b, i] + cov
+    # ---- P1B-4 (KL-4): per partition the two controls, then the 12 components, each its own obligation; every check after KL-3 at 4x4 (XK-0 assumed)
+    k3_4 = ["s410_kl3_base_4x4k4", "s410_kl3_ind_4x4k4", ctl]
+    for p in (0, 1):
+        c = [f"s410_kl4_ctloif{p}_4x4k4", f"s410_kl4_ctla0{p}_4x4k4"]
+        j(c[0], "P1B-4", f"k4:m11d{p}_oif_canary:4x4k4", "bmc", 3, 25, k3_4, expect="NEGATIVE", reason="control: P's abort free per copy; the O-IF component must fail")
+        j(c[1], "P1B-4", f"k4:m11d{p}_a0_canary:4x4k4", "bmc", 3, 25, k3_4, expect="NEGATIVE", reason="control: P's abort free per copy; the O-A component of P's first row must fail")
+        for comp in S48.comps("4x4k4"):
+            j(f"s410_kl4_{comp}{p}_4x4k4", "P1B-4", f"k4:m11d{p}_{comp}:4x4k4", "bmc", 3, 30, k3_4 + ([c[1]] if comp[0] in "ab" else [c[0]]))
+    names = [p["name"] for p in P]; assert len(set(names)) == len(names)
+    prevn = {p["name"] for f in (T.plan42, S44.plan44, S45.plan45, S46.plan46, S47.plan47, S48.plan48, S49.plan49, S410.plan410) for p in f()}
+    assert not (set(names) & prevn), set(names) & prevn
+    for a in CAPS:
+        Ls = [p["limit"] for p in P if p["allocation"] == a]; assert Ls and max(Ls) <= ALLOCB[a]["per_job"] and sum(Ls) == CAPS[a], (a, sum(Ls))
+        assert len({p["model"] for p in P if p["allocation"] == a}) == ELAB_CAPS[a], a
+    assert not S4.check_plan_depths(P)
+    return P
+
+
+def released():
+    """docs/323 section 3: every P1a-R check has its required class in the ledger"""
+    res = {}
+    for l in open(T.LEDGER):
+        e = json.loads(l)
+        if e.get("event") == "result" and e.get("name") in P1AR: res[e["name"]] = e["class"]
+    want = {n: ("EXPECTED_NEGATIVE" if n == S410.CTRL else "PASS") for n in P1AR}
+    bad = {n: res.get(n, "absent") for n in P1AR if res.get(n) != want[n]}
+    return not bad, bad
+
+
+def pre_committedb():
+    f = []
+    def g(*a):
+        r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode: f.append(f"git {' '.join(a[:3])}: exit {r.returncode}: {r.stderr.strip()[:200]}")
+        return r.stdout
+    try:
+        if json.loads(g("show", "HEAD:results/pe2_s4/plan_formal_s410b.json"))["checks"] != json.loads(json.dumps(planb())): f.append("results/pe2_s4/plan_formal_s410b.json in HEAD is not the plan of this runner")
+    except Exception:
+        f.append("results/pe2_s4/plan_formal_s410b.json is not committed")
+    if not g("log", "--format=%H", "-1", "--", PREREG).strip(): f.append(f"the preregistration {PREREG} is not committed")
+    dirty = g("status", "--porcelain", "--", "tools", "formal", "pe2", PREREG, "results/pe2_s4/plan_formal_s410b.json").strip()
+    if dirty: f.append(f"uncommitted runner, harness, engine or preregistration changes: {dirty[:300]}")
+    ok, bad = released()
+    if not ok: f.append(f"P1b NOT RELEASED (docs/323 section 3): P1a-R checks without their required class: {bad}")
+    try: V.snapshot()
+    except Exception as e: f.append(f"pinned snapshot: {e}")
+    return f + [f"source missing: {x}" for x in SRCB if not os.path.exists(os.path.join(ROOT, x))]
+
+
+def runb(alloc):
+    PB = planb(); mine = [p for p in PB if p["allocation"] == alloc]
+    b = X.Batch(T.STAGE, T.LEDGER, ALLOCB); started = set(b.started())
+    P = S4.dep_order([p for p in mine if p["name"] not in started]); want = sum(p["limit"] for p in P)
+    left = round(ALLOCB[alloc]["total"] - b.used(alloc), 1)
+    if not P: print(alloc, "nothing left to start"); return {}
+    if left < want or b.used(alloc) != 0:
+        print(f"{alloc}: STOP before starting: pending {want} s vs ledger balance {left} s (used {b.used(alloc)} s; a fresh allocation expected)"); return {}
+    print(f"{alloc}: pending {want} s <= ledger balance {left} s")
+    built = {}
+    def pre_static():
+        return S4.C.pre_tools() + pre_committedb()
+    def pre_build():                                                   # no model is built here; each check builds its own model (fail-fast per obligation)
+        return []
+    def job(p):
+        def execute(ctx):
+            try: m = built[p["model"]] = built.get(p["model"]) or buildb(p["model"])
+            except Exception as e:
+                return "ERROR", 0.0, dict(detail=f"model {p['model']}: BUILD FAILED: {type(e).__name__}: {e}"[-700:])
+            if m["findings"]: return "ERROR", 0.0, dict(detail=f"model {p['model']}: BUILD FINDINGS: {m['findings'][:4]}"[-700:])
+            man = V.manifest(T.STAGE, "formal__" + p["name"], [os.path.join(ROOT, x) for x in SRCB], dict({k: v for k, v in p.items() if k != "name"}, model_sha256=m["sha"], cuts=m["cuts"], defines=m["defines"]), f"python3 tools/pe2_s410b_formal.py run {alloc}", out=os.path.join(T.RES, "manifests"))
+            kept = os.path.join(T.RES, "solver_logs", p["name"] + ".log"); os.makedirs(os.path.dirname(kept), exist_ok=True)
+            stt, cost, d = S4.smtbmc_kept(m["model"], p["mode"], p["depth"], p["limit"], kept, None)
+            d["solver_log"] = os.path.relpath(kept, ROOT); d["solver_log_sha256"] = CP.sha(kept)
+            if stt in ("PASS", "FAIL"):
+                lg = open(kept).read()
+                if S4.log_status(lg) != stt: stt = "ERROR"; d["tail"] = f"runner status disagrees with the solver log ({S4.log_status(lg)})"
+                elif p["mode"] == "cover":
+                    rc, uc, _ = S4.cover_cells(lg); d["covers_reached_cells"] = rc; d["covers_unreached"] = uc; d["covers_reached"] = rc
+            if p.get("expect") == "NEGATIVE" and stt == "FAIL" and not negative_okb(p["model"], d["asserts_failed"]):
+                stt = "ERROR"; d["tail"] = f"negative control model: assertions other than the control's own failed: {d['asserts_failed'][:6]}"
+            if p["mode"] == "cover" and (stt == "FAIL" or (stt == "PASS" and (d["covers_unreached"] or len(d["covers_reached"]) != m["el"]["covers"]))): stt = "VACUOUS"
+            return stt, cost, dict(manifest=man["name"], model_sha256=m["sha"], config_label=m["label"], config_hash=m["hash"], elaborated=m["el"], cuts=m["cuts"], defines=m["defines"], size=m["size"], mode=p["mode"], depth=p["depth"],
+                                   detail=str(d.get("asserts_failed") or d.get("covers_unreached") or d.get("tail") or ""), **{k: d[k] for k in ("command", "covers_reached", "covers_unreached", "asserts_failed", "cover_steps", "solver_log", "solver_log_sha256", "last_step") if k in d},
+                                   **{k: m[k] for k in ("component", "component_bits", "top", "engine") if k in m})
+        return dict(name=p["name"], allocation=p["allocation"], limit=p["limit"], kind="formal", expect=p.get("expect", "PASS"), essential=True, needs=p["needs"], execute=execute, info=dict(model=p["model"], mode=p["mode"], depth=p["depth"]))
+    out = b.run([job(p) for p in P], checks=[pre_static, pre_build])
+    print(json.dumps(b.accounting()[alloc]))
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a == ["plan"]:
+        os.makedirs(T.RES, exist_ok=True); P = planb()
+        json.dump(dict(stage=STAGE, release="docs/322", preregistration="docs/325", policy=X.POLICY, caps=CAPS, hard_limits=HARD, unallocated_seconds=UNALLOCATED, elaboration_caps=ELAB_CAPS,
+                       allocations=ALLOCB, released_by=P1AR, checks=P), open(PLANB, "w"), indent=1)
+        print(len(P), {x: sum(p["limit"] for p in P if p["allocation"] == x) for x in CAPS})
+    elif len(a) == 2 and a[0] == "run" and a[1] in CAPS:
+        runb(a[1])
+    else:
+        sys.exit(__doc__)

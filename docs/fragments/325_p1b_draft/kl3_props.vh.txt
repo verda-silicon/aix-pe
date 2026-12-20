@@ -1,0 +1,27 @@
+// PE-2 Stage 4.10 P1b KL-3 (owner's decision docs/322 S49-3; preregistration docs/325): the PARTITION ROW-INDEX BOUNDS of docs/314 section 1.3 (KL-3), included by
+// a generated line before `endmodule` of a copy of the D-K' intermediate (or, for the KL-3 control, of E2), AFTER the Stage 4 to 4.8 property files. Reads engine
+// signals only; nothing outside an `ifdef. Every property is guarded by rst_n and carries a trailing tag `// [name]`.
+// M(p, mode): the rows of partition p in the current mode: M(0) = H in SPLIT (PART != 0 and mode = 1), R in FULL; M(1) = R - H.
+// The docs/314 bounds are [rb_sm] (sm <= M of every valid slot), [rb_dr] (dr[p] < sm of the draining slot), [rb_pr0] (prow0 < M(0, mode)) and [rb_pr1]
+// (H <= prow1 < R). [rb_pm] (the staged job, the source of sm at launch) and [rb_dr0] (dr[p] = 0 while the draining slot is free; dr advances only with a valid
+// draining slot and is zeroed at its retirement) are stated with them so that the group is inductive: without them an induction step may start from a staged
+// job with an out-of-range m, or a free draining slot with a stale drain pointer, which E2's text excludes (lines 256-262, 296-304, 331).
+`ifdef P1_RB
+  genvar p1p, p1s;
+  generate for (p1p = 0; p1p < 2; p1p = p1p + 1) begin : p1_rbp
+    always @(posedge clk) if (rst_n) begin
+      assert (!pv[p1p] || (pm[p1p] >= 1 && pm[p1p] <= ((p1p == 0) ? (((PART != 0) && mode) ? H : R) : (R - H))));      // [rb_pm]  the staged job's m
+      assert (sv[2 * p1p + dsl[p1p]] || dr[p1p] == 0);                                                              // [rb_dr0] a free draining slot has dr = 0
+      assert (!sv[2 * p1p + dsl[p1p]] || dr[p1p] < sm[2 * p1p + dsl[p1p]]);                                         // [rb_dr]  dr < sm of the draining slot
+    end
+  end endgenerate
+  generate for (p1s = 0; p1s < 4; p1s = p1s + 1) begin : p1_rbs
+    always @(posedge clk) if (rst_n) begin
+      assert (!sv[p1s] || (sm[p1s] >= 1 && sm[p1s] <= ((p1s >= 2) ? (R - H) : (((PART != 0) && mode) ? H : R))));      // [rb_sm]  1 <= sm <= M(p, mode) of every valid slot
+    end
+  end endgenerate
+  always @(posedge clk) if (rst_n) begin
+    assert (!sv[{1'b0, dsl[0]}] || prow0 < (((PART != 0) && mode) ? H : R));                                        // [rb_pr0] prow0 < M(0, mode)
+    assert ((PART == 0) || !sv[{1'b1, dsl[1]}] || (prow1 >= H && prow1 < R));                                       // [rb_pr1] H <= prow1 < R
+  end
+`endif

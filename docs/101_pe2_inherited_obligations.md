@@ -710,3 +710,14 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | record corrections | M8-L, M8-A, XK-0 64x64, I-2 steps NOT_RUN in the present-status records; the docs/316 ledger controls | docs/320 |
 | solver time | 1.4 s; cumulative 4,885.1 of 10,393 s; MA-7 571.1 s | docs/321 |
 | every other row of sections 1 to 37 | unchanged | - |
+
+## 39. Update at the Stage 4.10 submission (docs/322 to docs/326). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.10 submitted on `pe2/stage4.10`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/326 |
+| M-8 | RF-1b diagnosis accepted within 4x4 (S49-1); `s48_m8t_ind_4x4k4` DUT_FAILURE retained; not a progress proof; M8-T / L / A carried to E3, head lemma to be re-established there | docs/322 |
+| D-K′ P1a-R | control EXPECTED_NEGATIVE (u_out, cause attributed, stored model); **KL-0 ESTABLISHED 4x4 / 16x16 / 64x64**; KL-1, KL-2 TIMEOUT at 4x4 (NOT established); P1b NOT released | docs/325 |
+| Architecture handoff | AQ-2b, AQ-3, AQ-5 to AQ-10 requested for r7; contracts remain proposals | docs/324 |
+| solver time | 41.3 s; cumulative 4,926.4 of 10,393 s; P1A's remaining 532.8 s and 4 elaborations lapse | docs/326 |
+| every other row of sections 1 to 38 | unchanged | - |

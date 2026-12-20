@@ -1,0 +1,64 @@
+"""Stage 4.10 P1b (docs/322 S49-3, docs/325): the reconciled arithmetic (430 + 820 = 1,250 s of 1,365; 115 s unallocated; 13 + 28 = 41 elaborations), the KL-3 and KL-4 tops
+differ from their sources only as declared, the row-index-bound file, the dependency rules (64x64 KL-3 after every 16x16 KL-3 cover; KL-4 after KL-3 at 4x4), names
+new, release only after P1a-R, and the runner patches nothing and counts every elaboration. Pure Python: builds and runs nothing."""
+import json, os, re, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import pe2_s410b_formal as B  # noqa: E402
+
+rd = lambda p: open(os.path.join(ROOT, p)).read()
+
+
+def test_arithmetic():
+    P = B.planb()
+    assert B.CAPS == {"P1B-3": 430, "P1B-4": 820} and B.HARD == dict(seconds=1365, elaborations=41) and B.UNALLOCATED == 115
+    assert {a: sum(p["limit"] for p in P if p["allocation"] == a) for a in B.CAPS} == B.CAPS
+    assert {a: len({p["model"] for p in P if p["allocation"] == a}) for a in B.CAPS} == B.ELAB_CAPS == {"P1B-3": 13, "P1B-4": 28}
+    k3 = {p["name"]: p["limit"] for p in P if p["allocation"] == "P1B-3"}
+    assert sum(v for n, v in k3.items() if n.endswith("4x4k4")) == 55 and sum(v for n, v in k3.items() if n.endswith("16x16k128")) == 135 and sum(v for n, v in k3.items() if n.endswith("64x64k128")) == 240
+
+
+def test_dependencies():
+    P = {p["name"]: p for p in B.planb()}
+    cov16 = [n for n in P if "_xc" in n and n.endswith("16x16k128")]; assert len(cov16) == 3
+    for n, p in P.items():
+        if n.startswith("s410_kl3") and n.endswith("64x64k128"): assert set(cov16) <= set(p["needs"]), n
+        if n.startswith("s410_kl4"): assert {"s410_kl3_base_4x4k4", "s410_kl3_ind_4x4k4", "s410_kl3c_4x4k4"} <= set(p["needs"]), n
+        if n.startswith("s410_kl4") and not n.startswith("s410_kl4_ctl"):
+            comp = n[len("s410_kl4_"):-len("0_4x4k4")]; pp = n[-len("0_4x4k4")]
+            assert (f"s410_kl4_ctla0{pp}_4x4k4" if comp[0] in "ab" else f"s410_kl4_ctloif{pp}_4x4k4") in p["needs"], n
+        for d in p["needs"]: assert d in P, (n, d)
+        assert not any(d.startswith("s410_kl4") for d in p["needs"]) or n.startswith("s410_kl4")       # nothing of KL-3 depends on KL-4
+    assert [p["expect"] for p in P.values() if p.get("expect")] == ["NEGATIVE"] * 5
+
+
+def test_names_new_and_release_rule():
+    names = {p["name"] for p in B.planb()}
+    assert not (names & {json.loads(l).get("name") for l in open(B.T.LEDGER)})
+    assert B.P1AR == [p["name"] for p in B.S410.plan410()] and len(B.P1AR) == 10
+
+
+def test_tops_differ_only_as_declared():
+    a = rd("formal/pe2_s45/fc_top_lw.sv").splitlines(); b = rd(B.TOPLWK).splitlines()
+    assert all(l.startswith("//") for l in b[:3]) and b[3:8] == ["`ifdef P1_ENG_E2", "`define P1_ENG mx_stream_p", "`else", "`define P1_ENG mx_stream_pk", "`endif"]
+    assert [l.replace("  `P1_ENG #(", "  mx_stream_p #(") for l in b[8:]] == [l for l in a if "a_shape0: assume" not in l and "a_shape1: assume" not in l]
+    assert len(a) - len(b[8:]) == 2
+    m = rd("formal/pe2_s46/m11_top_lw.sv").splitlines(); n = rd(B.M11PK).splitlines()
+    assert all(l.startswith("//") for l in n[:3])
+    assert [l.replace("  mx_stream_pk #(", "  mx_stream_p #(") for l in n[3:]] == [l for l in m if not re.match(r"\s*a_shape[01]b?: assume", l)]
+    assert len(m) - len(n[3:]) == 4
+
+
+def test_row_bound_file():
+    t = B.S46._tags(B.KL3PROPS)
+    assert sorted(set(t.values())) == sorted(B.RBT) and len([l for l in rd(B.KL3PROPS).splitlines() if l.strip().startswith("assert")]) == 5
+    assert B.NRB == 12                                                # 3 per partition (2), 1 per slot (4), 2 single
+
+
+def test_runner_patches_nothing_and_counts_every_elaboration():
+    src = rd("tools/pe2_s410b_formal.py")
+    assert not re.search(r"^\s*(T|S4|S44|S45|S46|S47|S48|S49|S410|M8|M11|X|V|CP|F|FR)\.\w+(\.\w+)*\s*=[^=]", src, re.M) and "setattr(" not in src
+    for fn in ("def build_k3(", "def build_k4("):
+        body = src[src.index(fn):]; body = body[:body.index("\ndef ", 1)]
+        k = "V.elaborate(" if "V.elaborate(" in body else "_build_k4("
+        assert "_elab_begin(" in body and body.index("_elab_begin(") < body.index(k)
