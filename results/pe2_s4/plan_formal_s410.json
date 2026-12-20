@@ -1,0 +1,175 @@
+{
+ "stage": "4.10",
+ "release": "docs/322",
+ "preregistration": "docs/323",
+ "policy": "pe2-exec-2: dependency-aware stopping (docs/244)",
+ "caps": {
+  "P1A": 575
+ },
+ "used_at_preregistration": {
+  "P1A": 0.9
+ },
+ "allocations": {
+  "P1A": {
+   "total": 575,
+   "per_job": 180
+  }
+ },
+ "model_elaborations_left": 9,
+ "control_model_sha256": "b30d55b746bcfae68a2f51fff98b233c0cb395981b4a196a72bcc4cc6944d849",
+ "checks": [
+  {
+   "name": "s410_kl2c_4x4k4",
+   "allocation": "P1A",
+   "model": "kl2c:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl2c_4x4k4",
+   "expect": "NEGATIVE",
+   "trace": true,
+   "recorded_model_sha256": "b30d55b746bcfae68a2f51fff98b233c0cb395981b4a196a72bcc4cc6944d849",
+   "reason": "P1a-R control (docs/322 S49-2): the stored s49_kl2c_4x4k4 model (byte-identical, not rebuilt); E2 in both copies, u1 sees start & lg. ACCEPTED only if it fails, on u_out or u_state and no other assertion, and its trace shows u0 accepting an illegal start that u1 does not"
+  },
+  {
+   "name": "s410_kl0_4x4k4",
+   "allocation": "P1A",
+   "model": "kl0:4x4k4",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 10,
+   "needs": [],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl0_4x4k4"
+  },
+  {
+   "name": "s410_kl0_16x16k128",
+   "allocation": "P1A",
+   "model": "kl0:16x16k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 15,
+   "needs": [
+    "s410_kl0_4x4k4"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl0_16x16k128"
+  },
+  {
+   "name": "s410_kl0_64x64k128",
+   "allocation": "P1A",
+   "model": "kl0:64x64k128",
+   "mode": "induction",
+   "depth": 2,
+   "limit": 40,
+   "needs": [
+    "s410_kl0_4x4k4",
+    "s410_kl0_16x16k128"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl0_64x64k128"
+  },
+  {
+   "name": "s410_kl1_4x4k4",
+   "allocation": "P1A",
+   "model": "kl1:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl1_4x4k4"
+  },
+  {
+   "name": "s410_kl1_16x16k128",
+   "allocation": "P1A",
+   "model": "kl1:16x16k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 40,
+   "needs": [
+    "s410_kl1_4x4k4"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl1_16x16k128"
+  },
+  {
+   "name": "s410_kl1_64x64k128",
+   "allocation": "P1A",
+   "model": "kl1:64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 150,
+   "needs": [
+    "s410_kl1_4x4k4",
+    "s410_kl1_16x16k128"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl1_64x64k128"
+  },
+  {
+   "name": "s410_kl2_4x4k4",
+   "allocation": "P1A",
+   "model": "kl2:4x4k4",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 20,
+   "needs": [
+    "s410_kl2c_4x4k4"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl2_4x4k4"
+  },
+  {
+   "name": "s410_kl2_16x16k128",
+   "allocation": "P1A",
+   "model": "kl2:16x16k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 40,
+   "needs": [
+    "s410_kl2c_4x4k4",
+    "s410_kl2_4x4k4"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl2_16x16k128"
+  },
+  {
+   "name": "s410_kl2_64x64k128",
+   "allocation": "P1A",
+   "model": "kl2:64x64k128",
+   "mode": "bmc",
+   "depth": 3,
+   "limit": 180,
+   "needs": [
+    "s410_kl2c_4x4k4",
+    "s410_kl2_4x4k4",
+    "s410_kl2_16x16k128"
+   ],
+   "stage": "4.10",
+   "release": "docs/322",
+   "preregistration": "docs/323",
+   "same_as": "s49_kl2_64x64k128"
+  }
+ ]
+}
