@@ -721,3 +721,13 @@ Recorded at the owner's instruction: 300 unit tests passed at `85e63ed` within i
 | Architecture handoff | AQ-2b, AQ-3, AQ-5 to AQ-10 requested for r7; contracts remain proposals | docs/324 |
 | solver time | 41.3 s; cumulative 4,926.4 of 10,393 s; P1A's remaining 532.8 s and 4 elaborations lapse | docs/326 |
 | every other row of sections 1 to 38 | unchanged | - |
+
+## 40. Update at the Stage 4.11 submission (docs/327 to docs/331). Nothing is waived or re-timed by this section
+
+| item | status | source |
+|---|---|---|
+| Stage 4 | **NOT ACCEPTED**; Stage 4.11 submitted on `pe2/stage4.11`; E2 `b1e0f11` unchanged; Stage 5 not authorized | docs/331 |
+| D-K′ | KL-0 and the KL-2 control accepted (S410-1); KL-1, KL-2 NOT ESTABLISHED; structural-first construction preregistered (docs/328), stopped at its first check by a harness defect (INFRA, 0 s) | docs/329 |
+| KL-4 | not released; premise-transfer assessment (Route A structural, B / C fallbacks) | docs/330 |
+| solver time | 0 s; cumulative 4,926.4 of 10,393 s; S411-4 1 of 6 elaborations used | docs/331 |
+| every other row of sections 1 to 39 | unchanged | - |
