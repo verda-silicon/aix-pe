@@ -1,0 +1,60 @@
+{
+ "command": "python3 tools/pe2_s414_c.py run S414-C",
+ "config": {
+  "allocation": "S414-C",
+  "cuts": [
+   "g"
+  ],
+  "defines": [
+   "PD_RST_FREE",
+   "S4_LC",
+   "S4_ANY",
+   "S45_LW",
+   "S45_CANARY"
+  ],
+  "depth": 10,
+  "expect": "NEGATIVE",
+  "limit": 15,
+  "mirrors": "s45_lcw_canary_4x4k4 (E2: failed at step 3, 0.4 s of 25), with the grant cut",
+  "mode": "bmc",
+  "model": "c:lwc:4x4k4",
+  "model_sha256": "deb60260289161e05e54dad183cfeb2e3a1486c4d29171832795c6b41b6bba1f",
+  "needs": [
+   "s414c_drc_base_4x4k4",
+   "s414c_drc_ind_4x4k4"
+  ],
+  "preregistration": "docs/342",
+  "release": "docs/340",
+  "stage": "4.14-C"
+ },
+ "key": "f9019dc2054224a2",
+ "name": "formal__s414c_lw_canary_4x4k4",
+ "repository": {
+  "dirty": [],
+  "revision": "40b00b0954b6c4d497891dd94f35317cd48eed99"
+ },
+ "snapshot": {
+  "clean": true,
+  "path": "build/pin_pe1_5",
+  "revision": "be36f63fb3f98ea52f68995a88927186bb12b0ee",
+  "tag": "pe1_5-conditional-closure"
+ },
+ "sources": {
+  "formal/pe2_p1/fc_top_lwk.sv": "67b2100d7242906055c4965363599f10a39d419edd2d98796acc94df1fc2ee07",
+  "formal/pe2_pd/stubs.sv": "caa13b4a1ef3a5b8ebf1f29348c67fd9feb14d11b92d31e2cec3920eb1f68d4d",
+  "formal/pe2_s4/engp_props.vh": "08485882f5309e1796ec36767b10a29f5ef4c0ac87c34e339f634d4166a01fe1",
+  "formal/pe2_s42/s42_props.vh": "86a05c8954abd98d2921c444c9bcdaf43851075816675ae21858ba3a5ae40f42",
+  "formal/pe2_s44/m8_props.vh": "648963d5575994d8f6f6ebf97d6c9770adc85f0818c4d9595c8c01f5d7084bde",
+  "formal/pe2_s45/s45_props.vh": "056acf3d938a77c4fb1edb0702559a2d4aa746cd144842ab56f844421db6843f",
+  "formal/pe2_s46/s46_props.vh": "f83124d317595f4fffddb6a2191b28cb5dac7a35cba1d0fd20dd22a003079135",
+  "pe2/stage4.7/dk/mx_stream_pk.v": "40cab9dd92cf7e83f0677ea72d956bf1af7f4568e8435e17fc38e2f1307d9e97",
+  "tools/pe2_s414_c.py": "9f35f2731b0802e8a344ba089cdcf69233e0dff64888b0743992ec1ec555b6a8"
+ },
+ "stage": "pe2_s4",
+ "tools": {
+  "python": "3.11.4",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "z3": "Z3 version 5.5.0 - 64 bit"
+ }
+}

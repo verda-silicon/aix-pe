@@ -4,3 +4,11 @@
 {"event": "analysis_end", "alloc": "S411-4", "ident": "st:e2mut:4x4k4", "counted": 0, "outcome": "OK", "findings": [], "wall_s": 0.5, "compare_wall_s": 0.1, "time": "2026-12-20T08:36:12"}
 {"event": "begin", "alloc": "S411-4", "ident": "a1:cs:4x4k4", "n": 2, "time": "2026-12-20T10:16:54"}
 {"event": "end", "alloc": "S411-4", "ident": "a1:cs:4x4k4", "outcome": "OK", "time": "2026-12-20T10:16:59", "findings": [], "sha": "9e40dd8a5d9030b0eaa39edf8655ce45a97a4bc058ddda4b61ee1da78f18f0a4", "paired_bits": 919, "wall_s": 4.5, "yosys_wall_s": 3.8, "engines": ["mx_stream_p", "mx_stream_pk"], "counted": 1}
+{"event": "begin", "alloc": "S414-C", "ident": "c:drc:4x4k4", "n": 1, "time": "2026-12-20T10:18:29"}
+{"event": "end", "alloc": "S414-C", "ident": "c:drc:4x4k4", "outcome": "OK", "time": "2026-12-20T10:18:31", "findings": [], "sha": "8556d79f9b6612948bbd6e5789cdd8cc4a18865215a8b4e0c1dc3d2f90c24267", "wall_s": 2.1, "engines": ["mx_stream_pk"], "counted": 1}
+{"event": "begin", "alloc": "S414-C", "ident": "c:drcv:4x4k4", "n": 2, "time": "2026-12-20T10:18:49"}
+{"event": "end", "alloc": "S414-C", "ident": "c:drcv:4x4k4", "outcome": "OK", "time": "2026-12-20T10:18:51", "findings": [], "sha": "db9235473f32507b2feeafc445effeb8b85738a2f76eea585f69679a990d5df7", "wall_s": 2.1, "engines": ["mx_stream_pk"], "counted": 1}
+{"event": "begin", "alloc": "S414-C", "ident": "c:drcv_c:4x4k4", "n": 3, "time": "2026-12-20T10:18:55"}
+{"event": "end", "alloc": "S414-C", "ident": "c:drcv_c:4x4k4", "outcome": "OK", "time": "2026-12-20T10:18:57", "findings": [], "sha": "c871e19f7d6b0edbbeb06032b1dafe13c8504e83d551ae24a36320d3b7497798", "wall_s": 2.2, "engines": ["mx_stream_pk"], "counted": 1}
+{"event": "begin", "alloc": "S414-C", "ident": "c:lwc:4x4k4", "n": 4, "time": "2026-12-20T10:18:58"}
+{"event": "end", "alloc": "S414-C", "ident": "c:lwc:4x4k4", "outcome": "OK", "time": "2026-12-20T10:19:00", "findings": [], "sha": "deb60260289161e05e54dad183cfeb2e3a1486c4d29171832795c6b41b6bba1f", "wall_s": 2.1, "engines": ["mx_stream_pk"], "counted": 1}
