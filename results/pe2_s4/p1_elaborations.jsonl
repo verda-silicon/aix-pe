@@ -6,3 +6,13 @@
 {"event": "end", "kind": "lint", "ident": "lint:64x64k128", "outcome": "OK", "time": "2026-12-20T00:00:03", "findings": [], "wall_s": 694.6}
 {"event": "begin", "kind": "model", "ident": "kl2c:4x4k4", "n": 1, "time": "2026-12-20T00:00:21"}
 {"event": "end", "kind": "model", "ident": "kl2c:4x4k4", "outcome": "OK", "time": "2026-12-20T00:00:24", "findings": [], "sha": "b30d55b746bcfae68a2f51fff98b233c0cb395981b4a196a72bcc4cc6944d849", "paired_bits": 919, "wall_s": 2.8}
+{"event": "begin", "kind": "model", "ident": "kl0:4x4k4", "n": 2, "time": "2026-12-20T04:53:29"}
+{"event": "end", "kind": "model", "ident": "kl0:4x4k4", "outcome": "OK", "time": "2026-12-20T04:53:31", "findings": [], "sha": "91917a2c638518029277130eb7916333a94b1a0cde471f1a619cba81e7cae94b", "wall_s": 1.9}
+{"event": "begin", "kind": "model", "ident": "kl0:16x16k128", "n": 3, "time": "2026-12-20T04:53:31"}
+{"event": "end", "kind": "model", "ident": "kl0:16x16k128", "outcome": "OK", "time": "2026-12-20T04:53:43", "findings": [], "sha": "2b0af669f145a34dab373cb00a24046b4584a11efdbafa4b3122100bcfe60b2e", "wall_s": 12.3}
+{"event": "begin", "kind": "model", "ident": "kl0:64x64k128", "n": 4, "time": "2026-12-20T04:53:44"}
+{"event": "end", "kind": "model", "ident": "kl0:64x64k128", "outcome": "OK", "time": "2026-12-20T04:56:16", "findings": [], "sha": "e1255a4d0df5c36e464ccdbcd80b75f8d6aac8c7b98df3fea9da5c58447c3ab3", "wall_s": 151.9}
+{"event": "begin", "kind": "model", "ident": "kl1:4x4k4", "n": 5, "time": "2026-12-20T04:56:16"}
+{"event": "end", "kind": "model", "ident": "kl1:4x4k4", "outcome": "OK", "time": "2026-12-20T04:56:20", "findings": [], "sha": "64c495518d9fb793ac0685dc1ada71483f10288992c74db86f11dbd81b618ebd", "paired_bits": 919, "wall_s": 4.1}
+{"event": "begin", "kind": "model", "ident": "kl2:4x4k4", "n": 6, "time": "2026-12-20T04:56:40"}
+{"event": "end", "kind": "model", "ident": "kl2:4x4k4", "outcome": "OK", "time": "2026-12-20T04:56:43", "findings": [], "sha": "86f1c99ac5fa9c7d689ff241fd114bda4c00d548a66c38e0baf548d42d304665", "paired_bits": 919, "wall_s": 2.8}
