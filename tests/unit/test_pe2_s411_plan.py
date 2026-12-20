@@ -26,7 +26,7 @@ def test_plan_and_ceilings():
     for n, p in N.items():
         if not n.endswith("4x4k4"): assert set(four) <= set(p["needs"]), n          # the larger sizes after every 4x4 check
         if n.endswith("64x64k128"): assert {m for m in N if m.endswith("16x16k128")} <= set(p["needs"]), n
-    led = {json.loads(l).get("name") for l in open(D.T.LEDGER)}
+    led = {json.loads(l).get("name") for l in list(open(D.T.LEDGER))[:1505]}          # the ledger at the preregistration (df46da7)
     assert not (set(N) & led)
 
 
